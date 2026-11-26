@@ -12,3 +12,18 @@
 @media(max-width:639px){.chart th:first-child{width:29%}.chart th:nth-child(2),.chart th:nth-child(3){width:15%}.chart th:nth-child(4){width:17%}.chart th:nth-child(5){width:24%}.prose>button{margin-top:26px}}
 
 .layout .chart{max-width:780px;justify-self:start}.layout .chart td,.layout .chart tbody th{height:52px}.layout .symbol{height:51px}.layout .symbol svg{height:51px}.layout .caption{text-align:left;max-width:580px}
+
+/* Fill each existing row with readable symbols and labels. */
+.chart table{font-size:16px}.chart tbody th{font-size:17px;font-weight:600;line-height:1.15;padding-left:7px;overflow-wrap:normal}
+.chart thead th{font-size:11px}.chart th:first-child{width:24%}.chart th:nth-child(2),.chart th:nth-child(3){width:16%}.chart th:nth-child(4){width:18%}.chart th:nth-child(5){width:26%}
+.chart .symbol svg,.layout .chart .symbol svg{width:80px;height:50px;max-width:100%;overflow:visible}
+.chart .symbol,.layout .chart .symbol{height:51px}.chart td,.chart tbody th{height:52px}
+@media(max-width:639px){.chart tbody th{font-size:14px;overflow-wrap:anywhere}.chart table{font-size:13px}.chart thead th{font-size:10px}.chart .symbol svg,.layout .chart .symbol svg{width:70px;height:46px}}
+
+/* Four musical-value columns, without physical time units. */
+.chart th:first-child{width:34%}.chart th:nth-child(2),.chart th:nth-child(3),.chart th:nth-child(4){width:22%}
+
+/* Keep complete glyphs comfortably inside their listening buttons. */
+.chart .symbol,.layout .chart .symbol{height:66px;padding:8px 4px;box-sizing:border-box}
+.chart .symbol svg,.layout .chart .symbol svg{display:block;height:46px;width:72px;max-width:100%;min-height:0;margin:0}
+.chart td,.chart tbody th,.layout .chart td,.layout .chart tbody th{height:68px}

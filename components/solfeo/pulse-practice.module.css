@@ -1,0 +1,9 @@
+.workspace{width:100%;min-width:0;text-align:left;display:flex;flex-direction:column;gap:20px}
+.explanation{display:flex;flex-direction:column;gap:16px;line-height:1.7;color:hsl(var(--foreground))}
+.score{min-width:0;overflow-x:auto;padding:12px;color:hsl(var(--foreground))}
+.workspace h2{font-size:clamp(17px,1.6vw,23px);margin:0}
+.workspace input[type=range]{accent-color:hsl(var(--primary));max-width:160px}
+.practiceFrame{padding:20px;border:1px solid hsl(var(--border));border-radius:22px;background:hsl(var(--background));color:hsl(var(--foreground))}
+.practiceFrame>header{text-align:center;margin-bottom:20px}
+.practiceFrame>header small{color:hsl(var(--primary));font-size:10px;letter-spacing:.12em}
+.practiceFrame>header h2{font-size:26px;font-weight:700;margin:4px 0}

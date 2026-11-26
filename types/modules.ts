@@ -128,7 +128,7 @@ export interface MultipleChoiceOptions {
 }
 
 export interface MatchingPairsOptions {
-  pairs: { id: string; left: string; right: string }[]
+  pairs: { id: string; left: string; right: string; leftRhythm?: number; leftRest?: boolean; rightRhythm?: number }[]
 }
 
 export interface FillInBlankOptions {
@@ -137,6 +137,7 @@ export interface FillInBlankOptions {
 }
 
 export interface OrderingSequenceOptions {
+  presentation?: 'staff-spaces'
   items: { id: string; text: string; correctPosition: number }[]
 }
 
@@ -168,6 +169,11 @@ export interface PiecePlacementOptions {
 }
 
 export type QuestionOptions =
+  | import('@/components/class-viewer/lesson-viewer/quiz/staff-note-input').StaffNoteOptions
+  | import('@/lib/solfeo/meter-workshop').MeterDrawingOptions
+  | {presentation:'staff-drawing';answerLabel:string}
+  | import('@/lib/solfeo/rhythm-drawing').RhythmDrawingOptions
+  | import('@/lib/solfeo/rhythm-drawing').RhythmDrawingGridOptions
   | MultipleChoiceOptions
   | MatchingPairsOptions
   | FillInBlankOptions

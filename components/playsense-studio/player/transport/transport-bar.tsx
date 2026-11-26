@@ -1,5 +1,6 @@
 'use client';
 import './classroom-transport.css';
+import {Popover, PopoverContent, PopoverTrigger} from '@/components/ui/popover';
 import { useLessonFrame } from '@/components/class-viewer/lesson-viewer/lesson-mode/lesson-frame';
 
 import { useTranslation } from '@/components/language-provider';
@@ -29,6 +30,7 @@ import type { SubtitleTrackDef } from '@/lib/subtitles/srt-to-vtt';
 const NOTATION_HUE = '150 58% 42%';
 
 interface TransportBarProps {
+  seekLabel?: string;
   currentSeconds: number;
   durationSeconds: number;
   isPlaying: boolean;
@@ -93,6 +95,7 @@ interface TransportBarProps {
 }
 
 export function TransportBar({
+  seekLabel,
   fullscreenControl,
   currentSeconds,
   durationSeconds,
@@ -169,7 +172,7 @@ export function TransportBar({
   const scrubber = (
       <div
         ref={trackRef}
-        role="slider" tabIndex={0} aria-label={locale === 'es' ? 'Posición del video' : 'Video position'}
+        role="slider" tabIndex={0} aria-label={seekLabel ?? (locale === 'es' ? 'Posición del video' : 'Video position')}
         aria-valuemin={0} aria-valuemax={durationSeconds} aria-valuenow={currentSeconds}
         onKeyDown={event => {
           const target = event.key === 'Home' ? 0 : event.key === 'End' ? durationSeconds : event.key === 'ArrowRight' ? currentSeconds + 1 : event.key === 'ArrowLeft' ? currentSeconds - 1 : null;
@@ -306,10 +309,10 @@ export function TransportBar({
 
         {/* Subtitles */}
         {subtitleOptions && subtitleOptions.length > 0 && onSubtitleLangChange && (
-          <div className="relative">
+          <Popover open={captionsOpen} onOpenChange={setCaptionsOpen}>
+            <PopoverTrigger asChild>
             <button
               type="button"
-              onClick={() => setCaptionsOpen((o) => !o)}
               className="st-iconbtn"
               style={
                 activeSubtitleLang !== 'off'
@@ -325,11 +328,11 @@ export function TransportBar({
               aria-pressed={activeSubtitleLang !== 'off'}
             >
               <span aria-hidden="true" className="inline-flex h-5 w-7 items-center justify-center rounded border border-primary/50 bg-primary/15 text-[11px] font-extrabold tracking-tight text-primary">CC</span>
-            </button>
-            {captionsOpen && (
-              <div
-                className="absolute bottom-full right-0 z-40 mb-2 max-h-64 min-w-[110px] overflow-y-auto rounded-lg border border-border bg-popover/95 p-1 shadow-lg backdrop-blur"
-                onMouseLeave={() => setCaptionsOpen(false)}
+            </button></PopoverTrigger>
+              <PopoverContent
+                side="top" align="end" sideOffset={8} collisionPadding={12}
+                aria-label={st('Subtitles')}
+                className="w-auto max-h-64 min-w-[110px] overflow-y-auto rounded-lg border border-border bg-popover p-1 shadow-lg"
               >
                 {[
                   { value: 'off' as ActiveSubtitleLang, label: st('Off') },
@@ -353,9 +356,8 @@ export function TransportBar({
                     {activeSubtitleLang === opt.value && <span className="text-primary">•</span>}
                   </button>
                 ))}
-              </div>
-            )}
-          </div>
+              </PopoverContent>
+          </Popover>
         )}
 
         {extra}

@@ -1,5 +1,7 @@
 'use client'
 
+import { AchievementsLink } from './achievements-link'
+
 import { ArrowRight, Check, ChevronDown, Minus, RotateCcw, Trophy, X } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
@@ -18,6 +20,7 @@ import { ScoreRing } from './score-ring'
 import { TypeChip } from './type-chip'
 import { useAnswerLabels } from './use-answer-labels'
 import styles from './quiz.module.css'
+import completion from './completion-actions.module.css'
 
 const REPORT_MIN_WIDTH = 960
 type Filter = 'all' | 'missed'
@@ -126,7 +129,7 @@ function ReviewList({
               </span>
               <span className="text-sm font-medium">
                 {i + 1}. {q.question}
-                <span className="mt-1 block"><TypeChip type={q.question_type} /></span>
+                <span className="mt-1 block"><TypeChip type={q.question_type} drawing={Boolean((q.options as {presentation?:string})?.presentation?.includes('drawing'))} /></span>
               </span>
               {!openAll && <ChevronDown className={cn('h-4 w-4 text-muted-foreground transition-transform', isOpen && 'rotate-180')} />}
             </button>
@@ -201,7 +204,7 @@ export function ResultsScreen({
       </Button>
     ) : null
   ) : (
-    <div className={cn('flex flex-wrap justify-center gap-2.5', column && 'w-full flex-col')}>
+    <div className={completion.actions}>
       {frame ? (
         <Button size="lg" className={cn('rounded-xl', column && 'w-full')} onClick={frame.advance}>
           {t('dashboard.classViewer.quiz.results.continueNext')} <ArrowRight className="h-4 w-4" />
@@ -218,7 +221,7 @@ export function ResultsScreen({
           {t('dashboard.classViewer.quiz.results.reviewMissed', { count: missed })}
         </Button>
       )}
-      <Button variant="outline" size="lg" className={cn('rounded-xl', column && 'w-full')} onClick={onRestart}>
+      <Button data-secondary variant="outline" size="lg" className="rounded-xl" onClick={onRestart}>
         <RotateCcw className="h-4 w-4" /> {t('dashboard.classViewer.quiz.results.tryAgain')}
       </Button>
     </div>
@@ -236,6 +239,7 @@ export function ResultsScreen({
         <span className="text-muted-foreground"> / {questions.length} {t('dashboard.classViewer.quiz.results.correct')}</span>
       </p>
       <Stats questions={questions} graded={graded} />
+      <AchievementsLink />
     </>
   )
 

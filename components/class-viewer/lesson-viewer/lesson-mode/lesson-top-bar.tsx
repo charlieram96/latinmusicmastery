@@ -73,7 +73,7 @@ export function LessonTopBar({ courseTitle, courseHref, moduleTitle, moduleHref,
       <h1 title={title}>{title}</h1>
     </div>
 
-    {parts.length > 0 && <nav ref={partsRef} aria-label={t('dashboard.classViewer.lessonMode.partsLabel')} className="lx-parts">
+    {parts.length > 0 && <nav ref={partsRef} aria-label={t('dashboard.classViewer.lessonMode.partsLabel')} className="lx-parts lmm-activity-tabs">
       {parts.map((part, i) => {
         const done = completedItemIds.includes(part.id)
         const state = done ? 'done' : i === activeIndex ? 'active' : 'todo'

@@ -1,0 +1,534 @@
+[
+  {
+    "question_type": "multiple_choice",
+    "question": "You keep regular claps while the melody changes. What are you marking?",
+    "question_es": "Mantienes palmadas regulares mientras cambia la melodía. ¿Qué estás marcando?",
+    "options": {
+      "choices": [
+        {
+          "id": "0",
+          "text": "The pulse"
+        },
+        {
+          "id": "1",
+          "text": "Every melody note"
+        },
+        {
+          "id": "2",
+          "text": "The pitch"
+        }
+      ]
+    },
+    "options_es": {
+      "choices": [
+        {
+          "id": "0",
+          "text": "El pulso"
+        },
+        {
+          "id": "1",
+          "text": "Cada nota de la melodía"
+        },
+        {
+          "id": "2",
+          "text": "La altura"
+        }
+      ]
+    },
+    "correct_answer": "0",
+    "explanation": "The pulse is the shared regular reference.",
+    "explanation_es": "El pulso es la referencia regular compartida.",
+    "id": "local-solfeo-m02-c10-quiz-q1",
+    "class_item_id": "local-solfeo-m02-c10-quiz",
+    "order_index": 0,
+    "audio_url": null,
+    "image_url": null,
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": "local-solfeo-m02-c10-quiz-q2",
+    "class_item_id": "local-solfeo-m02-c10-quiz",
+    "order_index": 1,
+    "audio_url": null,
+    "image_url": null,
+    "created_at": null,
+    "updated_at": null,
+    "question_type": "text_answer",
+    "question": "Trace the conducting pattern for 2/4.",
+    "question_es": "Traza la marcación del compás de 2/4.",
+    "correct_answer": "2/4",
+    "options": {
+      "presentation": "meter-drawing",
+      "mode": "conduct",
+      "meterChoices": true,
+      "answerLabel": "Down, then up."
+    },
+    "options_es": {
+      "answerLabel": "Abajo y después arriba."
+    },
+    "explanation": "Down, then up.",
+    "explanation_es": "Abajo y después arriba."
+  },
+  {
+    "id": "local-solfeo-m02-c10-quiz-q3",
+    "class_item_id": "local-solfeo-m02-c10-quiz",
+    "order_index": 2,
+    "options": null,
+    "options_es": null,
+    "image_url": "/local-course-assets/solfeo/reading-quiz/visual-1.svg",
+    "audio_url": null,
+    "created_at": null,
+    "updated_at": null,
+    "question_type": "text_answer",
+    "question_es": "Observa la redonda en clave de sol. Escribe el nombre de la nota (do, re, mi, fa, sol o la).",
+    "question": "Look at the whole note in treble clef. Write its solfège name (do, re, mi, fa, sol or la).",
+    "correct_answer": "re",
+    "explanation_es": "El re4 está en el espacio inmediatamente debajo de la primera línea.",
+    "explanation": "D4 is in the space immediately below the first line."
+  },
+  {
+    "question_type": "multiple_choice",
+    "question": "A quarter-note pulse changes from 60 to 90. What changes?",
+    "question_es": "Un pulso a negra = 60 pasa a negra = 90. ¿Qué cambia?",
+    "options": {
+      "choices": [
+        {
+          "id": "0",
+          "text": "The tempo becomes faster"
+        },
+        {
+          "id": "1",
+          "text": "The pitch rises"
+        },
+        {
+          "id": "2",
+          "text": "The meter must change"
+        }
+      ]
+    },
+    "options_es": {
+      "choices": [
+        {
+          "id": "0",
+          "text": "El tempo es más rápido"
+        },
+        {
+          "id": "1",
+          "text": "La altura sube"
+        },
+        {
+          "id": "2",
+          "text": "Debe cambiar el compás"
+        }
+      ]
+    },
+    "correct_answer": "0",
+    "explanation": "There are more beats per minute; the tempo increases.",
+    "explanation_es": "Hay más pulsos por minuto; aumenta el tempo.",
+    "id": "local-solfeo-m02-c10-quiz-q4",
+    "class_item_id": "local-solfeo-m02-c10-quiz",
+    "order_index": 3,
+    "audio_url": null,
+    "image_url": null,
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": "local-solfeo-m02-c10-quiz-q5",
+    "class_item_id": "local-solfeo-m02-c10-quiz",
+    "order_index": 4,
+    "audio_url": null,
+    "image_url": null,
+    "created_at": null,
+    "updated_at": null,
+    "question_type": "matching_pairs",
+    "question": "Match each structural element to its function.",
+    "question_es": "Relaciona cada elemento con su función.",
+    "options": {
+      "pairs": [
+        {
+          "id": "a",
+          "left": "Bottom number",
+          "right": "Identifies the note value"
+        },
+        {
+          "id": "b",
+          "left": "Single barline",
+          "right": "Separates one measure from the next"
+        },
+        {
+          "id": "c",
+          "left": "Double thin barline",
+          "right": "Separates sections"
+        },
+        {
+          "id": "d",
+          "left": "Final barline",
+          "right": "Marks the end of a piece or movement"
+        }
+      ]
+    },
+    "options_es": {
+      "pairs": [
+        {
+          "id": "a",
+          "left": "Denominador",
+          "right": "Identifica la figura"
+        },
+        {
+          "id": "b",
+          "left": "Línea divisoria",
+          "right": "Separa un compás del siguiente"
+        },
+        {
+          "id": "c",
+          "left": "Doble barra fina",
+          "right": "Separa secciones"
+        },
+        {
+          "id": "d",
+          "left": "Doble barra final",
+          "right": "Señala el fin de una pieza o movimiento"
+        }
+      ]
+    },
+    "correct_answer": null,
+    "explanation": "The double thin barline and the final barline have different functions.",
+    "explanation_es": "La doble barra fina y la doble barra final tienen funciones diferentes."
+  },
+  {
+    "question_type": "text_answer",
+    "question": "Draw the measure unit in 3/4.",
+    "question_es": "Traza la unidad de compás en el compás de 3/4.",
+    "options": {
+      "presentation": "rhythm-drawing",
+      "rest": false,
+      "allowDot": true,
+      "answerLabel": "Dotted half"
+    },
+    "options_es": {
+      "answerLabel": "Blanca con puntillo"
+    },
+    "correct_answer": "{\"parts\":[\"dot\",\"head\",\"stem\"],\"filled\":false}",
+    "explanation": "Use a head, stem and dot. Leave the head hollow.",
+    "explanation_es": "Usa cabeza, plica y puntillo. Deja la cabeza hueca.",
+    "id": "local-solfeo-m02-c10-quiz-q6",
+    "class_item_id": "local-solfeo-m02-c10-quiz",
+    "order_index": 5,
+    "audio_url": null,
+    "image_url": null,
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": "local-solfeo-m02-c10-quiz-q7",
+    "class_item_id": "local-solfeo-m02-c10-quiz",
+    "order_index": 6,
+    "options": {
+      "metronome": {
+        "bpm": 90
+      }
+    },
+    "options_es": {
+      "metronome": {
+        "bpm": 90
+      }
+    },
+    "image_url": null,
+    "audio_url": "/local-course-assets/solfeo/reading-quiz/listening-2-sync.wav",
+    "created_at": null,
+    "updated_at": null,
+    "question_type": "audio",
+    "question_es": "En un compás de 4/4, con cuatro tiempos por compás. Escucha: primero suena do como referencia; después de la pausa, suena la nota que debes reconocer. Ambas son redondas. Escribe el nombre de la segunda nota (do, re, mi, fa, sol o la).",
+    "question": "In 4/4, with four beats per measure. Listen: first comes do (C) as a reference; after the pause comes the note to identify. Both are whole notes. Write the solfège name of the second note (do, re, mi, fa, sol or la).",
+    "correct_answer": "la",
+    "explanation_es": "La segunda nota es la. Vuelve a escuchar y compárala con el do de referencia.",
+    "explanation": "The second note is la. Listen again and compare it with the reference do."
+  },
+  {
+    "id": "local-solfeo-m02-c10-quiz-q8",
+    "class_item_id": "local-solfeo-m02-c10-quiz",
+    "order_index": 7,
+    "audio_url": null,
+    "image_url": null,
+    "created_at": null,
+    "updated_at": null,
+    "question_type": "text_answer",
+    "question": "Trace the conducting pattern for 3/4.",
+    "question_es": "Traza la marcación del compás de 3/4.",
+    "correct_answer": "3/4",
+    "options": {
+      "presentation": "meter-drawing",
+      "mode": "conduct",
+      "meterChoices": true,
+      "answerLabel": "3/4 has three beats: down, right and up."
+    },
+    "options_es": {
+      "answerLabel": "3/4 tiene tres tiempos: abajo, a la derecha y arriba."
+    },
+    "explanation": "3/4 has three beats: down, right and up.",
+    "explanation_es": "3/4 tiene tres tiempos: abajo, a la derecha y arriba."
+  },
+  {
+    "id": "local-solfeo-m02-c10-quiz-q9",
+    "class_item_id": "local-solfeo-m02-c10-quiz",
+    "order_index": 8,
+    "question": "Order the right-hand conducting movements for 4/4.",
+    "question_es": "Ordena los movimientos de 4/4 de la mano derecha.",
+    "question_type": "ordering_sequence",
+    "options": {
+      "items": [
+        {
+          "id": "0",
+          "text": "Down",
+          "correctPosition": 0
+        },
+        {
+          "id": "1",
+          "text": "Left",
+          "correctPosition": 1
+        },
+        {
+          "id": "2",
+          "text": "Right",
+          "correctPosition": 2
+        },
+        {
+          "id": "3",
+          "text": "Up",
+          "correctPosition": 3
+        }
+      ]
+    },
+    "options_es": {
+      "items": [
+        {
+          "id": "0",
+          "text": "Abajo",
+          "correctPosition": 0
+        },
+        {
+          "id": "1",
+          "text": "Izquierda",
+          "correctPosition": 1
+        },
+        {
+          "id": "2",
+          "text": "Derecha",
+          "correctPosition": 2
+        },
+        {
+          "id": "3",
+          "text": "Arriba",
+          "correctPosition": 3
+        }
+      ]
+    },
+    "correct_answer": null,
+    "explanation": "The pattern is down, left, right and up.",
+    "explanation_es": "El recorrido es abajo, izquierda, derecha y arriba.",
+    "audio_url": null,
+    "image_url": null,
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "question_type": "matching_pairs",
+    "question": "Match each unit in 6/8 to its note value.",
+    "question_es": "Relaciona cada unidad en 6/8 con su figura.",
+    "options": {
+      "pairs": [
+        {
+          "id": "a",
+          "left": "Measure unit",
+          "right": "Dotted half"
+        },
+        {
+          "id": "b",
+          "left": "Beat unit",
+          "right": "Dotted quarter"
+        },
+        {
+          "id": "c",
+          "left": "Beat-division unit",
+          "right": "Eighth"
+        }
+      ]
+    },
+    "options_es": {
+      "pairs": [
+        {
+          "id": "a",
+          "left": "Unidad de compás",
+          "right": "Blanca con puntillo"
+        },
+        {
+          "id": "b",
+          "left": "Unidad de tiempo",
+          "right": "Negra con puntillo"
+        },
+        {
+          "id": "c",
+          "left": "Unidad de subdivisión",
+          "right": "Corchea"
+        }
+      ]
+    },
+    "correct_answer": null,
+    "explanation": "Two dotted quarters fill the measure; three eighths fill each beat.",
+    "explanation_es": "Dos negras con puntillo completan el compás; tres corcheas completan cada tiempo.",
+    "id": "local-solfeo-m02-c10-quiz-q10",
+    "class_item_id": "local-solfeo-m02-c10-quiz",
+    "order_index": 9,
+    "audio_url": null,
+    "image_url": null,
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": "local-solfeo-m02-c10-quiz-q11",
+    "class_item_id": "local-solfeo-m02-c10-quiz",
+    "order_index": 10,
+    "audio_url": null,
+    "image_url": null,
+    "created_at": null,
+    "updated_at": null,
+    "question_type": "text_answer",
+    "question": "Trace the conducting pattern for 6/8.",
+    "question_es": "Traza la marcación del compás de 6/8.",
+    "correct_answer": "6/8",
+    "options": {
+      "presentation": "meter-drawing",
+      "mode": "conduct",
+      "meterChoices": true,
+      "answerLabel": "Two main gestures: down and up, each with three subdivisions."
+    },
+    "options_es": {
+      "answerLabel": "Dos movimientos principales: abajo y arriba, cada uno con tres subdivisiones."
+    },
+    "explanation": "Two main gestures: down and up, each with three subdivisions.",
+    "explanation_es": "Dos movimientos principales: abajo y arriba, cada uno con tres subdivisiones."
+  },
+  {
+    "question_type": "text_answer",
+    "question": "A 4/4 measure contains a half note. Draw the rest that fills the two remaining beats.",
+    "question_es": "En un compás de 4/4 tenemos una nota blanca. Traza el silencio que ocupa los dos tiempos restantes.",
+    "options": {
+      "presentation": "rhythm-drawing",
+      "rest": true,
+      "templateIndex": 1,
+      "answerLabel": "Half rest"
+    },
+    "options_es": {
+      "presentation": "rhythm-drawing",
+      "rest": true,
+      "templateIndex": 1,
+      "answerLabel": "Silencio de blanca"
+    },
+    "correct_answer": "{\"parts\":[\"half-rest\"],\"filled\":false}",
+    "explanation": "The half note and half rest fill four beats.",
+    "explanation_es": "La blanca y su silencio completan cuatro tiempos.",
+    "id": "local-solfeo-m02-c10-quiz-q12",
+    "class_item_id": "local-solfeo-m02-c10-quiz",
+    "order_index": 11,
+    "audio_url": null,
+    "image_url": "/local-course-assets/solfeo/combinations-quiz/lesson-example-1.svg",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "question_type": "audio_choice",
+    "question": "In this 4/4 example, listen to measure 1. Which pattern do its four quarter notes follow?",
+    "question_es": "En este ejemplo en 4/4, escucha el primer compás. ¿Qué recorrido hacen sus cuatro negras?",
+    "options": {
+      "choices": [
+        {
+          "id": "0",
+          "text": "C–D–C–D"
+        },
+        {
+          "id": "1",
+          "text": "C–D–E–F"
+        },
+        {
+          "id": "2",
+          "text": "D–C–D–C"
+        }
+      ],
+      "metronome": {
+        "bpm": 100
+      }
+    },
+    "options_es": {
+      "choices": [
+        {
+          "id": "0",
+          "text": "Do–re–do–re"
+        },
+        {
+          "id": "1",
+          "text": "Do–re–mi–fa"
+        },
+        {
+          "id": "2",
+          "text": "Re–do–re–do"
+        }
+      ],
+      "metronome": {
+        "bpm": 100
+      }
+    },
+    "correct_answer": "0",
+    "explanation": "It alternates C and D, moving up and down by a second.",
+    "explanation_es": "Alterna do y re, subiendo y bajando por segunda.",
+    "id": "local-solfeo-m02-c10-quiz-q13",
+    "class_item_id": "local-solfeo-m02-c10-quiz",
+    "order_index": 12,
+    "audio_url": "/local-course-assets/solfeo/combinations-quiz/lesson-example-1.wav",
+    "image_url": null,
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "question_type": "text_answer",
+    "question": "The final C is a whole note. How many beats must you hold it in 4/4? Write the number.",
+    "question_es": "El do final es una redonda. ¿Cuántos tiempos debes sostenerlo en 4/4? Escribe el número.",
+    "options": null,
+    "options_es": null,
+    "correct_answer": "4",
+    "explanation": "Hold C for four beats while keeping the pulse.",
+    "explanation_es": "Sostén do durante cuatro tiempos sin cortar el pulso.",
+    "id": "local-solfeo-m02-c10-quiz-q14",
+    "class_item_id": "local-solfeo-m02-c10-quiz",
+    "order_index": 13,
+    "audio_url": null,
+    "image_url": "/local-course-assets/solfeo/combinations-quiz/lesson-example-1.svg",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": "local-solfeo-m02-c10-quiz-q15",
+    "class_item_id": "local-solfeo-m02-c10-quiz",
+    "order_index": 14,
+    "audio_url": null,
+    "image_url": null,
+    "created_at": null,
+    "updated_at": null,
+    "question_type": "text_answer",
+    "question": "Trace the barline that ends the piece.",
+    "question_es": "Traza la barra que indica el final de la pieza.",
+    "correct_answer": "final",
+    "options": {
+      "presentation": "meter-drawing",
+      "mode": "barline",
+      "meterChoices": false,
+      "answerLabel": "A thin line followed by a thick line."
+    },
+    "options_es": {
+      "answerLabel": "Una línea fina seguida de una gruesa."
+    },
+    "explanation": "A thin line followed by a thick line.",
+    "explanation_es": "Una línea fina seguida de una gruesa."
+  }
+]

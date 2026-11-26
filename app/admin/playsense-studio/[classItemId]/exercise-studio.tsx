@@ -1,4 +1,5 @@
 'use client';
+import { ExerciseWatchScope } from '@/components/playsense-studio/shared/watch-demonstration-banner';
 import { useStudioText } from '@/components/playsense-studio/studio/use-studio-text';
 
 
@@ -261,7 +262,7 @@ export function ExerciseStudio({
           while Watch is showing) — clear the cached draft so switching back
           to Exercise doesn't resurrect it ahead of the switch's own refetch. */}
       <ExerciseDraftChangedWatcher classItemId={classItemId} onChanged={clearExerciseDraft} />
-      {content}
+      <ExerciseWatchScope.Provider value={part === 'watch'}>{content}</ExerciseWatchScope.Provider>
     </StudioDraftsProvider>
   );
 }

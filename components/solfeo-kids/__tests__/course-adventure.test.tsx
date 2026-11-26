@@ -23,9 +23,9 @@ async function render(node:React.ReactNode){await act(async()=>root.render(node)
 const button=(label:string)=>Array.from(host.querySelectorAll('button')).find(b=>(b.getAttribute('aria-label')??b.textContent)===label)
 async function click(label:string){expect(button(label)).toBeTruthy();await act(async()=>button(label)!.click())}
 describe('infantile adventure coverage',()=>{
- it('assigns a distinct bilingual environment to all 12 modules and 149 lessons',()=>{
+ it('assigns a distinct bilingual environment to all 12 modules and 148 lessons',()=>{
   expect(structure.sections).toHaveLength(12)
-  expect(structure.sections.flatMap(s=>s.classes)).toHaveLength(149)
+  expect(structure.sections.flatMap(s=>s.classes)).toHaveLength(148)
   expect(new Set(adventureThemes.map(t=>t.id)).size).toBe(12)
   for(const [i,section] of structure.sections.entries()){
    expect(section.classes.length).toBeGreaterThan(0)

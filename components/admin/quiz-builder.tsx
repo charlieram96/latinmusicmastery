@@ -1,5 +1,6 @@
 'use client'
 
+import {MusicDrawingSettings} from './music-drawing-settings'
 import { useId } from 'react'
 import { AdminText } from '@/components/admin/admin-text'
 
@@ -102,6 +103,7 @@ export function QuizBuilder({
           <TrueFalseBuilder correctAnswer={correctAnswer} onChange={onChange} />
         )
       case 'text_answer':
+        if(options?.presentation?.endsWith('drawing')||options?.presentation==='rhythm-drawing-grid')return <MusicDrawingSettings options={options} optionsEs={optionsEs} correctAnswer={correctAnswer} onChange={onChange}/>
         return (
           <TextAnswerBuilder correctAnswer={correctAnswer} onChange={onChange} />
         )
@@ -152,6 +154,8 @@ export function QuizBuilder({
       </div>
 
       {renderOptionsBuilder()}
+      <QuizMediaUpload kind="image" slug={questionId} value={imageUrl} onChange={url=>onChange({image_url:url})}/>
+      {questionType!=='audio_choice'&&<QuizMediaUpload kind="audio" slug={questionId} value={audioUrl} onChange={url=>onChange({audio_url:url})}/>}
 
       <div className="grid gap-2">
         <Label htmlFor={`${questionId}-explanation`}><AdminText text={"Explanation (shown after answer)"} /></Label>
@@ -196,6 +200,7 @@ function MultipleChoiceBuilder({
   const addChoice = () => {
     onChange({
       options: {
+        ...options,
         choices: [...choices, { id: crypto.randomUUID(), text: '' }],
       },
     })
@@ -204,6 +209,7 @@ function MultipleChoiceBuilder({
   const updateChoice = (id: string, text: string) => {
     onChange({
       options: {
+        ...options,
         choices: choices.map((c: any) => (c.id === id ? { ...c, text } : c)),
       },
     })
@@ -216,7 +222,7 @@ function MultipleChoiceBuilder({
   const removeChoice = (id: string) => {
     const remaining = choices.filter((c: any) => c.id !== id)
     onChange({
-      options: { choices: remaining },
+      options: { ...options, choices: remaining },
       options_es: pruneLocalizedEntries(optionsEs, 'choices', remaining.map((c: { id: string }) => c.id)),
     })
   }
@@ -279,6 +285,7 @@ function MatchingPairsBuilder({
   const addPair = () => {
     onChange({
       options: {
+        ...options,
         pairs: [...pairs, { id: crypto.randomUUID(), left: '', right: '' }],
       },
     })
@@ -287,6 +294,7 @@ function MatchingPairsBuilder({
   const updatePair = (id: string, field: 'left' | 'right', value: string) => {
     onChange({
       options: {
+        ...options,
         pairs: pairs.map((p: any) =>
           p.id === id ? { ...p, [field]: value } : p
         ),
@@ -489,6 +497,7 @@ function OrderingSequenceBuilder({
     const newPosition = items.length
     onChange({
       options: {
+        ...options,
         items: [
           ...items,
           { id: crypto.randomUUID(), text: '', correctPosition: newPosition },
@@ -500,6 +509,7 @@ function OrderingSequenceBuilder({
   const updateItem = (id: string, text: string) => {
     onChange({
       options: {
+        ...options,
         items: items.map((item: any) =>
           item.id === id ? { ...item, text } : item
         ),
@@ -513,6 +523,7 @@ function OrderingSequenceBuilder({
       .map((item: any, index: number) => ({ ...item, correctPosition: index }))
     onChange({
       options: {
+        ...options,
         items: newItems,
       },
       options_es: pruneLocalizedEntries(optionsEs, 'items', newItems.map((item: { id: string }) => item.id)),
@@ -541,6 +552,7 @@ function OrderingSequenceBuilder({
 
     onChange({
       options: {
+        ...options,
         items: updatedItems,
       },
     })

@@ -1,0 +1,35 @@
+.stage{--pulley-width:120px;padding:16px;border:1px solid #e1d4b7;border-radius:22px;background:radial-gradient(ellipse at 0 0,#e8f2e9,transparent 65%),linear-gradient(135deg,#fff9e8,#f4ecfa);color:#283852;isolation:isolate}
+.header{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.header>div{flex:1;min-width:0}
+.header strong{font-size:1.1rem;color:#604387}
+.header p{font-size:.9rem;margin:4px 0 0;line-height:1.4}
+.friend{flex:0 0 46px}.friend>svg{width:46px!important;height:58px!important;animation:none!important}
+.wheel{width:var(--pulley-width);height:auto;aspect-ratio:120/126;flex-shrink:0;margin-left:auto;align-self:flex-end}.rotor{transition:transform .3s ease-out}
+.rack{position:relative;display:grid;gap:10px;padding:8px 12px 12px}
+/* The two strands share the exact x coordinates (19 and 101) of the SVG rope. */
+.ropeLoop{position:absolute;right:calc(var(--pulley-width)*19/120 - 3px);width:calc(var(--pulley-width)*82/120 + 6px);top:calc(-14px - var(--pulley-width)*8/120);bottom:-9px;pointer-events:none;z-index:0}
+.ropeLoop i{position:absolute;top:0;bottom:20px;width:6px;border:1px solid #946b3f;border-radius:3px;background:repeating-linear-gradient(35deg,#87623d 0 2px,#dfc390 2px 5px,#b68e57 5px 8px);box-shadow:1px 1px 2px #6e4f3033;transition:background-position .3s ease-out}
+.ropeLoop i:first-child{left:0;background-position:0 var(--rope-travel,0px)}
+.ropeLoop i:nth-child(2){right:0;background-position:0 var(--rope-return,0px)}
+.ropeLoop b{position:absolute;bottom:0;left:0;right:0;height:24px;border:6px solid #c3a16b;border-top:0;border-radius:0 0 28px 28px;box-shadow:inset 0 -1px 0 #795631,0 2px 2px #6e4f3022}
+
+.crate{background:#fff9ed!important;border-color:#d9b98b!important;box-shadow:0 4px 0 #cba67333;min-height:70px;position:relative;z-index:1}
+.crate:nth-of-type(2n){background:#f1edf9!important;border-color:#c2acd9!important;box-shadow:0 4px 0 #ae94c333}
+.crate:nth-of-type(3n){background:#edf6ef!important;border-color:#b5cfb8!important;box-shadow:0 4px 0 #8fb79d33}
+.controls{display:flex;gap:6px}.controls button{width:48px;height:46px;border:1px solid #e9b66f;background:#fff0d7;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#975019;box-shadow:0 2px 0 #dba65f}
+.controls small{font-size:10px;font-weight:700}.controls button:active:not(:disabled){transform:translateY(2px);box-shadow:none}.controls button:focus-visible{outline:3px solid #9673c4;outline-offset:2px}
+.status{padding-top:9px;font-size:.85rem;margin:10px 12px 0;color:#665476;min-height:1.3em}
+@media(max-width:540px){.stage{--pulley-width:120px;padding:10px}.header{gap:8px}.header>div{flex:1;min-width:0}
+.header strong{font-size:.95rem}.header p{font-size:.8rem}.friend{display:none}.rack{padding:6px 0}.crate{gap:6px!important;padding-right:7px!important;grid-template-columns:24px 25px 1fr auto!important}.controls{gap:3px}.controls button{width:40px;min-height:44px}}
+@media(prefers-reduced-motion:reduce){.rotor,.ropeLoop i{transition:none}.crate{transition:none!important}}
+
+.crate[data-result="correct"]{border-color:#3a9961!important;box-shadow:0 3px 0 #3a996133}
+.crate[data-result="wrong"]{border-color:#bf765c!important;box-shadow:0 3px 0 #bf765c33}
+
+:global(.dark) .stage{background:radial-gradient(ellipse at 0 0,#283f43,transparent 65%),linear-gradient(135deg,#30384c,#3c304b);border-color:#66617b;color:#f1edf8}
+:global(.dark) .header strong{color:#e2c7ff}
+:global(.dark) .crate{background:#3e3b44!important;border-color:#8a775d!important}
+:global(.dark) .crate:nth-of-type(2n){background:#40364f!important;border-color:#837294!important}
+:global(.dark) .crate:nth-of-type(3n){background:#2f4644!important;border-color:#648e84!important}
+:global(.dark) .controls button{background:#64482e;border-color:#b78b50;color:#fff0d2;box-shadow:0 2px 0 #362617}
+:global(.dark) .status{color:#d5c6e5}

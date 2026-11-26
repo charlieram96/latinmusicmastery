@@ -1,0 +1,94 @@
+'use client'
+
+import {useCallback,useEffect,useRef,useState,type PointerEvent} from 'react'
+import {createPortal} from 'react-dom'
+import {usePathname} from 'next/navigation'
+import {useTranslation} from '@/components/language-provider'
+import {lessonNote} from '@/lib/solfeo/notes'
+import styles from './reference-pitch.module.css'
+
+/** One reference for every course shell, including fullscreen lesson surfaces. */
+export function ReferencePitch(){
+ const pathname=usePathname(),{locale}=useTranslation(),es=locale==='es'
+ const visible=/^\/(dashboard|admin)\/(courses?|playsense)(\/|$)/.test(pathname??'')
+ const [position,setPosition]=useState({x:16,y:200}),[paused,setPaused]=useState(false),[dragging,setDragging]=useState(false)
+ const button=useRef<HTMLButtonElement|null>(null),placement=useRef<{x:number;y:number}|null>(null)
+ const bounds=useRef({left:8,top:8,right:800,bottom:600})
+ const gesture=useRef<{id:number;x:number;y:number;left:number;top:number;moved:boolean}|null>(null),suppressClick=useRef(false)
+ const place=useCallback((x:number,y:number)=>{
+  const b=bounds.current,point={x:Math.max(b.left,Math.min(b.right,x)),y:Math.max(b.top,Math.min(b.bottom,y))}
+  placement.current={x:(point.x-b.left)/Math.max(1,b.right-b.left),y:(point.y-b.top)/Math.max(1,b.bottom-b.top)}
+  setPosition(point)
+ },[])
+ function pointerDown(e:PointerEvent<HTMLButtonElement>){
+  if(e.button!==0)return
+  const r=e.currentTarget.getBoundingClientRect();suppressClick.current=false
+  gesture.current={id:e.pointerId,x:e.clientX,y:e.clientY,left:r.left,top:r.top,moved:false}
+  e.currentTarget.setPointerCapture(e.pointerId)
+ }
+ function pointerMove(e:PointerEvent<HTMLButtonElement>){
+  const g=gesture.current;if(!g||g.id!==e.pointerId)return
+  const dx=e.clientX-g.x,dy=e.clientY-g.y
+  if(!g.moved&&Math.hypot(dx,dy)<6)return
+  g.moved=true;suppressClick.current=true;setDragging(true);place(g.left+dx,g.top+dy)
+ }
+ function pointerEnd(e:PointerEvent<HTMLButtonElement>){
+  if(gesture.current?.id!==e.pointerId)return
+  suppressClick.current=gesture.current.moved||e.type==='pointercancel';gesture.current=null;setDragging(false)
+  if(e.currentTarget.hasPointerCapture(e.pointerId))e.currentTarget.releasePointerCapture(e.pointerId)
+ }
+ const [target,setTarget]=useState<Element|null>(null),[playing,setPlaying]=useState(false),[error,setError]=useState(false)
+ const context=useRef<AudioContext|null>(null),voice=useRef<OscillatorNode|null>(null),version=useRef(0)
+ const stop=useCallback(()=>{version.current++;const old=voice.current;voice.current=null;if(old){try{old.stop()}catch{}old.disconnect()}setPlaying(false)},[])
+ useEffect(()=>{const sync=()=>setTarget(document.fullscreenElement??document.body);sync();document.addEventListener('fullscreenchange',sync);return()=>document.removeEventListener('fullscreenchange',sync)},[])
+ useEffect(()=>{
+  let frame=0
+  const measure=()=>{
+   cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{
+    const scope=document.fullscreenElement??document
+    const header=scope.querySelector('[data-course-lesson-header]')??scope.querySelector('[data-lesson-stage]')??scope.querySelector('main')
+    const r=header?.getBoundingClientRect(),size=button.current?.getBoundingClientRect()
+    const edge=r?.width?r.left:0,right=r?.width?r.right:window.innerWidth
+    const footer=scope.querySelector('nav[aria-label="Secuencia del curso"],nav[aria-label="Course sequence"],.lx-bottom')?.getBoundingClientRect()
+    const top=header?.hasAttribute('data-course-lesson-header')&&r?.height?Math.max(8,r.bottom+8):8
+    const bottom=footer?.height&&footer.top>top?Math.min(window.innerHeight,footer.top):window.innerHeight
+    const b={left:Math.max(8,edge+8),top,right:Math.max(edge+8,Math.min(window.innerWidth,right)-8-(size?.width||44)),bottom:Math.max(top,bottom-8-(size?.height||60))}
+    bounds.current=b
+    const saved=placement.current
+    setPosition(saved?{x:b.left+saved.x*(b.right-b.left),y:b.top+saved.y*(b.bottom-b.top)}:{x:Math.max(b.left,Math.min(b.right,edge+12)),y:Math.max(b.top,Math.min(b.bottom,window.innerHeight*.48))})
+    setPaused(Array.from(scope.querySelectorAll('[data-first-garden][data-paused="true"]')).some(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<window.innerHeight&&r.bottom>0}))
+   })
+  }
+  measure();window.addEventListener('resize',measure);window.addEventListener('scroll',measure,true)
+  const observer=new MutationObserver(measure);observer.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['data-paused','data-navigation-collapsed']})
+  return()=>{cancelAnimationFrame(frame);window.removeEventListener('resize',measure);window.removeEventListener('scroll',measure,true);observer.disconnect()}
+ },[pathname,target])
+ useEffect(()=>{stop();setError(false)},[pathname,stop])
+ useEffect(()=>()=>{stop();void context.current?.close();context.current=null},[stop])
+ async function play(){
+  stop();setError(false);const request=version.current
+  try{
+   const ctx=context.current??new AudioContext();context.current=ctx;await ctx.resume();if(request!==version.current)return
+   const oscillator=ctx.createOscillator(),gain=ctx.createGain(),start=ctx.currentTime+.02,end=start+1.6
+   oscillator.type='triangle';oscillator.frequency.setValueAtTime(lessonNote('C4').frequency,start)
+   gain.gain.setValueAtTime(0,start);gain.gain.linearRampToValueAtTime(.12,start+.025);gain.gain.setValueAtTime(.12,end-.25);gain.gain.linearRampToValueAtTime(0,end)
+   oscillator.connect(gain);gain.connect(ctx.destination);voice.current=oscillator;setPlaying(true)
+   oscillator.onended=()=>{oscillator.disconnect();gain.disconnect();if(voice.current===oscillator){voice.current=null;setPlaying(false)}}
+   oscillator.start(start);oscillator.stop(end)
+  }catch{if(request===version.current){setError(true);setPlaying(false)}}
+ }
+ if(!visible||!target)return null
+ return createPortal(<div className={styles.reference} style={{left:position.x,top:position.y}} data-dragging={dragging} data-paused={paused} data-reference-pitch>
+  <button ref={button} type="button" className={styles.button} data-playing={playing} onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointerEnd} onPointerCancel={pointerEnd} onLostPointerCapture={pointerEnd} onDragStart={e=>e.preventDefault()} onClick={e=>{if(suppressClick.current&&e.detail!==0){suppressClick.current=false;return}void play()}} onKeyDown={e=>{const delta:Record<string,[number,number]>={ArrowLeft:[-16,0],ArrowRight:[16,0],ArrowUp:[0,-16],ArrowDown:[0,16]};if(delta[e.key]){e.preventDefault();place(position.x+delta[e.key][0],position.y+delta[e.key][1])}}} title={es?'Do4 · Clic para escuchar. Arrastra para mover; también puedes usar las flechas del teclado.':'C4 · Click to hear. Drag to move; arrow keys also move the star.'} aria-label={es?'Escuchar referencia de Do4, do central':'Hear reference pitch C4, middle C'}>
+   <svg viewBox="0 0 80 80" aria-hidden="true" className={styles.star}>
+    <defs><linearGradient id="reference-star-gold" x1="0" y1="0" x2=".7" y2="1"><stop stopColor="#fff9c5"/><stop offset=".3" stopColor="#ffe88a"/><stop offset=".58" stopColor="#f5b72b"/><stop offset="1" stopColor="#b96a0b"/></linearGradient></defs>
+    <path d="M40 5 50 27 75 30 57 48 62 73 40 61 18 73 23 48 5 30 30 27Z" fill="#99520b" transform="translate(0 3)"/>
+    <path d="M40 5 50 27 75 30 57 48 62 73 40 61 18 73 23 48 5 30 30 27Z" fill="url(#reference-star-gold)" stroke="#ffed9f" strokeWidth="1.5" strokeLinejoin="round"/>
+    <path d="M40 5 40 40 5 30 30 27Z" fill="#fffbd6" opacity=".5"/><path d="M40 40 62 73 40 61 18 73Z" fill="#b66a06" opacity=".2"/>
+    <path d="M34 45v-13l13-3v13m-13-4 13-3" fill="none" stroke="#75410a" strokeWidth="2.5" strokeLinecap="round"/><ellipse cx="30.5" cy="45" rx="4.5" ry="3" fill="#75410a"/><ellipse cx="43.5" cy="42" rx="4.5" ry="3" fill="#75410a"/>
+   </svg>
+   <span className={styles.label}>{es?'Do4':'C4'}</span>
+  </button>
+  <span role="status" className={error?styles.error:'sr-only'}>{error?(es?'No se pudo reproducir. Vuelve a tocar la estrella.':'Unable to play. Tap the star again.'):playing?(es?'Sonando Do4':'Playing C4'):''}</span>
+ </div>,target)
+}

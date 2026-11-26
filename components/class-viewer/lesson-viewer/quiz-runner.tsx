@@ -1,9 +1,10 @@
 'use client'
 
+import { useAchievementReturnState } from '@/hooks/use-achievement-return-state'
 import { KidsQuiz } from './quiz/kids-quiz'
 import { useLearningMode } from '@/components/learning-mode/store'
 import { MotionConfig } from 'framer-motion'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo } from 'react'
 import { useTranslation } from '@/components/language-provider'
 import { useLessonActivity } from './lesson-progress-context'
 import { useQuizEngine } from '@/hooks/use-quiz-engine'
@@ -35,7 +36,7 @@ export function QuizRunner({ classItemId, questions, kind = 'Quiz', settings, ne
   const kindLabel = t(kind === 'Exercise' ? 'dashboard.pages.modules.exercise' : 'dashboard.pages.modules.quiz')
   const ordered = useMemo(() => [...questions].sort((a, b) => a.order_index - b.order_index), [questions])
   const engine = useQuizEngine(ordered)
-  const [finished, setFinished] = useState(false)
+  const [finished, setFinished] = useAchievementReturnState(`quiz-finished:${classItemId}`, false)
   const completeQuestions = useLessonActivity('questions')
   const mode = kind === 'Quiz' && settings?.mode === 'sheet' ? 'sheet' : 'focus'
   const inLesson = !!useLessonFrame() && kind === 'Quiz'

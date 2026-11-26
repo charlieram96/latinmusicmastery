@@ -1,4 +1,5 @@
 'use client'
+import {configureMetronomeClick,METRONOME_CLICK} from '@/lib/audio/metronome-click'
 
 import {stopClicksAtFinalBars} from '@/lib/playsense-studio/final-bar-click-stops'
 import {anchoredClickGrid,type ClickAnchor} from '@/lib/playsense-studio/click-anchors'
@@ -12,6 +13,9 @@ interface UseMetronomeOptions {
   /** Click phase relative to the score clock; does not move notes or media. */
   offsetSeconds?: number
   clickStopSeconds?: number[]
+  /** Exclusive end of the audible reference, relative to score beat 1; clock keeps running. */
+  audibleUntilSeconds?: number
+  audibleFromSeconds?: number
   clickAnchors?: ClickAnchor[]
   bpm: number
   timeSignature: [number, number]
@@ -24,7 +28,7 @@ interface UseMetronomeOptions {
    */
   grid?: ExerciseGrid
   /** Count-in length in bars. Only meaningful with `grid`; defaults to 1. */
-  countInBars?: 1 | 2
+  countInBars?: 0 | 1 | 2
 }
 
 interface UseMetronomeResult {
@@ -38,8 +42,7 @@ interface UseMetronomeResult {
 
 /**
  * Precise metronome click scheduling using Web Audio API.
- * Uses OscillatorNode with high-frequency sine tones (4kHz+)
- * to be spectrally distinct from percussion (120-2000Hz band-pass).
+ * Uses the same approved timbre as lessons, quizzes and Studio.
  */
 export function useMetronome(options: UseMetronomeOptions): UseMetronomeResult {
   const { bpm, timeSignature, countInBeats = 4, silent: silentProp = true, grid, countInBars = 1 } = options
@@ -73,26 +76,10 @@ export function useMetronome(options: UseMetronomeOptions): UseMetronomeResult {
 
       clickNodes.current.add(osc)
       osc.onended = () => clickNodes.current.delete(osc)
-      osc.type = 'sine'
-      osc.frequency.value = isDownbeat ? 4400 : 3300
-
-      const peakGain = Math.max(0.0001, (isDownbeat ? 0.6 : 0.4) * volumeRef.current)
-      const duration = isDownbeat ? 0.03 : 0.02
-      const holdTime = duration * 0.7
-      const rampTime = duration * 0.3
-
-      // Start gain at 0 to prevent artifacts from default value (1.0)
-      gainNode.gain.value = 0
-
+      const duration = METRONOME_CLICK.duration
+      configureMetronomeClick(osc,gainNode,time,isDownbeat,.08*volumeRef.current)
       osc.connect(gainNode)
       gainNode.connect(audioContext.destination)
-
-      // Envelope: silent → attack → hold → ramp down
-      gainNode.gain.setValueAtTime(0, Math.max(0, time - 0.001))
-      gainNode.gain.setValueAtTime(peakGain, time)
-      gainNode.gain.setValueAtTime(peakGain, time + holdTime)
-      gainNode.gain.exponentialRampToValueAtTime(0.001, time + holdTime + rampTime)
-
       osc.start(time)
       osc.stop(time + duration + 0.01)
     },
@@ -181,7 +168,7 @@ export function useMetronome(options: UseMetronomeOptions): UseMetronomeResult {
 
           while (nextBeatTimeRef.current < audioCtxRef.current.currentTime + lookahead) {
             const idx = scheduledBeatsRef.current % beats.length
-            scheduleClick(audioCtxRef.current, nextBeatTimeRef.current, beats[idx].downbeat)
+            if ((nextBeatTimeRef.current-exerciseStart < (options.audibleUntilSeconds??Infinity)-1e-7 || nextBeatTimeRef.current-exerciseStart >= (options.audibleFromSeconds??Infinity)-1e-7)) scheduleClick(audioCtxRef.current, nextBeatTimeRef.current, beats[idx].downbeat)
 
             scheduledBeatsRef.current++
             const nextIdx = scheduledBeatsRef.current % beats.length
@@ -226,11 +213,11 @@ export function useMetronome(options: UseMetronomeOptions): UseMetronomeResult {
 
       // Uniform path (no grid): unchanged.
       const beatDuration = 60 / bpm
-      const exerciseStart = countInStart + (offsetSeconds == null ? countInBeats * beatDuration : -offsetSeconds)
+      const exerciseStart = countInStart + (offsetSeconds == null ? (countInBars===0?0:countInBeats) * beatDuration : -offsetSeconds)
       endTimeRef.current = exerciseStart + (options.durationSeconds ?? Infinity)
 
       // Schedule count-in clicks
-      for (let i = 0; i < (offsetSeconds == null ? countInBeats : 0); i++) {
+      for (let i = 0; i < (offsetSeconds == null && countInBars!==0 ? countInBeats : 0); i++) {
         const time = countInStart + i * beatDuration
         const isDownbeat = i % beatsPerMeasure === 0
         scheduleClick(audioContext, time, isDownbeat, true)
@@ -247,7 +234,7 @@ export function useMetronome(options: UseMetronomeOptions): UseMetronomeResult {
         while (nextBeatTimeRef.current < audioCtxRef.current.currentTime + lookahead) {
           const beatInMeasure = scheduledBeatsRef.current % beatsPerMeasure
           const isDownbeat = beatInMeasure === 0
-          scheduleClick(audioCtxRef.current, nextBeatTimeRef.current, isDownbeat)
+          if ((nextBeatTimeRef.current-exerciseStart < (options.audibleUntilSeconds??Infinity)-1e-7 || nextBeatTimeRef.current-exerciseStart >= (options.audibleFromSeconds??Infinity)-1e-7)) scheduleClick(audioCtxRef.current, nextBeatTimeRef.current, isDownbeat)
 
           scheduledBeatsRef.current++
           // Use multiplication from base time to avoid floating-point drift
@@ -274,7 +261,7 @@ export function useMetronome(options: UseMetronomeOptions): UseMetronomeResult {
 
       return exerciseStart
     },
-    [bpm, timeSignature, countInBeats, grid, countInBars, scheduleClick, options.offsetSeconds, options.durationSeconds, options.clickAnchors, options.clickStopSeconds]
+    [bpm, timeSignature, countInBeats, grid, countInBars, scheduleClick, options.offsetSeconds, options.durationSeconds, options.clickAnchors, options.clickStopSeconds, options.audibleUntilSeconds, options.audibleFromSeconds]
   )
 
   const stopMetronome = useCallback(() => {

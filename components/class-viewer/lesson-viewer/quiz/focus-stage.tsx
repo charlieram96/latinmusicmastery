@@ -1,4 +1,6 @@
 'use client'
+import { QuestionImage } from './question-image'
+import { useAchievementReturnState } from '@/hooks/use-achievement-return-state'
 
 import { ArrowLeft, ArrowRight, Check, Minus, Volume2, VolumeX, X } from 'lucide-react'
 import { useCallback, useEffect, useState } from 'react'
@@ -44,11 +46,11 @@ export function FocusStage({
 }) {
   const { t, locale } = useTranslation()
   const es = locale === 'es'
-  const [phase, setPhase] = useState<'answering' | 'choice' | 'review'>('answering')
+  const [phase, setPhase] = useAchievementReturnState<'answering' | 'choice' | 'review'>(`quiz-phase:${questions.map(q=>q.id).join(',')}`, 'answering')
   const reviewing = phase === 'review'
   const { bannerCorrect } = useAnswerLabels()
   const [prefs, setPrefs] = useQuizPrefs()
-  const [index, setIndex] = useState(0)
+  const [index, setIndex] = useAchievementReturnState(`quiz-index:${questions.map(q=>q.id).join(',')}`, 0)
   const [pop, setPop] = useState(false)
   const { state } = engine
   const q = questions[index]
@@ -71,9 +73,13 @@ export function FocusStage({
   }, [engine, q.id, isGraded, canCheck, state.streak, prefs.sound])
 
   const next = useCallback(() => {
-    if (isLast) { if (reviewBeforeResults) setPhase('choice'); else onFinish() }
+    if (isLast) {
+      const pending = questions.findIndex(question => !(question.id in state.graded))
+      if (pending !== -1) { setIndex(pending); return }
+      if (reviewBeforeResults) setPhase('choice'); else onFinish()
+    }
     else setIndex((i) => i + 1)
-  }, [isLast, onFinish, reviewBeforeResults])
+  }, [isLast, onFinish, reviewBeforeResults, questions, state.graded, setIndex, setPhase])
 
   // Keyboard: 1-9 / a-h pick a choice, T / F for true-false, Enter checks then continues, arrows move.
   useEffect(() => {
@@ -145,14 +151,16 @@ export function FocusStage({
     return (
       <div className={cn(styles.lessonFocus, wideInput && styles.lessonFocusWide)}>
         {reviewMap}
+        {!reviewing && <div className={styles.lessonMap}><QuestionMap questions={questions} graded={state.graded} current={index} onJump={setIndex} /></div>}
         <div data-quiz-question key={`q-${q.id}`} className={cn(styles.lessonQ, styles.rise)}>
           <div className="flex flex-wrap items-center gap-2.5">
             <span className="font-heading text-[11px] font-bold uppercase tracking-[0.14em] text-primary">
               {kindLabel} · {t('dashboard.classViewer.quiz.questionOf', { n: index + 1, total: questions.length })}
             </span>
-            <TypeChip type={q.question_type} />
+            <TypeChip type={q.question_type} drawing={Boolean((q.options as {presentation?:string})?.presentation?.includes('drawing'))} />
           </div>
           <h2 className={cn('font-heading font-extrabold tracking-[-0.02em]', styles.lessonQuestion)}>{q.question}</h2>
+                {q.image_url&&q.question_type!=='piece_placement'&&<QuestionImage src={q.image_url} alt={q.question} className="mx-auto my-4 max-h-44 w-auto max-w-full rounded-xl"/>}
           <div className="flex flex-wrap items-center gap-3">
             <div className="min-w-[180px] flex-1"><ProgressSegments questions={questions} graded={state.graded} current={index} /></div>
             <StreakChip count={state.streak} pop={pop} />
@@ -231,9 +239,10 @@ export function FocusStage({
             <div className="grid gap-2.5">
               <div className="flex flex-wrap items-center gap-2.5">
                 <span className="font-heading text-xs font-bold tabular-nums text-muted-foreground">{t('dashboard.classViewer.quiz.questionOf', { n: index + 1, total: questions.length })}</span>
-                <TypeChip type={q.question_type} />
+                <TypeChip type={q.question_type} drawing={Boolean((q.options as {presentation?:string})?.presentation?.includes('drawing'))} />
               </div>
               <h3 className={cn('font-heading font-extrabold leading-[1.25] tracking-[-0.015em]', styles.question)}>{q.question}</h3>
+                {q.image_url&&q.question_type!=='piece_placement'&&<QuestionImage src={q.image_url} alt={q.question} className="mx-auto my-4 max-h-44 w-auto max-w-full rounded-xl"/>}
             </div>
             <QuestionInput question={q} answer={answer} isGraded={isGraded} onChange={(v) => engine.setAnswer(q.id, v)} />
             {isGraded && <FeedbackBanner score={score} explanation={q.explanation} correctAnswer={bannerCorrect(q)} />}
@@ -269,9 +278,9 @@ export function FocusStage({
         </div>
       </div>
 
-      <aside className={styles.map}>
-        {!reviewBeforeResults && <QuestionMap questions={questions} graded={state.graded} current={index} onJump={setIndex} />}
-      </aside>
+      {!reviewing && <aside className={styles.map}>
+        <QuestionMap questions={questions} graded={state.graded} current={index} onJump={setIndex} />
+      </aside>}
     </div>
   )
 }

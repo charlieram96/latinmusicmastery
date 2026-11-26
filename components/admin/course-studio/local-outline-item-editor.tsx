@@ -1,5 +1,6 @@
 'use client'
 
+import {SolfeoPracticesEditor} from '../solfeo-practices-editor'
 import { QuizQuestionsEditor } from '../quiz-questions-editor'
 import { ProducedSolfeoLessonPreview } from '@/components/solfeo/produced-lesson-preview'
 import { FullSolfeoLessonPreview } from '@/components/solfeo/full-lesson-preview'
@@ -19,6 +20,7 @@ export function LocalOutlineItemEditor({ item, onPatched }: { item: ClassItem; o
   const { locale } = useTranslation()
   const { track } = useSaveStatus()
   const { queue } = useAutosave<Record<string, unknown>>({ save: patch => track(updateClassItem(item.id, patch)) })
+  if(/^local-solfeo-(?:m01-c0[1-6]|m02-c0[2346])-exercise$/.test(item.id))return <div className="p-5"><SolfeoPracticesEditor classItemId={item.id}/></div>
   return <div className="space-y-4 p-5">
     {['local-solfeo-m01-c01-exercise','local-solfeo-m01-c02-exercise'].includes(item.id) && <FullSolfeoLessonPreview lessonNumber={item.id.includes('c02')?2:1} exercise/>}
     {item.item_type === 'EXERCISE' && !['local-solfeo-m01-c01-exercise','local-solfeo-m01-c02-exercise'].includes(item.id) && <ProducedSolfeoLessonPreview classId={item.class_id} exercise/>}

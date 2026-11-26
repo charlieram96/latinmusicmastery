@@ -16,7 +16,7 @@ class AudioMock {
   resume = vi.fn(async () => {});
   close = vi.fn(async () => { this.state = 'closed'; });
   createOscillator() { return { frequency: { value: 0 }, connect: vi.fn(), disconnect: vi.fn(), start: vi.fn(), stop: vi.fn(), onended: null }; }
-  createGain() { return { gain: { setValueAtTime: vi.fn(), exponentialRampToValueAtTime: vi.fn() }, connect: vi.fn(), disconnect: vi.fn() }; }
+  createGain() { return { gain: { setValueAtTime: vi.fn(), linearRampToValueAtTime: vi.fn(), exponentialRampToValueAtTime: vi.fn() }, connect: vi.fn(), disconnect: vi.fn() }; }
   constructor() { audios.push(this); }
 }
 let root: Root, recorder: ReturnType<typeof useStudioMidiRecorder>, input: Input, access: Access;

@@ -24,7 +24,7 @@ vi.mock('@/components/dashboard/enter-course-mode-button', () => ({
   ),
 }))
 
-import { CourseDetailView } from '../course-detail-view'
+import { CourseDetailView, type CourseDetailViewProps } from '../course-detail-view'
 
 type Cls = { id: string; title: string; is_free: boolean; items: { id: string; item_type: string; video_duration_seconds: number | null }[]; totalItems: number; completedItems: number }
 const cls = (id: string, done: number, total = 2): Cls => ({
@@ -73,7 +73,7 @@ beforeEach(() => {
 })
 afterEach(() => { act(() => root.unmount()); host.remove() })
 
-const render = (over: Partial<typeof PROPS> = {}) => act(() => root.render(<CourseDetailView {...PROPS} {...over} />))
+const render = (over: Partial<CourseDetailViewProps> = {}) => act(() => root.render(<CourseDetailView {...PROPS} {...over} />))
 const moduleSection = (id: string) => host.querySelector(`section[aria-labelledby="module-${id}"]`) as HTMLElement
 const P = 'dashboard.pages.course'
 
@@ -180,6 +180,14 @@ describe('CourseDetailView (C3)', () => {
       expect(host.textContent).toContain(`${P}.reviewCourse`)
       expect(host.textContent).not.toContain(`${P}.syllabus.notStarted(`)
       expect(host.querySelector('[data-bar-title]')?.textContent).toBe(`${P}.syllabus.completed`)
+    })
+
+    it('uses authored course, module and class links for local courses on desktop and mobile', () => {
+      const sections = [{...SECTIONS[0], href:'/dashboard/course/solfeo-aplicado?module=m01', classes:[{...cls('a',0),href:'/dashboard/course/solfeo-aplicado?class=a'}]}]
+      render({ sections, nextClassId:'a', startHref:'/dashboard/course/solfeo-aplicado?module=m01' })
+      expect(host.querySelectorAll('[data-enter][data-href="/dashboard/course/solfeo-aplicado?module=m01"]').length).toBeGreaterThan(1)
+      expect(host.querySelector('a[href="/dashboard/course/solfeo-aplicado?class=a"]')).not.toBeNull()
+      expect(host.querySelector('a[href="/dashboard/course/solfeo-aplicado?module=m01"]')).not.toBeNull()
     })
 
     it('C2: the path current lesson is the syllabus current lesson, past an empty lesson', () => {

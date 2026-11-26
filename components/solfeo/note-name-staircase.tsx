@@ -1,0 +1,24 @@
+'use client'
+import type {CSSProperties} from 'react'
+import {Volume2} from 'lucide-react'
+import {useTranslation} from '@/components/language-provider'
+import {C_MAJOR_OCTAVE} from '@/lib/solfeo/notes'
+import {useNoteDemonstration,type DemonstrationSettings} from './use-note-demonstration'
+import {Button} from '@/components/ui/button'
+import s from './note-name-staircase.module.css'
+const names=['Do','Re','Mi','Fa','Sol','La','Si','Do']
+const colors=['#ffa3b0','#ffcf8f','#ffe887','#bce79c','#8cddd5','#a9cdf8','#c8b2ec','#ffa3b0']
+export function NoteNameStaircase({kids=false,settings}:{kids?:boolean;settings?:DemonstrationSettings&{volume?:number}}){
+ const {locale}=useTranslation(),es=locale==='es'
+ const demo=useNoteDemonstration({...settings,metronome:false,countInBars:0})
+ const sequence=[...C_MAJOR_OCTAVE,...C_MAJOR_OCTAVE.slice(0,-1).reverse()].map((note,index)=>({frequency:note.frequency,beats:1,index:index<8?index:14-index}))
+ return <div className={s.root} data-kids={kids}>
+  <p>{es?'Toca cada nota para escucharla. Sube de Do a Do y después regresa. El último Do repite el nombre, pero suena más agudo.':'Tap each note to hear it. Go up from Do to Do, then come back. The final Do repeats the name, but sounds higher.'}</p>
+  <div className={s.scroll} tabIndex={0} role="region" aria-label={es?'Escalera de nombres de notas':'Note-name staircase'}>
+   <div className={s.steps}>{names.map((name,i)=><button key={i} className={s.step} style={{'--rise':`${i*21}px`,'--color':colors[i]} as CSSProperties} aria-label={es?`Escuchar ${name}${i===7?', más agudo':''}`:`Play ${name}${i===7?', higher':''}`} aria-pressed={demo.active===i} onClick={()=>void demo.play([{frequency:C_MAJOR_OCTAVE[i].frequency,beats:1,index:i}],{preview:true})}>
+    {kids&&<span aria-hidden="true" className={s.face}>•‿•</span>}<strong>{name}</strong><Volume2 size={17} aria-hidden="true"/>
+   </button>)}</div>
+  </div>
+  <Button onClick={()=>demo.playing?demo.stop():void demo.play(sequence,{preview:true})}>{demo.playing?(es?'Detener':'Stop'):(es?'▶ Escuchar Do–Do y regreso':'▶ Play Do–Do and back')}</Button>
+ </div>
+}

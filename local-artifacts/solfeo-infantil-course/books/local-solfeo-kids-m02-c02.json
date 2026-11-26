@@ -9,376 +9,56 @@
       "blocks": [
         {
           "type": "p",
-          "text": "El <b>compás</b> organiza los pulsos en grupos. Una línea divisoria separa un compás del siguiente. La cifra inicial establece su capacidad mediante dos números superpuestos: numerador y denominador.",
+          "text": "En esta lección estudiaremos qué es el <b>compás</b>, cómo leer la <b>cifra de compás</b> y para qué sirven las <b>líneas divisorias</b>. Para leer e interpretar el ritmo, necesitamos organizar los sonidos y los silencios dentro de una referencia común. La <b>métrica musical</b> organiza los pulsos en grupos; cada grupo forma un compás. Esta organización nos ayuda a contar y a situar los sonidos y los silencios. En la partitura, las <b>líneas divisorias</b> son trazos verticales que separan un compás del siguiente. También llamamos <b>compás</b> al espacio del pentagrama comprendido entre dos líneas divisorias, donde se escriben las notas y los silencios correspondientes a ese grupo de pulsos.",
           "_sourcePage": "compas",
           "pdfPage": 25,
           "sourceBlock": 7
         },
         {
           "type": "p",
-          "text": "En <b>4/4</b>, el denominador 4 representa la negra y el numerador 4 indica una capacidad de cuatro negras. No exige cuatro ataques: pueden escribirse una redonda, dos blancas u otras combinaciones equivalentes.",
+          "text": "La <b>cifra de compás</b> se escribe con dos números superpuestos. El <b>numerador</b>, arriba, indica cuántas figuras del valor señalado completan un compás; el <b>denominador</b>, abajo, indica qué figura es. Para reconocerla, usamos la relación que ya estudiamos: <b>1 representa la redonda; 2, la blanca; y 4, la negra</b>. Por ejemplo, en <b>4/4</b>, el 4 de abajo representa la negra y el 4 de arriba indica que en un compás entran cuatro negras, o una combinación de notas y silencios de valor equivalente.",
           "_sourcePage": "compas",
           "pdfPage": 25,
           "sourceBlock": 8
         },
         {
-          "type": "diagram",
-          "kind": "score",
-          "height": 83,
-          "rows": [
-            {
-              "title": "Tres compases de igual capacidad",
-              "meter": "4/4",
-              "bars": [
-                [
-                  {
-                    "pitch": "C4",
-                    "dur": 1
-                  }
-                ],
-                [
-                  {
-                    "pitch": "D4",
-                    "dur": 2
-                  },
-                  {
-                    "pitch": "E4",
-                    "dur": 2
-                  }
-                ],
-                [
-                  {
-                    "pitch": "F4",
-                    "dur": 2
-                  },
-                  {
-                    "pitch": "G4",
-                    "dur": 4
-                  },
-                  {
-                    "pitch": "A4",
-                    "dur": 4
-                  }
-                ]
-              ],
-              "barStyles": {
-                "2": "final"
-              },
-              "space": 6.8,
-              "topOffset": 52
-            }
-          ],
-          "rowHeight": 110,
-          "_sourcePage": "compas",
-          "rowHeights": [
-            83
-          ],
-          "pdfPage": 25,
-          "sourceBlock": 9,
-          "vector": "dfc58ca2aad7035b"
-        },
+          "type": "time-signature-explanation"
+        }
+      ],
+      "layout": "full-width"
+    },
+    {
+      "id": "m02-c02-structure-0",
+      "title": "Líneas divisorias y doble barra final",
+      "layout": "full-width",
+      "blocks": [
         {
-          "type": "p",
-          "text": "Los denominadores representan fracciones de redonda: <b>1 = redonda, 2 = blanca, 4 = negra, 8 = corchea, 16 = semicorchea</b>. La suma de notas y silencios debe completar la capacidad indicada, salvo casos específicos como la anacrusa.",
-          "_sourcePage": "compas",
-          "pdfPage": 25,
-          "sourceBlock": 10
+          "type": "meter-barlines"
         }
       ]
     },
     {
-      "title": "Figuras, silencios y compás completo",
+      "id": "m02-c02-structure-1",
+      "title": "Leer otras cifras de compás",
+      "layout": "full-width",
       "blocks": [
         {
-          "type": "p",
-          "text": "Primero compara los valores de las figuras y sus silencios. Con la negra como unidad de tiempo: blanca = dos pulsos; blanca con puntillo = tres; redonda = cuatro. El puntillo añade la mitad del valor original, también a los silencios.",
-          "_sourcePage": "silencio-compas",
-          "pdfPage": 26,
-          "sourceBlock": 3
-        },
-        {
-          "type": "diagram",
-          "kind": "score",
-          "height": 240,
-          "rows": [
-            {
-              "title": "2/4 · blanca y silencio de blanca: dos pulsos",
-              "meter": "2/4",
-              "bars": [
-                [
-                  {
-                    "pitch": "G4",
-                    "dur": 2
-                  }
-                ],
-                [
-                  {
-                    "rest": true,
-                    "dur": 2
-                  }
-                ]
-              ],
-              "barStyles": {
-                "1": "final"
-              },
-              "space": 6.8,
-              "topOffset": 52
-            },
-            {
-              "title": "3/4 · blanca con puntillo y silencio equivalente: tres pulsos",
-              "meter": "3/4",
-              "bars": [
-                [
-                  {
-                    "pitch": "G4",
-                    "dur": 2,
-                    "dot": true
-                  }
-                ],
-                [
-                  {
-                    "rest": true,
-                    "dur": 2,
-                    "dot": true
-                  }
-                ]
-              ],
-              "barStyles": {
-                "1": "final"
-              },
-              "space": 6.8,
-              "topOffset": 52
-            },
-            {
-              "title": "4/4 · redonda y silencio de redonda: cuatro pulsos",
-              "meter": "4/4",
-              "bars": [
-                [
-                  {
-                    "pitch": "G4",
-                    "dur": 1
-                  }
-                ],
-                [
-                  {
-                    "rest": true,
-                    "dur": 1
-                  }
-                ]
-              ],
-              "barStyles": {
-                "1": "final"
-              },
-              "space": 6.8,
-              "topOffset": 52
-            }
-          ],
-          "rowHeight": 102,
-          "_sourcePage": "silencio-compas",
-          "rowHeights": [
-            80,
-            80,
-            80
-          ],
-          "pdfPage": 26,
-          "sourceBlock": 4,
-          "vector": "4055337f4a7b1c38"
-        },
-        {
-          "type": "p",
-          "text": "<b>Posición:</b> el silencio de blanca se apoya sobre la tercera línea. El de redonda cuelga de la cuarta. Su posición no se invierte según el compás.",
-          "_sourcePage": "silencio-compas",
-          "pdfPage": 26,
-          "sourceBlock": 5
-        },
-        {
-          "type": "p",
-          "text": "<b>Convención distinta:</b> cuando todo un compás queda en silencio, el signo de redonda centrado puede representar ese compás completo, también en 2/4 y 3/4, sin puntillo. En ese uso se cuenta lo que indica el compás. Los ejemplos de arriba muestran equivalencias de duración para aprender las figuras; no invalidan la convención del silencio de compás.",
-          "_sourcePage": "silencio-compas",
-          "pdfPage": 26,
-          "sourceBlock": 6
-        },
-        {
-          "type": "small",
-          "text": "Fuentes: <link href=\"https://www.musictheory.net/lessons/13\">musictheory.net · Rest Duration</link>; <link href=\"https://lilypond.org/doc/v2.23/Documentation/notation/writing-rests\">LilyPond · Full measure rests</link>.",
-          "_sourcePage": "silencio-compas",
-          "pdfPage": 26,
-          "sourceBlock": 7
+          "type": "meter-examples"
         }
       ]
     },
     {
-      "title": "Figuras y silencios: equivalencias de duración",
+      "id": "m02-c02-clarifying-note",
+      "title": "Elegir el compás y comprender el tempo",
+      "layout": "full-width",
       "blocks": [
         {
-          "type": "p",
-          "text": "En <b>4/4, con la negra como unidad de tiempo</b>, cada ejemplo ocupa cuatro pulsos. La columna izquierda representa sonidos; la derecha, silencios de la misma duración. Una redonda equivale a dos blancas, cuatro negras u ocho corcheas. La misma relación se cumple entre sus silencios.",
-          "_sourcePage": "figuras-silencios-equivalencias",
-          "pdfPage": 26,
-          "sourceBlock": 9
-        },
-        {
-          "type": "diagram",
-          "kind": "rest-comparison",
-          "height": 425,
-          "mode": "equivalence",
-          "_sourcePage": "figuras-silencios-equivalencias",
-          "pdfPage": 27,
-          "sourceBlock": 0,
-          "vector": "b3629bbc3bd84177"
-        },
-        {
-          "type": "p",
-          "text": "Lee cada fila manteniendo cuatro pulsos regulares. En la columna de figuras, produce los sonidos; en la de silencios, conserva el pulso sin producirlos. El silencio tiene duración: el conteo continúa.",
-          "_sourcePage": "figuras-silencios-equivalencias",
-          "pdfPage": 27,
-          "sourceBlock": 1
-        },
-        {
-          "type": "small",
-          "text": "Los ejemplos son rítmicos; la línea auxiliar sirve de referencia gráfica y no asigna una altura. En la última fila, cada pareja de corcheas ocupa un pulso.",
-          "_sourcePage": "figuras-silencios-equivalencias",
-          "pdfPage": 27,
-          "sourceBlock": 2
-        }
-      ]
-    },
-    {
-      "title": "Duración y conteo de figuras y silencios",
-      "blocks": [
-        {
-          "type": "p",
-          "text": "Tomando la <b>negra como un pulso</b>, una redonda dura cuatro pulsos; una blanca, dos; una negra, uno. Dos corcheas completan un pulso. Sus silencios tienen los mismos valores. Los ejemplos siguientes muestran valores aislados, no compases completos.",
-          "_sourcePage": "figuras-silencios-conteo",
-          "pdfPage": 27,
-          "sourceBlock": 4
-        },
-        {
-          "type": "diagram",
-          "kind": "rest-comparison",
-          "height": 425,
-          "mode": "count",
-          "_sourcePage": "figuras-silencios-conteo",
-          "pdfPage": 28,
-          "sourceBlock": 0,
-          "vector": "451945a86f62c197"
-        },
-        {
-          "type": "p",
-          "text": "Los números señalan los pulsos. En las corcheas, <b>1</b> señala el comienzo del pulso y <b>y</b>, su segunda mitad: «uno-y». Mantén el mismo intervalo entre pulsos, tanto al sonar como al guardar silencio.",
-          "_sourcePage": "figuras-silencios-conteo",
-          "pdfPage": 28,
-          "sourceBlock": 1
+          "type": "meter-clarifying-note"
         }
       ]
     }
   ],
-  "practice": [
-    {
-      "title": "2.2 · Cifra de compás y líneas divisorias",
-      "blocks": [
-        {
-          "type": "diagram",
-          "kind": "score",
-          "height": 83,
-          "rows": [
-            {
-              "title": "Tres compases de igual capacidad",
-              "meter": "4/4",
-              "bars": [
-                [
-                  {
-                    "pitch": "C4",
-                    "dur": 1
-                  }
-                ],
-                [
-                  {
-                    "pitch": "D4",
-                    "dur": 2
-                  },
-                  {
-                    "pitch": "E4",
-                    "dur": 2
-                  }
-                ],
-                [
-                  {
-                    "pitch": "F4",
-                    "dur": 2
-                  },
-                  {
-                    "pitch": "G4",
-                    "dur": 4
-                  },
-                  {
-                    "pitch": "A4",
-                    "dur": 4
-                  }
-                ]
-              ],
-              "barStyles": {
-                "2": "final"
-              },
-              "space": 6.8,
-              "topOffset": 52
-            }
-          ],
-          "rowHeight": 110,
-          "_sourcePage": "compas",
-          "rowHeights": [
-            83
-          ],
-          "pdfPage": 25,
-          "sourceBlock": 9,
-          "vector": "dfc58ca2aad7035b"
-        },
-        {
-          "type": "h",
-          "text": "Ejercicios",
-          "_sourcePage": "compas",
-          "pdfPage": 26,
-          "sourceBlock": 0
-        },
-        {
-          "type": "p",
-          "text": "1. Suma los valores de cada compás del ejemplo.<br/>2. Escribe tres combinaciones diferentes que completen 4/4.<br/>3. Explica por qué ocho corcheas caben en un compás de 4/4.",
-          "_sourcePage": "compas",
-          "pdfPage": 26,
-          "sourceBlock": 1
-        }
-      ]
-    },
-    {
-      "title": "Duración y conteo de figuras y silencios",
-      "blocks": [
-        {
-          "type": "diagram",
-          "kind": "rest-comparison",
-          "height": 425,
-          "mode": "count",
-          "_sourcePage": "figuras-silencios-conteo",
-          "pdfPage": 28,
-          "sourceBlock": 0,
-          "vector": "451945a86f62c197"
-        },
-        {
-          "type": "h",
-          "text": "Práctica",
-          "_sourcePage": "figuras-silencios-conteo",
-          "pdfPage": 28,
-          "sourceBlock": 2
-        },
-        {
-          "type": "p",
-          "text": "1. Sostén un sonido durante cuatro pulsos y guarda después un silencio de cuatro pulsos.<br/>2. Alterna dos pulsos de sonido y dos de silencio.<br/>3. Alterna una corchea de sonido y una de silencio dentro de un pulso. Repite cuatro veces sin interrumpir el conteo.",
-          "_sourcePage": "figuras-silencios-conteo",
-          "pdfPage": 28,
-          "sourceBlock": 3
-        }
-      ]
-    }
-  ],
+  "practice": [],
   "vectors": {
     "b3629bbc3bd84177": {
       "width": 595.28,
@@ -1065,5 +745,6 @@
       }
     }
   },
-  "nextHref": "/dashboard/course/solfeo-infantil-aplicado?class=local-solfeo-kids-m02-c03"
+  "nextHref": "/dashboard/course/solfeo-aplicado?class=local-solfeo-kids-m02-c03",
+  "displayNumber": 2
 }

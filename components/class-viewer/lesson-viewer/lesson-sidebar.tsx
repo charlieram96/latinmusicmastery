@@ -392,7 +392,7 @@ function LessonRow({
         data-current-location={state === 'active' ? 'lesson' : undefined}
         href={cls.href ?? `/dashboard/course/${courseId}/class/${cls.id}`}
         className={cn(
-          'flex h-12 min-w-0 flex-1 items-center gap-2 rounded-lg pr-2 transition-colors duration-150',
+          'flex min-h-12 min-w-0 flex-1 items-center gap-2 rounded-lg pr-2 transition-colors duration-150',
           state === 'active'
             ? 'bg-primary/[0.1]'
             : 'bg-foreground/[0.04] hover:bg-foreground/[0.07]',

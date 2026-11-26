@@ -67,7 +67,7 @@ export function gridBeats(g: ExerciseGrid): Array<{ seconds: number; downbeat: b
  * i.e. before `gridSecondsAtQN(g, 0)`), oldest first, ending closest to 0.
  * An empty grid (no measures, so no bar 1) has no count-in: [].
  */
-export function gridCountIn(g: ExerciseGrid, bars: 1 | 2, beatsPerBar: number): number[] {
+export function gridCountIn(g: ExerciseGrid, bars: 0 | 1 | 2, beatsPerBar: number): number[] {
   if (g.secPerQN.length === 0) return []
   const beatSec = g.beatQN[0] * g.secPerQN[0]
   const total = bars * beatsPerBar

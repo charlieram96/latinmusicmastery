@@ -102,6 +102,10 @@ function isAutoplayRefusal(err: unknown): boolean {
 const START_SEEK_SECONDS = 0.03
 
 interface ScoreExerciseGameProps {
+  /** Only the reference is audible; score and input keep sharing the full engine clock. */
+  referenceSeconds?: number
+  referenceReturnSeconds?: number
+  freshSetup?: boolean
   /** The exercise derived from the authored score (see lib/play-sense/score-to-exercise). */
   exercise: ExerciseDefinition
   /** The lesson's score — rendered as staff notation alongside the highway while playing. */
@@ -157,6 +161,9 @@ export function ScoreExerciseGame(props: ScoreExerciseGameProps) {
 
 function ScoreExerciseSession({
   exercise: authoredExercise,
+  referenceSeconds,
+  referenceReturnSeconds,
+  freshSetup=false,
   score,
   onWatchDemo,
   backingTracks,
@@ -194,7 +201,7 @@ function ScoreExerciseSession({
   const [arrangementHost, setArrangementHost] = useState<HTMLDivElement | null>(null)
   const [visibleScreens, setVisibleScreens] = useState({ video: true, score: true, highway: true })
   const [staffLayout, setStaffLayout] = useStaffLayoutPreference()
-  const workspace = useWorkspaceLayout(`play:${staffLayout}`, STUDENT_WORKSPACE, { layouts: STUDENT_LAYOUTS, allowSideOnNarrow: true })
+  const workspace = useWorkspaceLayout(`${referenceSeconds===undefined?'play':'play-reference'}:${staffLayout}`, referenceSeconds===undefined?STUDENT_WORKSPACE:{...STUDENT_WORKSPACE,layout:'stack',split:60,musicSplit:60}, { layouts: STUDENT_LAYOUTS, allowSideOnNarrow: true })
   // The same arrangement applies with or without a teacher video.
   const scoreWorkspace = useMemo(() => ({...workspace, layout: workspace.state.layout}), [workspace])
   // The student's mix over the backing tracks: every track plays, each at the
@@ -292,7 +299,7 @@ function ScoreExerciseSession({
   }
   const loopSeconds = useMemo(() => getLoopDuration(exercise), [exercise])
   const exerciseDurationSec = loopSeconds * exercise.loopCount
-  const countInBars = play?.countInBars ?? 1
+  const countInBars = referenceSeconds===undefined ? (play?.countInBars ?? 1) : 0
   // Where the play-along shows bar 1: the published bar 1, else the trim
   // in-point (exerciseVideo.startSeconds IS the trim in-point; 040 folded the
   // old crop into it).
@@ -327,8 +334,8 @@ function ScoreExerciseSession({
   const metronomeClickStopSeconds=useMemo(()=>score?finalBarClickStops(score,exerciseVideo?.timeMap?.waypoints??[]).map(t=>(t-(exerciseVideo?.timeMap?.waypoints.length?(bar1??0):0))/tempoRate):[],[score,exerciseVideo?.timeMap,bar1,tempoRate])
   const metronomeClickAnchors=useMemo(()=>readClickAnchors(exerciseVideo?.timeMap?.params)?.map(a=>({...a,seconds:(a.seconds-(bar1??0))/tempoRate})),[exerciseVideo?.timeMap?.params,bar1,tempoRate])
   const session = useExerciseSession(backingTracks
-    ? { backingTracks: placedTracks, backingMix: playbackMix, countInBars, playbackOnly: preview, defaultAudioMetronome: !preview, metronomeVolume: clickVolume, metronomeClickStopSeconds, metronomeClickAnchors, metronomeOffsetSeconds: exerciseVideo?.metronomeAnchorSeconds == null ? 0 : exerciseVideo.metronomeAnchorSeconds - (bar1 ?? 0), playbackRate: tempoRate }
-    : { countInBars, playbackOnly: preview, defaultAudioMetronome: !preview, metronomeVolume: clickVolume, metronomeClickStopSeconds, metronomeClickAnchors, metronomeOffsetSeconds: exerciseVideo?.metronomeAnchorSeconds == null ? 0 : exerciseVideo.metronomeAnchorSeconds - (bar1 ?? 0), playbackRate: tempoRate })
+    ? { backingTracks: placedTracks, backingMix: playbackMix, countInBars, playbackOnly: preview, defaultAudioMetronome: !preview, metronomeVolume: clickVolume, metronomeAudibleUntilSeconds: referenceSeconds===undefined?undefined:referenceSeconds/tempoRate, metronomeAudibleFromSeconds: referenceReturnSeconds===undefined?undefined:referenceReturnSeconds/tempoRate, metronomeClickStopSeconds, metronomeClickAnchors, metronomeOffsetSeconds: exerciseVideo?.metronomeAnchorSeconds == null ? 0 : exerciseVideo.metronomeAnchorSeconds - (bar1 ?? 0), playbackRate: tempoRate }
+    : { countInBars, playbackOnly: preview, defaultAudioMetronome: !preview, metronomeVolume: clickVolume, metronomeAudibleUntilSeconds: referenceSeconds===undefined?undefined:referenceSeconds/tempoRate, metronomeAudibleFromSeconds: referenceReturnSeconds===undefined?undefined:referenceReturnSeconds/tempoRate, metronomeClickStopSeconds, metronomeClickAnchors, metronomeOffsetSeconds: exerciseVideo?.metronomeAnchorSeconds == null ? 0 : exerciseVideo.metronomeAnchorSeconds - (bar1 ?? 0), playbackRate: tempoRate })
   const [readySeconds, setReadySeconds] = useState<number | null>(null)
   const pendingStart = useRef(false)
   const startSession = useRef(session.startExercise)
@@ -542,7 +549,7 @@ function ScoreExerciseSession({
   // ── Ready check: input, mic and timing on one screen before the first take ──
   const [readyConfirmed, setReadyConfirmed] = useState(false)
   const [hardwareTestOpen,setHardwareTestOpen] = useState(false)
-  const [calibrationAttempt, setCalibrationAttempt] = useState(0)
+  const [calibrationAttempt, setCalibrationAttempt] = useState(freshSetup?1:0)
   const recalibrate = () => {
     cancelReady()
     session.retry()

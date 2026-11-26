@@ -132,7 +132,8 @@ export function getCountInDuration(bpm: number, countInBeats: number = 4): numbe
  * before. The session and the play-along video both read it, so the video's
  * pre-roll lines up with the clicks.
  */
-export function getSessionCountInSeconds(exercise: ExerciseDefinition, countInBars: 1 | 2): number {
+export function getSessionCountInSeconds(exercise: ExerciseDefinition, countInBars: 0 | 1 | 2): number {
+  if (countInBars===0) return 0
   const beatsPerMeasure = exercise.timeSignature[0]
   // An empty grid has no count-in beats (0 s, never NaN).
   if (exercise.grid) return Math.max(0, -(gridCountIn(exercise.grid, countInBars, beatsPerMeasure)[0] ?? 0))

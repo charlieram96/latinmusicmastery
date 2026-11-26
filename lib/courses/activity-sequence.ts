@@ -18,7 +18,7 @@ export function activitySequence({ courseId, classId, classes, parts, activeInde
   } : undefined
   return {
     previous: activeIndex > 0 ? partDestination(activeIndex - 1) : classDestination(classes[index - 1]),
-    current: { title: [lesson?.title, labels[activeIndex], parts[activeIndex]?.title].filter(Boolean).join(' · ') },
+    current: { activity: labels[activeIndex], title: [lesson?.title, labels[activeIndex], parts[activeIndex]?.title].filter(Boolean).join(' · ') },
     next: activeIndex < parts.length - 1 ? partDestination(activeIndex + 1) : classDestination(classes[index + 1]),
   }
 }

@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { partLabels } from '@/lib/courses/lesson-parts'
 import { TimbalTheater } from '@/components/learning-mode/theater/timbal-theater'
 import { timbalScene } from '@/components/learning-mode/theater/timbal-scenes'
 import { useLearningMode } from '@/components/learning-mode/store'
@@ -54,7 +55,7 @@ export function ClassCanvas({
   onReorderItems,
 }: ClassCanvasProps) {
   const learningMode = useLearningMode()
-  const { locale } = useTranslation()
+  const { locale, t } = useTranslation()
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 8 } }))
 
   if (!cls || !section) {
@@ -95,6 +96,9 @@ export function ClassCanvas({
         {cls.items.find(item => item.item_type === 'VIDEO' && item.video_url)?.video_url ? <LessonVideoPlayer src={cls.items.find(item => item.item_type === 'VIDEO' && item.video_url)!.video_url!}/> : <div className="flex min-h-48 items-center justify-center p-8 text-center"><p>{locale === 'es' ? 'Escenario listo para el video de esta clase.' : 'The stage is ready for this class video.'}</p></div>}
       </TimbalTheater></div>}
       <ClassHeader cls={cls} moduleIndex={moduleIndex} classIndex={classIndex} />
+      {cls.items.length>0&&<nav aria-label={locale==='es'?'Elementos de la clase':'Class elements'} className="lmm-activity-tabs mt-5 grid w-full auto-cols-[minmax(100px,1fr)] grid-flow-col gap-1 overflow-x-auto border-b pb-2">
+        {cls.items.map((item,index)=><button key={item.id} type="button" onClick={()=>onSelectItem(item.id)} aria-current={activeItemId===item.id?'step':undefined} className={`min-w-0 rounded-lg px-3 py-3 text-center text-sm font-semibold focus-visible:outline-primary ${activeItemId===item.id?'bg-primary text-primary-foreground':'hover:bg-primary/10'}`}>{partLabels(cls.items,t)[index]}</button>)}
+      </nav>}
 
       <div className="mt-6 space-y-2">
         {cls.items.length === 0 ? (
@@ -150,7 +154,7 @@ interface ClassHeaderProps {
 
 /** Read-only header — title/description/free/delete are edited in the drawer. */
 function ClassHeader({ cls, moduleIndex, classIndex }: ClassHeaderProps) {
-  const { locale } = useTranslation()
+  const { locale, t } = useTranslation()
   return (
     <header className={styles.rise}>
       <div className="flex items-center gap-2">

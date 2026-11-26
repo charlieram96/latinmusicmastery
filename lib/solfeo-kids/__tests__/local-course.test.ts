@@ -10,7 +10,7 @@ describe('Independent local children’s course',()=>{
   vi.stubEnv('NODE_ENV','development');gate.host='localhost:3000'
   const kids=await readKidsOutline()
   expect(kids.sections).toHaveLength(12)
-  expect(kids.sections.flatMap(s=>s.classes)).toHaveLength(149)
+  expect(kids.sections.flatMap(s=>s.classes)).toHaveLength(148)
   for(const [i,s] of kids.sections.entries()){
    expect(s.classes.map(c=>c.items.map(x=>x.item_type))).toEqual(original.sections[i].classes.map(c=>c.items.map(x=>x.item_type)))
    for(const c of s.classes){expect(c.id).toMatch(/^local-solfeo-kids-/);for(const item of c.items)expect(item.class_id).toBe(c.id)}

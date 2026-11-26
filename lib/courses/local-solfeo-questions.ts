@@ -1,6 +1,6 @@
 import { publishedContentEnabled } from '@/lib/release/content'
 import { readReleaseDocument, writeReleaseDocument } from '@/lib/release/documents'
-import {moduleOneQuiz,moduleOneExam} from '@/lib/solfeo/module-one-assessment'
+import {moduleOneAdminQuestions} from '@/lib/solfeo/module-one-admin'
 /** Local exercise editing; shared quiz editor never contacts the remote database. */
 import { readFile, writeFile, rename } from 'node:fs/promises'
 import path from 'node:path'
@@ -16,7 +16,12 @@ export async function localQuestions(itemId:string):Promise<QuizQuestion[]>{
  if(!await usesLocalSolfeo(itemId))throw Error('Local exercise unavailable')
  localItem((await readLocalSolfeo()).sections,itemId)
  const store=await read();if(store[itemId])return store[itemId]
- const bookQuiz=itemId.match(/^local-solfeo-m01-c(0[1-8])-quiz$/);if(bookQuiz)return Number(bookQuiz[1])===8?moduleOneExam:moduleOneQuiz(Number(bookQuiz[1]))
+ const bookQuiz=itemId.match(/^local-solfeo-m01-c(0[1-8])-quiz$/)
+ if(bookQuiz){
+  const legacyFile=path.join(process.cwd(),'local-artifacts/solfeo-infantil-course/questions.json')
+  const legacy=JSON.parse(publishedContentEnabled()?await readReleaseDocument('local-artifacts/solfeo-infantil-course/questions.json'):await readFile(legacyFile,'utf8')) as Store
+  return moduleOneAdminQuestions(Number(bookQuiz[1]),legacy[itemId.replace('local-solfeo-','local-solfeo-kids-').replace(/-quiz$/,'-exercise')]??[])
+ }
  const match=itemId.match(/^(local-solfeo-m\d{2}-c\d{2})-exercise$/)
  if(!match)return []
  try{return JSON.parse((publishedContentEnabled()?await readReleaseDocument('local-artifacts/solfeo-course/production/ready/'+match[1]+'.json'):await readFile(path.join(root,'production/ready',match[1]+'.json'),'utf8'))).questions||[]}catch(e){if((e as NodeJS.ErrnoException).code==='ENOENT')return [];throw e}

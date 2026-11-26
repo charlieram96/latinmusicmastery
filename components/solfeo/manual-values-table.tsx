@@ -1,4 +1,5 @@
 'use client'
+import {RhythmValueSymbol} from './rhythm-value-symbol'
 import {useLearningMode} from '@/components/learning-mode/store'
 import {RhythmPicnic} from '@/components/solfeo-kids/rhythm-picnic'
 import type {ReactNode} from 'react'
@@ -27,12 +28,11 @@ export function ManualValuesTable({svg,settings,prose}:{svg:string;prose?:ReactN
  return <div className={prose?styles.layout:undefined}>
   {prose&&<div className={styles.prose}>{prose}{listen}</div>}
   <div className={styles.chart}>
-  <table aria-label={t("Figuras musicales y silencios: tabla completa")}><thead><tr>{['FIGURA','NOTA','SILENCIO','FRACCIÓN','NEGRA = 60'].map(label=><th key={label} scope="col">{t(label)}</th>)}</tr></thead><tbody>
+  <table aria-label={t("Figuras musicales y silencios: tabla completa")}><thead><tr>{['FIGURA','NOTA','SILENCIO','FRACCIÓN'].map(label=><th key={label} scope="col">{t(label)}</th>)}</tr></thead><tbody>
    {figures.map((name,i)=><tr key={name} className={demo.active===i||demo.active===i+9?styles.active:undefined} style={{animationDelay:`${i*45}ms`}}><th scope="row">{t(name)}</th>
-    {[false,true].map(rest=><td key={String(rest)}><button type="button" className={styles.symbol} aria-label={`${es?(rest?'Escuchar silencio de':'Escuchar'):(rest?'Listen to rest:':'Listen to')} ${t(name).toLowerCase()}`} onClick={()=>play(i,rest)}><svg viewBox={`${rest?300:210} ${30+i*45} ${rest?40:50} 68`} aria-hidden="true"><g dangerouslySetInnerHTML={{__html:rows[i]}}/></svg></button></td>)}
-    <td>{i===0?'1':`1/${2**i}`}</td><td>{4000/2**i} ms</td></tr>)}
+    {[false,true].map(rest=><td key={String(rest)}><button type="button" className={styles.symbol} aria-label={`${es?(rest?'Escuchar silencio de':'Escuchar'):(rest?'Listen to rest:':'Listen to')} ${t(name).toLowerCase()}`} onClick={()=>play(i,rest)}><RhythmValueSymbol row={rows[i]} index={i} rest={rest}/></button></td>)}
+    <td>{i===0?'1':`1/${2**i}`}</td></tr>)}
   </tbody></table>
-  <p className={styles.caption}>{t("Valores de referencia con negra = 60; no son duraciones fijas de las figuras.")}</p>
   {!prose&&listen}
  </div>
  </div>

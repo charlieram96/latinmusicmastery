@@ -1,3 +1,7 @@
+import {localQuestions} from '@/lib/courses/local-solfeo-questions'
+import {localActivities} from '@/lib/courses/local-solfeo-activities'
+import {localizeRow} from '@/lib/i18n/localize'
+import { mergePracticeQuestions } from '@/lib/solfeo/practice-policy'
 import { publishedContentEnabled } from '@/lib/release/content'
 import { readReleaseDocument } from '@/lib/release/documents'
 /** Independent file-backed course. No remote mutation or fallback is allowed. */
@@ -7,6 +11,7 @@ import path from 'node:path'
 import type { SectionWithClasses } from '@/components/admin/course-studio/types'
 import type { CourseBookLesson } from '@/components/solfeo/first-document-lesson'
 import type { QuizQuestion } from '@/types/modules'
+import moduleOneSource from '@/lib/solfeo/module-one-book.json'
 import { moduleOneTeachingLessons, moduleOneExam, moduleOneQuiz } from '@/lib/solfeo/module-one-assessment'
 import { moduleTwoQuiz, moduleTwoExam } from '@/lib/solfeo/module-two-assessment'
 import { courseQuestions } from '@/lib/solfeo/course-assessment'
@@ -34,16 +39,26 @@ export async function readKidsLesson(id:string,locale:string) {
  const moduleNumber=Number(id.match(/-m(\d+)/)![1]),number=Number(id.slice(-2))
  let book:CourseBookLesson
  if(moduleNumber===1){
-  const snapshot=await read<{vectors:CourseBookLesson['vectors'];lessons:typeof moduleOneTeachingLessons}>('module-one-book.json')
-  const lesson=snapshot.lessons[number-1]
-  // Keep the authored workshop placement and additional clef-writing page.
   const teaching=moduleOneTeachingLessons[number-1]
-  book={id,module:moduleNumber,number,title:classes[index].title_es||classes[index].title,pages:number===8?[]:number===3?[...lesson.pages,{title:'Así se escribe la clave de Sol',blocks:[{type:'treble-writing'}]}]:lesson.pages,practice:number===8?[]:number===5?teaching.practice:lesson.practice,vectors:snapshot.vectors,nextHref:'',exam:number===8}
- }else book=await read<CourseBookLesson>(`books/${id}.json`)
+  book={id,module:moduleNumber,number,title:teaching?.title??classes[index].title_es??classes[index].title,pages:teaching?.pages??[],practice:teaching?.practice??[],vectors:moduleOneSource.vectors as CourseBookLesson['vectors'],nextHref:'',exam:number===8}
+ }else {
+  // Both presentations consume the classic manual, including its audio timelines.
+  const file='local-artifacts/solfeo-course/book-audit/'+id.replace('local-solfeo-kids-','local-solfeo-')+'.json'
+  const source=JSON.parse(publishedContentEnabled()?await readReleaseDocument(file):await readFile(path.join(process.cwd(),file),'utf8')) as CourseBookLesson
+  book={...source,id}
+ }
  book.nextHref=classes[index+1]?`${KIDS_ROUTE}?class=${classes[index+1].id}`:'/dashboard/courses'
+ if(book.lessonOnly)return {book,quiz:[],exercise:[]}
+ if((moduleNumber===2&&(number===5||number===7))||(moduleNumber===3&&(number===1||number===2||number===3))){const canonical=id.replace('local-solfeo-kids-','local-solfeo-');const quiz=(await localQuestions(canonical+'-quiz')).map(q=>localizeRow({...q},locale==='es'?'es':'en',['question','explanation','options'])!);return {book,quiz,exercise:[]}}
+ if(moduleNumber===1||(moduleNumber===2&&(number===2||number===3||number===4||number===6))){
+  const canonical=id.replace('local-solfeo-kids-','local-solfeo-')
+  const quiz=(await localQuestions(canonical+'-quiz')).map(q=>localizeRow({...q},locale==='es'?'es':'en',['question','explanation','options'])!)
+  const activities=number===7?undefined:number===8?[]:await localActivities(canonical+'-exercise')
+  return {book,quiz,exercise:[],activities}
+ }
  const stored=await read<Record<string,QuizQuestion[]>>('questions.json')
- let quiz=stored[id+'-quiz']??(moduleNumber===1?(number===8?moduleOneExam:moduleOneQuiz(number)):moduleNumber===2?(book.exam?moduleTwoExam(locale):moduleTwoQuiz(number,locale)):courseQuestions(book,locale))
+ let quiz=(moduleNumber===1?(number===8?moduleOneExam:moduleOneQuiz(number)):moduleNumber===2?(book.exam?moduleTwoExam(locale):moduleTwoQuiz(number,locale)):courseQuestions(book,locale))
  quiz=bookQuestions(quiz,locale)
  const exercise=bookQuestions(stored[id+'-exercise']??[],locale)
- return {book,quiz:rekeyQuestions(quiz,id),exercise:rekeyQuestions(exercise,id,'exercise')}
+ return {book,quiz:rekeyQuestions((moduleNumber===2&&number===1?quiz:mergePracticeQuestions(quiz,exercise)),id),exercise:[]}
 }

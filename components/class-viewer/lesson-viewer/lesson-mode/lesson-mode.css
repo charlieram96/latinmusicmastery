@@ -335,7 +335,7 @@
 .lx-bottom { min-width:0; background:hsl(var(--background)); }
 .lx-course-sequence { padding:4px 12px 8px; }
 .lx-course-sequence nav { padding:6px; gap:8px; }
-.lx-course-sequence nav > * { padding:7px 10px; overflow-wrap:anywhere; }
+.lx-course-sequence nav > * { padding:7px 10px; }
 .lx-course-sequence nav svg { max-height:24px; }
 @media(max-width:767px) {
  .lx-course-sequence { padding:3px 4px 5px; }
@@ -420,3 +420,13 @@
 .lx-action-transport :is(.lx-msg,.lx-action-progress,.lx-action-prev) { display:none!important; }
 .lx-action-transport .lx-action-host { gap:6px; min-height:0; }
 .lx-action-transport :is(.lx-primary,[data-primary],[data-lesson-next]) { min-height:28px!important; height:auto!important; padding:4px 10px!important; font-size:11px!important; box-shadow:none; }
+
+/* All course activities share equally sized destinations, regardless of count. */
+.lx .lx-top { grid-template-columns:minmax(0,1fr) auto; }
+.lx .lx-title { grid-column:1; grid-row:1; }
+.lx .lx-right { grid-column:2; grid-row:1; }
+.lx .lx-parts { grid-column:1 / -1; grid-row:2; display:grid; grid-auto-flow:column; grid-auto-columns:minmax(110px,1fr); width:100%; }
+.lx .lx-part { width:100%; min-width:0; justify-content:center; text-align:center; }
+.lx .lx-part-heading { justify-content:center; }
+.lx .lx-stage { container-type:size; }
+.lx [data-lesson-content-frame] { min-height:calc(100cqh - 60px); }

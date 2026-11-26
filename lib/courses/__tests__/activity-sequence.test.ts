@@ -7,6 +7,7 @@ const sequence = (activeIndex:number,classId='a')=>activitySequence({courseId:'s
 it('shows quiz 2, current quiz 3 and quiz 4 independently of question/grade state',()=>{
  const result=sequence(3)
  expect(result.previous?.title).toBe('Quiz 2 · Topic 2')
+ expect(result.current.activity).toBe('Quiz 3')
  expect(result.current.title).toBe('Introduction · Quiz 3 · Topic 3')
  expect(result.next?.href).toContain('itemId=q4')
 })

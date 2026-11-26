@@ -4,13 +4,13 @@ import {gradeQuestionScore,type OrderItem,type Pair} from '@/lib/quiz/grading'
 import type {OrderingSequenceOptions,MatchingPairsOptions} from '@/types/modules'
 import fs from 'node:fs'
 describe('Module one chapter organisation',()=>{
- it('contains seven teaching sections, each with separate practice and two topic questions',()=>{
-  expect(moduleOneTeachingLessons).toHaveLength(7)
-  for(let i=1;i<=7;i++){expect(moduleOneTeachingLessons[i-1].practice.length).toBeGreaterThan(0);expect(moduleOneQuiz(i)).toHaveLength(2)}
+ it('contains six teaching sections, each with separate practice and topic questions, including visual rhythm matching',()=>{
+  expect(moduleOneTeachingLessons).toHaveLength(6)
+  for(let i=1;i<=6;i++){expect(moduleOneTeachingLessons[i-1].practice.length).toBeGreaterThan(0);expect(moduleOneQuiz(i)).toHaveLength(i===5?4:2)}
  })
- it('places a single ten-question exam last with no extra exercise or quiz items',()=>{
+ it('places a single fifteen-question exam last with no extra exercise or quiz items',()=>{
   const section=JSON.parse(fs.readFileSync('local-artifacts/solfeo-course/structure.json','utf8')).sections[0]
-  expect(section.classes).toHaveLength(8);expect(section.classes[7].items).toHaveLength(1);expect(section.classes[7].items[0].item_type).toBe('QUIZ');expect(moduleOneExam).toHaveLength(10)
+  expect(section.classes).toHaveLength(7);expect(section.classes[6].items).toHaveLength(1);expect(section.classes[6].items[0].item_type).toBe('QUIZ');expect(moduleOneExam).toHaveLength(15)
  })
  it('grades the complete correct exam and rejects wrong answers',()=>{
   for(const q of moduleOneExam){let answer:unknown=q.correct_answer

@@ -1,3 +1,4 @@
+import { localCourseSection } from '@/lib/courses/local-course-drafts'
 import { TIMBAL_WELCOME_MODULE, TIMBAL_BASIC_MODULE } from '@/lib/courses/local-module-presentation'
 import { usesLocalTimbalIntro } from '@/lib/courses/local-timbal-intro'
 import { notFound, redirect } from 'next/navigation'
@@ -79,7 +80,7 @@ export default async function ModuleOverviewPage({ params }: PageProps) {
     .eq('id', isLocalWelcome ? TIMBAL_BASIC_MODULE : moduleId)
     .single()
 
-  const section = sectionData as unknown as SectionRow | null
+  const section = (await localCourseSection(moduleId) ?? sectionData) as unknown as SectionRow | null
   const course = section?.course
   if (!section || !course) {
     notFound()

@@ -1,0 +1,346 @@
+{
+  "local-solfeo-m01-c01-exercise": [
+    {
+      "id": "m01-c1-practice-1",
+      "template": "note-names",
+      "title": "Meet each sound",
+      "title_es": "Conoce cada sonido",
+      "instruction": "Follow the model, practise at your own pace and repeat before continuing.",
+      "instruction_es": "Sigue el modelo, practica a tu ritmo y repite antes de continuar.",
+      "routine": 0,
+      "notes": [
+        "C4",
+        "E4",
+        "F4",
+        "A4",
+        "B4"
+      ]
+    },
+    {
+      "id": "m01-c1-practice-2",
+      "template": "note-names",
+      "title": "Sounds going up",
+      "title_es": "Sonidos que suben",
+      "instruction": "Follow the model, practise at your own pace and repeat before continuing.",
+      "instruction_es": "Sigue el modelo, practica a tu ritmo y repite antes de continuar.",
+      "routine": 1,
+      "notes": [
+        "C4",
+        "D4",
+        "E4",
+        "F4",
+        "G4"
+      ]
+    },
+    {
+      "id": "m01-c1-practice-3",
+      "template": "note-names",
+      "title": "Sounds going down",
+      "title_es": "Sonidos que bajan",
+      "instruction": "Follow the model, practise at your own pace and repeat before continuing.",
+      "instruction_es": "Sigue el modelo, practica a tu ritmo y repite antes de continuar.",
+      "routine": 2,
+      "notes": [
+        "C5",
+        "B4",
+        "A4",
+        "G4",
+        "F4"
+      ]
+    },
+    {
+      "id": "m01-c1-practice-4",
+      "template": "note-names",
+      "title": "A different journey",
+      "title_es": "Un recorrido diferente",
+      "instruction": "Follow the model, practise at your own pace and repeat before continuing.",
+      "instruction_es": "Sigue el modelo, practica a tu ritmo y repite antes de continuar.",
+      "routine": 3,
+      "notes": [
+        "G4",
+        "C4",
+        "A4",
+        "D4",
+        "C5"
+      ]
+    }
+  ],
+  "local-solfeo-m01-c02-exercise": [
+    {
+      "id": "m01-c2-practice-1",
+      "template": "staff",
+      "title": "Draw, mark and color the staff",
+      "title_es": "Dibuja, señala y colorea el pentagrama",
+      "instruction": "Follow the model, practise at your own pace and repeat before continuing.",
+      "instruction_es": "Sigue el modelo, practica a tu ritmo y repite antes de continuar.",
+      "routine": 0
+    }
+  ],
+  "local-solfeo-m01-c03-exercise": [
+    {
+      "id": "m01-c3-practice-1",
+      "template": "clef",
+      "title": "Trace the treble clef",
+      "title_es": "Traza la clave de Sol",
+      "instruction": "Follow the model, practise at your own pace and repeat before continuing.",
+      "instruction_es": "Sigue el modelo, practica a tu ritmo y repite antes de continuar.",
+      "routine": 0
+    },
+    {
+      "id": "m01-c3-practice-2",
+      "template": "clef",
+      "title": "Place reference notes",
+      "title_es": "Ubica las referencias",
+      "instruction": "Follow the model, practise at your own pace and repeat before continuing.",
+      "instruction_es": "Sigue el modelo, practica a tu ritmo y repite antes de continuar.",
+      "routine": 1
+    },
+    {
+      "id": "m01-c3-practice-3",
+      "template": "clef",
+      "title": "Read and write notes",
+      "title_es": "Lee y escribe las notas",
+      "instruction": "Follow the model, practise at your own pace and repeat before continuing.",
+      "instruction_es": "Sigue el modelo, practica a tu ritmo y repite antes de continuar.",
+      "routine": 2
+    }
+  ],
+  "local-solfeo-m01-c04-exercise": [
+    {
+      "id": "m01-c4-practice-1",
+      "template": "ledger",
+      "title": "Lower ledger lines",
+      "title_es": "Líneas adicionales inferiores",
+      "instruction": "Follow the model, practise at your own pace and repeat before continuing.",
+      "instruction_es": "Sigue el modelo, practica a tu ritmo y repite antes de continuar.",
+      "routine": 0
+    },
+    {
+      "id": "m01-c4-practice-2",
+      "template": "ledger",
+      "title": "Upper ledger lines",
+      "title_es": "Líneas adicionales superiores",
+      "instruction": "Follow the model, practise at your own pace and repeat before continuing.",
+      "instruction_es": "Sigue el modelo, practica a tu ritmo y repite antes de continuar.",
+      "routine": 1
+    },
+    {
+      "id": "m01-c4-practice-3",
+      "template": "ledger",
+      "title": "Notes and registers",
+      "title_es": "Notas y registros",
+      "instruction": "Follow the model, practise at your own pace and repeat before continuing.",
+      "instruction_es": "Sigue el modelo, practica a tu ritmo y repite antes de continuar.",
+      "routine": 2
+    }
+  ],
+  "local-solfeo-m01-c05-exercise": [
+    {
+      "id": "m01-c5-practice-1",
+      "template": "rhythm",
+      "title": "Whole and half notes",
+      "title_es": "Redonda y blanca",
+      "instruction": "Trace the whole and half notes with your mouse or finger. Then practise their rests and repeat each model slowly.",
+      "instruction_es": "Traza la redonda y la blanca con el mouse o el dedo. Después practica sus silencios y repite cada modelo con calma.",
+      "routine": 0
+    },
+    {
+      "id": "m01-c5-practice-2",
+      "template": "rhythm",
+      "title": "Quarter and eighth notes",
+      "title_es": "Negra y corchea",
+      "instruction": "Follow the model, practise at your own pace and repeat before continuing.",
+      "instruction_es": "Sigue el modelo, practica a tu ritmo y repite antes de continuar.",
+      "routine": 1
+    },
+    {
+      "id": "m01-c5-practice-3",
+      "template": "rhythm",
+      "title": "Sixteenth and thirty-second notes",
+      "title_es": "Semicorchea y fusa",
+      "instruction": "Follow the model, practise at your own pace and repeat before continuing.",
+      "instruction_es": "Sigue el modelo, practica a tu ritmo y repite antes de continuar.",
+      "routine": 2
+    },
+    {
+      "id": "m01-c5-practice-4",
+      "template": "rhythm",
+      "title": "Sixty-fourth note",
+      "title_es": "Semifusa",
+      "instruction": "Follow the model, practise at your own pace and repeat before continuing.",
+      "instruction_es": "Sigue el modelo, practica a tu ritmo y repite antes de continuar.",
+      "routine": 3
+    },
+    {
+      "id": "m01-c5-practice-5",
+      "template": "rhythm",
+      "title": "128th and 256th notes",
+      "title_es": "Garrapatea y semigarrapatea",
+      "instruction": "Follow the model, practise at your own pace and repeat before continuing.",
+      "instruction_es": "Sigue el modelo, practica a tu ritmo y repite antes de continuar.",
+      "routine": 4
+    }
+  ],
+  "local-solfeo-m01-c06-exercise": [
+    {
+      "id": "m01-c6-practice-1",
+      "template": "duration",
+      "title": "One whole and two halves",
+      "title_es": "Una redonda y dos blancas",
+      "instruction": "Follow the model, practise at your own pace and repeat before continuing.",
+      "instruction_es": "Sigue el modelo, practica a tu ritmo y repite antes de continuar.",
+      "routine": 0
+    },
+    {
+      "id": "m01-c6-practice-2",
+      "template": "duration",
+      "title": "One quarter and two eighths",
+      "title_es": "Una negra y dos corcheas",
+      "instruction": "Follow the model, practise at your own pace and repeat before continuing.",
+      "instruction_es": "Sigue el modelo, practica a tu ritmo y repite antes de continuar.",
+      "routine": 1
+    },
+    {
+      "id": "m01-c6-practice-3",
+      "template": "duration",
+      "title": "Writing: whole to sixteenth notes",
+      "title_es": "Escritura: redonda a semicorchea",
+      "instruction": "Follow the model, practise at your own pace and repeat before continuing.",
+      "instruction_es": "Sigue el modelo, practica a tu ritmo y repite antes de continuar.",
+      "routine": 2
+    },
+    {
+      "id": "m01-c6-practice-4",
+      "template": "duration",
+      "title": "Writing: thirty-second to 256th notes",
+      "title_es": "Escritura: fusa a semigarrapatea",
+      "instruction": "Follow the model, practise at your own pace and repeat before continuing.",
+      "instruction_es": "Sigue el modelo, practica a tu ritmo y repite antes de continuar.",
+      "routine": 3
+    }
+  ],
+  "local-solfeo-m02-c02-exercise": [
+    {
+      "id": "m02-c02-routine-1",
+      "template": "meter",
+      "routine": 0,
+      "title": "Build four measures in 2/4",
+      "title_es": "Construye cuatro compases de 2/4",
+      "meter": [
+        2,
+        4
+      ],
+      "measures": 4,
+      "meterMode": "compose",
+      "instruction": "Write the time signature, then choose and trace notes or rests to fill each measure. Try different equivalent combinations. Repeat without a grade.",
+      "instruction_es": "Escribe la cifra de compás; después elige y traza notas o silencios hasta completar cada compás. Practica distintas combinaciones equivalentes. Repite sin calificación."
+    },
+    {
+      "id": "m02-c02-routine-2",
+      "template": "meter",
+      "routine": 1,
+      "title": "Combine note values in 3/4",
+      "title_es": "Combina figuras en 3/4",
+      "meter": [
+        3,
+        4
+      ],
+      "measures": 4,
+      "meterMode": "compose",
+      "instruction": "Write the time signature, then choose and trace notes or rests to fill each measure. Try different equivalent combinations. Repeat without a grade.",
+      "instruction_es": "Escribe la cifra de compás; después elige y traza notas o silencios hasta completar cada compás. Practica distintas combinaciones equivalentes. Repite sin calificación."
+    },
+    {
+      "id": "m02-c02-routine-3",
+      "template": "meter",
+      "routine": 2,
+      "title": "Eight measures in 4/4",
+      "title_es": "Ocho compases de 4/4",
+      "meter": [
+        4,
+        4
+      ],
+      "measures": 8,
+      "meterMode": "compose",
+      "instruction": "Write the time signature, then choose and trace notes or rests to fill each measure. Try different equivalent combinations. Repeat without a grade.",
+      "instruction_es": "Escribe la cifra de compás; después elige y traza notas o silencios hasta completar cada compás. Practica distintas combinaciones equivalentes. Repite sin calificación."
+    },
+    {
+      "id": "m02-c02-routine-4",
+      "template": "meter",
+      "routine": 3,
+      "title": "The eighth-note reference: 4/8",
+      "title_es": "La corchea como referencia: 4/8",
+      "meter": [
+        4,
+        8
+      ],
+      "measures": 4,
+      "meterMode": "compose",
+      "instruction": "Write the time signature, then choose and trace notes or rests to fill each measure. Try different equivalent combinations. Repeat without a grade.",
+      "instruction_es": "Escribe la cifra de compás; después elige y traza notas o silencios hasta completar cada compás. Practica distintas combinaciones equivalentes. Repite sin calificación."
+    },
+    {
+      "id": "m02-c02-routine-5",
+      "template": "meter",
+      "routine": 4,
+      "title": "The whole-note reference: 4/1",
+      "title_es": "La redonda como referencia: 4/1",
+      "meter": [
+        4,
+        1
+      ],
+      "measures": 4,
+      "meterMode": "compose",
+      "instruction": "Write the time signature, then choose and trace notes or rests to fill each measure. Try different equivalent combinations. Repeat without a grade.",
+      "instruction_es": "Escribe la cifra de compás; después elige y traza notas o silencios hasta completar cada compás. Practica distintas combinaciones equivalentes. Repite sin calificación."
+    },
+    {
+      "id": "m02-c02-routine-6",
+      "template": "meter",
+      "routine": 5,
+      "title": "Trace five measures and their ending",
+      "title_es": "Traza cinco compases y su cierre",
+      "meter": [
+        4,
+        4
+      ],
+      "measures": 5,
+      "meterMode": "barlines",
+      "instruction": "Trace the dividing lines from top to bottom. Close only the last measure with a thin line followed by a thick one. Repeat the routine.",
+      "instruction_es": "Traza las líneas divisorias de arriba abajo. Cierra solo el último compás con una línea fina seguida de una gruesa. Repite la rutina."
+    },
+    {
+      "id": "m02-c02-routine-7",
+      "template": "meter",
+      "routine": 6,
+      "title": "Eight measures on two staves",
+      "title_es": "Ocho compases en dos pentagramas",
+      "meter": [
+        4,
+        4
+      ],
+      "measures": 8,
+      "meterMode": "barlines",
+      "instruction": "Trace the dividing lines from top to bottom. Close only the last measure with a thin line followed by a thick one. Repeat the routine.",
+      "instruction_es": "Traza las líneas divisorias de arriba abajo. Cierra solo el último compás con una línea fina seguida de una gruesa. Repite la rutina."
+    }
+  ],
+  "local-solfeo-m02-c06-exercise": [
+    {
+      "id": "m02-c06-routine-conduct",
+      "template": "meter",
+      "routine": 7,
+      "title": "Conduct and trace the meters",
+      "title_es": "Marca y traza los compases",
+      "meter": [
+        2,
+        4
+      ],
+      "measures": 4,
+      "meterMode": "conduct",
+      "instruction": "Follow the arrows from your own right-hand perspective. Trace each gesture in order and repeat with the click. Practise 2/4, 3/4, 4/4 and 6/8 in two.",
+      "instruction_es": "Sigue las flechas desde la perspectiva de tu propia mano derecha. Traza cada gesto en orden y repite con el clic. Practica 2/4, 3/4, 4/4 y 6/8 en dos."
+    }
+  ]
+}

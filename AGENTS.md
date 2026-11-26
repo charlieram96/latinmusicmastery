@@ -104,3 +104,76 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Idioma del video: seleccionar por defecto la pista de audio disponible que coincida con el idioma de la aplicación, también al cambiarlo durante la lección. Conservar el video original como reloj maestro para partituras, capas, búsqueda y velocidad. Si falta o falla el doblaje, mantener el original; no usar una muestra parcial como pista de una lección completa.
 
 - Doblajes de lecciones musicales: sustituir únicamente la voz y conservar el acompañamiento original a su nivel, sin normalización ni compresión global. Usar el audio original directamente en demostraciones sin voz; verificar sincronía, picos y comparación de muestras. Cuando se superponen voz e instrumento, documentar las limitaciones de separación y no afirmar identidad perfecta.
+
+## Course frame proportions (all instruments, classic and kids)
+- Distribute lesson/activity tabs in equal-width columns across their own full-width row, regardless of the number of activities. Apply the same structure in the general course editor, previews and student views.
+- Keep Previous / Current / Next course navigation in a persistent bottom row outside the scrolling lesson content. Size the frame to the available viewport so the entire navigation remains visible; comments belong after the initial lesson frame and are reached by scrolling. Preserve media proportions and access to long lesson content, mobile controls and language settings.
+- Activity tabs use a light shared strip: chevron separators, brand-colored active text and an underline; no filled active rectangle. Keep the same treatment in authoring, student and children's views.
+- Keep the bottom course navigation compact: show destination titles with chevrons, without visible “Previous”, “Next” or “You are here” labels. Its center shows only the active activity label (Lesson, Exercise N, Quiz, Jam), synchronized with the top tabs in both directions. Preserve descriptive accessible labels and class-boundary navigation.
+
+## Referencia de notación musical guardada
+- SMuFL (Standard Music Font Layout), referencia solicitada por el usuario para futuros trabajos de notación: https://smufl.formats.music/latest/
+- Tabla de cabezas de notas: https://smufl.formats.music/latest/tables/noteheads.html
+- Consultar esta referencia al revisar las formas de los símbolos musicales. Distinguir `noteheadWhole` (redonda), `noteheadHalf` (blanca) y `noteheadBlack` (cabeza rellena); no aplicar la misma inclinación a todas las figuras. SMuFL normaliza nombres y ubicaciones de glifos; no sustituye un tratado completo de escritura musical.
+
+## Solfeo: rutinas y evaluación (2026-11-11)
+- En Solfeo Aplicado, tanto clásico como infantil, los ejercicios son rutinas de seguimiento, trazado, lectura, escucha e interpretación. Las preguntas y respuestas evaluadas pertenecen al Quiz, no a un cuestionario adicional dentro de Ejercicio. Esta preferencia específica prevalece sobre la regla genérica de ejercicios basados en preguntas.
+- Mantener esta separación en las 149 clases y en autor/alumno. Usar la política compartida de `lib/solfeo/practice-policy.ts`; conservar preguntas, traducciones y medios al trasladarlos al Quiz.
+
+## Escritura digital en Solfeo
+- Registro de lectura en clave de sol: conservar el registro actual de las escalas, con límite grave La3/La♭3. Los arpegios tienen registro independiente: pueden bajar hasta Sol3/Sol♭3; preferir modelos que no superen Do6 (segunda línea adicional superior). Trasponer el modelo completo, nunca notas aisladas. Si una progresión completa no cabe entre ambos límites, conservarla completa y bajarla por octavas para respetar el límite superior, aunque empiece por debajo de Sol3 (preferencia confirmada del usuario). Aplicar conjuntamente a lecciones, ejercicios, quizzes y exámenes, con piano y audio en el mismo registro, en autor/alumno y ambos mundos. Reservar espacio propio para alteraciones y becuadros, dentro de su compás.
+- Toda actividad que pida dibujar o escribir notación debe ofrecer una superficie interactiva con mouse y dedo, también en infantil y autoría. Reutilizar los trazos centrales: un óvalo, una línea de plica y una curva por corchete; nunca exigir repasar contornos interiores/exteriores ni usar papel.
+
+- Reafirmación del usuario (2026-11-13): en todas las clases de Solfeo, Ejercicio contiene solo rutinas de práctica; toda pregunta, suma con respuesta evaluada o emparejamiento va a Quiz. Al trasladar preguntas, evitar duplicados y sustituir las actividades retiradas por rutinas digitales.
+
+## Solfeo: reconocimiento auditivo con metrónomo
+- Todas las preguntas auditivas y de reconocimiento ofrecen clic de metrónomo activado por defecto, con opción de desactivarlo. Compartir el reproductor entre clásico, infantil y vistas previas. Usar el BPM y los tiempos de pulso propios del audio; respetar pausas, reproducción, búsqueda y fin del clip. En reconocimiento de alturas usar sonido digital, sin voces que revelen el nombre de la nota.
+
+- Todo audio de práctica o reconocimiento debe comenzar con cuenta previa audible y visible, antes del contenido musical, a su mismo tempo. Para nuevos reproductores usar cuatro tiempos; conservar las cuentas previas métricas existentes sin duplicarlas. Cancelar la preparación al detener, cambiar de actividad o desmontar el reproductor.
+
+## Solfeo: sonido digital únicamente (2026-11-20)
+- Todas las notas de lecciones, ejercicios y reconocimientos usan sonido digital. Mantener «Voz humana» visible, desmarcada y deshabilitada como recordatorio, sin conectar grabaciones antiguas ni la voz de Katy. No reactivar voces hasta recibir nuevas grabaciones y autorización expresa del usuario. Esta regla no retira la narración de instrucciones.
+
+- Solfeo inicial (2.5): las rutinas melódicas alternan redondas, blancas, negras, corcheas y silencios, sin puntillos ni saltos mayores de tercera en esta etapa, y cierran en do. Reutilizar en quizzes el modelo de comparación entre partitura y audio digital con una sola discrepancia identificable por compás, metrónomo y cuatro tiempos de preparación; nunca revelar la discrepancia antes de responder.
+
+- En todas las lecciones paginadas de Solfeo, el indicador «Página X / Y» abre el menú compartido de salto directo con números y títulos. Mantener Anterior/Siguiente, portada/cierre y páginas introductorias en el mismo orden en clásico, infantil, alumno y autor; usar títulos traducidos y acceso por teclado/táctil.
+
+## Solfeo: marcación visual sincronizada (2026-11-20)
+- En toda demostración que muestre trazos de marcación o indique la unidad de tiempo, resaltar el indicador de cada tiempo con su clic, incluso durante notas sostenidas y silencios. Compartir este comportamiento en lecciones, ejercicios y demostraciones de evaluación, clásico/infantil y alumno/autor; no revelar respuestas de evaluaciones antes de comprobarlas.
+- Reutilizar ConductingBeatGuide y el índice de pulso del reproductor. El resaltado sigue el reloj del audio, no los cambios de nota: una blanca con puntillo en 3/4 mantiene el sonido mientras se resaltan ↓, → y ↑. En 6/8 distinguir los dos tiempos principales y sus tres subdivisiones. Sin resaltado musical durante la cuenta previa; limpiar al detener, terminar o cambiar de ejemplo.
+- Si se muestra la mano del director, recorrer las flechas y llegar al punto numerado con el clic usando el mismo reloj del audio (conductingPosition/getElapsed); nunca animarla a un lado con un temporizador independiente. Respetar ocultación y movimiento reducido.
+
+## Solfeo: manual interactivo y notación nocturna
+- Presentar las rutinas de Solfeo como manual interactivo: instrucciones y pentagramas debajo, con escucha y controles de audio sencillos. No usar paneles de video ni selector de distribución Video/Partitura o acceso PlaySense en estas rutinas. Compartir el formato entre clásico/infantil y autor/alumno.
+- En modo nocturno, toda notación musical (notas, silencios, claves, cifras, barras y líneas del pentagrama) debe ser blanca. Usar los tokens compartidos de notación y `notationInk` para SVG importados; nunca conservar tintas negras fijas. Mantener los colores pedagógicos de reproducción, selección y evaluación. Verificar este contraste en lecciones, ejercicios, quizzes y vistas previas.
+
+- Tamaño de pentagramas de Solfeo: usar `staffDisplayWidth` y un mínimo compartido de 12 px entre líneas en ejemplos y rutinas; evitar wrappers estrechos que miniaturicen las figuras. En móvil permitir desplazamiento horizontal. Reservar la cabecera fija para `[data-course-lesson-header]`, nunca aplicar `position: sticky` a todos los `header` del curso.
+
+- Bloques de trazado: reutilizar `trace-layout.module.css` para centrar tarjetas individuales y filas incompletas, igualar el ancho del aviso y el tablero, separar selectores/indicaciones/tablero y centrar sus controles. Mantener etiquetas junto a los controles y permitir apilado en móvil. No reservar una columna vacía a la derecha de un único trazo.
+
+- Los títulos del menú de clases mantienen una tipografía uniforme y legible (14 px); los nombres largos ocupan más líneas y aumentan la altura de la fila. No reducir automáticamente la letra para encajarlos en una altura fija. Aplicar en alumno y autor, clásico e infantil.
+
+- En las rutinas de Solfeo, al intentar Terminar o Continuar con tareas pendientes, mostrar el aviso compartido de completar toda la rutina; en infantil lo acompaña la arañita. No avanzar ni perder los trazos. En marcación indicar los modelos pendientes de 2/4, 3/4, 4/4 y 6/8.
+
+- Mantener la estrella dorada Do4/C4 de referencia digital visible en todos los cursos, lecciones y actividades, alumno/autor y clásico/infantil, día/noche y pantalla completa. Usar el componente global ReferencePitch y la nota C4 de lib/solfeo/notes.ts; no duplicar controles por actividad ni usar voz humana.
+
+- Los pentagramas de preguntas y quizzes comparten `QuestionImage` en infantil, clásico, autor y alumno. El tamaño estándar nunca debe ocultar la barra final fuera del marco en escritorio: ajustar el ancho al espacio disponible; en móvil conservar un mínimo legible con desplazamiento horizontal accesible. Comprobar el extremo derecho, no solo la presencia de la barra en el SVG.
+- Cierres de Solfeo: las partituras SVG del manual y de los quizzes usan `withFinalBarlines` (`lib/solfeo/final-barline.ts`) para completar los cierres ausentes. Conservar barras dobles/finales y repeticiones ya escritas; verificar también que el cierre quede dentro del marco visible.
+- Las líneas adicionales se centran en la cabeza real de la figura, no en el anclaje genérico de una negra. Para las redondas importadas, conservar `centerWholeNoteLedgers` en la notación compartida del manual y los quizzes; verificar el centrado geométrico y mantener los símbolos musicales originales.
+
+- Solfeo, enunciados auditivos: indicar siempre la cifra de compás y la referencia de tiempos por compás cuando se pregunte por notas, pausas o compases de un ejemplo. Identificar el compás concreto que debe escucharse. Para escritura de alturas y figuras, reutilizar el pentagrama interactivo `StaffNoteInput`; no mostrar la nota-respuesta en el ejemplo incompleto ni exigir nombres con teclado cuando se evalúa escritura musical.
+
+- Solfeo, regla general de espaciado: clave → armadura (si existe) → cifra de compás, compactadas a la izquierda. Sin armadura, la cifra sigue inmediatamente a la clave; nunca reservar un espacio vacío de armadura. Calcular su posición según la anchura real de la armadura en lecciones, ejercicios y quizzes, en ambos mundos y vistas.
+
+## Solfeo: regla de contraste día/noche
+- Todas las superficies de notación usan los tokens compartidos `--notation-paper`, `--notation-ink`, `--notation-border`, `--notation-guide` y `--notation-accent` de `app/globals.css`. Reutilizar `components/solfeo/notation-surface.module.css` para paneles de partituras, líneas y trazos; también en alumno, autor y mundo infantil.
+- Noche: fondo oscuro y pentagramas, notas y nombres claros. Día: fondo claro y notación oscura. No fijar papel blanco ni tinta negra en paneles de notación o etiquetas SVG; usar `currentColor`. Conservar el naranja de reproducción y las guías pedagógicas. Las teclas de piano, documentos históricos y tarjetas beige/caramelo conservan sus colores propios.
+
+## Solfeo: controles visibles de escucha
+- Resaltar los controles de escucha, pestañas y desplegables con un borde anaranjado visible también en reposo, en día/noche y autor/alumno. Mantener foco visible y áreas táctiles cómodas. En los ejemplos de intervalos, cada modalidad (melódica ascendente, descendente y armónica) lleva su propio piano inmediatamente encima de su pentagrama; compactar espacios sin sacrificar legibilidad móvil.
+
+- En los pianos de ejemplos de intervalos, el corchete inferior abarca el intervalo completo, de centro a centro de las teclas extremas, y muestra su distancia total en T y ST (por ejemplo T + ST, 2 T, 2 T + ST). Los arcos superiores muestran los semitonos individuales. No fragmentar el corchete total en tonos sueltos; conservar las guías por pasos de las lecciones de escalas.
+
+## Modelos continuos de escalas (2026-11-25)
+- Presentar ascenso y descenso en dos pentagramas próximos de un solo ejemplo, con una redonda centrada por compás de 4/4. Conservar las alteraciones dentro de su compás y alinear los indicadores a las notas. Separar todos los corchetes y arcos entre sí.
+- Usar barra simple al final del ascenso y barra final solo al terminar el descenso; una única reproducción con cuenta previa recorre ambas direcciones. Después de ambos pentagramas, un solo piano desplegable de al menos dos octavas y el control de escucha al final. Mantener piano y pentagrama sincronizados.

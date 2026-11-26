@@ -1,0 +1,77 @@
+{
+  "source": "Cascara_Son_Acentos.mxl",
+  "timeSignature": [
+    4,
+    4
+  ],
+  "bars": [
+    [
+      {
+        "low": false,
+        "accent": true
+      },
+      {
+        "low": true,
+        "accent": false
+      },
+      {
+        "low": false,
+        "accent": true
+      },
+      {
+        "low": true,
+        "accent": false
+      },
+      {
+        "low": false,
+        "accent": false
+      },
+      {
+        "low": false,
+        "accent": true
+      },
+      {
+        "low": true,
+        "accent": false
+      },
+      {
+        "low": false,
+        "accent": false
+      }
+    ],
+    [
+      {
+        "low": false,
+        "accent": true
+      },
+      {
+        "low": true,
+        "accent": false
+      },
+      {
+        "low": false,
+        "accent": false
+      },
+      {
+        "low": false,
+        "accent": true
+      },
+      {
+        "low": true,
+        "accent": false
+      },
+      {
+        "low": false,
+        "accent": true
+      },
+      {
+        "low": true,
+        "accent": false
+      },
+      {
+        "low": false,
+        "accent": false
+      }
+    ]
+  ]
+}

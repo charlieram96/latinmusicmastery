@@ -5,6 +5,7 @@ import { useTranslation } from '@/components/language-provider'
 import { cn } from '@/lib/utils'
 import { gradeQuestion } from '@/lib/quiz/grading'
 import { AudioPrompt } from './audio-prompt'
+import { quizClickSettings } from '@/lib/quiz/audio-metronome'
 import { Burst } from './burst'
 import type { QuestionInputProps } from './input-props'
 
@@ -15,7 +16,7 @@ export function ShortAnswerInput({ question: q, answer, isGraded, onChange }: Qu
   const ok = isGraded ? gradeQuestion(q, answer) : null
   return (
     <div className="grid gap-3">
-      {listen && q.audio_url && <AudioPrompt src={q.audio_url} />}
+      {listen && q.audio_url && <AudioPrompt key={q.id} src={q.audio_url} metronome={quizClickSettings(q.options)} />}
       <label
         className={cn(
           'relative flex h-12 items-center gap-2.5 rounded-xl border-[1.5px] bg-raised px-3.5 transition-[border-color,box-shadow] focus-within:border-primary focus-within:shadow-[0_0_0_3px_hsl(var(--primary)/0.18)]',

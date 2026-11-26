@@ -1,4 +1,5 @@
 'use client'
+import {configureMetronomeClick,METRONOME_CLICK} from '@/lib/audio/metronome-click'
 
 import { BpmInput } from './bpm-input'
 import { FirstSolfeoDocumentLesson } from './first-document-lesson'
@@ -46,7 +47,7 @@ function InteractiveSolfeoLessonExperience({lessonNumber = 1, exercise = false, 
   const id=setTimeout(()=>setRunning(false),Math.max(0,bounds.end-time)*1000)
   return()=>clearTimeout(id)
  },[running,complete,time,segment,seconds,loop])
- useEffect(()=>{if(!click||!running)return; const tick=()=>{const ctx=audio.current;if(!ctx||ctx.state!=='running')return; const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=1000;g.gain.setValueAtTime(.1*volume,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.05);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.05);o.onended=()=>{o.disconnect();g.disconnect()}};tick();const id=setInterval(tick,60000/bpm);return()=>clearInterval(id)},[click,running,bpm,volume])
+ useEffect(()=>{if(!click||!running)return; const tick=()=>{const ctx=audio.current;if(!ctx||ctx.state!=='running')return; const o=ctx.createOscillator(),g=ctx.createGain();configureMetronomeClick(o,g,ctx.currentTime,false,.08*volume);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+METRONOME_CLICK.duration);o.onended=()=>{o.disconnect();g.disconnect()}};tick();const id=setInterval(tick,60000/bpm);return()=>clearInterval(id)},[click,running,bpm,volume])
  useEffect(()=>()=>{void audio.current?.close()},[])
  const start=()=>{if(tab===2)return;if(segment<0){selectStep(0);return;}if(countIn.remaining){countIn.cancel();return;}if(!audio.current)audio.current=new AudioContext();void audio.current.resume();const bounds=segmentBounds(segment,seconds);if(time>=bounds.end)setTime(bounds.start);setStarted(true);void countIn.start({bpm,denominator:4,beats:4,bars:countInBars,volume:.2*volume},()=>setRunning(bounds.end>bounds.start))}
  const reset=()=>{countIn.cancel();setSegment(-1);setTime(0);setComplete(false);setStarted(false);setRunning(false);setTab(0)}

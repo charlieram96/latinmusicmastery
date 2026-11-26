@@ -1,3 +1,4 @@
+import { localCourseDraft } from '@/lib/courses/local-course-drafts'
 import { notFound, redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { getCourseStructureForStudent } from '@/app/actions/course-student'
@@ -43,7 +44,8 @@ export default async function CoursePage({ params }: PageProps) {
     courseQuery = courseQuery.eq('slug', courseId)
   }
 
-  const { data: course } = await courseQuery.single()
+  const draft = await localCourseDraft(courseId)
+  const { data: course } = draft ? { data: draft.course } : await courseQuery.single()
   if (!course) {
     notFound()
   }
@@ -58,10 +60,13 @@ export default async function CoursePage({ params }: PageProps) {
     .eq('id', user.id)
     .single()
 
+  if (!course.is_published && !profile?.is_admin) notFound()
+
   const isStudent = await canAccessCourse(supabase, user.id, course, profile?.is_admin ?? false)
 
   // Get course structure with progress
   const structureResult = await getCourseStructureForStudent(course.id)
+  if (structureResult.error) throw new Error(structureResult.error)
   const structure = structureResult.data
 
   const totalItems = structure?.totalItems || 0

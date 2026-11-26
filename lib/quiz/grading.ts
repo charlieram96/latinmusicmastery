@@ -1,8 +1,9 @@
+import {isConductingAnswer} from '@/lib/solfeo/conducting-assessment'
 import type { QuizQuestion } from '@/types/modules'
 import { timbalSoundKind } from './timbal-sounds'
 
 export type Choice = { id: string; text: string }
-export type Pair = { id: string; left: string; right: string }
+export type Pair = { id: string; left: string; right: string; leftRhythm?: number; leftRest?: boolean; rightRhythm?: number }
 export type Blank = { id: string; answer: string }
 export type OrderItem = { id: string; text: string; correctPosition: number }
 export type AudioChoice = { id: string; text?: string; audioUrl?: string }
@@ -70,6 +71,7 @@ export function gradeQuestionScore(q: QuizQuestion, answer: unknown): number {
 /** Grade a boolean-scored question against the student's answer. */
 export function gradeQuestion(q: QuizQuestion, answer: unknown): boolean {
   const opts = (q.options ?? {}) as Record<string, unknown>
+  if(opts.presentation==='meter-drawing' && opts.mode==='conduct') return isConductingAnswer(answer,q.correct_answer??'')
   switch (q.question_type) {
     case 'multiple_choice':
     case 'audio_choice':
@@ -110,13 +112,17 @@ export function hasAnswer(q: QuizQuestion, answer: unknown): boolean {
   ) {
     return !!answer && Object.keys(answer as object).length > 0
   }
-  if (q.question_type === 'ordering_sequence') return true
+  if (q.question_type === 'ordering_sequence') {
+    if((q.options as {presentation?:string})?.presentation==='staff-spaces')return Array.isArray(answer)&&answer.length===4&&answer.every(Boolean)&&new Set(answer).size===4
+    return true
+  }
   return typeof answer === 'string' && answer.trim().length > 0
 }
 
 /** Friendly label for the correct answer, used on the results review. */
 export function correctAnswerLabel(q: QuizQuestion): string {
   const opts = (q.options ?? {}) as Record<string, unknown>
+  if(String(opts.presentation).startsWith('rhythm-drawing')||opts.presentation==='staff-drawing'||opts.presentation==='meter-drawing')return String(opts.answerLabel??'')
   if (q.question_type === 'multiple_choice') {
     const choices = (opts.choices as Choice[]) ?? []
     return choices.find((c) => c.id === q.correct_answer)?.text ?? q.correct_answer ?? ''

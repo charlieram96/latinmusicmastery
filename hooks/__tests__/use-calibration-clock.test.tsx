@@ -27,7 +27,7 @@ it('drives the mic visuals from audible output time and cancels queued clicks on
     currentTime: 10, sampleRate: 48000, destination: {},
     getOutputTimestamp: () => ({ contextTime: audibleTime, performanceTime: performance.now() || .001 }),
     createOscillator: () => { const osc = { frequency: { value: 0 }, connect: vi.fn(), start: vi.fn(), stop: vi.fn() }; oscillators.push(osc); return osc },
-    createGain: () => ({ gain: { value: 0, setValueAtTime: vi.fn(), exponentialRampToValueAtTime: vi.fn() }, connect: vi.fn() }),
+    createGain: () => ({ gain: { value: 0, setValueAtTime: vi.fn(), linearRampToValueAtTime: vi.fn(), exponentialRampToValueAtTime: vi.fn() }, connect: vi.fn() }),
   }
   let session!: ReturnType<typeof useCalibration>
   function Harness() { session = useCalibration(); return null }
@@ -62,7 +62,7 @@ it.each([false,true])('keeps microphone timing provisional and rejects irregular
   const port={addEventListener:(_type:string,fn:typeof handler)=>{handler=fn},removeEventListener:vi.fn()}
   const context={currentTime:10,sampleRate:48000,destination:{},
     createOscillator:()=>({frequency:{value:0},connect:vi.fn(),start:vi.fn(),stop:vi.fn()}),
-    createGain:()=>({gain:{value:0,setValueAtTime:vi.fn(),exponentialRampToValueAtTime:vi.fn()},connect:vi.fn()})}
+    createGain:()=>({gain:{value:0,setValueAtTime:vi.fn(),linearRampToValueAtTime:vi.fn(),exponentialRampToValueAtTime:vi.fn()},connect:vi.fn()})}
   let session!:ReturnType<typeof useCalibration>
   function Harness(){session=useCalibration();return null}
   const root=createRoot(document.createElement('div'))

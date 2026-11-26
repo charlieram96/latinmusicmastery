@@ -40,6 +40,7 @@ export interface PathGap {
 export type PathItem = PathNode | PathGap
 
 export interface PathSectionInput {
+  href?: string
   id: string
   title: string
   classes: {
@@ -113,7 +114,7 @@ export function buildPathNodes(
       moduleIndex,
       moduleTitle: section.title,
       state: section.classes.some((c) => !isEmpty(c)) && !section.classes.some(isOpen) ? 'done' : 'upcoming',
-      href: moduleOverviewHref(courseId, section.id),
+      href: section.href ?? moduleOverviewHref(courseId, section.id),
     })
   })
   return nodes

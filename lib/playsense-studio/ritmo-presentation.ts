@@ -1,3 +1,4 @@
+import { ritmoTeachingCues } from './ritmo-teaching-guides'
 import { ritmoSpokenCounts } from './ritmo-spoken-counts'
 import type { LessonPresentation, PresentationCue } from './lesson-presentation'
 
@@ -15,7 +16,7 @@ export const ritmoPresentation: LessonPresentation = {
   spokenCounts: ritmoSpokenCounts,
   id: 'codex-ritmo-basico-v1', instructor: 'Patricio «el chino» Díaz',
   poster: '/local-course-assets/patricio-lesson-opening.svg',
-  cues: [
+  cues: [...([
     { id: 'ritmo-instructor', kind: 'instructor', start: 13.4, end: 18.8,
       title: { es: 'PATRICIO "el chino" DIAZ', en: 'PATRICIO "el chino" DIAZ' }, nameParts: ['PATRICIO', '"el chino"', 'DIAZ'], label: { es: 'INSTRUCTOR MASTER', en: 'MASTER INSTRUCTOR' } },
     banner('fundamentals', 20.8, 25.5, 'DEL TIMBAL EN EL SON', 'OF TIMBALES IN SON', 'FUNDAMENTOS', 'FUNDAMENTALS'),
@@ -31,5 +32,11 @@ export const ritmoPresentation: LessonPresentation = {
     banner('two-measures', 260, 275.5, '"LA CÁSCARA" - Dos Compases', '“CÁSCARA” — Two measures'),
     banner('accents', 284.5, 294, '"ACENTOS EN LA CÁSCARA"', '“ACCENTS IN CÁSCARA”'),
     { id: 'accent-symbol', kind: 'teaching', start: 295.2, end: 299.2, title: { es: '>', en: '>' }, label: { es: 'ACENTO', en: 'ACCENT' }, detail: { es: 'Destaca el golpe sin acelerar el pulso', en: 'Emphasize the stroke without rushing the pulse' } },
-  ].map(cue => ({ ...cue, start: cue.kind === 'instructor' ? .6 : ritmoSourceTime(cue.start), end: ritmoSourceTime(cue.end) })) as PresentationCue[],
+  ].map(cue => ({ ...cue, start: cue.kind === 'instructor' ? .6 : ritmoSourceTime(cue.start), end: ritmoSourceTime(cue.end) })) as PresentationCue[]).flatMap(cue => ritmoTeachingCues.reduce<PresentationCue[]>((parts, guide) => parts.flatMap(part => {
+    if (guide.start >= part.end || guide.end <= part.start) return [part]
+    return [
+      ...(part.start < guide.start ? [{...part,end:guide.start}] : []),
+      ...(part.end > guide.end ? [{...part,start:guide.end}] : []),
+    ]
+  }), [cue])), ...ritmoTeachingCues],
 }

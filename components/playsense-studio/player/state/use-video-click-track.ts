@@ -23,6 +23,7 @@
 // tempo change, which reset the phase on every section crossing.
 
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
+import { ritmoGuideClickGrid } from '@/lib/playsense-studio/ritmo-teaching-guides';
 import { ClickTrack } from '@/lib/playsense-studio/click-track';
 
 /** Correct above this much error. Tighter than the backing mixer's 80ms: that
@@ -47,7 +48,7 @@ export function clickGridKey(grid: readonly number[]): string {
 }
 
 export function useVideoClickTrack(options: {
-  videoRef: RefObject<HTMLVideoElement | null>;
+  videoRef: RefObject<HTMLMediaElement | null>;
   /** Beat times in MEDIA seconds. Empty = nothing to play. */
   grid: readonly number[];
   enabled: boolean;
@@ -76,15 +77,16 @@ export function useVideoClickTrack(options: {
 
   // The element mounts late through a portal, so poll the ref each commit; the
   // guard avoids scheduling a passive update when the element is unchanged.
-  const [videoEl, setVideoEl] = useState<HTMLVideoElement | null>(null);
+  const [videoEl, setVideoEl] = useState<HTMLMediaElement | null>(null);
   useEffect(() => {
     if (videoEl !== videoRef.current) setVideoEl(videoRef.current);
   });
 
   // ---- Volatile inputs, each through its own imperative setter -----------
-  const gridKey = clickGridKey(grid);
+  const mediaGrid = ritmoGuideClickGrid(videoEl?.currentSrc || videoEl?.src || "", grid);
+  const gridKey = clickGridKey(mediaGrid);
   useEffect(() => {
-    trackRef.current?.setGrid(grid);
+    trackRef.current?.setGrid(mediaGrid);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [gridKey]);
 

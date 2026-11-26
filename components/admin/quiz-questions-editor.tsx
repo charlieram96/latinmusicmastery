@@ -31,6 +31,8 @@ export function QuizQuestionsEditor({ classItemId, kind }: QuizQuestionsEditorPr
   const { setDirty, registerFlush } = useItemSave()
 
   const [questions, setQuestions] = useState<QuizQuestion[]>([])
+  const questionsRef = useRef(questions)
+  questionsRef.current = questions
   const [loading, setLoading] = useState(true)
   const [busy, setBusy] = useState(false)
   const saveTimers = useRef<Record<string, ReturnType<typeof setTimeout>>>({})
@@ -93,12 +95,11 @@ export function QuizQuestionsEditor({ classItemId, kind }: QuizQuestionsEditorPr
   useEffect(() => () => flush(), [flush])
 
   const patchQuestion = (id: string, patch: Partial<QuizQuestion>) => {
-    setQuestions((prev) => {
-      const next = prev.map((q) => (q.id === id ? { ...q, ...patch } : q))
-      const changed = next.find((q) => q.id === id)
-      if (changed) scheduleSave(changed)
-      return next
-    })
+    const next = questionsRef.current.map(q => q.id === id ? {...q, ...patch} : q)
+    questionsRef.current = next
+    setQuestions(next)
+    const changed = next.find(q => q.id === id)
+    if (changed) scheduleSave(changed)
   }
 
   const addQuestion = async () => {

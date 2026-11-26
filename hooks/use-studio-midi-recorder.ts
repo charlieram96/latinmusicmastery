@@ -1,4 +1,5 @@
-'use client';
+'use client'
+import {configureMetronomeClick,METRONOME_CLICK} from '@/lib/audio/metronome-click';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { MAX_TAKE_MS, MAX_TAKE_NOTES, MidiNoteCapture, type MidiTake } from '@/lib/playsense-studio/midi-recording';
@@ -160,11 +161,10 @@ export function useStudioMidiRecorder() {
           const when = countOrigin + index * beatSeconds;
           if ((!session.video && options.click) || index < count) {
             const oscillator = audio!.createOscillator(); const gain = audio!.createGain();
-            oscillator.frequency.value = index % options.timeSignature[0] === 0 ? 1100 : 760;
-            gain.gain.setValueAtTime(.09, when); gain.gain.exponentialRampToValueAtTime(.001, when + .035);
+            configureMetronomeClick(oscillator,gain,when,index % options.timeSignature[0] === 0);
             oscillator.connect(gain); gain.connect(audio!.destination);
             oscillator.onended = () => { oscillator.disconnect(); gain.disconnect(); };
-            oscillator.start(when); oscillator.stop(when + .04);
+            oscillator.start(when); oscillator.stop(when + METRONOME_CLICK.duration);
           }
         }
         if (session.video?.playing && options.click) {
@@ -173,11 +173,10 @@ export function useStudioMidiRecorder() {
           if (beat !== session.videoBeat) {
             session.videoBeat = beat;
             const oscillator = audio!.createOscillator(); const gain = audio!.createGain();
-            oscillator.frequency.value = beat % options.timeSignature[0] === 0 ? 1100 : 760;
-            gain.gain.setValueAtTime(.09, audio!.currentTime); gain.gain.exponentialRampToValueAtTime(.001, audio!.currentTime + .035);
+            configureMetronomeClick(oscillator,gain,audio!.currentTime,beat % options.timeSignature[0] === 0);
             oscillator.connect(gain); gain.connect(audio!.destination);
             oscillator.onended = () => { oscillator.disconnect(); gain.disconnect(); };
-            oscillator.start(); oscillator.stop(audio!.currentTime + .04);
+            oscillator.start(); oscillator.stop(audio!.currentTime + METRONOME_CLICK.duration);
           }
         }
         setPhase(wallElapsed < 0 ? 'count-in' : session.video && !session.video.playing ? 'starting' : 'recording');

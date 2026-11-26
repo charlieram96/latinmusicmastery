@@ -1,3 +1,4 @@
+const click=require('../../lib/audio/metronome-profile.json');
 const fs=require('node:fs'),path=require('node:path');
 const {diagramSound,tempo}=require('./score-audio.cjs');
 const {traverse}=require('./repertoire-traversal.cjs');
@@ -8,7 +9,7 @@ function sound(block,vector){
  if(block.kind==='conduct'){
   const center=297.64,coords={2:[[center,197],[center,72]],3:[[center,197],[center+100,142],[center,72]],4:[[center,197],[center-105,142],[center+105,142],[center,72]]}[block.count];
   vector.notes=coords.map(([x,y],i)=>({pitch:'C4',x,y,dur:4,label:'Pulso '+(i+1)}));
-  return {bpm:100,duration:block.count*.6,events:coords.map((_,i)=>({frequency:i===0?1400:1000,start:i*.6,duration:.05,gain:.09,visualIndex:i,pitch:i===0?'click-accent':'click'}))};
+  return {bpm:100,duration:block.count*.6,events:coords.map((_,i)=>({frequency:i===0?click.accentHz:click.beatHz,start:i*.6,duration:click.duration,gain:.09,visualIndex:i,pitch:i===0?'click-accent':'click'}))};
  }
  if(block.kind==='unit-grid'){
   const width=(515.28-125)/3;vector.notes=[];

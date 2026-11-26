@@ -7,13 +7,25 @@ import { ChoiceTiles, TrueFalseTiles } from './choice-tiles'
 import { FillBlankInput } from './fill-blank-input'
 import type { QuestionInputProps } from './input-props'
 import { MatchingInput } from './matching-input'
+import { StaffSpacesInput } from './staff-spaces-input'
 import { OrderingInput } from './ordering-input'
 import { PiecePlacementInput } from './piece-placement-input'
+import {RhythmDrawingInput,RhythmDrawingGridInput} from './rhythm-drawing-input'
+import {MeterDrawingInput} from './meter-drawing-input'
+import {StaffDrawingInput} from './staff-drawing-input'
+import {StaffNoteInput} from './staff-note-input'
+import {AccidentalPlacementInput} from './accidental-placement-input'
 import { ShortAnswerInput } from './short-answer-input'
 
 export function QuestionInput(props: QuestionInputProps) {
   const { t } = useTranslation()
   const { question: q, answer, isGraded, onChange } = props
+  if((q.options as {presentation?:string})?.presentation==='rhythm-drawing-grid')return <RhythmDrawingGridInput key={q.id} {...props}/>
+  if((q.options as {presentation?:string})?.presentation==='rhythm-drawing')return <RhythmDrawingInput key={q.id} {...props}/>
+  if((q.options as {presentation?:string})?.presentation==='staff-drawing')return <StaffDrawingInput key={q.id} {...props}/>
+  if((q.options as {presentation?:string})?.presentation==='meter-drawing')return <MeterDrawingInput key={q.id} {...props}/>
+  if((q.options as {presentation?:string})?.presentation==='staff-note-drawing')return <StaffNoteInput key={q.id} {...props}/>
+  if((q.options as {presentation?:string})?.presentation==='accidental-placement')return <AccidentalPlacementInput key={q.id} {...props}/>
   switch (q.question_type) {
     case 'multiple_choice':
     case 'audio_choice':
@@ -28,7 +40,7 @@ export function QuestionInput(props: QuestionInputProps) {
     case 'matching_pairs':
       return <MatchingInput {...props} />
     case 'ordering_sequence':
-      return <OrderingInput {...props} />
+      return (q.options as {presentation?:string})?.presentation==='staff-spaces'?<StaffSpacesInput {...props}/>:<OrderingInput {...props} />
     case 'piece_placement':
       return (
         <PiecePlacementInput

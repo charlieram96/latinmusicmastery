@@ -7,6 +7,7 @@ import { observePresentationFrames } from '@/lib/playsense-studio/presentation-f
 import { Sparkles } from 'lucide-react'
 import { useTranslation } from '@/components/language-provider'
 import { spokenCountAt } from '@/lib/playsense-studio/ritmo-spoken-counts'
+import { ritmoGuideFrame } from '@/lib/playsense-studio/ritmo-teaching-guides'
 import { RitmoHeritage } from './ritmo-heritage'
 import { PercussionStaff } from './percussion-staff-cue'
 import { percussionStaffAt } from '@/lib/playsense-studio/percussion-staff'
@@ -57,11 +58,13 @@ function Presentation({ presentation, src }: { presentation: LessonPresentation;
       video.removeEventListener('loadedmetadata', resize)
     }
   }, [])
-  const cues = enabled ? presentationCuesAt(presentation, time) : []
+  const ritmoFrame = presentation.id === 'codex-ritmo-basico-v1' ? ritmoGuideFrame(time) : null
+  const silentRitmo = ritmoFrame?.silent
+  const cues = enabled && !(ritmoFrame && !ritmoFrame.visible) ? presentationCuesAt(presentation, time) : []
   const vocal = enabled ? vocalRhythmAt(presentation.vocalRhythms ?? [], time) : null
   const hands = enabled ? handCoordinationAt(presentation.handCoordination ?? [], time) : null
   const staff = enabled ? percussionStaffAt(presentation.percussionStaff ?? [], time) : null
-  const spoken = enabled ? spokenCountAt(presentation.spokenCounts ?? [], time) : null
+  const spoken = enabled && !(presentation.id === 'codex-ritmo-basico-v1' && ritmoGuideFrame(time) && !silentRitmo) ? spokenCountAt(presentation.spokenCounts ?? [], time) : null
   return <div ref={root} className="lmm-presentation" style={picture} data-presentation={presentation.id}>
     {presentation.cues.some(cue => cue.kind === 'son-influence' || cue.kind === 'son-oriente') &&
       // Warm the text mask before its first cut; no image fetch on entrance.
@@ -81,7 +84,7 @@ function Presentation({ presentation, src }: { presentation: LessonPresentation;
       const enter = presentationProgress(time, cue.start)
       const exit = presentationProgress(cue.end - time, 0, .45)
       return <div key={cue.id} className={`lmm-presentation-cue lmm-presentation-${cue.kind}`} data-cue={cue.id}
-      style={{ opacity: reduced || (cue.kind === 'son-influence' || cue.kind === 'son-oriente') ? 1 : Math.min(enter, exit), transform: undefined }}>
+      style={{ opacity: reduced || cue.kind === 'rhythm-guide' || (cue.kind === 'son-influence' || cue.kind === 'son-oriente') ? 1 : Math.min(enter, exit), transform: undefined }}>
       {cue.kind === 'heritage' || cue.kind === 'instrument' ? <RitmoHeritage cue={cue} lang={lang} time={time} src={src} /> : <ReferencePresentationCue cue={cue} lang={lang} time={time} reduced={Boolean(reduced)} />}
     </div>})}
   </div>

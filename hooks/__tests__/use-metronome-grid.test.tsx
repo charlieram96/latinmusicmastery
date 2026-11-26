@@ -25,13 +25,13 @@ function fakeAudioContext() {
         type: 'sine',
         frequency: { value: 0 },
         connect: vi.fn(),
-        start: vi.fn((time: number) => clicks.push({ time, downbeat: osc.frequency.value === 4400 })),
+        start: vi.fn((time: number) => clicks.push({ time, downbeat: osc.frequency.value === 1400 })),
         stop: vi.fn(),
       }
       return osc
     }),
     createGain: vi.fn(() => ({
-      gain: { value: 0, setValueAtTime: vi.fn(), exponentialRampToValueAtTime: vi.fn() },
+      gain: { value: 0, setValueAtTime: vi.fn(), linearRampToValueAtTime: vi.fn(), exponentialRampToValueAtTime: vi.fn() },
       connect: vi.fn(),
     })),
   }
@@ -155,3 +155,19 @@ it('stops at final bars until the next anchor while preserving the manual mute s
  act(()=>vi.advanceTimersByTime(30));expect(clicks).toHaveLength(0);
  act(()=>result.current.stopMetronome());
 });
+
+it('returns on the eighth measure after five silent measures without shifting the clock, including seek',()=>{
+ vi.useFakeTimers()
+ const grid:ExerciseGrid={measureStartSec:Array.from({length:9},(_,i)=>i*3),measureStartQN:Array.from({length:9},(_,i)=>i*4),secPerQN:Array(8).fill(.75),beatQN:Array(8).fill(1)}
+ const {result}=renderHook(()=>useMetronome({bpm:80,timeSignature:[4,4],grid,countInBars:0,silent:false,audibleUntilSeconds:6,audibleFromSeconds:21,durationSeconds:24}))
+ const {ctx,clicks}=fakeAudioContext();let start=0
+ act(()=>{start=result.current.startMetronome(ctx)})
+ expect(start).toBeCloseTo(.05);expect(clicks).toHaveLength(0)
+ ;(ctx as unknown as {currentTime:number}).currentTime=start+23.8
+ act(()=>vi.advanceTimersByTime(30))
+ expect(relativeTimes(clicks,start)).toEqual([0,.75,1.5,2.25,3,3.75,4.5,5.25,21,21.75,22.5,23.25])
+ act(()=>result.current.stopMetronome());clicks.length=0
+ act(()=>{result.current.startMetronome(ctx,12);vi.advanceTimersByTime(30)})
+ expect(clicks).toHaveLength(0)
+ act(()=>result.current.stopMetronome())
+})

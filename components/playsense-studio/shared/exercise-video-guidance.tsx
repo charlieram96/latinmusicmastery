@@ -3,12 +3,13 @@
 import { useEffect, useState, type RefObject } from 'react'
 import { useTranslation } from '@/components/language-provider'
 import { exerciseVideoGuidance } from '@/lib/playsense-studio/exercise-video-guidance'
+import { WatchDemonstrationBanner } from './watch-demonstration-banner'
 import { LessonStartCard } from './lesson-start-card'
 import { CoachingCard } from '@/components/class-viewer/lesson-viewer/coaching-card'
 import './exercise-video-guidance.css'
 
 /** Same media-clock layers in student playback and the authoring monitor. */
-export function ExerciseVideoGuidance({ itemId, videoRef, state, onStart, watch = false }: { itemId: string; videoRef: RefObject<HTMLVideoElement | null>; state?: string; onStart?: () => void; watch?: boolean }) {
+function ProfileExerciseVideoGuidance({ itemId, videoRef, state, onStart, watch = false }: { itemId: string; videoRef: RefObject<HTMLVideoElement | null>; state?: string; onStart?: () => void; watch?: boolean }) {
   const profile = exerciseVideoGuidance[itemId]
   const { locale } = useTranslation()
   const es = locale === 'es'
@@ -54,7 +55,7 @@ export function ExerciseVideoGuidance({ itemId, videoRef, state, onStart, watch 
   }
   // Brief cues with gaps, after the teacher’s opening count; no invented hand arrows or round totals.
   const cueIndex = [Math.max(4, duration * .3), Math.max(8, duration * .65)].findIndex(at => time >= at && time < at + Math.min(2.2, duration * .1))
-  const watchAnnouncement = watch && profile.watchIntro && time >= profile.watchIntro.start && time < profile.watchIntro.end
+  const watchAnnouncement = watch && time < 5
   return <div className="exercise-video-guidance">
     {phase !== 'playing' ? <LessonStartCard
       title={phase === 'done' ? (es ? '¡Bien hecho!' : 'Well done!') : es ? profile.es : profile.en}
@@ -64,9 +65,14 @@ export function ExerciseVideoGuidance({ itemId, videoRef, state, onStart, watch 
       action={phase === 'done' ? (es ? 'Repetir' : 'Replay') : (es ? 'Comenzar' : 'Start')} onStart={start}
     /> : <>
       {profile.tipsEs.length > 0 && <button className="exercise-guidance-toggle" aria-pressed={visible} onClick={() => setVisible(!visible)}>{es ? 'Consejos' : 'Tips'} {visible ? '✓' : '—'}</button>}
-      {visible && watchAnnouncement && <div className="exercise-guidance-tip"><CoachingCard cue={{ kind: 'tip', key: 'watch-example', text: es ? 'Te muestro cómo hacerlo' : 'Let me show you how', detail: es ? 'ESCUCHA LA CUENTA Y OBSERVA' : 'LISTEN TO THE COUNT AND WATCH' }} /></div>}
+
       {visible && !watchAnnouncement && cueIndex >= 0 && !!profile.tipsEs[cueIndex] && <div className="exercise-guidance-tip"><CoachingCard key={cueIndex} cue={{ kind: 'tip', key: String(cueIndex), text: (es ? profile.tipsEs : profile.tipsEn)[cueIndex], detail: es ? 'PRECISIÓN · TIEMPO · CONTROL' : 'PRECISION · TIMING · CONTROL' }} /></div>}
     </>}
     {error && <p role="alert" className="absolute bottom-2 left-2 text-sm text-destructive">{error}</p>}
   </div>
+}
+
+/** All exercise Watch videos receive the same introduction, even without a custom profile. */
+export function ExerciseVideoGuidance(props:Parameters<typeof ProfileExerciseVideoGuidance>[0]) {
+ return <><WatchDemonstrationBanner videoRef={props.videoRef} enabled={!!props.watch && !!exerciseVideoGuidance[props.itemId]} /><ProfileExerciseVideoGuidance {...props}/></>
 }

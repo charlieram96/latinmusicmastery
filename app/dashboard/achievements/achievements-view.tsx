@@ -1,6 +1,7 @@
 'use client'
 
 import { QuizRewards } from '@/components/solfeo-kids/quiz-rewards'
+import { AchievementReturnButton } from '@/components/dashboard/achievement-return'
 import { PageHeader } from '@/components/dashboard/page-header'
 import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
@@ -83,6 +84,7 @@ export function AchievementsView({
     <>
       <PageHeader
         title={t('dashboard.pages.achievements.title')}
+        actions={<AchievementReturnButton />}
         description={t('dashboard.pages.achievements.subtitle')}
       />
 

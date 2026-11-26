@@ -1,0 +1,54 @@
+// @vitest-environment jsdom
+import React,{act} from 'react'
+import {createRoot} from 'react-dom/client'
+import {expect,it,vi} from 'vitest'
+vi.mock('@/components/language-provider',()=>({useTranslation:()=>({locale:'es'})}))
+vi.mock('@/components/learning-mode/store',()=>({useLearningMode:()=> 'classic'}))
+vi.mock('../use-note-demonstration',()=>({useNoteDemonstration:()=>({play:vi.fn(),stop:vi.fn()})}))
+import {clefPractices} from '../clef-practice'
+it('requires each named note in order and clears the whole routine',async()=>{
+ Object.assign(globalThis,{React,IS_REACT_ACT_ENVIRONMENT:true})
+ Object.assign(SVGElement.prototype,{getTotalLength:()=>100,getPointAtLength:(x:number)=>({x,y:0})})
+ const host=document.createElement('div'),root=createRoot(host),Practice=clefPractices[2],complete=vi.fn()
+ await act(async()=>root.render(<Practice onComplete={complete}/>))
+ const press=async(name:string)=>{const el=host.querySelector(`[aria-label="${name}"]`)!;await act(async()=>el.dispatchEvent(new MouseEvent('click',{bubbles:true})))}
+ await press('Sol4');expect(host.textContent).toContain('0 / 17')
+ for(const note of ['Mi4','Sol4','Si4','Re5','Fa5','Fa4','La4','Do5','Mi5','Do4','Re4','Mi4','Fa4','Sol4','La4','Si4','Do5'])await press(note)
+ expect(host.textContent).toContain('Rutina completada')
+ const next=[...host.querySelectorAll('button')].find(b=>b.textContent?.includes('Continuar'))!
+ expect(next.disabled).toBe(false)
+ await act(async()=>next.click());expect(complete).toHaveBeenCalledOnce()
+ await act(async()=>[...host.querySelectorAll('button')].find(b=>b.textContent==='Limpiar y repetir')!.click())
+ expect(host.textContent).toContain('0 / 17');expect(next.disabled).toBe(true)
+ await act(async()=>root.unmount())
+})
+it('requires tracing before dots and resets trace and dots together',async()=>{
+ Object.assign(globalThis,{React,IS_REACT_ACT_ENVIRONMENT:true})
+ Object.assign(SVGElement.prototype,{getTotalLength:()=>100,getPointAtLength:(x:number)=>({x,y:0})})
+ const host=document.createElement('div'),root=createRoot(host),Practice=clefPractices[0]
+ await act(async()=>root.render(<Practice onComplete={()=>{}}/>))
+ expect(host.querySelector('[aria-label="Colocar punto 1"]')).toBeNull()
+ for(let i=0;i<5;i++)await act(async()=>[...host.querySelectorAll('button')].find(b=>b.textContent==='Avanzar trazo con teclado')!.click())
+ for(const i of [2,1,2])await act(async()=>host.querySelector(`[aria-label="Colocar punto ${i}"]`)!.dispatchEvent(new MouseEvent('click',{bubbles:true})))
+ expect(host.textContent).toContain('Rutina completada')
+ await act(async()=>[...host.querySelectorAll('button')].find(b=>b.textContent==='Limpiar y repetir')!.click())
+ expect(host.querySelector('[aria-label="Colocar punto 1"]')).toBeNull();expect(host.textContent).toContain('0%')
+ await act(async()=>root.unmount())
+})
+it('pauses a mouse or touch stroke outside the corridor and resumes at its endpoint',async()=>{
+ Object.assign(globalThis,{React,IS_REACT_ACT_ENVIRONMENT:true,DOMPoint:class{constructor(public x:number,public y:number){}matrixTransform(){return this}}})
+ Object.assign(SVGElement.prototype,{getTotalLength:()=>100,getPointAtLength:(x:number)=>({x,y:0}),getScreenCTM:()=>({inverse:()=>({})}),setPointerCapture:()=>{}})
+ const host=document.createElement('div'),root=createRoot(host),Practice=clefPractices[0]
+ await act(async()=>root.render(<Practice onComplete={()=>{}}/>))
+ const svg=host.querySelector('svg[role="group"]')!
+ const pointer=async(type:string,x:number,y:number,pointerType='mouse')=>act(async()=>{const event=new Event(type,{bubbles:true});Object.assign(event,{clientX:x,clientY:y,pointerId:1,pointerType});svg.dispatchEvent(event)})
+ await pointer('pointerdown',0,0);await pointer('pointermove',15,0)
+ expect(host.textContent).toContain('15%')
+ await pointer('pointermove',90,50);expect(host.textContent).toContain('Vuelve al punto naranja')
+ await pointer('pointermove',30,0);expect(host.textContent).not.toContain('30%')
+ await pointer('pointerdown',15,0,'touch');await pointer('pointermove',30,0,'touch')
+ expect(host.textContent).toContain('30%')
+ await pointer('pointercancel',30,0);await pointer('pointermove',40,0)
+ expect(host.textContent).toContain('30%')
+ await act(async()=>root.unmount())
+})
