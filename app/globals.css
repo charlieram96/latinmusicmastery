@@ -1987,3 +1987,97 @@ video::cue {
 /* Fine night rim on interactive children's noteheads, including line-edge notes. */
 .dark [data-kids-notehead="svg"] { stroke: #e3edff; stroke-width: 1px; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 1px #bcd3ff99); }
 .dark [data-kids-notehead="html"] { box-shadow: 0 0 0 1px #e3edff, 0 0 3px #bcd3ff77; }
+
+/* Shared activity strip: equal destinations, quiet dividers, brand underline. */
+:is(.lmm-activity-tabs, [data-lesson-tabs] > nav) {
+  display:grid; grid-auto-flow:column; grid-auto-columns:minmax(80px,1fr);
+  gap:0; width:100%; padding-bottom:0; border-bottom:2px solid hsl(var(--border));
+  overflow-x:auto;
+}
+:is(.lmm-activity-tabs, [data-lesson-tabs] > nav) > :is(button,a) {
+  position:relative; min-width:0; height:auto; min-height:48px;
+  border:0 !important; border-radius:0 !important; box-shadow:none !important;
+  background:transparent !important; color:hsl(var(--foreground));
+  padding:12px 20px; text-align:center; justify-content:center;
+}
+:is(.lmm-activity-tabs, [data-lesson-tabs] > nav) > :is(button,a):not(:last-child)::after {
+  content:''; position:absolute; right:2px; top:calc(50% - 3px);
+  width:6px; height:6px; border-top:1.5px solid hsl(var(--muted-foreground));
+  border-right:1.5px solid hsl(var(--muted-foreground)); transform:rotate(45deg);
+  pointer-events:none;
+}
+:is(.lmm-activity-tabs, [data-lesson-tabs] > nav) > [aria-current] {
+  color:hsl(var(--primary)) !important;
+  box-shadow:inset 0 -3px 0 hsl(var(--primary)) !important;
+}
+:is(.lmm-activity-tabs, [data-lesson-tabs] > nav) > :is(button,a):hover { color:hsl(var(--primary)) !important; }
+.lmm-activity-tabs [data-part-progress] { display:none; }
+.lmm-activity-tabs .lx-part-label { display:inline !important; }
+@media (max-width: 639px) {
+  [data-lesson-tabs] > nav {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  [data-lesson-tabs] > nav > button { padding: 10px 6px; }
+}
+
+/* Monochrome authored solfege scores loaded as images cannot inherit currentColor.
+   Keep documentary photographs and the children's colored illustrations untouched. */
+.dark img[src*="/local-course-assets/solfeo/conducting/"],
+.dark img[src*="/local-course-assets/solfeo/reading-quiz/"],
+.dark img[src*="/local-course-assets/solfeo/combinations-quiz/"],
+.dark img[src$="/duration-two-halves.svg"] {
+  filter: grayscale(1) invert(1) brightness(1.25);
+}
+
+/* Shared notation ink: authored SVGs must never retain black ink at night. */
+:root { --notation-ink: #252723; --notation-staff: #686d67; }
+.dark { --notation-ink: #fff; --notation-staff: #fff; }
+.dark :is(.meter-staff, [data-score-engraving]) { color: #fff; }
+
+/* Course branding occupies its own stationary footer cell, outside lesson scroll. */
+.lmm-course-footer {
+  display:grid;
+  grid-template-columns:clamp(88px, 12vw, 160px) minmax(0, 1fr) clamp(88px, 12vw, 160px);
+  align-items:center;
+  gap:12px;
+  width:100%;
+  padding-inline:16px;
+  background:hsl(var(--background));
+}
+.lmm-course-brand { grid-column:3; grid-row:1; display:block; transform:translateX(-40px); pointer-events:none; user-select:none; }
+.lmm-course-footer > nav { grid-column:2; grid-row:1; }
+.lmm-course-brand img { display:block; width:100%; height:auto; opacity:.95; filter:drop-shadow(0 1px 2px rgb(255 142 35 / .16)); }
+/* Static document/cover marks are replaced by the shared footer brand. */
+body:has(.lmm-course-footer) .lmm-video-watermark[data-static-stage=true] { display:none; }
+@media (max-width:767px) {
+  .lmm-course-footer { grid-template-columns:minmax(0, 1fr) 64px; gap:4px; padding-inline:6px; }
+  .lmm-course-footer > .lmm-course-brand { grid-column:2; transform:translateX(-12px); }
+  .lmm-course-footer > nav { grid-column:1; padding-inline:0; gap:4px; }
+}
+
+/* Course notation palette: shared by lessons, practice and assessment. */
+:root {
+  --notation-paper: hsl(var(--card));
+  --notation-ink: hsl(var(--foreground));
+  --notation-border: hsl(var(--border));
+  --notation-muted: hsl(var(--muted-foreground));
+  --notation-guide: #26705a;
+  --notation-accent: #b45b08;
+}
+.dark {
+  --notation-guide: #83d6b4;
+  --notation-accent: #ffad55;
+}
+
+/* Interactive notation controls share the paper/ink theme in every course shell. */
+:root {
+  --notation-control-paper: #fff4e7;
+  --notation-success: #197443;
+  --notation-error: #a34730;
+}
+.dark {
+  --notation-control-paper: hsl(var(--secondary));
+  --notation-success: #8de0af;
+  --notation-error: #ffac98;
+}

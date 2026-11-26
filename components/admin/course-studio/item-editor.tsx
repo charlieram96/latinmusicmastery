@@ -48,7 +48,7 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
     ItemSaveProvider scopes the explicit Save button + status footer across both
     these fields and the nested quiz editor. */
 export function ItemEditor(props: ItemEditorProps) {
-  if (['local-solfeo-m01-c01-exercise','local-solfeo-m01-c02-exercise'].includes(props.item.id)) return <ItemSaveProvider><LocalOutlineItemEditor {...props} /></ItemSaveProvider>
+  if (/^local-solfeo-(?:m01-c0[1-6]|m02-c0[2346])-exercise$/.test(props.item.id)) return <ItemSaveProvider><LocalOutlineItemEditor {...props} /></ItemSaveProvider>
   return (
     <ItemSaveProvider>
       <ItemEditorBody {...props} />

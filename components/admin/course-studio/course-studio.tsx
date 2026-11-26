@@ -549,7 +549,7 @@ function StudioWorkspace({
         </aside>
 
         {/* Center */}
-        <main className="min-w-0 flex-1 overflow-y-auto">
+        <div className="flex min-h-0 min-w-0 flex-1 flex-col"><main className="min-h-0 min-w-0 flex-1 overflow-y-auto">
           {activeClass ? (
             <ClassCanvas
               section={activeClass.section}
@@ -586,12 +586,13 @@ function StudioWorkspace({
               onReorderItems={handleReorderItems}
             />
           )}
-          {activeClass && <div className="sticky bottom-0 z-10 border-t bg-background p-2">
+        </main>
+          {activeClass && <div className="relative z-10 shrink-0 border-t bg-background p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
             <StudioSequence sections={sections} courseId={course.id} classId={activeClass.cls.id}
               itemId={drawerSelection.type === 'item' ? drawerSelection.id : null}
               onClass={handleSelectClass} onItem={handleSelectItem} />
           </div>}
-        </main>
+        </div>
 
         {/* Mobile drawer backdrop */}
         {mobileDrawerOpen && (

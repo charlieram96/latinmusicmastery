@@ -50,6 +50,7 @@ interface ClassItem {
   video_duration_seconds: number | null
 }
 interface ClassRow {
+  href?: string
   id: string
   title: string | null
   is_free: boolean | null
@@ -58,13 +59,19 @@ interface ClassRow {
   completedItems: number
 }
 interface SectionRow {
+  href?: string
   id: string
   title: string | null
   description: string | null
   classes: ClassRow[]
 }
 
-interface CourseDetailViewProps {
+export interface CourseDetailViewProps {
+  learningOutcomes?: string[]
+  prerequisites?: string[]
+  startHref?: string
+  localOnly?: boolean
+  coverFit?: 'cover' | 'contain'
   course: {
     id: string
     title: string
@@ -99,6 +106,11 @@ const base = 'dashboard.pages.course'
 
 export function CourseDetailView({
   course,
+  startHref,
+  learningOutcomes,
+  prerequisites,
+  localOnly = false,
+  coverFit = 'cover',
   courseId,
   style,
   country,
@@ -124,7 +136,7 @@ export function CourseDetailView({
   // Modules the student expanded with "Show all N lessons".
   const [expanded, setExpanded] = useState<Record<string, boolean>>({})
 
-  const nextClassHref = nextClassId ? `/dashboard/course/${courseId}/class/${nextClassId}` : undefined
+  const nextClassHref = startHref ?? (nextClassId ? `/dashboard/course/${courseId}/class/${nextClassId}` : undefined)
   const classes = sections.flatMap((s) => s.classes ?? [])
   const totalLessons = classes.length
   const classDone = (c: ClassRow) => c.totalItems > 0 && c.completedItems === c.totalItems
@@ -137,10 +149,10 @@ export function CourseDetailView({
   // server's nextClassId skips them too), so it is not "every lesson done".
   const courseFinished = totalItems > 0 && completedItems >= totalItems
   const firstLesson = classes.find((c) => c.totalItems > 0) ?? classes[0]
-  const reviewHref = firstLesson ? `/dashboard/course/${courseId}/class/${firstLesson.id}` : undefined
+  const reviewHref = firstLesson ? (firstLesson.href ?? `/dashboard/course/${courseId}/class/${firstLesson.id}`) : undefined
   const subscribeHref = `/dashboard/subscribe?instrument=${encodeURIComponent(course.instrument ?? '')}&course=${course.id}`
   // One link rule for syllabus rows and path nodes: non-students go to subscribe unless the lesson is free.
-  const lessonHref = (c: ClassRow) => (isStudent || !!c.is_free ? `/dashboard/course/${courseId}/class/${c.id}` : subscribeHref)
+  const lessonHref = (c: ClassRow) => (isStudent || !!c.is_free ? (c.href ?? `/dashboard/course/${courseId}/class/${c.id}`) : subscribeHref)
   const levelLabel = course.difficulty ? t(`${base}.difficulty.${difficultyKey}`) : t(`${base}.allLevels`)
   const minutes = (n: number) => {
     const h = Math.floor(n / 60)
@@ -162,6 +174,7 @@ export function CourseDetailView({
       courseId,
       sections.map((s, si) => ({
         id: s.id,
+        href: s.href,
         title: moduleTitle(s, si),
         classes: (s.classes ?? []).map((c) => {
           n += 1
@@ -216,6 +229,7 @@ export function CourseDetailView({
       </Button>
     ) : nextClassHref ? (
       <EnterCourseModeButton
+        localOnly={localOnly}
         courseId={course.id}
         href={nextClassHref}
         courseTitle={course.title}
@@ -229,6 +243,7 @@ export function CourseDetailView({
       </EnterCourseModeButton>
     ) : courseFinished && reviewHref ? (
       <EnterCourseModeButton
+        localOnly={localOnly}
         courseId={course.id}
         href={reviewHref}
         courseTitle={course.title}
@@ -247,7 +262,7 @@ export function CourseDetailView({
       </Button>
     )
 
-  const whatYouLearn = [
+  const whatYouLearn = learningOutcomes ?? [
     t(`${base}.whatYoullMaster.items.rhythms`, { style: style?.name || t(`${base}.latinFallback`) }),
     t(`${base}.whatYoullMaster.items.technique`),
     t(`${base}.whatYoullMaster.items.context`),
@@ -262,7 +277,7 @@ export function CourseDetailView({
     { icon: Headphones, text: t(`${base}.included.backingTracks`) },
     { icon: Award, text: t(`${base}.included.certificate`) },
   ]
-  const requirements = [
+  const requirements = prerequisites?.map(text=>({icon:BookOpen,text})) ?? [
     { icon: Headphones, text: t(`${base}.requirements.instrument`, { instrument: teacher?.instrument || t(`${base}.requirements.instrumentFallback`) }) },
     { icon: Music, text: t(`${base}.requirements.familiarity`) },
     { icon: Target, text: t(`${base}.requirements.dedication`) },
@@ -283,6 +298,7 @@ export function CourseDetailView({
   const mobileAction =
     !locked && nextClassHref ? (
       <EnterCourseModeButton
+        localOnly={localOnly}
         courseId={course.id}
         href={nextClassHref}
         courseTitle={course.title}
@@ -457,7 +473,7 @@ export function CourseDetailView({
                     <h2 id={`module-${section.id}`} className="min-w-0 font-heading text-lg font-bold tracking-tight">
                       {/* Module title opens the module overview page (full description + lessons). */}
                       <Link
-                        href={moduleOverviewHref(courseId, section.id)}
+                        href={section.href ?? moduleOverviewHref(courseId, section.id)}
                         className="rounded-sm transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                       >
                         {moduleTitle(section, si)}
@@ -568,10 +584,10 @@ export function CourseDetailView({
 
         {/* ── Summary card ── */}
         <aside className="hidden lg:block">
-          <div className="sticky top-[calc(var(--header-h)+1rem)] overflow-hidden rounded-2xl border border-border bg-card shadow-lift">
-            <div className="relative aspect-video bg-sunken">
+          <div className="sticky top-[calc(var(--header-h)+1rem)] max-h-[calc(100dvh-var(--header-h)-2rem)] overflow-y-auto rounded-2xl border border-border bg-card shadow-lift">
+            <div className={cn("relative bg-sunken", coverFit === 'contain' ? "aspect-[4/3]" : "aspect-video")}>
               {course.thumbnail_url ? (
-                <Image src={course.thumbnail_url} alt="" fill sizes="360px" className="object-cover" />
+                <Image src={course.thumbnail_url} alt="" fill sizes="360px" className={coverFit === 'contain' ? "object-contain" : "object-cover"} />
               ) : (
                 <span className="absolute inset-0" style={{ background: coverStyle(style?.name) }} aria-hidden />
               )}

@@ -35,7 +35,7 @@ export function OutlineClassRow({ cls, index, selected, onSelect }: OutlineClass
         type="button"
         onClick={onSelect}
         className={cn(
-          'flex h-12 w-full items-center gap-2 rounded-lg py-1.5 pl-3 pr-1.5 text-left transition-colors',
+          'flex min-h-12 w-full items-center gap-2 rounded-lg py-1.5 pl-3 pr-1.5 text-left transition-colors',
           selected
             ? 'bg-primary/10 text-primary'
             : 'text-foreground/70 hover:bg-foreground/[0.045] hover:text-foreground'

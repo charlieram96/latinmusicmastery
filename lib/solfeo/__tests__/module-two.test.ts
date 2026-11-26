@@ -6,10 +6,10 @@ import type {OrderingSequenceOptions} from '@/types/modules'
 const base='local-artifacts/solfeo-course/book-audit/'
 const books=Array.from({length:10},(_,i)=>JSON.parse(fs.readFileSync(`${base}local-solfeo-m02-c${String(i+1).padStart(2,'0')}.json`,'utf8')))
 describe('Module two manual and learning sequence',()=>{
- it('has nine lessons with practice and two quizzes, then only one ten-question exam',()=>{
+ it('has nine lessons with practice and concept quizzes, then only one ten-question exam',()=>{
   const section=JSON.parse(fs.readFileSync('local-artifacts/solfeo-course/structure.json','utf8')).sections[1]
   expect(section.classes).toHaveLength(10)
-  books.slice(0,9).forEach((b,i)=>{expect(b.pages.length).toBeGreaterThan(0);expect(b.practice.length).toBeGreaterThan(0);expect(moduleTwoQuiz(i+1,'es')).toHaveLength(2);expect(section.classes[i].items.map((x:{item_type:string})=>x.item_type)).toEqual(['VIDEO','EXERCISE','QUIZ'])})
+  books.slice(0,9).forEach((b,i)=>{expect(b.pages.length).toBeGreaterThan(0);expect(b.practice.length).toBeGreaterThan(0);expect(moduleTwoQuiz(i+1,'es')).toHaveLength(i===0?6:2);expect(section.classes[i].items.map((x:{item_type:string})=>x.item_type)).toEqual(['VIDEO','EXERCISE','QUIZ'])})
   expect(books[9].exam).toBe(true);expect(books[9].practice).toEqual([]);expect(section.classes[9].items.map((x:{item_type:string})=>x.item_type)).toEqual(['QUIZ']);expect(moduleTwoExam('es')).toHaveLength(10)
  })
  it('covers every source block and verified PDF paragraph',()=>{

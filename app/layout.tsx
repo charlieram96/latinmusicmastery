@@ -1,3 +1,4 @@
+import { ReferencePitch } from "@/components/reference-pitch";
 import type { Metadata } from "next";
 import { Inter, Montserrat } from "next/font/google";
 import { cookies } from "next/headers";
@@ -54,6 +55,7 @@ export default async function RootLayout({
               <PlaysenseProvider>
                 <PageLoadingProvider>
                   {children}
+                  <ReferencePitch />
                 </PageLoadingProvider>
               </PlaysenseProvider>
             </CourseModeProvider>

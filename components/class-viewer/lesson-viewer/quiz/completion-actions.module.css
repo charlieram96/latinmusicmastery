@@ -1,0 +1,11 @@
+/* Shared finish controls: compact touch targets, with breathing room. */
+.actions{display:flex;flex-direction:column;align-items:center;gap:18px;width:100%;margin:26px auto 12px;grid-column:1/-1}
+.actions>:is(button,a){display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;width:fit-content;max-width:min(100%,440px);min-height:44px;height:auto;margin:0;padding:11px 20px;border-radius:14px;font-size:14px;font-weight:650;line-height:1.4;white-space:normal;text-align:center;text-wrap:pretty;box-shadow:0 2px 0 hsl(var(--primary)/.2)}
+.actions>[data-secondary]{order:-1;background:hsl(var(--background)/.8);color:hsl(var(--foreground));border:1px solid hsl(var(--primary)/.35);box-shadow:none;font-weight:550}
+.actions>[data-secondary]:hover{background:hsl(var(--primary)/.08)}
+@media(max-width:639px){.actions{gap:16px;margin-top:22px}.actions>:is(button,a){max-width:100%;padding:10px 16px}}
+
+/* Make the reward destination visibly actionable beside the completion message. */
+.achievementsLink{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:6px 4px;padding:8px 14px;border:1px solid hsl(var(--primary)/.45);border-radius:12px;background:hsl(var(--primary)/.08);color:hsl(var(--foreground));font-weight:700;text-decoration:underline;text-underline-offset:3px;line-height:1.4}
+.achievementsLink:hover{background:hsl(var(--primary)/.16);border-color:hsl(var(--primary))}
+.achievementsLink:focus-visible{outline:2px solid hsl(var(--primary));outline-offset:3px}

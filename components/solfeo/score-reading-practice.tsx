@@ -1,0 +1,20 @@
+'use client'
+import {IntervalPractice} from './interval-practice'
+import {IntegratedReadingRoutine} from './integrated-reading-routine'
+import {KeySignaturePractice} from './key-signature-practice'
+import {IntervalRoutine} from './interval-routine'
+import {useState} from 'react'
+import {LessonStartCard} from '@/components/playsense-studio/shared/lesson-start-card'
+import {ManualBookPage,type ManualPage} from './manual-book-page'
+import {useBookTranslation} from './use-book-translation'
+import {Button} from '@/components/ui/button'
+export function ScoreReadingPractice({page,onComplete}:{page:ManualPage;onComplete:()=>void}){
+ const [started,setStarted]=useState(false)
+ const {t,es}=useBookTranslation()
+ if(!started)return <LessonStartCard inFlow title={t(page.title)} label={es?'Rutina de solfeo':'Solfege routine'} detail={page.blocks.some(b=>b.type==='interval-practice')?(es?'Escucha, canta y toca cuatro intervalos. Sigue el modelo en 4/4 y repite sin calificación.':'Listen, sing and play four intervals. Follow the model in 4/4 and repeat without grading.'):es?'Escucha, marca el pulso y canta cada frase. Repite sin calificación.':'Listen, keep the beat and sing each phrase. Repeat without grading.'} pills={[]} action={es?'Comenzar':'Start'} onStart={()=>setStarted(true)}/>
+ if(page.blocks.some(b=>b.type==='interval-practice'))return <IntervalPractice page={page} onComplete={onComplete}/>
+ if(page.blocks.some(b=>b.type==='reading-routines'))return <IntegratedReadingRoutine page={page} onComplete={onComplete}/>
+ if(page.blocks.some(b=>b.type==='interval-routine'))return <IntervalRoutine page={page} onComplete={onComplete}/>
+ if(page.blocks.some(b=>b.type==='key-routines'))return <KeySignaturePractice page={page} onComplete={onComplete}/>
+ return <section className="space-y-4"><h2 className="text-center text-xl font-semibold">{t(page.title)}</h2>{page.blocks.some(b=>b.type==='interval-routine')?<IntervalRoutine page={page}/>:<ManualBookPage page={page} practice settings={{bpm:90,volume:.5,metronome:true,countInBars:1}}/>}<Button onClick={onComplete}>{es?'Terminar práctica':'Finish practice'}</Button></section>
+}

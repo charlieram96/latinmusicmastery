@@ -21,7 +21,11 @@ it('counts one 3/4 measure, shares note/click timestamps, and stops both at the 
  expect(voices[4].start.mock.calls[0][0]).toBe(voices[0].start.mock.calls[0][0])
  expect(voices).toHaveLength(8);expect(playback.count).toBe(3);expect(playback.active).toEqual([])
  time=13.1;act(()=>vi.advanceTimersByTime(20));expect(playback.active).toEqual([0]);expect(playback.count).toBe(0)
- time=16.1;act(()=>vi.advanceTimersByTime(20));expect(playback.playing).toBe(false);expect(states.at(-1)?.playing).toBe(false)
+ expect(playback.pulseIndex).toBe(0)
+ time=14.1;act(()=>vi.advanceTimersByTime(20));expect(playback.pulseIndex).toBe(1);expect(playback.active).toEqual([0])
+ time=15.1;act(()=>vi.advanceTimersByTime(20));expect(playback.pulseIndex).toBe(2);expect(playback.active).toEqual([0])
+ time=15.9;act(()=>vi.advanceTimersByTime(20));expect(playback.pulseIndex).toBe(2);expect(playback.active).toEqual([])
+ time=16.1;act(()=>vi.advanceTimersByTime(20));expect(playback.pulseIndex).toBeNull();expect(playback.playing).toBe(false);expect(states.at(-1)?.playing).toBe(false)
  await act(async()=>playback.play(score,'test'));act(()=>window.dispatchEvent(new Event(BOOK_SOUND_STOP)));expect(playback.playing).toBe(false)
  expect(voices.every(o=>o.stop.mock.calls.length>=2)).toBe(true)
  // Only schedule the selected staff. Natural completion advances; manual stop repeats it.
@@ -45,4 +49,20 @@ it('counts one 3/4 measure, shares note/click timestamps, and stops both at the 
   expect(playback.section).toBe((index+1)%3)
  }
  act(()=>root.unmount());window.removeEventListener(BOOK_PLAYBACK_STATE,listener)
+})
+
+it('ignores legacy vocal samples and always plays digital notes while voice is disabled',async()=>{
+ vi.useFakeTimers()
+ const buffers:Array<{start:ReturnType<typeof vi.fn>;stop:ReturnType<typeof vi.fn>}>=[],oscillators:Array<{frequency:{value:number}}>=[]
+ const node=()=>({connect:vi.fn(),disconnect:vi.fn(),start:vi.fn(),stop:vi.fn(),onended:null})
+ class FakeAudio{currentTime=10;destination={};resume=vi.fn().mockResolvedValue(undefined);close=vi.fn();decodeAudioData=vi.fn().mockResolvedValue({duration:2.4});createBufferSource(){const n={...node(),buffer:null};buffers.push(n);return n}createOscillator(){const n={...node(),frequency:{value:0},type:'sine'};oscillators.push(n);return n}createGain(){return {gain:{value:0,setValueAtTime:vi.fn(),linearRampToValueAtTime:vi.fn()},connect:vi.fn(),disconnect:vi.fn()}}}
+ vi.stubGlobal('AudioContext',FakeAudio);vi.stubGlobal('fetch',vi.fn().mockResolvedValue({ok:true,arrayBuffer:async()=>new ArrayBuffer(8)}))
+ let playback!:ReturnType<typeof useBookAudio>;function Probe(){playback=useBookAudio(.7,undefined,100);return null}
+ const root=createRoot(document.createElement('div'));act(()=>root.render(<Probe/>))
+ const score={bpm:100,duration:12,events:['C4','D4','E4','F4','C4'].map((pitch,i)=>({pitch,frequency:261.63,start:i*2.4,duration:2.208,gain:.17,visualIndex:i}))}
+ await act(async()=>playback.play(score,'pilot',{C4:'/do.wav',D4:'/re.wav',E4:'/mi.wav',F4:'/fa.wav'}))
+ expect(buffers).toHaveLength(0);expect(fetch).not.toHaveBeenCalled()
+ expect(oscillators.some(n=>n.frequency.value===261.63)).toBe(true)
+ act(()=>playback.stop())
+ act(()=>root.unmount())
 })

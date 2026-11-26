@@ -21,14 +21,14 @@ export function typeIcon(type: QuestionType): LucideIcon {
   return META[type]?.icon ?? List
 }
 
-export function TypeChip({ type }: { type: QuestionType }) {
-  const { t } = useTranslation()
+export function TypeChip({ type,drawing=false }: { type: QuestionType;drawing?:boolean }) {
+  const { t,locale } = useTranslation()
   const meta = META[type]
-  const Icon = meta?.icon ?? List
+  const Icon = drawing?Hand:meta?.icon ?? List
   return (
     <span className="inline-flex h-6 items-center gap-1.5 rounded-full bg-primary/12 px-2.5 text-[11px] font-bold uppercase tracking-[0.06em] text-primary">
       <Icon className="h-3 w-3" />
-      {meta ? t(meta.key) : type}
+      {drawing?(locale==='es'?'Dibujo musical':'Musical drawing'):meta ? t(meta.key) : type}
     </span>
   )
 }

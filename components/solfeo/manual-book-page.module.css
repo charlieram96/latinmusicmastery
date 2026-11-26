@@ -1,6 +1,6 @@
 .sheet{max-width:1120px;margin:auto;padding:22px 30px;color:hsl(var(--foreground))}
 .heading{text-align:center;margin-bottom:22px}.heading>span{font-size:10px;font-weight:700;letter-spacing:.15em;color:hsl(var(--primary))}.heading h2{font-family:var(--font-heading),sans-serif;font-size:clamp(21px,2vw,29px);font-weight:800;line-height:1.2;margin:10px 0}.heading i{display:block;width:56px;height:3px;background:hsl(var(--primary));margin:16px auto 0;border-radius:3px}
-.blocks{font-size:16px;line-height:1.65;max-width:960px;margin:auto}.blocks>*+*{margin-top:18px}.blocks h3{font-weight:700;color:hsl(var(--primary))}.small{font-size:14px}.diagram{max-width:920px;margin:auto}.diagram>svg{display:block;width:100%;margin:auto;background:#fff;border-radius:12px;min-height:150px}.note{cursor:pointer;outline:none}.focusRing{stroke:transparent}.note:hover .focusRing,.note:focus .focusRing{stroke:#f58215;stroke-width:2}
+.blocks{font-size:16px;line-height:1.65;max-width:960px;margin:auto}.blocks>*+*{margin-top:18px}.blocks h3{font-weight:700;color:hsl(var(--primary))}.small{font-size:14px}.diagram{max-width:920px;margin:auto}.diagram>svg{display:block;width:100%;margin:auto;background:transparent;border-radius:12px;min-height:150px}.note{cursor:pointer;outline:none}.focusRing{stroke:transparent}.note:hover .focusRing,.note:focus .focusRing{stroke:#f58215;stroke-width:2}
 .manualCover{height:100%;min-height:480px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:13px;background:#265b4d;color:#fff;border-radius:12px;margin:12px;padding:24px}.manualCover h2{font-size:clamp(32px,5vw,52px);font-weight:800;line-height:1.05}.manualCover h3{font-size:clamp(20px,2.8vw,28px);line-height:1.2}.manualCover>p:first-child{font-size:11px;letter-spacing:.2em;color:#ffb775}.manualCover small{opacity:.8}
 @media(max-width:639px){.sheet{padding:18px 14px}.blocks{font-size:15px}.diagram>svg{min-width:420px}.diagram{overflow-x:auto}.heading h2{font-size:21px}}
 .sheet{animation:pageIn .35s ease-out}.blocks>div:not(.diagram){padding:14px 18px;border-left:3px solid hsl(var(--primary)/.25);border-radius:0 12px 12px 0;background:hsl(var(--muted)/.25);animation:pageIn .5s ease-out both}.blocks>div:nth-child(2){animation-delay:.08s}.blocks>div:nth-child(3){animation-delay:.14s}.blocks mark{color:inherit;background:linear-gradient(transparent 72%,hsl(var(--primary)/.23) 72%);background-repeat:no-repeat;background-size:100% 100%;font-weight:600;animation:underlineIn .85s ease-out both}.heading i{animation:underlineIn .6s ease-out both}
@@ -8,7 +8,7 @@
 @media(prefers-reduced-motion:reduce){.sheet,.blocks>div:not(.diagram),.blocks mark,.heading i{animation:none}}
 
 .manualCover{min-height:100%;margin:0;border-radius:0;padding:30px 24px 65px}.blocks>div:not(.diagram){padding:10px 16px}.blocks>*+*{margin-top:12px}.blocks{line-height:1.55;max-width:1040px}
-.diagram{color:hsl(var(--foreground));--manual-muted:hsl(var(--foreground)/.65);--manual-line:hsl(var(--border));--manual-green:#265b4d}.diagram>svg{background:transparent;border-radius:0}.diagram :global(text){font-family:inherit}.diagram :global(line){shape-rendering:geometricPrecision}:global(.dark) .diagram{--manual-green:#83d6b4}
+.diagram{color:var(--notation-ink);--manual-muted:hsl(var(--foreground)/.65);--manual-line:hsl(var(--border));--manual-green:var(--notation-guide)}.diagram>svg{background:transparent;border-radius:0}.diagram :global(text){font-family:inherit}.diagram :global(line){shape-rendering:geometricPrecision}:global(.dark) .diagram{--manual-green:#83d6b4}
 .diagram :global(.manual-note){opacity:1;animation:none}
 @keyframes noteIn{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.diagram :global(.manual-note){animation:none}}
@@ -42,7 +42,11 @@
 .staffPage .blocks{font-size:14px;line-height:1.5}.staffPage .illustrated{grid-template-columns:minmax(240px,.85fr) minmax(0,1.8fr)}.staffPage .diagram>svg{max-height:280px!important;min-height:0}.staffPage .heading{margin-bottom:14px}
 
 /* Chapter-two conducting pages reserve room for both the gesture and staff. */
-.conductPage .bookFigures .diagram>svg{min-height:0;max-height:120px!important}.conductPage .bookFigures{display:grid;gap:12px}.conductPage .bookIllustrated{align-items:start}
+.conductPage .bookIllustrated{grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
+.conductPage .bookFigures{display:grid;gap:20px;min-width:0}
+.conductPage .bookFigures .diagram{width:100%;max-width:1100px}
+.conductPage .bookFigures .diagram>svg{min-height:0;max-height:none!important}
+@media(max-width:639px){.conductPage .bookFigures{gap:16px}.conductPage .bookFigures .diagram>svg{min-width:560px}}
 
 .completionPage .bookIllustrated{align-items:start}
 
@@ -65,4 +69,159 @@
 /* Consecutive historical lessons share the available book page. */
 .sourceSections{display:flex;flex-direction:column;gap:1.25rem;width:100%}
 .sourceSections h3{margin:0 0 .5rem}
-.sourceSections .listeningLayout{min-height:0}
+.sourceSections .listeningLayout{width:100%;min-width:0;min-height:0;box-sizing:border-box}
+
+/* Editorial opening: oversized typography, generous margins and quiet credits. */
+.manualCover {
+ container-type:inline-size; position:relative; isolation:isolate; overflow:hidden;
+ display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0,1fr) auto; align-items:stretch; justify-content:stretch;
+ height:100%; min-height:540px; gap:20px; margin:0; border-radius:0;
+ padding:clamp(24px,3.5vw,52px) clamp(24px,4vw,64px) 38px;
+ text-align:left; color:#faf8ef;
+ background:radial-gradient(ellipse at 48% 30%,#316758 0%,transparent 65%),linear-gradient(130deg,#163f36,#235549 65%,#173f37);
+}
+.manualCover::before { content:''; position:absolute; inset:16px; border:1px solid #ddc69924; pointer-events:none; z-index:-1; }
+.coverMasthead { display:flex; justify-content:space-between; align-items:center; gap:20px; font-size:clamp(13px,1.2cqw,16px); font-weight:600; letter-spacing:.14em; color:#dfc699; }
+.coverMasthead>span:last-child { font-size:clamp(13px,1.1cqw,15px); letter-spacing:.12em; text-align:right; }
+.coverTitleBlock { display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:18px 0 28px; }
+.coverRule { width:40px; height:2px; background:#e7b078; margin-bottom:22px; }
+.manualCover .coverTitleBlock h2 { margin:0; font-family:var(--font-montserrat),sans-serif; font-size:clamp(38px,7.8cqw,100px); font-weight:800; letter-spacing:-.055em; line-height:.98; }
+.manualCover .coverTitleBlock h2 span { font-weight:500; letter-spacing:.015em; font-size:.82em; }
+.manualCover .coverTitleBlock h3 { max-width:32ch; margin:24px 0 0; font-size:clamp(16px,2cqw,25px); font-weight:400; line-height:1.45; color:#e1ece5; text-wrap:balance; }
+.coverColophon { display:flex; align-items:flex-end; gap:clamp(20px,4cqw,60px); padding-top:18px; border-top:1px solid #ddc69938; padding-right:22%; }
+.coverLabel { display:block; font-size:12px; letter-spacing:.1em; color:#dfc699; }
+.coverColophon p { margin:5px 0 0; font-size:14px; }
+.coverColophon small { display:block; margin-top:7px; font-size:12px; color:#bdcec4; }
+.coverColophon .coverSubjects { max-width:24ch; font-size:14px; line-height:1.8; color:#d4e1d8; text-wrap:balance; }
+@container (max-width:550px) {
+ .coverMasthead { flex-direction:column; align-items:flex-start; gap:8px; font-size:13px; line-height:1.5; letter-spacing:.1em; }
+ .coverMasthead>span:last-child { font-size:13px; text-align:left; }
+ .coverColophon { flex-direction:column; align-items:flex-start; gap:10px; padding-right:0; padding-bottom:45px; }
+ .coverColophon .coverSubjects { max-width:none; padding-right:70px; }
+ .coverTitleBlock { padding-block:12px; }
+ .manualCover .coverTitleBlock h3 { margin-top:16px; }
+}
+
+/* Reading paragraphs stay consistent even in compact illustrated layouts. */
+.sheet [data-lesson-prose=true]{font-size:var(--lesson-reading-size,17px)!important;line-height:var(--lesson-reading-leading,1.7)!important}
+
+.staffPage .diagram>svg[data-staff-map=true]{max-height:none!important;min-height:0;min-width:0;width:100%}.staffPage .illustrated>.diagram{align-self:center}
+
+.diagram{--manual-note-label-bg:#fff1db;--manual-note-label-fg:#713b08}.note[data-sounding=true] .focusRing{stroke:#f58215;stroke-width:2}.soundingName{animation:noteNameAppear 180ms ease-out;transform-box:fill-box;transform-origin:center}@keyframes noteNameAppear{from{opacity:.3;transform:translateY(3px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}:global(.dark) .diagram{--manual-note-label-bg:#503614;--manual-note-label-fg:#fff0d1}:global([data-paused=true]) .soundingName{animation:none}@media(prefers-reduced-motion:reduce){.soundingName{animation:none}}
+
+.noteMapLayout{grid-template-columns:minmax(250px,.8fr) minmax(0,1.5fr);align-items:stretch}.noteMapLayout>.expandedDiagram{display:flex}.noteMaps{width:100%;display:flex;flex-direction:column;justify-content:space-between;gap:26px;min-height:430px;padding:12px 0}.noteMaps>div{width:100%;min-width:0}.noteMaps svg{width:100%;height:auto;display:block;overflow:hidden}.noteMaps text{font-weight:600}@media(max-width:800px){.noteMapLayout{grid-template-columns:1fr}.noteMaps{min-height:0;gap:24px;padding:8px 0}.noteMaps svg{min-width:0}}
+
+.sheet{container-type:inline-size}.noteMaps{justify-content:flex-start;gap:28px;min-height:0}.noteMapLayout{align-items:start}@container(max-width:1000px){.noteMapLayout{grid-template-columns:1fr}.noteMapLayout .bookProse{display:grid;grid-template-columns:1fr 1fr;gap:16px}.noteMapLayout .bookProse>*+*{margin-top:0}.noteMapLayout .listeningText>button{width:auto}.noteMaps{gap:22px}}@container(max-width:550px){.noteMapLayout .bookProse{grid-template-columns:1fr}.noteMaps{gap:20px}}
+
+/* Ledger notes use the same readable row scale as the preceding note maps. */
+.ledgerMaps{gap:42px;padding:16px 0;min-height:360px;justify-content:space-between}
+.ledgerMaps[data-kids-ledgers=true]>div{padding:16px 8px 10px;border:1px solid #b6d8ce;border-radius:22px;background:var(--notation-paper);color:var(--notation-ink);box-shadow:0 5px 0 #b6d8ce40}
+.ledgerMaps[data-kids-ledgers=true]>div:nth-child(2){background:var(--notation-paper);border-color:#d3bfea}
+@media(max-width:800px){.ledgerMaps{min-height:0;gap:30px}}
+
+.ledgerCaption{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 12px;min-height:48px;padding:4px 12px 10px;text-align:center;font-size:16px;line-height:1.4;color:var(--manual-note-label-fg)}
+.ledgerCaption strong{padding:3px 14px;border:1px solid #f58215;border-radius:20px;background:var(--manual-note-label-bg);font-size:19px}
+.ledgerCaption span:not(.ledgerHint){font-weight:600}.ledgerHint{font-size:14px;color:hsl(var(--muted-foreground))}
+
+.sheet[data-duration-intro=true]{min-height:100%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding-block:clamp(42px,7vh,90px)}
+.sheet[data-duration-intro=true]>.heading{margin-bottom:28px}
+
+/* Reading precedes notation in both worlds; give the staff the full page width. */
+.sheet .listeningLayout,
+.sheet .bookIllustrated{grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}
+.sheet .listeningLayout .bookProse{display:block}
+.sheet .listeningLayout .bookProse>*+*{margin-top:8px}
+.sheet .listeningText>button{width:auto;max-width:100%}
+.sheet .listeningLayout>.expandedDiagram>svg{width:100%;height:auto;max-height:none!important}
+.sheet .bookFigures{width:100%;min-width:0}
+.bookProse>div:has(table){overflow-x:auto}
+.bookProse table{width:100%;border-collapse:collapse;text-align:left;font-size:inherit}
+.bookProse caption{text-align:left;font-weight:700;padding:0 0 12px}
+.bookProse th,.bookProse td{padding:12px;vertical-align:top;border-bottom:1px solid hsl(var(--border));line-height:1.55}
+.bookProse thead th{background:hsl(var(--primary)/.08)}
+.bookProse th{font-weight:700}
+.bookProse h3{margin-top:24px;margin-bottom:10px;font-size:19px;font-weight:750}
+
+.listeningExamples{display:grid;gap:32px;width:100%;min-width:0}.listeningExample{min-width:0}.exampleHeader{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:12px}.exampleHeader>div{flex:1;min-width:0}.exampleHeader h3{color:var(--manual-green);font-size:clamp(17px,1.5vw,22px);font-weight:700;margin:0 0 8px}.exampleHeader p{font-size:15px;line-height:1.6;margin:0}.exampleHeader>button{flex:0 1 310px;min-width:220px}.listeningExample>svg{display:block;width:100%;height:auto;max-height:none!important}@media(max-width:700px){.exampleHeader{flex-direction:column;align-items:stretch;gap:12px}.exampleHeader>button{flex:auto;min-width:0;width:100%}}
+
+/* Each independent example clips its source engraving to its own viewport. */
+.listeningExample>svg{overflow:hidden}
+
+.exampleHeader>.examplePlayback{flex:0 1 310px;min-width:220px;display:flex;flex-direction:column;gap:8px}.examplePlayback>button{width:100%}.examplePlayback label{line-height:1.4}@media(max-width:700px){.exampleHeader>.examplePlayback{flex:auto;min-width:0;width:100%}}
+
+/* Score rows keep legible engraving at narrow widths instead of shrinking. */
+.diagram:has(>svg[data-standard-staff]),.listeningExample:has(>svg[data-standard-staff]){min-width:0;overflow-x:auto}
+.diagram svg[data-standard-staff]{height:auto;max-height:none!important}
+/* Give engraved systems the full reading width: side padding used to hide the
+   final bar just beyond the visible edge at the standard staff scale. */
+.sheet:has(svg[data-standard-staff]){padding-inline:0}
+.sheet:has(svg[data-standard-staff]) .diagram{max-width:100%}
+
+/* Optional reference panel beside playback, before the staff. */
+.playbackReferenceRow{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);align-items:start;gap:16px;margin-top:16px;margin-bottom:8px}
+.playbackReferenceRow>button{margin:0;width:100%;max-width:none}
+.playbackReference{min-width:0}
+.playbackReference .bookProse>div{padding:12px 16px;border:1px solid hsl(var(--primary)/.35);border-radius:12px;background:hsl(var(--muted)/.35)}
+.playbackReference summary{min-height:44px;align-content:center}
+.playbackReference table{font-size:14px}
+.playbackReference th,.playbackReference td{padding:8px}
+@media(max-width:850px){.playbackReferenceRow{grid-template-columns:minmax(0,1fr)}.playbackReferenceRow>button{max-width:340px}}
+
+/* Two compact reference tabs share the height of the listening card. */
+.playbackReferenceRow:has([data-scale-pattern])>button{min-height:94px}
+.playbackReference:has([data-scale-pattern]) .bookProse{display:grid;gap:6px}
+.playbackReference:has([data-scale-pattern]) .bookProse>div{padding:0;margin:0;border-radius:10px}
+.playbackReference:has([data-scale-pattern]) summary{min-height:42px;padding:8px 12px!important;box-sizing:border-box;font-size:14px;font-weight:700;line-height:1.3;color:var(--orange,#f28c18);cursor:pointer;align-content:center}
+.playbackReference:has([data-scale-pattern]) details>div,.playbackReference:has([data-scale-pattern]) details>p{margin:12px!important}
+.playbackReference [data-degree-flow]{display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:8px;padding:0;margin:16px 0;list-style:none}
+.playbackReference [data-degree-flow] li{display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 6px;border:1px solid currentColor;border-radius:10px;text-align:center;background:hsl(var(--muted)/.4)}
+.playbackReference [data-distance=tone]{color:var(--orange,#f28c18)}
+.playbackReference [data-distance=semitone]{color:var(--manual-green,#299477)}
+.playbackReference [data-degree-flow] span{font-size:15px;font-weight:700;white-space:nowrap}
+.playbackReference [data-degree-flow] strong{font-size:23px}
+.playbackReference [data-degree-flow] small{font-size:12px;line-height:1.3}
+.playbackReference [data-scale-rule]{padding:12px;border-left:3px solid var(--orange,#f28c18);border-radius:6px;background:hsl(var(--primary)/.08);line-height:1.6}
+
+/* Symbols introduced in prose must remain as legible as the note names. */
+.bookProse [data-accidental-symbol] { font-size:1.5em; line-height:0; vertical-align:-.04em; font-weight:400; }
+
+.diagramCaption{padding:0 40px;margin-bottom:8px}.diagramCaption>h3{color:var(--manual-green);font-size:20px;font-weight:700;margin-bottom:16px}.diagramCaption .bookProse h3{font-size:18px;margin-bottom:10px}.diagramCaption .bookProse{font-size:16px;line-height:1.65}@media(max-width:639px){.diagramCaption{padding-inline:12px}}
+.listeningExample>.bookProse{margin-bottom:28px;line-height:1.65;font-size:16px}
+
+/* Compact key-signature references, shared by lesson and preview surfaces. */
+.bookProse>div:has(>[data-key-signature-reference]){padding:0;border:0;background:transparent;overflow:visible}
+.bookProse [data-key-signature-reference]{border:1px solid hsl(var(--primary)/.35);border-radius:12px;background:hsl(var(--muted)/.2);overflow:hidden}
+.bookProse [data-key-signature-reference]>summary{padding:15px 18px;min-height:48px;box-sizing:border-box;color:var(--orange,#f28c18);font-weight:700;font-size:17px;line-height:1.45;cursor:pointer}
+.bookProse [data-key-signature-reference]>summary:hover{background:hsl(var(--primary)/.07)}
+.bookProse [data-key-signature-reference]>summary:focus-visible{outline:2px solid var(--orange,#f28c18);outline-offset:-4px;border-radius:10px}
+.bookProse [data-key-signature-reference][open]>summary{border-bottom:1px solid hsl(var(--primary)/.2)}
+.bookProse [data-key-signature-content]{padding:18px;line-height:1.65}
+.bookProse [data-key-signature-content]>*+*{margin-top:16px}
+.bookProse [data-reference-table]{overflow-x:auto}
+.bookProse [data-reference-table] table{min-width:480px}
+@media(max-width:639px){.bookProse [data-key-signature-reference]>summary{padding:12px;font-size:16px}.bookProse [data-key-signature-content]{padding:12px}}
+
+/* Shared discoverability for lesson listening actions and expandable tabs. */
+.sheet :is(button,summary,[role=tab]){border:1px solid var(--notation-accent,hsl(var(--primary)));border-radius:10px}
+.sheet :is(button,summary,[role=tab]):focus-visible{outline:2px solid var(--notation-accent,hsl(var(--primary)));outline-offset:3px}
+.sheet summary{padding:8px 12px;cursor:pointer}
+
+/* Close the complete example, including its playback, before the next model.
+   Do not draw a separator between a header playback card and its own staff. */
+.diagram:has(> [data-listen-example]),
+.diagram:has(> div > [data-listen-example]),
+.listeningExample{
+ padding-bottom:24px;
+ margin-bottom:24px;
+ border-bottom:1px solid hsl(var(--primary)/.28);
+}
+@media(max-width:639px){
+ .diagram:has(> [data-listen-example]),
+ .diagram:has(> div > [data-listen-example]),
+ .listeningExample{padding-bottom:18px;margin-bottom:18px}
+}
+.listeningLayout:has(> .listeningText [data-listen-example]){
+ padding-bottom:24px;
+ margin-bottom:24px;
+ border-bottom:1px solid hsl(var(--primary)/.28);
+}

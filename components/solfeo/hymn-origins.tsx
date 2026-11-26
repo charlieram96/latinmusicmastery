@@ -1,5 +1,6 @@
 'use client'
 import {HistoryDetail} from './history-detail'
+import {HymnDetail} from './hymn-detail'
 import {useTranslation} from '@/components/language-provider'
 export function HymnOrigins(){
  const {locale}=useTranslation(),es=locale==='es'
@@ -11,6 +12,6 @@ export function HymnOrigins(){
   </div>
   <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">{['Ut queant laxis','Resonare fibris','Mira gestorum','Famuli tuorum','Solve polluti','Labii reatum'].map((line,i)=><div key={line} className="rounded-xl border bg-background px-4 py-2"><strong className="text-xl text-primary">{['Ut','Re','Mi','Fa','Sol','La'][i]}</strong><p className="text-sm italic">{line}</p></div>)}</div>
   <p className="text-sm leading-relaxed">{es?<><strong>Si</strong> se incorporó después a partir de las iniciales de <em>Sancte Iohannes</em> («San Juan»). <strong>Do</strong> se difundió como sustituto de Ut desde el siglo XVII.</>:<><strong>Si</strong> was added later from the initials of <em>Sancte Iohannes</em> (“Saint John”). <strong>Do</strong> became widespread as a replacement for Ut from the seventeenth century.</>}</p>
-  <p className="text-xs text-muted-foreground">{es?'Los iconos abren las imágenes históricas, con autor, fecha y procedencia.':'The icons open historical images with artist, date and source.'} <a className="text-primary underline" href="https://www.larousse.fr/encyclopedie/musdico/Ut_queant_laxis/170480" target="_blank" rel="noreferrer">{es?'Referencia del himno':'Hymn reference'} ↗</a></p>
+  <p className="text-xs text-muted-foreground">{es?'Los iconos abren las imágenes históricas, con autor, fecha y procedencia.':'The icons open historical images with artist, date and source.'} <HymnDetail/></p>
  </div>
 }

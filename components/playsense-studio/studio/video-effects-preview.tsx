@@ -10,6 +10,7 @@ import { LessonTipCard } from '../shared/lesson-tip-card'
 import { LessonStartCard } from '../shared/lesson-start-card'
 import { videoPreviewCues, videoRoundAt } from '@/lib/playsense-studio/video-preview-cues'
 import { lessonPresentationFor } from '@/lib/playsense-studio/lesson-presentation'
+import { WatchDemonstrationBanner } from '../shared/watch-demonstration-banner'
 import { LessonVideoPlayer } from '@/components/class-viewer/lesson-viewer/lesson-video-player'
 
 import {useAudioSource,useSelectedAudio} from '../shared/use-audio-source'
@@ -139,7 +140,7 @@ export function EffectsPlayer({ videoUrl, es, showSobao, title, videoRef, onDura
         onPlay={() => { setPhase('playing'); setError('') }}
         onEnded={() => setPhase('ended')}
         onError={() => { setError(es ? 'No se pudo cargar el video.' : 'Unable to load the video.'); setPhase('paused') }} />
-      <VideoWatermark />
+      <WatchDemonstrationBanner videoRef={video} /><VideoWatermark />
       {active && showSobao && technique && annotations.map(annotation => <div key={annotation.kind} className={styles.annotation} style={{ left: picture.x, top: picture.y, width: picture.width, height: picture.height }}>
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden><path d={annotation.path} /><circle cx={annotation.x} cy={annotation.y} r="4" /></svg>
         <span className={styles.annotationLabel} style={{ left: annotation.left, top: annotation.top }}>{annotation.label}</span>

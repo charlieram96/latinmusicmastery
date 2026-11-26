@@ -19,10 +19,10 @@
 // CSS pendulum, and it is exactly why the scheduler must never see it: a
 // rounded tempo is cumulative phase error for a phase-locked click.
 
-import { createPortal } from 'react-dom';
+import {Popover, PopoverContent, PopoverTrigger} from '@/components/ui/popover';
 import {useStudioText} from '../../studio/use-studio-text';
 import { Bell, BellOff, Minus, Plus } from 'lucide-react';
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type CSSProperties } from 'react';
+import { useLayoutEffect, useRef, useState, type ReactNode, type CSSProperties } from 'react';
 
 const MIN_RATE = 0.1;
 const MAX_RATE = 2;
@@ -64,41 +64,15 @@ export function ChronometerControl({
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement | null>(null);
 
-  const panelRef = useRef<HTMLDivElement | null>(null);
-  const [compactBounds, setCompactBounds] = useState<CSSProperties | null>(null);
+  const [compact, setCompact] = useState(false);
   useLayoutEffect(() => {
-    if (!open || !ref.current?.closest('[data-kids-score-workspace]')) {
-      setCompactBounds(null);
-      return;
-    }
-    const position = () => {
-      const trigger = ref.current!.getBoundingClientRect();
-      const frame = ref.current!.closest('.ws-media, .ws-frame, [data-kids-score-workspace]')!.getBoundingClientRect();
-      const width = Math.min(220, frame.width - 16);
-      const headerBottom = ref.current!.closest('.lx')?.querySelector('[data-lesson-top-bar]')?.getBoundingClientRect().bottom ?? 0;
-      const top = Math.max(8, headerBottom + 8, frame.top + 8);
-      setCompactBounds({ position: 'fixed', bottom: 'auto', right: 'auto', width, left: Math.max(frame.left + 8, Math.min(trigger.left, frame.right - width - 8)), top, maxHeight: Math.max(80, Math.min(trigger.top - top - 6, frame.height - 16)), zIndex: 100, overflowY: 'auto' });
-    };
-    position();
-    window.addEventListener('resize', position);
-    window.addEventListener('scroll', position, true);
-    return () => { window.removeEventListener('resize', position); window.removeEventListener('scroll', position, true); };
+    if(open) setCompact(!!ref.current?.closest('[data-kids-score-workspace]'));
   }, [open]);
   const effectiveBpm = Math.round(baseBpm * playbackRate);
   const beatSeconds = effectiveBpm > 0 ? 60 / effectiveBpm : 0;
   const active = Math.abs(playbackRate - 1) > 0.001;
 
   const setBpm = (bpm: number) => onRateChange(clampRate(bpm / baseBpm));
-
-  // --- close popover on outside pointerdown ---
-  useEffect(() => {
-    if (!open) return;
-    const onDown = (e: PointerEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node) && !panelRef.current?.contains(e.target as Node)) setOpen(false);
-    };
-    window.addEventListener('pointerdown', onDown);
-    return () => window.removeEventListener('pointerdown', onDown);
-  }, [open]);
 
   // The pendulum arm swings once per beat; `alternate` makes a full L↔R cycle
   // take two beats, matching how a real metronome ticks each way.
@@ -108,14 +82,11 @@ export function ChronometerControl({
   } as const;
 
   const panel = (
-        <div
-          ref={panelRef}
-          data-kids-score-popover={compactBounds ? "" : undefined}
-          style={compactBounds ?? undefined}
-          onKeyDown={event => { if (event.key === "Escape") setOpen(false); }}
-          role="dialog"
+        <PopoverContent
+          data-kids-score-popover={compact ? "" : undefined}
+          side="top" align="end" sideOffset={8} collisionPadding={12}
           aria-label="Chronometer"
-          className="st-chrono-pop absolute bottom-full right-0 z-20 mb-2 w-[236px] rounded-xl border border-border bg-popover/95 p-3.5 shadow-[0_10px_30px_rgba(0,0,0,0.5)] backdrop-blur-md"
+          className={`st-chrono-pop max-h-[var(--radix-popover-content-available-height)] max-w-[calc(100vw-24px)] overflow-y-auto rounded-xl border border-border bg-popover p-3.5 shadow-xl ${compact ? 'w-[220px]' : 'w-[236px]'}`}
         >
           {/* Pendulum + BPM readout */}
           <div className="flex items-center gap-3">
@@ -229,14 +200,14 @@ export function ChronometerControl({
               Not aligned to the recording here
             </p>
           )}
-        </div>
+        </PopoverContent>
   );
 
   return (
+    <Popover open={open} onOpenChange={setOpen}>
     <div ref={ref} className="relative">
-      <button
+      <PopoverTrigger asChild><button
         type="button"
-        onClick={() => setOpen((o) => !o)}
         className="st-iconbtn"
         aria-haspopup="dialog"
         aria-expanded={open}
@@ -258,10 +229,10 @@ export function ChronometerControl({
             {effectiveBpm}
           </span>
         </span>
-      </button>
-
-      {open && (compactBounds ? createPortal(panel, document.body) : panel)}
+      </button></PopoverTrigger>
+      {panel}
     </div>
+    </Popover>
   );
 }
 

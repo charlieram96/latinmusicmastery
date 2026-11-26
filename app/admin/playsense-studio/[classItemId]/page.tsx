@@ -1,3 +1,4 @@
+import { localCourseDraft } from '@/lib/courses/local-course-drafts'
 import { CASCARA_RIGHT_HAND_ITEM, withWatchIntro } from '@/lib/playsense-studio/watch-intro-template';
 import { RITMO_SOURCE_PATH, RITMO_SOURCE_DURATION } from '@/lib/playsense-studio/ritmo-presentation';
 import { usesLocalTimbalIntro, replaceTimbalIntroItems, TIMBAL_INTRO_ORIGINAL, TIMBAL_INTRO_SOURCE, TIMBAL_RITMO_ORIGINAL, TIMBAL_RITMO_SOURCE, TIMBAL_VARIACIONES_ORIGINAL, TIMBAL_VARIACIONES_SOURCE } from '@/lib/courses/local-timbal-intro';
@@ -63,7 +64,7 @@ export default async function PlaysenseStudioPage({ params }: PageProps) {
     const item = localItem((await readLocalSolfeo()).sections, classItemId);
     const locale = await getServerLocale();
     if(item.class_id.startsWith('local-solfeo-m01-'))return <ModuleOneExperience number={Number(item.class_id.slice(-2))} exercise={item.item_type==='EXERCISE'} quiz={item.item_type==='QUIZ'} headerContext={{title:(locale==='es'?item.title_es:item.title)||item.title,module:locale==='es'?'Módulo 1: Elementos de la notación musical':'Module 1: Elements of musical notation',editorLinks:<Link href={`/solfeo-preview?class=${item.class_id}`}>{locale==='es'?'Vista del estudiante':'Student view'}</Link>}}/>;
-    if(!item.class_id.startsWith('local-solfeo-m01-')){
+    if(!item.class_id.startsWith('local-solfeo-m01-') && classItemId!=='local-solfeo-m02-c01-exercise'){
       const draft=await readLocalSolfeo();
       const section=draft.sections.find(s=>s.classes.some(c=>c.id===item.class_id));
       return <CourseBookExperience classId={item.class_id} exercise={item.item_type==='EXERCISE'} quiz={item.item_type==='QUIZ'} headerContext={{title:(locale==='es'?item.title_es:item.title)||item.title,module:(locale==='es'?section?.title_es:section?.title)||section?.title||'Applied Solfege',editorLinks:<><Link href={`/admin/courses/${LOCAL_SOLFEO_COURSE_ID}?class=${item.class_id}`} className="text-primary">{locale==='es'?'Editar curso':'Edit course'}</Link><Link href={`/solfeo-preview?class=${item.class_id}`} className="ml-4 text-primary">{locale==='es'?'Vista del estudiante':'Student view'}</Link></>}}/>;
@@ -102,6 +103,8 @@ export default async function PlaysenseStudioPage({ params }: PageProps) {
   const owningClass = classItem.class as
     | { id: string; section: { course_id: string } | null }
     | null;
+  const localOwner = await localCourseDraft(classItemId);
+  if (owningClass?.section && localOwner) owningClass.section.course_id = localOwner.course.id;
   const backHref = adminStudioBackHref({
     courseId: owningClass?.section?.course_id,
     classId: owningClass?.id,

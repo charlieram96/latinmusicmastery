@@ -25,7 +25,7 @@ export function seedAnswers(questions: QuizQuestion[]): Record<string, unknown> 
   for (const q of questions) {
     if (q.question_type === 'ordering_sequence') {
       const items = ((q.options ?? {}) as Record<string, unknown>).items as OrderItem[] | undefined
-      init[q.id] = shuffleStable((items ?? []).map((it) => it.id), q.id)
+      init[q.id] = (q.options as {presentation?:string})?.presentation==='staff-spaces'?Array(items?.length??4).fill(''):shuffleStable((items ?? []).map((it) => it.id), q.id)
     } else if (q.question_type === 'piece_placement' || q.question_type === 'matching_pairs') {
       init[q.id] = {}
     }

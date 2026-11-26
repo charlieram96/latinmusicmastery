@@ -10,6 +10,7 @@ import { enrollInCourse } from '@/app/actions/progress'
 import { useTranslation } from '@/components/language-provider'
 
 interface EnterCourseModeButtonProps extends Omit<ComponentProps<typeof Button>, 'onClick'> {
+  localOnly?: boolean
   moduleId?: string
   courseId: string
   courseTitle?: string
@@ -18,6 +19,7 @@ interface EnterCourseModeButtonProps extends Omit<ComponentProps<typeof Button>,
 }
 
 export function EnterCourseModeButton({
+  localOnly = false,
   moduleId,
   courseId,
   courseTitle,
@@ -35,7 +37,7 @@ export function EnterCourseModeButton({
     setIsLoading(true)
 
     // Enroll in course (or update last accessed time if already enrolled)
-    await enrollInCourse(courseId)
+    if (!localOnly) await enrollInCourse(courseId)
 
     
     setTimeout(() => {

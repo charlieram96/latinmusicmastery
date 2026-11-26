@@ -1,5 +1,6 @@
 'use client'
-import { useMemo, useState } from 'react'
+import {Spider} from './spider'
+import { useState } from 'react'
 import { useTranslation } from '@/components/language-provider'
 import { GardenFrame } from './first-garden'
 import { KidsCorcheita } from './answer-reaction'
@@ -8,13 +9,12 @@ import { lessonNote } from '@/lib/solfeo/notes'
 import s from './clef-introduction.module.css'
 // The spiral wraps G4 on the second line; the same path guides the spider and thread.
 const thread='M268 240 C267 226 281 219 291 230 C306 249 285 273 261 262 C235 251 236 231 250 210 C264 190 287 169 287 143 C287 127 283 116 279 111 C264 120 258 137 261 156 C265 185 271 214 276 243 C280 266 288 292 276 308 C267 320 248 314 248 303 C248 297 251 294 255 294'
-function Spider(){return <g aria-hidden="true"><path d="M-7-6-16-15-23-8M-9-2-22-7-27 2M-9 3-23 5-25 15M-6 7-16 15-16 23M7-6l9-9 7 7M9-2l13-5 5 9M9 3l14 2 2 10M6 7l10 8v8" fill="none" stroke="#171920" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"/><ellipse cy="-5" rx="11" ry="12" fill="#111318" stroke="#8a94a6" strokeWidth=".8"/><circle cy="6" r="9" fill="#252832" stroke="#8a94a6" strokeWidth=".7"/><ellipse cx="-4" cy="-9" rx="3" ry="4" fill="#454b59"/><circle cx="-3.5" cy="4" r="3.3" fill="white"/><circle cx="3.5" cy="4" r="3.3" fill="white"/><circle cx="-3" cy="4.5" r="1.6" fill="#08090c"/><circle cx="3" cy="4.5" r="1.6" fill="#08090c"/><path d="M-3 10q3 3 6 0" fill="none" stroke="#f5f5ff" strokeWidth="1.2" strokeLinecap="round"/></g>}
+
 
 export function ClefIntroduction(){
  const {locale}=useTranslation(),es=locale==='es'
  const [phase,setPhase]=useState<'ready'|'weaving'|'woven'|'handing'|'searching'|'done'>('ready'),[run,setRun]=useState(0),[info,setInfo]=useState<number|null>(null),[error,setError]=useState(false)
  const sound=useNoteDemonstration({metronome:false,countInBars:0,volume:.5})
- const reaction=useMemo(()=>phase==='done'?{result:'correct' as const,id:run}:undefined,[phase,run])
  const hearSol=()=>{setError(false);void sound.play([{frequency:lessonNote('G4').frequency,beats:1,index:0}],{preview:true}).catch(()=>setError(true))}
  const weave=()=>{setRun(n=>n+1);setPhase(window.matchMedia('(prefers-reduced-motion: reduce)').matches?'woven':'weaving')}
  const deliver=()=>{setPhase(window.matchMedia('(prefers-reduced-motion: reduce)').matches?'done':'handing')}
@@ -27,7 +27,7 @@ export function ClefIntroduction(){
   ['🧵','¿Dónde va?','Me escriben al comienzo del pentagrama. Mi espiral abraza la segunda línea, contando desde abajo.'],
   ['🎵','¿Para qué sirve?','Esa segunda línea es la casa de Sol4. Con esa pista encontramos las demás notas, subiendo o bajando por líneas y espacios.']
  ]:[['🗝️','What is it?','I am the treble clef: a musical symbol that helps us read note names.'],['🧵','Where does it go?','Write me at the beginning of the staff. My spiral wraps around the second line, counting from the bottom.'],['🎵','What does it do?','That second line is G4’s home. From there we can find the other notes, moving up or down through lines and spaces.']]
- return <GardenFrame hideMascot reaction={reaction} title={es?'La arañita teje una clave':'A spider weaves a clef'} detail={detail}>
+ return <GardenFrame hideMascot title={es?'La arañita teje una clave':'A spider weaves a clef'} detail={detail}>
  <div className={s.stage}>
  <svg viewBox="0 0 760 310" className={s.staff} role="img" aria-label={es?'La clave de Sol se dibuja al principio del pentagrama y rodea la segunda línea':'The treble clef is drawn at the start of the staff and wraps around the second line'}>
  {[1,2,3,4,5].map((n)=><g key={n}><path d={`M170 ${290-n*40}H700`} stroke={phase==='done'&&n===2?'#f6bc43':'#8c9caf'} strokeWidth={phase==='done'&&n===2?3:2}/><text x="715" y={295-n*40} fill="currentColor" fontSize="15">{n}</text></g>)}

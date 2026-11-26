@@ -9,12 +9,13 @@ import { variacionesPresentation, VARIACIONES_SOURCE_PATH } from './variaciones-
 export type PresentationText = { es: string; en: string }
 export type PresentationCue = {
   id: string
-  kind: 'instructor' | 'title' | 'archive' | 'timeline' | 'genres' | 'completion' | 'heritage' | 'instrument' | 'teaching' | 'son-influence' | 'son-oriente'
+  kind: 'rhythm-guide' | 'instructor' | 'title' | 'archive' | 'timeline' | 'genres' | 'completion' | 'heritage' | 'instrument' | 'teaching' | 'son-influence' | 'son-oriente'
   start: number
   end: number
   label: PresentationText
   title: PresentationText
   /** Optional colored name segments for the reusable reference lower third. */
+  guide?: {mode: import('./ritmo-teaching-guides').RitmoGuideMode; bar: number; x: number; y: number}
   plain?: boolean
   nameParts?: readonly [string, string, string]
   detail?: PresentationText

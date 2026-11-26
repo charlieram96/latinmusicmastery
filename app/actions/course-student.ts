@@ -1,5 +1,7 @@
 'use server'
 
+import { localCourseDraft } from '@/lib/courses/local-course-drafts'
+
 import { applyLocalTimbalIntro } from '@/lib/courses/local-timbal-intro'
 
 import { createClient } from '@/lib/supabase/server'
@@ -13,7 +15,8 @@ export async function getCourseStructureForStudent(courseId: string) {
   if (!user) return { error: 'Not authenticated' }
 
   // Fetch sections with classes and items
-  const { data: sections, error } = await supabase
+  const draft = await localCourseDraft(courseId)
+  const { data: sections, error } = draft ? { data: draft.sections, error: null } : await supabase
     .from('course_sections')
     .select(`
       *,
@@ -31,7 +34,7 @@ export async function getCourseStructureForStudent(courseId: string) {
 
   // Localize the whole tree to the viewer's language before processing.
   const locale = await getServerLocale()
-  localizeSectionTree(sections, locale)
+  localizeSectionTree<Record<string, unknown>>(sections, locale)
 
   // Sort nested arrays
   const sorted = sections?.map(section => ({

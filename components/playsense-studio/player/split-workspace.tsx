@@ -70,6 +70,7 @@ export interface SplitWorkspaceProps {
   arrangementHost?: HTMLElement | null;
   visiblePanes?: { video: boolean; score: boolean; highway: boolean };
   musicLabel?: string;
+  mediaLabel?: string;
   controller: WorkspaceController;
   /** The teacher video. Omitted → the music fills the workspace. */
   media?: ReactNode;
@@ -102,6 +103,7 @@ export function SplitWorkspace({
   arrangementHost,
   visiblePanes,
   musicLabel,
+  mediaLabel,
   controller,
   media,
   music,
@@ -128,7 +130,7 @@ export function SplitWorkspace({
   const dividerVertical = (which: 'split' | 'music') => custom
     ? (customThree && which === 'music' ? layout === 'side' : layout === 'stack')
     : which === 'music' ? (!threePanes || layout === 'side') : layout === 'stack';
-  const paneNames = {video: 'Video', score: musicLabel ?? (locale === 'es' ? 'Partitura' : 'Score'), highway: 'PlaySense'};
+  const paneNames = {video: mediaLabel ?? 'Video', score: musicLabel ?? (locale === 'es' ? 'Partitura' : 'Score'), highway: 'PlaySense'};
   const [height, setHeight] = useState(initialHeight);
   const requestedLead = leadingSplit(state.split, state.swap);
   const scoreMinimumShare = Math.min(65, 330 / Math.max(1, height - 40) * 100);
@@ -492,7 +494,7 @@ export function SplitWorkspace({
         {overlay}
       </div>
       {footer && <div className="ws-footer">{footer}</div>}
-      {!custom && layout === 'video' && <div className="ws-footer flex justify-center p-1"><WorkspaceLayoutSwitcher controller={controller}/></div>}
+      {!custom && layout === 'video' && <div className="ws-footer flex justify-center p-1"><WorkspaceLayoutSwitcher controller={controller} mediaLabel={mediaLabel}/></div>}
       {hasDock && !dockInMedia && <div ref={footerSlot} className="ws-footer ws-dock-slot" />}
       {hasDock && hydrated && dockNode && createPortal(dock, dockNode)}
     </div>
@@ -508,7 +510,7 @@ const LAYOUT_OPTIONS: { value: WorkspaceLayout; icon: LucideIcon }[] = [
 ];
 
 /** Layout picker for a workspace. Render it wherever the view keeps its tools. */
-export function WorkspaceLayoutSwitcher({ controller, className, hideMusicOption = false }: { controller: WorkspaceController; className?: string; hideMusicOption?: boolean }) {
+export function WorkspaceLayoutSwitcher({ controller, className, hideMusicOption = false, mediaLabel }: { controller: WorkspaceController; className?: string; hideMusicOption?: boolean; mediaLabel?: string }) {
   const { t, locale } = useTranslation();
   const groupRef = useRef<HTMLDivElement | null>(null);
   const indicatorRef = useRef<HTMLSpanElement | null>(null);
@@ -537,12 +539,12 @@ export function WorkspaceLayoutSwitcher({ controller, className, hideMusicOption
       className={cn('relative inline-flex flex-shrink-0 items-center gap-0.5 rounded-xl border border-border bg-secondary p-1', className)}
     >
       {controller.layouts.includes('video') && controller.layouts.includes('music') && !hideMusicOption && <select
-        aria-label={locale === 'es' ? 'Mostrar video y partitura' : 'Show video and score'}
-        className="relative z-[1] max-w-[160px] rounded-lg border border-border bg-card px-2 py-1 text-xs text-foreground"
+        aria-label={mediaLabel ? (locale === 'es' ? 'Paneles visibles' : 'Visible panels') : (locale === 'es' ? 'Mostrar video y partitura' : 'Show video and score')}
+        className="relative z-[1] max-w-[160px] max-[480px]:max-w-[110px] rounded-lg border border-border bg-card px-2 py-1 text-xs text-foreground"
         value={controller.layout === 'video' || controller.layout === 'music' ? controller.layout : 'both'}
         onChange={event => controller.setLayout(event.target.value === 'both' ? (controller.narrow ? 'stack' : 'side') : event.target.value as WorkspaceLayout)}>
-        <option value="both">{locale === 'es' ? 'Video y partitura' : 'Video and score'}</option>
-        <option value="video">{t('lessonWorkspace.video')}</option>
+        <option value="both">{mediaLabel ? `${mediaLabel} ${locale === 'es' ? 'y partitura' : 'and score'}` : (locale === 'es' ? 'Video y partitura' : 'Video and score')}</option>
+        <option value="video">{mediaLabel ? `${locale === 'es' ? 'Solo' : 'Only'} ${mediaLabel.toLowerCase()}` : t('lessonWorkspace.video')}</option>
         <option value="music">{t('lessonWorkspace.music')}</option>
       </select>}
       <span
@@ -551,7 +553,7 @@ export function WorkspaceLayoutSwitcher({ controller, className, hideMusicOption
         className="pointer-events-none absolute bottom-1 top-1 rounded-lg bg-primary opacity-0 shadow-[0_3px_0_hsl(var(--primary-deep))] transition-[left,width] duration-pop ease-spring motion-reduce:transition-none"
       />
       {options.map(({ value, icon: Icon }) => {
-        const label = t(`lessonWorkspace.${value}`);
+        const label = value === 'video' && mediaLabel ? `${locale === 'es' ? 'Solo' : 'Only'} ${mediaLabel.toLowerCase()}` : t(`lessonWorkspace.${value}`);
         return (
           <button
             key={value}

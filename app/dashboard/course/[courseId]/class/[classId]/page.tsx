@@ -1,3 +1,4 @@
+import { localCourseClass } from '@/lib/courses/local-course-drafts'
 import { formatMediaDuration } from '@/lib/utils'
 import { usesLocalTimbalIntro, replaceTimbalIntroItems, TIMBAL_INTRO_CLASS, TIMBAL_INTRO_SOURCE, TIMBAL_INTRO_ORIGINAL, TIMBAL_RITMO_CLASS, TIMBAL_RITMO_ORIGINAL, TIMBAL_RITMO_SOURCE, TIMBAL_VARIACIONES_CLASS, TIMBAL_VARIACIONES_ORIGINAL, TIMBAL_VARIACIONES_SOURCE } from '@/lib/courses/local-timbal-intro'
 import { Suspense } from 'react'
@@ -48,7 +49,7 @@ export default async function ClassViewerPage({ params, searchParams }: PageProp
   }
 
   // Get class with items
-  const { data: classData } = await supabase
+  const { data: remoteClassData } = await supabase
     .from('classes')
     .select(`
       *,
@@ -79,12 +80,13 @@ export default async function ClassViewerPage({ params, searchParams }: PageProp
     .eq('id', classId)
     .single()
 
+  const classData = await localCourseClass(classId) ?? remoteClassData
   if (!classData || !classData.section) {
     notFound()
   }
 
   const localIntro = [TIMBAL_INTRO_CLASS, TIMBAL_RITMO_CLASS, TIMBAL_VARIACIONES_CLASS].includes(classId) && await usesLocalTimbalIntro()
-  if (localIntro) classData.items = replaceTimbalIntroItems(classData.items)
+  if (localIntro) classData.items = replaceTimbalIntroItems(classData.items.map(item => ({ ...item }))) as typeof classData.items
   const resolvedItemId = localIntro && itemId === TIMBAL_VARIACIONES_SOURCE ? TIMBAL_VARIACIONES_ORIGINAL : localIntro && itemId === TIMBAL_INTRO_SOURCE ? TIMBAL_INTRO_ORIGINAL : localIntro && itemId === TIMBAL_RITMO_SOURCE ? TIMBAL_RITMO_ORIGINAL : itemId
 
   // Localize the directly-fetched class/section/course to the viewer's language.
@@ -101,6 +103,8 @@ export default async function ClassViewerPage({ params, searchParams }: PageProp
   if (!course) {
     notFound()
   }
+
+  if (course.id !== courseId && course.slug !== courseId) redirect(`/dashboard/course/${course.slug || course.id}/class/${classId}${itemId ? `?itemId=${encodeURIComponent(itemId)}` : ''}`)
 
   // Sort items by order_index
   const items = (classData.items as any[] || []).sort(

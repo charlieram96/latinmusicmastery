@@ -1,5 +1,6 @@
 'use client'
 
+import {MusicTraceTemplatePicker} from './music-trace-template-picker'
 import { AdminText } from '@/components/admin/admin-text'
 
 
@@ -75,6 +76,8 @@ export function QuizQuestionCard({
           </SelectContent>
         </Select>
       </div>
+
+      <MusicTraceTemplatePicker onPatch={onPatch}/>
 
       <QuizBuilder
         questionId={q.id}

@@ -1,3 +1,4 @@
+import {METRONOME_CLICK,metronomeSample} from '@/lib/audio/metronome-click';
 // PlaySense Studio — a click track phase-locked to a media clock.
 //
 // BROWSER ONLY. A plain class with no React, shaped on backing-mixer.ts.
@@ -270,29 +271,11 @@ export class ClickTrack {
   }
 }
 
-/**
- * One short click, rendered once per context.
- *
- * A 3.5kHz sine sits above the 120-2000Hz band where congas and timbales live,
- * so it stays audible over the material instead of fighting it — the same
- * reasoning use-metronome.ts gives for the exercise click, and the opposite of
- * the 1kHz square this replaces. The 1ms raised-cosine attack removes the
- * onset discontinuity; a smeared attack reads as "not quite on the beat" even
- * when the scheduling is perfect.
- */
+/** Uniform approved click: media anchors do not imply a bar accent. */
 function renderClick(ctx: BaseAudioContext): AudioBuffer {
-  const durationSeconds = 0.04;
-  const sampleRate = ctx.sampleRate;
-  const length = Math.max(1, Math.ceil(sampleRate * durationSeconds));
-  const buffer = ctx.createBuffer(1, length, sampleRate);
-  const data = buffer.getChannelData(0);
-
-  const attack = Math.max(1, Math.floor(sampleRate * 0.001));
-  for (let i = 0; i < length; i++) {
-    const t = i / sampleRate;
-    const rise = i < attack ? 0.5 - 0.5 * Math.cos((Math.PI * i) / attack) : 1;
-    const decay = Math.exp(-t / 0.006);
-    data[i] = Math.sin(2 * Math.PI * 3500 * t) * rise * decay;
-  }
-  return buffer;
+ const length=Math.max(1,Math.ceil(ctx.sampleRate*METRONOME_CLICK.duration));
+ const buffer=ctx.createBuffer(1,length,ctx.sampleRate);
+ const data=buffer.getChannelData(0);
+ for(let i=0;i<length;i++)data[i]=metronomeSample(i/ctx.sampleRate);
+ return buffer;
 }

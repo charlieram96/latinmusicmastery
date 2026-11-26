@@ -13,7 +13,7 @@ export function bookSvg(svg:string,locale:string):string {
 }
 function optionsText(value:unknown,locale:string):unknown {
  if(Array.isArray(value))return value.map(v=>optionsText(v,locale))
- if(value&&typeof value==='object')return Object.fromEntries(Object.entries(value).map(([key,v])=>[key,['text','left','right'].includes(key)&&typeof v==='string'?bookText(v,locale):optionsText(v,locale)]))
+ if(value&&typeof value==='object')return Object.fromEntries(Object.entries(value).map(([key,v])=>[key,['text','left','right','answerLabel'].includes(key)&&typeof v==='string'?bookText(v,locale):optionsText(v,locale)]))
  return value
 }
 export function bookQuestions(questions:QuizQuestion[],locale:string):QuizQuestion[]{

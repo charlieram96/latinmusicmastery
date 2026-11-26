@@ -1,3 +1,4 @@
+import { RitmoTeachingGuide } from './ritmo-teaching-guide'
 import { SonOrienteLayer } from './son-oriente-layer'
 import { SonInfluenceLayer } from './son-influence-layer'
 import { useId } from 'react'
@@ -12,6 +13,7 @@ export function ReferencePresentationCue({ cue, lang, time, reduced }: {
 }) {
   const gradient = useId().replaceAll(':', '')
   const progress = (start: number, duration = .5) => reduced ? Number(time >= start) : presentationProgress(time, start, duration)
+  if (cue.kind === 'rhythm-guide') return <RitmoTeachingGuide cue={cue} time={time} lang={lang} />
   if (cue.kind === 'son-influence') return <SonInfluenceLayer lang={lang} time={time} />
   if (cue.kind === 'son-oriente') return <SonOrienteLayer lang={lang} />
   const years = ['1900', '1910', '1920', '', '1940', '1950', '1960']

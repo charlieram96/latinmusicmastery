@@ -1,8 +1,11 @@
 'use client'
+import { QuestionImage } from './question-image'
+
+import { AchievementsLink } from './achievements-link'
 
 import { ArrowRight, Check, Minus, RotateCcw, Volume2, VolumeX, X } from 'lucide-react'
 import Link from 'next/link'
-import { useState } from 'react'
+import { useAchievementReturnState } from '@/hooks/use-achievement-return-state'
 import { Button } from '@/components/ui/button'
 import { useTranslation } from '@/components/language-provider'
 import { useQuizPrefs } from '@/hooks/use-quiz-prefs'
@@ -45,8 +48,8 @@ export function ExamSheet({
   const frame = useLessonFrame()
   const { bannerCorrect } = useAnswerLabels()
   const [prefs, setPrefs] = useQuizPrefs()
-  const [submitted, setSubmitted] = useState(false)
-  const [filter, setFilter] = useState<Filter>('all')
+  const [submitted, setSubmitted] = useAchievementReturnState(`quiz-sheet-submitted:${questions.map(q=>q.id).join(',')}`, false)
+  const [filter, setFilter] = useAchievementReturnState<Filter>(`quiz-sheet-filter:${questions.map(q=>q.id).join(',')}`, 'all')
   const { state } = engine
   const answered = questions.filter((q) => hasAnswer(q, state.answers[q.id])).length
   const pct = percentScore(questions, state.graded)
@@ -70,6 +73,7 @@ export function ExamSheet({
     const tone = outcomeOf(state.graded[q.id] ?? 0)
     return t(tone === 'ok' ? 'dashboard.classViewer.quiz.sheet.correct' : tone === 'part' ? 'dashboard.classViewer.quiz.sheet.partly' : 'dashboard.classViewer.quiz.sheet.missed')
   }
+  const hasDrawingGrid = questions.some(q => (q.options as {presentation?:string})?.presentation === 'rhythm-drawing-grid')
   const shown = questions.filter((q) => filter === 'all' || (state.graded[q.id] ?? 0) < 1)
 
   const jumpGrid = (
@@ -119,6 +123,7 @@ export function ExamSheet({
             {submitted ? t('dashboard.classViewer.quiz.sheet.scored', { pct }) : t('dashboard.classViewer.quiz.sheet.intro', { count: questions.length })}
           </p>
         </div>
+        {submitted && <AchievementsLink />}
         {submitted && (
           <div className="mb-3.5 flex gap-2">
             <button type="button" aria-pressed={filter === 'all'} onClick={() => setFilter('all')} className={cn('rounded-full border px-2.5 py-1.5 text-xs', filter === 'all' ? 'border-foreground text-foreground' : 'border-foreground/20 text-muted-foreground')}>{t('dashboard.classViewer.quiz.review.all')}</button>
@@ -136,8 +141,8 @@ export function ExamSheet({
                 key={q.id}
                 id={`sq-${q.id}`}
                 className={cn(
-                  'grid gap-3.5 rounded-2xl border bg-card p-[18px] transition-colors',
-                  SPANS.has(q.question_type) && styles.span,
+                  'grid content-start gap-3.5 rounded-2xl border bg-card p-[18px] transition-colors',
+                  (hasDrawingGrid ? (q.options as {presentation?:string})?.presentation === 'rhythm-drawing-grid' : SPANS.has(q.question_type)) && styles.span,
                   tone === null && 'border-border',
                   tone === 'ok' && 'border-success/45',
                   tone === 'part' && 'border-primary/45',
@@ -156,12 +161,13 @@ export function ExamSheet({
                   >
                     {tone === null ? i + 1 : <Icon className="h-3.5 w-3.5" />}
                   </span>
-                  <TypeChip type={q.question_type} />
+                  <TypeChip type={q.question_type} drawing={Boolean((q.options as {presentation?:string})?.presentation?.includes('drawing'))} />
                   <span className={cn('ml-auto text-[11.5px] font-bold uppercase tracking-[0.04em]', tone === null && 'text-muted-foreground', tone === 'ok' && 'text-success', tone === 'part' && 'text-primary', tone === 'bad' && 'text-terracotta')}>
                     {statusLabel(q)}
                   </span>
                 </div>
                 <h4 className="font-heading text-[17px] font-extrabold leading-snug tracking-[-0.01em]">{q.question}</h4>
+                {q.image_url&&q.question_type!=='piece_placement'&&<QuestionImage src={q.image_url} alt={q.question} className="mx-auto my-4 max-h-44 w-auto max-w-full rounded-xl"/>}
                 <QuestionInput question={q} answer={state.answers[q.id]} isGraded={submitted} onChange={(v) => engine.setAnswer(q.id, v)} />
                 {submitted && <FeedbackBanner score={g ?? 0} explanation={q.explanation} correctAnswer={bannerCorrect(q)} />}
               </section>

@@ -135,6 +135,30 @@ describe('FocusStage in a lesson', () => {
     expect(bar().querySelector('button')).toBeNull()
   })
 
+  it('jumps freely, keeps drafts, and returns to pending questions before finishing', () => {
+    act(() => root.render(<Lesson runner />))
+    const jump = (n: number) => host.querySelector<HTMLButtonElement>(`[aria-label^="Question ${n}:"]`)!
+    const map = host.querySelector('nav[aria-label="Question map"]')!
+    const disclosure = map.querySelector('details')!
+    expect(disclosure.open).toBe(false)
+    act(() => map.querySelector('summary')!.click())
+    expect(disclosure.open).toBe(true)
+    act(() => tile('True').click())
+    act(() => jump(2).click())
+    expect(host.querySelector('[data-quiz-question]')?.textContent).toContain('(q2)')
+    act(() => tile('False').click())
+    act(() => barButton('Check').click())
+    act(() => barButton('Continue').click())
+    expect(host.querySelector('[data-quiz-before-results]')).toBeNull()
+    expect(host.querySelector('[data-quiz-question]')?.textContent).toContain('(q1)')
+    expect(tile('True').getAttribute('aria-checked')).toBe('true')
+    act(() => barButton('Check').click())
+    act(() => barButton('Continue').click())
+    expect(tile('False').getAttribute('aria-checked')).toBe('true')
+    act(() => barButton('Continue').click())
+    expect(host.querySelector('[data-quiz-before-results]')).not.toBeNull()
+  })
+
   it('keeps the in-panel feedback and buttons outside a lesson', () => {
     act(() => root.render(<Stage />))
     act(() => tile('True').click())

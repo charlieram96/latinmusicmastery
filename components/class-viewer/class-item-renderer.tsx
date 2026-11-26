@@ -2,6 +2,7 @@ import {publishedContentEnabled} from '@/lib/release/content'
 import {publishedScoreDrafts} from '@/lib/release/studio'
 import {timingToTimeMap} from '@/lib/playsense-studio/drafts/timing'
 import { TheaterVideoSlot } from '@/components/learning-mode/theater/timbal-theater'
+import { ExerciseWatchProvider } from '@/components/playsense-studio/shared/watch-demonstration-banner'
 import { EffectsPlayer } from '@/components/playsense-studio/studio/video-effects-preview'
 import { SOBAO_EFFECTS_ITEM_ID, SOBAO_EFFECTS_TITLE } from '@/lib/playsense-studio/video-preview-cues'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -321,7 +322,7 @@ export async function ClassItemRenderer({ item, playerLayout = 'stack', nextHref
       {/* EXERCISE — score-driven (video + staff + rhythm highway), with optional
           comprehension questions. Keep the video available even without a score. */}
       {item.item_type === 'EXERCISE' && (
-        <>
+        <ExerciseWatchProvider value={!playsenseStudioData && !!item.video_url}>
           {playsenseStudioData ? (
             <ExerciseView
               initialPart={initialExercisePart}
@@ -399,7 +400,7 @@ export async function ClassItemRenderer({ item, playerLayout = 'stack', nextHref
           {quizQuestions.length > 0 && (
             <QuizRunner key={item.id} classItemId={item.id} questions={quizQuestions} kind="Exercise" title={item.title} nextHref={nextHref} />
           )}
-        </>
+        </ExerciseWatchProvider>
       )}
 
       {/* JAM_SESSION */}

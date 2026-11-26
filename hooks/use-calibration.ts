@@ -1,4 +1,5 @@
 'use client'
+import {configureMetronomeClick,METRONOME_CLICK} from '@/lib/audio/metronome-click'
 
 import { useState, useRef, useCallback } from 'react'
 import type { CalibrationData, OnsetEvent } from '@/lib/play-sense/types'
@@ -260,16 +261,12 @@ export function useCalibration(): UseCalibrationResult {
       const osc = audioContext.createOscillator()
       if (source.type === 'mic') micClicksRef.current.push(osc)
       const gain = audioContext.createGain()
-      osc.type = 'sine'
-      osc.frequency.value = i === 0 ? 4400 : 3300
-      gain.gain.value = i === 0 ? 0.3 : 0.15
       osc.connect(gain)
       gain.connect(audioContext.destination)
       const time = countInStart + i * beatDuration
       osc.start(time)
-      osc.stop(time + 0.005)
-      gain.gain.setValueAtTime(gain.gain.value, time)
-      gain.gain.exponentialRampToValueAtTime(0.001, time + 0.005)
+      osc.stop(time + METRONOME_CLICK.duration)
+      configureMetronomeClick(osc,gain,time,i % 4 === 0)
     }
 
     // Schedule recording beats
@@ -281,15 +278,11 @@ export function useCalibration(): UseCalibrationResult {
       const osc = audioContext.createOscillator()
       if (source.type === 'mic') micClicksRef.current.push(osc)
       const gain = audioContext.createGain()
-      osc.type = 'sine'
-      osc.frequency.value = i % 4 === 0 ? 4400 : 3300
-      gain.gain.value = i % 4 === 0 ? 0.3 : 0.15
       osc.connect(gain)
       gain.connect(audioContext.destination)
       osc.start(time)
-      osc.stop(time + 0.005)
-      gain.gain.setValueAtTime(gain.gain.value, time)
-      gain.gain.exponentialRampToValueAtTime(0.001, time + 0.005)
+      osc.stop(time + METRONOME_CLICK.duration)
+      configureMetronomeClick(osc,gain,time,i % 4 === 0)
     }
     expectedTimesRef.current = expectedTimes
 

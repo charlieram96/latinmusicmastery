@@ -1,0 +1,67 @@
+// @vitest-environment jsdom
+import {act} from 'react'
+import {createRoot} from 'react-dom/client'
+import {afterEach,expect,it,vi} from 'vitest'
+import {useQuizAudio} from '../use-quiz-audio'
+;(globalThis as unknown as {IS_REACT_ACT_ENVIRONMENT:boolean}).IS_REACT_ACT_ENVIRONMENT=true
+afterEach(()=>{vi.unstubAllGlobals();vi.useRealTimers()})
+it('schedules count-in, music and uninterrupted click on one clock, with phase-preserving pause',async()=>{
+ vi.useFakeTimers();let time=10
+ const tones:any[]=[],music:any[]=[]
+ const node=()=>({connect:vi.fn(),disconnect:vi.fn(),start:vi.fn(),stop:vi.fn(),onended:null})
+ class FakeAudio{
+  get currentTime(){return time}destination={};resume=vi.fn().mockResolvedValue(undefined);close=vi.fn();decodeAudioData=vi.fn().mockResolvedValue({duration:20/3})
+  createOscillator(){const n={...node(),frequency:{value:0}};tones.push(n);return n}
+  createBufferSource(){const n={...node(),buffer:null};music.push(n);return n}
+  createGain(){return {gain:{value:0,setValueAtTime:vi.fn(),linearRampToValueAtTime:vi.fn()},connect:vi.fn(),disconnect:vi.fn()}}
+ }
+ vi.stubGlobal('AudioContext',FakeAudio)
+ let resolveFetch!:(value:unknown)=>void
+ vi.stubGlobal('fetch',vi.fn(()=>new Promise(r=>{resolveFetch=r})))
+ let sound!:ReturnType<typeof useQuizAudio>;const settings={bpm:90}
+ function Probe(){sound=useQuizAudio('/test.wav',settings,90,true);return null}
+ const root=createRoot(document.createElement('div'));act(()=>root.render(<Probe/>))
+ let promise!:Promise<void>;await act(async()=>{promise=sound.play();await Promise.resolve()})
+ expect(sound.loading).toBe(true);expect(tones).toHaveLength(0)
+ await act(async()=>{resolveFetch({ok:true,arrayBuffer:async()=>new ArrayBuffer(8)});await promise})
+ expect(tones).toHaveLength(14);expect(music).toHaveLength(1)
+ const start=music[0].start.mock.calls[0][0]
+ expect(start).toBeCloseTo(10.06+8/3)
+ for(let i=0;i<14;i++)expect(tones[i].start.mock.calls[0][0]).toBeCloseTo(10.06+i*2/3)
+ expect(tones[4].start.mock.calls[0][0]).toBe(start)
+ // The unknown note begins after a whole-note reference plus one full beat.
+ expect(tones[9].start.mock.calls[0][0]).toBeCloseTo(start+10/3)
+ time=start+1;act(()=>sound.pause());expect(sound.playing).toBe(false);expect(music[0].stop).toHaveBeenCalled()
+ await act(async()=>sound.play());expect(fetch).toHaveBeenCalledTimes(1)
+ expect(music[1].start.mock.calls[0][1]).toBeCloseTo(1);expect(sound.count).toBe(0)
+ act(()=>music[1].onended());expect(sound.playing).toBe(false)
+ await act(async()=>sound.play());expect(sound.count).toBe(1)
+ act(()=>root.unmount());expect(music.at(-1).stop).toHaveBeenCalled()
+})
+
+it('uses the authored 80 BPM for the module 4 arpeggio even with stale 90 BPM state',async()=>{
+ vi.useFakeTimers()
+ const tones:any[]=[],music:any[]=[]
+ const node=()=>({connect:vi.fn(),disconnect:vi.fn(),start:vi.fn(),stop:vi.fn(),onended:null})
+ class FakeAudio {
+  currentTime=10;destination={};resume=vi.fn().mockResolvedValue(undefined);close=vi.fn();decodeAudioData=vi.fn().mockResolvedValue({duration:12})
+  createOscillator(){const n={...node(),frequency:{value:0}};tones.push(n);return n}
+  createBufferSource(){const n={...node(),buffer:null};music.push(n);return n}
+  createGain(){return {gain:{value:0,setValueAtTime:vi.fn(),linearRampToValueAtTime:vi.fn()},connect:vi.fn(),disconnect:vi.fn()}}
+ }
+ vi.stubGlobal('AudioContext',FakeAudio)
+ vi.stubGlobal('fetch',vi.fn(async()=>({ok:true,arrayBuffer:async()=>new ArrayBuffer(8)})))
+ let sound!:ReturnType<typeof useQuizAudio>
+ function Probe(){sound=useQuizAudio('/local-course-assets/solfeo/tonalidades-modulo-4/1-chord-1-sync.wav',{bpm:80},90,true);return null}
+ const root=createRoot(document.createElement('div'));act(()=>root.render(<Probe/>))
+ await act(async()=>sound.play())
+ expect(tones).toHaveLength(20)
+ const start=music[0].start.mock.calls[0][0]
+ expect(start).toBeCloseTo(13.06)
+ for(let note=0;note<4;note++){
+  expect(tones[4+note*4].start.mock.calls[0][0]).toBeCloseTo(start+note*3)
+  expect(tones[4+note*4].frequency.value).toBe(tones[0].frequency.value)
+ }
+ for(let i=0;i<20;i++)expect(tones[i].start.mock.calls[0][0]).toBeCloseTo(10.06+i*.75)
+ act(()=>root.unmount())
+})

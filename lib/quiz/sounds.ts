@@ -39,7 +39,6 @@ export interface CueContext {
 
 /** Schedule every note of a cue on the given context. Returns the note count. */
 export function scheduleCue(cue: SoundCue, ctx: CueContext): number {
-  if (ctx.state === 'suspended') void ctx.resume()
   const t0 = ctx.currentTime + LEAD_SECONDS
   for (const note of CUES[cue]) {
     const osc = ctx.createOscillator()
@@ -62,7 +61,7 @@ let shared: AudioContext | null = null
 /** Lazily create one AudioContext per page. Null on the server or when unsupported. */
 export function getAudioContext(): AudioContext | null {
   if (typeof window === 'undefined') return null
-  if (shared) return shared
+  if (shared && shared.state !== 'closed') return shared
   const w = window as unknown as { AudioContext?: typeof AudioContext; webkitAudioContext?: typeof AudioContext }
   const Ctor = w.AudioContext ?? w.webkitAudioContext
   if (!Ctor) return null
@@ -79,5 +78,11 @@ export function playCue(cue: SoundCue, enabled: boolean): void {
   if (!enabled) return
   const ctx = getAudioContext()
   if (!ctx) return
-  scheduleCue(cue, ctx)
+  // Resume inside the answer's click gesture, then use the resumed audio clock.
+  // Safari can report "interrupted" as well as "suspended" after backgrounding.
+  if (ctx.state !== 'running') {
+    void ctx.resume().then(() => {
+      if (ctx.state === 'running') scheduleCue(cue, ctx)
+    }).catch(() => {})
+  } else scheduleCue(cue, ctx)
 }

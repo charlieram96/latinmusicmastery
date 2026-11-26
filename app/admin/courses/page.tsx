@@ -1,3 +1,4 @@
+import { localCourseDraft } from '@/lib/courses/local-course-drafts'
 import { kidsEnabled, readKidsOutline } from '@/lib/solfeo-kids/local-course'
 import { localSolfeoThumbnail } from '@/lib/courses/local-solfeo-draft'
 import { getCourseInstrumentOptions } from '@/lib/courses/instrument-options'
@@ -56,6 +57,8 @@ export default async function CoursesPage({ searchParams }: PageProps) {
   if (coursesError) throw coursesError
   if (countsError) throw countsError
   for (const course of courseRows ?? []) {
+    const draft = await localCourseDraft(course.id)
+    if (draft) { Object.assign(course, draft.course); course.course_sections = draft.sections }
     localizeCourse(course, locale)
     course.thumbnail_url = await localSolfeoThumbnail(course.id, course.thumbnail_url)
   }
@@ -107,7 +110,7 @@ export default async function CoursesPage({ searchParams }: PageProps) {
         <AdminSearch placeholder="Search courses..." />
       </div>
 
-      {kids && !params.style && (!params.instrument || params.instrument === 'Theoretical') && (!search || (locale==='es'?kids.title_es:kids.title).toLowerCase().includes(search)) && <Card className="mb-6 border-primary/30"><CardHeader><CardTitle>{locale==='es'?'Solfeo Aplicado':'Applied Solfege'}</CardTitle><p className="text-sm text-muted-foreground">{locale==='es'?'Local · 12 módulos · 149 clases · Curso híbrido · Clásico e infantil':'Local · 12 modules · 149 lessons · Hybrid course · Classic and kids'}</p></CardHeader><CardContent className="flex gap-4"><Button asChild><Link href="/admin/courses/solfeo-aplicado">{locale==='es'?'Vista de autor local':'Local author preview'}</Link></Button><Button variant="outline" asChild><Link href="/dashboard/course/solfeo-aplicado">{locale==='es'?'Vista del estudiante':'Student view'}</Link></Button></CardContent></Card>}
+      {kids && !params.style && (!params.instrument || params.instrument === 'Theoretical') && (!search || (locale==='es'?kids.title_es:kids.title).toLowerCase().includes(search)) && <Card className="mb-6 border-primary/30"><CardHeader><CardTitle>{locale==='es'?'Solfeo Aplicado':'Applied Solfege'}</CardTitle><p className="text-sm text-muted-foreground">{locale==='es'?'Local · 12 módulos · 148 clases · Curso híbrido · Clásico e infantil':'Local · 12 modules · 148 lessons · Hybrid course · Classic and kids'}</p></CardHeader><CardContent className="flex gap-4"><Button asChild><Link href="/admin/courses/solfeo-aplicado">{locale==='es'?'Vista de autor local':'Local author preview'}</Link></Button><Button variant="outline" asChild><Link href="/dashboard/course/solfeo-aplicado">{locale==='es'?'Vista del estudiante':'Student view'}</Link></Button></CardContent></Card>}
       {/* Instrument Tabs */}
       <div className="flex gap-2 overflow-x-auto pb-1 mb-6 scrollbar-hide">
         <Link

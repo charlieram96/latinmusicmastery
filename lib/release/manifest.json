@@ -1,5 +1,5 @@
 {
-  "release": "2026-10-22-localhost",
+  "release": "2026-11-26-solfeo",
   "files": {
     "public/local-course-assets/codex-ritmo/codex-ritmo-audio-corrected.mp4": {
       "sha": "0256b5ed1e952064cd822af5948d06f990f011b04fa50078b50575338895ca06",
@@ -11564,220 +11564,190 @@
       "bytes": 38992
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m02-c01.json": {
-      "sha": "933d4eac4eff23d53c25a8335978f9540dbd640bf275b233a4284007de983e6f",
+      "sha": "ee3f481432968c284447ca221784e620c3a95b5e8484472f65912286b8e6f236",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m02-c01.json.zip",
-      "bytes": 39456
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m02-c01.json.zip",
+      "bytes": 62408
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m02-c02.json": {
-      "sha": "3becdb40465120d1b8d889ae2d4a984383108472a1545d37b66485b584d0a22a",
+      "sha": "caa45e59a05edeaaec8f008fc12f5f5d6177af1697f04a8b6d2fa0fd17e3997f",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m02-c02.json.zip",
-      "bytes": 170906
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m02-c02.json.zip",
+      "bytes": 161037
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m02-c03.json": {
-      "sha": "ba3e1c7eb0f69408a0692728fff3087d345a8da3004b3cef1d8b7960e06a4107",
+      "sha": "4d41e6903058d3a942b4919c0e092ba662a3716fdba9f6ef03782f461520ab3d",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m02-c03.json.zip",
-      "bytes": 247910
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m02-c03.json.zip",
+      "bytes": 247923
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m02-c04.json": {
-      "sha": "a11970970f55576a05fb09830537d4b456fb0129e9677a45028622355f7e402a",
+      "sha": "cf3ad4f4c8e03b21bd6ce8fcab2425f0a10194329e455873e9d1892d72a65be6",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m02-c04.json.zip",
-      "bytes": 149221
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m02-c04.json.zip",
+      "bytes": 158520
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m02-c05.json": {
-      "sha": "c86939466502f7476eb227348cc14eb9584f42472e8aa334c765e46cceeb1ffe",
+      "sha": "1b7f5e471fdb523df06c35a6c7c99fb9e552db3fb86e64a9710e1b0533705d03",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m02-c05.json.zip",
-      "bytes": 1843168
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m02-c05.json.zip",
+      "bytes": 2684080
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m02-c06.json": {
-      "sha": "c6728a8e85d0f702d297134a4f38d14026eec56006446798ba5f8c403c1aa15d",
+      "sha": "480ae60ab68e2ded9453b49a82dfb1d6d7d3a38b86e2918377ef4cbda09a32d7",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m02-c06.json.zip",
-      "bytes": 72102
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m02-c06.json.zip",
+      "bytes": 5292662
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m02-c07.json": {
-      "sha": "5744fb8d54ce3c633d2532052b24c8253ee27203236006ee654a071571301694",
+      "sha": "4ea7a54dc99752187eb3cfdeeb36b6fa6e2b0089e840749fe8ffdb8c40fe4826",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m02-c07.json.zip",
-      "bytes": 565051
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m02-c07.json.zip",
+      "bytes": 5471382
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m02-c08.json": {
-      "sha": "c4f05c90c2c73b75da9538c80cdb5449a821fd1c802e1e84213f0de46a709461",
+      "sha": "5a0617586f65e159b88c2bc54809ffb7ad8ca2d3cef62a40701e32072cb9a3f3",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m02-c08.json.zip",
-      "bytes": 4661097
-    },
-    "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m02-c09.json": {
-      "sha": "b57c6e97718b836de573fd4b2bce8deadc356e667304a4f0bd823208c284b6a3",
-      "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m02-c09.json.zip",
-      "bytes": 195757
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m02-c08.json.zip",
+      "bytes": 4661129
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m02-c10.json": {
-      "sha": "9928778635e969ecf5ce05e6fbe10cfb0a0eada231fa0fb056a75eaad45287ff",
+      "sha": "4f5ba53893854636bdfc38fc9e8c92e04fd2433f322e95af65ffcee94158afd4",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m02-c10.json.zip",
-      "bytes": 42919
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m02-c10.json.zip",
+      "bytes": 42941
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m03-c01.json": {
-      "sha": "b527bef0320f2dd5637e3a0c9a30040b1c14cd27d0b7f320272e5c26c4b14c1a",
+      "sha": "7cd2b16ab6a7e63811701267022a1d43035584dc438e5028f8c485b344960dab",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m03-c01.json.zip",
-      "bytes": 85783
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m03-c01.json.zip",
+      "bytes": 296654
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m03-c02.json": {
-      "sha": "49ec7d45176f30bcdfb40b33cb5d87165f1dadf9c6c063237fe15cf086449d5b",
+      "sha": "8c9736468dd171ba19ef3ec250c48ff836db294b248a5724c6bcc36f903a97af",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m03-c02.json.zip",
-      "bytes": 4747291
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m03-c02.json.zip",
+      "bytes": 5542307
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m03-c03.json": {
-      "sha": "fcd691ff492b38b22e83c099ec48e5bcf8b21d4b89b8354b82ed4b3fc01ce3d1",
+      "sha": "ba7dd2e96dcc81c88867e35335cb8102a2dfa8261af0cfeb17ee14aa902f3aa4",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m03-c03.json.zip",
-      "bytes": 1672757
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m03-c03.json.zip",
+      "bytes": 1596192
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m03-c04.json": {
-      "sha": "ab0f117cdf14d8bd04dbeff6a82ccd3228c23683a65394c947b278b6338890f0",
+      "sha": "e57d2a3229f58324e65170399eca822ecd6686a1c5161649535f0e8cb99122e9",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m03-c04.json.zip",
-      "bytes": 213519
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m03-c04.json.zip",
+      "bytes": 189443
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m03-c05.json": {
-      "sha": "1efd2988fe7dc388e660096741d2868369e743fdd101f27a3fac2bbe23856b5f",
+      "sha": "4ea7a91fd3f2da34b28214e7bdde4c795024fed605471d08c189f95abf47e17b",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m03-c05.json.zip",
-      "bytes": 4812980
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m03-c05.json.zip",
+      "bytes": 4586516
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m03-c06.json": {
-      "sha": "88fb5bf5858682640a4204f6cf5864606308af709274b16e766094f16dcc779d",
+      "sha": "db1fd91446adb5c31b7006d711caae9fc7c375ae0a10a6a58f9233fd7727bcc6",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m03-c06.json.zip",
-      "bytes": 4544820
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m03-c06.json.zip",
+      "bytes": 4357884
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m03-c07.json": {
-      "sha": "2de6020cb35ea9f32ea7ac0e7ab8f8c44eb08681878bd52a9a985ddc29c487e0",
+      "sha": "7f2e064d9b691d475dc5509ce3e4f69682f4ed4e0170117d26ebb6ddb56ce6a7",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m03-c07.json.zip",
-      "bytes": 4617790
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m03-c07.json.zip",
+      "bytes": 4434932
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m03-c08.json": {
-      "sha": "fd7bd9063595a2769377332487e150902cbff715a55e3d532e6d802da3d86d58",
+      "sha": "c007f22e98263e4eb00a89b840e7d0ef91c823cdbfad439f4f091806f0a85177",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m03-c08.json.zip",
-      "bytes": 4592982
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m03-c08.json.zip",
+      "bytes": 4404500
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m03-c09.json": {
-      "sha": "ce05cea363f68a3773186bd3761d1e274b50f1fa4881baa27a45d27be73c5649",
+      "sha": "5ba4a78a1c1dd49dc5f82e280cee41e2cc8660d38bd99e130be4cd309a172a93",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m03-c09.json.zip",
-      "bytes": 4880482
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m03-c09.json.zip",
+      "bytes": 4669946
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m03-c10.json": {
-      "sha": "ac2ffb5340fac968564002fb315c8c09bc95b613d55739def9bd59af993c1e35",
+      "sha": "fbbf303ef742457c7df4b6ac9d984bc65ee07ac223025fabeecf08a2e916e4e1",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m03-c10.json.zip",
-      "bytes": 86137
-    },
-    "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m04-c01.json": {
-      "sha": "71207bdaa9f4bf2b8b314b6485de47cb95c317a58e6fe9e2e7bf5ec359cf1098",
-      "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m04-c01.json.zip",
-      "bytes": 200121
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m03-c10.json.zip",
+      "bytes": 72037
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m04-c02.json": {
-      "sha": "0cf7d9ee8b9c328ca9a68234cb61ea069e7b84066d842d8ded9d8521dedd25ae",
+      "sha": "def282dcbaa99bf33790898c4c3d485b76ccb9501290a63e58b02d9a242f4f62",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m04-c02.json.zip",
-      "bytes": 4814376
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m04-c02.json.zip",
+      "bytes": 6917424
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m04-c03.json": {
-      "sha": "25eeadc34f8f4f238cff4fefa6ff0d3a6f3154e1611d87d43db126007eed3559",
+      "sha": "ef6213f7b9ec606d89044590ec73c3b7b3d7bf85aef7cc32ef48688052ac4e5e",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m04-c03.json.zip",
-      "bytes": 4561108
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m04-c03.json.zip",
+      "bytes": 4956706
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m04-c04.json": {
-      "sha": "aa481b154647ae625845d79759b9b3439b747fc57f8374e744b1e7b7593dde46",
+      "sha": "ceb72e3464795bf1a4411933f8d685133b4315397a4d7c3e15b1161c714c29a3",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m04-c04.json.zip",
-      "bytes": 322044
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m04-c04.json.zip",
+      "bytes": 273986
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m04-c05.json": {
-      "sha": "ce737a41f57b9d73f176ab32777d5775340e508123fb02387d73c3b6d02a795e",
+      "sha": "6a08137d7dc2052c26ec062c6ffb47341bea4a3104c006f716400f2c535e1246",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m04-c05.json.zip",
-      "bytes": 49401
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m04-c05.json.zip",
+      "bytes": 41002
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m04-c06.json": {
-      "sha": "1c9d6f4f8b67959324d90468ac1adc6b3d46495e2cf891c43f3b0db8f69b40eb",
+      "sha": "d69c068e342f2c45bea0c2a855048c15b161b4a03fe3873691a7e86e9a2714c6",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m04-c06.json.zip",
-      "bytes": 304870
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m04-c06.json.zip",
+      "bytes": 254757
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m04-c07.json": {
-      "sha": "f0c84bd844725ed80f7f658b45d7deaec342c7f36c95e406fe86c931cc056463",
+      "sha": "cb7507247428e310eda7f1f073a2f29b37d8fe8fa76a7345966321576c3af822",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m04-c07.json.zip",
-      "bytes": 611976
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m04-c07.json.zip",
+      "bytes": 477766
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m04-c08.json": {
-      "sha": "9e906c5037d7085f52d17f9467c5623a8112813e38e54d06f9614588142f7d05",
+      "sha": "f316e45e9d1b79efb0b558c3c5db2e4dd5f8e6cc92fca0238ee39d7cc97e21dd",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m04-c08.json.zip",
-      "bytes": 239825
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m04-c08.json.zip",
+      "bytes": 208562
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m04-c09.json": {
-      "sha": "b1dd3eba05789548220b417cd3309636482fe9831ffc2262309fb752acacc312",
+      "sha": "f550a6e92123d7336dcea41a97db94da31d1aeff182cd4302ed3e1cbe6d7b82b",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m04-c09.json.zip",
-      "bytes": 60845
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m04-c09.json.zip",
+      "bytes": 49918
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c01.json": {
-      "sha": "6dd3f631f607b48483dfaee8e749a9879425f8025042cac56e4e09f18ac1719b",
+      "sha": "f287ba30a91e52e828ffc3b42139b1d75e0444b3aee2d5873fc0624113cfe3d1",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c01.json.zip",
-      "bytes": 170387
-    },
-    "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c02.json": {
-      "sha": "c06250504492f6495619d720ac597b6dd125b041f09d9f9625fcd0315c42ec77",
-      "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c02.json.zip",
-      "bytes": 370732
-    },
-    "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c03.json": {
-      "sha": "38f8fd9b00ce1d6454ec8526ce5ab1f15a38e9ba8c111fc929bff66728386a27",
-      "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c03.json.zip",
-      "bytes": 580013
-    },
-    "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c04.json": {
-      "sha": "e69ba2c098fe7a4b0febac21f0e61b5b6c55b496d0eeb5c809f2e1ba3cd7224f",
-      "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c04.json.zip",
-      "bytes": 529598
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c01.json.zip",
+      "bytes": 1445664
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c05.json": {
-      "sha": "e432715bd19c48612ffa4e7277c448a31b784f73ee7958d81b9c87506f72d570",
+      "sha": "3629511e0f364884c38adfd93e1ddefb185c9d4e1f40601d639273b7c97f0c6c",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c05.json.zip",
-      "bytes": 490431
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c05.json.zip",
+      "bytes": 955301
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c06.json": {
-      "sha": "8594911fb960cfe35bd134bf2deb8a7a5c9cec94999ea0ce310636694e93f4ad",
+      "sha": "c576b9c6ae24f9fd21063985d72bda32cfd78dbc857998e875d8e864ed3a3664",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c06.json.zip",
-      "bytes": 336626
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c06.json.zip",
+      "bytes": 296393
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c07.json": {
-      "sha": "618de59d8859553170de9702b455bd2000c66681327236ef1bc31fc83b145f5e",
+      "sha": "2504eb48d9cc4eb9693d2be3b47af2e01f0c0dfed1c139cf742c51d81f5dd8f3",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c07.json.zip",
-      "bytes": 77728
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c07.json.zip",
+      "bytes": 13669
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m06-c01.json": {
       "sha": "8320f1aa71211cba3ee314fad7a9d99b87c9eed8b8555e2eb28a261b0a56b9ed",
@@ -12404,118 +12374,112 @@
       "bytes": 275499
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m12-c09.json": {
-      "sha": "5e1a19b99490baf17dd4d78f3c2a38f11f210a9c48268a45bcb04bc96256a05d",
+      "sha": "294e6ea1bce06467a10ffd779b9cdc2f7e8b899ad0e70233c519ce6a366fe582",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m12-c09.json.zip",
-      "bytes": 110438
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m12-c09.json.zip",
+      "bytes": 85903
     },
     "local-artifacts/solfeo-infantil-course/manifest.json": {
-      "sha": "b9ef21330cd666373ee99784bb7d18b083b96cff72ed706d51725b10bea80641",
+      "sha": "170c30f12a89d8ad3761be94a99c24d8bf99f149cd97d8fad4b4de0cff683644",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-infantil-course/manifest.json.zip",
-      "bytes": 20239
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-infantil-course/manifest.json.zip",
+      "bytes": 20993
     },
     "local-artifacts/solfeo-infantil-course/module-one-book.json": {
-      "sha": "e7367506b58475900aa3cf753758ecf2dddb0684d28f2c6c61ff8d200f5bfd77",
+      "sha": "605d04cc53ab9e8fddd5facb7ccec45c8cb12c1e1bc56bbb2b620e9d996c9d56",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-infantil-course/module-one-book.json.zip",
-      "bytes": 529453
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-infantil-course/module-one-book.json.zip",
+      "bytes": 530880
     },
     "local-artifacts/solfeo-infantil-course/questions.json": {
-      "sha": "2c0a02b670e3c1fbd55c165c9d9bad4b4edd9bf2105efd15d9fe52f2c097f22a",
+      "sha": "b7a0b6026130f5b6ab8238b6191bc33c14c2f376ca89c8b2d40d15386cc3330a",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-infantil-course/questions.json.zip",
-      "bytes": 522213
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-infantil-course/questions.json.zip",
+      "bytes": 495502
     },
     "local-artifacts/solfeo-infantil-course/structure.json": {
-      "sha": "572f0b4c58fa2b1f964bd43b46da37b0a8d2c6fbae84abdd1f255156a8a8326c",
+      "sha": "151b2282fe2576bd77b1f8203e305d1f8535dcda54bc6e38147d23c0e285382c",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-infantil-course/structure.json.zip",
-      "bytes": 463209
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-infantil-course/structure.json.zip",
+      "bytes": 551990
     },
     "local-artifacts/solfeo-infantil-course/studio.json": {
-      "sha": "93954d2ee9c67d467ed98d26fe0a3de2573d161c5955f03ef1ddb329532a1ea1",
+      "sha": "beee5f14e31ee09b0d63a2c592ecf4b7f10f0fc509e948f8c16dc0cc0d425e7a",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-infantil-course/studio.json.zip",
-      "bytes": 7269458
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-infantil-course/studio.json.zip",
+      "bytes": 2768974
     },
     "local-artifacts/solfeo-course/structure.json": {
-      "sha": "922c0a8581019746192322b59f4313bf8fcd2608485621bffcf48a1800bcba0d",
+      "sha": "f414f7c9a1878c023a0b2c8924c29f26f85da3c9882fe88c01ad9e01259e737f",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-course/structure.json.zip",
-      "bytes": 457807
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/structure.json.zip",
+      "bytes": 545680
     },
     "local-artifacts/solfeo-course/questions.json": {
-      "sha": "34f18ea343a769287f487072b23281e2daa55d92dee0a02edb71f0a2360d5254",
+      "sha": "0b30da6b41accb6c602627c02d59e42a35e1c72a648be4d431e9cdd756f67461",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-course/questions.json.zip",
-      "bytes": 3933
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/questions.json.zip",
+      "bytes": 274838
     },
     "local-artifacts/solfeo-course/studio.json": {
-      "sha": "1d45176e7a05571a58a43398c7fda22138475e7bf4e09c7827a1b50a8db1eafd",
+      "sha": "1504d52d396881672e17bf73ce3f436ba2b2053e25e183d41bb33195c9f87e94",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-course/studio.json.zip",
-      "bytes": 7260247
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/studio.json.zip",
+      "bytes": 2763362
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m02-c01.json": {
-      "sha": "f441e89549f00e5107852b7eea7c7ea7ccb588e769df31d88dcabcdbe07544a5",
+      "sha": "87f656f18154672eaa9990c6859a113d001ae8c734131a0e54f41ff3e3bb3c9d",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-course/book-audit/local-solfeo-m02-c01.json.zip",
-      "bytes": 34349
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m02-c01.json.zip",
+      "bytes": 62112
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m02-c02.json": {
-      "sha": "12ef18d9fbe17a1c21ae2abc8c29a0a664db3d999165787c078baae73fae1a86",
+      "sha": "6d221c7b6da74d2ffe61bb649f3bdbcea8338856e494c13144ddeeb93a02c32e",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-course/book-audit/local-solfeo-m02-c02.json.zip",
-      "bytes": 157400
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m02-c02.json.zip",
+      "bytes": 161009
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m02-c03.json": {
-      "sha": "6823ad80cac3eb5785d284ee1cefe38e6459e143b52c1d650004805ab4e7a565",
+      "sha": "d0d8b945c35b23fbb3b980b357bbc0252fe93cbd3f807727656cd8533dec9c53",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-course/book-audit/local-solfeo-m02-c03.json.zip",
-      "bytes": 211627
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m02-c03.json.zip",
+      "bytes": 302583
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m02-c04.json": {
-      "sha": "442958f4bc6781b374e85ec28056558acddce5b4ade6cea46914a4ade618a8b3",
+      "sha": "99960d238902d588915079050bc299b0693e08669c2a0142c8f98e606fb85ada",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-course/book-audit/local-solfeo-m02-c04.json.zip",
-      "bytes": 125805
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m02-c04.json.zip",
+      "bytes": 158492
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m02-c05.json": {
-      "sha": "975b628c25d877c1b30f32aca6345efe673b6e9909273c2e60b39657dd8bd526",
+      "sha": "f0614a325e5b4653e70669563b6bff106f99e273b43dcd96a19039e3c8988d98",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-course/book-audit/local-solfeo-m02-c05.json.zip",
-      "bytes": 1576559
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m02-c05.json.zip",
+      "bytes": 2684052
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m02-c06.json": {
-      "sha": "2edd62090b8a24dce306a687763d45d29e4a17d48bc16d5f83e6db680985be82",
+      "sha": "8a273c4444de54fcdd594f2298d554f33a3dae2610f3c5c78ef07353ae8104c0",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-course/book-audit/local-solfeo-m02-c06.json.zip",
-      "bytes": 63286
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m02-c06.json.zip",
+      "bytes": 5292634
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m02-c07.json": {
-      "sha": "f9e84df27c1a6ac026be820382c272d1edb4dd8acd60f66ffeed9a183f4e47de",
+      "sha": "a80503083525e897e94aba300941a0a61dd835194176c498dcbb0a54d89e8380",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-course/book-audit/local-solfeo-m02-c07.json.zip",
-      "bytes": 481903
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m02-c07.json.zip",
+      "bytes": 5471354
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m02-c08.json": {
-      "sha": "31f88f4874426414661358caa51789cb56f2fb90873362a0541685b290c43f84",
+      "sha": "f2599c7211ed2c8ebacbbc3bb8162b284efa1c29c1d2c26f1d56555817d7b9d9",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-course/book-audit/local-solfeo-m02-c08.json.zip",
-      "bytes": 4403980
-    },
-    "local-artifacts/solfeo-course/book-audit/local-solfeo-m02-c09.json": {
-      "sha": "937755235f4d087ce8292f71e1a877b207dfce2d602e8cde0e08f8b45245e6bf",
-      "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-course/book-audit/local-solfeo-m02-c09.json.zip",
-      "bytes": 171535
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m02-c08.json.zip",
+      "bytes": 4404012
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m02-c10.json": {
-      "sha": "223728761d9b3d6ab9609d956c3599bfa81630bd84419b82bf79224a937a2b3f",
+      "sha": "c7bf28026672003ee0ce19e7fc8b896ec85f2074acc1702eae0fa681cf9d8d04",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-course/book-audit/local-solfeo-m02-c10.json.zip",
-      "bytes": 37977
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m02-c10.json.zip",
+      "bytes": 42904
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m02-c11.json": {
       "sha": "6752c8f575965d77c02d54f7793edbf899c84b998a6560927344a4701dc877ba",
@@ -12530,64 +12494,64 @@
       "bytes": 38828
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m03-c01.json": {
-      "sha": "f9db70c6bfce540763c5d4e5ee3577a6321398dfc02421fec8a363f436f55da2",
+      "sha": "2d746a31e47d4cab0a4b75007be3a2e11ab5912aef8cc11d460289969415404d",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-course/book-audit/local-solfeo-m03-c01.json.zip",
-      "bytes": 76474
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m03-c01.json.zip",
+      "bytes": 296626
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m03-c02.json": {
-      "sha": "b02355abf854df5198213d5c208af493e8483ebdca1f2e74467d5c4c4e3f30a5",
+      "sha": "8b5180b61da645b6277a956fc1f5cf6882d1d9040b4dd0aea15e3a28d81f3c98",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-course/book-audit/local-solfeo-m03-c02.json.zip",
-      "bytes": 4559666
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m03-c02.json.zip",
+      "bytes": 5542279
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m03-c03.json": {
-      "sha": "e6a1b15deea5fbee85e8fac9b11dc638472a4266f88df9064cf0750186bf7fe2",
+      "sha": "ae6a43b0998a492fb66c80c27c69dd0acdcb9b66af2d290383aed0ea20045bdf",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-course/book-audit/local-solfeo-m03-c03.json.zip",
-      "bytes": 1614211
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m03-c03.json.zip",
+      "bytes": 1596164
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m03-c04.json": {
-      "sha": "97b2bd75455494a0f5f6107d93a8c5b3a3773964445b0e0be631415ede038527",
+      "sha": "1695474dfd9bda79536f0dc5acad43de0c87cfa8b915627fbe80128d098dedf5",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-course/book-audit/local-solfeo-m03-c04.json.zip",
-      "bytes": 189412
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m03-c04.json.zip",
+      "bytes": 190403
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m03-c05.json": {
-      "sha": "063e43859da2f36c249230f70e180fbc6666722946c1d9294b8c5deffa81c711",
+      "sha": "6fe0795f131fee1d2b5fd764948af20345b9c88a8b68e92d8c2e478413e13140",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-course/book-audit/local-solfeo-m03-c05.json.zip",
-      "bytes": 4586458
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m03-c05.json.zip",
+      "bytes": 4591341
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m03-c06.json": {
-      "sha": "10f668a07cd7f5809f12c01cb6d5571bd79f901e67c8bda5830e07f0c9d50e54",
+      "sha": "90b8832a08399bd007c2a98fde567b7c43d4c0cd54c87abef68dbfdf23dfd2f6",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-course/book-audit/local-solfeo-m03-c06.json.zip",
-      "bytes": 4357464
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m03-c06.json.zip",
+      "bytes": 4358844
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m03-c07.json": {
-      "sha": "270da7dcbc8db3c1d11dfbe1a9a1aa46c972ce43e2a0182ee92c6ac8d789c354",
+      "sha": "e6013bbf5f88e028ecb4f1ae9a3766b69b9f54348fe6e93f0011f4265cf7a0a8",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-course/book-audit/local-solfeo-m03-c07.json.zip",
-      "bytes": 4434883
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m03-c07.json.zip",
+      "bytes": 4436383
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m03-c08.json": {
-      "sha": "5dd61021ed203ba9537d16871c0b0ed32b6e0d88f99ba758e50ead782092656a",
+      "sha": "a14c6acea6add2fa8bc8f837be8cb52bec86844b0f0218131fa18864a2e7e4ef",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-course/book-audit/local-solfeo-m03-c08.json.zip",
-      "bytes": 4404435
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m03-c08.json.zip",
+      "bytes": 4405460
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m03-c09.json": {
-      "sha": "e5f200e9d3b531fdf3a6adf0fa567f0e2e356c60354a48dd0e2ac4fcb4db06ad",
+      "sha": "7729293ceb29ce16c55e10662499b789bd51b9498bc0baba46ee86e00783dc41",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-course/book-audit/local-solfeo-m03-c09.json.zip",
-      "bytes": 4669900
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m03-c09.json.zip",
+      "bytes": 4671397
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m03-c10.json": {
-      "sha": "4de396d4719c219c71aefdb1dd6bba04bfc092f4e1af5a54cc43ceb2e93be655",
+      "sha": "cb1f538f2d1643ba4bff3f59e104be8820f91c3f55fa835ed03193a5d29ea9d1",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-course/book-audit/local-solfeo-m03-c10.json.zip",
-      "bytes": 71921
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m03-c10.json.zip",
+      "bytes": 10745
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m03-c11.json": {
       "sha": "fea9b07289342acdfa7046e5509d262aa189855378f7a6c39d920834edabf555",
@@ -12596,130 +12560,106 @@
       "bytes": 67908
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m03-c12.json": {
-      "sha": "c6421c5fc76e5911951a66da566b26712fa419aedd3054cbb08dd76c4e09f6de",
+      "sha": "a601cd88b6a01b1decdf763cad0149a3905a88bc3bd9ff481bf6064ee80c02eb",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-course/book-audit/local-solfeo-m03-c12.json.zip",
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m03-c12.json.zip",
       "bytes": 60527
     },
-    "local-artifacts/solfeo-course/book-audit/local-solfeo-m04-c01.json": {
-      "sha": "f875f4684d73e23186bc10a4e1b8f37372dd6de93e526bf1ee9ea07fdf463c8b",
-      "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-course/book-audit/local-solfeo-m04-c01.json.zip",
-      "bytes": 170041
-    },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m04-c02.json": {
-      "sha": "e60b9edaecbdf3864a7596ed7d16c16ee5e0e73f666e554ab0696b1485ebf91b",
+      "sha": "ddf89527f2bc1159dd4800e47145f9f6f2fc75722d1e0aa7c2e5400db89e9264",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-course/book-audit/local-solfeo-m04-c02.json.zip",
-      "bytes": 4530561
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m04-c02.json.zip",
+      "bytes": 6917387
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m04-c03.json": {
-      "sha": "1ad04423e08b4ee63b581e68f2c16fc55c28effd4308b890490d1b8680aa68d3",
+      "sha": "eeadd28d1337f069e263b09564a88caabcefa8f4073bb8fd7ace66ff101475c2",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-course/book-audit/local-solfeo-m04-c03.json.zip",
-      "bytes": 4385401
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m04-c03.json.zip",
+      "bytes": 4956669
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m04-c04.json": {
-      "sha": "dc615020a5eb320b1ec3b3a17c107891fb6a5a6e1153298943d1f14935746010",
+      "sha": "10e13cf216bbc9acbbbc7d4a23ae348533efa73b7d8cb78a6b752b9179aa73cc",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-course/book-audit/local-solfeo-m04-c04.json.zip",
-      "bytes": 273913
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m04-c04.json.zip",
+      "bytes": 273949
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m04-c05.json": {
-      "sha": "58fead2a50ab06aa9a6e3a39361f52d96acb14520e3d139af4ed3aa3de68d8eb",
+      "sha": "72732a5952f417675f517b689f70fc4bd30c84115b07b2709bab0a6605bd35c4",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-course/book-audit/local-solfeo-m04-c05.json.zip",
-      "bytes": 40929
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m04-c05.json.zip",
+      "bytes": 40965
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m04-c06.json": {
-      "sha": "8b4c220ac097ea60690056f976027f74e05d69286ddab071e6cda9d3629b953d",
+      "sha": "66d844bcd3bb0e4a7de9832139aa7a901517c6910f9a679e3570dc046a2e0639",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-course/book-audit/local-solfeo-m04-c06.json.zip",
-      "bytes": 254684
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m04-c06.json.zip",
+      "bytes": 254720
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m04-c07.json": {
-      "sha": "76bbb8f1d2efba20efe8fc2052e89cfd4540555f75ab10dc46c1058bfba31fec",
+      "sha": "780898518f81c72bab1a15a81750cf4e5311c6d7162e97f84a07f5f0f1056d26",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-course/book-audit/local-solfeo-m04-c07.json.zip",
-      "bytes": 477693
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m04-c07.json.zip",
+      "bytes": 477729
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m04-c08.json": {
-      "sha": "d7343b9923b1fb58f2fcee2534ba90e0e4ff5722398ba45cea341ebbd7c11d04",
+      "sha": "b553b5c5ff04c4f007026147f081d9f72edd4c941f9c7717fa2ddfce235ab915",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-course/book-audit/local-solfeo-m04-c08.json.zip",
-      "bytes": 208489
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m04-c08.json.zip",
+      "bytes": 208525
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m04-c09.json": {
-      "sha": "2667a2c756b759de0121883a9f16e7479e33fd8e567a1cdf0536970f5dca7fad",
+      "sha": "c3f7b2e6c0bb335afdf0ff038d7953b12c05c3a9e861cfec71264f77771df4bf",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-course/book-audit/local-solfeo-m04-c09.json.zip",
-      "bytes": 49845
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m04-c09.json.zip",
+      "bytes": 49881
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m04-c10.json": {
-      "sha": "1129d8a93f77788cdfc712c1359aeddd4f6187512390179f59c675266a605186",
+      "sha": "5c7e19f17fc074674702c900224f32d4ba34838bf3ef8eac5ea663fb1b1c6445",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-course/book-audit/local-solfeo-m04-c10.json.zip",
-      "bytes": 86149
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m04-c10.json.zip",
+      "bytes": 86167
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m04-c11.json": {
-      "sha": "62cecceb34e9d11ec62f6258b5423a08bd5c327e4ea7aaee99deefcb83ada5d1",
+      "sha": "e86b7804820c3ef4bb1ab9c8a9ae53018b66e117991591f305a8e14b52b86592",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-course/book-audit/local-solfeo-m04-c11.json.zip",
-      "bytes": 38635
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m04-c11.json.zip",
+      "bytes": 38653
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c01.json": {
-      "sha": "8a862d204d06780566d1ab51ebed1844fbcf827fd23e988264330a1d024c0322",
+      "sha": "97d8a649193cccb9f3b73383b8c01e263c46e5ba766334f5240f9a8bfc412d2a",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c01.json.zip",
-      "bytes": 153218
-    },
-    "local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c02.json": {
-      "sha": "7580b739352104a09a04f644a94410d5ada9ed91ee39ca967886609407274974",
-      "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c02.json.zip",
-      "bytes": 335542
-    },
-    "local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c03.json": {
-      "sha": "e6653b6923e6138b4abe4b3aad41782becd97861fa80e1d603bfcc801555660b",
-      "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c03.json.zip",
-      "bytes": 579976
-    },
-    "local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c04.json": {
-      "sha": "6fa1ce39635c138baae99156da1f44cbf29bf41112893980f022c3df1ec11b83",
-      "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c04.json.zip",
-      "bytes": 529561
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c01.json.zip",
+      "bytes": 1445636
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c05.json": {
-      "sha": "cf3b0f2e6509cc4a30433217b00fa202555b003f563cc22aee297fef7f13155c",
+      "sha": "18a6bbd7c34e5998ad31358398448d952d2ddf051d4d86cdffda3aa0e0528234",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c05.json.zip",
-      "bytes": 444950
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c05.json.zip",
+      "bytes": 955264
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c06.json": {
-      "sha": "594b9a0bb5823bfef670bb7c6bb806ee84c0c24fdb5fde064798151e5c5810a5",
+      "sha": "c670bb3bd00ca03b0f1ded0b65340dce688dc6434839dc61b66e88c41937321b",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c06.json.zip",
-      "bytes": 296338
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c06.json.zip",
+      "bytes": 296356
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c07.json": {
-      "sha": "0c7d39e2ca28f61e221086eaa26959e4815d8e678c6a020cad8e7f7e1986e3a8",
+      "sha": "40c01395c76086ad0ee213862c29a3cc8ec4244d9802f1f88d3d853d6fe30c71",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c07.json.zip",
-      "bytes": 65536
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c07.json.zip",
+      "bytes": 13641
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c08.json": {
-      "sha": "1ae3a2786443cf09900be5fea0187b1bd313c93665b182b0090f3d0189dc9b7d",
+      "sha": "fe14bb7995b3be229eade579e9f718330971d01c4de097db02f4e34602b81445",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c08.json.zip",
-      "bytes": 89385
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c08.json.zip",
+      "bytes": 99340
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c09.json": {
-      "sha": "7c86cc1fe9f9c8a9360745d524c57b80449ee5bacf80facaa86f3c2ca49f2048",
+      "sha": "1f5392f5d7ceb041fe5ebd73b3d39e43be201623c8f61dee675dd2ddd2fae5a3",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c09.json.zip",
-      "bytes": 56839
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c09.json.zip",
+      "bytes": 65385
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m06-c01.json": {
       "sha": "3b69eaf929b06b94cadd7103d09da814cb886e980685928b02425d25ec4366fb",
@@ -13394,10 +13334,10 @@
       "bytes": 235521
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m12-c09.json": {
-      "sha": "12973b077277c37e5b819e23917e891893ba6104321fdcf5f9c5d6e354c76433",
+      "sha": "f0e16fb65fc7ae90f1c2fc76bdf3c4ac10cbb2015b2420d8243f1a6d47581f85",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-course/book-audit/local-solfeo-m12-c09.json.zip",
-      "bytes": 85836
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m12-c09.json.zip",
+      "bytes": 26947
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m12-c10.json": {
       "sha": "d3e587b6bc423288f7e7c4864f8a969a9856367221fd083cdd6538d577f3fd35",
@@ -13442,10 +13382,10 @@
       "bytes": 2071
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m12-c17.json": {
-      "sha": "58c8fed8d1c9c5dc09e0e5183262b1456b05b31defa4f65d64ce16830fc67f71",
+      "sha": "924255e7fc49f1c2b03dbddfc6795e5da437363260be0b1598e0829c92baba93",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-course/book-audit/local-solfeo-m12-c17.json.zip",
-      "bytes": 2195
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m12-c17.json.zip",
+      "bytes": 2205
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m12-c18.json": {
       "sha": "6763509bdf93a070fbd37c2f52acc9e3c0f62e3ffc0530eb6b40e30a420e9930",
@@ -13502,10 +13442,10 @@
       "bytes": 2167
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m12-c27.json": {
-      "sha": "a9e5d9682ae079c22dbd6bdb9f7a97bf5f24243f9641871e1f6bde720b4d3e78",
+      "sha": "715e0f5361c37ec0d585030d52dfe8be3b3dcdbcb6f7dea865d6da69d0888ad3",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-10-22-localhost/local-artifacts/solfeo-course/book-audit/local-solfeo-m12-c27.json.zip",
-      "bytes": 2074
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m12-c27.json.zip",
+      "bytes": 2084
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m12-c28.json": {
       "sha": "1c9ba553f870b5778d5f1d2a3c7ff46c35532da0483a2e9be166ed54fc49e2fc",
@@ -15318,6 +15258,1758 @@
       "bucket": "playsense-studio-scores",
       "key": "releases/2026-10-22-localhost/local-artifacts/studio-preview/audio-sources/deb5d7b8f36695a8db8643f656e1267a214116992a677177fece064579e8b692.json.zip",
       "bytes": 1000
+    },
+    "local-artifacts/solfeo-course/activities.json": {
+      "sha": "cd6f27266bd926dfc1c026ce45e8318a8c30e1453fb0101ffd8971935d3755cf",
+      "bucket": "playsense-studio-scores",
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/activities.json.zip",
+      "bytes": 13386
+    },
+    "local-artifacts/solfeo-course/book-audit/local-solfeo-m03-c13.json": {
+      "sha": "4c8ecd4670f87c2cfeb99749afa40a1c36ce4f822192619660cc2594968e9ffd",
+      "bucket": "playsense-studio-scores",
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m03-c13.json.zip",
+      "bytes": 326
+    },
+    "local-artifacts/solfeo-course/book-audit/local-solfeo-m03-c14.json": {
+      "sha": "adabf2be6989615caae7e0954731a01c0585ffc4fcf91e65758f3574a84aad2f",
+      "bucket": "playsense-studio-scores",
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m03-c14.json.zip",
+      "bytes": 131736
+    },
+    "local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c20.json": {
+      "sha": "96b8b726db7788a3c39a77f6434b165eda1841392a676c9cfbb4add30f1ee817",
+      "bucket": "playsense-studio-scores",
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c20.json.zip",
+      "bytes": 1725911
+    },
+    "local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c22.json": {
+      "sha": "edcd6c5ed6ef1c86ee2c0bf3242f7ee667768a1170e3d9066a93e69a892c938f",
+      "bucket": "playsense-studio-scores",
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c22.json.zip",
+      "bytes": 2350953
+    },
+    "local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c23.json": {
+      "sha": "8f78c4404423eb290e91b1ff233be69e9d57b98b40ba1999acaee67320d959d6",
+      "bucket": "playsense-studio-scores",
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c23.json.zip",
+      "bytes": 2648950
+    },
+    "local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c21.json": {
+      "sha": "b3b60da5259585e2db14afe215bb6dae5f407b468b033ae4e4a9a55d55def417",
+      "bucket": "playsense-studio-scores",
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c21.json.zip",
+      "bytes": 2051272
+    },
+    "local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c24.json": {
+      "sha": "c0c8d81225bc766905a21cfa62b581c6c269e54afcba61c3e6f8a225c33d80b9",
+      "bucket": "playsense-studio-scores",
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c24.json.zip",
+      "bytes": 2928179
+    },
+    "local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c25.json": {
+      "sha": "6a0f41cf403270eb5cdd2e3787e6f96658858da9637b20dd80627d60a32474dd",
+      "bucket": "playsense-studio-scores",
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c25.json.zip",
+      "bytes": 3230899
+    },
+    "local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c26.json": {
+      "sha": "ccc3c4674c1d4144376626f9cb812574eb903d78e8393353ae65b2c752d97060",
+      "bucket": "playsense-studio-scores",
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c26.json.zip",
+      "bytes": 3548486
+    },
+    "local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c28.json": {
+      "sha": "638235eeb70222ec3d999674e7fdd4080ce5ac0f8455e82047ef84437f03a37c",
+      "bucket": "playsense-studio-scores",
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c28.json.zip",
+      "bytes": 1676725
+    },
+    "local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c27.json": {
+      "sha": "891e7bd8052d97b390d484f47b50bc6500be2c65e9237db5840f24a96dff9313",
+      "bucket": "playsense-studio-scores",
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c27.json.zip",
+      "bytes": 1540788
+    },
+    "local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c29.json": {
+      "sha": "3e6a0d02e22eda642eae0c3c01db292725891859aedde3ca7aa6f3b6f6fa9f13",
+      "bucket": "playsense-studio-scores",
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c29.json.zip",
+      "bytes": 1715697
+    },
+    "local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c31.json": {
+      "sha": "76f294288ee1a47186bb3b6b4efe3889fb5add163727e8f9f0dff100b965171e",
+      "bucket": "playsense-studio-scores",
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c31.json.zip",
+      "bytes": 1993461
+    },
+    "local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c30.json": {
+      "sha": "5918672db3e782c99ddb27edbeb312087cf70e92dbe48200a0fe3f59c582f5e5",
+      "bucket": "playsense-studio-scores",
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c30.json.zip",
+      "bytes": 1855119
+    },
+    "local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c32.json": {
+      "sha": "1abb1c8638ad3b564b8eabd03e2af52d6133819ab9912165138f95967426872b",
+      "bucket": "playsense-studio-scores",
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c32.json.zip",
+      "bytes": 2106304
+    },
+    "local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c33.json": {
+      "sha": "3a4820a75e6da9aabc4fd8289bf7b3908e6e87d25edc5a1656a6a6694e4fb6bc",
+      "bucket": "playsense-studio-scores",
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c33.json.zip",
+      "bytes": 2261510
+    },
+    "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m03-c13.json": {
+      "sha": "0ccbb819f75db4aa3f5ffe1e92cc0a32477bcf14a0b3c46bf646bae80a566729",
+      "bucket": "playsense-studio-scores",
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m03-c13.json.zip",
+      "bytes": 354
+    },
+    "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m03-c14.json": {
+      "sha": "166de3e86651a18b3ce859c14bd5b8d7e31ecfd946290d1b8216e3a7b1b9410b",
+      "bucket": "playsense-studio-scores",
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m03-c14.json.zip",
+      "bytes": 131764
+    },
+    "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c20.json": {
+      "sha": "355633238a767cbaa8857765be605d7ffb23bf9f5f5e7b6cab30e709bb71c59b",
+      "bucket": "playsense-studio-scores",
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c20.json.zip",
+      "bytes": 1725939
+    },
+    "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c22.json": {
+      "sha": "b09067f4a490259fca716d4a8cf46d5718ae9f5de5babe0590b5bbeeb895a569",
+      "bucket": "playsense-studio-scores",
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c22.json.zip",
+      "bytes": 2350981
+    },
+    "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c21.json": {
+      "sha": "505e64d8649eabddd14eda6ab8d660a85049a0a0a6c75be6a4ff08184728b6df",
+      "bucket": "playsense-studio-scores",
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c21.json.zip",
+      "bytes": 2051300
+    },
+    "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c23.json": {
+      "sha": "d0353ad91e1a7d5844dc9bcf503fd6f5ead528472c28bee0bf11c2524341f757",
+      "bucket": "playsense-studio-scores",
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c23.json.zip",
+      "bytes": 2648978
+    },
+    "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c24.json": {
+      "sha": "368c18051e4878d850cfab30131393846e92a8aa417c7fc091b2b3f266b31e57",
+      "bucket": "playsense-studio-scores",
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c24.json.zip",
+      "bytes": 2928207
+    },
+    "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c25.json": {
+      "sha": "1ef7f0859ea0a8fa880d957ac0b738f493f4ef3b8fa007195ec63ee2613f20be",
+      "bucket": "playsense-studio-scores",
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c25.json.zip",
+      "bytes": 3230927
+    },
+    "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c26.json": {
+      "sha": "3f10f477791216bc972d761b2bd4429518ab45fc0e8a7c3c9ebf165fd7527466",
+      "bucket": "playsense-studio-scores",
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c26.json.zip",
+      "bytes": 3548514
+    },
+    "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c27.json": {
+      "sha": "7e222d10373ac416c956bf7cb20a6d93d0e367b78ce51aebb4e30386d464af89",
+      "bucket": "playsense-studio-scores",
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c27.json.zip",
+      "bytes": 1540816
+    },
+    "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c28.json": {
+      "sha": "9c10462a5ada8145dee8212ffd0e5344d17ccb0b4f4f021c63789cf3bb495fa3",
+      "bucket": "playsense-studio-scores",
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c28.json.zip",
+      "bytes": 1676753
+    },
+    "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c29.json": {
+      "sha": "4e7b1f03397c43fb0f3d1bc00b3208754daf79c1d7d0aa7d2525fd708cc5c6a9",
+      "bucket": "playsense-studio-scores",
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c29.json.zip",
+      "bytes": 1715725
+    },
+    "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c30.json": {
+      "sha": "e48a4d4c05abb0bf796e9545aa806620a09c5864d3f150d52adfe60625f99f71",
+      "bucket": "playsense-studio-scores",
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c30.json.zip",
+      "bytes": 1855147
+    },
+    "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c31.json": {
+      "sha": "23f6c50b7f7258e5590c2c74af0f83a4e5e7ca885b9ee5a662cede8d5525c5d6",
+      "bucket": "playsense-studio-scores",
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c31.json.zip",
+      "bytes": 1993489
+    },
+    "public/local-course-assets/solfeo/puntillo-practice/dot-2.svg": {
+      "sha": "f6023efb9ceb0f58d36d99208d13b564a21cfb664dea0e06232e909b56dcf428",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/puntillo-practice/dot-2.svg",
+      "bytes": 14454
+    },
+    "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c32.json": {
+      "sha": "fc1b61558b4ffe120fa5c56aca7afa52b8ea0d4220d13c5c8a0ad4c23c01c074",
+      "bucket": "playsense-studio-scores",
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c32.json.zip",
+      "bytes": 2106332
+    },
+    "public/local-course-assets/solfeo/puntillo-practice/dot-8.svg": {
+      "sha": "46f8fcb6c8c1acab79942fca526315b2404be25808889ffbb77698e8600147ba",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/puntillo-practice/dot-8.svg",
+      "bytes": 24738
+    },
+    "public/local-course-assets/solfeo/puntillo-practice/dot-4.svg": {
+      "sha": "e036c2454e8f13cf3f166ba6ed09f3c7cc6ccb350cf1d24e234ca6670e04bbd4",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/puntillo-practice/dot-4.svg",
+      "bytes": 18081
+    },
+    "public/local-course-assets/solfeo/puntillo-practice/tie.svg": {
+      "sha": "a63dea6626c5dda9a918d938a6f13b868a6a81d77a731b6aa153afb126d62354",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/puntillo-practice/tie.svg",
+      "bytes": 15872
+    },
+    "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c33.json": {
+      "sha": "447e767fbaee6876e058dca10bb2804cc8bc97596913965d905b1ea7ace68529",
+      "bucket": "playsense-studio-scores",
+      "key": "releases/2026-11-26-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c33.json.zip",
+      "bytes": 2261538
+    },
+    "public/local-course-assets/solfeo/puntillo-practice/double-dot.wav": {
+      "sha": "9425dce78ad4cc03fc7aeda45c32e7b6678f97d84810616ed17c6c8c91f78f91",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/puntillo-practice/double-dot.wav",
+      "bytes": 288044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/0-dominant.svg": {
+      "sha": "3d28366fead5ca4157ce858a83788bb240b3a3f2ab137fdf1cc0acd6e357defe",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/0-dominant.svg",
+      "bytes": 15538
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/0-raised-seventh-piano.svg": {
+      "sha": "8470d0c564faae5681c5b28fa2b9b370a633a2b2812bc3949698bc24740c0604",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/0-raised-seventh-piano.svg",
+      "bytes": 1288
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/0-melodic-descent.svg": {
+      "sha": "f406cd75d7c9f7846384f81bca5fdbfd437a239e705519ffab043fa2f40a6aa5",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/0-melodic-descent.svg",
+      "bytes": 22678
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/0-chord-0-24bd5a87-sync.wav": {
+      "sha": "2e97eae67f4acb2d9bb9299664381f603b238f9111d1776b4777916d3a71ed79",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/0-chord-0-24bd5a87-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/puntillo-practice/sustained.wav": {
+      "sha": "2fe5f3e07a86083fde6d699aa75f96dbc0a66620e4bf46f0807df9de1fe8aa20",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/puntillo-practice/sustained.wav",
+      "bytes": 144044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/0-minor-triad-piano.svg": {
+      "sha": "36b8878936880c6ac838681a83e7f4fa902a965845ff176d6703d903f0fcb55e",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/0-minor-triad-piano.svg",
+      "bytes": 2349
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/0-progression.svg": {
+      "sha": "3a8308f508877fee2bac3fd9a9ec1cb3c0425b02894197c6704d84e88135aa7b",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/0-progression.svg",
+      "bytes": 16128
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/1-signature.svg": {
+      "sha": "c838fb5ca9a5fc2278f6cdf6a1b3b393af53ac0e0181bcc105bcab6634d15108",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/1-signature.svg",
+      "bytes": 16004
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/0-minor-v7-94a3a8fa-sync.wav": {
+      "sha": "6a440619ae2f0d9a3eb0cd3bd3a3c4cd2e63499217537c0523745a50ad642afa",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/0-minor-v7-94a3a8fa-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/2-raised-seventh-piano.svg": {
+      "sha": "424532e59447e16f113de905056914b6daf574b5b9a12c2c30d86b87742a61a2",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/2-raised-seventh-piano.svg",
+      "bytes": 1288
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/3-melodic-descent.svg": {
+      "sha": "16344383fb9520d0bdaab57446abb38e7bfc3620dced81e6de23cb9097eab9d1",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/3-melodic-descent.svg",
+      "bytes": 39928
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/4-chord-0-30208ebd-sync.wav": {
+      "sha": "fbeb735f433dcb3c166af2a3be41b3761ace8613efa9c260edd060d136e6d3bc",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/4-chord-0-30208ebd-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/6-signature.svg": {
+      "sha": "6c908c33e8452c09665dddf2ac549d3a49431b73aaa9b99aca5fcaf1ede18703",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/6-signature.svg",
+      "bytes": 45831
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/7-raised-seventh-piano.svg": {
+      "sha": "df38f9a533a402c1df3c9c939045bccb7ce194bb1afe2e64b18ba80f9b9190ae",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/7-raised-seventh-piano.svg",
+      "bytes": 1288
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/8-melodic-descent.svg": {
+      "sha": "393779bb00d6f34aa5a337cd9121e822635f4be401a4038fb3843573bc1c25ad",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/8-melodic-descent.svg",
+      "bytes": 24623
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/9-chord-1-569f3bd6-sync.wav": {
+      "sha": "0ddf7106bf4e6bdc2d5c7b5f1b0bc021fb3a14b0af64a64afdeba4fa2c252536",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/9-chord-1-569f3bd6-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/11-signature.svg": {
+      "sha": "2e3f471030a26f61152ed0b06e35b1e982a0f03fa7cd973f407f4617b865f5bb",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/11-signature.svg",
+      "bytes": 20625
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/14-chord-2-c691103b-sync.wav": {
+      "sha": "f7c8568504c031ceecdbb6b20111096e11756f39144d2e8f751f67fc6a269586",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/14-chord-2-c691103b-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/13-exam-melodic-descent-upper.svg": {
+      "sha": "f7c0fe1916725832d002a09ea7b8ad6a05eb3f02755aceb59961a6efd37bd3b4",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/13-exam-melodic-descent-upper.svg",
+      "bytes": 37441
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/12-raised-seventh-piano.svg": {
+      "sha": "df38f9a533a402c1df3c9c939045bccb7ce194bb1afe2e64b18ba80f9b9190ae",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/12-raised-seventh-piano.svg",
+      "bytes": 1288
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/1-raised-seventh-piano.svg": {
+      "sha": "8190c3e7c9f91cdf44bad0882900ee98e74e8b87eef3d0547c5dd10da09728b1",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/1-raised-seventh-piano.svg",
+      "bytes": 1288
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/0-natural-50f16fd9-sync.wav": {
+      "sha": "2b5703e261ddbccb4ed6943959c087371367e124e5983a2fea54892d5aa435a5",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/0-natural-50f16fd9-sync.wav",
+      "bytes": 768044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/1-melodic-descent.svg": {
+      "sha": "27f6ce90c87fe317dc5dfb596dce20b5b188be80f24b14029f952833006b5ac4",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/1-melodic-descent.svg",
+      "bytes": 28004
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/1-chord-1-aba2a2d6-sync.wav": {
+      "sha": "26f2d0ccf128405744a8f34216d0db014c90a5b88e0e8c8bf5e2977441c3578e",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/1-chord-1-aba2a2d6-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/6-melodic-9a6bb80d-sync.wav": {
+      "sha": "d533bc0ff0644c555d2de03444d77e1f279881f450352fe2c4c9a263df36424b",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/6-melodic-9a6bb80d-sync.wav",
+      "bytes": 768044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/1-minor-triad-piano.svg": {
+      "sha": "f316a418e51f9ab2c617b906787613309ad9c15b9fe6fb4263aa58ade00522c4",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/1-minor-triad-piano.svg",
+      "bytes": 1288
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/1-progression.svg": {
+      "sha": "19be7265050fc035af178b0042c6f55794f3a5e0821d8a7c982d8530fd897902",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/1-progression.svg",
+      "bytes": 21950
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/1-minor-v7-97368b43-sync.wav": {
+      "sha": "c77fad2a6114185c123d2da25bf071e386ac14c68e4b22d01bddec1864de1277",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/1-minor-v7-97368b43-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/2-melodic-descent.svg": {
+      "sha": "76f8f4bcc81d86f80682e56adc98b29e9dabb800d30fd11198f355970399804c",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/2-melodic-descent.svg",
+      "bytes": 34266
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/2-signature.svg": {
+      "sha": "43343eb520a8263063cdd9eae53819949c4b8a2762c3219d338c0de6452655bf",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/2-signature.svg",
+      "bytes": 21963
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/2-minor-triad-piano.svg": {
+      "sha": "6f56c04a52c800944fec1f95a3421f656de5a261ce69ce344d61c2e392cf4cfa",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/2-minor-triad-piano.svg",
+      "bytes": 2349
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/2-chord-2-7cfc390f-sync.wav": {
+      "sha": "12ecc7966277c8e9418cc35ae52db6404c450175f5053d6df15d23b6b23ed23d",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/2-chord-2-7cfc390f-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/2-progression.svg": {
+      "sha": "3cee5825bdca1d0f1cb12929feda77c3af9eafc6fa7117acc1b22490e9b323e4",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/2-progression.svg",
+      "bytes": 27890
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/3-signature.svg": {
+      "sha": "07640134bb052dedad455a6ffdefbdbf90bd2e9eeaecc77fa2c9ce9bb50fd4a0",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/3-signature.svg",
+      "bytes": 28232
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/2-minor-v7-410a05cf-sync.wav": {
+      "sha": "e6646fee1ac48e19c44a431ade6e11269951511e13223c29e5ae321cf98fb0b6",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/2-minor-v7-410a05cf-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/3-raised-seventh-piano.svg": {
+      "sha": "e3c920bafcbade9a34184dee48b3fcfaa6a00867e8c81209897bc0261a8dbd61",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/3-raised-seventh-piano.svg",
+      "bytes": 1288
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/3-minor-triad-piano.svg": {
+      "sha": "dd461a456f57ef510aae15e6f98005d26513f5a1631d3a02adbd558f3a6199d4",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/3-minor-triad-piano.svg",
+      "bytes": 2349
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/3-chord-3-489be1ff-sync.wav": {
+      "sha": "8fac0d0d0dd5adff8a393de813d01272da039c56dd78ab4b55ec40b8e4dffa3a",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/3-chord-3-489be1ff-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/3-minor-v7-489be1ff-sync.wav": {
+      "sha": "8fac0d0d0dd5adff8a393de813d01272da039c56dd78ab4b55ec40b8e4dffa3a",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/3-minor-v7-489be1ff-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/3-progression.svg": {
+      "sha": "fd999ff37b8080aa12bda0674ecb2f93d135bbda0cd41be64fd9521c4e5ecdba",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/3-progression.svg",
+      "bytes": 34782
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/4-signature.svg": {
+      "sha": "ce3e9a1213c55263c6ca11bb10dd8a96b396420421cab4002333f2ab69249dda",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/4-signature.svg",
+      "bytes": 33911
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/4-minor-triad-piano.svg": {
+      "sha": "6fcebdd85025b98c8a71421df87323eac53f6c832832bfe0d83d3436aa201156",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/4-minor-triad-piano.svg",
+      "bytes": 1288
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/4-melodic-descent.svg": {
+      "sha": "0de1783639b0d64f74a56e728e428eb3dd93bb95375298081c41f6a3fa8e7f9b",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/4-melodic-descent.svg",
+      "bytes": 46049
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/4-raised-seventh-piano.svg": {
+      "sha": "1efb3f87d650275b1c2c8f45a66f29954b140f073c86f68054cf46128677f9fd",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/4-raised-seventh-piano.svg",
+      "bytes": 1288
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/4-progression.svg": {
+      "sha": "fa72aec81b0356369b2ac13833d179d00c0a595864739a84319df27ef67161cb",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/4-progression.svg",
+      "bytes": 39838
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/5-signature.svg": {
+      "sha": "c5cb8856b78e79c1bb2314ce289e216795659fb1dd14e16c65525363122f742d",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/5-signature.svg",
+      "bytes": 40018
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/5-raised-seventh-piano.svg": {
+      "sha": "5168741b0d9b351799d5a480d26e390e744f81a24672c1b5fa15b05f1675f329",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/5-raised-seventh-piano.svg",
+      "bytes": 1288
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/5-melodic-descent.svg": {
+      "sha": "a7472e689ec2be982d8258bf857fa9e0f5eb695e9ade9d5ab00ed0d07ae978b8",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/5-melodic-descent.svg",
+      "bytes": 51875
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/4-minor-v7-f0729f10-sync.wav": {
+      "sha": "d506492bf985b46dcbd070bf800f43fa1baef29b02d8fc148a9d7dad0ad8c807",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/4-minor-v7-f0729f10-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/5-minor-triad-piano.svg": {
+      "sha": "3fee2ed073f439616332e97f5a56404adcab59fbe04cf85971d111761f155e31",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/5-minor-triad-piano.svg",
+      "bytes": 2349
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/5-chord-1-410a05cf-sync.wav": {
+      "sha": "e6646fee1ac48e19c44a431ade6e11269951511e13223c29e5ae321cf98fb0b6",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/5-chord-1-410a05cf-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/6-raised-seventh-piano.svg": {
+      "sha": "7f05232798c407234a67e094ca3f50bb976cffea20fc3edd7705d47ffdf654e4",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/6-raised-seventh-piano.svg",
+      "bytes": 1288
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/5-progression.svg": {
+      "sha": "a6845ff61a7ff2eb75bab13e2aa44cb8038103a6a349a1371fc58bedcf541ec0",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/5-progression.svg",
+      "bytes": 46274
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/5-minor-v7-b2c4bc34-sync.wav": {
+      "sha": "47b1152ac3b9685398fa3524b1663de168780c4ce13320d1a781fceeff4a88d7",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/5-minor-v7-b2c4bc34-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/6-melodic-descent.svg": {
+      "sha": "3ad27745e76b62051290c27688c21781fb61ae44ecb23cc8bebd17976c86cc99",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/6-melodic-descent.svg",
+      "bytes": 57811
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/6-minor-triad-piano.svg": {
+      "sha": "edb79e74f71e84f0d5be05688b7c3c89e2e56bf184deb898d64effde01361535",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/6-minor-triad-piano.svg",
+      "bytes": 1288
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/6-minor-v7-ee397674-sync.wav": {
+      "sha": "02e2908e421ccdbe643a12d2da64dc33a8f10d1fe5bff13b27942ad32258842b",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/6-minor-v7-ee397674-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/6-progression.svg": {
+      "sha": "3444efe09376bf7e68d0b89ea7fb26d47281122c6b132b2b0102ad376f8e415f",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/6-progression.svg",
+      "bytes": 51768
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/6-chord-2-43d1b3e2-sync.wav": {
+      "sha": "9aa04f9fb079793854395068eda5459b13953df3c83bcadea1a04628a08fa44e",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/6-chord-2-43d1b3e2-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/7-signature.svg": {
+      "sha": "8376cafcc5e29760c9babfa81f3943ee581b6abf604ffe2b9e9408ce9d089f52",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/7-signature.svg",
+      "bytes": 51952
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/7-melodic-descent.svg": {
+      "sha": "ade8e538291b24c7ba0f57ccddee5ab5d9e1677647e449a8e1d7737faa486ed8",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/7-melodic-descent.svg",
+      "bytes": 64445
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/7-minor-triad-piano.svg": {
+      "sha": "12589ba8534ddd96344123c5331be5c3d2b86d423bad949da4c853ef6fed4893",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/7-minor-triad-piano.svg",
+      "bytes": 2349
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/7-chord-3-9fc336f1-sync.wav": {
+      "sha": "0ddf7106bf4e6bdc2d5c7b5f1b0bc021fb3a14b0af64a64afdeba4fa2c252536",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/7-chord-3-9fc336f1-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/7-minor-v7-9fc336f1-sync.wav": {
+      "sha": "0ddf7106bf4e6bdc2d5c7b5f1b0bc021fb3a14b0af64a64afdeba4fa2c252536",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/7-minor-v7-9fc336f1-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/7-progression.svg": {
+      "sha": "4274d199d5da75860064373ae5be9be69f8ef1d69bb8224a5ac7d13d5bece7bc",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/7-progression.svg",
+      "bytes": 57913
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/8-signature.svg": {
+      "sha": "f79d5359a2dd7d829c88d5f7097ef988af51d3c4cd4c5074d184e7c485a33485",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/8-signature.svg",
+      "bytes": 12623
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/8-minor-triad-piano.svg": {
+      "sha": "7962b9ff0d51e1d15abdd5203c186ea32f62e89eca893d608c9031905d35a719",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/8-minor-triad-piano.svg",
+      "bytes": 1288
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/8-raised-seventh-piano.svg": {
+      "sha": "f23b13040a92f2649fa380a9c5c136c15bc03e842efc3bbb2424a985227ffd4d",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/8-raised-seventh-piano.svg",
+      "bytes": 1288
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/8-chord-0-f4d081ef-sync.wav": {
+      "sha": "2be5f451b52c5206c2b43cba7923be5ff78205e8142cd38111167550a15fee58",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/8-chord-0-f4d081ef-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/8-progression.svg": {
+      "sha": "cbff1bb24897dc8b06c82451425fa8f61635ede4ee74eee09f12ee29da8f1718",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/8-progression.svg",
+      "bytes": 18545
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/9-signature.svg": {
+      "sha": "cdd5b23c13e0818e26f1f054806ac3d68dde6411b323bc85ac49a0f5e1413917",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/9-signature.svg",
+      "bytes": 15334
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/8-minor-v7-bfd98a46-sync.wav": {
+      "sha": "51573ec8028d7d793cc0603d7032d7ef5465dce96038bc217d0a5f3a7246e3fa",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/8-minor-v7-bfd98a46-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/9-raised-seventh-piano.svg": {
+      "sha": "e21ccd9cee0c2263f8a88a5f331b6b65b22b2d85ff7465611523e7186d5a5344",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/9-raised-seventh-piano.svg",
+      "bytes": 1288
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/9-minor-triad-piano.svg": {
+      "sha": "bf3472eb1bce0d63ab51447788f8a3f6d8ee1803482adbd1f43ae6baf0bd3c2c",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/9-minor-triad-piano.svg",
+      "bytes": 2349
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/9-melodic-descent.svg": {
+      "sha": "2f1e8fe8089f1b52da3dcfe7e84920645922fa9db1fb204acd257b04eda80af6",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/9-melodic-descent.svg",
+      "bytes": 27180
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/9-progression.svg": {
+      "sha": "fef6f05115ccbf474f4802514db7cad79d94d939d9e000ee3f15a36a1202e726",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/9-progression.svg",
+      "bytes": 21563
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/10-signature.svg": {
+      "sha": "c3308e3bbf2d36125f9ac8bb7508eb843228076ada089ad9d0a80435cec79930",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/10-signature.svg",
+      "bytes": 17753
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/9-minor-v7-aba2a2d6-sync.wav": {
+      "sha": "26f2d0ccf128405744a8f34216d0db014c90a5b88e0e8c8bf5e2977441c3578e",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/9-minor-v7-aba2a2d6-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/10-raised-seventh-piano.svg": {
+      "sha": "d50e0c8d8af47de90e71e004c82d7eec7e1a47617adde62ffbae2ed139d3e604",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/10-raised-seventh-piano.svg",
+      "bytes": 1288
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/10-melodic-descent.svg": {
+      "sha": "1180dd10ac235ee3f532ea51eb5b0e4ef75f79fa8d0f102a0ac71b75426175a0",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/10-melodic-descent.svg",
+      "bytes": 29898
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/10-chord-2-9913e705-sync.wav": {
+      "sha": "ffd072b0567be8b00554a7dae52db966c85a032206f33c1d203465ac57026a93",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/10-chord-2-9913e705-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/10-minor-triad-piano.svg": {
+      "sha": "c140af0ea0db740045d1ef5c41b18da6244039f05c2f1288cf5760741e7e76ba",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/10-minor-triad-piano.svg",
+      "bytes": 1288
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/10-minor-v7-dbde78c6-sync.wav": {
+      "sha": "90e61dbda410b02d22aed9b359596eb19e795db8295d73513bdfad00c09b9226",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/10-minor-v7-dbde78c6-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/10-progression.svg": {
+      "sha": "181e0789a2f89357804e76c42d9327bd9d1912205b966e9bb2a1ea36496ecbf1",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/10-progression.svg",
+      "bytes": 23685
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/11-raised-seventh-piano.svg": {
+      "sha": "36a1357922d65460a457da18795c0988e45ee76b410675c21dbb726655f0d84f",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/11-raised-seventh-piano.svg",
+      "bytes": 1288
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/11-melodic-descent.svg": {
+      "sha": "844b093c4f26a7765d20dc77e0d7ff025503cd0a42e37ac1ed1784507205b6fd",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/11-melodic-descent.svg",
+      "bytes": 32314
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/11-minor-triad-piano.svg": {
+      "sha": "d0729a06d8175a121f615d8719b8ad820caf8609bebf3fb2771fedd7b60bfcf7",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/11-minor-triad-piano.svg",
+      "bytes": 1288
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/11-minor-v7-5b2205a4-sync.wav": {
+      "sha": "62976b8ef590fd9d1429d43781105d9cc8be3ab6fcca2bd14587b31306bf56af",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/11-minor-v7-5b2205a4-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/11-progression.svg": {
+      "sha": "27b568fa47bb0a80e1232a9a20c2f3d31253c8fbfb893f6a826476aaaa460724",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/11-progression.svg",
+      "bytes": 27170
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/11-chord-3-5b2205a4-sync.wav": {
+      "sha": "62976b8ef590fd9d1429d43781105d9cc8be3ab6fcca2bd14587b31306bf56af",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/11-chord-3-5b2205a4-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/12-signature.svg": {
+      "sha": "852b12c2c8637f0c222b0d24fef9fcb0a0b067adede521853d800219e2c0b049",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/12-signature.svg",
+      "bytes": 22896
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/12-minor-triad-piano.svg": {
+      "sha": "12589ba8534ddd96344123c5331be5c3d2b86d423bad949da4c853ef6fed4893",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/12-minor-triad-piano.svg",
+      "bytes": 2349
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/12-melodic-descent.svg": {
+      "sha": "7d7b03235b923c7a01f8486baa5f4cc60590257906ac0ef9253947c5c9021596",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/12-melodic-descent.svg",
+      "bytes": 35210
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/12-minor-v7-569f3bd6-sync.wav": {
+      "sha": "0ddf7106bf4e6bdc2d5c7b5f1b0bc021fb3a14b0af64a64afdeba4fa2c252536",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/12-minor-v7-569f3bd6-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/12-progression.svg": {
+      "sha": "79f65cb492030397cba0967d0797f43ea0899d1fd4d44fa2bf9f9302dc05f104",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/12-progression.svg",
+      "bytes": 28848
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/12-chord-0-77e4bc34-sync.wav": {
+      "sha": "e3231a7c652640bef11e2a251f56090bb174e5ca1d6128b5cd1f47795583f5c3",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/12-chord-0-77e4bc34-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/13-signature.svg": {
+      "sha": "8dd368b4eceeefda8afab89c90eab5f41e80c6e36437c7fe0275310b60f7d15d",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/13-signature.svg",
+      "bytes": 25461
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/13-melodic-descent.svg": {
+      "sha": "f7c0fe1916725832d002a09ea7b8ad6a05eb3f02755aceb59961a6efd37bd3b4",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/13-melodic-descent.svg",
+      "bytes": 37441
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/13-raised-seventh-piano.svg": {
+      "sha": "7f05232798c407234a67e094ca3f50bb976cffea20fc3edd7705d47ffdf654e4",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/13-raised-seventh-piano.svg",
+      "bytes": 1288
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/13-minor-triad-piano.svg": {
+      "sha": "edb79e74f71e84f0d5be05688b7c3c89e2e56bf184deb898d64effde01361535",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/13-minor-triad-piano.svg",
+      "bytes": 1288
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/13-chord-1-b6edbfc9-sync.wav": {
+      "sha": "8fac0d0d0dd5adff8a393de813d01272da039c56dd78ab4b55ec40b8e4dffa3a",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/13-chord-1-b6edbfc9-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/13-minor-v7-0da91b41-sync.wav": {
+      "sha": "02e2908e421ccdbe643a12d2da64dc33a8f10d1fe5bff13b27942ad32258842b",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/13-minor-v7-0da91b41-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/13-progression.svg": {
+      "sha": "6ddeea7ab99a86d5bf1a2ebd8dc9240a37186f685a0787046cd132877606a96a",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/13-progression.svg",
+      "bytes": 31400
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/14-signature.svg": {
+      "sha": "62e74a2f0ab901e2579e1e0003df2b99899116789d992ba25729b7c52897fe2d",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/14-signature.svg",
+      "bytes": 28173
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/14-raised-seventh-piano.svg": {
+      "sha": "ad60649253cc024890d3f409c876352c28642ec98425a2632142409168504f1d",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/14-raised-seventh-piano.svg",
+      "bytes": 1288
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/14-melodic-descent.svg": {
+      "sha": "b53e3ddc4f223cc9e5df4fd1f465e78e34865d6e6ecf2e8c338546ac864e2599",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/14-melodic-descent.svg",
+      "bytes": 40666
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/14-minor-triad-piano.svg": {
+      "sha": "3fee2ed073f439616332e97f5a56404adcab59fbe04cf85971d111761f155e31",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/14-minor-triad-piano.svg",
+      "bytes": 2349
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/14-minor-v7-a0c6fb77-sync.wav": {
+      "sha": "47b1152ac3b9685398fa3524b1663de168780c4ce13320d1a781fceeff4a88d7",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/14-minor-v7-a0c6fb77-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/14-progression.svg": {
+      "sha": "83a7451f679207df45f7323d992a04d1ee032b426680572c1de529af1fd085c9",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/14-progression.svg",
+      "bytes": 34134
+    },
+    "public/local-course-assets/solfeo-note-names/three-sounds.wav": {
+      "sha": "7d5a6a2ca393f92998e0b08cbcf3c9af810332f2ff4001e8ba7a641e0c5b78c2",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo-note-names/three-sounds.wav",
+      "bytes": 383714
+    },
+    "public/local-course-assets/duration-two-halves.svg": {
+      "sha": "980691831253cc3c091b116529d1a661e9aa7b774e95993084bf7f5d235bb5e1",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/duration-two-halves.svg",
+      "bytes": 772
+    },
+    "public/local-course-assets/duration-subdivision-16.wav": {
+      "sha": "e7c6e8e628db69660424b3f0a6ed51eb3922fdfc9d0ffa7836126c69117e561c",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/duration-subdivision-16.wav",
+      "bytes": 374894
+    },
+    "public/local-course-assets/module-one-exam-do-fa.wav": {
+      "sha": "d733bca87557adb55cbb317c7b429a4a2e1cb48ff1fa815887cf7dd8af355a21",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/module-one-exam-do-fa.wav",
+      "bytes": 176444
+    },
+    "public/local-course-assets/module-one-exam-meter.wav": {
+      "sha": "dda1e162e0d8430f69863c1fc2bcf8efa57fa6a7ef892ff1a134374d26c60ed9",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/module-one-exam-meter.wav",
+      "bytes": 374894
+    },
+    "public/local-course-assets/solfeo/reading-quiz/visual-1.svg": {
+      "sha": "ac3d4c713a400d262558ee2bac095d0ee62aaec9ded1be58e2f7e7e341c46410",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/reading-quiz/visual-1.svg",
+      "bytes": 10045
+    },
+    "public/local-course-assets/solfeo/reading-quiz/listening-2-sync.wav": {
+      "sha": "ac31f4597b25208d6ec643ce521563845c08b5b78bffe276098212cc216d303e",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/reading-quiz/listening-2-sync.wav",
+      "bytes": 588044
+    },
+    "public/local-course-assets/solfeo/reading-quiz/visual-3.svg": {
+      "sha": "6bc21df503203c1a3b4a2076e691211d5745a2a2ed098482b50d86baabc1a08c",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/reading-quiz/visual-3.svg",
+      "bytes": 10045
+    },
+    "public/local-course-assets/solfeo/reading-quiz/visual-5.svg": {
+      "sha": "a30196e40bd3343a648963c119ec596a0bd19f482d000829e12b432c2fade597",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/reading-quiz/visual-5.svg",
+      "bytes": 10059
+    },
+    "public/local-course-assets/solfeo/reading-quiz/listening-4-sync.wav": {
+      "sha": "ecea6705830e064e360354a98ca686b4fe6e1f3c29ae006a6bac8d2612c8e6b1",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/reading-quiz/listening-4-sync.wav",
+      "bytes": 588044
+    },
+    "public/local-course-assets/solfeo/reading-quiz/listening-6-interval.wav": {
+      "sha": "018992f210bfb2991d7acfc990fb5509070b42eaef4e0d41385b198e3c725534",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/reading-quiz/listening-6-interval.wav",
+      "bytes": 588044
+    },
+    "public/local-course-assets/solfeo/combinations-quiz/q1.wav": {
+      "sha": "aa62102e777b34947c47b44282f6ac6f5166198ac3a5ea538a0be254fb6b822f",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/combinations-quiz/q1.wav",
+      "bytes": 235244
+    },
+    "public/local-course-assets/solfeo/combinations-quiz/q3.svg": {
+      "sha": "1b363f04e12e15d75a09b7ca93ecaf2f71f69fbea4e5af825b9d30ab30e17f87",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/combinations-quiz/q3.svg",
+      "bytes": 17904
+    },
+    "public/local-course-assets/solfeo/combinations-quiz/q3.wav": {
+      "sha": "6268ef24ab03253ddb0d51cb3da5b1b6aa43f351181d2deff2217a21da27848b",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/combinations-quiz/q3.wav",
+      "bytes": 352844
+    },
+    "public/local-course-assets/solfeo/combinations-quiz/q4.svg": {
+      "sha": "6a686b36f1f73b21d8a18993a54f3e876d428e603be61bee129b00b96cdb0579",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/combinations-quiz/q4.svg",
+      "bytes": 22068
+    },
+    "public/local-course-assets/solfeo/combinations-quiz/q2.wav": {
+      "sha": "69b164bd8572874a4848c9eeaa7040e7d1ebabc975b565c68151729fc7613374",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/combinations-quiz/q2.wav",
+      "bytes": 235244
+    },
+    "public/local-course-assets/solfeo/combinations-quiz/q4.wav": {
+      "sha": "c3bb78a7a52f1d0e71d2d0decdb367a20e7efd8ee2ecb6ab3704f2a5329a310d",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/combinations-quiz/q4.wav",
+      "bytes": 352844
+    },
+    "public/local-course-assets/solfeo/conducting/two-four-subdivision.svg": {
+      "sha": "4561502d9e37a6401df5f15a40409a018ffc5115792c47cb1745ac01efdd928c",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/conducting/two-four-subdivision.svg",
+      "bytes": 39759
+    },
+    "public/local-course-assets/solfeo/combinations-quiz/lesson-example-1.svg": {
+      "sha": "a84b0db044b0240e6855fae1d0e4be98b8206ca72d0e29539fea070ff72deaf5",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/combinations-quiz/lesson-example-1.svg",
+      "bytes": 104730
+    },
+    "public/local-course-assets/solfeo/combinations-quiz/missing-measure-3.svg": {
+      "sha": "b04a7b768f9abd9072edeaefb4b4c4bf33c8a5f94bbaae088bad48381c4ba1f5",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/combinations-quiz/missing-measure-3.svg",
+      "bytes": 103169
+    },
+    "public/local-course-assets/solfeo/intervals-31/pair-1.svg": {
+      "sha": "e1204bbbf7ba83f75fd5d06d94fa3a1ac711f931f26ec6e40aa9a54330fa27fd",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/intervals-31/pair-1.svg",
+      "bytes": 11482
+    },
+    "public/local-course-assets/solfeo/intervals-31/pair-2.wav": {
+      "sha": "256efcedcb83053dfeaaa9a2a36c1658454c21f4384cf3ebfc98e19f72d65ca0",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/intervals-31/pair-2.wav",
+      "bytes": 235244
+    },
+    "public/local-course-assets/solfeo/combinations-quiz/lesson-example-1.wav": {
+      "sha": "0978b7c3459def6107550b56044f9cd11fb42ee18c6624e8a928226b70283d21",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/combinations-quiz/lesson-example-1.wav",
+      "bytes": 846764
+    },
+    "public/local-course-assets/solfeo/intervals-31/pair-10.svg": {
+      "sha": "f97a969c9e1a4a582d6ba405a3bb8b37a3ace0a7d3eff732685c19cb9a321788",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/intervals-31/pair-10.svg",
+      "bytes": 17418
+    },
+    "public/local-course-assets/solfeo/intervals-31/pair-11.svg": {
+      "sha": "6baf48baca74833c720682e28409580cd6fd8fb5a059a742b6553b4a4d6739f8",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/intervals-31/pair-11.svg",
+      "bytes": 17533
+    },
+    "public/local-course-assets/solfeo/intervals-31/pair-5.svg": {
+      "sha": "16b2317edd5a7edd552c879f8a629ff1bcac3f4ad0e8504163d0cbe79693f5a3",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/intervals-31/pair-5.svg",
+      "bytes": 11393
+    },
+    "public/local-course-assets/solfeo/intervals-31/pair-6.wav": {
+      "sha": "f7a402df65151263af4df689cdf915f23ffc307728a32ad4e3d9a5ce24a07d7f",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/intervals-31/pair-6.wav",
+      "bytes": 235244
+    },
+    "public/local-course-assets/solfeo/intervals-31/pair-9.wav": {
+      "sha": "d715db01a7da5fbcac168544aebd5494763e8178372b40f836759ac4167ff960",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/intervals-31/pair-9.wav",
+      "bytes": 235244
+    },
+    "public/local-course-assets/solfeo/armaduras-32/g.svg": {
+      "sha": "cdc106e6386a7d6afb6bab09f9ef371ac5cd9646258224f599b952fb15eec0ed",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/armaduras-32/g.svg",
+      "bytes": 20649
+    },
+    "public/local-course-assets/solfeo/armaduras-32/bb.svg": {
+      "sha": "e7ebdf0f6c3b2d4392e40434b975d475663e71a3dfd7f5fadedd059b7b5aaec0",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/armaduras-32/bb.svg",
+      "bytes": 19820
+    },
+    "public/local-course-assets/solfeo/armaduras-32/cs.svg": {
+      "sha": "cd60daabc54154ba7fc2f88e0c2ccc9b42e7e652686f57d48e6f970057d5d67c",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/armaduras-32/cs.svg",
+      "bytes": 56409
+    },
+    "public/local-course-assets/solfeo/armaduras-32/cb.svg": {
+      "sha": "45afb8e3a1a5361b071183af48e8b51553600a97ae2ce8c8421a214c5bcf804e",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/armaduras-32/cb.svg",
+      "bytes": 32644
+    },
+    "public/local-course-assets/solfeo/armaduras-32/rise.wav": {
+      "sha": "6a946c654ec1b9c52611704b1b757b6ba8f706630e1a82749c69402f883d7247",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/armaduras-32/rise.wav",
+      "bytes": 132344
+    },
+    "public/local-course-assets/solfeo/armaduras-32/fall.wav": {
+      "sha": "4a3b2e32f7d895d8236b78d4e0e02885250f2d53a4824e4ddedd655168647358",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/armaduras-32/fall.wav",
+      "bytes": 132344
+    },
+    "public/local-course-assets/solfeo/armaduras-32/piano-g.svg": {
+      "sha": "51dda033bdc91a4b0310233a7fa6d0a16563e6c21d4d1d00d9ab63e3afb289a2",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/armaduras-32/piano-g.svg",
+      "bytes": 1553
+    },
+    "public/local-course-assets/solfeo/armaduras-32/piano-a.svg": {
+      "sha": "7135a5e2b2330cb0746ef81eb329f95ed0dd878cab1448f40caa2cd28c522da3",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/armaduras-32/piano-a.svg",
+      "bytes": 1553
+    },
+    "public/local-course-assets/solfeo/armaduras-32/same.wav": {
+      "sha": "ce9c326cee37aabd4547d043050806df0ca405e391949e5c9019cfa3e35a538b",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/armaduras-32/same.wav",
+      "bytes": 132344
+    },
+    "public/local-course-assets/solfeo/intervalos-33/second.svg": {
+      "sha": "300d3f453fdc20e15c51229e1f94a742afb381d9d6d103f77b4b9f3c334be19f",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/intervalos-33/second.svg",
+      "bytes": 1081
+    },
+    "public/local-course-assets/solfeo/intervalos-33/first.svg": {
+      "sha": "e6dc990e00dde0ae1aa32f34cca56a11d8d880ec584ccc019ec4c6987103929c",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/intervalos-33/first.svg",
+      "bytes": 1157
+    },
+    "public/local-course-assets/solfeo/intervalos-33/second-major.wav": {
+      "sha": "16990e5de5d492f3269442843ed8d5791caba1f10207280aeda784df1662d0e9",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/intervalos-33/second-major.wav",
+      "bytes": 307244
+    },
+    "public/local-course-assets/solfeo/intervalos-33/piano-third.svg": {
+      "sha": "55ad383243b0996fe02226a038f8305071dc070c343bc287957bab864eaabe95",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/intervalos-33/piano-third.svg",
+      "bytes": 2344
+    },
+    "public/local-course-assets/solfeo/intervalos-33/third-down.wav": {
+      "sha": "fcccb9cb50d9ea092f017ca5140d333f3c140bd1f68ff17cc917704fd21fb9d3",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/intervalos-33/third-down.wav",
+      "bytes": 307244
+    },
+    "public/local-course-assets/solfeo/intervalos-33/fourth.svg": {
+      "sha": "4ca2575ad7929d4c1a6d44c39d52fd99fbcf768f1baf032715fb8b81ee162b0b",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/intervalos-33/fourth.svg",
+      "bytes": 1081
+    },
+    "public/local-course-assets/solfeo/intervalos-33/seventh.svg": {
+      "sha": "9f190a2f988e2f2afffa65475ab0c6c49b909b9ff3c9cc3a00753ab690a46be2",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/intervalos-33/seventh.svg",
+      "bytes": 1080
+    },
+    "public/local-course-assets/solfeo/intervalos-33/sixth.wav": {
+      "sha": "fa54c6f47cd8918e4383e7ac811c0c4d0f1fc92c23b0e7ac28c635e72080277f",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/intervalos-33/sixth.wav",
+      "bytes": 307244
+    },
+    "public/local-course-assets/solfeo/intervalos-33/fifth.wav": {
+      "sha": "0e26ffd77107fcebb01b97ac06b2bf014e3736db0ff1ccc05200f7149bd40c9d",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/intervalos-33/fifth.wav",
+      "bytes": 307244
+    },
+    "public/local-course-assets/solfeo/examen-modulo-3/sharps.svg": {
+      "sha": "95717aab8777b429b873d0e8477e7323fb8b9e45b6a3911ad8fac8314ed23bd2",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/examen-modulo-3/sharps.svg",
+      "bytes": 1373
+    },
+    "public/local-course-assets/solfeo/intervalos-33/harmonic.wav": {
+      "sha": "077685e5015f74919e330f9d4bc2fe4d567fd9ba452fd96f850427f95b8f9346",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/intervalos-33/harmonic.wav",
+      "bytes": 163244
+    },
+    "public/local-course-assets/solfeo/examen-modulo-3/flats.svg": {
+      "sha": "dd459a498ce23a2f2ea94259723ce9d2c90e4c57d16aeefe5cfa6a5b0a8ed535",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/examen-modulo-3/flats.svg",
+      "bytes": 1490
+    },
+    "public/local-course-assets/solfeo/examen-modulo-3/natural.svg": {
+      "sha": "677e34db3b7049bd6d7fa64163fbcabb4793a3881b372c4aac538f2b35caf26e",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/examen-modulo-3/natural.svg",
+      "bytes": 1493
+    },
+    "public/local-course-assets/solfeo/examen-modulo-3/unison.svg": {
+      "sha": "a3873db28d8fee6ec00ff026745cec147cc653afee6b0f4396cc75aeb526004d",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/examen-modulo-3/unison.svg",
+      "bytes": 1671
+    },
+    "public/local-course-assets/clef-evolution-how-music-grew.jpg": {
+      "sha": "9f0016516a9407629cd7dc7c0fa6a9c4c24c8e782381532c19e2ece75e995a46",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/clef-evolution-how-music-grew.jpg",
+      "bytes": 98250
+    },
+    "public/local-course-assets/solfeo/intervalos-33/octave.wav": {
+      "sha": "7237a74a96a3e2ed05e686bef4e37abe9b11131c2e3144261f4a493ae9a0c316",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/intervalos-33/octave.wav",
+      "bytes": 307244
+    },
+    "public/local-course-assets/hymnus-ut-queant-laxis-tetragram.png": {
+      "sha": "b10a0e1e7ec2c958aa84d81609ce26fe268c22f99b0f5e8ee92f528713b5e1ac",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/hymnus-ut-queant-laxis-tetragram.png",
+      "bytes": 1299796
+    },
+    "public/local-course-assets/neumas-st-gallen-detail.png": {
+      "sha": "0738a05e14fbe0826b06a9f8b264a63b210c46328a605f6b5a1c4046ccf9194f",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/neumas-st-gallen-detail.png",
+      "bytes": 835532
+    },
+    "public/local-course-assets/hymnus-ut-queant-laxis.mp3": {
+      "sha": "8c2119a78724e7cf07bea850e49f2c834f2f3f6048fb1a1b630fe0f7bc10b9dc",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/hymnus-ut-queant-laxis.mp3",
+      "bytes": 2456994
+    },
+    "public/local-course-assets/rhythm-history/elson-1915-figures.png": {
+      "sha": "0326d1ec0450a890b8e4b6ac6dc30480b1023f14108ac723352fa44fa0fc9e3a",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/rhythm-history/elson-1915-figures.png",
+      "bytes": 354841
+    },
+    "public/local-course-assets/neumas-st-gallen-359-p5.jpg": {
+      "sha": "1fa6c912c35d2dd9a5bef747a13cef163e15fbc7f8ef9e673bee5e78aefabb2e",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/neumas-st-gallen-359-p5.jpg",
+      "bytes": 198934
+    },
+    "public/local-course-assets/solfeo/intervalos-33/manifest.json": {
+      "sha": "a680d4a1395d34b264b4b94bddeb07ca64f8e546160487ad62cf02e688e67d2d",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/intervalos-33/manifest.json",
+      "bytes": 1587
+    },
+    "public/local-course-assets/rhythm-history/obrecht-petrucci-1501.png": {
+      "sha": "eac906acb91cc68b2ae60fe9981c0a09be5d83b38095a7493d7a88413c132430",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/rhythm-history/obrecht-petrucci-1501.png",
+      "bytes": 1059495
+    },
+    "public/local-course-assets/licenses/cc-by-sa-4.0.txt": {
+      "sha": "31debcaf10a8a460c99a336a139e16d25ae3b2c35efe9e0747a663dbbb1c3a50",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/licenses/cc-by-sa-4.0.txt",
+      "bytes": 1009
+    },
+    "public/local-course-assets/solfeo/diagrams/2b0fdf3f1aa590d79ae3.png": {
+      "sha": "2f604839bfa57326131ec4a02dd13be873548543e7b8b57b23a6a45ee8c36fb3",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/diagrams/2b0fdf3f1aa590d79ae3.png",
+      "bytes": 59574
+    },
+    "public/local-course-assets/solfeo/diagrams/a5e7cac8c8cc0ed4f608.png": {
+      "sha": "54a24e0e2cdcfa8a87b2680f18b8bb439c6158aa45156db6968d9a0199a32158",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/diagrams/a5e7cac8c8cc0ed4f608.png",
+      "bytes": 14859
+    },
+    "public/local-course-assets/solfeo/diagrams/12947fd5a24dd57779d2.png": {
+      "sha": "b2a3492911676b93a5cfdbfa392a911940b6b72ecf4b1f8c0884da5db4e65bfc",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/diagrams/12947fd5a24dd57779d2.png",
+      "bytes": 48684
+    },
+    "public/local-course-assets/solfeo/intervals-31/pair-10.wav": {
+      "sha": "bb017ff931672e2efdb357098797d46678671a93f6ef50dc27e3a1e64c214695",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/intervals-31/pair-10.wav",
+      "bytes": 235244
+    },
+    "public/local-course-assets/solfeo/intervals-31/pair-1.wav": {
+      "sha": "5a23c285a7c1aa0ceff8b52fd2b975a787dc25f525de0aac6a79ccb3cb19ffc1",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/intervals-31/pair-1.wav",
+      "bytes": 235244
+    },
+    "public/local-course-assets/solfeo/intervals-31/pair-11.wav": {
+      "sha": "09c120a68b970f37cc5a4be235e753a90c5a7a0aad2899c5e1ff54f8b3c4138a",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/intervals-31/pair-11.wav",
+      "bytes": 235244
+    },
+    "public/local-course-assets/solfeo/intervals-31/pair-12.svg": {
+      "sha": "37a06cde3202f8168dda056e03b7daea2279f859d38036ef4f19a36b1f9cba4e",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/intervals-31/pair-12.svg",
+      "bytes": 17404
+    },
+    "public/local-course-assets/solfeo/intervals-31/pair-2.svg": {
+      "sha": "de17370f583bb7402f3a0a84bdf7218c88d432152a79e4e36fc8be954c126a07",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/intervals-31/pair-2.svg",
+      "bytes": 11393
+    },
+    "public/local-course-assets/solfeo/intervals-31/pair-12.wav": {
+      "sha": "01c9672900117e75d504a6a31c8b5c9b7547c61bf5c69a9d3cb253c8e7feab2c",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/intervals-31/pair-12.wav",
+      "bytes": 235244
+    },
+    "public/local-course-assets/solfeo/intervals-31/pair-3.svg": {
+      "sha": "eab3cc6f75dd8abd2b6ecdb53dc04e9abb35009e3d7393e2a74617381456c185",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/intervals-31/pair-3.svg",
+      "bytes": 11390
+    },
+    "public/local-course-assets/solfeo/intervals-31/pair-4.svg": {
+      "sha": "8f2fac8727ebebedf5625950ab14e9b79bc3b8cef813d87784bdb5c48c030dcb",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/intervals-31/pair-4.svg",
+      "bytes": 11482
+    },
+    "public/local-course-assets/solfeo/intervals-31/pair-3.wav": {
+      "sha": "c82f9181f25246a5e2c463515981988e791705682a3bf2cff1c420ac996fa849",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/intervals-31/pair-3.wav",
+      "bytes": 235244
+    },
+    "public/local-course-assets/solfeo/intervals-31/pair-4.wav": {
+      "sha": "93878e927986d9610320d98c865af2b0281f72d2c3d0584fbf0f3f735fc347ef",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/intervals-31/pair-4.wav",
+      "bytes": 235244
+    },
+    "public/local-course-assets/solfeo/intervals-31/pair-6.svg": {
+      "sha": "2a0c185d98e34791cd4c06c55717c280e26d7c358f7a10f374842fd91ac7ece7",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/intervals-31/pair-6.svg",
+      "bytes": 11357
+    },
+    "public/local-course-assets/solfeo/intervals-31/pair-5.wav": {
+      "sha": "0f7dcb67dfca982dce1378c59df221523380916134de6a7dbeb113f2f40c3d13",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/intervals-31/pair-5.wav",
+      "bytes": 235244
+    },
+    "public/local-course-assets/solfeo/intervals-31/pair-8.svg": {
+      "sha": "f394a75fa9aeb1223fe1c1e338064dbf2b3d235890a0ffb3f2928d695bbc27f9",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/intervals-31/pair-8.svg",
+      "bytes": 17638
+    },
+    "public/local-course-assets/solfeo/intervals-31/pair-7.svg": {
+      "sha": "c80b60e596feb2ea8e834f608b84bf2988925db855821b86adf9070e8dc6d2d7",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/intervals-31/pair-7.svg",
+      "bytes": 11378
+    },
+    "public/local-course-assets/solfeo/intervals-31/pair-7.wav": {
+      "sha": "79be894f561d181627cb221c877762a6cbac816bff9684530e29132b8c027212",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/intervals-31/pair-7.wav",
+      "bytes": 235244
+    },
+    "public/local-course-assets/solfeo/intervals-31/pair-9.svg": {
+      "sha": "529dde9f1a194d63f71a385471a9cb37637c3db1f4d3cff2d62b8698213bd0d4",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/intervals-31/pair-9.svg",
+      "bytes": 11377
+    },
+    "public/local-course-assets/solfeo/intervals-31/pair-8.wav": {
+      "sha": "e109613d343c5675e41948582e6ce3a90d87ce819901c25666fc4d1e8fa3a464",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/intervals-31/pair-8.wav",
+      "bytes": 235244
+    },
+    "public/local-course-assets/solfeo/metric-units/three-beats.wav": {
+      "sha": "96796be6854ed46e66aee51797a0c1c9f554e9a31efb576c5e66c9496c4fbb04",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/metric-units/three-beats.wav",
+      "bytes": 308744
+    },
+    "public/local-course-assets/solfeo/metric-units/two-groups.wav": {
+      "sha": "702112ba9f724626d6c41edfd7729e48565438bce2bf3b9fa5b9ab60b7b42ded",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/metric-units/two-groups.wav",
+      "bytes": 308744
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/0-chord-0-sync.wav": {
+      "sha": "2e97eae67f4acb2d9bb9299664381f603b238f9111d1776b4777916d3a71ed79",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/0-chord-0-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/0-chord-0.wav": {
+      "sha": "d2416283bc6001f87973ae09b1eab2361849c060845671ad917bc73b0cfff0f9",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/0-chord-0.wav",
+      "bytes": 480044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/0-minor-v7-sync.wav": {
+      "sha": "6a440619ae2f0d9a3eb0cd3bd3a3c4cd2e63499217537c0523745a50ad642afa",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/0-minor-v7-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/0-signature.svg": {
+      "sha": "cfed71569b408d5ea9e421d23fdd4a62dc0da17c2b88c67009194c52e3a252b2",
+      "bucket": "quiz-media",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/0-signature.svg",
+      "bytes": 10192
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/0-natural.wav": {
+      "sha": "73d607a637e981a48da8351ddef92c6e1f0320b2ea6717244c48b76c2668997f",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/0-natural.wav",
+      "bytes": 864044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/0-natural-sync.wav": {
+      "sha": "2b5703e261ddbccb4ed6943959c087371367e124e5983a2fea54892d5aa435a5",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/0-natural-sync.wav",
+      "bytes": 768044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/1-chord-1-sync.wav": {
+      "sha": "26f2d0ccf128405744a8f34216d0db014c90a5b88e0e8c8bf5e2977441c3578e",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/1-chord-1-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/1-chord-1.wav": {
+      "sha": "02845b3154d984be0ec20cee83b2391c8fd2208ae97524c7f570b8085d460efc",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/1-chord-1.wav",
+      "bytes": 480044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/1-minor-v7-a68d9405-sync.wav": {
+      "sha": "d7f8bdd92384c36884dfe16bea2c43a3a7c07b05f2c98e9ea8a2077b996d22be",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/1-minor-v7-a68d9405-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/1-minor-v7-sync.wav": {
+      "sha": "d7f8bdd92384c36884dfe16bea2c43a3a7c07b05f2c98e9ea8a2077b996d22be",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/1-minor-v7-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/10-chord-2-sync.wav": {
+      "sha": "ffd072b0567be8b00554a7dae52db966c85a032206f33c1d203465ac57026a93",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/10-chord-2-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/10-chord-2.wav": {
+      "sha": "ae513f5c43c1f6ddf5c6592ae2bbe8f73810a2a8ecb1ee9c77d90b8519b238df",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/10-chord-2.wav",
+      "bytes": 480044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/10-minor-v7-83654f85-sync.wav": {
+      "sha": "fa34539e6fcd0881ee6982d08c293a33a133e9999f9613d1c3ea32c4aec2188f",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/10-minor-v7-83654f85-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/10-minor-v7-sync.wav": {
+      "sha": "fa34539e6fcd0881ee6982d08c293a33a133e9999f9613d1c3ea32c4aec2188f",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/10-minor-v7-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/11-chord-3-af632f3a-sync.wav": {
+      "sha": "2ac22dcedbfdb141f0ba16fa8d79ff61598d45615d82dd26a62fef767305d1c3",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/11-chord-3-af632f3a-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/11-chord-3-sync.wav": {
+      "sha": "2ac22dcedbfdb141f0ba16fa8d79ff61598d45615d82dd26a62fef767305d1c3",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/11-chord-3-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/11-chord-3.wav": {
+      "sha": "a2b03ebcdf9127324744822a48ba5f04972459de75d781a341dacedb44d6a8f1",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/11-chord-3.wav",
+      "bytes": 480044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/11-minor-v7-af632f3a-sync.wav": {
+      "sha": "2ac22dcedbfdb141f0ba16fa8d79ff61598d45615d82dd26a62fef767305d1c3",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/11-minor-v7-af632f3a-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/11-minor-v7-sync.wav": {
+      "sha": "2ac22dcedbfdb141f0ba16fa8d79ff61598d45615d82dd26a62fef767305d1c3",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/11-minor-v7-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/12-chord-0-sync.wav": {
+      "sha": "e3231a7c652640bef11e2a251f56090bb174e5ca1d6128b5cd1f47795583f5c3",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/12-chord-0-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/12-chord-0.wav": {
+      "sha": "c11ff3f89e32d241d6e50dba36d14fb117f0874f896326929ed2b28c695311f3",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/12-chord-0.wav",
+      "bytes": 480044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/13-chord-1-sync.wav": {
+      "sha": "a9cff372cd27c8cd6338411b275bbfaa2db7db59e24b9556ef90dcef91b2b31a",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/13-chord-1-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/13-chord-1.wav": {
+      "sha": "adeb8d2b932e4f951647d1e5a1133243308a4c179ea9a9e3485a700da596ed52",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/13-chord-1.wav",
+      "bytes": 480044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/12-minor-v7-sync.wav": {
+      "sha": "0ddf7106bf4e6bdc2d5c7b5f1b0bc021fb3a14b0af64a64afdeba4fa2c252536",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/12-minor-v7-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/13-minor-v7-730342b0-sync.wav": {
+      "sha": "190bd717654b009d087f0e721b4c34624dec487ae26d2194544fd314bd5d7f7d",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/13-minor-v7-730342b0-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/13-minor-v7-sync.wav": {
+      "sha": "02e2908e421ccdbe643a12d2da64dc33a8f10d1fe5bff13b27942ad32258842b",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/13-minor-v7-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/14-chord-2-sync.wav": {
+      "sha": "f7c8568504c031ceecdbb6b20111096e11756f39144d2e8f751f67fc6a269586",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/14-chord-2-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/14-chord-2.wav": {
+      "sha": "23e6872824d9c9353aafd98494182e4eecba43ff79cf1b1ddaf9fd3b104f07e7",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/14-chord-2.wav",
+      "bytes": 480044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/14-minor-v7-sync.wav": {
+      "sha": "47b1152ac3b9685398fa3524b1663de168780c4ce13320d1a781fceeff4a88d7",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/14-minor-v7-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/2-chord-2.wav": {
+      "sha": "3c3721a596c817727aacb3b97e267a4da60c447b958920b2bed8518e9ec5ced5",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/2-chord-2.wav",
+      "bytes": 480044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/2-minor-v7-sync.wav": {
+      "sha": "e6646fee1ac48e19c44a431ade6e11269951511e13223c29e5ae321cf98fb0b6",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/2-minor-v7-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/2-chord-2-sync.wav": {
+      "sha": "12ecc7966277c8e9418cc35ae52db6404c450175f5053d6df15d23b6b23ed23d",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/2-chord-2-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/3-chord-3-dafdd507-sync.wav": {
+      "sha": "aa5e12b68f5a115029ef1ea6fe5b42426fe0706775394d97c2e73938a3f281a4",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/3-chord-3-dafdd507-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/3-chord-3-sync.wav": {
+      "sha": "aa5e12b68f5a115029ef1ea6fe5b42426fe0706775394d97c2e73938a3f281a4",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/3-chord-3-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/3-chord-3.wav": {
+      "sha": "3ba9e49fbb6102151e2612021c886dc1d4633f88ed8001340ce6d743b15d0152",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/3-chord-3.wav",
+      "bytes": 480044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/3-minor-v7-sync.wav": {
+      "sha": "aa5e12b68f5a115029ef1ea6fe5b42426fe0706775394d97c2e73938a3f281a4",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/3-minor-v7-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/4-chord-0-sync.wav": {
+      "sha": "fbeb735f433dcb3c166af2a3be41b3761ace8613efa9c260edd060d136e6d3bc",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/4-chord-0-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/3-minor-v7-dafdd507-sync.wav": {
+      "sha": "aa5e12b68f5a115029ef1ea6fe5b42426fe0706775394d97c2e73938a3f281a4",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/3-minor-v7-dafdd507-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/4-chord-0.wav": {
+      "sha": "290b1659ab815eff72ee3191644ed83cb84dfa7717014c457fee734390a75c30",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/4-chord-0.wav",
+      "bytes": 480044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/4-minor-v7-6cdcc817-sync.wav": {
+      "sha": "9261352bec3a6b7156b869d8c7c8faa5972f1df7232713fb9b5123b188442432",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/4-minor-v7-6cdcc817-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/4-minor-v7-sync.wav": {
+      "sha": "9261352bec3a6b7156b869d8c7c8faa5972f1df7232713fb9b5123b188442432",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/4-minor-v7-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/5-chord-1.wav": {
+      "sha": "6ef5f816aebba4b176f4b9bfd47c2c64e50f060243847d890445c15248a287e7",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/5-chord-1.wav",
+      "bytes": 480044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/5-minor-v7-4205493c-sync.wav": {
+      "sha": "f046cef19e1923504b96e6070166ed6711dbde65ed36f252e34f0a28c7b92909",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/5-minor-v7-4205493c-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/5-chord-1-sync.wav": {
+      "sha": "d300e581dcce5bc891cc5f3d394ded1cc31a9c8cd144a306236c0949559bb026",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/5-chord-1-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/5-minor-v7-sync.wav": {
+      "sha": "f046cef19e1923504b96e6070166ed6711dbde65ed36f252e34f0a28c7b92909",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/5-minor-v7-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/6-chord-2-sync.wav": {
+      "sha": "9aa04f9fb079793854395068eda5459b13953df3c83bcadea1a04628a08fa44e",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/6-chord-2-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/6-chord-2.wav": {
+      "sha": "cf67a56e7330eaadb5602d7217d8d7e8dd621e347ee5c2d13f7b22d8a22ce270",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/6-chord-2.wav",
+      "bytes": 480044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/6-melodic-sync.wav": {
+      "sha": "d533bc0ff0644c555d2de03444d77e1f279881f450352fe2c4c9a263df36424b",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/6-melodic-sync.wav",
+      "bytes": 768044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/6-melodic.wav": {
+      "sha": "cd67b7276406d6afa3884d6145c5b893de127c5d0002ddac5ecc40204a600c97",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/6-melodic.wav",
+      "bytes": 864044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/6-minor-v7-sync.wav": {
+      "sha": "190bd717654b009d087f0e721b4c34624dec487ae26d2194544fd314bd5d7f7d",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/6-minor-v7-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/7-chord-3-sync.wav": {
+      "sha": "0ddf7106bf4e6bdc2d5c7b5f1b0bc021fb3a14b0af64a64afdeba4fa2c252536",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/7-chord-3-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/6-minor-v7-e2dbb1f2-sync.wav": {
+      "sha": "190bd717654b009d087f0e721b4c34624dec487ae26d2194544fd314bd5d7f7d",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/6-minor-v7-e2dbb1f2-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/7-chord-3.wav": {
+      "sha": "d346d71bedbc0ba92ec595fe8a122272532871bdf421ddb593194e18afe91efc",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/7-chord-3.wav",
+      "bytes": 480044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/7-minor-v7-sync.wav": {
+      "sha": "0ddf7106bf4e6bdc2d5c7b5f1b0bc021fb3a14b0af64a64afdeba4fa2c252536",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/7-minor-v7-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/8-chord-0-sync.wav": {
+      "sha": "2be5f451b52c5206c2b43cba7923be5ff78205e8142cd38111167550a15fee58",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/8-chord-0-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/8-chord-0.wav": {
+      "sha": "f7c3c754d307d6b53ae4b7808d3fab7a55dca97f2a40d51bea8d5c325d32e02e",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/8-chord-0.wav",
+      "bytes": 480044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/8-minor-v7-sync.wav": {
+      "sha": "48425c03e3a802649973ddda97bd78ae2b295895412e9b94f8a7738b3209031f",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/8-minor-v7-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/9-chord-1-sync.wav": {
+      "sha": "d0d2fb909f6aa72231c97714954899564edc78bc4b7d968e252ab96a12df8c45",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/9-chord-1-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/9-chord-1.wav": {
+      "sha": "d8761865688da20fa12994fc9e4ad880cf0e6b22ca07d6b0710d1cc59729b297",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/9-chord-1.wav",
+      "bytes": 480044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/9-minor-v7-sync.wav": {
+      "sha": "5bf935c3f5aee2199cf4bb3e91089bafb84a2660f69828cd47958bd954d5d4c6",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/9-minor-v7-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/8-minor-v7-1587de65-sync.wav": {
+      "sha": "48425c03e3a802649973ddda97bd78ae2b295895412e9b94f8a7738b3209031f",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/8-minor-v7-1587de65-sync.wav",
+      "bytes": 384044
+    },
+    "public/local-course-assets/solfeo/tonalidades-modulo-4/9-minor-v7-665690d6-sync.wav": {
+      "sha": "5bf935c3f5aee2199cf4bb3e91089bafb84a2660f69828cd47958bd954d5d4c6",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-11-26-solfeo/local-course-assets/solfeo/tonalidades-modulo-4/9-minor-v7-665690d6-sync.wav",
+      "bytes": 384044
     }
   }
 }

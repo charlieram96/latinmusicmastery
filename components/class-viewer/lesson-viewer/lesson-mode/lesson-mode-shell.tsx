@@ -152,7 +152,7 @@ function LessonModeFrame({ course, module, lesson, rail, parts, activeIndex, pro
           <main data-dashboard-main data-lesson-stage className="lx-stage">
             <div className="lx-fill" hidden={celebrating} inert={celebrating}>
               {learningMode === 'kids' && /timbal/i.test(course.title) && !['VIDEO','QUIZ'].includes(parts[activeIndex]?.item_type) && <div data-shell-timbalito className="flex justify-end"><TimbalitoGuide compact/></div>}
-              {!theaterEmpty && !!timbalScene(lesson.id) ? <TheaterClassContext.Provider value={lesson.id}><div ref={narrationTarget}>{body}</div></TheaterClassContext.Provider> : <TimbalTheater classId={lesson.id} empty={theaterEmpty && progress !== null}><div ref={narrationTarget}>{body}</div></TimbalTheater>}
+              <div data-lesson-content-frame>{!theaterEmpty && !!timbalScene(lesson.id) ? <TheaterClassContext.Provider value={lesson.id}><div ref={narrationTarget}>{body}</div></TheaterClassContext.Provider> : <TimbalTheater classId={lesson.id} empty={theaterEmpty && progress !== null}><div ref={narrationTarget}>{body}</div></TimbalTheater>}</div>
               {comments != null && <section key={lesson.id} ref={discussionRef} data-lesson-community tabIndex={-1}
                 aria-label={t('dashboard.classViewer.lessonMode.drawer.comments')}
                 className="mx-auto mt-8 w-full max-w-[1200px] border-t border-border pt-6 pb-4 outline-none">

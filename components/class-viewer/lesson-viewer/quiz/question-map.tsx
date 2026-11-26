@@ -7,7 +7,7 @@ import { outcomeOf } from '@/lib/quiz/engine'
 import type { QuizQuestion } from '@/types/modules'
 import { typeIcon } from './type-chip'
 
-/** Sticky rail listing every question with its outcome; click to jump. Hidden below 1000px by the CSS module. */
+/** Sticky rail listing every question with its outcome; click to jump. Available on desktop and mobile. */
 export function QuestionMap({
   questions,
   graded,
@@ -19,11 +19,14 @@ export function QuestionMap({
   current: number
   onJump: (index: number) => void
 }) {
-  const { t } = useTranslation()
+  const { t, locale } = useTranslation()
+  const es = locale === 'es'
   const checked = questions.filter((q) => q.id in graded).length
   return (
-    <div className="rounded-2xl border border-border bg-card p-4">
-      <span className="font-heading text-[11.5px] font-bold uppercase tracking-[0.14em] text-gold">{t('dashboard.classViewer.quiz.map.title')}</span>
+    <nav aria-label={es ? 'Mapa de preguntas' : 'Question map'} className="rounded-2xl border border-border bg-card p-4">
+      <details>
+      <summary className="cursor-pointer rounded-lg font-heading text-[11.5px] font-bold uppercase tracking-[0.14em] text-primary focus-visible:outline focus-visible:outline-2">{t('dashboard.classViewer.quiz.map.title')} · {questions.length}</summary>
+      <p className="mt-1 text-xs text-muted-foreground">{es ? 'Elige una pregunta para ir directamente a ella.' : 'Choose a question to jump directly to it.'}</p>
       <ol className="mt-2.5 grid gap-1">
         {questions.map((q, i) => {
           const score = graded[q.id]
@@ -33,7 +36,9 @@ export function QuestionMap({
             <li key={q.id}>
               <button
                 type="button"
-                aria-current={i === current}
+                aria-current={i === current ? 'step' : undefined}
+                aria-label={`${es ? 'Pregunta' : 'Question'} ${i + 1}: ${q.question}`}
+                title={q.question}
                 onClick={() => onJump(i)}
                 className={cn(
                   'grid w-full grid-cols-[24px_1fr_auto] items-center gap-2.5 rounded-[10px] px-2 py-2 text-left text-[12.5px] text-muted-foreground transition-colors hover:bg-foreground/5 hover:text-foreground',
@@ -51,7 +56,7 @@ export function QuestionMap({
                 >
                   {tone === null ? i + 1 : tone === 'ok' ? <Check className="h-3 w-3" /> : tone === 'part' ? <Minus className="h-3 w-3" /> : <X className="h-3 w-3" />}
                 </span>
-                <span className="truncate">{q.question}</span>
+                <span className="min-w-0 break-words">{q.question}</span>
                 <Icon className="h-[13px] w-[13px] opacity-80" />
               </button>
             </li>
@@ -62,6 +67,7 @@ export function QuestionMap({
         <span>{t('dashboard.classViewer.quiz.map.checked')}</span>
         <b className="tabular-nums text-foreground">{checked} / {questions.length}</b>
       </div>
-    </div>
+      </details>
+    </nav>
   )
 }

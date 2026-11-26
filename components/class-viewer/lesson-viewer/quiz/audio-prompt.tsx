@@ -1,10 +1,16 @@
 'use client'
 
 import { Pause, Play } from 'lucide-react'
-import { useRef, useState } from 'react'
+import { useState, useMemo } from 'react'
 import { useTranslation } from '@/components/language-provider'
 import { cn } from '@/lib/utils'
 import styles from './quiz.module.css'
+
+import { type QuizClickSettings } from '@/lib/quiz/audio-metronome'
+import { useQuizAudio } from '@/hooks/use-quiz-audio'
+
+import { intervalQuizAudio } from '@/lib/solfeo/interval-quiz-audio'
+import { IntervalExampleView } from '@/components/solfeo/interval-example'
 
 const BARS = 16
 
@@ -16,26 +22,28 @@ function fmt(seconds: number): string {
 }
 
 /** Prompt clip player: round play button, level bars that move while playing, duration. */
-export function AudioPrompt({ src }: { src: string }) {
-  const { t } = useTranslation()
-  const ref = useRef<HTMLAudioElement>(null)
-  const [playing, setPlaying] = useState(false)
-  const [duration, setDuration] = useState<number>(NaN)
-  const toggle = () => {
-    const el = ref.current
-    if (!el) return
-    if (playing) el.pause()
-    else void el.play()
-  }
+export function AudioPrompt({ src, metronome = {} }: { src: string; metronome?: QuizClickSettings }) {
+  const { t, locale } = useTranslation()
+  const interval=useMemo(()=>intervalQuizAudio(src),[src])
+  const clipSettings=interval?{bpm:interval.bpm,beatTimes:interval.beatTimes}:metronome
+  const [click, setClick] = useState(true)
+  const [tempo, setTempo] = useState(clipSettings.bpm ?? 90)
+  // Authored tempo is authoritative even when an open quiz receives updated metadata.
+  const playbackTempo=clipSettings.bpm ?? tempo
+  const sound=useQuizAudio(src,clipSettings,playbackTempo,click)
+  const {playing,duration,error}=sound
+  const preparation={count:sound.count}
+  const active=playing||sound.loading
+  const toggle=()=>{if(active)sound.pause();else void sound.play()}
   return (
     <div className="grid grid-cols-[auto_1fr_auto] items-center gap-3.5 rounded-[14px] border border-border bg-sunken px-3.5 py-3">
       <button
         type="button"
         onClick={toggle}
-        aria-label={playing ? t('dashboard.classViewer.quiz.pauseClip') : t('dashboard.classViewer.quiz.playClip')}
+        aria-label={active ? t('dashboard.classViewer.quiz.pauseClip') : t('dashboard.classViewer.quiz.playClip')}
         className="grid h-11 w-11 place-items-center rounded-full bg-primary text-primary-foreground transition-transform hover:scale-[1.04] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
       >
-        {playing ? <Pause className="h-[18px] w-[18px]" /> : <Play className="ml-0.5 h-[18px] w-[18px] fill-current" />}
+        {active ? <Pause className="h-[18px] w-[18px]" /> : <Play className="ml-0.5 h-[18px] w-[18px] fill-current" />}
       </button>
       <div className="grid h-[26px] grid-cols-[repeat(16,1fr)] items-end gap-[3px]" aria-hidden>
         {Array.from({ length: BARS }, (_, i) => (
@@ -46,17 +54,20 @@ export function AudioPrompt({ src }: { src: string }) {
           />
         ))}
       </div>
-      <span className="text-xs tabular-nums text-muted-foreground">{playing ? t('dashboard.classViewer.quiz.audio.playing') : fmt(duration)}</span>
-      <audio
-        ref={ref}
-        src={src}
-        preload="metadata"
-        onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-        onEnded={() => setPlaying(false)}
-        className="hidden"
-      />
+      <span className="text-xs tabular-nums text-muted-foreground">{sound.loading ? (locale==='es'?'Cargando audio…':'Loading audio…') : preparation.count ? `${locale==='es'?'Preparación':'Count-in'}: ${preparation.count} / 4` : playing ? t('dashboard.classViewer.quiz.audio.playing') : fmt(duration)}</span>
+      <div className="col-span-3 flex flex-wrap items-center gap-3 text-sm">
+        <label className="flex items-center gap-2"><input type="checkbox" disabled={preparation.count>0} checked={click} onChange={e=>setClick(e.target.checked)}/>{locale==='es'?'Metrónomo':'Metronome'}</label>
+        <label className="flex items-center gap-2">♩ BPM<input aria-label={locale==='es'?'Tempo del metrónomo':'Metronome tempo'} type="number" disabled={active || clipSettings.bpm !== undefined} min={20} max={300} value={playbackTempo} onChange={e=>{const n=Number(e.target.value);if(n>=20&&n<=300)setTempo(n)}} className="w-20 rounded border bg-background px-2 py-1"/></label>
+      </div>
+      <p className="col-span-3 text-xs text-muted-foreground">{locale==='es'?'Cuenta previa: 4 tiempos antes de escuchar.':'Count-in: 4 beats before listening.'}</p>
+      {interval&&<details key={src} className="group col-span-3 min-w-0 rounded-xl border border-primary/80">
+        <summary className="min-h-11 cursor-pointer px-4 py-3 text-sm font-semibold text-primary focus-visible:outline-2 focus-visible:outline-primary">
+          <span className="group-open:hidden">{locale==='es'?'Pista: mostrar piano y pentagrama':'Hint: show piano and staff'}</span>
+          <span className="hidden group-open:inline">{locale==='es'?'Ocultar pista: piano y pentagrama':'Hide hint: piano and staff'}</span>
+        </summary>
+        <div className="p-2"><IntervalExampleView assessment assessmentMode={interval.mode} item={interval.item} settings={{bpm:interval.bpm}} playback={{playing:sound.playing,active:interval.active(sound.position),stop:sound.pause}}/></div>
+      </details>}
+      {error&&<p role="alert" className="col-span-3">{locale==='es'?'No se pudo iniciar el audio. Vuelve a intentarlo.':'Audio could not start. Try again.'}</p>}
     </div>
   )
 }

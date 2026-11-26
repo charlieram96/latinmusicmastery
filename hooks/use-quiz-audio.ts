@@ -1,0 +1,52 @@
+'use client'
+import {useCallback,useEffect,useRef,useState} from 'react'
+import {configureMetronomeClick,METRONOME_CLICK} from '@/lib/audio/metronome-click'
+import {BOOK_SOUND_STOP} from '@/lib/solfeo/book-playback'
+import {quizClickGrid,type QuizClickSettings} from '@/lib/quiz/audio-metronome'
+
+/** One AudioContext schedules preparation, decoded music and click; no media-event handoff. */
+export function useQuizAudio(src:string,settings:QuizClickSettings,tempo:number,audible:boolean){
+ const [playing,setPlaying]=useState(false),[count,setCount]=useState(0),[duration,setDuration]=useState(NaN),[loading,setLoading]=useState(false),[error,setError]=useState(false)
+ const [position,setPosition]=useState(0)
+ const ctxRef=useRef<AudioContext|null>(null),bufferRef=useRef<{src:string;buffer:AudioBuffer}|null>(null),generation=useRef(0)
+ const nodes=useRef<Array<AudioScheduledSourceNode>>([]),gains=useRef<GainNode[]>([]),clickGain=useRef<GainNode|null>(null),timer=useRef<ReturnType<typeof setInterval>|null>(null)
+ const clock=useRef<{start:number;offset:number;duration:number}|null>(null),offset=useRef(0)
+ const clear=useCallback(()=>{
+  generation.current++
+  if(timer.current!==null){clearInterval(timer.current);timer.current=null}
+  for(const n of nodes.current){n.onended=null;try{n.stop()}catch{}n.disconnect()}
+  nodes.current=[];for(const g of gains.current)g.disconnect();gains.current=[];clickGain.current=null
+  setPlaying(false);setCount(0);setLoading(false);setPosition(0)
+ },[])
+ const pause=useCallback(()=>{
+  const c=clock.current,ctx=ctxRef.current
+  if(c&&ctx)offset.current=Math.min(c.duration,c.offset+Math.max(0,ctx.currentTime-c.start))
+  clear();clock.current=null
+ },[clear])
+ useEffect(()=>{clear();offset.current=0;clock.current=null;bufferRef.current=null;setDuration(NaN);setError(false);return clear},[src,clear])
+ useEffect(()=>()=>{void ctxRef.current?.close();ctxRef.current=null},[])
+ useEffect(()=>{if(clickGain.current&&ctxRef.current)clickGain.current.gain.setValueAtTime(audible?1:0,ctxRef.current.currentTime)},[audible])
+ useEffect(()=>{window.addEventListener(BOOK_SOUND_STOP,pause);return()=>window.removeEventListener(BOOK_SOUND_STOP,pause)},[pause])
+ const play=useCallback(async()=>{
+  window.dispatchEvent(new Event(BOOK_SOUND_STOP));clear();const token=generation.current;setLoading(true);setError(false)
+  try{
+   const ctx=ctxRef.current??new AudioContext();ctxRef.current=ctx
+   await ctx.resume()
+   let buffer=bufferRef.current?.src===src?bufferRef.current.buffer:null
+   if(!buffer){const response=await fetch(src);if(!response.ok)throw new Error('audio fetch');buffer=await ctx.decodeAudioData(await response.arrayBuffer())}
+   if(token!==generation.current)return
+   bufferRef.current={src,buffer};setDuration(buffer.duration);setLoading(false)
+   const beat=60/(settings.bpm??tempo),from=offset.current>=buffer.duration?0:offset.current,prep=from===0?4*beat:0
+   const begin=ctx.currentTime+.06,musicStart=begin+prep
+   const bus=ctx.createGain();bus.gain.value=audible?1:0;bus.connect(ctx.destination);gains.current.push(bus);clickGain.current=bus
+   function click(at:number,accent=false){const osc=ctx.createOscillator(),gain=ctx.createGain();configureMetronomeClick(osc,gain,at,accent,.08);osc.connect(gain);gain.connect(bus);osc.start(at);osc.stop(at+METRONOME_CLICK.duration);nodes.current.push(osc);gains.current.push(gain)}
+   if(prep)for(let i=0;i<4;i++)click(begin+i*beat,i===0)
+   for(const [i,t] of quizClickGrid(buffer.duration,settings.bpm??tempo,settings.beatTimes).entries())if(t>=from-1e-7)click(musicStart+t-from,i%4===0)
+   const music=ctx.createBufferSource();music.buffer=buffer;music.connect(ctx.destination);music.start(musicStart,from);nodes.current.push(music)
+   clock.current={start:musicStart,offset:from,duration:buffer.duration};setPlaying(true);setCount(prep?1:0)
+   music.onended=()=>{if(token!==generation.current)return;offset.current=0;clock.current=null;clear()}
+   timer.current=setInterval(()=>{if(token===generation.current){setPosition(ctx.currentTime<musicStart?-1:from+ctx.currentTime-musicStart);setCount(ctx.currentTime<musicStart&&prep?Math.min(4,Math.max(1,1+Math.floor((ctx.currentTime-begin)/beat))):0)}},25)
+  }catch{if(token===generation.current){clear();setError(true)}}
+ },[src,settings.bpm,settings.beatTimes,tempo,audible,clear])
+ return {playing,count,duration,loading,error,position,play,pause}
+}

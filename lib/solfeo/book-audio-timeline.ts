@@ -2,7 +2,7 @@ import type {BookAudio} from '@/components/solfeo/use-book-audio'
 /** A single count-in precedes musical time zero, including any written rests. */
 export function bookAudioTimeline(source:BookAudio,targetBpm=source.bpm){
  const ratio=source.bpm/targetBpm,beat=60/targetBpm
- const score={...source,bpm:targetBpm,duration:source.duration*ratio,events:source.events.map(e=>({...e,start:e.start*ratio,duration:e.duration*ratio})),pulses:source.pulses?.map(p=>({...p,start:p.start*ratio,beatSeconds:p.beatSeconds*ratio}))}
+ const score={...source,bpm:targetBpm,duration:source.duration*ratio,events:source.events.map(e=>({...e,start:e.start*ratio,duration:e.duration*ratio,continuations:e.continuations?.map(n=>({...n,offset:n.offset*ratio}))})),pulses:source.pulses?.map(p=>({...p,start:p.start*ratio,beatSeconds:p.beatSeconds*ratio}))}
  const pulses=score.pulses?.length?score.pulses:Array.from({length:Math.ceil(score.duration/beat)},(_,i)=>({start:i*beat,beat:i%4+1,beatsPerBar:4,beatSeconds:beat}))
  const first=pulses[0],origin=first.start,precount=first.beatsPerBar*first.beatSeconds
  const clicks=[...Array.from({length:first.beatsPerBar},(_,i)=>({start:i*first.beatSeconds,beat:i+1,beatsPerBar:first.beatsPerBar,count:first.beatsPerBar-i})),...pulses.map(p=>({...p,start:precount+p.start-origin,count:0}))]

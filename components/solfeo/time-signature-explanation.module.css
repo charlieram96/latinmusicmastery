@@ -1,0 +1,13 @@
+.annotation{display:block;width:100%;height:auto!important;max-height:none!important;max-width:540px;margin:0 auto}
+.example{display:block;width:100%;height:auto!important;max-height:none!important;max-width:340px;margin:0 auto}
+
+.mobileAnnotation{display:none}
+@media(max-width:639px){.annotation{display:none!important}.mobileAnnotation{display:flex;align-items:center;gap:8px;margin:18px 0}.mobileAnnotation>svg{flex:0 0 43%;width:43%;height:auto!important;max-height:none!important}.mobileAnnotation>div{flex:1;min-width:0;font-size:14px;line-height:1.45}.mobileAnnotation p{margin:0}.mobileAnnotation p+p{margin-top:18px}}
+
+.topDiagrams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+.topDiagrams>div{min-width:0}
+.barDiagram{display:block;width:100%;height:auto!important;max-height:none!important;max-width:540px;margin:0 auto}
+@container(max-width:850px){.topDiagrams{grid-template-columns:1fr;gap:24px}}
+@media(max-width:639px){.topDiagrams{grid-template-columns:1fr}.barDiagram text{font-size:27px}}
+
+.referenceTable{width:100%;table-layout:fixed;font-size:14px}.referenceTable th,.referenceTable td{text-align:center!important;vertical-align:middle}.referenceTable svg{display:block;margin:0 auto!important}

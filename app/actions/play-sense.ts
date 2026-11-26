@@ -1,6 +1,7 @@
 'use server'
 
-import { revalidatePath } from 'next/cache'
+import {usesLocalSolfeo} from '@/lib/courses/local-solfeo-draft'
+import {saveLocalSolfeoAttempt,localSolfeoAttempts} from '@/lib/courses/local-solfeo-attempts'
 import { createClient } from '@/lib/supabase/server'
 
 export async function saveAttempt(data: {
@@ -28,6 +29,7 @@ export async function saveAttempt(data: {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) throw new Error('Not authenticated')
+  if (await usesLocalSolfeo(data.exerciseId)) return saveLocalSolfeoAttempt(user.id,data)
 
   // Insert attempt
   const { data: attempt, error: attemptError } = await supabase
@@ -79,6 +81,10 @@ export async function getBestAttemptAccuracy(exerciseId: string): Promise<number
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) return null
+  if (await usesLocalSolfeo(exerciseId)) {
+    const attempts=await localSolfeoAttempts(user.id,exerciseId)
+    return attempts.length?Math.max(...attempts.map(a=>a.accuracy)):null
+  }
 
   const { data, error } = await supabase
     .from('play_sense_attempts')
@@ -97,6 +103,7 @@ export async function getUserAttempts(exerciseId?: string) {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) return []
+  if(exerciseId&&await usesLocalSolfeo(exerciseId))return (await localSolfeoAttempts(user.id,exerciseId)).slice(-50).reverse()
 
   let query = supabase
     .from('play_sense_attempts')

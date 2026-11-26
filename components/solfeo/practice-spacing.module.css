@@ -1,0 +1,20 @@
+/* Shared practice rhythm: 12–16px within a task, 24px between tasks.
+   Preserve notation scale and touch targets; compact only layout whitespace. */
+.practice {
+  --practice-related-gap: .75rem;
+  --practice-block-gap: 1rem;
+  --practice-section-gap: 1.5rem;
+}
+.practice :global(.space-y-5) > :not([hidden]) ~ :not([hidden]),
+.practice :global(.space-y-6) > :not([hidden]) ~ :not([hidden]) {
+  margin-top: var(--practice-block-gap);
+}
+.practice :global(.space-y-8) > :not([hidden]) ~ :not([hidden]),
+.practice :global(.space-y-10) > :not([hidden]) ~ :not([hidden]),
+.practice :global(.space-y-12) > :not([hidden]) ~ :not([hidden]) {
+  margin-top: var(--practice-section-gap);
+}
+.practice :global(.border-t.pt-6) { padding-top: var(--practice-block-gap); }
+@media (max-width: 640px) {
+  .practice { --practice-block-gap: .75rem; --practice-section-gap: 1.25rem; }
+}

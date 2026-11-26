@@ -1,0 +1,7 @@
+/* Use for every notation canvas; semantic tokens automatically follow day/night. */
+.surface {
+  background: var(--notation-paper);
+  color: var(--notation-ink);
+  border-color: var(--notation-border);
+}
+.surface text { fill: currentColor; }

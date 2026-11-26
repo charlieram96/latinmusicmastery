@@ -1,5 +1,6 @@
 'use client'
 
+import { ExerciseWatchScope } from '@/components/playsense-studio/shared/watch-demonstration-banner'
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ArrowRight, Gamepad2, RotateCcw, Video, X } from 'lucide-react'
@@ -195,7 +196,7 @@ export function ExerciseView({
     )
 
     return (
-      <div className="space-y-4" data-exercise-watch>
+      <ExerciseWatchScope.Provider value={true}><div className="space-y-4" data-exercise-watch>
         {watched ? <PlaysenseStudioPlayer
           classItemId={classItemId}
           videoUrl={demoUrl}
@@ -219,7 +220,7 @@ export function ExerciseView({
             {t('dashboard.classViewer.lessonMode.watch.yourTurn')}<ArrowRight className="h-4 w-4" />
           </Button>
         </LessonAction>
-      </div>
+      </div></ExerciseWatchScope.Provider>
     )
   }
 

@@ -1,3 +1,4 @@
+import { localCourseDraft } from '@/lib/courses/local-course-drafts'
 import { localSolfeoThumbnail, usesLocalSolfeo, readLocalSolfeo } from '@/lib/courses/local-solfeo-draft'
 import { getCourseInstrumentOptions } from '@/lib/courses/instrument-options'
 import { getServerLocale } from '@/lib/i18n/server'
@@ -39,6 +40,8 @@ export default async function CourseEditPage({ params, searchParams }: CourseEdi
   if (courseError && courseError.code !== 'PGRST116') throw new Error(courseError.message)
   if (!course) notFound()
   if (structure.error) throw new Error(structure.error)
+  const draft = await localCourseDraft(id)
+  if (draft) Object.assign(course, draft.course)
   const sections = structure.data
   const localDraft = await usesLocalSolfeo(id) ? await readLocalSolfeo() : null
 
@@ -61,7 +64,7 @@ export default async function CourseEditPage({ params, searchParams }: CourseEdi
         teacher_id: course.teacher_id,
         is_published: course.is_published ?? false,
         thumbnail_url: await localSolfeoThumbnail(id, course.thumbnail_url),
-        is_local_draft: await usesLocalSolfeo(id),
+        is_local_draft: !!draft || await usesLocalSolfeo(id),
         instrument: course.instrument,
         is_fundamentals: course.is_fundamentals ?? false,
         difficulty: course.difficulty,

@@ -1,6 +1,8 @@
 'use client'
 
 import { useCallback, useLayoutEffect, useMemo, useState } from 'react'
+import {RhythmValueSymbol} from '@/components/solfeo/rhythm-value-symbol'
+import rhythmGlyphs from '@/lib/solfeo/rhythm-glyphs.json'
 import { useTranslation } from '@/components/language-provider'
 import { useContainerWidth } from '@/hooks/use-container-width'
 import { cn } from '@/lib/utils'
@@ -66,7 +68,9 @@ export function MatchingInput({ question: q, answer, isGraded, onChange }: Quest
     measure()
   }, [measure, width, isGraded])
 
-  const narrow = width > 0 && width < NARROW
+  const visual = pairs.some(p => p.leftRhythm !== undefined)
+  const symbol = (index: number | undefined, rest: boolean) => index === undefined ? null : <span className="inline-block w-16 shrink-0 text-primary"><RhythmValueSymbol row={rhythmGlyphs[index].row.replaceAll('#252723','currentColor')} index={index} rest={rest}/></span>
+  const narrow = !visual && width > 0 && width < NARROW
   if (narrow) {
     return (
       <div ref={ref} className="grid gap-3">
@@ -104,7 +108,7 @@ export function MatchingInput({ question: q, answer, isGraded, onChange }: Quest
   }
 
   return (
-    <div ref={ref} className="relative grid grid-cols-[1fr_56px_1fr] items-stretch gap-y-2.5">
+    <div ref={ref} className="relative grid grid-cols-[minmax(0,1fr)_32px_minmax(0,1fr)] sm:grid-cols-[minmax(0,1fr)_56px_minmax(0,1fr)] items-stretch gap-y-2.5">
       <svg className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" aria-hidden>
         {lines.map((l) => (
           <path
@@ -130,6 +134,7 @@ export function MatchingInput({ question: q, answer, isGraded, onChange }: Quest
               onClick={() => setActive(active === p.id ? null : p.id)}
               className={cn(
                 item,
+                visual && 'flex-wrap justify-center px-1 text-center',
                 st === 'idle' && 'border-border hover:border-foreground/20',
                 st === 'active' && 'border-primary shadow-[0_0_0_3px_hsl(var(--primary)/0.18)]',
                 st === 'linked' && 'border-primary/60',
@@ -138,7 +143,7 @@ export function MatchingInput({ question: q, answer, isGraded, onChange }: Quest
               )}
             >
               <span className="grid h-[22px] w-[22px] shrink-0 place-items-center rounded-md bg-foreground/7 font-heading text-[11px] font-extrabold text-muted-foreground">{i + 1}</span>
-              {p.left}
+              {symbol(p.leftRhythm,p.leftRest??true)}<span>{p.left}</span>
               <span data-port={`L-${p.id}`} className={cn(port, '-right-1.5', st === 'idle' ? 'border-foreground/25' : st === 'ok' ? 'border-success bg-success' : st === 'bad' ? 'border-terracotta bg-terracotta' : 'border-primary bg-primary')} />
             </button>
           )
@@ -162,6 +167,7 @@ export function MatchingInput({ question: q, answer, isGraded, onChange }: Quest
               }}
               className={cn(
                 item,
+                visual && 'flex-wrap justify-center px-1 text-center',
                 st === 'idle' && 'border-border enabled:hover:border-foreground/20',
                 st === 'linked' && 'border-primary/60',
                 st === 'ok' && 'border-success bg-success/8',
@@ -169,7 +175,7 @@ export function MatchingInput({ question: q, answer, isGraded, onChange }: Quest
               )}
             >
               <span data-port={`R-${i}`} className={cn(port, '-left-1.5', st === 'idle' ? 'border-foreground/25' : st === 'ok' ? 'border-success bg-success' : st === 'bad' ? 'border-terracotta bg-terracotta' : 'border-primary bg-primary')} />
-              {r}
+              {symbol(pairs.find(p=>p.right===r)?.rightRhythm,false)}<span>{r}</span>
             </button>
           )
         })}

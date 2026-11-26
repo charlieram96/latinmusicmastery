@@ -148,6 +148,8 @@ export interface UseExerciseSessionOptions {
   /** Initial click state when entering a new exercise. */
   defaultAudioMetronome?: boolean
   metronomeVolume?: number
+  metronomeAudibleUntilSeconds?: number
+  metronomeAudibleFromSeconds?: number
   metronomeClickStopSeconds?: number[]
   metronomeClickAnchors?: import('@/lib/playsense-studio/click-anchors').ClickAnchor[]
   metronomeOffsetSeconds?: number
@@ -174,7 +176,7 @@ export interface UseExerciseSessionOptions {
    * Count-in length in bars for graded owners (a score with `exercise.grid`).
    * Ignored without a grid, where the count-in is always one bar, as before.
    */
-  countInBars?: 1 | 2
+  countInBars?: 0 | 1 | 2
   /** Playback-only preview: use an output clock without opening an input device. */
   playbackOnly?: boolean
 }
@@ -264,6 +266,8 @@ export function useExerciseSession(options: UseExerciseSessionOptions = {}): Use
   const metronome = useMetronome({
     durationSeconds: exercise ? getExerciseDuration(exercise) : undefined,
     volume: options.metronomeVolume,
+    audibleUntilSeconds: options.metronomeAudibleUntilSeconds,
+    audibleFromSeconds: options.metronomeAudibleFromSeconds,
     offsetSeconds: options.metronomeOffsetSeconds,
     clickAnchors: options.metronomeClickAnchors,
     clickStopSeconds: options.metronomeClickStopSeconds,

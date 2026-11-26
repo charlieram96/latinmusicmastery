@@ -1,0 +1,62 @@
+{
+  "references": [
+    {
+      "title": "CocoMusic — Ejercicio Figuras Musicales (I)",
+      "url": "https://cocomusic.es/ficha-musica/ejercicio-figuras-musicales-1/",
+      "site": "https://cocomusic.es/",
+      "savedOn": "2026-11-12",
+      "requestedBy": "Raffy Pérez",
+      "purpose": "Referencia pedagógica y visual para tomar ideas prácticas para la plataforma LMM.",
+      "observations": [
+        "Figuras y silencios presentados con claridad y proporciones visuales equilibradas; referencia señalada por el usuario.",
+        "Ejercicios de suma de duraciones y equivalencias, con una tabla de referencia.",
+        "Material organizado por nivel y edad; la ficha consultada indica 7–10 años."
+      ],
+      "adaptationNotes": [
+        "Diseñar actividades originales y digitales para LMM con mouse o interacción táctil.",
+        "Conservar la separación entre rutinas de práctica y preguntas de quiz.",
+        "Indicar la referencia rítmica cuando se asignen tiempos a las figuras.",
+        "Guardar como fuente de ideas; no implica permiso para reproducir sus fichas o imágenes."
+      ],
+      "reviewScope": "Página pública consultada; no se descargaron fichas ni se creó una cuenta.",
+      "reviewedOn": "2026-11-13",
+      "relatedIdeas": [
+        {
+          "url": "https://cocomusic.es/ficha-musica/figuras-musicales-recortables/",
+          "adaptation": "Asociar figuras con nombres y equivalencias mediante conexiones táctiles; sin recortar ni imprimir."
+        },
+        {
+          "url": "https://cocomusic.es/ficha-musica/ritmo-musical-ejercicio-1/",
+          "adaptation": "Distinguir pulso y subdivisión con clics y sonidos de diferente timbre; propuesta para lectura rítmica y percusión corporal."
+        }
+      ]
+    },
+    {
+      "title": "CocoMusic — Xilófono online: Estrellita",
+      "url": "https://cocomusic.es/xilofono-online/#estrellita",
+      "site": "https://cocomusic.es/",
+      "savedOn": "2026-11-13",
+      "requestedBy": "Raffy Pérez",
+      "purpose": "Referencia aportada por el usuario para futuras ideas de instrumentos virtuales y actividades pedagógicas de LMM.",
+      "reviewScope": "Enlace guardado; contenido pendiente de revisión."
+    },
+    {
+      "title": "CocoMusic — Flauta dulce online",
+      "url": "https://cocomusic.es/flauta-dulce-online/",
+      "site": "https://cocomusic.es/",
+      "savedOn": "2026-11-13",
+      "requestedBy": "Raffy Pérez",
+      "purpose": "Referencia aportada por el usuario para futuras ideas de instrumentos virtuales y actividades pedagógicas de LMM.",
+      "reviewScope": "Enlace guardado; contenido pendiente de revisión."
+    },
+    {
+      "title": "CocoMusic — Adeste fideles para flauta dulce",
+      "url": "https://cocomusic.es/ficha-musica/adeste-fideles-flauta-dulce/",
+      "site": "https://cocomusic.es/",
+      "savedOn": "2026-11-13",
+      "requestedBy": "Raffy Pérez",
+      "purpose": "Referencia aportada por el usuario para futuras ideas de instrumentos virtuales y actividades pedagógicas de LMM.",
+      "reviewScope": "Enlace guardado; contenido pendiente de revisión."
+    }
+  ]
+}

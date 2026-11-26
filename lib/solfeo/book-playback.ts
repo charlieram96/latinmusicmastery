@@ -1,6 +1,6 @@
 /** Notifications only: sound and clicks always share the player's audio clock. */
 export type BookPulse={start:number;beat:number;beatsPerBar:number;beatSeconds:number}
-export type BookPlaybackState={playing:boolean;beat:number;beatsPerBar:number;count:number}
+export type BookPlaybackState={playing:boolean;beat:number;beatsPerBar:number;count:number;sourceId?:string}
 export const BOOK_PLAYBACK_STATE='lmm-book-playback-state'
 export const BOOK_SOUND_STOP='lmm-book-sound-start'
 export function publishBookPlayback(state:BookPlaybackState){window.dispatchEvent(new CustomEvent(BOOK_PLAYBACK_STATE,{detail:state}))}

@@ -81,7 +81,7 @@ export function VideoWatermark({ nativeControls = false, controlsClearance = 0, 
       video?.removeEventListener('emptied', update);
     };
   }, [nativeControls, controlsClearance, sizeScale, staticStage]);
-  return <span ref={ref} className="lmm-video-watermark" style={{ visibility: 'hidden' }} data-native-controls={nativeControls || undefined} aria-hidden="true">
+  return <span ref={ref} className="lmm-video-watermark" data-static-stage={staticStage || undefined} style={{ visibility: 'hidden' }} data-native-controls={nativeControls || undefined} aria-hidden="true">
     <img src="/lmm-video-watermark.png" alt="" draggable={false} />
   </span>;
 }

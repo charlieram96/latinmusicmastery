@@ -1,0 +1,14 @@
+.character{width:40px;height:42px;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.character>svg{width:35px!important;height:42px!important;max-width:none!important;animation:none!important;filter:drop-shadow(0 2px 1px #7251b133)}
+.invitation{display:flex;align-items:center;gap:.65rem;padding:.7rem 1rem;border:1px solid #e6d8f5;border-radius:16px;background:linear-gradient(110deg,#f3eaff,#fff4d7);color:#49376b;font-size:.95rem}
+.invitation>span{font-size:1.5rem;color:#e88914}
+.invitation p{margin:0}
+
+.portrait{flex:0 0 42px;width:42px;height:48px}
+.portrait>svg{width:40px!important;height:48px!important;animation:none!important}
+
+.web{--web-bg:#e8f0ed;--web-thread:#8faeb3;--web-leaf:#b5c9a4}
+:global(.dark) .web{--web-bg:#253d49;--web-thread:#a3d3dd;--web-leaf:#628b83}
+:global(.dark) .invitation{background:linear-gradient(110deg,#39304f,#3c3943);border-color:#645477;color:#f0e5ff}
+
+:global(.dark) .spider,:global(.dark) .portrait>svg{filter:drop-shadow(0 0 1px #d4edf7) drop-shadow(0 1px 1px #d4edf7)}

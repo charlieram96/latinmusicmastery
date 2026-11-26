@@ -20,7 +20,22 @@ function diagramSound(b,options={}){
   z.events.forEach(e=>e.visualIndex=b.kind==='grand'?e.visualIndex*2+1:e.visualIndex+upperCount);
   return {...a,events:[...a.events,...z.events].sort((a,b)=>a.start-b.start),length:Math.max(a.length,z.length)};
  }
- if(['interval-walks','interval-atlas-paths','harmonic-thirds','thirds-map','navigation','enharmonic-keyboard'].includes(b.kind)&&options.positions?.length){
+ // Interval diagrams contain playable endpoints only; small auxiliary heads
+ // are explanatory. Respect the written values and start on the click grid.
+ if(['interval-walks','interval-atlas-paths','harmonic-thirds','thirds-map'].includes(b.kind)&&options.positions?.length){
+  const bpm=options.bpm||100,beat=60/bpm,events=[],pulses=[];
+  let cursor=0,groupStart=0,lastX=null;
+  for(const [index,p] of options.positions.entries()){
+   const simultaneous=b.kind==='harmonic-thirds'&&lastX!==null&&Math.abs(lastX-p.x)<1e-5;
+   if(!simultaneous)groupStart=cursor;
+   const beats=p.beats??4/(p.dur||1),duration=beats*beat;
+   events.push({pitch:p.pitch.replace('n',''),start:groupStart,duration:duration*.92,gain:.17,visualIndex:index});
+   cursor=Math.max(cursor,groupStart+duration);lastX=p.x;
+  }
+  for(let i=0;i<Math.round(cursor/beat);i++)pulses.push({start:i*beat,beat:i%4+1,beatsPerBar:4,beatSeconds:beat});
+  return {events,length:cursor,timing:[],pulses,bpm};
+ }
+ if(['navigation','enharmonic-keyboard'].includes(b.kind)&&options.positions?.length){
   const points=options.positions;let order=points.map((_,i)=>i),events=[];
   if(b.kind==='navigation')order=b.mode==='endings'?[0,1,2,0,1,3]:/Fine/.test(b.mode)?[0,1,2,3,0,1]:/Coda/.test(b.mode)?[0,1,2,0,1,3]:order;
   const referenceBpm=options.bpm||100,beat=60/referenceBpm;let at=1,lastX=null;
@@ -37,7 +52,10 @@ function diagramSound(b,options={}){
   bpm=tempo(row.tempo,bpm);let activeTempo=bpm;
   const raw=row.events||row.bars.flat(),barIndices=[];
   (row.bars||[raw]).forEach((bar,i)=>bar.forEach(()=>barIndices.push(i)));
-  const starts=[],lengths=[],visuals=[];let cursor=position;
+  const [meterN,meterD]=String(row.meter||'4/4').split('/').map(Number);
+  const pickupQN=row.pickup&&row.bars?.length?Math.max(0,meterN*4/meterD-row.bars[0].reduce((sum,e)=>sum+4/(e.dur||1)*(2-2**-(e.dots||(e.dot?1:0))),0)):0;
+  const starts=[],lengths=[],visuals=[];let cursor=position+pickupQN*60/activeTempo;
+  musicalQN+=pickupQN;
   for(let i=0;i<raw.length;i++){
    const e=raw[i];
    if(i===0||barIndices[i]!==barIndices[i-1])for(const nav of row.nav||[])if(nav.bar===barIndices[i])activeTempo=tempo(nav.text,activeTempo);
@@ -54,11 +72,13 @@ function diagramSound(b,options={}){
   }
   const [mn,md]=String(row.meter||'4/4').split('/').map(Number),compound=mn>3&&mn%3===0&&md===8;
   const beatsPerBar=compound?mn/3:mn||4,unit=4/(md||4)*(compound?3:1);
+  // Unwritten preparation inside the pickup measure is audible only as clicks.
+  for(let j=0;j*unit<pickupQN-1e-8;j++)pulses.push({start:position+j*unit*60/activeTempo,beat:j+1,beatsPerBar,beatSeconds:unit*60/activeTempo,bar:0});
   let qn=0,beatIndex=0;
   for(let i=0;i<raw.length;i++){
    const e=raw[i],factor=2-2**-(e.dots||(e.dot?1:0)),ratio=e.tuplet||(row.tuplet?row.tuplet.split(':').map(Number):[1,1]);
    const length=(e.measureRest?Number(e.value):4/(e.dur||1))*factor*ratio[1]/ratio[0];
-   if(i===0||barIndices[i]!==barIndices[i-1]){qn=0;beatIndex=0}
+   if(i===0||barIndices[i]!==barIndices[i-1]){qn=i===0?pickupQN:0;beatIndex=i===0?Math.ceil(pickupQN/unit-1e-8):0}
    while(beatIndex*unit<qn+length-1e-8){const offset=Math.max(0,beatIndex*unit-qn);pulses.push({start:starts[i]+offset/length*lengths[i],beat:beatIndex%beatsPerBar+1,beatsPerBar,beatSeconds:unit/length*lengths[i],bar:barIndices[i]});beatIndex++}
    qn+=length;
   }

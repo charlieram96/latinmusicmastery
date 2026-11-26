@@ -14,7 +14,7 @@ export function ritmoSectionOnSource(section: ClassItemScoreSection): ClassItemS
     ...section,
     videoStartSeconds: time(section.videoStartSeconds),
     videoEndSeconds: time(section.videoEndSeconds),
-    metronomeAnchorSeconds: time(section.metronomeAnchorSeconds),
+    metronomeAnchorSeconds: section.sectionId === '4fd46b74-1421-4523-a3af-c45b081b16eb' ? project(anchor) : time(section.metronomeAnchorSeconds),
     activeTimeMap: map ? { ...map, waypoints: map.waypoints.map(point => ({ ...point, videoTimeSeconds: project(point.videoTimeSeconds) })), flex,
       params: { ...map.params, ...(flex ? { flex } : {}) } } : null,
   }

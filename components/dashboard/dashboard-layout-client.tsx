@@ -6,7 +6,8 @@ import { Maximize, Minimize } from 'lucide-react'
 import { useTranslation } from '@/components/language-provider'
 import { LanguageToggle } from '@/components/language-toggle'
 import './student-fullscreen.css'
-import { usePathname } from 'next/navigation'
+import { AchievementReturnTracker } from './achievement-return'
+import { usePathname, useSearchParams } from 'next/navigation'
 import { isLessonModePath } from '@/lib/dashboard/lesson-mode'
 
 const ScreenControlHost = createContext<(host: HTMLDivElement | null) => void>(() => {})
@@ -31,7 +32,7 @@ interface DashboardLayoutClientProps {
  * Lessons keep the global navigation and provide their own top bar and scroll container.
  */
 export function DashboardLayoutClient({ children, sidebar, header, mobileNav }: DashboardLayoutClientProps) {
-  const lessonMode = isLessonModePath(usePathname())
+  const lessonMode = isLessonModePath(usePathname(), useSearchParams())
   const [controlHost, setControlHost] = useState<HTMLDivElement | null>(null)
   const [fullscreen, setFullscreen] = useState(false)
   const toggleRef = useRef<HTMLButtonElement>(null)
@@ -60,7 +61,7 @@ export function DashboardLayoutClient({ children, sidebar, header, mobileNav }: 
 
   if (lessonMode) {
     return (
-      <ScreenControlHost.Provider value={setControlHost}><div data-dashboard-shell data-student-fullscreen={fullscreen} data-lesson-mode className="h-dvh w-full overflow-hidden bg-background">
+      <ScreenControlHost.Provider value={setControlHost}><AchievementReturnTracker /><div data-dashboard-shell data-student-fullscreen={fullscreen} data-lesson-mode className="h-dvh w-full overflow-hidden bg-background">
         {!fullscreen && controlHost ? createPortal(controls, controlHost) : controls}
         <div data-dashboard-navigation>{sidebar}</div>
         <div data-dashboard-frame className="h-full min-w-0 md:ml-16">{children}</div>
@@ -70,7 +71,7 @@ export function DashboardLayoutClient({ children, sidebar, header, mobileNav }: 
   }
 
   return (
-    <ScreenControlHost.Provider value={setControlHost}><div data-dashboard-shell data-student-fullscreen={fullscreen} className="h-screen w-full overflow-hidden bg-background">
+    <ScreenControlHost.Provider value={setControlHost}><AchievementReturnTracker /><div data-dashboard-shell data-student-fullscreen={fullscreen} className="h-screen w-full overflow-hidden bg-background">
       {!fullscreen && controlHost ? createPortal(controls, controlHost) : controls}
         <div data-dashboard-navigation>{sidebar}</div>
 

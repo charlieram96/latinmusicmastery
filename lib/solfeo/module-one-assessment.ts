@@ -1,11 +1,11 @@
 import type {QuizQuestion,MultipleChoiceOptions} from '@/types/modules'
+import {drawingAnswer} from './rhythm-drawing'
 import source from './module-one-book.json'
 
-// The manual has seven teaching sections, followed by a workshop and a final exam.
-// Workshop material belongs to practice, not to extra teaching sections.
-export const moduleOneTeachingLessons: {number:number;title:string;pages:import('@/components/solfeo/manual-book-page').ManualPage[];practice:import('@/components/solfeo/manual-book-page').ManualPage[]}[] = source.lessons.slice(0,7).map((lesson,index)=>({
+// Note anatomy is shown inline in lesson 1.5, not as a duplicate class.
+export const moduleOneTeachingLessons: {number:number;title:string;pages:import('@/components/solfeo/manual-book-page').ManualPage[];practice:import('@/components/solfeo/manual-book-page').ManualPage[]}[] = source.lessons.slice(0,6).map((lesson,index)=>({
  ...lesson,
- pages:index===2?[...lesson.pages,{title:"Así se escribe la clave de Sol",blocks:[{type:"treble-writing",text:(lesson.pages[0].blocks as {type:string;text?:string}[]).find(b=>b.type==='p')?.text??''}]}]:lesson.pages,
+ pages:index===0?lesson.pages.slice(3):index===2?[...lesson.pages,{title:"Así se escribe la clave de Sol",blocks:[{type:"treble-writing",text:(lesson.pages[0].blocks as {type:string;text?:string}[]).find(b=>b.type==='p')?.text??''}]}]:lesson.pages,
  practice:index===4?[{title:lesson.title,blocks:[
   {type:'h',text:'Identificación de figuras y silencios'},
   ...source.lessons[7].practice[0].blocks.filter(b=>b.type==='diagram'),
@@ -16,20 +16,36 @@ function question(id:string,text:string,type:QuizQuestion['question_type'],optio
  return {id,class_item_id:id.split('-q')[0],order_index:0,question:text,question_es:text,question_type:type,options,options_es:options as unknown as Record<string,unknown>,correct_answer:answer,explanation,explanation_es:explanation,audio_url:null,image_url:null,created_at:null,updated_at:null}
 }
 function choice(id:string,text:string,choices:string[],answer:number,explanation:string){return question(id,text,'multiple_choice',{choices:choices.map((text,i)=>({id:String(i),text}))},String(answer),explanation)}
-function ordering(id:string,text:string,items:string[],explanation:string){return question(id,text,'ordering_sequence',{items:items.map((text,i)=>({id:String(i),text,correctPosition:i}))},null,explanation)}
+function ordering(id:string,text:string,items:string[],explanation:string){return question(id,text,'ordering_sequence',{...(id==='3b'?{presentation:'staff-spaces' as const}:{}),items:items.map((text,i)=>({id:String(i),text,correctPosition:i}))},null,explanation)}
 const banks = [
  [choice('1a','¿Qué letra corresponde a Do?',['A','C','D'],1,'Do corresponde a C.'),ordering('1b','Ordena los nombres desde Do hasta Si.',['Do','Re','Mi','Fa','Sol','La','Si'],'La serie es Do, Re, Mi, Fa, Sol, La, Si.')],
  [choice('2a','¿Cuántas líneas y espacios interiores tiene el pentagrama?',['5 líneas y 4 espacios','4 líneas y 5 espacios','5 líneas y 5 espacios'],0,'El pentagrama tiene cinco líneas y cuatro espacios interiores.'),choice('2b','¿Desde dónde se cuentan las líneas?',['Arriba','Abajo','Desde la clave'],1,'Se cuentan de abajo hacia arriba.')],
- [choice('3a','¿Qué nota fija la clave de Sol en la segunda línea?',['Mi4','Sol4','Si4'],1,'La clave de Sol fija Sol4 en la segunda línea.'),ordering('3b','Ordena las notas de los espacios de abajo hacia arriba.',['Fa','La','Do','Mi'],'Los espacios son Fa, La, Do y Mi.')],
+ [choice('3a','¿Qué nota fija la clave de Sol en la segunda línea?',['Mi4','Sol4','Si4'],1,'La clave de Sol fija Sol4 en la segunda línea.'),ordering('3b','Coloca cada nota en su espacio del pentagrama, de abajo hacia arriba.',['Fa','La','Do','Mi'],'Desde abajo: espacio 1, Fa; espacio 2, La; espacio 3, Do; espacio 4, Mi.')],
  [choice('4a','¿Dónde se escribe Do4 en clave de Sol?',['Primera línea adicional inferior','Primer espacio','Tercera línea'],0,'Do4 se escribe en la primera línea adicional inferior.'),choice('4b','¿Para qué sirven las líneas adicionales?',['Cambiar el tempo','Escribir alturas fuera del pentagrama','Indicar silencio'],1,'Extienden el pentagrama para escribir otras alturas.')],
  [ordering('5a','Ordena las figuras de mayor a menor duración.',['Redonda','Blanca','Negra','Corchea','Semicorchea'],'Cada figura dura la mitad de la anterior.'),choice('5b','¿El silencio de blanca dura lo mismo que una blanca?',['Sí','No'],0,'Cada silencio tiene el mismo valor que su figura.')],
  [choice('6a','¿Cuántas corcheas equivalen a una blanca?',['2','4','8'],1,'Una blanca equivale a dos negras o cuatro corcheas.'),choice('6b','¿Cuántas negras equivalen a una redonda?',['2','4','8'],1,'Una redonda equivale a cuatro negras.')],
  [choice('7a','¿Cómo se llama el trazo vertical de una nota?',['Cabeza','Plica','Corchete'],1,'La plica es el trazo vertical unido a la cabeza.'),choice('7b','¿Qué pueden sustituir las barras de unión?',['Las cabezas','Los corchetes de notas agrupadas','Las líneas adicionales'],1,'Las barras unen figuras con corchetes, conservando sus valores.')],
 ]
+// Visual matching keeps the shared quiz grading and connection-line interaction.
+const rhythmNames=['Redonda','Blanca','Negra','Corchea','Semicorchea','Fusa','Semifusa','Garrapatea','Semigarrapatea']
+for(const [group,indices] of [[0,[0,1,2,3,4]],[1,[5,6,7,8]]] as const){
+ banks[4].push(question(`5-match-${group}`,group===0?'Une cada silencio con la figura que tiene su misma duración.':'Une los silencios de las figuras más breves con sus figuras.','matching_pairs',{pairs:indices.map((index,i)=>({id:`rhythm-${index}`,left:`Silencio ${String.fromCharCode(65+i)}`,right:rhythmNames[index],leftRhythm:index,rightRhythm:index}))},null,'Cada silencio corresponde a una figura del mismo valor. Observa su forma y el número de corchetes.'))
+}
 export function moduleOneQuiz(number:number):QuizQuestion[]{return (banks[number-1]??[]).map((q,i)=>({...q,id:`local-solfeo-m01-c${String(number).padStart(2,'0')}-quiz-q${i+1}`,class_item_id:`local-solfeo-m01-c${String(number).padStart(2,'0')}-quiz`,order_index:i}))}
-export const moduleOneExam:QuizQuestion[]=[
- banks[0][0],banks[1][0],banks[2][0],banks[3][0],banks[4][0],banks[5][0],banks[6][0],
+const examQuestions:QuizQuestion[]=[
+ banks[0][0],
+ {...choice('ear','Escucha Do4 como referencia y después la segunda nota. ¿Cuál es la segunda nota?',['Fa4','Sol4','La4'],0,'La segunda nota es Fa4: está una cuarta justa por encima de Do4.'),question_type:'audio_choice' as const,audio_url:'/local-course-assets/module-one-exam-do-fa.wav'},
+ banks[1][0],
  question('parts','Relaciona las partes de la nota con su función.','matching_pairs',{pairs:[{id:'head',left:'Cabeza',right:'Indica la posición de altura'},{id:'stem',left:'Plica',right:'Trazo vertical unido a la cabeza'},{id:'flag',left:'Corchete',right:'Trazo curvo unido a la plica'}]},null,'Cabeza: posición; plica: trazo vertical; corchete: trazo curvo.'),
- {...choice('ear','Escucha Do4 como referencia y después la segunda nota. ¿La segunda está más aguda, igual o más grave?',['Más aguda','Igual','Más grave'],0,'La segunda nota es Mi4, más aguda que Do4.'),question_type:'audio_choice' as const,audio_url:'/local-course-assets/module-one-exam-do-mi.wav'},
- {...choice('duration','Escucha dos sonidos a negra = 60. El primero es una negra. ¿Qué figura representa el segundo?',['Corchea','Blanca','Redonda'],1,'El segundo dura el doble: dos pulsos, una blanca.'),question_type:'audio_choice' as const,audio_url:'/local-course-assets/module-one-exam-duration.wav'},
-].map((q,i)=>({...q,id:`local-solfeo-m01-c08-quiz-q${i+1}`,class_item_id:'local-solfeo-m01-c08-quiz',order_index:i,options:q.question_type==='audio_choice'?{choices:(q.options as MultipleChoiceOptions).choices,optionMode:'text' as const}:q.options}))
+ banks[2][0],
+ question('draw-note','Dibuja las cuatro figuras: redonda, fusa, semicorchea y negra.','text_answer',{presentation:'rhythm-drawing-grid',items:[{id:'whole',text:'Redonda'},{id:'32nd',text:'Fusa'},{id:'16th',text:'Semicorchea'},{id:'quarter',text:'Negra'}],answerLabel:'Redonda: cabeza hueca. Fusa: cabeza sólida, plica y tres corchetes. Semicorchea: cabeza sólida, plica y dos corchetes. Negra: cabeza sólida y plica.'},JSON.stringify([drawingAnswer(['head'],false),drawingAnswer(['head','stem','flag-1','flag-2','flag-3'],true),drawingAnswer(['head','stem','flag-1','flag-2'],true),drawingAnswer(['head','stem'],true)]),'La redonda no lleva plica ni corchetes. La negra lleva plica, sin corchetes; la semicorchea lleva dos y la fusa tres. Solo la redonda tiene la cabeza hueca en este grupo.'),
+ banks[3][0],
+ {...choice('duration','Escucha un compás de preparación en 4/4, a negra = 60. El clic del metrónomo marca cada pulso; después suenan notas sostenidas sobre ese clic. ¿Qué figura representa cada nota?',['Negra','Blanca','Corchea'],1,'Cada nota ocupa dos pulsos de referencia: equivale al valor de una blanca. El clic del metrónomo continúa marcando las negras.'),question_type:'audio_choice' as const,audio_url:'/local-course-assets/module-one-exam-meter.wav'},
+ banks[5][0],banks[4][0],banks[6][0],
+ question('draw-rest','Dibuja un silencio de fusa. Usa solo los trazos que le corresponden.','text_answer',{presentation:'rhythm-drawing',rest:true,answerLabel:'Silencio de fusa: trazo inclinado y tres ganchos.'},drawingAnswer(['rest-stem','rest-flag-1','rest-flag-2','rest-flag-3'],false),'El silencio de fusa tiene un trazo inclinado y tres ganchos. No lleva cabeza de nota ni plica vertical.'),
+ banks[1][1], banks[3][1], banks[6][1],
+].map((q,i)=>({...q,id:`local-solfeo-m01-c08-quiz-v2-q${i+1}`,class_item_id:'local-solfeo-m01-c08-quiz',order_index:i,options:q.question_type==='audio_choice'?{choices:(q.options as MultipleChoiceOptions).choices,optionMode:'text' as const}:q.options}))
+
+// Pair compact questions; give the four-part drawing its own full-width row.
+const examOrder = [0,1,2,3,4,12,5,6,7,8,9,10,13,11,14]
+export const moduleOneExam = examOrder.map((index,order_index)=>({...examQuestions[index],order_index}))

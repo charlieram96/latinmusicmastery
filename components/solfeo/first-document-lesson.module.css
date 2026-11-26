@@ -1,13 +1,15 @@
 /* Every page uses the same stage; dense content never moves its navigation. */
 .page {
   position: relative;
-  height: clamp(580px, 72dvh, 680px);
+  height: clamp(320px, calc(100cqh - 220px), 900px);
   min-height: 0;
   background: hsl(var(--background));
-  padding-bottom: 78px;
+  display: flex;
+  flex-direction: column;
 }
 .content {
-  height: 100%;
+  flex: 1;
+  min-height: 0;
   overflow: auto;
   /* Let wheel/touch scrolling reach the outer page at either boundary. */
   overscroll-behavior-y: auto;
@@ -22,8 +24,8 @@
   padding: 24px;
 }
 .content :global(.solfeo-step) > * + * { margin-top: 12px; }
-.content :global(.solfeo-step) > p { font-size: 15px; line-height: 1.5; }
-.content :global(.solfeo-step) > p:nth-child(2) { font-size: 12px; }
+.content :global(.solfeo-step) > p { font-size: 17px; line-height: 1.7; }
+.content :global(.solfeo-step) > p:global(.text-xs) { font-size: 12px; }
 .content svg[role='img'] {
   display: block;
   width: 100%;
@@ -44,9 +46,26 @@
   .navigation > span { width: 64px; }
 }
 
-.greenPage{background:#265b4d;padding-bottom:0}.greenPage .content{scrollbar-gutter:auto}.greenPage .content>div{height:100%}
+.greenPage{background:#265b4d}.greenPage .content{scrollbar-gutter:auto}.greenPage .content>div{height:100%}
 
 /* Longer book pages grow naturally instead of hiding their listening controls. */
 .page[data-flow-page=true]{height:auto;min-height:clamp(580px,72dvh,680px)}
 .page[data-flow-page=true]>.content{height:auto;overflow:visible;padding-bottom:12px}
 .navigation>a{min-width:130px;flex-shrink:0}@media(max-width:639px){.navigation>a{min-width:40px}}
+
+.page > :global([data-lesson-page-controls]) { flex-shrink: 0; }
+
+.noteNamesConclusion{max-width:1000px;margin:auto;padding:32px 28px 24px;text-align:center}.noteNamesConclusion>small{color:hsl(var(--primary));font-size:11px;letter-spacing:.18em}.noteNamesConclusion h2{font-size:clamp(26px,3vw,38px);font-weight:750;line-height:1.2;margin:14px 0}.noteNamesConclusion p{line-height:1.6}.noteNamesConclusion>p{max-width:760px;margin:12px auto;color:hsl(var(--muted-foreground))}.conclusionSummary{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0;text-align:left}.conclusionSummary p{border:1px solid hsl(var(--border));border-radius:14px;padding:14px 18px;background:hsl(var(--primary)/.04)}.conclusionSummary p:last-child{grid-column:1/-1}.conclusionSummary strong{display:block;color:hsl(var(--primary));margin-bottom:5px}.noteNamesConclusion .conclusionReminder{padding:16px;border-radius:14px;background:hsl(var(--primary)/.07);color:hsl(var(--foreground));margin-top:24px}@media(max-width:639px){.noteNamesConclusion{padding:24px 12px}.conclusionSummary{grid-template-columns:1fr}.conclusionSummary p{padding:12px}}
+
+/* Shared reading size across document pages, including infant knowledge chests.
+   Titles, controls, captions and small metadata retain their own hierarchy. */
+.content { --lesson-reading-size: 17px; --lesson-reading-leading: 1.7; }
+.content p:not(:global(.text-xs)):not(:global(.text-xl)),
+.content [data-lesson-prose=true] {
+  font-size: var(--lesson-reading-size);
+  line-height: var(--lesson-reading-leading);
+}
+.content figcaption p { font-size: 12px; line-height: 1.5; }
+/* Larger reading text gets natural page height, never a clipped fixed stage. */
+.page:has([data-lesson-prose=true]){height:auto;min-height:clamp(580px,72dvh,680px)}
+.page:has([data-lesson-prose=true])>.content{height:auto;overflow:visible;padding-bottom:12px}
