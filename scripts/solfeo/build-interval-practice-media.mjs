@@ -35,3 +35,5 @@ white.forEach((p,i)=>{const x=20+i*95;piano+=`<rect x="${x}" y="15" width="95" h
 for(const i of [1,2,4,5,6])piano+=`<rect x="${20+i*95-27}" y="15" width="54" height="135" rx="5" fill="#191c22" stroke="#555" stroke-width="2"/>`
 writeFileSync(`${dir}/piano-third.svg`,piano+'</svg>')
 writeFileSync(`${dir}/manifest.json`,JSON.stringify(manifest,null,2)+'\n')
+
+writeFileSync('lib/solfeo/interval-audio-manifest.json',JSON.stringify(manifest,null,2)+'\n')
