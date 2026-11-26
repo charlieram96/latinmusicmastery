@@ -1,4 +1,4 @@
-import manifest from '@/public/local-course-assets/solfeo/intervalos-33/manifest.json'
+import manifest from './interval-audio-manifest.json'
 import {INTERVAL_FAMILIES} from './interval-examples'
 import {lessonNote} from './notes'
 export function intervalQuizAudio(src:string){
