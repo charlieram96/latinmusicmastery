@@ -1,18 +1,30 @@
-// The course frame every class screen shares: rail, class sidebar, header, activity tabs, stage, course navigation.
-import { ASSET, FONTS, TOKENS, BASE_CSS, icon, mark, S, esc } from './kit.mjs'
+// The course frame every class screen shares: rail, class menu, header, one raised stage
+// (activity tabs + activity + its own bar) and the persistent course navigation.
+import { ASSET, FONTS, TOKENS, BASE_CSS, icon, mark, ring, clefPath, S, esc, fluid, fitStyle } from './kit.mjs'
 import { MODULES, M1, NOTE_COLORS } from './data.mjs'
+import { MUNDOS, corcheita, estrella } from './kidsart.mjs'
+
+const NAVY = '#24314E'
 
 const FRAME_CSS = `
-.lmm-shell{display:grid;grid-template-columns:60px 296px minmax(0,1fr);height:100vh;min-height:640px;overflow:hidden}
-.lmm-shell.nomenu{grid-template-columns:60px minmax(0,1fr)}
-.lmm-main{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;min-width:0;min-height:0}
-.lmm-stage{overflow:auto;min-height:0}
+.lmm{--ambient:rgba(236,122,19,.07);--seg:rgba(169,76,10,.20)}
+.lmm.dark{--ambient:rgba(242,140,40,.11);--seg:rgba(247,165,82,.24)}
+.lmm.kids,.lmm.kids.dark{--ambient:transparent}
+.lmm-shell{display:grid;grid-template-columns:64px 332px minmax(0,1fr);height:100vh;min-height:640px;overflow:hidden;background:radial-gradient(1100px 600px at 84% -18%,var(--ambient),transparent 64%),var(--bg)}
+.lmm-shell.mini{grid-template-columns:64px 76px minmax(0,1fr)}
+.lmm-main{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;min-width:0;min-height:0;padding:0 20px 0 6px}
+.lmm-stage{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;min-height:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r4);box-shadow:var(--shadow-lg);overflow:hidden}
+.lmm.kids .lmm-stage{border-width:2px}
+.lmm-stage{container:stage / inline-size}
+.lmm-fit{display:grid;grid-template:minmax(0,1fr) / minmax(0,1fr);min-width:0;min-height:0}
+@container stage (max-width:900px){.lmm-tool-label{display:none!important}}
+@container stage (max-width:1000px){.lmm.kids .lmm-tool-label{display:none!important}}
+.lmm-scroll{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.lmm-fade{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 40px),transparent)}
 .lmm .tab:hover{color:var(--ink)}
-.lmm .row:hover{background:var(--sunken)}
-.lmm .opt:hover{border-color:var(--primary)}
-.lmm .ghost:hover{background:var(--sunken);color:var(--ink)}
-@media (max-width:1080px){.lmm-shell,.lmm-shell.nomenu{grid-template-columns:60px minmax(0,1fr)}.lmm-side{display:none!important}}
-@media (max-width:640px){.lmm-shell,.lmm-shell.nomenu{grid-template-columns:minmax(0,1fr)}.lmm-rail{display:none!important}.lmm-hide-sm{display:none!important}.lmm-stage-pad{padding:16px!important}}
+.lmm-show-md{display:none!important}
+@media (max-width:1100px){.lmm-shell,.lmm-shell.mini{grid-template-columns:64px minmax(0,1fr)}.lmm-side{display:none!important}.lmm-main{padding-left:14px}.lmm-hide-md{display:none!important}.lmm-show-md{display:grid!important}}
+@media (max-width:640px){.lmm-shell,.lmm-shell.mini{grid-template-columns:minmax(0,1fr)}.lmm-rail{display:none!important}.lmm-hide-sm{display:none!important}.lmm-main{padding:0 10px}}
 `
 
 /** Wrap a screen into a complete Design Component file. */
@@ -35,7 +47,7 @@ export function page({ title, world = 'classic', dark = false, body, w = 1440, h
 <helmet>
 <link rel="stylesheet" href="${FONTS}">
 <style>
-${BASE_CSS}${TOKENS}${fixed ? '' : FRAME_CSS}${extraCss}
+${BASE_CSS}${TOKENS}${FRAME_CSS}${extraCss}
 </style>
 </helmet>
 <div class="lmm ${kids ? 'kids ' : ''}{{theme}}" style="${fixed ? `width:${w}px;height:${h}px;overflow:hidden;position:relative` : ''}">
@@ -57,196 +69,273 @@ return vals;
 `
 }
 
-// ---------- rail ----------
+// ---------- rail (global navigation, 64 px) ----------
 function railBtn(name, label, { active = false, kids = false, tone = 0 } = {}) {
   if (kids) {
     const c = NOTE_COLORS[tone % 7]
-    return `<a href="#" aria-label="${label}" ${active ? 'aria-current="page"' : ''} style="display:grid;place-items:center;width:38px;height:38px;border-radius:13px;background:${c.fill};color:#26334F;box-shadow:${active ? `0 0 0 2px var(--surface),0 0 0 5px var(--primary)` : `0 3px 0 ${c.line}55`}">${icon(name, 19, { sw: 2.2 })}</a>`
+    return `<a href="#" aria-label="${label}" ${active ? 'aria-current="page"' : ''} class="lift" style="display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:${c.fill};color:${NAVY};box-shadow:${active ? `0 0 0 3px var(--rail),0 0 0 6px var(--primary)` : `inset 0 -3px 0 ${c.line}44`}">${icon(name, 19, { sw: 2.3 })}</a>`
   }
-  return `<a href="#" aria-label="${label}" ${active ? 'aria-current="page"' : ''} class="ghost" style="display:grid;place-items:center;width:40px;height:40px;border-radius:10px;${active ? 'background:var(--tint);color:var(--primary-text)' : 'color:var(--ink2)'}">${icon(name, 20)}</a>`
+  return `<a href="#" aria-label="${label}" ${active ? 'aria-current="page"' : ''} class="${active ? '' : 'ghost'}" style="position:relative;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;${active ? 'background:var(--tint);color:var(--primary-text)' : 'color:var(--ink3)'}">${icon(name, 20, { sw: 1.9 })}${active ? `<span aria-hidden="true" style="position:absolute;left:-12px;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:var(--primary)"></span>` : ''}</a>`
 }
-const railSep = `<div style="width:24px;height:1px;background:var(--line);margin:4px 0"></div>`
+const railSep = `<div style="width:22px;height:1px;background:var(--line);margin:6px 0"></div>`
 
 export function rail({ kids = false } = {}) {
   const o = (tone) => ({ kids, tone })
-  return `<nav class="lmm-rail" aria-label="Navegación principal" style="${S.col(kids ? 8 : 4, 'align-items:center;padding:14px 0 12px;background:var(--surface);border-right:1px solid var(--line);min-height:0;overflow:hidden')}">
-<a href="#" aria-label="Latin Music Mastery · Inicio" style="display:grid;place-items:center;width:40px;height:36px;margin-bottom:8px">${mark(30, kids ? 'lgk' : 'lgc')}</a>
+  return `<nav class="lmm-rail" aria-label="Navegación principal" style="${S.col(kids ? 8 : 4, 'align-items:center;padding:16px 0 14px;background:var(--rail);border-right:1px solid var(--line2);min-height:0;overflow:hidden')}">
+<a href="#" aria-label="Latin Music Mastery · Inicio" style="display:grid;place-items:center;width:40px;height:36px;margin-bottom:10px">${mark(30, kids ? 'lgk' : 'lgc')}</a>
 ${railBtn('house', 'Inicio', o(5))}
-${railBtn('book-open', 'Cursos', { active: true, ...o(4) })}
+${railBtn('book-open', 'Mis cursos', { active: true, ...o(4) })}
 ${railBtn('trending-up', 'Mi progreso', o(3))}
 ${railSep}
-${railBtn('library', 'Biblioteca', o(5))}
-${railBtn('graduation-cap', 'Mis cursos', o(0))}
-${railBtn('crown', 'Logros', o(6))}
-${railBtn('award', 'Certificados', o(2))}
+${railBtn('library', 'Explorar cursos', o(5))}
+${railBtn('graduation-cap', 'Profesores', o(0))}
+${railBtn('crown', 'Clases magistrales', o(6))}
+${railBtn('award', 'Logros', o(2))}
 ${railSep}
-${railBtn('video', 'Clases en vivo', o(0))}
+${railBtn('video', 'Comentarios del profesor', o(0))}
 ${railBtn('users', 'Comunidad', o(1))}
 ${railBtn('audio-waveform', 'Afinador', o(4))}
 <div style="flex:1"></div>
-${railBtn('shield', 'Administración', o(2))}
 ${railBtn('languages', 'Idioma: Español', o(3))}
-${railBtn('moon', 'Cambiar tema', o(6))}
+${railBtn('moon', 'Cambiar entre día y noche', o(6))}
 ${railBtn('settings', 'Ajustes', o(5))}
-<a href="#" aria-label="Tu cuenta: Ana Rivera" style="display:grid;place-items:center;width:36px;height:36px;margin-top:6px;border-radius:50%;background:var(--tint2);color:var(--primary-text);font-size:12px;font-weight:700">AR</a>
+<a href="#" aria-label="Tu cuenta: Ana Rivera" style="display:grid;place-items:center;width:36px;height:36px;margin-top:8px;border-radius:50%;background:var(--tint2);color:var(--primary-text);font-size:12px;font-weight:700;box-shadow:0 0 0 2px var(--rail),0 0 0 3px var(--line)">AR</a>
 </nav>`
 }
 
-// ---------- class sidebar ----------
-function statusDot(state, kids) {
-  if (kids) {
-    if (state === 'done') return `<span style="color:#E0A21A;display:grid">${icon('star', 20, { fill: '#FFD45C', sw: 2, label: 'Completada' })}</span>`
-    if (state === 'current') return `<span style="display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--primary);color:var(--on-primary)">${icon('play', 11, { fill: 'currentColor', sw: 2, label: 'En curso' })}</span>`
-    return `<span style="color:var(--line);display:grid">${icon('star', 20, { sw: 2, label: 'Pendiente' })}</span>`
-  }
-  if (state === 'done') return `<span style="display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--success);color:var(--surface)">${icon('check', 12, { sw: 3, label: 'Completada' })}</span>`
-  if (state === 'current') return `<span role="img" aria-label="En curso" style="display:grid;place-items:center;width:18px;height:18px;border-radius:50%;border:2px solid var(--primary)"><span style="width:8px;height:8px;border-radius:50%;background:var(--primary)"></span></span>`
-  return `<span role="img" aria-label="Pendiente" style="width:18px;height:18px;border-radius:50%;border:2px solid var(--line)"></span>`
+// ---------- class menu ----------
+const courseTile = (kids, size = 44) => `<span style="display:grid;place-items:center;flex:none;width:${size}px;height:${size}px;border-radius:${kids ? 15 : 12}px;background:linear-gradient(140deg,#FFB347,#EC7A13 55%,#D9541E);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 6px 14px -6px var(--glow)">${clefPath(Math.round(size * 0.68), 15)}</span>`
+
+export function classNode(state) {
+  const base = 'position:relative;z-index:2;display:grid;place-items:center;width:24px;height:24px;margin-top:-2px;border-radius:50%;'
+  if (state === 'done') return `<span role="img" aria-label="Completada" style="${base}background:var(--success);color:var(--surface)">${icon('check', 13, { sw: 3.2 })}</span>`
+  if (state === 'current') return `<span role="img" aria-label="Estás aquí" style="${base}background:var(--primary);color:var(--on-primary);animation:lmm-pulse 2.6s ease-in-out infinite">${icon('play', 10, { fill: 'currentColor', sw: 2, style: 'margin-left:1px' })}</span>`
+  if (state === 'locked') return `<span role="img" aria-label="Con suscripción" style="${base}background:var(--sunken);border:1.5px solid var(--line);color:var(--ink3)">${icon('lock', 11, { sw: 2.4 })}</span>`
+  if (state === 'exam') return `<span aria-hidden="true" style="${base}background:var(--gold-tint);border:1.5px solid var(--gold-line);color:var(--gold)">${icon('award', 13, { sw: 2.2 })}</span>`
+  return `<span role="img" aria-label="Pendiente" style="position:relative;z-index:2;width:12px;height:12px;margin-top:4px;border-radius:50%;background:var(--surface);border:2px solid var(--ink3);opacity:.7"></span>`
 }
 
-function classRow(c, i, activeId, doneIds, kids) {
-  const active = c.id === activeId
-  const state = active ? 'current' : doneIds.includes(c.id) ? 'done' : 'todo'
-  const num = c.exam ? icon('award', kids ? 18 : 16) : c.id
-  if (kids) {
-    const col = NOTE_COLORS[i % 7]
-    return `<a href="#" ${active ? 'aria-current="true"' : ''} class="${active ? '' : 'row'}" style="${S.row(12, `padding:8px 10px;border-radius:16px;min-height:56px;${active ? 'background:var(--tint);box-shadow:inset 0 0 0 2px var(--primary)' : ''}`)}">
-<span style="display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:12px;background:${col.fill};color:#26334F;font-size:14px;font-weight:900;box-shadow:0 3px 0 ${col.line}66">${num}</span>
-<span style="flex:1;min-width:0;font-size:14px;line-height:1.3;font-weight:${active ? 800 : 700};color:var(--ink)">${c.title}</span>
-${statusDot(state, true)}</a>`
-  }
-  return `<a href="#" ${active ? 'aria-current="true"' : ''} class="${active ? '' : 'row'}" style="${S.row(10, `padding:9px 10px;border-radius:8px;min-height:44px;${active ? 'background:var(--tint)' : ''}`)}">
-<span style="flex:none;width:26px;display:grid;justify-items:start;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;color:${active ? 'var(--primary-text)' : 'var(--ink3)'}">${num}</span>
-<span style="flex:1;min-width:0;font-size:14px;line-height:1.35;font-weight:${active ? 600 : 500};color:${active ? 'var(--ink)' : 'var(--ink2)'}">${c.title}</span>
-${statusDot(state, false)}</a>`
+export const segs = (done, at, total, label = '', kids = false) => `<span style="${S.row(8, `margin-top:${kids ? 6 : 7}px;flex-wrap:wrap;row-gap:4px`)}"><span role="img" aria-label="Actividad ${at + 1} de ${total}" style="${S.row(3)}">${Array.from({ length: total }, (_, i) => `<span style="width:${kids ? (total > 4 ? 9 : 12) : total > 4 ? 13 : 18}px;height:${kids ? 7 : 4}px;border-radius:99px;background:${i < done ? 'var(--success)' : i === at ? 'var(--primary)' : kids ? 'var(--tint2)' : 'var(--seg)'}"></span>`).join('')}</span>${label ? `<span style="font-size:11.5px;line-height:1;font-weight:${kids ? 800 : 600};color:var(--ink2);white-space:nowrap">${label} · ${at + 1} de ${total}</span>` : ''}</span>`
+
+function classRow(c, i, list, { activeId, doneIds, lockedIds = [], act }) {
+  const stateOf = (x) => (x.id === activeId ? 'current' : doneIds.includes(x.id) ? 'done' : lockedIds.includes(x.id) ? 'locked' : x.exam ? 'exam' : 'todo')
+  const kind = stateOf(c), state = kind === 'exam' ? 'todo' : kind
+  const last = i === list.length - 1
+  const nextDot = !last && stateOf(list[i + 1]) === 'todo'
+  const label = c.exam ? 'Evaluación del módulo' : `Clase ${c.id}`
+  const meta = state === 'current'
+    ? `${label} · <strong style="font-weight:700;color:var(--primary-text)">Estás aquí</strong>`
+    : state === 'done' ? `${label} · <span style="font-weight:600;color:var(--success)">Completada</span>`
+      : state === 'locked' ? `${label} · Con suscripción` : label
+  return `<li style="position:relative">
+${last ? '' : `<span aria-hidden="true" style="position:absolute;z-index:1;left:21px;top:${kind === 'todo' ? 29 : 34}px;bottom:${nextDot ? -10 : -4}px;width:2px;border-radius:2px;pointer-events:none;background:${state === 'done' ? 'var(--success)' : 'var(--line)'};opacity:${state === 'done' ? 0.5 : 1}"></span>`}
+<a href="#" ${state === 'current' ? 'aria-current="page"' : ''} class="${state === 'current' ? '' : 'row'}" style="display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:10px;align-items:start;padding:9px 12px 10px 8px;border-radius:12px;${state === 'current' ? 'background:var(--tint)' : ''}">
+<span style="display:grid;justify-items:center">${classNode(kind)}</span>
+<span style="${S.col(2, 'min-width:0')}">
+<span style="font-size:14px;line-height:20px;font-weight:${state === 'current' ? 700 : 500};color:${state === 'locked' ? 'var(--ink3)' : 'var(--ink)'}">${c.title}</span>
+<span style="font-size:12px;line-height:16px;color:var(--ink3)">${meta}</span>
+${state === 'current' && act ? segs(act.done, act.at, act.total, act.label) : ''}
+</span></a></li>`
 }
 
-export function sidebar({ kids = false, activeId = '1.1', doneIds = [], moduleOpen = 1 } = {}) {
-  const m = MODULES[moduleOpen - 1]
+function trailRow(c, i, list, { activeId, doneIds, act }) {
+  const state = c.id === activeId ? 'current' : doneIds.includes(c.id) ? 'done' : 'todo'
+  const col = NOTE_COLORS[i % 7]
+  const last = i === list.length - 1
+  const node = `<span style="position:relative;z-index:2;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:${c.exam ? '#FFE08A' : col.fill};border:2.5px solid ${c.exam ? '#C99A1E' : col.line};color:${NAVY};font-family:var(--head);font-size:18px;font-weight:700;box-shadow:${state === 'current' ? '0 0 0 3px var(--tint),0 0 0 6px var(--primary)' : `0 3px 0 ${c.exam ? '#C99A1E' : col.line}`};${state === 'todo' ? 'opacity:.78' : ''}">${c.exam ? icon('trophy', 18, { sw: 2.4 }) : i + 1}${state === 'done' ? `<span style="position:absolute;right:-8px;bottom:-7px">${estrella({ size: 21 })}</span>` : ''}</span>`
+  const label = c.exam ? 'Evaluación del módulo' : `Aventura ${i + 1}`
+  const meta = state === 'current' ? `<strong style="font-weight:900;color:var(--primary-text)">¡Estás aquí!</strong>` : state === 'done' ? `${label} · <span style="font-weight:800;color:var(--success)">¡Lista!</span>` : label
+  return `<li style="position:relative">
+${last ? '' : `<span aria-hidden="true" style="position:absolute;z-index:1;left:26px;top:54px;bottom:-4px;width:6px;pointer-events:none;background:radial-gradient(circle at 3px 3px,var(--line) 2.6px,transparent 3px) 0 2px/6px 10px repeat-y"></span>`}
+<a href="#" ${state === 'current' ? 'aria-current="page"' : ''} class="${state === 'current' ? '' : 'row'}" style="display:grid;grid-template-columns:42px minmax(0,1fr) auto;column-gap:12px;align-items:center;min-height:60px;padding:8px 10px 10px 8px;border-radius:18px;${state === 'current' ? 'background:var(--tint)' : ''}">
+${node}
+<span style="${S.col(1, 'min-width:0')}">
+<span style="font-size:14px;line-height:19px;font-weight:800;color:var(--ink)">${c.title}</span>
+<span style="font-size:12px;line-height:16px;font-weight:700;color:var(--ink3)">${meta}</span>
+${state === 'current' && act ? segs(act.done, act.at, act.total, act.label, true) : ''}
+</span>
+${state === 'current' ? `<span style="margin:-6px -2px -8px 0">${corcheita({ size: 44, pose: 'hola', label: '' })}</span>` : ''}
+</a></li>`
+}
+
+function moduleRow(m, { kids, current = false }) {
+  if (kids) {
+    return `<a href="#" class="row" style="display:grid;grid-template-columns:42px minmax(0,1fr) 18px;column-gap:12px;align-items:center;padding:9px 10px 9px 10px;border-radius:18px">
+<span style="display:grid">${MUNDOS[m.n - 1].draw(42)}</span>
+<span style="${S.col(1, 'min-width:0')}"><span style="font-size:14px;line-height:19px;font-weight:800;color:var(--ink)">${m.world}</span><span style="font-size:12px;line-height:16px;font-weight:700;color:var(--ink3)">Módulo ${m.n} · ${m.count} aventuras</span></span>
+<span style="color:var(--ink3);display:grid">${icon('chevron-down', 17, { sw: 2.4 })}</span></a>`
+  }
+  return `<a href="#" class="row" style="display:grid;grid-template-columns:36px minmax(0,1fr) 18px;column-gap:12px;align-items:center;padding:10px 12px 10px 14px;border-radius:14px">
+${ring({ size: 36, pct: 0, label: m.n, font: 13, x: 'color:var(--ink2)' })}
+<span style="${S.col(2, 'min-width:0')}"><span style="font-size:14px;line-height:19px;font-weight:600;color:var(--ink)">${m.title}</span><span style="font-size:12px;line-height:16px;color:var(--ink3)">Módulo ${m.n} · ${m.count} clases</span></span>
+<span style="color:var(--ink3);display:grid">${icon('chevron-down', 16)}</span></a>`
+}
+
+/**
+ * The class menu. One open module (a raised card holding its classes as a path),
+ * the other modules as quiet rows. Same parts in both worlds.
+ */
+export function sidebar({ kids = false, activeId = '1.1', doneIds = [], lockedIds = [], act = null, moduleOpen = 1, classes = M1, modules = MODULES, course = null, standalone = false } = {}) {
+  const m = modules[moduleOpen - 1]
   const doneCount = doneIds.length
-  const rows = M1.map((c, i) => classRow(c, i, activeId, doneIds, kids)).join('\n')
-  const others = MODULES.filter((x) => x.n !== moduleOpen).map((x) => {
-    const col = NOTE_COLORS[(x.n - 1) % 7]
-    return `<a href="#" class="row" style="${S.row(12, `padding:${kids ? '10px 12px' : '11px 12px'};border-top:1px solid var(--line2)`)}">
-${kids ? `<span style="display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:10px;background:${col.fill};color:#26334F;font-size:13px;font-weight:900">${x.n}</span>` : `<span style="flex:none;width:20px;font-size:12px;font-weight:700;color:var(--ink3);font-variant-numeric:tabular-nums">${String(x.n).padStart(2, '0')}</span>`}
-<span style="flex:1;min-width:0;${S.col(1)}"><span style="font-size:${kids ? 14 : 13.5}px;font-weight:${kids ? 800 : 600};line-height:1.3;color:var(--ink)">${kids ? x.world : x.title}</span>${kids ? `<span style="font-size:12px;font-weight:600;color:var(--ink3);line-height:1.3">${x.title}</span>` : ''}</span>
-<span style="color:var(--ink3);display:grid">${icon('chevron-right', 16)}</span></a>`
-  }).join('\n')
+  const total = classes.length
+  const rows = classes.map((c, i, l) => (kids ? trailRow(c, i, l, { activeId, doneIds, act }) : classRow(c, i, l, { activeId, doneIds, lockedIds, act }))).join('\n')
+  const others = modules.filter((x) => x.n !== moduleOpen).map((x) => moduleRow(x, { kids })).join('\n')
+  const courseName = course ?? (kids ? 'Solfeo Infantil Aplicado' : 'Solfeo Aplicado')
+  const bar = `<div style="${S.row(10, 'padding:0 14px 14px')}"><div role="img" aria-label="${doneCount} de ${total} ${kids ? 'aventuras' : 'clases'} completadas" style="flex:1;height:${kids ? 10 : 5}px;border-radius:99px;background:var(--well);overflow:hidden"><div style="width:${Math.max(5, Math.round((doneCount / total) * 100))}%;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--primary-hi),var(--primary))"></div></div><span style="font-size:12px;font-weight:${kids ? 800 : 600};color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap">${doneCount} de ${total} ${kids ? 'aventuras' : 'clases'}</span></div>`
+  const open = kids
+    ? `<section aria-label="Módulo ${m.n}: ${m.world}" style="flex:none;background:var(--surface);border:2px solid var(--line);border-radius:24px;box-shadow:var(--shadow);overflow:hidden">
+<div style="${S.row(12, 'align-items:center;padding:14px 10px 12px 14px')}">
+<span style="display:grid;flex:none">${MUNDOS[m.n - 1].draw(54)}</span>
+<a href="#" style="flex:1;min-width:0;${S.col(1)}"><span style="font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--violet)">Módulo ${m.n} de ${modules.length}</span><span style="font-family:var(--head);font-size:18px;font-weight:600;line-height:1.15;color:var(--ink)">${m.world}</span><span style="font-size:12px;line-height:1.3;font-weight:700;color:var(--ink3)">${m.title}</span></a>
+<button aria-expanded="true" aria-label="Ocultar las aventuras de este módulo" class="ghost" style="${S.iconBtn('width:32px;height:32px;border-radius:50%;align-self:flex-start')}">${icon('chevron-up', 18, { sw: 2.4 })}</button>
+</div>
+${bar}
+<div style="padding:10px 8px 10px;border-top:2px solid var(--line2)"><div style="padding:0 8px 6px;font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)">Pequeñas aventuras</div>
+<ol style="${S.col(2, 'margin:0;padding:0;list-style:none')}">
+${rows}
+</ol></div>
+</section>`
+    : `<section aria-label="Módulo ${m.n}: ${m.title}" style="flex:none;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden">
+<div style="${S.row(12, 'align-items:flex-start;padding:14px 10px 12px 14px')}">
+${ring({ size: 42, pct: doneCount / total, label: m.n, font: 15, sw: 3.5, x: 'color:var(--ink)' })}
+<a href="#" class="link" style="flex:1;min-width:0;${S.col(3, 'padding-top:1px')}"><span style="${S.eyebrow('font-size:10.5px')}">Módulo ${m.n} de ${modules.length}</span><span style="font-family:var(--head);font-size:15.5px;font-weight:800;letter-spacing:-.01em;line-height:1.22;color:var(--ink)">${m.title}</span></a>
+<button aria-expanded="true" aria-label="Ocultar las clases de este módulo" class="ghost" style="${S.iconBtn('width:30px;height:30px')}">${icon('chevron-up', 17)}</button>
+</div>
+${bar}
+<div style="padding:8px 6px 8px;border-top:1px solid var(--line2)"><div style="padding:4px 10px 4px;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)">Clases</div>
+<ol style="${S.col(0, 'margin:0;padding:0;list-style:none')}">
+${rows}
+</ol></div>
+</section>`
 
-  return `<aside class="lmm-side" aria-label="Contenido del curso" style="${S.col(0, 'background:var(--surface);border-right:1px solid var(--line);min-height:0')}">
-<div style="${S.row(12, 'padding:16px 14px 14px 16px;border-bottom:1px solid var(--line2)')}">
-<span style="display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:${kids ? 14 : 10}px;background:var(--tint);color:var(--primary-text)"><svg aria-hidden="true" width="18" height="30" viewBox="233 105 62 214" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M 268 240 C 267 226 281 219 291 230 C 306 249 285 273 261 262 C 235 251 236 231 250 210 C 264 190 287 169 287 143 C 287 127 283 116 279 111 C 264 120 258 137 261 156 C 265 185 271 214 276 243 C 280 266 288 292 276 308 C 267 320 248 314 248 303 C 248 297 251 294 255 294"></path></svg></span>
-<div style="flex:1;min-width:0;${S.col(2)}">
-<span style="font-family:var(--head);font-size:15px;font-weight:800;letter-spacing:-.01em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${kids ? 'Solfeo Infantil Aplicado' : 'Solfeo Aplicado'}</span>
-<span style="font-size:12px;font-weight:${kids ? 700 : 500};color:var(--ink3)">${kids ? 'Mi aventura musical' : 'Ruta de aprendizaje'}</span>
+  return `<aside class="${standalone ? 'lmm-menu' : 'lmm-side'}" aria-label="Contenido del curso" style="${S.col(0, `min-height:0;${standalone ? 'width:100%;height:100%;background:var(--bg);' : ''}`)}">
+<div style="${S.row(12, 'padding:18px 12px 14px 16px')}">
+${courseTile(kids)}
+<div style="flex:1;min-width:0;${S.col(3)}">
+<span style="font-family:var(--head);font-size:${kids ? 17 : 15.5}px;font-weight:${kids ? 600 : 800};letter-spacing:-.01em;line-height:1.15;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${courseName}</span>
+<span style="font-size:12px;font-weight:${kids ? 800 : 500};color:var(--ink3)">${kids ? 'Mi aventura musical' : 'Ruta de aprendizaje'} · ${modules.length} módulos</span>
 </div>
 <button class="ghost" aria-label="Ocultar el menú de clases" style="${S.iconBtn('width:32px;height:32px')}">${icon('chevrons-left', 18)}</button>
 </div>
-<div style="flex:1;min-height:0;overflow:auto">
-<div style="padding:14px 10px 10px">
-<button aria-expanded="true" style="${S.row(10, 'width:100%;padding:4px 6px 10px;border:0;background:transparent;text-align:left')}">
-<span style="flex:1;min-width:0;${S.col(3)}">
-<span style="${S.eyebrow(kids ? 'color:var(--violet);letter-spacing:.1em;font-size:12px;font-weight:800' : '')}">Módulo ${m.n}${kids ? '' : ` · ${doneCount} de ${m.count}`}</span>
-<span style="font-family:var(--head);font-size:${kids ? 17 : 15}px;font-weight:800;line-height:1.25;color:var(--ink)">${kids ? m.world : m.title}</span>
-${kids ? `<span style="font-size:12.5px;font-weight:600;color:var(--ink3);line-height:1.3">${m.title}</span>` : ''}
-</span>
-<span style="color:var(--ink3);display:grid;align-self:flex-start;margin-top:4px">${icon('chevron-down', 18)}</span>
-</button>
-<div role="img" aria-label="${doneCount} de ${m.count} clases completadas" style="height:${kids ? 8 : 4}px;margin:0 6px 10px;border-radius:99px;background:var(--line2);overflow:hidden"><div style="width:${Math.max(4, Math.round(doneCount / m.count * 100))}%;height:100%;border-radius:99px;background:var(--primary)"></div></div>
-<div style="${S.col(kids ? 4 : 2)}">
-${rows}
-</div>
-</div>
-<div style="${S.col(0)}">
+<div class="lmm-scroll lmm-fade" style="flex:1;min-height:0;overflow:auto;padding:2px 10px 30px 12px;${S.col(kids ? 6 : 4)}">
+${open}
+<div style="padding:14px 14px 4px;font-size:10.5px;font-weight:${kids ? 900 : 700};letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)">Más módulos</div>
 ${others}
 </div>
-</div>
-<div style="${S.row(10, 'padding:12px 16px;border-top:1px solid var(--line)')}">
-<span style="display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;background:var(--sunken);color:var(--ink2);font-size:11px;font-weight:700">RP</span>
+<div style="${S.row(10, 'padding:12px 18px 14px;border-top:1px solid var(--line)')}">
+<span style="display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:var(--surface);border:1px solid var(--line);color:var(--ink2);font-size:11px;font-weight:700">RP</span>
 <span style="${S.col(1)}"><span style="font-size:11px;font-weight:600;color:var(--ink3)">Impartido por</span><span style="font-size:13.5px;font-weight:700;color:var(--ink)">Raffy Pérez</span></span>
 </div>
 </aside>`
 }
 
+/** The collapsed class menu: course, expand control and one numbered dot per class. */
+export function sidebarMini({ kids = false, classes = M1, activeId = '1.1', doneIds = [], teacher = 'RP', standalone = false } = {}) {
+  const dots = classes.map((c, i) => {
+    const state = c.id === activeId ? 'current' : doneIds.includes(c.id) ? 'done' : 'todo'
+    const n = c.exam ? icon('award', 15) : String(i + 1).padStart(2, '0')
+    return `<li><a href="#" aria-label="${c.title}" title="${c.title}" ${state === 'current' ? 'aria-current="page"' : ''} class="${state === 'current' ? '' : 'ghost'}" style="display:grid;place-items:center;width:40px;height:40px;border-radius:12px;font-family:var(--head);font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;${state === 'current' ? 'background:linear-gradient(180deg,var(--primary-hi),var(--primary));color:var(--on-primary);box-shadow:0 8px 16px -8px var(--glow)' : state === 'done' ? 'background:var(--success-tint);color:var(--success)' : 'border:1px solid var(--line);color:var(--ink2)'}">${state === 'done' ? icon('check', 16, { sw: 3 }) : n}</a></li>`
+  }).join('')
+  return `<aside class="${standalone ? 'lmm-menu' : 'lmm-side'}" aria-label="Contenido del curso" style="${S.col(10, `align-items:center;min-height:0;padding:18px 0 14px;${standalone ? 'width:100%;height:100%;background:var(--bg);' : ''}`)}">
+${courseTile(kids)}
+<button class="ghost" aria-label="Mostrar el menú de clases" aria-expanded="false" style="${S.iconBtn('width:40px;height:36px;border:1px solid var(--line);background:var(--surface)')}">${icon('chevrons-right', 18)}</button>
+<div style="width:26px;height:1px;background:var(--line)"></div>
+<ol style="${S.col(6, 'margin:0;padding:0;list-style:none;align-items:center;flex:1;min-height:0;overflow:hidden')}">${dots}</ol>
+<span aria-label="Impartido por Raffy Pérez" style="display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:var(--surface);border:1px solid var(--line);color:var(--ink2);font-size:11px;font-weight:700">${teacher}</span>
+</aside>`
+}
+
 // ---------- header ----------
-export function header({ kids = false, classId = '1.1', classTitle = 'Origen y nombres de las notas', moduleN = 1, course = null, moduleLabel = null, menuBtn = false } = {}) {
+export function header({ kids = false, classId = '1.1', classTitle = 'Origen y nombres de las notas', moduleN = 1, course = null, moduleLabel = null } = {}) {
   const m = MODULES[moduleN - 1]
   const courseName = course ?? (kids ? 'Solfeo Infantil Aplicado' : 'Solfeo Aplicado')
   const modName = moduleLabel ?? `Módulo ${m.n} · ${kids ? m.world : m.title}`
-  const seg = (label, on, name) => `<button aria-pressed="${on}" style="${S.row(6, `height:30px;padding:0 12px;border:0;border-radius:${kids ? 99 : 6}px;font-size:13px;font-weight:${on ? 700 : 600};background:${on ? 'var(--raised)' : 'transparent'};color:${on ? 'var(--ink)' : 'var(--ink2)'};box-shadow:${on ? '0 1px 2px rgba(0,0,0,.12)' : 'none'}`)}">${icon(name, 15)}<span class="lmm-hide-sm">${label}</span></button>`
-  return `<header data-course-lesson-header style="${S.row(16, 'justify-content:space-between;min-height:64px;padding:10px 24px;background:var(--surface);border-bottom:1px solid var(--line2);flex-wrap:wrap')}">
-${menuBtn ? `<button class="ghost" aria-label="Mostrar el menú de clases" style="${S.iconBtn('border:1px solid var(--line);flex:none')}">${icon('list', 18)}</button>` : ''}
-<div style="${S.col(3, 'min-width:0;flex:1 1 320px')}">
-<nav aria-label="Ruta" style="${S.row(6, 'font-size:12.5px;font-weight:500;color:var(--ink3);min-width:0;white-space:nowrap;overflow:hidden')}"><a href="#">${courseName}</a>${icon('chevron-right', 13)}<a href="#" style="overflow:hidden;text-overflow:ellipsis">${modName}</a></nav>
-<h1 style="${S.h(kids ? 21 : 19, 800, 'white-space:nowrap;overflow:hidden;text-overflow:ellipsis')}"><span style="color:var(--primary-text)">${classId}</span>&nbsp; ${classTitle}</h1>
+  const seg = (label, on, name) => `<button aria-pressed="${on}" style="${S.row(6, `height:30px;padding:0 12px;border:0;border-radius:${kids ? 99 : 8}px;font-size:13px;font-weight:${on ? 700 : 600};background:${on ? 'var(--raised)' : 'transparent'};color:${on ? 'var(--ink)' : 'var(--ink3)'};box-shadow:${on ? 'var(--shadow-sm)' : 'none'}`)}">${icon(name, 15)}<span class="lmm-hide-sm">${label}</span></button>`
+  return `<header data-course-lesson-header style="${S.row(16, 'justify-content:space-between;padding:14px 2px 14px 14px;flex-wrap:wrap')}">
+<button aria-label="Abrir el menú de clases" class="ghost lmm-show-md" style="${S.iconBtn(`flex:none;width:40px;height:40px;border:${kids ? 2 : 1}px solid var(--line);border-radius:${kids ? '50%' : '12px'};background:var(--surface);color:var(--ink)`)}">${icon('list', 19)}</button>
+<div style="${S.col(5, 'min-width:0;flex:1 1 320px')}">
+<nav aria-label="Ruta" style="${S.row(6, `font-size:12.5px;font-weight:${kids ? 700 : 500};color:var(--ink3);min-width:0;white-space:nowrap;overflow:hidden`)}"><a href="#" class="link">${courseName}</a><span aria-hidden="true" style="opacity:.6">/</span><a href="#" class="link" style="overflow:hidden;text-overflow:ellipsis">${modName}</a></nav>
+<h1 style="${S.row(10, 'margin:0;min-width:0')}"><span style="flex:none;display:grid;place-items:center;height:26px;padding:0 9px;border-radius:${kids ? 99 : 8}px;background:var(--tint);color:var(--primary-text);font-family:var(--head);font-size:13px;font-weight:${kids ? 700 : 800};font-variant-numeric:tabular-nums">${classId}</span><span style="${S.h(kids ? 24 : 23, kids ? 600 : 800, 'white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2')}">${classTitle}</span></h1>
 </div>
 <div style="${S.row(8, 'flex:none')}">
-<button aria-label="Escuchar la nota de referencia Do4" style="${S.row(6, `height:36px;padding:0 12px 0 10px;border:1px solid ${kids ? '#E9C766' : 'var(--line)'};border-radius:99px;background:${kids ? '#FFF4CC' : 'var(--gold-tint)'};color:${kids ? '#7A5606' : 'var(--gold)'};font-size:13px;font-weight:700`)}">${icon('star', 15, { fill: 'currentColor' })}Do4</button>
-<div role="group" aria-label="Mundo de aprendizaje" style="${S.row(2, `height:36px;padding:3px;border-radius:${kids ? 99 : 8}px;background:var(--sunken);border:1px solid var(--line2)`)}">${seg('Clásico', !kids, 'music-2')}${seg('Infantil', kids, 'rainbow')}</div>
+<button aria-label="Escuchar la nota de referencia Do4" class="lift" style="${S.row(6, `height:36px;padding:0 13px 0 10px;border:1px solid var(--gold-line);border-radius:99px;background:var(--gold-tint);color:var(--gold);font-size:13px;font-weight:700`)}">${icon('star', 15, { fill: 'currentColor' })}Do4</button>
+<div role="group" aria-label="Mundo de aprendizaje" style="${S.row(2, `height:36px;padding:3px;border-radius:${kids ? 99 : 10}px;background:var(--well);border:1px solid var(--line2)`)}">${seg('Clásico', !kids, 'music-2')}${seg('Infantil', kids, 'rainbow')}</div>
 <button class="ghost" aria-label="Pantalla completa" style="${S.iconBtn()}">${icon('maximize', 18)}</button>
 <a href="#" class="lmm-hide-sm" style="${S.btn('height:36px;padding:0 12px;font-size:13px')}">${icon('pencil', 15)}Editor</a>
 </div>
 </header>`
 }
 
-// ---------- activity tabs ----------
+// ---------- activity tabs (top row of the stage) ----------
 /** tabs: [{label, kind:'lesson'|'exercise'|'quiz'|'jam', href, done}] */
 export function tabs(list, active, { kids = false } = {}) {
   const ic = { lesson: 'book-open', exercise: 'music', quiz: 'list-checks', jam: 'drum' }
   const cells = list.map((t, i) => {
     const on = i === active
-    return `<a href="${t.href || '#'}" role="tab" aria-selected="${on}" class="${on ? '' : 'tab'}" style="position:relative;${S.row(8, `justify-content:center;height:${kids ? 52 : 46}px;padding:0 18px;font-size:${kids ? 15 : 14}px;font-weight:${on ? 700 : kids ? 700 : 500};color:${on ? 'var(--primary-text)' : 'var(--ink2)'};white-space:nowrap`)}">
-${t.done ? `<span style="color:var(--success);display:grid">${icon('circle-check', 16)}</span>` : icon(ic[t.kind], 16)}<span>${t.label}</span>
-${on ? `<span style="position:absolute;left:14px;right:14px;bottom:0;height:${kids ? 4 : 2}px;border-radius:${kids ? '4px 4px 0 0' : '2px'};background:var(--primary)"></span>` : ''}
-${i < list.length - 1 ? `<span style="position:absolute;right:-7px;top:50%;margin-top:-7px;color:var(--ink3);opacity:.55;display:grid">${icon('chevron-right', 14)}</span>` : ''}</a>`
+    return `<a href="${t.href || '#'}" role="tab" aria-selected="${on}" class="${on ? '' : 'tab'}" style="position:relative;${S.row(8, `justify-content:center;height:${kids ? 54 : 50}px;padding:0 18px;font-size:${kids ? 15 : 14}px;font-weight:${on ? 700 : kids ? 700 : 500};color:${on ? 'var(--primary-text)' : 'var(--ink2)'};white-space:nowrap`)}">
+${t.done ? `<span style="color:var(--success);display:grid">${icon('circle-check', 16, { sw: 2.2 })}</span>` : icon(ic[t.kind], 16)}<span>${t.label}</span>
+${on ? `<span style="position:absolute;left:18px;right:18px;bottom:0;height:${kids ? 4 : 3}px;border-radius:3px 3px 0 0;background:var(--primary)"></span>` : ''}
+${i < list.length - 1 ? `<span style="position:absolute;right:-7px;top:50%;margin-top:-7px;color:var(--ink3);opacity:.5;display:grid">${icon('chevron-right', 14)}</span>` : ''}</a>`
   }).join('\n')
-  return `<div role="tablist" aria-label="Actividades de la clase" class="lmm-activity-tabs" style="display:grid;grid-template-columns:repeat(${list.length},minmax(max-content,1fr));padding:0 24px;background:var(--surface);border-bottom:1px solid var(--line);overflow-x:auto">
+  return `<div role="tablist" aria-label="Actividades de la clase" class="lmm-activity-tabs lmm-scroll" style="display:grid;grid-template-columns:repeat(${list.length},minmax(max-content,1fr));padding:0 14px;border-bottom:${kids ? 2 : 1}px solid var(--line2);overflow-x:auto">
 ${cells}
 </div>`
 }
 
 // ---------- persistent course navigation ----------
 export function courseNav({ prev, current, next, prevHref = '#', nextHref = '#', kids = false, steps = 0, step = 0 }) {
-  const dots = steps ? `<span aria-hidden="true" style="${S.row(4)}">${Array.from({ length: steps }, (_, i) => `<span style="width:${i === step ? 16 : 6}px;height:6px;border-radius:99px;background:${i === step ? 'var(--primary)' : i < step ? 'var(--primary-deep)' : 'var(--line)'}"></span>`).join('')}</span>` : ''
-  return `<nav aria-label="Navegación del curso" style="display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;height:${kids ? 60 : 52}px;padding:0 12px 0 24px;background:var(--surface);border-top:1px solid var(--line)">
-<a href="${prevHref}" aria-label="Anterior: ${prev}" style="${S.row(6, 'justify-self:start;min-width:0;max-width:100%;height:36px;font-size:13.5px;font-weight:600;color:var(--ink2)')}">${icon('chevron-left', 16)}<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${prev}</span></a>
-<div aria-current="step" style="${S.col(5, 'align-items:center')}"><span style="font-family:var(--head);font-size:${kids ? 15 : 13.5}px;font-weight:800;color:var(--ink)">${current}</span>${dots}</div>
-<div style="${S.row(8, 'justify-self:end;min-width:0;max-width:100%')}">
-<a href="${nextHref}" aria-label="Siguiente: ${next}" style="${S.row(6, 'min-width:0;height:36px;font-size:13.5px;font-weight:700;color:var(--primary-text)')}"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${next}</span>${icon('chevron-right', 16)}</a>
-<span style="width:1px;height:20px;background:var(--line)"></span>
-<button class="ghost" aria-label="Ocultar la barra de navegación" style="${S.iconBtn('width:32px;height:32px')}">${icon('panel-bottom-close', 17)}</button>
+  const dots = steps ? `<span aria-hidden="true" style="${S.row(4)}">${Array.from({ length: steps }, (_, i) => `<span style="width:${i === step ? 18 : 6}px;height:6px;border-radius:99px;background:${i === step ? 'var(--primary)' : i < step ? 'var(--success)' : 'var(--line)'}"></span>`).join('')}</span>` : ''
+  return `<nav aria-label="Navegación del curso" style="display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;height:${kids ? 62 : 58}px;padding:0 0 0 6px">
+<a href="${prevHref}" aria-label="Anterior: ${prev}" class="ghost" style="${S.row(6, `justify-self:start;min-width:0;max-width:100%;height:38px;padding:0 14px 0 8px;border-radius:${kids ? 99 : 10}px;font-size:13.5px;font-weight:${kids ? 800 : 600};color:var(--ink2)`)}">${icon('chevron-left', 16)}<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${prev}</span></a>
+<div aria-current="step" style="${S.col(6, 'align-items:center')}"><span style="font-family:var(--head);font-size:${kids ? 15 : 13.5}px;font-weight:${kids ? 600 : 800};color:var(--ink)">${current}</span>${dots}</div>
+<div style="${S.row(6, 'justify-self:end;min-width:0;max-width:100%')}">
+<a href="${nextHref}" aria-label="Siguiente: ${next}" class="lift" style="${S.row(6, `min-width:0;height:38px;padding:0 8px 0 16px;border-radius:${kids ? 99 : 10}px;background:var(--tint);font-size:13.5px;font-weight:${kids ? 800 : 700};color:var(--primary-text)`)}"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${next}</span>${icon('chevron-right', 16)}</a>
+<button class="ghost" aria-label="Ocultar la barra de navegación" style="${S.iconBtn('width:36px;height:36px')}">${icon('panel-bottom-close', 17)}</button>
 </div>
 </nav>`
 }
 
-/** Compose the whole class screen. */
-export function classScreen({ kids = false, activeId, doneIds = [], classId, classTitle, tabList, activeTab, stage, nav, stageStyle = '', noMenu = false, course = null, moduleLabel = null }) {
-  return `<div class="lmm-shell${noMenu ? ' nomenu' : ''}">
-${rail({ kids })}
-${noMenu ? '' : sidebar({ kids, activeId, doneIds })}
-<div class="lmm-main">
-${header({ kids, classId, classTitle, course, moduleLabel, menuBtn: noMenu })}
+/** The raised stage: activity tabs on top, the activity, and the activity's own bar. */
+/** With `fit` ({ w, h } = the body's size on the 1440 x 900 design), the activity scales to the
+ *  room it gets, like a canvas, so nothing is cut off on shorter screens. Documents skip it and scroll. */
+export function stageCard({ tabList, activeTab, kids = false, body, bar = '', x = '', fit = null }) {
+  return `<main class="lmm-stage" style="${x}">
 ${tabList ? tabs(tabList, activeTab, { kids }) : '<div></div>'}
-<main class="lmm-stage lmm-stage-pad" style="padding:24px 32px;background:var(--bg);${stageStyle}">
-${stage}
-</main>
+${fit ? `<div class="lmm-fit" style="${fitStyle(fit)}">${fluid(body)}</div>` : body}
+${bar || '<div></div>'}
+</main>`
+}
+
+/** Compose the whole class screen. */
+export function classScreen({ kids = false, activeId, doneIds = [], act = null, classId, classTitle, tabList, activeTab, body, bar = '', nav, stageStyle = '', mini = false, course = null, moduleLabel = null, classes, miniDone = [], fit = null }) {
+  return `<div class="lmm-shell${mini ? ' mini' : ''}">
+${rail({ kids })}
+${mini ? sidebarMini({ kids, classes, activeId, doneIds: miniDone }) : sidebar({ kids, activeId, doneIds, act: act && tabList ? { label: tabList[activeTab]?.label, ...act } : act })}
+<div class="lmm-main">
+${header({ kids, classId, classTitle, course, moduleLabel })}
+${stageCard({ tabList, activeTab, kids, body, bar, x: stageStyle, fit })}
 ${courseNav({ ...nav, kids })}
 </div>
 </div>`
 }
 
-// ---------- lesson page bar (tools + pager), docked at the bottom of the lesson surface ----------
+// ---------- lesson bar (tools + pager), the bottom row of the stage ----------
+export function toolBtn(name, label, { kids = false, on = false, short = null } = {}) {
+  return `<button class="${on ? '' : 'ghost'}" aria-label="${label}" aria-pressed="${on}" style="${S.ghost(`height:${kids ? 44 : 38}px;padding:0 ${kids ? 12 : 10}px;border-radius:${kids ? 14 : 10}px;font-size:${kids ? 14 : 13}px;font-weight:${kids ? 800 : 600};${on ? 'background:var(--tint);color:var(--primary-text);' : ''}`)}">${icon(name, kids ? 20 : 17)}<span class="lmm-hide-md lmm-tool-label">${short ?? label}</span></button>`
+}
+
 export function lessonBar({ page: p, total, pageTitle = '', first = false, last = false, kids = false, nextLabel = 'Página siguiente' }) {
-  const tool = (name, label, on = false) => `<button class="${on ? '' : 'ghost'}" aria-label="${label}" aria-pressed="${on}" style="${S.iconBtn(`${on ? 'background:var(--tint);color:var(--primary-text);' : ''}${kids ? 'width:44px;height:44px;border-radius:14px;' : ''}`)}">${icon(name, kids ? 20 : 18)}</button>`
   const bh = kids ? 48 : 40
-  return `<div style="${S.row(12, `justify-content:space-between;flex-wrap:wrap;padding:${kids ? '12px 16px' : '10px 14px'};border-top:1px solid var(--line2);background:var(--surface)`)}">
+  const kb = kids ? 'border-radius:16px;font-weight:800;font-size:15px;' : ''
+  return `<div style="${S.row(12, `justify-content:space-between;flex-wrap:wrap;padding:${kids ? '10px 14px' : '10px 12px 10px 10px'};border-top:${kids ? 2 : 1}px solid var(--line2);background:var(--surface)`)}">
 <div role="toolbar" aria-label="Herramientas de la lección" style="${S.row(2)}">
-${tool('metronome', 'Metrónomo')}${tool('headphones', 'Escuchar la narración')}${tool('sliders-horizontal', 'Ajustes de sonido')}${tool('settings-2', 'Ajustes de la lección')}${kids ? tool('pause', 'Pausar animaciones') : ''}
+${toolBtn('metronome', 'Metrónomo', { kids })}${toolBtn('headphones', 'Escuchar la narración', { kids, short: 'Narración' })}${toolBtn('sliders-horizontal', 'Ajustes de sonido', { kids, short: 'Sonido' })}${toolBtn('settings-2', 'Ajustes de la lección', { kids, short: 'Ajustes' })}${kids ? toolBtn('pause', 'Pausar animaciones', { kids, short: 'Pausar' }) : ''}
 </div>
 <div style="${S.row(8)}">
-<button ${first ? 'disabled="true"' : ''} style="${S.btn(`height:${bh}px;${kids ? 'border-radius:14px;font-weight:800;font-size:15px;' : ''}${first ? 'color:var(--ink3);background:transparent;cursor:default;' : ''}`)}">${icon('chevron-left', 16)}<span class="lmm-hide-sm">${first ? 'Anterior' : 'Página anterior'}</span></button>
-<button aria-haspopup="listbox" aria-label="Página ${p} de ${total}. Abrir el índice de páginas" class="ghost" style="${S.row(8, `height:${bh}px;padding:0 12px;border:0;border-radius:var(--r1);background:transparent;font-size:${kids ? 15 : 14}px;font-weight:600;color:var(--ink)`)}"><span style="font-variant-numeric:tabular-nums">Página ${p} / ${total}</span>${pageTitle ? `<span class="lmm-hide-sm" style="color:var(--ink3);font-weight:500">· ${pageTitle}</span>` : ''}${icon('chevron-down', 15)}</button>
-<button style="${first ? S.btn(`height:${bh}px;${kids ? 'border-radius:14px;font-weight:800;font-size:15px;' : ''}`) : S.primary(`height:${bh}px;${kids ? 'border-radius:14px;font-weight:800;font-size:15px;box-shadow:0 4px 0 var(--primary-deep);' : ''}`)}">${last ? 'Terminar lección' : nextLabel}${icon('chevron-right', 16)}</button>
+<button ${first ? 'disabled="true"' : ''} class="${first ? '' : 'lift'}" style="${S.btn(`height:${bh}px;${kb}${first ? 'color:var(--ink3);background:transparent;box-shadow:none;border-color:var(--line2);cursor:default;' : ''}`)}">${icon('chevron-left', 16)}<span class="lmm-hide-sm">Anterior</span></button>
+<button aria-haspopup="listbox" aria-label="Página ${p} de ${total}${pageTitle ? ': ' + pageTitle : ''}. Abrir el índice de páginas" class="ghost" style="${S.row(8, `height:${bh}px;padding:0 12px;border:0;border-radius:${kids ? 16 : 10}px;background:transparent;font-size:${kids ? 15 : 14}px;font-weight:${kids ? 800 : 600};color:var(--ink)`)}"><span style="font-variant-numeric:tabular-nums">Página ${p} / ${total}</span>${icon('chevron-down', 15)}</button>
+<button class="press" style="${first && !kids ? S.btn(`height:${bh}px;${kb}`) : S.primary(`height:${bh}px;${kb}${kids ? 'box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 4px 0 var(--primary-deep);' : ''}`)}">${last ? 'Terminar lección' : nextLabel}${icon('chevron-right', 16)}</button>
 </div>
 </div>`
 }

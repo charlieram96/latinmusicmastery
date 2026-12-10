@@ -21,7 +21,16 @@ export const M1 = [
   { id: '1.4', title: 'Líneas adicionales y registros' },
   { id: '1.5', title: 'Figuras musicales y silencios' },
   { id: '1.6', title: 'Relaciones de duración' },
-  { id: 'Examen', title: 'Examen final · Módulo 1', exam: true },
+  { id: 'Examen', title: 'Examen final', exam: true },
+]
+
+// The timbal course of the video exercise (class names from the app fixtures).
+export const TIMBAL = [
+  { id: '1', title: 'Introducción al curso y a la plataforma' },
+  { id: '2', title: 'Ritmo básico de la cáscara (mano derecha)' },
+  { id: '3', title: 'Ritmo básico de la cáscara (mano izquierda)' },
+  { id: '4', title: 'Ritmo básico de la cáscara (dos manos)' },
+  { id: '5', title: 'Variaciones de la cáscara' },
 ]
 
 export const NOTES = [
@@ -31,13 +40,23 @@ export const NOTES = [
 
 // The seven note colours of the kids world (app/learning-mode.css), plus their outline tones.
 export const NOTE_COLORS = [
-  { fill: '#FFA3B0', line: '#C9566A' }, { fill: '#FFCF8F', line: '#C98432' }, { fill: '#FFE887', line: '#B8982A' },
-  { fill: '#BCE79C', line: '#5E9A3B' }, { fill: '#8CDDD5', line: '#2F8F86' }, { fill: '#A9CDF8', line: '#4377B8' },
-  { fill: '#C8B2EC', line: '#7251B1' },
+  { fill: '#FFA3B0', line: '#C9566A', soft: '#FFE3E8' }, { fill: '#FFCF8F', line: '#C98432', soft: '#FFF0DC' }, { fill: '#FFE887', line: '#B8982A', soft: '#FFF8D9' },
+  { fill: '#BCE79C', line: '#5E9A3B', soft: '#E9F8DE' }, { fill: '#8CDDD5', line: '#2F8F86', soft: '#DCF5F2' }, { fill: '#A9CDF8', line: '#4377B8', soft: '#E3EFFD' },
+  { fill: '#C8B2EC', line: '#7251B1', soft: '#EEE7FB' },
 ]
 
 export const QUIZ_11 = [
   { q: '¿Cuál de estas ideas describe la música?', options: ['Solo sonidos fuertes.', 'Solamente palabras escritas.', 'El arte de organizar sonidos y silencios en el tiempo.'], correct: 2, why: 'La música organiza sonidos y silencios en el tiempo para crear y expresar.' },
   { q: '¿De dónde tomó Guido de Arezzo las sílabas Ut, Re, Mi, Fa, Sol y La?', options: ['Del comienzo de seis frases de un himno.', 'De los nombres de seis instrumentos.', 'De los días de la semana.'], correct: 0, why: 'Utilizó el himno Ut queant laxis para ayudar a recordar y entonar los sonidos. Más adelante se difundió Do en lugar de Ut.' },
   { q: 'Escucha los tres sonidos en orden. ¿Cuál es el más agudo?', audio: true, options: ['El primero.', 'El segundo.', 'El tercero.', 'Los tres suenan a la misma altura.'], correct: 1, why: 'El segundo sonido es el más agudo. El primero es el más grave y el tercero queda entre ambos.' },
+]
+
+// The kids quiz of class 1.1, "El reto de la mariposa" (components/solfeo-kids/first-garden.tsx).
+export const KIDS_QUIZ_11 = [
+  { q: '¿Qué nota viene después de Re?', options: ['Mi', 'Sol', 'Do'], correct: 0, why: 'Después de Re viene Mi.', bridge: true },
+  { q: '¿Qué letra acompaña a Do?', options: ['A', 'C', 'F'], correct: 1, why: 'Do también se llama C.' },
+  { q: 'Al subir, después de Si llega…', options: ['Fa', 'La', 'Do'], correct: 2, why: 'Vuelve Do en un registro más agudo.' },
+  { q: '¿Qué nombre antiguo se usaba antes de Do?', options: ['Ut', 'Si', 'Sol'], correct: 0, why: 'Guido usaba Ut; Do llegó después.' },
+  { q: '¿Qué cambia entre un sonido corto y uno largo?', options: ['La duración', 'El nombre de Guido', 'La letra de la nota'], correct: 0, why: 'La duración nos dice cuánto dura un sonido.' },
+  { q: '¿Qué nos indica un silencio?', options: ['Tocar más fuerte', 'Tiempo sin sonido', 'Cambiar de instrumento'], correct: 1, why: 'El silencio indica tiempo sin sonido de esa voz o instrumento.' },
 ]

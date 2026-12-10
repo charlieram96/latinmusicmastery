@@ -1,68 +1,80 @@
 // Generates every artboard of the course design refresh into out/project/.
 // Each screen is composed from the shared tokens (src/kit.mjs) and course frame (src/frame.mjs),
 // so a change to the system is one edit followed by `node build.mjs`.
+// `node build.mjs classic` (or kids, menu, phone, system) builds only the rows whose key matches.
 import fs from 'node:fs'
 import path from 'node:path'
-import * as C from './src/screens-classic.mjs'
-import * as K from './src/screens-kids.mjs'
-import * as F from './src/foundations.mjs'
-import * as M from './src/mobile.mjs'
+
+const only = process.argv.slice(2)
+const want = (key) => !only.length || only.some((k) => key.startsWith(k))
 
 const out = path.join(import.meta.dirname, 'out/project')
 fs.rmSync(out, { recursive: true, force: true })
 fs.mkdirSync(out, { recursive: true })
 
-const W = 1440, H = 900, GAP = 80, ROW = 1300
+const W = 1440, H = 900, GAP = 80, TITLE = 260, ROW_GAP = 420
 const live = { is_interactive: true }
-const rows = [
-  { title: 'Classic world · the class, day theme', boards: [
-    ['Main.dc.html', 'Lesson · Cover', C.leccionPortada()],
-    ['Leccion-pagina.dc.html', 'Lesson · Interactive page', C.leccionPagina()],
-    ['Leccion-manual.dc.html', 'Lesson · Manual page with staff', C.leccionManual()],
-    ['Ejercicio-rutina.dc.html', 'Exercise · Tracing routine', C.ejercicioRutina()],
-    ['Quiz-pregunta.dc.html', 'Quiz · Question', C.quizPregunta(), live],
-    ['Quiz-resultados.dc.html', 'Quiz · Results', C.quizResultados()],
-  ] },
-  { title: 'Classic world · night theme (the app default)', boards: [
-    ['Noche-portada.dc.html', 'Night · Lesson cover', C.leccionPortada({ dark: true })],
-    ['Noche-pagina.dc.html', 'Night · Interactive page', C.leccionPagina({ dark: true })],
-    ['Noche-manual.dc.html', 'Night · Manual page with staff', C.leccionManual({ dark: true })],
-    ['Noche-quiz.dc.html', 'Night · Quiz question', C.quizPregunta({ dark: true }), live],
-    ['Video-ejercicio.dc.html', 'Night · Video exercise with transport', C.videoWatch()],
-  ] },
-  { title: 'Kids world · ages 6 to 9, day theme', boards: [
-    ['Infantil-mundo.dc.html', 'Kids · Module world', K.mundo()],
-    ['Infantil-portada.dc.html', 'Kids · Lesson opening', K.portada()],
-    ['Infantil-notas.dc.html', 'Kids · Meet the notes', K.notas()],
-    ['Infantil-rutina.dc.html', 'Kids · Tracing routine', K.rutina()],
-    ['Infantil-quiz.dc.html', 'Kids · Quiz', K.quiz(), live],
-  ] },
-  { title: 'Kids world · night theme', boards: [
-    ['Infantil-noche-notas.dc.html', 'Kids night · Meet the notes', K.notas({ dark: true })],
-    ['Infantil-noche-quiz.dc.html', 'Kids night · Quiz', K.quiz({ dark: true }), live],
-  ] },
-  { title: 'Phone', boards: [
-    ['Movil-leccion.dc.html', 'Phone · Lesson page', M.movilLeccion(), { w: 390, h: 844, fixed: true }],
-    ['Movil-infantil.dc.html', 'Phone · Kids lesson', M.movilInfantil(), { w: 390, h: 844, fixed: true }],
-  ] },
-  { title: 'The system behind the screens', boards: [
-    ['Sistema-clasico.dc.html', 'System · Classic world', F.sistemaClasico(), { w: 1440, h: 1340, fixed: true }],
-    ['Sistema-infantil.dc.html', 'System · Kids world', F.sistemaInfantil(), { w: 1440, h: 1320, fixed: true }],
-  ] },
-]
+const sheet = (w, h) => ({ w, h, fixed: true })
+
+const rows = []
+if (want('classic')) {
+  const C = await import('./src/screens-classic.mjs')
+  const set = (dark, f, t) => [
+    [f[0], `${t}Lesson · Cover`, C.leccionPortada({ dark })],
+    [f[1], `${t}Lesson · Interactive page`, C.leccionPagina({ dark })],
+    [f[2], `${t}Lesson · Manual page with staff`, C.leccionManual({ dark })],
+    [f[3], `${t}Exercise · Tracing routine`, C.ejercicioRutina({ dark })],
+    [f[4], `${t}Quiz · Question`, C.quizPregunta({ dark }), live],
+    [f[5], `${t}Quiz · Results`, C.quizResultados({ dark })],
+    [f[6], `${t}Exercise · Video with transport`, C.videoWatch({ dark })],
+  ]
+  rows.push({ key: 'classic-night', title: 'Classic world · night, the app default', boards: set(true, ['Main', 'Leccion-pagina', 'Leccion-manual', 'Ejercicio-rutina', 'Quiz-pregunta', 'Quiz-resultados', 'Video-ejercicio'], '') })
+  rows.push({ key: 'classic-day', title: 'Classic world · day', boards: set(false, ['Dia-portada', 'Dia-pagina', 'Dia-manual', 'Dia-rutina', 'Dia-quiz', 'Dia-resultados', 'Dia-video'], 'Day · ') })
+}
+if (want('kids')) {
+  const K = await import('./src/screens-kids.mjs')
+  const set = (dark, p, t) => [
+    [`${p}bienvenida`, `${t}Course welcome`, K.bienvenida({ dark })],
+    [`${p}portada`, `${t}Lesson opening`, K.portada({ dark })],
+    [`${p}notas`, `${t}Lesson · Meet the notes`, K.notas({ dark })],
+    [`${p}rutina`, `${t}Exercise · Tracing routine`, K.rutina({ dark })],
+    [`${p}quiz`, `${t}Quiz · The butterfly challenge`, K.quiz({ dark }), live],
+    [`${p}evaluacion`, `${t}Quiz · Final evaluation`, K.evaluacion({ dark })],
+  ]
+  rows.push({ key: 'kids-day', title: 'Kids world · ages 6 to 9, day', boards: set(false, 'Infantil-', 'Kids · ') })
+  rows.push({ key: 'kids-night', title: 'Kids world · night', boards: set(true, 'Infantil-noche-', 'Kids night · ') })
+}
+if (want('menu') || want('phone') || want('system')) {
+  const F = await import('./src/foundations.mjs')
+  const M = await import('./src/mobile.mjs')
+  // One title per row of several artboards: the class-menu sheet sits with the system sheets.
+  if (want('menu') || want('system')) rows.push({ key: 'system', title: 'The class menu and the system behind the screens', boards: [
+    ['Menu-clases', 'Class menu · every state', F.menuClases(), sheet(1640, 1200)],
+    ['Sistema-clasico', 'System · Classic world', F.sistemaClasico(), sheet(1440, 1440)],
+    ['Sistema-infantil', 'System · Kids world', F.sistemaInfantil(), sheet(1440, 1440)],
+  ] })
+  if (want('phone')) rows.push({ key: 'phone', title: 'Phone', boards: [
+    ['Movil-leccion', 'Phone · Lesson page', M.movilLeccion(), sheet(390, 844)],
+    ['Movil-menu', 'Phone · Class menu', M.movilMenu(), sheet(390, 844)],
+    ['Movil-infantil', 'Phone · Kids lesson', M.movilInfantil(), sheet(390, 844)],
+  ] })
+}
 
 const canvas = { v: 3, createdOnFiles: { v: 1, at: '2026-12-10T12:00:00Z' }, title: 'LMM course design refresh', launch: { view: 'canvas' }, pages: [], boards: {}, order: [], notes: {}, designSystems: [] }
+let y = 0
 rows.forEach((row, r) => {
-  const y = r * ROW
-  let x = 0
-  canvas.notes['row' + r] = { x: 0, y: y - 260, text: row.title, kind: 'title1', maxW: 3 * W }
-  row.boards.forEach(([file, title, html, extra = {}]) => {
+  let x = 0, tall = 0
+  canvas.notes['row' + r] = { x: 0, y: y - TITLE, text: row.title, kind: 'title1', maxW: 3 * W }
+  row.boards.forEach(([name, title, html, extra = {}]) => {
+    const file = name + '.dc.html'
     const w = extra.w ?? W, h = extra.h ?? H
     fs.writeFileSync(path.join(out, file), html)
     canvas.boards[file] = { x, y, w, h, title, ...(extra.fixed ? {} : { expand: 'fill' }), ...(extra.is_interactive ? { is_interactive: true } : {}) }
     canvas.order.push(file)
     x += w + GAP
+    tall = Math.max(tall, h)
   })
+  y += tall + ROW_GAP
 })
 fs.writeFileSync(path.join(out, 'canvas.json'), JSON.stringify(canvas, null, 1))
-console.log('built', canvas.order.length, 'artboards')
+console.log('built', canvas.order.length, 'artboards:', rows.map((r) => r.key).join(', '))
