@@ -1,6 +1,6 @@
 // The course frame every class screen shares: rail, class menu, header, one raised stage
 // (activity tabs + activity + its own bar) and the persistent course navigation.
-import { ASSET, FONTS, TOKENS, BASE_CSS, icon, mark, ring, clefPath, S, esc, fluid, fitStyle } from './kit.mjs'
+import { ASSET, FONTS, TOKENS, BASE_CSS, icon, mark, ring, clefPath, S, esc, fluid, fitCss } from './kit.mjs'
 import { MODULES, M1, NOTE_COLORS } from './data.mjs'
 import { MUNDOS, corcheita, estrella } from './kidsart.mjs'
 
@@ -30,6 +30,13 @@ const FRAME_CSS = `
 /** Wrap a screen into a complete Design Component file. */
 export function page({ title, world = 'classic', dark = false, body, w = 1440, h = 900, extraCss = '', props = {}, logic = '', fixed = false }) {
   const kids = world === 'kids'
+  // A fitted stage (see stageCard) leaves its design size on the element; its rule goes in the page CSS.
+  const fitMark = body.match(/ data-fit="([^"]*)"/)
+  if (fitMark) {
+    const [fw, fh, fmin, fmax] = fitMark[1].split(',')
+    extraCss += fitCss({ w: +fw, h: +fh, ...(fmin ? { min: +fmin } : {}), ...(fmax ? { max: +fmax } : {}) })
+    body = body.replace(fitMark[0], '')
+  }
   const dataProps = JSON.stringify({
     noche: { editor: 'boolean', default: dark, section: 'Tema' },
     ...props,
@@ -302,7 +309,7 @@ export function courseNav({ prev, current, next, prevHref = '#', nextHref = '#',
 export function stageCard({ tabList, activeTab, kids = false, body, bar = '', x = '', fit = null }) {
   return `<main class="lmm-stage" style="${x}">
 ${tabList ? tabs(tabList, activeTab, { kids }) : '<div></div>'}
-${fit ? `<div class="lmm-fit" style="${fitStyle(fit)}">${fluid(body)}</div>` : body}
+${fit ? `<div class="lmm-fit" data-fit="${[fit.w, fit.h, fit.min ?? '', fit.max ?? ''].join(',')}">${fluid(body)}</div>` : body}
 ${bar || '<div></div>'}
 </main>`
 }

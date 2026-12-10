@@ -150,10 +150,10 @@ export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
 // A fitted stage defines --u, one "design pixel", from its own size. fluid() rewrites fixed px
 // sizes into multiples of --u, so a scene scales like a canvas on short or small screens
 // instead of clipping. Art inside an <svg> already scales with its viewBox and is left alone.
-export const fluidCss = (css) => css.replace(/(-?\d*\.?\d+)px\b/g, (m, n) => (+n === 0 ? m : `calc(${n}*var(--u))`))
+export const fluidCss = (css) => css.replace(/(-?\d*\.?\d+)px\b/g, (m, n) => (+n === 0 ? m : `calc(${n}*var(--u,1px))`))
 function fluidSvgRoot(tag) {
   const w = tag.match(/\swidth="(\d*\.?\d+)"/), h = tag.match(/\sheight="(\d*\.?\d+)"/)
-  const size = (w ? `width:calc(${w[1]}*var(--u));` : '') + (h ? `height:calc(${h[1]}*var(--u));` : '')
+  const size = (w ? `width:calc(${w[1]}*var(--u,1px));` : '') + (h ? `height:calc(${h[1]}*var(--u,1px));` : '')
   if (/\sstyle="/.test(tag)) return tag.replace(/\sstyle="([^"]*)"/, (m, st) => ` style="${size}${fluidCss(st)}"`)
   return size ? tag.replace(/^<svg\b/, `<svg style="${size}"`) : tag
 }
@@ -169,5 +169,7 @@ export function fluid(html) {
   const rest = html.slice(i)
   return out + (depth === 0 ? fluidCss(rest) : rest)
 }
-/** The style of a fitted stage body: a size container whose design size is w x h. */
-export const fitStyle = ({ w, h, min = 0.7, max = 1.5 }) => `container-type:size;--u:clamp(${min}px,min(calc(100cqh / ${h}),calc(100cqw / ${w})),${max}px);`
+/** The rule a fitted stage body needs: it becomes a size container whose design size is w x h and
+ *  defines --u from the room it gets. Where container units are missing the rule is skipped and
+ *  every var(--u,1px) falls back to one real pixel, so the scene simply keeps its design size. */
+export const fitCss = ({ w, h, min = 0.7, max = 1.5 }) => `@supports (width:1cqh){.lmm-fit{container-type:size;--u:clamp(${min}px,min(calc(100cqh / ${h}),calc(100cqw / ${w})),${max}px)}}`
