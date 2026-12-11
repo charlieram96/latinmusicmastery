@@ -70,20 +70,48 @@ ${legs}
 ${eye(42, 72, 3.8)}${eye(58, 72, 3.8)}${cheek(35, 81)}${cheek(65, 81)}${smile(50, 82, 13, 6)}`, 1.2)
 }
 
-/** Timbalito, the timbal who keeps the pulse in the instrument courses. */
-export function timbalito({ size = 120, label = 'Timbalito' } = {}) {
-  const B = '#FF9C8A', L = '#B94A36', W = '#C98F4A'
+/** Timbalito, the guide of the timbal courses: a pair of timbales as one body, a face on each
+ *  drum, thin arms with drumsticks, orange shoes and the cowbell between the drums.
+ *  pose: hola (waves a stick) | alegre (jumps, sticks up) | triste (white tears, sticks down) */
+export function timbalito({ size = 120, pose = 'hola', label = 'Timbalito' } = {}) {
+  const G = '#F5B94A', L = '#9A6420', HOOP = '#7D96A3', ARM = '#5A7384', WOOD = '#C98F4A'
+  const jump = pose === 'alegre', sad = pose === 'triste'
+  const arm = (d) => `<path d="${d}" stroke="${ARM}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>`
+  const stick = (x1, y1, x2, y2) => `<path d="M${x1} ${y1} L${x2} ${y2}" stroke="${WOOD}" stroke-width="3.8" stroke-linecap="round"></path><circle cx="${x2}" cy="${y2}" r="3.6" fill="${WOOD}"></circle><circle cx="${x1}" cy="${y1}" r="4" fill="${ARM}"></circle>`
+  const arms = {
+    hola: arm('M17 76 L7 68') + stick(7, 68, 15, 42) + arm('M107 76 Q115 72 116 60') + stick(116, 60, 104, 34),
+    alegre: arm('M17 73 L6 58') + stick(6, 58, 19, 31) + arm('M107 74 L117 58') + stick(117, 58, 102, 31),
+    triste: arm('M17 80 L9 93') + stick(9, 93, 15, 113) + arm('M107 80 L115 93') + stick(115, 93, 108, 113),
+  }[pose]
+  const shoe = (x, y) => `<ellipse cx="${x}" cy="${y}" rx="8.4" ry="4.8" fill="#F98A0C" stroke="#C2620A" stroke-width="2.4"></ellipse>`
+  const leg = (d) => `<path d="${d}" stroke="${ARM}" stroke-width="4" stroke-linecap="round"></path>`
+  const legs = jump
+    ? leg('M45 102 L37 112') + leg('M78 100 L87 111') + shoe(33, 115) + shoe(91, 114)
+    : leg('M46 102 L44 116') + leg('M77 100 L80 116') + shoe(41, 120) + shoe(83, 120)
+  const mouth = (x, y, w) => sad
+    ? `<path d="M${x - w / 2} ${y + 3} Q${x} ${y - 3} ${x + w / 2} ${y + 3}" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"></path>`
+    : `<path d="M${x - w / 2} ${y} Q${x} ${y + (jump ? 9 : 6)} ${x + w / 2} ${y}" fill="${jump ? '#fff' : 'none'}" stroke="${INK}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>`
+  const tear = (x, y) => `<path d="M${x} ${y} q-3.2 6 0 8.6 q3.2 -2.6 0 -8.600z" fill="#fff" stroke="#9DBBE8" stroke-width="1.3" stroke-linejoin="round"></path>`
+  const brows = sad ? `<path d="M29 72 L38 69 M47 69 L56 72" stroke="${L}" stroke-width="2.4" stroke-linecap="round"></path>` : ''
   return svg('0 0 120 130', size, label, `
-<ellipse cx="60" cy="126" rx="30" ry="3.2" fill="${INK}" opacity=".12"></ellipse>
-<path d="M44 104 L34 124 M76 104 L86 124 M60 106 V124" stroke="#8793A8" stroke-width="4.2" stroke-linecap="round"></path>
-<path d="M24 86 L8 72 M96 86 L112 72" stroke="${L}" stroke-width="4.2" stroke-linecap="round"></path>
-<path d="M8 72 L30 34 M112 72 L90 34" stroke="${W}" stroke-width="4" stroke-linecap="round"></path><circle cx="30" cy="33" r="4.4" fill="${W}"></circle><circle cx="90" cy="33" r="4.4" fill="${W}"></circle>
-<circle cx="8" cy="72" r="4.4" fill="${B}" stroke="${L}" stroke-width="2.6"></circle><circle cx="112" cy="72" r="4.4" fill="${B}" stroke="${L}" stroke-width="2.6"></circle>
-<path d="M24 56 L30 102 Q60 113 90 102 L96 56 Z" fill="${B}" stroke="${L}" stroke-width="3.2" stroke-linejoin="round"></path>
-<path d="M27.5 92 Q60 104 92.5 92" stroke="${L}" stroke-width="2.4" opacity=".45"></path>
-<ellipse cx="60" cy="56" rx="36" ry="11" fill="#FFF6E8" stroke="${L}" stroke-width="3.2"></ellipse>
-<path d="M36 64 v9 M84 64 v9 M60 67 v9" stroke="${L}" stroke-width="2.6" stroke-linecap="round" opacity=".55"></path>
-${eye(48, 82, 3.8)}${eye(72, 82, 3.8)}${cheek(40, 90)}${cheek(80, 90)}${smile(60, 90, 14, 6)}`, 130 / 120)
+<ellipse cx="62" cy="126" rx="${jump ? 24 : 36}" ry="3.2" fill="${INK}" opacity=".12"></ellipse>
+<g ${jump ? 'transform="translate(0 -7)"' : ''}>
+${legs}
+<path d="M66 60 V38" stroke="${HOOP}" stroke-width="3.6" stroke-linecap="round"></path>
+<g transform="rotate(-9 66 38)"><path d="M59 18 H73 L79 40 H53 Z" fill="#9DB4C4" stroke="#4B6577" stroke-width="2.8" stroke-linejoin="round"></path>
+<path d="M55 34.500 H77" stroke="#4B6577" stroke-width="2.2" stroke-linecap="round" opacity=".7"></path>
+<path d="M62.500 22.500 L61 30" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".6"></path></g>
+<path d="M65 63 L68 94 Q87 102 106 94 L109 63 Z" fill="${G}" stroke="${L}" stroke-width="3" stroke-linejoin="round"></path>
+<path d="M74 70 v7 M87 71.500 v7 M100 70 v7" stroke="${L}" stroke-width="2.2" stroke-linecap="round" opacity=".5"></path>
+<ellipse cx="87" cy="63" rx="22" ry="7" fill="#FFF5D7" stroke="${HOOP}" stroke-width="3"></ellipse>
+${arms}
+<path d="M15 60 L19 96 Q42 106 65 96 L69 60 Z" fill="${G}" stroke="${L}" stroke-width="3" stroke-linejoin="round"></path>
+<path d="M21.500 68 Q22.500 84 24.500 93" stroke="#FFE5A0" stroke-width="3.2" stroke-linecap="round" opacity=".75"></path>
+<path d="M27 68 v7 M42 70 v7 M57 68 v7" stroke="${L}" stroke-width="2.2" stroke-linecap="round" opacity=".5"></path>
+<ellipse cx="42" cy="60" rx="27" ry="8.500" fill="#FFF5D7" stroke="${HOOP}" stroke-width="3"></ellipse>
+${brows}${eye(34, 82, 3.6)}${eye(50, 82, 3.6)}${sad ? tear(34, 87) + tear(50, 87) : cheek(26, 89, 4) + cheek(58, 89, 4)}${mouth(42, 90, 13)}
+${eye(81, 82, 3.1)}${eye(93, 82, 3.1)}${mouth(87, 88.500, 10)}
+</g>`, 130 / 120)
 }
 
 /** The butterfly of "El reto de la mariposa": she marks the current challenge. */
@@ -198,3 +226,16 @@ export const MUNDOS = [
   { id: 'stage', draw: W('#FFE9EE', '#E08798', `<path d="M10 16 H54 V22 H10 Z" fill="#FFA3B0" ${st('#C9566A')}></path><path d="M12 22 Q22 30 14 50 H12 Z M52 22 Q42 30 50 50 H52 Z" fill="#FFA3B0" ${st('#C9566A')}></path><path d="M27 46 a3.4 3.4 0 1 1 0 -.1 M30 45 V30 L40 28 V42 M43 42 a3.4 3.4 0 1 1 0 -.1" ${st('#283852')}></path>`) },
   { id: 'ear', draw: W('#E0F6F3', '#57B5AB', `<circle cx="28" cy="28" r="13" fill="#fff" ${st('#2F8F86')}></circle><path d="M38 38 L50 50" ${st('#2F8F86')} stroke-width="5"></path><path d="M24 31 a3 3 0 1 1 0 -.1 M27 30 V21 L33 23" ${st('#283852')}></path>`) },
 ]
+
+/** Medallions for the five modules of Son Cubano Timbal, from the subjects of the app's module covers:
+ *  the learning screen, the timbales with a metronome, the houses and the palm, the arches, the stage. */
+const DRUM = (x, y, k = 1) => `<path d="M${x - 13 * k} ${y} L${x - 10.500 * k} ${y + 15 * k} Q${x} ${y + 19 * k} ${x + 10.500 * k} ${y + 15 * k} L${x + 13 * k} ${y} Z" fill="#F5B94A" ${st('#9A6420')}></path><ellipse cx="${x}" cy="${y}" rx="${13 * k}" ry="${4.2 * k}" fill="#FFF5D7" ${st('#9A6420')}></ellipse>`
+export const MEDALLAS_SON = [
+  W('#E3F4FF', '#7FB4D9', `<rect x="13" y="17" width="30" height="21" rx="3.500" fill="#fff" ${st('#4377B8')}></rect><path d="M25 22.500 L33.500 27.500 L25 32.500 Z" fill="#F98A0C" ${st('#C2620A')} stroke-width="2"></path><path d="M28 38 V45 M21 46 H35" ${st('#4377B8')}></path><path d="M50 47 V33 L44 25" ${st('#99662B')}></path><path d="M39 21 L48 23.500 L45.500 30 L36.500 27 Z" fill="#FFD95E" ${st('#E0A21A')}></path>`),
+  W('#FFF0D9', '#E0A860', `${DRUM(25, 30)}<path d="M42 49 L45.500 22 H52.500 L56 49 Z" fill="#C8B2EC" ${st('#7251B1')}></path><path d="M49 44 L53 28" ${st('#283852')}></path><circle cx="52" cy="32" r="2.600" fill="#283852"></circle>`),
+  W('#E4F6E0', '#7DB86A', `<path d="M12 49 V31 H32 V49 Z" fill="#FFCF8F" ${st('#C98432')}></path><path d="M9.500 31 L22 20 L34.500 31 Z" fill="#FFA3B0" ${st('#C9566A')}></path><path d="M19 49 V41 a3 3 0 0 1 6 0 V49" fill="#fff" ${st('#C98432')}></path><path d="M47 51 Q45 39 48 29" ${st('#99662B')} stroke-width="3.4"></path><path d="M48 29 Q39 23 34 28 M48 29 Q43 18 36 18 M48 29 Q53 18 59 20 M48 29 Q56 25 59 31" ${st('#5E9A3B')} stroke-width="3.2"></path>`),
+  W('#E9E4FB', '#9C86D6', `<path d="M10 50 V31 a9 9 0 0 1 18 0 V50 Z M30 50 V31 a9 9 0 0 1 18 0 V50 Z" fill="#C8B2EC" ${st('#7251B1')}></path><path d="M15 50 V33 a4 4 0 0 1 8 0 V50 Z M35 50 V33 a4 4 0 0 1 8 0 V50 Z" fill="#fff" ${st('#7251B1')} stroke-width="2"></path><path d="M51.500 22 a3 3 0 1 1 0 -.100 M54.500 21 V11 L59 13" ${st('#283852')}></path>`),
+  W('#FFE9EE', '#E08798', `<path d="M10 15 H54 V21 H10 Z" fill="#FFA3B0" ${st('#C9566A')}></path><path d="M12 21 Q21 29 14 51 H12 Z M52 21 Q43 29 50 51 H52 Z" fill="#FFA3B0" ${st('#C9566A')}></path>${DRUM(32, 34, 0.86)}<path d="M20 52 H44" ${st('#C9566A')}></path>`),
+]
+/** A generic drum medallion for an instrument module without a cover of its own. */
+export const medallaTambor = W('#FFF0D9', '#E0A860', `${DRUM(32, 29, 1.1)}<path d="M19 13 L28 25 M45 13 L36 25" ${st('#99662B')}></path>`)

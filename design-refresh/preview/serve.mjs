@@ -13,7 +13,7 @@ export function start(port = 0) {
       let file
       if (u.pathname.startsWith('/_blob/')) file = path.join(root, blobs[u.pathname.slice(7)] || 'nope')
       else if (u.pathname.endsWith('/support.js')) file = path.join(root, 'preview/support.js')
-      else file = path.join(root, 'out/project', decodeURIComponent(u.pathname))
+      else file = path.join(root, process.env.LMM_OUT || 'out', 'project', decodeURIComponent(u.pathname))
       fs.readFile(file, (err, buf) => {
         if (err) { res.writeHead(404); res.end('not found'); return }
         res.writeHead(200, { 'content-type': types[path.extname(file)] || 'application/octet-stream', 'cache-control': 'no-store' })

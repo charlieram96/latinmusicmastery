@@ -8,7 +8,8 @@ import path from 'node:path'
 const only = process.argv.slice(2)
 const want = (key) => !only.length || only.some((k) => key.startsWith(k))
 
-const out = path.join(import.meta.dirname, 'out/project')
+// LMM_OUT=out-x builds into another folder (and preview/serve.mjs reads it), so two people can build at once.
+const out = path.join(import.meta.dirname, process.env.LMM_OUT || 'out', 'project')
 fs.rmSync(out, { recursive: true, force: true })
 fs.mkdirSync(out, { recursive: true })
 
@@ -43,6 +44,12 @@ if (want('kids')) {
   ]
   rows.push({ key: 'kids-day', title: 'Kids world · ages 6 to 9, day', boards: set(false, 'Infantil-', 'Kids · ') })
   rows.push({ key: 'kids-night', title: 'Kids world · night', boards: set(true, 'Infantil-noche-', 'Kids night · ') })
+}
+// The instrument courses of the database: each module lists its own rows, so a row and its
+// screens live in one file. rows({ live, sheet }) returns [{ key, title, boards }].
+for (const [key, file] of [['son', 'screens-son.mjs'], ['son-b', 'screens-son-b.mjs'], ['cursos', 'screens-cursos.mjs'], ['aula', 'screens-aula.mjs']]) {
+  if (!want(key) || !fs.existsSync(path.join(import.meta.dirname, 'src', file))) continue
+  rows.push(...(await import('./src/' + file)).rows({ live, sheet }))
 }
 if (want('menu') || want('phone') || want('system')) {
   const F = await import('./src/foundations.mjs')

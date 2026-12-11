@@ -1,5 +1,6 @@
 // Shared tokens, icons and small markup helpers for every artboard.
 import { createRequire } from 'node:module'
+import fs from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 
@@ -67,8 +68,8 @@ body{margin:0}
 .lmm .press:active{transform:translateY(2px)}
 .lmm .link:hover{color:var(--primary-text)}
 .lmm input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:20px;margin:0;background:transparent;cursor:pointer}
-.lmm input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:linear-gradient(to right,var(--primary) 0 33.3%,var(--line) 33.3% 100%)}
-.lmm input[type=range]::-moz-range-track{height:6px;border-radius:99px;background:linear-gradient(to right,var(--primary) 0 33.3%,var(--line) 33.3% 100%)}
+.lmm input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:linear-gradient(to right,var(--primary) 0 var(--p,33.3%),var(--line) var(--p,33.3%) 100%)}
+.lmm input[type=range]::-moz-range-track{height:6px;border-radius:99px;background:linear-gradient(to right,var(--primary) 0 var(--p,33.3%),var(--line) var(--p,33.3%) 100%)}
 .lmm input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-5px;border-radius:50%;border:0;background:var(--primary);box-shadow:0 0 0 4px var(--surface),0 0 18px 2px var(--glow)}
 .lmm input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;border:0;background:var(--primary);box-shadow:0 0 0 4px var(--surface)}
 .lmm{--day:block;--night:none}
@@ -98,14 +99,22 @@ const CUSTOM = {
   ],
 }
 
-const NAMES = ['book-open', 'list-checks', 'pen-line', 'pencil', 'chevrons-left', 'chevrons-right', 'chevron-right', 'chevron-left', 'chevron-down', 'chevron-up', 'play', 'pause', 'rotate-ccw', 'headphones', 'sliders-horizontal', 'settings-2', 'sun', 'moon', 'languages', 'maximize', 'rainbow', 'star', 'check', 'lock', 'volume-2', 'audio-lines', 'repeat', 'x', 'arrow-right', 'arrow-left', 'panel-bottom-close', 'house', 'music', 'music-2', 'ear', 'eraser', 'undo-2', 'trophy', 'target', 'video', 'eye', 'captions', 'gauge', 'list', 'sparkles', 'drum', 'graduation-cap', 'award', 'lightbulb', 'mouse-pointer-click', 'paintbrush', 'info', 'trending-up', 'library', 'crown', 'users', 'audio-waveform', 'shield', 'settings', 'skip-back', 'circle-check', 'circle-x', 'search', 'puzzle', 'keyboard', 'map', 'layers', 'file-text', 'clock', 'hand', 'pointer', 'flag', 'corner-down-right', 'menu', 'ellipsis', 'grid-2x2', 'route', 'user-round', 'book-marked', 'tree-deciduous', 'volume-x', 'sprout', 'plus', 'door-open', 'sparkle', 'party-popper', 'heart', 'circle-help', 'medal', 'leaf', 'rotate-cw', 'panel-left-close', 'panel-left-open', 'smartphone', 'monitor', 'palette', 'type', 'component', 'shapes', 'circle-play', 'arrow-up', 'flower-2', 'bird', 'message-circle', 'circle-alert', 'badge-check', 'music-3']
+const NAMES = ['book-open', 'list-checks', 'pen-line', 'pencil', 'chevrons-left', 'chevrons-right', 'chevron-right', 'chevron-left', 'chevron-down', 'chevron-up', 'play', 'pause', 'rotate-ccw', 'headphones', 'sliders-horizontal', 'settings-2', 'sun', 'moon', 'languages', 'maximize', 'rainbow', 'star', 'check', 'lock', 'volume-2', 'audio-lines', 'repeat', 'x', 'arrow-right', 'arrow-left', 'panel-bottom-close', 'house', 'music', 'music-2', 'ear', 'eraser', 'undo-2', 'trophy', 'target', 'video', 'eye', 'captions', 'gauge', 'list', 'sparkles', 'drum', 'graduation-cap', 'award', 'lightbulb', 'mouse-pointer-click', 'paintbrush', 'info', 'trending-up', 'library', 'crown', 'users', 'audio-waveform', 'shield', 'settings', 'skip-back', 'circle-check', 'circle-x', 'search', 'puzzle', 'keyboard', 'map', 'layers', 'file-text', 'clock', 'hand', 'pointer', 'flag', 'corner-down-right', 'menu', 'ellipsis', 'grid-2x2', 'route', 'user-round', 'book-marked', 'tree-deciduous', 'volume-x', 'sprout', 'plus', 'door-open', 'sparkle', 'party-popper', 'heart', 'circle-help', 'medal', 'leaf', 'rotate-cw', 'panel-left-close', 'panel-left-open', 'smartphone', 'monitor', 'palette', 'type', 'component', 'shapes', 'circle-play', 'arrow-up', 'flower-2', 'bird', 'message-circle', 'circle-alert', 'badge-check', 'music-3', 'flame', 'message-square-text', 'download', 'columns-2', 'rows-2', 'picture-in-picture-2', 'arrow-left-right', 'zoom-in', 'zoom-out', 'bookmark', 'trash-2', 'send', 'smile-plus', 'thumbs-up', 'reply', 'bell', 'bell-off', 'minus', 'square', 'gamepad-2', 'mic', 'timer', 'camera', 'image', 'move', 'hand-metal', 'circle-dot', 'volume-1', 'scan-line', 'crosshair', 'calendar', 'chart-no-axes-column', 'external-link', 'grip-vertical', 'mouse-pointer-2', 'wand-sparkles', 'locate-fixed', 'keyboard-music', 'triangle-alert', 'loader', 'refresh-cw', 'history', 'list-music', 'presentation', 'log-out']
 const ICONS = { ...CUSTOM }
 for (const n of NAMES) ICONS[n] = await load(n)
 
+/** Any other lucide icon is read on first use (the icon files are tiny ES modules holding one array). */
+function loadSync(name) {
+  let src
+  try { src = fs.readFileSync(path.join(lucideDir, name + '.js'), 'utf8') } catch { return null }
+  const m = src.match(/const __iconNode = (\[[\s\S]*?\]);/)
+  return m ? (ICONS[name] = new Function('return ' + m[1])()) : null
+}
+
 /** Inline stroke icon. Decorative by default; pass label for a meaningful one. */
 export function icon(name, size = 20, opts = {}) {
-  const node = ICONS[name]
-  if (!node) throw new Error('icon not loaded: ' + name)
+  const node = ICONS[name] ?? loadSync(name)
+  if (!node) throw new Error('icon not found: ' + name)
   const { sw = 2, fill = 'none', style = '', label } = opts
   const kids = node.map(([tag, a]) => `<${tag} ${Object.entries(a).filter(([k]) => k !== 'key').map(([k, v]) => `${k}="${v}"`).join(' ')}></${tag}>`).join('')
   const a11y = label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'
