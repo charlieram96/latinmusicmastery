@@ -1,6 +1,25 @@
 import type {QuizQuestion} from '@/types/modules'
-export type CourseQuestion={question_es:string;question_en:string;explanation_es:string;explanation_en:string;choices:{es:string;en:string}[];correct:number;metronome?:{bpm:number};audio_url?:string;image_url?:string;sourcePage?:number|null;evidence?:string}
+type Localized={es:string;en:string}
+export type CourseQuestion={pairs?:{left:Localized;right:Localized}[];sequence?:Localized[];traceSymbol?:string;question_es:string;question_en:string;explanation_es:string;explanation_en:string;choices:{es:string;en:string}[];correct:number;writing?:{meter:string;pitch:string;dur:number;mark?:'staccato'|'tenuto'|'accent';label_es:string;label_en:string};metronome?:{bpm:number;beatsPerBar?:number;beatTimes?:number[]};audio_url?:string;image_url?:string;sourcePage?:number|null;evidence?:string}
+function options(q:CourseQuestion,language:'es'|'en'){
+ if(q.pairs)return {pairs:q.pairs.map((pair,i)=>({id:String(i),left:pair.left[language],right:pair.right[language]}))}
+ if(q.sequence)return {items:q.sequence.map((step,i)=>({id:String(i),text:step[language],correctPosition:i}))}
+ return {
+  ...(q.traceSymbol?{presentation:'symbol-trace',symbol:q.traceSymbol}:{}),
+  ...(q.writing?{presentation:'staff-note-drawing',meter:q.writing.meter,withArticulation:!!q.writing.mark,answerLabel:language==='es'?q.writing.label_es:q.writing.label_en}:{}),
+  ...(q.metronome?{metronome:q.metronome}:{}),
+  choices:q.choices.map((c,j)=>({id:String(j),text:c[language]}))
+ }
+}
 export function courseQuestions(book:{id:string;questions?:CourseQuestion[]},locale:string):QuizQuestion[]{
  const es=locale==='es'
- return (book.questions??[]).map((q,i)=>({id:`${book.id}-quiz-q${i+1}`,class_item_id:book.id+'-quiz',order_index:i,question:es?q.question_es:q.question_en,question_es:q.question_es,question_type:q.audio_url?'audio_choice':'multiple_choice',options:{...(q.metronome?{metronome:q.metronome}:{}),choices:q.choices.map((c,j)=>({id:String(j),text:es?c.es:c.en}))},options_es:{...(q.metronome?{metronome:q.metronome}:{}),choices:q.choices.map((c,j)=>({id:String(j),text:c.es}))},correct_answer:String(q.correct),explanation:es?q.explanation_es:q.explanation_en,explanation_es:q.explanation_es,audio_url:q.audio_url??null,image_url:q.image_url??null,created_at:null,updated_at:null}))
+ return (book.questions??[]).map((q,i)=>({
+  id:`${book.id}-quiz-q${i+1}`,class_item_id:book.id+'-quiz',order_index:i,
+  question:es?q.question_es:q.question_en,question_es:q.question_es,
+  question_type:q.pairs?'matching_pairs':q.sequence?'ordering_sequence':q.traceSymbol||q.writing?'text_answer':q.audio_url?'audio_choice':'multiple_choice',
+  options:options(q,es?'es':'en'),options_es:options(q,'es'),
+  correct_answer:q.pairs||q.sequence?null:q.traceSymbol?`traced:${q.traceSymbol}`:q.writing?JSON.stringify({pitch:q.writing.pitch,dur:q.writing.dur,...(q.writing.mark?{mark:q.writing.mark}:{})}):String(q.correct),
+  explanation:es?q.explanation_es:q.explanation_en,explanation_es:q.explanation_es,
+  audio_url:q.audio_url??null,image_url:q.image_url??null,created_at:null,updated_at:null
+ }))
 }

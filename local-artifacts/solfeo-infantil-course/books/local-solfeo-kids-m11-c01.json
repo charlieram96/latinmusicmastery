@@ -89,7 +89,7 @@
   "sourcePages": [
     220
   ],
-  "nextHref": "/dashboard/course/solfeo-infantil-aplicado?class=local-solfeo-kids-m11-c02",
+  "nextHref": "/dashboard/course/solfeo-aplicado?class=local-solfeo-kids-m11-c02",
   "sourceHash": "0a2a4a49e01b6e95eeff729dd46830905e52c665380696eacb59c54636380199",
   "questions": [
     {
@@ -138,5 +138,7 @@
       "sourcePage": 220,
       "evidence": "El primer paso es reconocer clave, armadura, compás y recorrido."
     }
-  ]
+  ],
+  "displayModule": 10,
+  "displayNumber": 1
 }

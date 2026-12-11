@@ -4,7 +4,7 @@ R=Path.cwd();helpers=R/'scripts/solfeo/build-key-signature-diagrams.py'
 exec(compile(helpers.read_text().split('blocks={}')[0],str(helpers),'exec'))
 folder=R/'public/local-course-assets/solfeo/armaduras-32';folder.mkdir(parents=True,exist_ok=True)
 for name,n,p in [('g',1,'G4'),('bb',-2,'Bb4'),('cs',7,'C#5'),('cb',-7,'Cb5')]:
- start(name,'','',150);staff();keys(n,75,12);meter(75+abs(n)*12+10);note(p,330,1,False);final();end()
+ start(name,'','',150);staff();keys(n,75,12);meter(75+abs(n)*12+10);final();end()
  svg=new[name]['svg'].replace('#252723','#f4f1eb').replace('#686d67','#a5a5ad')
  (folder/(name+'.svg')).write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 595.28 150"><rect width="595.28" height="150" rx="10" fill="#171719"/>{svg}</svg>')
 for name,selected in [('piano-g',4),('piano-a',5)]:

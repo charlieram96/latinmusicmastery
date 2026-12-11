@@ -8,7 +8,7 @@ vi.mock('next/link',()=>({default:({children,...props}:any)=><a {...props}>{chil
 vi.mock('@/components/language-provider',()=>({useTranslation:()=>({locale:'es'})}))
 vi.mock('@/components/learning-mode/store',()=>({useLearningMode:()=> 'classic'}))
 vi.mock('@/components/learning-mode/art',()=>({LessonArt:()=>null,worldName:(s:string)=>s}))
-vi.mock('../course-sequence-navigation',()=>({CourseNavigationDock:React.createContext(null),CourseSequenceContext:React.createContext({})}))
+vi.mock('../course-sequence-navigation',()=>({CourseSequenceHeaderProvider:({children}:any)=><>{children}</>,CourseNavigationDock:React.createContext(null),CourseSequenceContext:React.createContext({})}))
 vi.mock('@/components/class-viewer/lesson-viewer/lesson-sidebar',()=>({LessonSidebar:()=> <aside><a href="/?class=one">Clase actual</a></aside>}))
 vi.mock('@/components/ui/sheet',()=>({Sheet:({children}:any)=><>{children}</>,SheetContent:({children}:any)=><>{children}</>,SheetTitle:({children}:any)=><>{children}</>,SheetTrigger:({children}:any)=><>{children}</>}))
 import {CoursePreviewShell} from '../course-preview-shell'

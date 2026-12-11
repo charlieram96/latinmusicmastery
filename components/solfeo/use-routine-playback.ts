@@ -1,5 +1,6 @@
 'use client'
 
+import {connectExampleClick,useExampleClick} from '@/lib/solfeo/example-click'
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
 import {configureMetronomeClick, METRONOME_CLICK} from '@/lib/audio/metronome-click'
 import {BOOK_SOUND_STOP} from '@/lib/solfeo/book-playback'
@@ -10,7 +11,8 @@ export function useRoutinePlayback(routine: number) {
  const timeline = useMemo(() => pulseRoutine(routine), [routine])
  const [playing, setPlaying] = useState(false), [position, setPosition] = useState(0)
  const [rate, setRate] = useState(1), [revision, setRevision] = useState(0)
- const [volume, setVolume] = useState(.8), [click, setClick] = useState(true)
+ const [volume, setVolume] = useState(.8)
+ const [click,setClick]=useExampleClick()
  const [loopA, setLoopA] = useState<number|null>(null), [loopB, setLoopB] = useState<number|null>(null)
  const [loopEnabled, setLoopEnabled] = useState(false), [error, setError] = useState(false)
  const cursor = useRef(0), master = useRef<GainNode|null>(null)
@@ -38,11 +40,14 @@ export function useRoutinePlayback(routine: number) {
    const start = ctx.currentTime + .04
    const schedule = (from: number, atStart: number) => {
    for(const event of timeline.events) {
-    if(event.time < from - 1e-7 || event.time >= upper - 1e-7 || (event.kind === 'click' && !click)) continue
+    if(event.time < from - 1e-7 || event.time >= upper - 1e-7) continue
     const at = atStart + (event.time - from) / rate
     if(at < ctx.currentTime) continue
     const osc = ctx.createOscillator(), envelope = ctx.createGain()
-    osc.connect(envelope); envelope.connect(gain)
+    osc.connect(envelope)
+    const preparation=timeline.stages.some(s=>event.time>=s.time&&event.time<s.time+s.duration&&s.label[0].startsWith('Preparación'))
+    const disconnect=event.kind==='click'&&!preparation?connectExampleClick(ctx,envelope,gain):()=>{}
+    if(event.kind!=='click'||preparation)envelope.connect(gain)
     if(event.kind === 'click') configureMetronomeClick(osc, envelope, at, event.accent, .09)
     else {
      osc.type = 'triangle'; osc.frequency.setValueAtTime(220, at)
@@ -50,7 +55,7 @@ export function useRoutinePlayback(routine: number) {
      envelope.gain.setValueAtTime(.24, at); envelope.gain.exponentialRampToValueAtTime(.001, at + .075)
     }
     osc.start(at); osc.stop(at + (event.kind === 'click' ? METRONOME_CLICK.duration : .08))
-    osc.onended = () => { osc.disconnect(); envelope.disconnect() }
+    osc.onended = () => { osc.disconnect(); envelope.disconnect(); disconnect() }
    }
    }
    schedule(offset, start)
@@ -76,7 +81,7 @@ export function useRoutinePlayback(routine: number) {
   return () => {cancelled = true; cancelAnimationFrame(frame); master.current = null; void ctx.close()}
  // Volume updates the master gain without rebuilding the schedule.
  // eslint-disable-next-line react-hooks/exhaustive-deps
- }, [playing, revision, rate, timeline, click, loopA, loopB, loopEnabled])
+ }, [playing, revision, rate, timeline, loopA, loopB, loopEnabled])
  const toggle = () => {
   if(playing) {setPlaying(false); return}
   window.dispatchEvent(new Event(BOOK_SOUND_STOP)); setError(false)

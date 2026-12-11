@@ -1,0 +1,18 @@
+[
+  {
+    "es": "En compases de cuatro tiempos, puede tratarse cada pareja de tiempos como una unidad de agrupación. Por eso <b>agrupar cuatro corcheas no es un error ni cambia sus duraciones</b>. <small>Referencia: University of Vermont: Beaming Practice.</small>",
+    "en": "In four-beat meters, each pair of beats may be treated as a grouping unit. Therefore, <b>grouping four eighth notes is not an error and does not change their durations</b>. <small>Reference: University of Vermont: Beaming Practice.</small>"
+  },
+  {
+    "es": "<b>¿Cómo decides entre las dos?</b><br/>Para enseñar o facilitar la identificación de cada pulso, <b>de dos en dos</b> resulta especialmente claro. Para una sucesión regular de corcheas, <b>de cuatro en cuatro</b> también es una convención admitida. La regla general es que la agrupación facilite reconocer la estructura métrica. <small>Referencia: The Open University: Grouping and beaming notes.</small>",
+    "en": "<b>How do you choose between the two?</b><br/>To teach or make each beat easier to identify, <b>grouping in pairs</b> is especially clear. For a regular sequence of eighth notes, <b>grouping in fours</b> is also an accepted convention. The general principle is that grouping should make the metric structure easier to recognize. <small>Reference: The Open University: Grouping and beaming notes.</small>"
+  },
+  {
+    "es": "<b>¿Y por qué no unir las ocho con una sola barra?</b><br/>Porque, en la escritura convencional de este caso en <b>4/4</b>, se conserva la separación central entre los tiempos <b>2 y 3</b>. Una barra continua sobre las ocho corcheas ocultaría esa división. Kent State especifica que pueden unirse las cuatro corcheas de los tiempos <b>1–2</b> o <b>3–4</b>, pero no las cuatro que abarcan <b>2–3</b>. <small>Referencia: Kent State: Beaming Rules.</small>",
+    "en": "<b>And why not join all eight with a single beam?</b><br/>Because conventional notation for this case in <b>4/4</b> preserves the central division between beats <b>2 and 3</b>. A continuous beam across all eight eighth notes would hide that division. Kent State specifies that four eighth notes on beats <b>1–2</b> or <b>3–4</b> may be beamed together, but not four spanning beats <b>2–3</b>. <small>Reference: Kent State: Beaming Rules.</small>"
+  },
+  {
+    "es": "<b>El mismo principio de claridad se aplica a otros compases, incluidos los ternarios y los irregulares.</b> Al agrupar las notas, se procura que se reconozcan los tiempos principales y la organización de los acentos del compás. La agrupación se adapta a su estructura métrica: no se trasladan automáticamente los grupos de 4/4 a todos los demás compases.",
+    "en": "<b>The same principle of clarity applies to other meters, including triple and irregular meters.</b> Notes are grouped to make the main beats and the organization of metric accents recognizable. Grouping follows the structure of each meter: 4/4 groupings are not automatically transferred to every other meter."
+  }
+]

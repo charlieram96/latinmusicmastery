@@ -30,8 +30,11 @@
   display: block;
   width: 100%;
   max-width: 600px;
-  max-height: 150px;
   margin-inline: auto;
+}
+/* Keep compact illustrations separate from scores, whose height follows their staff spacing. */
+.content svg[role='img']:not([data-standard-staff]):not([data-jump-staff] svg):not([data-notation-score] svg):not(:has([data-rhythm-glyph])) {
+  max-height: 150px;
 }
 .content button[aria-label^='Escuchar'],
 .content button[aria-label^='Play'] { padding: 8px; }

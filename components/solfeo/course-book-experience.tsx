@@ -10,8 +10,9 @@ import type {QuizQuestion} from '@/types/modules'
 import {localizeRow} from '@/lib/i18n/localize'
 import {useEffect,useState} from 'react'
 import {FirstSolfeoDocumentLesson,type CourseBookLesson} from './first-document-lesson'
+import {SOLFEO_AUTHOR_ROUTE} from '@/lib/solfeo/hybrid'
 import type {LessonHeaderContext} from './lesson-header'
-export function CourseBookExperience({nextHref,classId,exercise=false,quiz=false,headerContext}:{nextHref?:string;classId:string;exercise?:boolean;quiz?:boolean;headerContext?:LessonHeaderContext}){
+export function CourseBookExperience({nextHref,classId,exercise=false,quiz=false,headerContext,editor=false}:{editor?:boolean;nextHref?:string;classId:string;exercise?:boolean;quiz?:boolean;headerContext?:LessonHeaderContext}){
  const {es,locale}=useBookTranslation()
  const [loadedBook,setBook]=useState<(CourseBookLesson&{activities?:PracticeActivity[];authoredQuestions?:QuizQuestion[]})|null>(null),[error,setError]=useState(false)
  useEffect(()=>{
@@ -22,7 +23,12 @@ export function CourseBookExperience({nextHref,classId,exercise=false,quiz=false
   window.addEventListener('focus',load)
   return()=>{controller.abort();window.removeEventListener('focus',load)}
  },[classId])
- const book=loadedBook&&nextHref?{...loadedBook,nextHref}:loadedBook
+ const authorHref=(href:string)=>editor&&href.startsWith('/solfeo-preview?')?href.replace('/solfeo-preview',SOLFEO_AUTHOR_ROUTE):href
+ const book=loadedBook&&{
+  ...loadedBook,
+  nextHref:nextHref??authorHref(loadedBook.nextHref),
+  previousLesson:loadedBook.previousLesson&&{...loadedBook.previousLesson,href:authorHref(loadedBook.previousLesson.href)},
+ }
  if(error)return <p role="alert" className="p-8">{es?"No se pudo cargar el contenido del manual. Recarga esta página.":"The manual could not load. Reload this page."}</p>
  if(!book)return <p role="status" className="p-8">{es?"Cargando las páginas del manual…":"Loading the manual pages…"}</p>
  if(book.exam&&book.module!==2)return <CourseBookExam book={book} headerContext={headerContext}/>

@@ -1,14 +1,14 @@
 import {lessonNote} from './notes'
 export type IntervalExample={id:string;es:string;en:string;upper:string;lower?:string;semitones:number;number:number}
 export const INTERVAL_FAMILIES:Record<string,IntervalExample[]>={
- firsts:[{id:'A1',es:'Primera aumentada',en:'Augmented prime',upper:'C#4',semitones:1,number:1}],
+ firsts:[{id:'P1',es:'Unísono · misma altura',en:'Unison · same pitch',upper:'C4',semitones:0,number:1},{id:'A1',es:'Primera aumentada',en:'Augmented prime',upper:'C#4',semitones:1,number:1}],
  seconds:[{id:'m2',es:'Segunda menor',en:'Minor second',upper:'Db4',semitones:1,number:2},{id:'M2',es:'Segunda mayor',en:'Major second',upper:'D4',semitones:2,number:2}],
  thirds:[{id:'m3',es:'Tercera menor',en:'Minor third',upper:'Eb4',semitones:3,number:3},{id:'M3',es:'Tercera mayor',en:'Major third',upper:'E4',semitones:4,number:3}],
  fourths:[{id:'P4',es:'Cuarta justa',en:'Perfect fourth',upper:'F4',semitones:5,number:4},{id:'d4',es:'Cuarta disminuida',en:'Diminished fourth',upper:'Fb4',semitones:4,number:4},{id:'A4',es:'Cuarta aumentada (tritono)',en:'Augmented fourth (tritone)',lower:'F4',upper:'B4',semitones:6,number:4}],
  fifths:[{id:'P5',es:'Quinta justa',en:'Perfect fifth',upper:'G4',semitones:7,number:5},{id:'d5',es:'Quinta disminuida',en:'Diminished fifth',upper:'Gb4',semitones:6,number:5},{id:'A5',es:'Quinta aumentada',en:'Augmented fifth',upper:'G#4',semitones:8,number:5}],
  sixths:[{id:'m6',es:'Sexta menor',en:'Minor sixth',upper:'Ab4',semitones:8,number:6},{id:'M6',es:'Sexta mayor',en:'Major sixth',upper:'A4',semitones:9,number:6}],
  sevenths:[{id:'m7',es:'Séptima menor',en:'Minor seventh',upper:'Bb4',semitones:10,number:7},{id:'M7',es:'Séptima mayor',en:'Major seventh',upper:'B4',semitones:11,number:7}],
- octaves:[{id:'P8',es:'Octava justa',en:'Perfect octave',upper:'C5',semitones:12,number:8},{id:'P1',es:'Unísono · misma altura',en:'Unison · same pitch',upper:'C4',semitones:0,number:1}],
+ octaves:[{id:'P8',es:'Octava justa',en:'Perfect octave',upper:'C5',semitones:12,number:8}],
 }
 export const CHROMATIC_KEYS=['C4','C#4','D4','D#4','E4','F4','F#4','G4','G#4','A4','Bb4','B4','C5']
 export const KEY_CENTERS=[50,100,150,200,250,350,400,450,500,550,600,650,750]

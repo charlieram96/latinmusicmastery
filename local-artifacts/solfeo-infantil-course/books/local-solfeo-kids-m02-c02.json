@@ -16,7 +16,7 @@
         },
         {
           "type": "p",
-          "text": "La <b>cifra de compás</b> se escribe con dos números superpuestos. El <b>numerador</b>, arriba, indica cuántas figuras del valor señalado completan un compás; el <b>denominador</b>, abajo, indica qué figura es. Para reconocerla, usamos la relación que ya estudiamos: <b>1 representa la redonda; 2, la blanca; y 4, la negra</b>. Por ejemplo, en <b>4/4</b>, el 4 de abajo representa la negra y el 4 de arriba indica que en un compás entran cuatro negras, o una combinación de notas y silencios de valor equivalente.",
+          "text": "La <b>cifra de compás</b> se escribe con dos números superpuestos. El <b>numerador</b>, arriba, indica cuántas figuras del valor señalado completan un compás; el <b>denominador</b>, abajo, indica qué figura es. Para reconocerla, usamos la relación que ya estudiamos: <b>1 representa la redonda; 2, la blanca; y 4, la negra</b>. Por ejemplo, en <b>4/4</b>, el 4 de abajo representa la negra y el 4 de arriba indica que en un compás entran cuatro negras, o una combinación de notas y silencios de valor equivalente. En otras palabras, el número de arriba indica cuántas figuras como la que representa el número de abajo caben en un compás. En los compases simples, esa figura es la unidad de tiempo.",
           "_sourcePage": "compas",
           "pdfPage": 25,
           "sourceBlock": 8

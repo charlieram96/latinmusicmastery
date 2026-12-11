@@ -1,5 +1,6 @@
 'use client'
 
+import {assessmentDurationLanguage} from '@/lib/solfeo/duration-language'
 import { useAchievementReturnState } from '@/hooks/use-achievement-return-state'
 import { KidsQuiz } from './quiz/kids-quiz'
 import { useLearningMode } from '@/components/learning-mode/store'
@@ -31,10 +32,10 @@ interface QuizRunnerProps {
 
 /** Shell: owns the engine and the finished flag, picks the layout mode, marks completion once. */
 export function QuizRunner({ classItemId, questions, kind = 'Quiz', settings, nextHref = null, title }: QuizRunnerProps) {
-  const { t } = useTranslation()
+  const { t, locale } = useTranslation()
   const learningMode = useLearningMode()
   const kindLabel = t(kind === 'Exercise' ? 'dashboard.pages.modules.exercise' : 'dashboard.pages.modules.quiz')
-  const ordered = useMemo(() => [...questions].sort((a, b) => a.order_index - b.order_index), [questions])
+  const ordered = useMemo(() => questions.map(q=>assessmentDurationLanguage(q,locale)).sort((a, b) => a.order_index - b.order_index), [questions,locale])
   const engine = useQuizEngine(ordered)
   const [finished, setFinished] = useAchievementReturnState(`quiz-finished:${classItemId}`, false)
   const completeQuestions = useLessonActivity('questions')

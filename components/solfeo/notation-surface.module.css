@@ -4,4 +4,17 @@
   color: var(--notation-ink);
   border-color: var(--notation-border);
 }
-.surface text { fill: currentColor; }
+.surface text:not([fill]) { fill: currentColor; }
+
+.annotation {
+  color: var(--notation-annotation);
+  fill: currentColor;
+}
+
+/* Staff diagrams use a common callout scale independent of the music font. */
+text.annotation,
+.annotation text {
+  fill: var(--notation-annotation);
+  font-size: 19px;
+  font-weight: 600;
+}

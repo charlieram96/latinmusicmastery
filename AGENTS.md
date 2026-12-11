@@ -129,7 +129,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ## Solfeo: reconocimiento auditivo con metrónomo
 - Todas las preguntas auditivas y de reconocimiento ofrecen clic de metrónomo activado por defecto, con opción de desactivarlo. Compartir el reproductor entre clásico, infantil y vistas previas. Usar el BPM y los tiempos de pulso propios del audio; respetar pausas, reproducción, búsqueda y fin del clip. En reconocimiento de alturas usar sonido digital, sin voces que revelen el nombre de la nota.
 
-- Todo audio de práctica o reconocimiento debe comenzar con cuenta previa audible y visible, antes del contenido musical, a su mismo tempo. Para nuevos reproductores usar cuatro tiempos; conservar las cuentas previas métricas existentes sin duplicarlas. Cancelar la preparación al detener, cambiar de actividad o desmontar el reproductor.
+- Todo audio de práctica o reconocimiento debe comenzar con cuenta previa audible y visible, antes del contenido musical, a su mismo tempo. Usar un compás de preparación con sus pulsos principales según la métrica del ejemplo, también en los quizzes. Evitar duplicar la cuenta previa grabada. Cancelar la preparación al detener, cambiar de actividad o desmontar el reproductor.
 
 ## Solfeo: sonido digital únicamente (2026-11-20)
 - Todas las notas de lecciones, ejercicios y reconocimientos usan sonido digital. Mantener «Voz humana» visible, desmarcada y deshabilitada como recordatorio, sin conectar grabaciones antiguas ni la voz de Katy. No reactivar voces hasta recibir nuevas grabaciones y autorización expresa del usuario. Esta regla no retira la narración de instrucciones.
@@ -137,6 +137,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Solfeo inicial (2.5): las rutinas melódicas alternan redondas, blancas, negras, corcheas y silencios, sin puntillos ni saltos mayores de tercera en esta etapa, y cierran en do. Reutilizar en quizzes el modelo de comparación entre partitura y audio digital con una sola discrepancia identificable por compás, metrónomo y cuatro tiempos de preparación; nunca revelar la discrepancia antes de responder.
 
 - En todas las lecciones paginadas de Solfeo, el indicador «Página X / Y» abre el menú compartido de salto directo con números y títulos. Mantener Anterior/Siguiente, portada/cierre y páginas introductorias en el mismo orden en clásico, infantil, alumno y autor; usar títulos traducidos y acceso por teclado/táctil.
+
+En todo Solfeo, iluminar en naranja la cabeza de cada nota que suena según el reloj del audio, también en repeticiones, acordes, lecturas y ejemplos auditivos con partitura. Conservar las cabezas huecas y limpiar el resaltado en silencios, preparación y parada.
 
 ## Solfeo: marcación visual sincronizada (2026-11-20)
 - En toda demostración que muestre trazos de marcación o indique la unidad de tiempo, resaltar el indicador de cada tiempo con su clic, incluso durante notas sostenidas y silencios. Compartir este comportamiento en lecciones, ejercicios y demostraciones de evaluación, clásico/infantil y alumno/autor; no revelar respuestas de evaluaciones antes de comprobarlas.
@@ -177,3 +179,42 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ## Modelos continuos de escalas (2026-11-25)
 - Presentar ascenso y descenso en dos pentagramas próximos de un solo ejemplo, con una redonda centrada por compás de 4/4. Conservar las alteraciones dentro de su compás y alinear los indicadores a las notas. Separar todos los corchetes y arcos entre sí.
 - Usar barra simple al final del ascenso y barra final solo al terminar el descenso; una única reproducción con cuenta previa recorre ambas direcciones. Después de ambos pentagramas, un solo piano desplegable de al menos dos octavas y el control de escucha al final. Mantener piano y pentagrama sincronizados.
+
+## Solfeo: barras de agrupación desde 5.1 (2026-11-27)
+- Desde Agrupación rítmica (5.1), usar barras de unión métricas para corcheas, semicorcheas, fusas y valores menores contiguos en lecciones, rutinas, quizzes y exámenes, autor/alumno y ambos mundos. Mantener corchetes individuales solo en notas aisladas o comparaciones explícitas de escrituras en la lección introductoria. No unir a través de silencios ni barras de compás; respetar tiempos simples, grupos ternarios de compases compuestos y agrupaciones irregulares escritas. Conservar grupos correctos ya autorizados (incluido 4 + 4 en 4/4).
+- Reutilizar `scripts/solfeo/metric_beaming.py` al crear o regenerar diagramas posteriores a 5.1. Las anacrusas se agrupan según su posición real al final del compás incompleto. Cambiar solo la escritura: conservar alturas, duración, ligaduras, audio y sincronización.
+
+## Duraciones en prácticas y evaluaciones
+- En ejercicios, quizzes y exámenes, expresar duraciones fraccionarias con palabras o figuras musicales: «un tiempo y medio», «un tiempo y medio más un cuarto de tiempo». No mostrar opciones decimales como 1,5 o 1,75 ni mezclas como 1½. Reutilizar `duration-language.ts` en alumno/autor y ambos mundos; conservar IDs, respuestas correctas, cifras de compás y tiempos internos del audio. Esta restricción no cambia las explicaciones de las lecciones.
+
+## Alcance de los quizzes de Solfeo
+- Cada quiz evalúa únicamente el contenido enseñado en su propia lección. Los exámenes de módulo integran solo contenidos de ese módulo. No incorporar automáticamente preguntas heredadas de alturas, tonos o semitonos en clases de ritmo. Respetar `replaceLegacyQuiz` al cargar bancos para alumno/autor y ambos mundos.
+- En las respuestas de duración, escribir también las cantidades enteras con palabras («dos») y cubrir el triple puntillo («un tiempo y medio más un cuarto de tiempo más un octavo de tiempo»). Conservar las cifras de compás y las relaciones de grupos especiales como notación musical.
+
+## Solfeo: tempo de lectura por figuras (2026-11-29)
+- En las lecturas de todas las lecciones, usar 75 BPM si solo hay redondas, blancas, negras y sus silencios. Si aparece una sola corchea o figura/silencio más breve, usar 60 BPM para el ejemplo continuo. Sincronizar notas, clic, preparación, prolongaciones y marcación. Reutilizar `lib/solfeo/reading-tempo.ts`; conservar el tempo explícito de las demostraciones cuyo contenido sea la agógica.
+
+
+## Separación visual de capas (regla general de edición)
+- En toda la plataforma, reservar espacio entre textos, símbolos musicales, imágenes y guías pedagógicas para impedir superposiciones accidentales. Calcular las guías desde los límites reales de los elementos, incluidos los descendentes de las letras y los signos, no solo desde la posición de las notas. Las líneas discontinuas y las flechas deben quedar separadas de los matices y sus etiquetas.
+- Aplicar estas correcciones en los componentes o generadores compartidos y comprobar alumno/autor, clásico/infantil y tamaños de pantalla. Conservar las conexiones intencionales de la notación (barras, ligaduras y reguladores); compactar sin sacrificar legibilidad ni recortar contenido.
+
+## Articulaciones de Solfeo: colocación y coherencia
+- En una voz, staccato y tenuto se sitúan normalmente del lado de la cabeza, opuesto a la plica; los puntos dentro del pentagrama ocupan espacios, no líneas. Si un punto aislado debe ir del lado de la plica, alinear con esa plica. Resolver grupos unidos y excepciones de portato de forma coherente.
+- Las ligaduras de articulación van debajo con plicas ascendentes, arriba con descendentes o direcciones mezcladas. Calcular curva y flecha pedagógica con la misma geometría, dejando margen respecto de cabezas, plicas, barras y otros signos. No confundirlas con ligaduras de prolongación.
+- Portato puede escribirse con puntos bajo ligadura: pequeñas separaciones suaves; legato conecta los sonidos sin huecos. No añadir puntos aislados fuera del grupo de portato por propagación automática. Mantener audio, explicación y signos de acuerdo.
+
+## Flechas pedagógicas: anclaje al símbolo
+- En todos los cursos, las flechas explicativas (trazo y punta) y sus rótulos usan el anaranjado de `--notation-accent` en ambos temas. En SVG, aplicar `annotation` de `components/solfeo/notation-surface.module.css` al grupo y dibujar con `currentColor`. Los signos de la partitura conservan la tinta musical. Aplicar también al crear o editar material para alumno y autor, clásico e infantil.
+- Toda flecha explicativa debe anclarse al símbolo o palabra concreta que explica, reutilizando su posición real de grabado (incluidas notas de adorno, alteraciones, plicas y cambios de sistema). No usar la primera nota ni una altura fija como sustituto del destino.
+- Dejar una separación pequeña y visible entre la punta y el contorno del símbolo, sin cruzar letras, notas, reguladores ni otras guías. Si no existe el símbolo de destino, no dibujar una flecha aislada. Mantener esta regla en tablas, partituras, ejemplos, ejercicios y quizzes, en alumno/autor y ambos mundos.
+
+## Solfeo: trazado de signos y recorridos
+- Introducir los ejemplos con un párrafo breve que explique el concepto, qué observar en la partitura y por qué importa. Después, guiar la lectura o la escucha paso a paso, con el texto en ambos idiomas.
+- Reutilizar `MeterTraceBoard`, `symbol-tracing.ts` y `SymbolTracePractice` para signos de expresión, ornamentos, alteraciones, armaduras y repeticiones. Una rutina por clase reúne sus modelos en tarjetas del mismo tamaño; guías grises, trazos centrales anaranjados, mouse/dedo, borrar y repetir y aviso de tareas pendientes. No sustituirlo por contornos de glifos ni dibujos en papel.
+- Mantener las ampliaciones locales con `scripts/solfeo/extend-symbol-writing.py` después de regenerar los libros; conservar ambas versiones e idiomas. Solo 7.6 añade trazado al quiz; 3.2, 5.1 y 5.2 lo añaden a ejercicios.
+- Los modelos de recorrido comparten `RepeatRouteModel`: signos, orden de compases y audio deben coincidir. «Tacet la primera vez» significa silencio en esa pasada; tacet no significa omitir solamente un matiz.
+
+- Cabezas huecas de redondas y blancas: usar interiores transparentes; no tapar con color de papel las líneas del pentagrama ni las adicionales, inferiores o superiores. La línea debe verse continua a través del interior, centrada en la cabeza. Aplicar en tablas, lecciones, ejercicios, quizzes y autoría, día/noche.
+
+- En todos los modelos actuales y futuros de Solfeo con pentagrama y piano, tocar una cabeza con ratón, dedo o teclado debe reproducir su altura y octava reales, abrir el piano de referencia y resaltar a la vez esa cabeza y la tecla correspondiente durante el sonido. Respetar cambios de clave, voces, alteraciones y silencios.

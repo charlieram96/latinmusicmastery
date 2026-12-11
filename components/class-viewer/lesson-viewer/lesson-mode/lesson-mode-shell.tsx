@@ -1,4 +1,5 @@
 'use client'
+import {CourseSequenceHeaderProvider,CourseSequenceHeader} from '@/components/solfeo/course-sequence-navigation'
 
 // The L2 lesson frame: rail | (top bar / stage / action bar), plus the About &
 // comments drawer and the end-of-lesson celebration. Server-rendered content
@@ -133,7 +134,7 @@ function LessonModeFrame({ course, module, lesson, rail, parts, activeIndex, pro
   const sequence = activitySequence({ courseId: course.id, classId: lesson.id,
     classes: sections?.flatMap(section => section.classes) ?? rail, parts, activeIndex, t })
   if (!sections && !sequence.next && nextLesson) sequence.next = { ...nextLesson, classId: '' }
-  return <CourseSequenceContext.Provider value={sequence}><LessonFrameProvider value={frame}>
+  return <CourseSequenceHeaderProvider><CourseSequenceContext.Provider value={sequence}><LessonFrameProvider value={frame}>
     <WorkspaceToolsSlotProvider host={toolsHost}>
       <div data-lesson-shell data-kids-world={learningMode === 'kids'} data-lesson-mode className="lx" data-course-navigation={!!sections} data-navigation-collapsed={sidebarCollapsed}
         style={{ '--lesson-footer-space': `${hideFooter ? footerSpace : 0}px` } as CSSProperties}>
@@ -149,6 +150,7 @@ function LessonModeFrame({ course, module, lesson, rail, parts, activeIndex, pro
             moduleHref={moduleOverviewHref(course.id, module.id)} title={lesson.title} parts={parts} activeIndex={activeIndex}
             completedItemIds={completedItemIds} activeStatus={progress?.activeItemId ? live?.items[progress.activeItemId]?.status : undefined}
             courseId={course.id} classId={lesson.id} streak={stats?.streak.after ?? 0} onOpenDrawer={() => setDrawerOpen(true)} />
+          <CourseSequenceHeader/>
           <main data-dashboard-main data-lesson-stage className="lx-stage">
             <div className="lx-fill" hidden={celebrating} inert={celebrating}>
               {learningMode === 'kids' && /timbal/i.test(course.title) && !['VIDEO','QUIZ'].includes(parts[activeIndex]?.item_type) && <div data-shell-timbalito className="flex justify-end"><TimbalitoGuide compact/></div>}
@@ -192,5 +194,5 @@ function LessonModeFrame({ course, module, lesson, rail, parts, activeIndex, pro
           lessons={<LessonRailList lessons={rail} open />} />
       </div>
     </WorkspaceToolsSlotProvider>
-  </LessonFrameProvider></CourseSequenceContext.Provider>
+  </LessonFrameProvider></CourseSequenceContext.Provider></CourseSequenceHeaderProvider>
 }

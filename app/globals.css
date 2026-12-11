@@ -2058,6 +2058,7 @@ body:has(.lmm-course-footer) .lmm-video-watermark[data-static-stage=true] { disp
 
 /* Course notation palette: shared by lessons, practice and assessment. */
 :root {
+  --notation-annotation: hsl(var(--primary));
   --notation-paper: hsl(var(--card));
   --notation-ink: hsl(var(--foreground));
   --notation-border: hsl(var(--border));

@@ -1,4 +1,5 @@
 'use client'
+import {CourseSequenceHeader} from '@/components/solfeo/course-sequence-navigation'
 
 import Link from 'next/link'
 import { partLabels } from '@/lib/courses/lesson-parts'
@@ -100,6 +101,7 @@ export function ClassCanvas({
         {cls.items.map((item,index)=><button key={item.id} type="button" onClick={()=>onSelectItem(item.id)} aria-current={activeItemId===item.id?'step':undefined} className={`min-w-0 rounded-lg px-3 py-3 text-center text-sm font-semibold focus-visible:outline-primary ${activeItemId===item.id?'bg-primary text-primary-foreground':'hover:bg-primary/10'}`}>{partLabels(cls.items,t)[index]}</button>)}
       </nav>}
 
+      <CourseSequenceHeader/>
       <div className="mt-6 space-y-2">
         {cls.items.length === 0 ? (
           <div className="rounded-xl border border-dashed border-border bg-warm-surface/50 px-6 py-8 text-center">

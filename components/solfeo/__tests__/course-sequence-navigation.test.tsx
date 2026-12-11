@@ -3,7 +3,7 @@ import React,{act} from 'react'
 import {createRoot} from 'react-dom/client'
 import {expect,it,vi} from 'vitest'
 vi.mock('@/components/language-provider',()=>({useTranslation:()=>({locale:'es'})}))
-import {CourseSequenceContext,CourseSequenceNavigation,CourseNavigationDock} from '../course-sequence-navigation'
+import {CourseSequenceContext,CourseSequenceNavigation,CourseNavigationDock,CourseSequenceHeaderProvider,CourseSequenceHeader} from '../course-sequence-navigation'
 it('keeps class links at boundaries and uses independent activity actions within the class',async()=>{
  Object.assign(globalThis,{React,IS_REACT_ACT_ENVIRONMENT:true})
  const host=document.createElement('div'),root=createRoot(host),advance=vi.fn(),back=vi.fn()
@@ -47,4 +47,27 @@ it('shows only the selected activity from the shared course state',async()=>{
   expect(host.textContent).not.toContain('Siguiente')
  }
  await act(async()=>root.unmount())
+})
+
+it('mirrors class boundaries and activity actions in the top and bottom navigation',async()=>{
+ Object.assign(globalThis,{React,IS_REACT_ACT_ENVIRONMENT:true})
+ const host=document.createElement('div'),root=createRoot(host),advance=vi.fn()
+ const course={previous:{title:'Examen · Módulo 5',href:'/course?class=exam5'},next:{title:'6.2 · Modulación',href:'/course?class=6.2'}}
+ const render=(practice=false)=>root.render(<CourseSequenceHeaderProvider><CourseSequenceContext.Provider value={course}><CourseSequenceHeader/><CourseSequenceNavigation activity={practice?'Ejercicio 1':'Lección'} nextActivity={practice?{title:'Quiz',onClick:advance}:undefined}/></CourseSequenceContext.Provider></CourseSequenceHeaderProvider>)
+ await act(async()=>render())
+ const navs=()=>Array.from(host.querySelectorAll('nav'))
+ expect(navs()).toHaveLength(2)
+ for(const nav of navs()){
+  expect(Array.from(nav.querySelectorAll('a')).map(a=>a.getAttribute('href'))).toEqual(['/course?class=exam5','/course?class=6.2'])
+  expect(nav.querySelector('[aria-current]')?.textContent).toBe('Lección')
+ }
+ await act(async()=>render(true))
+ for(const nav of navs()){
+  expect(nav.querySelector('[aria-current]')?.textContent).toBe('Ejercicio 1')
+  const next=nav.querySelector('button[title="Quiz"]')!
+  await act(async()=>{next.dispatchEvent(new MouseEvent('pointerdown',{bubbles:true}));(next as HTMLButtonElement).click()})
+ }
+ expect(advance).toHaveBeenCalledTimes(2)
+ await act(async()=>root.unmount())
+ expect(host.childElementCount).toBe(0)
 })

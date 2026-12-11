@@ -51,7 +51,7 @@ def rows_for(lesson):
   rows.append(row);start=stop
  return rows
 EN={11:'Thirds with preparation',12:'Thirds without preparation',13:'Fourths with preparation',14:'Fourths without preparation',15:'Fifths with preparation',16:'Fifths without preparation',17:'Sixths with preparation',18:'Sixths without preparation',19:'Octaves with preparation',20:'Octaves without preparation',21:'Progressive combinations of pitches and note values',22:'Pause or fermata',23:'Progressive combinations · Lesson 23',24:'Progressive combinations · Lesson 24',25:'The augmentation dot',26:'The quarter rest',34:'Dotted quarter notes',36:'Accidentals · Lesson 36',50:'Reduction of Lesson 34',53:'Very short syncopations · Reduction of Lesson 37'}
-DEST={**{n:f'm03-c{5+(n-11)//2:02}'for n in range(11,21)},21:'m02-c08',22:'m08-c05',23:'m02-c08',24:'m02-c08',25:'m04-c02',26:'m04-c02',34:'m04-c02',36:'m03-c02',50:'m04-c02',53:'m04-c03'}
+DEST={**{n:f'm03-c{5+(n-11)//2:02}'for n in range(11,21)},21:'m02-c08',22:'m08-c05',23:'m02-c08',24:'m02-c08',25:'m04-c02',26:'m04-c02',34:'m04-c02',36:'m03-c02',50:'m04-c02',53:'m11-c43'}
 for n,lesson in scores.items():
  b=book(DEST[n]);rows=rows_for(lesson);first=len(b['pages'])+2
  for start in range(0,len(rows),3):

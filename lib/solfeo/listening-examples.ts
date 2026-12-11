@@ -19,7 +19,7 @@ export function listeningExamples(vector:{showPlaybackNames?:boolean;audio?:Book
   // Leave room below the lowest note for its ledger line, focus ring and hit area.
   // Inferring the boundary solely from the next row clips low C in ascending examples.
   const bottom=authored?.bottom??(staff?Math.max(staff.bottom+30,(ranges[index]?.max??0)+32):undefined)??Math.max(index===sections.length-1?vector.height:(ranges[index+1]?.min??vector.height)-65,(ranges[index]?.max??0)+(vector.showPlaybackNames?32:20))
-  const engravingBottom=authored?.bottom??(staff?Math.min(staves[index+1]?staves[index+1].top-30:vector.height,Math.max(staff.bottom+18,(ranges[index]?.max??0)+12)):undefined)??Math.max(index===sections.length-1?vector.height:(ranges[index+1]?.min??vector.height)-65,(ranges[index]?.max??0)+20)
+  const engravingBottom=authored?.bottom??(staff?Math.min(staves[index+1]?staves[index+1].top-30:vector.height,bottom):undefined)??Math.max(index===sections.length-1?vector.height:(ranges[index+1]?.min??vector.height)-65,(ranges[index]?.max??0)+20)
   return {audio,index,authored,crop:authored||separated?{top,bottom,engravingBottom,svg:authored?.svg}:undefined}
  })
 }

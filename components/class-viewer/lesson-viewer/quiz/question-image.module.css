@@ -1,4 +1,4 @@
 .frame { min-width: 0; max-width: 100%; overflow-x: auto; margin-inline: auto; }
-.frame[data-standard-staff-image] { padding-block: 8px; }
-.frame[data-standard-staff-image] > img { display: block; margin-inline: auto; border-radius: 0; }
+.frame[data-standard-staff-image] { padding-block: 8px; background: var(--notation-paper); color: var(--notation-ink); }
+.frame[data-standard-staff-image] > img { display: block; margin-inline: auto; border-radius: 0; background: transparent; filter: brightness(0); }
 :global(.dark) .frame[data-standard-staff-image] > img { filter: brightness(0) invert(1); }

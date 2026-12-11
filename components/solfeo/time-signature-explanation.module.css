@@ -11,3 +11,9 @@
 @media(max-width:639px){.topDiagrams{grid-template-columns:1fr}.barDiagram text{font-size:27px}}
 
 .referenceTable{width:100%;table-layout:fixed;font-size:14px}.referenceTable th,.referenceTable td{text-align:center!important;vertical-align:middle}.referenceTable svg{display:block;margin:0 auto!important}
+
+.referencePanel{border:1px solid color-mix(in srgb,#399384 60%,var(--notation-border));background:var(--notation-paper);color:var(--notation-ink)}
+.referencePanel>summary{background:#245b52;color:#fff7e7;padding:12px 16px;border-radius:8px;font:700 clamp(19px,2vw,25px)/1.25 Georgia,serif}
+.referenceTable td:first-child{font:700 20px/1.2 Georgia,serif;font-variant-numeric:tabular-nums}
+.referenceTable button{border:1px solid var(--notation-border);color:var(--notation-ink)}
+.referenceTable button[aria-pressed=true]{color:var(--notation-accent);border-color:currentColor}

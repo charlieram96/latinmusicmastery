@@ -6,6 +6,7 @@ import {quizClickGrid,type QuizClickSettings} from '@/lib/quiz/audio-metronome'
 
 /** One AudioContext schedules preparation, decoded music and click; no media-event handoff. */
 export function useQuizAudio(src:string,settings:QuizClickSettings,tempo:number,audible:boolean){
+ const beatsPerBar=settings.beatsPerBar??4
  const [playing,setPlaying]=useState(false),[count,setCount]=useState(0),[duration,setDuration]=useState(NaN),[loading,setLoading]=useState(false),[error,setError]=useState(false)
  const [position,setPosition]=useState(0)
  const ctxRef=useRef<AudioContext|null>(null),bufferRef=useRef<{src:string;buffer:AudioBuffer}|null>(null),generation=useRef(0)
@@ -35,18 +36,20 @@ export function useQuizAudio(src:string,settings:QuizClickSettings,tempo:number,
    let buffer=bufferRef.current?.src===src?bufferRef.current.buffer:null
    if(!buffer){const response=await fetch(src);if(!response.ok)throw new Error('audio fetch');buffer=await ctx.decodeAudioData(await response.arrayBuffer())}
    if(token!==generation.current)return
-   bufferRef.current={src,buffer};setDuration(buffer.duration);setLoading(false)
-   const beat=60/(settings.bpm??tempo),from=offset.current>=buffer.duration?0:offset.current,prep=from===0?4*beat:0
+   bufferRef.current={src,buffer};setLoading(false)
+   const beat=60/(settings.bpm??tempo),embedded=settings.embeddedCountIn?beatsPerBar*beat:0
+   const duration=buffer.duration-embedded,from=offset.current>=duration?0:offset.current,prep=from===0?beatsPerBar*beat:0
+   setDuration(duration)
    const begin=ctx.currentTime+.06,musicStart=begin+prep
    const bus=ctx.createGain();bus.gain.value=audible?1:0;bus.connect(ctx.destination);gains.current.push(bus);clickGain.current=bus
-   function click(at:number,accent=false){const osc=ctx.createOscillator(),gain=ctx.createGain();configureMetronomeClick(osc,gain,at,accent,.08);osc.connect(gain);gain.connect(bus);osc.start(at);osc.stop(at+METRONOME_CLICK.duration);nodes.current.push(osc);gains.current.push(gain)}
-   if(prep)for(let i=0;i<4;i++)click(begin+i*beat,i===0)
-   for(const [i,t] of quizClickGrid(buffer.duration,settings.bpm??tempo,settings.beatTimes).entries())if(t>=from-1e-7)click(musicStart+t-from,i%4===0)
-   const music=ctx.createBufferSource();music.buffer=buffer;music.connect(ctx.destination);music.start(musicStart,from);nodes.current.push(music)
-   clock.current={start:musicStart,offset:from,duration:buffer.duration};setPlaying(true);setCount(prep?1:0)
+   function click(at:number,accent=false,preparing=false){const osc=ctx.createOscillator(),gain=ctx.createGain();configureMetronomeClick(osc,gain,at,accent,.08);osc.connect(gain);gain.connect(preparing?ctx.destination:bus);osc.start(at);osc.stop(at+METRONOME_CLICK.duration);nodes.current.push(osc);gains.current.push(gain)}
+   if(prep)for(let i=0;i<beatsPerBar;i++)click(begin+i*beat,i===0,true)
+   for(const [i,t] of quizClickGrid(duration,settings.bpm??tempo,settings.beatTimes).entries())if(t>=from-1e-7)click(musicStart+t-from,i%beatsPerBar===0)
+   const music=ctx.createBufferSource();music.buffer=buffer;music.connect(ctx.destination);music.start(musicStart,from+embedded);nodes.current.push(music)
+   clock.current={start:musicStart,offset:from,duration};setPlaying(true);setCount(prep?1:0)
    music.onended=()=>{if(token!==generation.current)return;offset.current=0;clock.current=null;clear()}
-   timer.current=setInterval(()=>{if(token===generation.current){setPosition(ctx.currentTime<musicStart?-1:from+ctx.currentTime-musicStart);setCount(ctx.currentTime<musicStart&&prep?Math.min(4,Math.max(1,1+Math.floor((ctx.currentTime-begin)/beat))):0)}},25)
+   timer.current=setInterval(()=>{if(token===generation.current){setPosition(ctx.currentTime<musicStart?-1:from+ctx.currentTime-musicStart);setCount(ctx.currentTime<musicStart&&prep?Math.min(beatsPerBar,Math.max(1,1+Math.floor((ctx.currentTime-begin)/beat))):0)}},25)
   }catch{if(token===generation.current){clear();setError(true)}}
- },[src,settings.bpm,settings.beatTimes,tempo,audible,clear])
+ },[src,settings.bpm,settings.beatTimes,settings.embeddedCountIn,beatsPerBar,tempo,audible,clear])
  return {playing,count,duration,loading,error,position,play,pause}
 }

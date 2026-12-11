@@ -1,0 +1,41 @@
+import {describe,it,expect} from 'vitest'
+import {symbolModel,traceGroups} from '../symbol-tracing'
+import {repeatRoutes,repeatRouteAudio} from '../repeat-routes'
+import {ornamentSample} from '../ornament-samples'
+import {lessonNote} from '../notes'
+import {courseQuestions} from '../course-assessment'
+import fs from 'node:fs'
+describe('continuous symbol writing',()=>{
+ it('keeps every centre-line stroke inside the common board and samples without jumps',()=>{
+  for(const id of new Set(Object.values(traceGroups).flat())){
+   const model=symbolModel(id);expect(model.strokes.length,id).toBeGreaterThan(0)
+   for(const stroke of model.strokes){expect(stroke.points.length,id).toBeGreaterThan(1);for(let i=0;i<stroke.points.length;i++){const p=stroke.points[i];expect(p.x,id).toBeGreaterThanOrEqual(0);expect(p.x,id).toBeLessThanOrEqual(400);expect(p.y,id).toBeGreaterThanOrEqual(0);expect(p.y,id).toBeLessThanOrEqual(240);if(i)expect(Math.hypot(p.x-stroke.points[i-1].x,p.y-stroke.points[i-1].y),id).toBeLessThanOrEqual(1.001)}}
+  }
+ })
+ it('includes both accidental orders and all new ornament directions',()=>{
+  expect(symbolModel('sharp-order').strokes).toHaveLength(28)
+  expect(symbolModel('flat-order').strokes).toHaveLength(14)
+  expect(traceGroups['7.6']).toEqual(expect.arrayContaining(['ottava-up','ottava-down','gliss-up','gliss-down']))
+ })
+ it('retains existing routines, adds one complete routine per expression class, and limits drawing quizzes to ornaments',()=>{
+  for(const folder of ['solfeo-course/book-audit/local-solfeo-','solfeo-infantil-course/books/local-solfeo-kids-']){
+   for(let i=1;i<=6;i++){const b=JSON.parse(fs.readFileSync(`local-artifacts/${folder}m08-c0${i}.json`,'utf8'));expect(b.practice.filter((p:any)=>p.blocks.some((x:any)=>x.type==='symbol-trace'))).toHaveLength(1);expect(b.practice.length).toBe(9)}
+   const b=JSON.parse(fs.readFileSync(`local-artifacts/${folder}m08-c06.json`,'utf8'));expect(b.pages[1].blocks.filter((x:any)=>x.type==='diagram')).toHaveLength(6)
+   for(const p of b.practice.slice(0,8))for(const x of p.blocks.filter((x:any)=>x.type==='diagram')){expect(x.rows).toHaveLength(1);expect(x.rows[0].bars).toHaveLength(4);const key=x.rows[0].key;expect(x.rows[0].bars.at(-1).at(-1).pitch).toBe(({0:'C4',1:'G4','-1':'F4',2:'D4'} as any)[key])}
+   const qs=courseQuestions(b,'es').filter(q=>(q.options as any).presentation==='symbol-trace');expect(qs).toHaveLength(10);expect(qs.every(q=>q.correct_answer?.startsWith('traced:'))).toBe(true)
+   for(const id of ['m03-c02','m04-c02','m04-c12']){const b=JSON.parse(fs.readFileSync(`local-artifacts/${folder}${id}.json`,'utf8'));expect((b.questions??[]).some((q:any)=>q.traceSymbol)).toBe(false);if(id==='m04-c12')expect(b.noQuiz).toBe(true)}
+  }
+ })
+})
+describe('audible notation',()=>{
+ it('octave examples use exact named pitches; glissandi reach the intended octave',()=>{
+  expect(ornamentSample(7).score.events[0].frequency).toBe(lessonNote('C5').frequency)
+  expect(ornamentSample(8).score.events[0].frequency).toBe(lessonNote('C4').frequency)
+  expect(ornamentSample(9).score.events[0].endFrequency).toBe(lessonNote('C5').frequency)
+  expect(ornamentSample(10).score.events[0].endFrequency).toBe(lessonNote('C4').frequency)
+ })
+ it('route clocks match every visit and tacet silences only the first pass',()=>{
+  for(const kind of Object.keys(repeatRoutes) as (keyof typeof repeatRoutes)[]){const audio=repeatRouteAudio(kind);expect(audio.pulses).toHaveLength(repeatRoutes[kind].order.length*4);for(const e of audio.events){expect(e.start+e.duration).toBeLessThanOrEqual(audio.duration);expect(e.frequency).toBe(lessonNote(e.pitch).frequency)}}
+  const tacet=repeatRouteAudio('tacet');expect(tacet.events[0].start).toBe(12.8);expect(tacet.pulses![0].start).toBe(0)
+ })
+})

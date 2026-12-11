@@ -29,3 +29,11 @@ it('isolates workshop staves and closes every practice example on C4',()=>{
   }
  }
 })
+it('leaves room for a dynamic below low C when two examples share a diagram',()=>{
+ const svg=[32,136].flatMap(y=>[0,6,12,18,24].map(d=>`<line x1="0" x2="300" y1="${y+d}" y2="${y+d}"/>`)).join('')
+ const events=[0,1].map(i=>({start:i*4,duration:3.8,frequency:261.63,pitch:'C4',gain:.15,visualIndex:i}))
+ const vector={svg,height:202,notes:[{y:62},{y:166}],audio:{bpm:60,duration:8,stops:[4,8],events}}
+ const [first,next]=listeningExamples(vector,'two-rows')
+ expect(first.crop!.engravingBottom).toBeGreaterThan(vector.notes[0].y+24)
+ expect(first.crop!.engravingBottom).toBeLessThanOrEqual(next.crop!.top)
+})

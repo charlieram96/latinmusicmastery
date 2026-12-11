@@ -57,11 +57,13 @@ it('requires tracing both symbols, rejects off-guide touch, supports resuming, a
  const event=(type:string,x:number,y:number)=>{const e=new MouseEvent(type,{clientX:x,clientY:y,bubbles:true});Object.assign(e,{pointerId:1,pointerType:'touch'});svg.dispatchEvent(e)}
  const guide=()=>svg.querySelector('polyline[stroke-width="11"]')!.getAttribute('points')!.split(' ').map(p=>p.split(',').map(Number))
  const next=()=>Array.from(host.querySelectorAll('button')).find(b=>b.textContent?.includes('Continuar'))!
- expect(next().disabled).toBe(true)
+ await act(async()=>next().click());expect(complete).toHaveBeenCalledTimes(0)
+ await act(async()=>document.querySelector<HTMLElement>('[role="dialog"] button')?.click())
  let points=guide()
  await act(async()=>{event('pointerdown',...points[0] as [number,number]);event('pointermove',0,0)})
  expect(host.textContent).toContain('Vuelve al punto naranja')
- expect(next().disabled).toBe(true)
+ await act(async()=>next().click());expect(complete).toHaveBeenCalledTimes(0)
+ await act(async()=>document.querySelector<HTMLElement>('[role="dialog"] button')?.click())
  let strokes=0
  while(svg.querySelector('polyline[stroke-width="11"]')&&strokes++<50){points=guide();await act(async()=>{event('pointerdown',...points[0] as [number,number]);for(const p of points)event('pointermove',...p as [number,number]);event('pointerup',...points.at(-1)! as [number,number])})}
  expect(strokes).toBeGreaterThan(2)
@@ -69,7 +71,7 @@ it('requires tracing both symbols, rejects off-guide touch, supports resuming, a
  expect(next().disabled).toBe(false)
  await act(async()=>next().click());expect(complete).toHaveBeenCalledOnce()
  await act(async()=>Array.from(host.querySelectorAll('button')).find(b=>b.textContent==='Limpiar y repetir')!.click())
- expect(next().disabled).toBe(true)
+ await act(async()=>next().click());expect(complete).toHaveBeenCalledOnce()
  expect(svg.querySelector('polyline[stroke-width="11"]')).not.toBeNull()
  await act(async()=>root.unmount())
 })

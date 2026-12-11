@@ -1,0 +1,15 @@
+@font-face{font-family:Bravura;src:url('/fonts/notation/bravura.woff2') format('woff2');font-display:swap}
+.panel{width:100%;border:1px solid var(--notation-accent,#ff9500);border-radius:12px;margin:20px 0;overflow:hidden}
+.panel summary{padding:16px 20px;cursor:pointer;color:var(--notation-accent,#ff9500);font-weight:700;min-height:48px}
+.panel summary:focus-visible,.scroll:focus-visible{outline:2px solid var(--notation-accent,#ff9500);outline-offset:-3px}
+.body{padding:4px 20px 20px;line-height:1.65}
+.body p{margin:14px 0}
+.scroll{overflow-x:auto;width:100%;margin:20px 0}
+.scroll table{border-collapse:collapse;width:100%;min-width:820px;table-layout:fixed}
+.scroll th,.scroll td{padding:12px;border:1px solid var(--notation-border);text-align:center;vertical-align:middle}
+.scroll th:first-child{width:20%}
+.scroll thead th{font-size:15px;color:var(--notation-accent,#ff9500)}
+.scroll small{display:block;font-size:13px;line-height:1.5;font-weight:400;margin-top:8px}
+.notes{display:block;width:100%;height:115px;overflow:visible;color:var(--notation-ink)}
+.note{border-left:3px solid var(--notation-accent,#ff9500);padding-left:15px}
+@media(max-width:600px){.body{padding:4px 12px 16px}.panel summary{padding:14px 12px}}

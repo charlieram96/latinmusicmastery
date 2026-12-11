@@ -9,7 +9,7 @@ import {IntervalFamily} from '../interval-family'
 import {INTERVAL_FAMILIES,intervalStaffY,KEY_CENTERS,intervalSemitoneSteps} from '@/lib/solfeo/interval-examples'
 import {lessonNote} from '@/lib/solfeo/notes'
 it('preserves diatonic spelling independently of sounding distance for all examples',()=>{
- const expected=[1,1,2,3,4,5,4,6,7,6,8,8,9,10,11,12,0]
+ const expected=[0,1,1,2,3,4,5,4,6,7,6,8,8,9,10,11,12]
  const items=Object.values(INTERVAL_FAMILIES).flat()
  expect(items.map(i=>lessonNote(i.upper).midi-lessonNote(i.lower??'C4').midi)).toEqual(expected)
  items.forEach(i=>expect(i.semitones).toBe(lessonNote(i.upper).midi-lessonNote(i.lower??'C4').midi))
@@ -99,9 +99,13 @@ it('offers all seventeen examples in a closed reference table with contextual co
  const table=host.querySelector('table')!
  expect(table.closest('details')!.open).toBe(false)
  expect(table.querySelectorAll('tbody tr')).toHaveLength(17)
+ expect(table.querySelector('tbody th')!.textContent).toBe('Unísono · misma altura')
  expect(table.querySelectorAll('[data-current-family=true]')).toHaveLength(2)
  const minorThird=Array.from(table.querySelectorAll('tbody tr')).find(row=>row.querySelector('th')!.textContent==='Tercera menor')!
- expect(Array.from(minorThird.querySelectorAll('td')).slice(-3).map(c=>c.textContent)).toEqual(['3','1','2'])
+ expect(minorThird.textContent).toContain('3 ST en total')
+ expect(minorThird.textContent).toContain('1 ST cromáticos2 ST diatónicos')
+ expect(table.querySelectorAll('svg[role=img]')).toHaveLength(17)
+ expect(minorThird.querySelector('svg')!.getAttribute('aria-label')).toContain('Do4 – Mi♭4')
  expect(minorThird.textContent).toContain('Do4 → Do♯4 → Re4 → Mi♭4')
  expect(host.textContent).toContain('No son una propiedad fija del intervalo')
  await act(async()=>root.unmount())
@@ -133,7 +137,7 @@ it('renders augmented prime in three modes with separate harmonic heads',async()
  const notes=example.querySelectorAll('[data-interval-staff="together"] ellipse')
  expect(notes[0].getAttribute('cy')).toBe(notes[1].getAttribute('cy'))
  expect(notes[0].getAttribute('cx')).not.toBe(notes[1].getAttribute('cx'))
- expect(intervalSemitoneSteps(INTERVAL_FAMILIES.firsts[0])).toEqual([{from:'C4',to:'C#4',chromatic:true}])
+ expect(intervalSemitoneSteps(INTERVAL_FAMILIES.firsts.find(i=>i.id==='A1')!)).toEqual([{from:'C4',to:'C#4',chromatic:true}])
  await act(async()=>root.unmount())
 })
 

@@ -1,7 +1,7 @@
 // Explicit student-content release. Changed objects receive a new immutable prefix.
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const previous=require('../../lib/release/manifest.json');
-const release='2026-11-26-solfeo';
+const release=process.env.LMM_RELEASE_ID || '2026-11-26-solfeo';
 const walk=d=>fs.existsSync(d)?fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(d,e.name)):[path.join(d,e.name)]):[];
 const docs=[...Object.keys(previous.files).filter(p=>!p.startsWith('public/')&&fs.existsSync(p)),
  'local-artifacts/solfeo-course/activities.json',

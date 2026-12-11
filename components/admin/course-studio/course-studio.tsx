@@ -1,4 +1,5 @@
 'use client'
+import {CourseSequenceHeaderProvider} from '@/components/solfeo/course-sequence-navigation'
 
 import { StudioSequence } from './studio-sequence'
 import { useTranslation } from '@/components/language-provider'
@@ -525,7 +526,7 @@ function StudioWorkspace({
   }
 
   return (
-    <div
+    <CourseSequenceHeaderProvider><div
       className={`${styles.studio} flex h-[calc(100dvh-3.5rem)] flex-col overflow-hidden bg-background md:h-dvh`}
       data-drawer={drawerSize}
       data-mobile-drawer={mobileDrawerOpen ? 'open' : undefined}
@@ -619,6 +620,6 @@ function StudioWorkspace({
           {outline}
         </SheetContent>
       </Sheet>
-    </div>
+    </div></CourseSequenceHeaderProvider>
   )
 }

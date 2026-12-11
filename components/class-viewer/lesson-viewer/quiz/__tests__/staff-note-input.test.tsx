@@ -22,3 +22,16 @@ it('requires pitch and duration, grades both and allows keyboard placement',asyn
  expect(gradeQuestion(question,'{"pitch":"G4","dur":2}')).toBe(false)
  await act(async()=>root.unmount())
 })
+it('requires an articulation when requested and stores the written mark',async()=>{
+ const {courseQuestions}=await import('@/lib/solfeo/course-assessment')
+ const question=courseQuestions(JSON.parse(readFileSync('local-artifacts/solfeo-course/book-audit/local-solfeo-m08-c04.json','utf8')),'es').at(-1)!
+ const host=document.createElement('div'),root=createRoot(host),change=vi.fn()
+ await act(async()=>root.render(<StaffNoteInput question={question} answer="" isGraded={false} onChange={change}/>))
+ const button=(text:string)=>Array.from(host.querySelectorAll('button')).find(b=>b.textContent?.includes(text))!
+ await act(async()=>button('Negra').click());await act(async()=>host.querySelector('[aria-label="Posición 1"]')!.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true})))
+ expect(button('Terminar').disabled).toBe(true)
+ await act(async()=>button('Staccato').click());await act(async()=>button('Terminar').click())
+ expect(change).toHaveBeenLastCalledWith('{"pitch":"C4","dur":4,"mark":"staccato"}')
+ expect(gradeQuestion(question,change.mock.lastCall![0])).toBe(true)
+ await act(async()=>root.unmount())
+})

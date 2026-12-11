@@ -59,6 +59,7 @@ export async function readKidsLesson(id:string,locale:string) {
  const stored=await read<Record<string,QuizQuestion[]>>('questions.json')
  let quiz=(moduleNumber===1?(number===8?moduleOneExam:moduleOneQuiz(number)):moduleNumber===2?(book.exam?moduleTwoExam(locale):moduleTwoQuiz(number,locale)):courseQuestions(book,locale))
  quiz=bookQuestions(quiz,locale)
+ if(book.replaceLegacyQuiz)return {book,quiz:rekeyQuestions(quiz,id),exercise:[]}
  const exercise=bookQuestions(stored[id+'-exercise']??[],locale)
  return {book,quiz:rekeyQuestions((moduleNumber===2&&number===1?quiz:mergePracticeQuestions(quiz,exercise)),id),exercise:[]}
 }

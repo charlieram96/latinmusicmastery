@@ -6,6 +6,20 @@ import { withFinalBarlines } from '@/lib/solfeo/final-barline'
 import { staffDisplayWidth } from '@/lib/solfeo/staff-display'
 import styles from './question-image.module.css'
 
+/** Remove only the imported paper, not notation rectangles such as rests. */
+export function clearNotationPaper(svg:Element,viewBox:number[]){
+  const [x,y,width,height]=viewBox
+  for(const rect of svg.querySelectorAll('rect')){
+    const rw=rect.getAttribute('width'),rh=rect.getAttribute('height')
+    if((rw==='100%'||Number(rw)>=width)&&(rh==='100%'||Number(rh)>=height)
+      &&Number(rect.getAttribute('x')??0)<=x&&Number(rect.getAttribute('y')??0)<=y
+      &&!rect.hasAttribute('transform'))rect.remove()
+  }
+  svg.removeAttribute('background')
+  ;(svg as SVGElement).style.removeProperty('background')
+  ;(svg as SVGElement).style.removeProperty('background-color')
+}
+
 const widths = new Map<string, Promise<{width:number; image:string} | null>>()
 
 /** Recognize an engraved five-line staff, without resizing ordinary illustrations. */
@@ -36,6 +50,7 @@ function notationWidth(src: string) {
         for (let i = 0; i + 4 < ys.length; i++) {
           const gap = ys[i + 1] - ys[i]
           if (gap > 0 && [2, 3, 4].every(n => Math.abs(ys[i + n] - ys[i] - gap * n) < .1)) {
+            clearNotationPaper(svg,viewBox)
             return {width:staffDisplayWidth(viewBox[2], gap),image:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(centerWholeNoteLedgers(withFinalBarlines(new XMLSerializer().serializeToString(svg))))}
           }
         }

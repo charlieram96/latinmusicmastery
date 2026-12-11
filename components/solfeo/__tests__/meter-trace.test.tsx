@@ -51,3 +51,47 @@ it('moves Corcheita with accepted conducting strokes in kids mode only',()=>{
  expect(host.querySelector('[data-conducting-companion]')).toBeNull()
  act(()=>root.unmount());vi.unstubAllGlobals()
 })
+
+it('traces a complete multi-stroke ornament with mouse and touch, keeping orange strokes and resetting',async()=>{
+ const {SymbolTraceCard}=await import('../symbol-trace-practice')
+ const {symbolModel}=await import('@/lib/solfeo/symbol-tracing')
+ vi.stubGlobal('React',React);vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT',true)
+ vi.stubGlobal('DOMPoint',class{constructor(public x:number,public y:number){}matrixTransform(){return this}})
+ const host=document.createElement('div'),root=createRoot(host),done=vi.fn(),reset=vi.fn(),model=symbolModel('acciaccatura')
+ act(()=>root.render(<SymbolTraceCard model={model} onDone={done} onReset={reset}/>))
+ const svg=host.querySelector('svg')! as any;svg.getScreenCTM=()=>({inverse:()=>({})});svg.setPointerCapture=()=>{}
+ const send=(type:string,p:{x:number;y:number},pointerType:string)=>act(()=>{const e=new MouseEvent(type,{bubbles:true,cancelable:true,clientX:p.x,clientY:p.y});Object.defineProperties(e,{pointerId:{value:1},pointerType:{value:pointerType}});svg.dispatchEvent(e)})
+ for(const [i,stroke] of model.strokes.entries()){
+  const kind=i%2?'touch':'mouse';send('pointerdown',stroke.points[0],kind)
+  for(let j=3;j<stroke.points.length;j+=3)send('pointermove',stroke.points[j],kind)
+  send('pointermove',stroke.points.at(-1)!,kind);send('pointerup',stroke.points.at(-1)!,kind)
+ }
+ expect(done).toHaveBeenCalledOnce();expect(host.textContent).toContain('5 / 5 trazos')
+ expect([...host.querySelectorAll('polyline')].filter(e=>e.getAttribute('stroke')==='var(--notation-accent)')).toHaveLength(5)
+ act(()=>[...host.querySelectorAll('button')].find(b=>b.textContent==='Borrar y repetir')!.click())
+ expect(reset).toHaveBeenCalledOnce();expect(host.textContent).toContain('0 / 5 trazos')
+ act(()=>root.unmount());vi.unstubAllGlobals()
+})
+
+it('reveals each complete key-signature name below the staff and clears it on reset',async()=>{
+ const {SymbolTraceCard}=await import('../symbol-trace-practice')
+ const {symbolModel,completedTracePitchNames}=await import('@/lib/solfeo/symbol-tracing')
+ for(const id of ['sharp','flat','natural','double-sharp','double-flat']){
+  const m=symbolModel(id)
+  expect(completedTracePitchNames(m,m.strokes.length-1,true)).toEqual([])
+  expect(completedTracePitchNames(m,m.strokes.length,true)[0]).toMatch(/^Mi /)
+ }
+ vi.stubGlobal('React',React);vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT',true)
+ const host=document.createElement('div'),root=createRoot(host)
+ for(const [id,expected] of [['sharp-order','Fa sostenido — Do sostenido — Sol sostenido — Re sostenido — La sostenido — Mi sostenido — Si sostenido'],['flat-order','Si bemol — Mi bemol — La bemol — Re bemol — Sol bemol — Do bemol — Fa bemol']]){
+  act(()=>root.render(<SymbolTraceCard key={id} model={symbolModel(id)} onDone={()=>{}} onReset={()=>{}}/>))
+  const advance=()=>[...host.querySelectorAll('button')].find(b=>b.textContent==='Avanzar trazo con teclado')!
+  expect(host.querySelector('[data-trace-pitch-names]')?.textContent).toBe('')
+  let steps=0
+  while(!advance().disabled&&steps++<300)act(()=>advance().click())
+  expect(host.querySelector('[data-trace-pitch-names]')?.textContent).toBe(expected)
+  act(()=>[...host.querySelectorAll('button')].find(b=>b.textContent==='Borrar y repetir')!.click())
+  expect(host.querySelector('[data-trace-pitch-names]')?.textContent).toBe('')
+ }
+ act(()=>root.unmount());vi.unstubAllGlobals()
+})

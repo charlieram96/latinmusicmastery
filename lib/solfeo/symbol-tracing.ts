@@ -1,0 +1,136 @@
+import {upStemTremolo} from './tremolo-strokes'
+import type {WritingStroke} from './rhythm-writing'
+import type {TracePoint} from './trace-guide'
+export type TraceModel={id:string;title:[string,string];tip:[string,string];strokes:WritingStroke[];notes:{x:number;y:number;stem?:'up'|'down';stemTop?:number;open?:boolean}[];bars:number[];meter?:string;signature?:boolean}
+const stroke=(points:TracePoint[],width=2.6):WritingStroke=>{const out:TracePoint[]=[points[0]];for(let i=1;i<points.length;i++){const a=points[i-1],b=points[i],n=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)));for(let j=1;j<=n;j++)out.push({x:a.x+(b.x-a.x)*j/n,y:a.y+(b.y-a.y)*j/n})}return {points:out,width,part:'flag'}}
+export const traceLine=(...n:number[])=>stroke(Array.from({length:n.length/2},(_,i)=>({x:n[i*2],y:n[i*2+1]})))
+const line=traceLine
+const curve=(x:number,y:number,x2:number,y2:number,cx:number,cy:number)=>stroke(Array.from({length:81},(_,i)=>{const t=i/80,u=1-t;return {x:u*u*x+2*u*t*cx+t*t*x2,y:u*u*y+2*u*t*cy+t*t*y2}}))
+const oval=(x:number,y:number,rx=5,ry=3)=>stroke(Array.from({length:65},(_,i)=>({x:x+rx*Math.cos(i*Math.PI/32),y:y+ry*Math.sin(i*Math.PI/32)})))
+// Single centre-line handwriting, never the inner/outer contours of a font glyph.
+const letters:Record<string,number[][]>={
+ D:[[0,0,0,10],[0,0,4,0,7,3,7,7,4,10,0,10]],C:[[7,1,4,0,1,2,0,5,1,8,4,10,7,9]],S:[[7,1,4,0,1,1,0,3,2,5,5,5,7,7,6,9,3,10,0,9]],F:[[0,10,0,0,7,0],[0,5,5,5]],T:[[0,0,8,0],[4,0,4,10]],
+
+ a:[[0,6,2,4,5,4,6,6,6,10,2,10,0,8,0,6],[6,4,6,10]],b:[[0,0,0,10],[0,5,3,4,6,6,6,8,3,10,0,9]],c:[[6,5,3,4,0,6,0,8,3,10,6,9]],d:[[6,0,6,10],[6,5,3,4,0,6,0,8,3,10,6,9]],e:[[0,7,6,7,5,4,2,4,0,6,0,8,3,10,6,9]],f:[[6,0,3,0,2,2,2,12],[0,5,5,5]],g:[[6,5,3,4,0,6,0,8,3,10,6,9],[6,4,6,12,4,14,1,13]],h:[[0,0,0,10],[0,6,3,4,6,5,6,10]],i:[[3,4,3,10],[3,0,3,1]],j:[[4,4,4,12,2,14,0,12],[4,0,4,1]],k:[[0,0,0,10],[6,4,0,7,6,10]],l:[[2,0,2,9,5,10]],m:[[0,10,0,4,3,4,3,10],[3,5,6,4,8,5,8,10]],n:[[0,10,0,4],[0,6,3,4,6,5,6,10]],o:[[3,4,0,5,0,9,3,10,6,9,6,5,3,4]],p:[[0,4,0,14],[0,5,3,4,6,6,6,8,3,10,0,9]],q:[[6,4,6,14],[6,5,3,4,0,6,0,8,3,10,6,9]],r:[[0,10,0,4],[0,6,3,4,6,5]],s:[[6,5,3,4,0,5,1,7,5,8,6,9,3,10,0,9]],t:[[2,1,2,9,5,10],[0,4,6,4]],u:[[0,4,0,9,3,10,6,8],[6,4,6,10]],v:[[0,4,3,10,6,4]],w:[[0,4,2,10,4,6,6,10,8,4]],x:[[0,4,6,10],[6,4,0,10]],y:[[0,4,3,10],[6,4,2,14]],z:[[0,4,6,4,0,10,6,10]],
+ '1':[[1,2,3,0,3,10]],'2':[[0,2,2,0,5,0,6,2,0,10,6,10]],'3':[[0,0,6,0,3,5,6,6,6,9,3,10,0,9]],'4':[[5,10,5,0,0,7,7,7]],'5':[[6,0,0,0,0,5,5,5,6,8,4,10,0,10]],'6':[[6,0,2,0,0,4,0,9,3,10,6,8,5,5,0,5]],'7':[[0,0,6,0,2,10]],'8':[[3,5,0,3,1,0,5,0,6,3,3,5,0,7,1,10,5,10,6,7,3,5]],'9':[[6,5,1,5,0,2,2,0,5,0,6,3,6,9,3,10]],'0':[[3,0,0,2,0,8,3,10,6,8,6,2,3,0]],',':[[3,9,2,12,1,13]],'.':[[2,10,2.4,10]],'-':[[0,6,6,6]],'/':[[0,10,6,0]]}
+export function traceWord(word:string,x=85,y=178,size=2){let at=x;const result:WritingStroke[]=[];for(const char of word){if(char===' '){at+=size*5;continue}for(const path of letters[char]??letters[char.toLowerCase()]??[])result.push(line(...path.map((n,i)=>(i%2?y:at)+n*size)));at+=size*(char==='m'||char==='w'?10:8)}return result}
+const defaults=[{x:92,y:128},{x:130,y:116},{x:174,y:104},{x:216,y:116},{x:268,y:128},{x:326,y:140,open:true}]
+function base(id:string,title:[string,string],tip:[string,string],strokes:WritingStroke[],notes=defaults,bars=[150,246]):TraceModel{return{id,title,tip,strokes,notes,bars}}
+export function accidental(kind:string,x:number,y:number):WritingStroke[]{switch(kind){case'sharp':return[line(x-4,y-18,x-4,y+17),line(x+4,y-21,x+4,y+14),line(x-9,y-5,x+10,y-10),line(x-9,y+6,x+10,y+1)];case'flat':return[line(x-5,y-25,x-5,y+8),curve(x-5,y-2,x-5,y+8,x+16,y-14)];case'natural':return[line(x-5,y-22,x-5,y+6,x+5,y+2),line(x+5,y+20,x+5,y-8,x-5,y-4)];case'double-sharp':return[line(x-7,y-7,x+7,y+7),line(x+7,y-7,x-7,y+7)];default:return[...accidental('flat',x-6,y),...accidental('flat',x+5,y)]}}
+const wave=(x:number,y:number,length:number,vertical=false)=>stroke(Array.from({length:101},(_,i)=>({x:x+(vertical?Math.sin(i/100*Math.PI*10)*3:i/100*length),y:y+(vertical?i/100*length:Math.sin(i/100*Math.PI*6)*3)})))
+export function symbolModel(id:string):TraceModel{
+ const basicTip:[string,string]=['Sigue el modelo gris desde el punto naranja. Conserva la posición del signo respecto a las notas.','Follow the grey guide from the orange dot. Keep the marking aligned with its notes.']
+ if(['sharp','flat','natural','double-sharp','double-flat'].includes(id))return base(id,[{'sharp':'Sostenido','flat':'Bemol','natural':'Becuadro','double-sharp':'Doble sostenido','double-flat':'Doble bemol'}[id]!,{'sharp':'Sharp','flat':'Flat','natural':'Natural','double-sharp':'Double sharp','double-flat':'Double flat'}[id]!],['Traza la alteración antes de la nota, centrada en su altura.','Trace the accidental before its note, centred on its pitch.'],accidental(id,78,128),[{x:100,y:128},{x:210,y:116},{x:326,y:140,open:true}])
+ if(id==='sharp-order'||id==='flat-order'){const sharp=id==='sharp-order',ys=sharp?[80,98,74,92,110,86,104]:[104,86,110,92,116,98,122];return {...base(id,[sharp?'Orden de sostenidos: fa–do–sol–re–la–mi–si':'Orden de bemoles: si–mi–la–re–sol–do–fa',sharp?'Sharp order: F–C–G–D–A–E–B':'Flat order: B–E–A–D–G–C–F'],['Traza los siete signos después de la clave, en sus líneas o espacios. Esto es una armadura, no una serie de notas.','Trace the seven signs after the clef at their staff positions. This is a key signature, not a melody.'],ys.flatMap((y,i)=>accidental(sharp?'sharp':'flat',78+i*37,y)),[],[]),signature:true,meter:undefined}}
+ if(id==='flag1'||id==='flag2'){
+  const single=id==='flag1'
+  const notes=defaults.map((note,i)=>i===0||i===2?{...note,stemTop:note.y-42}:note)
+  const strokes=notes.flatMap(note=>{
+   if(!('stemTop' in note)||typeof note.stemTop!=='number')return []
+   const top=note.stemTop
+   return (single?[0]:[0,7]).map(offset=>curve(note.x+5,top+offset,note.x+11,top+21+offset,note.x+31,top+13+offset))
+  })
+  return base(id,[`Corchetes separados · ${single?'corcheas':'semicorcheas'}`,`Separate flags · ${single?'eighths':'sixteenths'}`],['Añade los corchetes a las plicas de mi y si. Comienza en la punta de cada plica y sigue las guías.','Add flags to the E and B stems. Start at each stem tip and follow the guides.'],strokes,notes)
+ }
+ if(id.startsWith('beam')){const count=Number(id.slice(-1));return base(id,[count===1?'Barras de corcheas':'Barras de semicorcheas',count===1?'Eighth-note beams':'Sixteenth-note beams'],['Une las plicas de cada pareja; conserva el grupo dentro del tiempo, sin cruzar la barra de compás.','Join each pair of stems within its beat, without crossing the barline.'],[...Array.from({length:count},(_,i)=>line(97,90+i*6,135,90+i*6)),...Array.from({length:count},(_,i)=>line(179,90+i*6,221,90+i*6))],[{x:92,y:128},{x:130,y:128},{x:174,y:128},{x:216,y:128},{x:326,y:140,open:true}])}
+ if(id==='tie-within'||id==='tie-across')return base(id,[id==='tie-within'?'Ligadura en el mismo compás':'Ligadura entre compases',id==='tie-within'?'Tie within a bar':'Tie across bars'],['Une dos notas de la misma altura. La segunda continúa el sonido sin un nuevo ataque.','Join notes of the same pitch. The second sustains the sound without a new attack.'],[curve(122,151,242,151,182,179)],[{x:122,y:140,open:true},{x:242,y:140,open:true}],id==='tie-within'?[]:[182])
+ if(['slur','phrase','portato','legato','non-legato','staccato','staccatissimo','tenuto','accent','marcato'].includes(id)){
+  const names:Record<string,[string,string]>={slur:['Ligadura de articulación','Articulation slur'],phrase:['Ligadura de fraseo','Phrase mark'],portato:['Portato','Portato'],legato:['Legato · indicación escrita','Legato · written direction'],'non-legato':['Non legato','Non legato'],staccato:['Staccato','Staccato'],staccatissimo:['Staccatissimo','Staccatissimo'],tenuto:['Tenuto','Tenuto'],accent:['Acento','Accent'],marcato:['Marcato','Marcato']}
+  if(id==='legato'||id==='non-legato')return base(id,names[id],basicTip,traceWord(id.replace('-',' '),85,52,2))
+  let strokes:WritingStroke[]=[];if(id==='slur')strokes=[curve(90,155,218,143,152,181),curve(267,151,328,157,300,177)];if(id==='portato')strokes=[curve(90,65,218,65,152,22),curve(267,65,328,77,300,42)];if(id==='phrase')strokes=[curve(90,65,328,65,208,17)]
+  const notes=defaults.map((n,i)=>({...n,stem:(i===2?'down':'up') as 'up'|'down'}))
+  if(!['slur','phrase'].includes(id))for(const n of notes.slice(0,4)){const y=id==='portato'?(n.stem==='down'?n.y-15:n.y-42):n.stem==='down'?n.y-15:n.y+17;strokes.push(...(id==='tenuto'?[line(n.x-6,y,n.x+6,y)]:id==='accent'?[line(n.x-6,y-4,n.x+6,y,n.x-6,y+4)]:id==='marcato'?[line(n.x-6,y+4,n.x,y-5,n.x+6,y+4)]:id==='staccatissimo'?[line(n.x-3,y-4,n.x+3,y-4,n.x,y+4,n.x-3,y-4)]:[oval(n.x,y,1.3,1.3)]))}
+  return base(id,names[id],['En esta voz, coloca las articulaciones del lado de las cabezas, separadas de las notas. La curva de fraseo abarca la idea completa.','In this voice, place articulations on the notehead side with clear spacing. The phrase curve spans the full idea.'],strokes,notes)
+ }
+ if(['breath','caesura','fermata'].includes(id))return base(id,[{breath:'Respiración',caesura:'Cesura',fermata:'Calderón'}[id]!,{breath:'Breath',caesura:'Caesura',fermata:'Fermata'}[id]!],['Señala el reposo de la frase. Separa el signo de la plica y del texto.','Mark the phrase resting point. Keep the sign clear of stems and text.'],id==='breath'?[curve(235,54,230,65,247,51)]:id==='caesura'?[line(230,66,237,50),line(240,66,247,50)]:[curve(198,64,234,64,216,32),oval(216,60,1.5,1.5)])
+ if(['appoggiatura','acciaccatura'].includes(id)){const strokes=[oval(76,134,4,2.5),line(80,133,80,105),curve(80,105,87,125,100,119),curve(76,147,99,151,88,167)];if(id==='acciaccatura')strokes.push(line(74,123,89,111));return base(id,[id==='appoggiatura'?'Apoyatura':'Acciaccatura',id==='appoggiatura'?'Appoggiatura':'Acciaccatura'],['Traza la nota auxiliar pequeña antes de la principal. Solo la acciaccatura lleva raya oblicua.','Trace the small grace note before the main note. Only the acciaccatura has a slash.'],strokes,[{x:100,y:140},{x:174,y:128},{x:268,y:116},{x:326,y:140,open:true}])}
+ if(id==='turn'){
+  // One open, sideways S with inward-curving tips, sampled as a single gesture.
+  const segments=[
+   curve(78,55,69,55,75,46),curve(69,55,79,66,64,66),
+   curve(79,66,97,55,88,67),curve(97,55,116,45,106,43),
+   curve(116,45,124,55,127,45),curve(124,55,116,55,121,63)
+  ]
+  return base(id,['Grupeto','Turn'],['Dibuja una S acostada en un solo gesto. Deja abiertos los extremos curvos.','Draw a sideways S in one gesture. Leave its curled ends open.'],[stroke(segments.flatMap((segment,i)=>i?segment.points.slice(1):segment.points))])
+ }
+ if(['trill','lower-mordent','upper-mordent','arpeggio'].includes(id)){const names:Record<string,[string,string]>={trill:['Trino','Trill'],'lower-mordent':['Mordente inferior','Lower mordent'],'upper-mordent':['Mordente superior','Upper mordent'],turn:['Grupeto','Turn'],arpeggio:['Arpegio','Arpeggio']};const strokes=id==='trill'?[...traceWord('tr',85,47),wave(122,58,45)]:id==='arpeggio'?[wave(78,91,50,true)]:[line(83,62,90,51,94,62,101,51,105,62,112,51),...(id==='lower-mordent'?[line(98,43,98,69)]:[])];return base(id,names[id],basicTip,strokes,id==='arpeggio'?[{x:100,y:140},{x:100,y:128},{x:100,y:116},{x:100,y:98}]:defaults)}
+ if(id==='ottava-up'||id==='ottava-down'){
+  const down=id==='ottava-down',word=down?'8va bassa':'8va',top=down?165:36
+  const guideY=down?top+22:top,start=down?242:144,end=335
+  const strokes=traceWord(word,85,top,2.2)
+  for(let x=start;x<end;x+=19)strokes.push(line(x,guideY,Math.min(x+12,end),guideY))
+  strokes.push(line(end,guideY,end,guideY+(down?-12:12)))
+  return base(id,[down?'Octava baja · 8va bassa':'Octava alta · 8va',down?'Octave below · 8va bassa':'Octave above · 8va'],down?
+   ['Escribe 8va bassa debajo del pentagrama. Continúa a la altura de la base de las letras y termina con el gancho hacia arriba.','Write 8va bassa below the staff. Extend the dashed line at the baseline and turn the hook upward.']:
+   ['Escribe 8va encima del pentagrama. Continúa a la altura superior del 8 y termina con el gancho hacia abajo.','Write 8va above the staff. Extend the dashed line from the top of the 8 and turn the hook downward.'],strokes,[{x:92,y:down?98:140},{x:326,y:down?140:98}])
+ }
+ if(id==='gliss-up'||id==='gliss-down'){
+  const down=id==='gliss-down'
+  return base(id,[down?'Glissando descendente':'Glissando ascendente',down?'Descending glissando':'Ascending glissando'],basicTip,[line(104,down?101:137,314,down?137:101),...traceWord('gliss.',150,65,1.6)],[{x:92,y:down?98:140},{x:326,y:down?140:98}])
+ }
+ if(['crescendo','diminuendo','swell'].includes(id))return base(id,[id==='swell'?'Crescendo y diminuendo':id==='crescendo'?'Crescendo':'Diminuendo',id==='swell'?'Crescendo and diminuendo':id==='crescendo'?'Crescendo':'Diminuendo'],['El regulador se extiende bajo el pasaje; sus extremos no tocan las notas.','The hairpin spans the passage below the staff, clear of notes.'],id==='swell'?[line(92,183,210,173),line(92,183,210,193),line(220,173,326,183,220,193)]:id==='crescendo'?[line(92,183,326,173),line(92,183,326,193)]:[line(92,173,326,183,92,193)])
+ if(['repeat-start','repeat-end','final','double-bar','barline'].includes(id)){const x=id==='repeat-start'?68:246,repeat=id.startsWith('repeat');return base(id,[{ 'repeat-start':'Inicio de repetición','repeat-end':'Final de repetición',final:'Barra final','double-bar':'Doble barra',barline:'Barra de compás'}[id]!,id],basicTip,[{...line(x,80,x,128),width:id==='repeat-start'?4:2},...(id!=='barline'?[{...line(x+7,80,x+7,128),width:id==='double-bar'||id==='repeat-start'?2:4}]:[]),...(repeat?[oval(x+(id==='repeat-start'?19:-10),98,1.5,1.5),oval(x+(id==='repeat-start'?19:-10),110,1.5,1.5)]:[])],defaults,[])}
+ if(/^clef-[CF][1-5]$/.test(id)){
+  const c=id[5],n=Number(id[6]),y=128-(n-1)*12
+  if(c==='C'){
+   const strokes=[50,170,290].flatMap(x=>{
+    // Follow the open upper curl inward to the reference line, then out through the lower curl.
+    const upper=[
+     curve(x+20,y-15,x+29,y-23,x+16,y-25),
+     curve(x+29,y-23,x+32,y-9,x+38,y-22),
+     curve(x+32,y-9,x+20,y-10,x+26,y-2),
+     curve(x+20,y-10,x+12,y,x+19,y-4)
+    ].flatMap(segment=>segment.points)
+    const lower=upper.slice().reverse().map(point=>({x:point.x,y:2*y-point.y}))
+    return [line(x,y-24,x,y+24),line(x+7,y-24,x+7,y+24),stroke([...upper,...lower]),oval(x+59,y,9,5)]
+   })
+   return base(id,[`Clave de do · línea ${n}`,`C clef · line ${n}`],['Escribe una clave en cada uno de los tres compases. Traza las dos verticales y sigue las dos curvas de la clave en un solo trazo. A la derecha de cada clave, traza una redonda. La línea que pasa por el vértice de la clave debe cruzar el centro del óvalo: esa nota es do4.','Write one clef in each of the three measures. Draw the two vertical strokes, then both curves of the clef in one continuous stroke. To the right of each clef, trace a whole note. The staff line through the middle point of the clef must also cross the center of the oval. This note is middle C.'],strokes,[],[138,258])
+  }
+  const strokes=[47,167,287].flatMap(x=>[
+   stroke([...curve(x,y,x+20,y-6,x+3,y-18).points,...curve(x+20,y-6,x-4,y+34,x+35,y+10).points]),
+   oval(x+32,y-6,1.7,1.7),oval(x+32,y+6,1.7,1.7),oval(x+62,y,9,5)
+  ])
+  return base(id,[`Clave de fa · línea ${n}`,`F clef · line ${n}`],['En cada uno de los tres compases, traza la clave de fa y sus dos puntos. A su derecha, dibuja una redonda centrada en la línea que pasa entre los puntos. Esa nota es fa3.','In each of the three measures, trace the F clef and its two dots. To its right, draw a whole note centered on the line between the dots. That note is F3.'],strokes,[],[138,258])
+ }
+ if(id==='tremolo-interval')return base(id,['Trémolo entre dos notas','Two-note tremolo'],['Traza dos barras entre las plicas para alternar las dos alturas.','Trace two strokes between the stems to alternate the pitches.'],[line(111,101,210,89),line(111,107,210,95)],[{x:92,y:128,open:true},{x:224,y:116,open:true}],[])
+ if(/^tremolo[123]$/.test(id)){
+  const count=Number(id.slice(-1)), note=defaults[0], stemTop=note.y-42
+  const strokes=upStemTremolo(note.x+5,stemTop,12,count).map(s=>line(s.x1,s.y1,s.x2,s.y2))
+  const titles=['Un trazo de trémolo','Dos trazos de trémolo','Tres trazos de trémolo']
+  return base(id,[titles[count-1],`${count}-stroke tremolo`],basicTip,strokes,defaults.map((n,i)=>i===0?{...n,stemTop}:n))
+ }
+ if(['segno','coda','volta1','volta2','measure-repeat'].includes(id)){let strokes:WritingStroke[]=[];if(id==='segno')strokes=[curve(210,41,192,58,173,34),curve(192,58,174,77,213,85),line(174,79,210,39),oval(174,50,1.5,1.5),oval(210,69,1.5,1.5)];if(id==='coda')strokes=[oval(194,56,13,13),line(175,56,213,56),line(194,37,194,75)];if(id.startsWith('volta'))strokes=[line(156,62,156,40,240,40,240,62),...traceWord(id==='volta1'?'1.':'2.',165,44,1.3)];if(id==='measure-repeat')strokes=[line(178,118,207,89),oval(180,94,2,2),oval(205,115,2,2)];return base(id,[{segno:'Segno',coda:'Coda',volta1:'Primera casilla',volta2:'Segunda casilla','measure-repeat':'Repetir compás'}[id]!,id],basicTip,strokes)}
+ return base(id,[id,id],basicTip,traceWord(id,85,['ppp','pp','p','mp','mf','f','ff','fff','fp','pf','sfz','fz','rfz','subito p','subito f'].includes(id)?178:43,Math.min(2,260/(id.length*8))))
+}
+export const traceGroups:Record<string,string[]>={
+ accidentals:['sharp','flat','natural','double-sharp','double-flat'],signatures:['sharp-order','flat-order'],flags:['flag1','flag2','beam1','beam2'],ties:['tie-within','tie-across'],
+ '7.1':['ppp','pp','p','mp','mf','f','ff','fff','crescendo','diminuendo','swell','fp','pf','sfz','fz','rfz','subito p','subito f'],
+ '7.2':['accent','marcato','sfz','fz','rfz','fp'],
+ '7.3':['Grave','Largo','Larghetto','Lento','Adagio','Adagietto','Andante','Andantino','Moderato','Allegretto','Allegro','Vivace','Presto','Prestissimo','accel.','ritard.','rall.','riten.','rubato','piu mosso','meno mosso','a tempo','Tempo 1','fermata','breath','caesura','morendo','smorz.','calando','perdendosi','poco a poco','molto'],
+ '7.4':['slur','phrase','legato','non-legato','portato','staccato','staccatissimo','tenuto','accent','marcato'],
+ '7.5':['phrase','breath','caesura','fermata','espress.','cantabile','dolce','dolcissimo','grazioso','giocoso','scherzando','tranquillo','sostenuto','maestoso','marziale','agitato','appassionato','con brio','con fuoco','misterioso','doloroso'],
+ '7.6':['appoggiatura','acciaccatura','trill','lower-mordent','upper-mordent','turn','ottava-up','ottava-down','gliss-up','gliss-down'],
+ '8.1':['barline','double-bar','final','repeat-start','repeat-end','volta1','volta2'],
+ '8.2':['D.C. al Fine','D.S. al Fine','D.C. al Coda','D.S. al Coda','segno','coda','Fine'],
+ '8.3':['segno','coda','Fine','volta1','volta2','1. tacet'],
+ '8.4':['tremolo1','tremolo2','tremolo3','tremolo-interval'],
+ 'applied-C':['clef-C1','clef-C2','clef-C3','clef-C4','clef-C5'],
+ 'applied-F':['clef-F4','clef-F3'],
+ '8.5':['tremolo1','tremolo2','tremolo3'],
+}
+
+
+/** Reveal a name only after the complete accidental, never after a partial stroke. */
+export function completedTracePitchNames(model:TraceModel,completedStrokes:number,es:boolean):string[]{
+ const order=model.id==='sharp-order'||model.id==='flat-order'
+ const sharp=model.id==='sharp-order'
+ const kind=order?(sharp?'sharp':'flat'):model.id
+ const suffix:Record<string,[string,string]>={
+  sharp:['sostenido','sharp'],flat:['bemol','flat'],natural:['natural','natural'],
+  'double-sharp':['doble sostenido','double sharp'],'double-flat':['doble bemol','double flat'],
+ }
+ if(!suffix[kind])return []
+ const names=order?(sharp?(es?['Fa','Do','Sol','Re','La','Mi','Si']:['F','C','G','D','A','E','B']):(es?['Si','Mi','La','Re','Sol','Do','Fa']:['B','E','A','D','G','C','F'])):[es?'Mi':'E']
+ const strokesPerSign=accidental(kind,0,0).length
+ return names.slice(0,Math.floor(completedStrokes/strokesPerSign)).map(name=>name+' '+suffix[kind][es?0:1])
+}

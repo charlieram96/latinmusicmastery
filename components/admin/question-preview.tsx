@@ -1,5 +1,6 @@
 'use client'
 
+import {assessmentDurationLanguage} from '@/lib/solfeo/duration-language'
 import { AdminText } from '@/components/admin/admin-text'
 
 
@@ -25,10 +26,10 @@ export function QuestionPreview({ question }: { question: QuizQuestion }) {
   const { bannerCorrect } = useAnswerLabels()
   const [lang, setLang] = useState<'en' | 'es'>('en')
   const shown = useMemo(() => {
-    if (lang === 'en') return question
+    if (lang === 'en') return assessmentDurationLanguage(question,lang)
     const clone = JSON.parse(JSON.stringify(question)) as Record<string, unknown>
     localizeRow(clone, 'es', QUIZ_FIELDS)
-    return clone as unknown as QuizQuestion
+    return assessmentDurationLanguage(clone as unknown as QuizQuestion,lang)
   }, [question, lang])
   const [answer, setAnswer] = useState<unknown>(() => seedAnswers([question])[question.id])
   const [graded, setGraded] = useState(false)

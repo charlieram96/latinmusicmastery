@@ -12,9 +12,12 @@ export function rhythmWritingStrokes(index:number,rest:boolean,x:number,y:number
   const head=Array.from({length:129},(_,i)=>{const a=Math.PI+i/128*2*Math.PI;return{x:x+rx*Math.cos(a)*Math.cos(angle)-ry*Math.sin(a)*Math.sin(angle),y:y+rx*Math.cos(a)*Math.sin(angle)+ry*Math.sin(a)*Math.cos(angle)}})
   const out:WritingStroke[]=[{...stroke(head,'head'),fill:index>=2}]
   if(index===0)return out
-  const stemX=x+22,top=y-(index>=5?135:105)
+  const flagCount=Math.max(0,index-2)
+  // Raise the attachment points together, preserving each finger-sized curve.
+  const stemHeight=flagCount===0?105:flagCount<=2?130:153
+  const stemX=x+22,top=y-stemHeight
   out.push(stroke(line(stemX,y-7,stemX,top),'stem'))
-  for(let flag=0;flag<Math.max(0,index-2);flag++){const fy=top+flag*14
+  for(let flag=0;flag<flagCount;flag++){const fy=top+flag*14
    out.push(stroke(curve({x:stemX,y:fy},{x:stemX+8,y:fy+23},{x:stemX+46,y:fy+21},{x:stemX+25,y:fy+58}),'flag'))
   }
   return out

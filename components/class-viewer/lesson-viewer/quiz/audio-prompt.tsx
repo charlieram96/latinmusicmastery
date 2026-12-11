@@ -25,7 +25,10 @@ function fmt(seconds: number): string {
 export function AudioPrompt({ src, metronome = {} }: { src: string; metronome?: QuizClickSettings }) {
   const { t, locale } = useTranslation()
   const interval=useMemo(()=>intervalQuizAudio(src),[src])
-  const clipSettings=interval?{bpm:interval.bpm,beatTimes:interval.beatTimes}:metronome
+  // These original dictation recordings open with one measured bar at quarter = 96.
+  const dictation=/^\/local-course-assets\/solfeo\/exercise-audio\/local-solfeo-m12-c0([2-7])-tempo-v1\.m4a$/.exec(src)
+  const clipSettings:QuizClickSettings=dictation?{...metronome,bpm:96,beatsPerBar:dictation[1]==='4'?3:2,embeddedCountIn:true}:interval?{bpm:interval.bpm,beatTimes:interval.beatTimes}:metronome
+  const beatsPerBar=clipSettings.beatsPerBar??4
   const [click, setClick] = useState(true)
   const [tempo, setTempo] = useState(clipSettings.bpm ?? 90)
   // Authored tempo is authoritative even when an open quiz receives updated metadata.
@@ -54,12 +57,12 @@ export function AudioPrompt({ src, metronome = {} }: { src: string; metronome?: 
           />
         ))}
       </div>
-      <span className="text-xs tabular-nums text-muted-foreground">{sound.loading ? (locale==='es'?'Cargando audio…':'Loading audio…') : preparation.count ? `${locale==='es'?'Preparación':'Count-in'}: ${preparation.count} / 4` : playing ? t('dashboard.classViewer.quiz.audio.playing') : fmt(duration)}</span>
+      <span className="text-xs tabular-nums text-muted-foreground">{sound.loading ? (locale==='es'?'Cargando audio…':'Loading audio…') : preparation.count ? `${locale==='es'?'Preparación':'Count-in'}: ${preparation.count} / ${beatsPerBar}` : playing ? t('dashboard.classViewer.quiz.audio.playing') : fmt(duration)}</span>
       <div className="col-span-3 flex flex-wrap items-center gap-3 text-sm">
         <label className="flex items-center gap-2"><input type="checkbox" disabled={preparation.count>0} checked={click} onChange={e=>setClick(e.target.checked)}/>{locale==='es'?'Metrónomo':'Metronome'}</label>
         <label className="flex items-center gap-2">♩ BPM<input aria-label={locale==='es'?'Tempo del metrónomo':'Metronome tempo'} type="number" disabled={active || clipSettings.bpm !== undefined} min={20} max={300} value={playbackTempo} onChange={e=>{const n=Number(e.target.value);if(n>=20&&n<=300)setTempo(n)}} className="w-20 rounded border bg-background px-2 py-1"/></label>
       </div>
-      <p className="col-span-3 text-xs text-muted-foreground">{locale==='es'?'Cuenta previa: 4 tiempos antes de escuchar.':'Count-in: 4 beats before listening.'}</p>
+      <p className="col-span-3 text-xs text-muted-foreground">{locale==='es'?`Cuenta previa: ${beatsPerBar} tiempos antes de escuchar.`:`Count-in: ${beatsPerBar} beats before listening.`}</p>
       {interval&&<details key={src} className="group col-span-3 min-w-0 rounded-xl border border-primary/80">
         <summary className="min-h-11 cursor-pointer px-4 py-3 text-sm font-semibold text-primary focus-visible:outline-2 focus-visible:outline-primary">
           <span className="group-open:hidden">{locale==='es'?'Pista: mostrar piano y pentagrama':'Hint: show piano and staff'}</span>

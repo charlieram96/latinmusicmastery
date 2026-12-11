@@ -80,3 +80,43 @@ it('plays a chord simultaneously without a count-in and stops all voices on repl
  for(const voice of voices.slice(0,3))expect(voice.stop).toHaveBeenCalledTimes(2)
  act(()=>result.current.stop())
 })
+it('aligns a triple meter after one preparation measure and highlights each subdivision',async()=>{
+ vi.useFakeTimers()
+ const voices:Array<{frequency:{value:number};start:ReturnType<typeof vi.fn>;stop:ReturnType<typeof vi.fn>}>=[]
+ class FakeAudio {
+  currentTime=0;destination={};resume=vi.fn().mockResolvedValue(undefined);close=vi.fn()
+  createOscillator(){const o={frequency:{value:0},connect:vi.fn(),disconnect:vi.fn(),start:vi.fn(),stop:vi.fn()};voices.push(o);return o}
+  createGain(){return {gain:{setValueAtTime:vi.fn(),linearRampToValueAtTime:vi.fn()},connect:vi.fn(),disconnect:vi.fn()}}
+ }
+ vi.stubGlobal('AudioContext',FakeAudio)
+ const {result}=renderHook(()=>useNoteDemonstration({bpm:60,beatsPerBar:3}))
+ await act(async()=>result.current.play(Array.from({length:9},(_,index)=>({frequency:392,beats:1/3,index}))))
+ const clicks=voices.filter(v=>v.frequency.value>=1000)
+ expect(clicks).toHaveLength(6)
+ expect(clicks[3].frequency.value).toBe(clicks[0].frequency.value)
+ expect(clicks[3].start.mock.calls[0][0]).toBeCloseTo(3.03)
+ act(()=>vi.advanceTimersByTime(3040));expect(result.current.active).toBe(0);expect(result.current.beatNumber).toBe(1)
+ act(()=>vi.advanceTimersByTime(340));expect(result.current.active).toBe(1);expect(result.current.beatNumber).toBe(1)
+ act(()=>vi.advanceTimersByTime(670));expect(result.current.active).toBe(3);expect(result.current.beatNumber).toBe(2)
+ act(()=>result.current.stop());expect(result.current.active).toBeNull()
+})
+
+it.each([[2,2],[3,2],[4,2],[2,3],[3,3],[4,3]])('uses one full preparation measure for %i beats with %i subdivisions',async(beats,parts)=>{
+ vi.useFakeTimers()
+ const voices:Array<{frequency:{value:number};start:ReturnType<typeof vi.fn>;stop:ReturnType<typeof vi.fn>}>=[]
+ class FakeAudio {
+  currentTime=0;destination={};resume=vi.fn().mockResolvedValue(undefined);close=vi.fn()
+  createOscillator(){const o={frequency:{value:0},connect:vi.fn(),disconnect:vi.fn(),start:vi.fn(),stop:vi.fn()};voices.push(o);return o}
+  createGain(){return {gain:{setValueAtTime:vi.fn(),linearRampToValueAtTime:vi.fn()},connect:vi.fn(),disconnect:vi.fn()}}
+ }
+ vi.stubGlobal('AudioContext',FakeAudio)
+ const {result}=renderHook(()=>useNoteDemonstration({bpm:80,beatsPerBar:beats}))
+ await act(async()=>result.current.play(Array.from({length:beats*parts},(_,index)=>({frequency:392,beats:1/parts,index}))))
+ const notes=voices.filter(v=>v.frequency.value===392),clicks=voices.filter(v=>v.frequency.value>=1000)
+ expect(clicks).toHaveLength(beats*2)
+ expect(notes[0].start.mock.calls[0][0]).toBeCloseTo(.03+beats*.75)
+ expect(clicks[beats].start.mock.calls[0][0]).toBe(notes[0].start.mock.calls[0][0])
+ act(()=>vi.advanceTimersByTime(40));expect(result.current.count).toBe(beats);expect(result.current.active).toBeNull()
+ act(()=>vi.advanceTimersByTime(beats*750));expect(result.current.count).toBe(0);expect(result.current.active).toBe(0);expect(result.current.beatNumber).toBe(1)
+ act(()=>result.current.stop())
+})

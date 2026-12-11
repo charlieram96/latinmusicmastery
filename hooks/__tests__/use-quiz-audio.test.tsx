@@ -5,7 +5,7 @@ import {afterEach,expect,it,vi} from 'vitest'
 import {useQuizAudio} from '../use-quiz-audio'
 ;(globalThis as unknown as {IS_REACT_ACT_ENVIRONMENT:boolean}).IS_REACT_ACT_ENVIRONMENT=true
 afterEach(()=>{vi.unstubAllGlobals();vi.useRealTimers()})
-it('schedules count-in, music and uninterrupted click on one clock, with phase-preserving pause',async()=>{
+it.each([2,3,4,7])('in a %i-beat meter, schedules count-in, music and uninterrupted click on one clock, with phase-preserving pause',async(beatsPerBar)=>{
  vi.useFakeTimers();let time=10
  const tones:any[]=[],music:any[]=[]
  const node=()=>({connect:vi.fn(),disconnect:vi.fn(),start:vi.fn(),stop:vi.fn(),onended:null})
@@ -18,19 +18,19 @@ it('schedules count-in, music and uninterrupted click on one clock, with phase-p
  vi.stubGlobal('AudioContext',FakeAudio)
  let resolveFetch!:(value:unknown)=>void
  vi.stubGlobal('fetch',vi.fn(()=>new Promise(r=>{resolveFetch=r})))
- let sound!:ReturnType<typeof useQuizAudio>;const settings={bpm:90}
+ let sound!:ReturnType<typeof useQuizAudio>;const settings={bpm:90,beatsPerBar}
  function Probe(){sound=useQuizAudio('/test.wav',settings,90,true);return null}
  const root=createRoot(document.createElement('div'));act(()=>root.render(<Probe/>))
  let promise!:Promise<void>;await act(async()=>{promise=sound.play();await Promise.resolve()})
  expect(sound.loading).toBe(true);expect(tones).toHaveLength(0)
  await act(async()=>{resolveFetch({ok:true,arrayBuffer:async()=>new ArrayBuffer(8)});await promise})
- expect(tones).toHaveLength(14);expect(music).toHaveLength(1)
+ expect(tones).toHaveLength(beatsPerBar+10);expect(music).toHaveLength(1)
  const start=music[0].start.mock.calls[0][0]
- expect(start).toBeCloseTo(10.06+8/3)
- for(let i=0;i<14;i++)expect(tones[i].start.mock.calls[0][0]).toBeCloseTo(10.06+i*2/3)
- expect(tones[4].start.mock.calls[0][0]).toBe(start)
+ expect(start).toBeCloseTo(10.06+beatsPerBar*2/3)
+ for(let i=0;i<beatsPerBar+10;i++)expect(tones[i].start.mock.calls[0][0]).toBeCloseTo(10.06+i*2/3)
+ expect(tones[beatsPerBar].start.mock.calls[0][0]).toBe(start)
  // The unknown note begins after a whole-note reference plus one full beat.
- expect(tones[9].start.mock.calls[0][0]).toBeCloseTo(start+10/3)
+ expect(tones[beatsPerBar+5].start.mock.calls[0][0]).toBeCloseTo(start+10/3)
  time=start+1;act(()=>sound.pause());expect(sound.playing).toBe(false);expect(music[0].stop).toHaveBeenCalled()
  await act(async()=>sound.play());expect(fetch).toHaveBeenCalledTimes(1)
  expect(music[1].start.mock.calls[0][1]).toBeCloseTo(1);expect(sound.count).toBe(0)

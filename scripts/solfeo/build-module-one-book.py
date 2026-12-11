@@ -24,6 +24,9 @@ class SVGCanvas(canvas.Canvas):
   a,b,c,d,e,f=self._currentMatrix
   return f'matrix({a} {-b} {c} {-d} {e} {self.height-f})'
  def color(self,c):return '#'+''.join(f'{round(v*255):02x}' for v in (c.red,c.green,c.blue))
+ def setDash(self,array=(),phase=0):
+  super().setDash(array,phase)
+  self._lineDash=((array,phase),0) if isinstance(array,(int,float)) else (array,phase)
  def add(self,tag,attrs,fill=0,stroke=1,body=None):
   a=f' transform="{self.transform_attr()}" fill="{self.color(self._fillColorObj) if fill else "none"}" stroke="{self.color(self._strokeColorObj) if stroke else "none"}" stroke-width="{self._lineWidth}"'
   dash=getattr(self,'_lineDash',None)
@@ -42,14 +45,30 @@ assets={}
 def vector(b):
  key=hashlib.sha256(json.dumps(b,sort_keys=True).encode()).hexdigest()[:16]
  if key in assets:return key
+ original_width=ns['CW'];width=ns['W']
+ if b['kind']=='score':
+  for row in b.get('rows',[]):
+   if row.get('bars') and not any(row.get(k) for k in ('noteOffsets','alignBeats','equivalentPair','centerWholeMeasures')):
+    needed=90+abs(row.get('key',0))*6+sum(18+sum(ns['engraving_gaps'](bar,row.get('space',8),row.get('key',0))) for bar in row['bars'])
+    ns['CW']=max(ns['CW'],needed)
+  width=ns['CW']+2*ns['M']
  h=b.get('height',160)+24;c=SVGCanvas(h);ns['c']=c;hits=[];old=ns['note']
  def note(*a,**kw):
   c.elements.append(f'<g class="manual-note" style="--note-order:{len(hits)}">');y=old(*a,**kw);c.elements.append('</g>');hits.append(dict(pitch=a[0],x=a[1]+4,y=h-y,dur=kw.get('dur',a[4] if len(a)>4 else 4)));return y
  ns['note']=note
+ old_glyph=ns['glyph']
+ def glyph(code,x,y,size,*a,**kw):
+  is_rest=b.get('captureRestEvents') and 0xe4e3<=code<=0xe4eb
+  if is_rest:c.elements.append(f'<g class="manual-note" style="--note-order:{len(hits)}">')
+  result=old_glyph(code,x,y,size,*a,**kw)
+  if is_rest:
+   c.elements.append('</g>');hits.append(dict(pitch='rest',rest=True,x=x+4,y=h-y,dur=2**(code-0xe4e3)))
+  return result
+ ns['glyph']=glyph
  try:ns['diagram'](b,h-12)
- finally:ns['note']=old
+ finally:ns['note']=old;ns['glyph']=old_glyph;ns['CW']=original_width
  if b['kind']=='parts-map' and hits:hits[0]['beats']=.75
- assets[key]=dict(width=ns['W'],height=h,svg=''.join(c.elements),notes=hits,kind=b['kind'])
+ assets[key]=dict(width=width,height=h,svg=''.join(c.elements),notes=hits,kind=b['kind'])
  return key
 pages=ns['DATA']['pages'];lessons=[]
 anchors=['nomenclatura','pentagrama','sol','adicionales','figuras','relaciones','partes','taller-1','examen-m01']

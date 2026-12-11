@@ -45,7 +45,7 @@ export function ClefNoteJourneys({settings,explanation=[]}:{settings:Demonstrati
         <rect x={x-26} y="30" width="52" height="148" rx="12" fill="transparent"/>
         {step===-2&&<line x1={x-20} x2={x+20} y1={y} y2={y} stroke="currentColor" strokeWidth="1.5"/>}
         <circle className={s.glow} cx={x} cy={y} r="20" fill="none" stroke="currentColor" strokeWidth="2"/>
-        <ellipse cx={x} cy={y} rx="10" ry="6.4" fill="var(--journey-paper)" stroke="currentColor" strokeWidth="2.8"/>
+        <ellipse cx={x} cy={y} rx="10" ry="6.4" fill="none" stroke="currentColor" strokeWidth="2.8"/>
         <text x={x} y="166" textAnchor="middle" fontSize="15" fontWeight={pitch==='G4'?700:500}>{es?label:pitch}</text>
        </g>
       })}

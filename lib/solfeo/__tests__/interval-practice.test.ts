@@ -8,12 +8,14 @@ import {localizeRow} from '@/lib/i18n/localize'
 import type {QuizQuestion} from '@/types/modules'
 const read=(p:string)=>JSON.parse(readFileSync(p,'utf8'))
 describe('3.3 interval practice and assessment',()=>{
- it('covers every taught interval in eight four-routine groups with varied tonics and valid notation',()=>{
+ it('covers every taught interval in eight routine groups with varied tonics and valid notation',()=>{
   expect(INTERVAL_PRACTICE).toHaveLength(8)
+  expect(INTERVAL_PRACTICE[0].items[0].id).toBe('P1')
+  expect(INTERVAL_PRACTICE.flatMap(g=>g.items)).toHaveLength(32)
   const items=INTERVAL_PRACTICE.flatMap(g=>g.items)
   expect(new Set(items.map(i=>i.id))).toEqual(new Set(Object.values(INTERVAL_FAMILIES).flat().map(i=>i.id)))
   expect(new Set(items.map(i=>i.lower)).size).toBeGreaterThanOrEqual(6)
-  for(const group of INTERVAL_PRACTICE){expect(group.items).toHaveLength(4);for(const item of group.items){
+  for(const group of INTERVAL_PRACTICE){for(const item of group.items){
    expect(lessonNote(item.upper).midi-lessonNote(item.lower!).midi).toBe(item.semitones)
    const letterSteps=(p:string)=>Number(p.at(-1))*7+'CDEFGAB'.indexOf(p[0])
    expect(letterSteps(item.upper)-letterSteps(item.lower!)+1).toBe(item.number)

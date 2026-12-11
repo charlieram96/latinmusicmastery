@@ -1,4 +1,4 @@
-export type QuizClickSettings = { bpm?: number; beatTimes?: number[] }
+export type QuizClickSettings = { bpm?: number; beatsPerBar?: number; embeddedCountIn?: boolean; beatTimes?: number[] }
 export function quizClickSettings(options: unknown): QuizClickSettings {
  const value = (options as {metronome?: QuizClickSettings} | null)?.metronome
  return value && typeof value === 'object' ? value : {}

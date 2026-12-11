@@ -31,7 +31,7 @@ import {OriginStory} from './origin-story'
 import { useBookTranslation } from '@/components/solfeo/use-book-translation'
 import styles from './kids.module.css'
 
-const LessonContext=createContext<{module:number;number:number;title:string}>({module:1,number:1,title:''})
+const LessonContext=createContext<Pick<CourseBookLesson,'module'|'number'|'title'|'vectors'|'courseFarewell'>>({module:1,number:1,title:'',vectors:{}})
 
 function LessonContentChest({page,settings}:{page:ManualPage;settings:DemonstrationSettings&{volume?:number}}) {
  const {es}=useBookTranslation()
@@ -53,7 +53,7 @@ function KidsLessonCover({complete}:{complete:boolean}) {
 function SharedLessonPage({page,settings}:{page:ManualPage;settings:DemonstrationSettings&{volume?:number}}) {
  const kids=useLearningMode()==='kids'
  const book=useContext(LessonContext)
- if(!kids||page.blocks.some(b=>b.vector==='10bc05760e6b9d68'))return <ManualBookPage page={page} settings={settings}/>
+ if(!kids||book.courseFarewell||page.blocks.some(b=>b.vector&&(book.vectors[b.vector]?.repertoire||b.vector==='10bc05760e6b9d68')))return <ManualBookPage page={page} settings={settings}/>
  const step=page.blocks.find(b=>b.type==='interactive')?.step
  let scene
  if(book.module===1&&book.number===1){

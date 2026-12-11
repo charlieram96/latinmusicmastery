@@ -1,9 +1,21 @@
 'use client'
 
-import { createContext, useContext } from 'react'
+import { createContext, useContext, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import Link from 'next/link'
 import { useTranslation } from '@/components/language-provider'
+
+const CourseHeaderDock = createContext<HTMLElement | null>(null)
+const RegisterCourseHeaderDock = createContext<((node:HTMLDivElement|null)=>void)|undefined>(undefined)
+export function CourseSequenceHeaderProvider({children}:{children:ReactNode}){
+ const [dock,setDock]=useState<HTMLDivElement|null>(null)
+ return <RegisterCourseHeaderDock.Provider value={setDock}><CourseHeaderDock.Provider value={dock}>{children}</CourseHeaderDock.Provider></RegisterCourseHeaderDock.Provider>
+}
+/** The footer owns destinations and actions; this is only its second rendering target. */
+export function CourseSequenceHeader(){
+ const register=useContext(RegisterCourseHeaderDock)
+ return register?<div ref={register} data-course-header-sequence className="w-full min-w-0 shrink-0 border-t border-primary/25"/>:null
+}
 
 export const CourseNavigationDock = createContext<HTMLElement | null>(null)
 
@@ -12,7 +24,7 @@ export const CourseSequenceContext = createContext<{previous?: Destination; curr
 
 /** Course order comes from the same ordered classes as the sidebar. */
 export function CourseSequenceNavigation({activity,currentTitle,previousActivity,nextActivity,onCurrentClick}:{onCurrentClick?:()=>void;activity?:string;currentTitle?:string;previousActivity?:Destination;nextActivity?:Destination}) {
- const dock=useContext(CourseNavigationDock)
+ const dock=useContext(CourseNavigationDock),headerDock=useContext(CourseHeaderDock)
  const course=useContext(CourseSequenceContext)
  const {locale}=useTranslation(),es=locale==='es'
  const previous=previousActivity??course.previous,next=nextActivity??course.next
@@ -25,10 +37,15 @@ export function CourseSequenceNavigation({activity,currentTitle,previousActivity
   return destination?.href?<Link className={className} aria-label={ariaLabel} title={title} href={destination.href}>{content}</Link>:<button type="button" className={className} aria-label={ariaLabel} title={title} disabled={!destination} onClick={destination?.onClick}>{content}</button>
  }
  const Current=onCurrentClick?'button':'div'
+ const topNavigation=<nav data-course-sequence="header" aria-label={es?'Secuencia del curso superior':'Top course sequence'} className="grid w-full grid-cols-3 items-center gap-1 py-1 sm:gap-5">
+  {item(previous,es?'Anterior':'Previous')}
+  <Current onClick={onCurrentClick} aria-current="step" title={current} className="min-h-10 min-w-0 border-b-2 border-primary px-2 py-2 text-center text-xs font-semibold text-primary">{current}</Current>
+  {item(next,es?'Siguiente':'Next',true)}
+ </nav>
  const navigation=<div className="lmm-course-footer"><span className="lmm-course-brand" aria-hidden="true"><img src="/lmm-video-watermark.png" alt="" draggable={false}/></span><nav data-course-sequence aria-label={es?'Secuencia del curso':'Course sequence'} className="mx-auto grid w-full max-w-3xl grid-cols-3 items-center gap-2 bg-background px-3 py-2 sm:gap-5">
   {item(previous,es?'Anterior':'Previous')}
   <Current onClick={onCurrentClick} aria-label={es?`Volver al inicio: ${current}`:`Restart: ${current}`} aria-current="step" title={current} className="w-full max-w-60 min-w-0 justify-self-center truncate rounded-md bg-primary px-3 py-2 text-center text-xs font-semibold text-primary-foreground">{current}</Current>
   {item(next,es?'Siguiente':'Next',true)}
  </nav></div>
- return dock ? createPortal(navigation,dock) : navigation
+ return <>{headerDock&&createPortal(topNavigation,headerDock)}{dock ? createPortal(navigation,dock) : navigation}</>
 }

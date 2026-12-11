@@ -2,7 +2,7 @@
   "id": "local-solfeo-kids-m06-c01",
   "module": 6,
   "number": 1,
-  "title": "6.1 · Procedimiento de lectura tonal",
+  "title": "6.2 · Procedimiento de lectura tonal",
   "sourceTopics": [
     "estudio-tonal"
   ],
@@ -113,7 +113,7 @@
   "sourcePages": [
     120
   ],
-  "nextHref": "/dashboard/course/solfeo-infantil-aplicado?class=local-solfeo-kids-m06-c02",
+  "nextHref": "/dashboard/course/solfeo-aplicado?class=local-solfeo-kids-m06-c02",
   "sourceHash": "856faf6738213b22e92b82f9bc5998976b0b305d5343cef8767c05789ba7ec87",
   "questions": [
     {
@@ -162,5 +162,7 @@
       "sourcePage": 120,
       "evidence": "La forma descendente clásica corresponde a la menor natural."
     }
-  ]
+  ],
+  "displayModule": 6,
+  "displayNumber": 2
 }

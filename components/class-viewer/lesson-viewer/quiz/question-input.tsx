@@ -15,6 +15,7 @@ import {MeterDrawingInput} from './meter-drawing-input'
 import {StaffDrawingInput} from './staff-drawing-input'
 import {StaffNoteInput} from './staff-note-input'
 import {AccidentalPlacementInput} from './accidental-placement-input'
+import {SymbolTraceInput} from './symbol-trace-input'
 import { ShortAnswerInput } from './short-answer-input'
 
 export function QuestionInput(props: QuestionInputProps) {
@@ -26,6 +27,7 @@ export function QuestionInput(props: QuestionInputProps) {
   if((q.options as {presentation?:string})?.presentation==='meter-drawing')return <MeterDrawingInput key={q.id} {...props}/>
   if((q.options as {presentation?:string})?.presentation==='staff-note-drawing')return <StaffNoteInput key={q.id} {...props}/>
   if((q.options as {presentation?:string})?.presentation==='accidental-placement')return <AccidentalPlacementInput key={q.id} {...props}/>
+  if((q.options as {presentation?:string})?.presentation==='symbol-trace')return <SymbolTraceInput key={q.id} {...props}/>
   switch (q.question_type) {
     case 'multiple_choice':
     case 'audio_choice':

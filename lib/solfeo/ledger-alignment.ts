@@ -1,8 +1,13 @@
 /** The imported whole-note outline spans x=0..422 font units. Its center is
  * wider than the half/quarter-note anchor; ledger lines must follow the glyph. */
 export function centerWholeNoteLedgers(svg: string): string {
+ const wholeNoteIds = new Set(
+  Array.from(svg.matchAll(/<path\b[^>]*d="M216 125 [^"]*"[^>]*>/g), ([path]) => path.match(/\bid="([^"]+)"/)?.[1])
+   .filter((id): id is string => Boolean(id)),
+ )
  return svg.replace(/<g\b[^>]*class="manual-note"[^>]*>[\s\S]*?<\/g>/g, group => {
-  const head = group.match(/<path\b[^>]*d="M216 125 [^"]*"[^>]*>/)?.[0]
+  const head = group.match(/<path\b[^>]*d="M216 125 [^"]*"[^>]*>/)?.[0] ??
+   Array.from(group.matchAll(/<use\b[^>]*\bhref="#([^"]+)"[^>]*>/g)).find(([, id]) => wholeNoteIds.has(id))?.[0]
   const matrix = head?.match(/transform="matrix\(([^)]+)\)"/)?.[1].trim().split(/[\s,]+/).map(Number)
   if (!matrix || matrix.length !== 6 || matrix[1] !== 0 || matrix[2] !== 0) return group
   const center = matrix[4] + 211 * matrix[0]

@@ -1,6 +1,7 @@
 'use client'
 import {staffDisplayWidth} from '@/lib/solfeo/staff-display'
 import {useId} from 'react'
+import surface from './notation-surface.module.css'
 import {RhythmGlyph} from './rhythm-value-symbol'
 import {TREBLE_CLEF_PATH} from './treble-clef-path'
 import {useBookTranslation} from './use-book-translation'
@@ -19,7 +20,7 @@ function MetricUnitFigure({kind,settings,notes,row}:{kind:string;settings:Demons
  const caption=dotted?'':es?['Unidad de compás','Unidad de tiempo','Unidad de subdivisión'][unit]:['Measure unit','Beat unit','Beat-division unit'][unit]
  return <figure className="mx-auto w-full max-w-3xl rounded-xl border bg-background/50 p-3">
  <div className="overflow-x-auto"><svg viewBox={`0 0 540 ${dotted?205:140}`} style={{width:'100%',height:'auto',minWidth:staffDisplayWidth(540,10),maxHeight:'none'}} role="group" aria-label={dotted?(es?`Puntillo: ejemplo ${row+1}`:`Dot: example ${row+1}`):caption}>
- <defs><marker id={`${id}-${row}`} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8" fill="#f58215"/></marker></defs>
+ <defs><marker id={`${id}-${row}`} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8" fill="var(--notation-accent)"/></marker></defs>
  <g stroke="currentColor" opacity=".45">{[55,65,75,85,95].map(y=><line key={y} x1="10" x2="515" y1={y} y2={y}/>)}</g>
  <path d={TREBLE_CLEF_PATH} transform="translate(-61 8.2) scale(.32)" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round"/>
  <g fill="currentColor" fontFamily="serif" fontSize="26" fontWeight="bold" textAnchor="middle"><text x="58" y="75">4</text><text x="58" y="95">4</text></g>
@@ -28,7 +29,7 @@ function MetricUnitFigure({kind,settings,notes,row}:{kind:string;settings:Demons
  </g>)}
  <g stroke="currentColor"><line x1="510" x2="510" y1="55" y2="95"/><line x1="516" x2="516" y1="55" y2="95" strokeWidth="3"/></g>
  {!dotted&&<text x="270" y="125" textAnchor="middle" fill="currentColor" fontSize="15" fontWeight="600">{caption}</text>}
- {dotted&&<g fill="currentColor" fontSize="12" textAnchor="middle">{notes.map((n,i)=><g key={i}><path d={`M${n.x-25} 119 L${n.x-4} 91`} stroke="#f58215" fill="none" markerEnd={`url(#${id}-${row})`}/><text x={n.x-25} y="137">{es?(n.index===1?'Blanca: 2 tiempos':n.index===2?'Negra: 1 tiempo':'Corchea: ½ tiempo'):(n.index===1?'Half: 2 beats':n.index===2?'Quarter: 1 beat':'Eighth: ½ beat')}</text>{n.dot&&<><path d={`M${n.x+56} 151 L${n.x+18} 85`} stroke="#f58215" fill="none" markerEnd={`url(#${id}-${row})`}/><text x={n.x+56} y="167">{es?'Puntillo: ':'Dot: '}{n.index===1?'1':'½'} {es?'tiempo':'beat'}</text></>}</g>)}<text x="270" y="193" fontWeight="600">{row===0?(es?'Blanca con puntillo: 3 tiempos + negra: 1 = 4 tiempos':'Dotted half: 3 beats + quarter: 1 = 4 beats'):(es?'2 + 1 + ½ + ½ = 4 tiempos':'2 + 1 + ½ + ½ = 4 beats')}</text></g>}
+ {dotted&&<g className={surface.annotation} fontSize="12" textAnchor="middle">{notes.map((n,i)=><g key={i}><path d={`M${n.x-25} 119 L${n.x-4} 91`} stroke="currentColor" fill="none" markerEnd={`url(#${id}-${row})`}/><text x={n.x-25} y="137">{es?(n.index===1?'Blanca: 2 tiempos':n.index===2?'Negra: 1 tiempo':'Corchea: ½ tiempo'):(n.index===1?'Half: 2 beats':n.index===2?'Quarter: 1 beat':'Eighth: ½ beat')}</text>{n.dot&&<><path d={`M${n.x+56} 151 L${n.x+18} 85`} stroke="currentColor" fill="none" markerEnd={`url(#${id}-${row})`}/><text x={n.x+56} y="167">{es?'Puntillo: ':'Dot: '}{n.index===1?'1':'½'} {es?'tiempo':'beat'}</text></>}</g>)}<text x="270" y="193" fontWeight="600">{row===0?(es?'Blanca con puntillo: 3 tiempos + negra: 1 = 4 tiempos':'Dotted half: 3 beats + quarter: 1 = 4 beats'):(es?'2 + 1 + ½ + ½ = 4 tiempos':'2 + 1 + ½ + ½ = 4 beats')}</text></g>}
  </svg></div>
  <figcaption className="mt-3 flex flex-col items-center gap-2">
  <ListenExampleCard playing={demo.playing} onClick={()=>demo.playing?demo.stop():void demo.play(notes.map((n,i)=>({frequency:lessonNote('G4').frequency,beats:n.beats,index:row*10+i})),{minimumBeats:4})} detail={es?'Negra = 60 · Metrónomo durante todo el ejemplo · 4 tiempos de preparación':'Quarter = 60 · Metronome throughout · 4-beat count-in'}/>

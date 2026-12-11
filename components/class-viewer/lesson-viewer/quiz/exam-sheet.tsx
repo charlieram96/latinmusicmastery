@@ -141,7 +141,7 @@ export function ExamSheet({
                 key={q.id}
                 id={`sq-${q.id}`}
                 className={cn(
-                  'grid content-start gap-3.5 rounded-2xl border bg-card p-[18px] transition-colors',
+                  'grid content-start gap-3.5 rounded-2xl border bg-card p-[18px] transition-colors [&:has([data-standard-staff-image])]:col-span-full',
                   (hasDrawingGrid ? (q.options as {presentation?:string})?.presentation === 'rhythm-drawing-grid' : SPANS.has(q.question_type)) && styles.span,
                   tone === null && 'border-border',
                   tone === 'ok' && 'border-success/45',
