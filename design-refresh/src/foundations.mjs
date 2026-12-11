@@ -52,7 +52,7 @@ ${state(classNode('exam'), 'Examen final', 'The module evaluation, always last.'
 <div style="display:flex;gap:20px;align-items:flex-start">
 ${panel('Classic · night', 'In progress: class 1.2, exercise', shell('dark', sidebar({ activeId: '1.2', doneIds: ['1.1'], act: { done: 1, at: 1, total: 3, label: 'Ejercicio' }, standalone: true })), 332, `${callout(1, T + 28)}${callout(2, T + 108)}${callout(3, T + 228)}${callout(4, T + 321)}${callout(5, T + 678)}${callout(6, T + 834)}`)}
 ${panel('Classic · day', 'Further along, with locked classes', shell('', sidebar({ activeId: '1.4', doneIds: ['1.1', '1.2', '1.3'], lockedIds: ['1.5', '1.6', 'Examen'], act: { done: 2, at: 2, total: 5, label: 'Ejercicio 2' }, standalone: true })))}
-${panel('Folded', 'One numbered dot per class', `${shell('dark', sidebarMini({ activeId: '1.2', doneIds: ['1.1'], standalone: true }), 76)}${shell('', sidebarMini({ activeId: '1.4', doneIds: ['1.1', '1.2', '1.3'], standalone: true }), 76)}`, 164)}
+${panel('Folded', 'A numbered dot per class', `${shell('dark', sidebarMini({ activeId: '1.2', doneIds: ['1.1'], standalone: true }), 76)}${shell('', sidebarMini({ activeId: '1.4', doneIds: ['1.1', '1.2', '1.3'], standalone: true }), 76)}`, 164)}
 ${panel('Kids · day', 'The same parts, as an adventure trail', shell('kids', sidebar({ kids: true, activeId: '1.2', doneIds: ['1.1'], act: { done: 1, at: 1, total: 3, label: 'Ejercicio' }, standalone: true })))}
 ${panel('Kids · night', 'Three adventures done', shell('kids dark', sidebar({ kids: true, activeId: '1.4', doneIds: ['1.1', '1.2', '1.3'], act: { done: 0, at: 0, total: 4, label: 'Lección' }, standalone: true })))}
 </div>

@@ -50,7 +50,7 @@ ${note ? `<span style="margin-top:1.4cqw;font-size:max(10px,1.15cqw);color:var(-
 }
 
 /** A coaching card over the picture (the cáscara template): dark warm panel, primary edge on the left. */
-export const coachCard = ({ eyebrow, title, x = 'left:3%;top:5%', w = '42%', extra = '' }) => `<div style="position:absolute;${x};max-width:${w};${S.col(0, 'gap:.5cqw;padding:1.5cqw 2.3cqw 1.6cqw 1.9cqw;border-left:max(3px,.45cqw) solid #F28C28;border-radius:0 1.5cqw 1.5cqw 0;background:linear-gradient(120deg,rgba(40,25,12,.95),rgba(17,13,10,.9));box-shadow:0 1.2cqw 3cqw -1cqw rgba(0,0,0,.75)')}">
+export const coachCard = ({ eyebrow, title, x = 'left:3%;top:5%', w = 'max(42%,min(200px,60%))', extra = '' }) => `<div style="position:absolute;${x};max-width:${w};${S.col(0, 'gap:.5cqw;padding:1.5cqw 2.3cqw 1.6cqw 1.9cqw;border-left:max(3px,.45cqw) solid #F28C28;border-radius:0 1.5cqw 1.5cqw 0;background:linear-gradient(120deg,rgba(40,25,12,.95),rgba(17,13,10,.9));box-shadow:0 1.2cqw 3cqw -1cqw rgba(0,0,0,.75)')}">
 <span style="font-size:max(8.5px,1.15cqw);font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:#F7A552;white-space:nowrap">${eyebrow}</span>
 <span style="font-family:var(--head);font-size:max(12px,2.2cqw);font-weight:800;letter-spacing:-.01em;line-height:1.12;color:#fff">${title}</span>${extra}
 </div>`

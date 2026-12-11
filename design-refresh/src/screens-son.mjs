@@ -37,6 +37,35 @@ const states = (list, start = 0) => ({
 })
 const tick = icon('check', 12, { sw: 3.2, style: 'display:inline-block;vertical-align:-1.5px' })
 
+/**
+ * The text under a picture, as a column that gives way in order when the window is short. Each part
+ * has a height and a rank: rank 0 always shows, the highest rank leaves first, and a paragraph
+ * (`lines`) loses lines before it leaves. Nothing is cut mid-line and the actions are never lost.
+ * parts: { key, h, rank, html } or { key, rank, lines, lh, text } · returns { html, css }.
+ */
+function under(name, parts, { gap = 10, x = '' } = {}) {
+  const hOf = (p) => (p.lines ? p.lines * p.lh : p.h)
+  const need = (keep, swap = null) => keep.reduce((n, p) => n + (swap && swap[0] === p ? swap[1] : hOf(p)), 0) + gap * Math.max(0, keep.length - 1)
+  const at = (px, rule) => `@container ${name} (max-height:${(px - 0.5).toFixed(1)}px){${rule}}`
+  let css = ''
+  for (const r of [...new Set(parts.map((p) => p.rank))].filter(Boolean).sort((a, b) => b - a)) {
+    const keep = parts.filter((p) => p.rank <= r)
+    for (const p of parts.filter((q) => q.rank === r)) {
+      const min = p.min ?? 2
+      if (p.lines) for (let n = p.lines; n > min; n--) css += at(need(keep, [p, n * p.lh]), `.${name}-${p.key}{-webkit-line-clamp:${n - 1}!important}`)
+      css += at(need(keep, p.lines ? [p, min * p.lh] : null), `.${name}-${p.key}{display:none!important}`)
+    }
+  }
+  const cell = (p) => (p.lines
+    ? `<p class="${name}-${p.key}" style="${S.p(p.size ?? 14, `flex:none;line-height:${p.lh}px;display:-webkit-box;-webkit-line-clamp:${p.lines};-webkit-box-orient:vertical;overflow:hidden`)}">${p.text}</p>`
+    : `<div class="${name}-${p.key}" style="display:flex;align-items:center;flex:none;min-width:0;height:${p.h}px">${p.html}</div>`)
+  return {
+    html: `<div style="container:${name} / size;flex:1;min-width:0;min-height:0;overflow:hidden;${x}"><div style="${S.col(gap, 'padding:0 6px 0 4px')}">${parts.map(cell).join('')}</div></div>`,
+    css,
+  }
+}
+const oneLine = 'min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis'
+
 // ---------- the path of an exercise that is graded: watch, check, play, results ----------
 const PATH = [['Demostración', 'ver'], ['Revisión', 'revision'], ['Tu turno', 'turno'], ['Resultados', 'resultados']]
 const passNote = `<span class="lmm-hide-md" style="${S.row(7, 'font-size:12.5px;color:var(--ink3);white-space:nowrap')}">${icon('target', 14)}Se aprueba con 75 % y el ejercicio completo</span>`
@@ -59,6 +88,17 @@ const withPath = (row, inner) => `<div style="display:grid;grid-template-columns
 // ---------- S1 · video lesson with synchronized score (class 3.2, Lección) ----------
 export function sonLeccion({ dark = true } = {}) {
   const f = F(dark)
+  // Title and actions always show; the description, then the teacher, then the eyebrow give way.
+  const info = under('lesson-info', [
+    { key: 'eyebrow', h: 14, rank: 1, html: `<span style="${S.eyebrow(`font-size:10.5px;${oneLine}`)}">Lección · 7:20 · Subtítulos en 8 idiomas</span>` },
+    { key: 'title', h: 24, rank: 0, html: `<h2 style="${S.h(20, 800, `letter-spacing:-.02em;line-height:1.2;${oneLine}`)}">Ritmo Básico en el Son Cubano</h2>` },
+    { key: 'teacher', h: 30, rank: 2, html: teacherRow },
+    { key: 'text', rank: 3, lines: 4, lh: 22.4, text: 'Esta lección presenta el ritmo básico del timbal en el Son cubano y su importancia para sostener el groove, mantener la estabilidad rítmica y conectar la percusión con el conjunto.' },
+    { key: 'actions', h: 36, rank: 0, html: `<div style="${S.row(8)}">
+<a href="${H('Son-notas')}" class="lift" style="${S.btn('flex:none;height:34px;padding:0 12px;font-size:13px')}">${icon('book-open', 14)}Notas y explicación${icon('chevron-down', 14)}</a>
+<a href="${H('Son-notas')}" class="ghost" style="${S.ghost('flex:none;height:34px;font-size:13px')}">${icon('message-circle', 14)}Discusión · 3</a>
+</div>` },
+  ])
   const video = `<section aria-label="Video de la lección" style="${S.col(14, 'min-width:0;min-height:0')}">
 ${picture({
     caption: 'Video de la lección',
@@ -66,16 +106,7 @@ ${picture({
       + glass(`${icon('check', 13, { sw: 3 })}Animaciones`, 'right:2.4%;top:3.6%', 'aria-pressed="true" aria-label="Ocultar las animaciones de la lección"')
       + watermark('bottom:8.6%'),
   })}
-<div style="${S.col(10, 'flex:1;min-height:0;padding:0 6px 0 4px;overflow:hidden')}">
-<span style="${S.eyebrow('font-size:10.5px')}">Lección · 7:20 · Subtítulos en 8 idiomas</span>
-<h2 style="${S.h(20, 800, 'letter-spacing:-.02em;line-height:1.2')}">Ritmo Básico en el Son Cubano</h2>
-${teacherRow}
-<p style="${S.p(14, 'line-height:1.6;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden')}">Esta lección presenta el ritmo básico del timbal en el Son cubano y su importancia para sostener el groove, mantener la estabilidad rítmica y conectar la percusión con el conjunto.</p>
-<div style="${S.row(8, 'margin-top:2px;flex-wrap:wrap')}">
-<a href="${H('Son-notas')}" class="lift" style="${S.btn('height:34px;padding:0 12px;font-size:13px')}">${icon('book-open', 14)}Notas y explicación${icon('chevron-down', 14)}</a>
-<a href="${H('Son-notas')}" class="ghost" style="${S.ghost('height:34px;font-size:13px')}">${icon('message-circle', 14)}Discusión · 3</a>
-</div>
-</div>
+${info.html}
 </section>`
   const score = scorePane({
     title: 'Partitura · Cáscara timbal', meta: '9 compases · 4/4 · 120 BPM',
@@ -89,7 +120,7 @@ ${score}
 </div>`
   return dbScreen({
     ...klass(f, dark), i: 0, title: 'Son Cubano Timbal · Lección con partitura sincronizada', doneItems: 0,
-    body,
+    body, extraCss: info.css,
     bar: transport({ time: '1:25', total: '7:20', pct: 19.3, playing: true, sections: RITMO_SECTIONS, reads: [['Compás', '3 / 9'], ['Tiempo', '3']], bpm: 120, action: { label: 'Siguiente', icon: 'arrow-right', href: H(f.ver) }, clips: 2 }),
     navHrefs: { nextHref: H(f.ver) },
   })
@@ -113,6 +144,14 @@ ${picture({ caption: 'Video del ejercicio', x: 'width:min(100cqw,calc(100cqh * 1
 // ---------- S3 · the demonstration of a graded exercise (class 3.2, Ejercicio 1, Watch) ----------
 export function sonVer({ dark = true } = {}) {
   const f = F(dark)
+  // The title always shows; the description, the hint, what to do and the eyebrow give way in that order.
+  const info = under('demo-info', [
+    { key: 'eyebrow', h: 14, rank: 1, html: `<span style="${S.eyebrow(`font-size:10.5px;${oneLine}`)}">Ejercicio 1 · Demostración · 0:22</span>` },
+    { key: 'title', h: 24, rank: 0, html: `<h2 style="${S.h(20, 800, `letter-spacing:-.02em;line-height:1.2;${oneLine}`)}">${EJ1}</h2>` },
+    { key: 'what', h: 20, rank: 2, html: `<span style="${S.row(8, 'min-width:0;font-size:13.5px;font-weight:600;color:var(--ink)')}"><span style="display:grid;flex:none;color:var(--primary-text)">${icon('video', 15)}</span><span style="${oneLine}">Mira a ${SON.teacher} tocarlo una vez</span></span>` },
+    { key: 'text', rank: 4, lines: 3, lh: 22.4, text: DESC_EJ1 },
+    { key: 'hint', h: 20, rank: 3, html: `<span style="${S.row(8, 'min-width:0;font-size:12.5px;color:var(--ink3)')}"><span style="display:grid;flex:none">${icon('repeat', 14)}</span><span style="${oneLine}">Toca una sección para repetirla. Arrastra el divisor o elige un diseño.</span></span>` },
+  ], { gap: 9 })
   const video = `<section aria-label="Demostración del profesor" style="${S.col(12, 'min-width:0;min-height:0')}">
 ${picture({
     caption: 'Video de la demostración',
@@ -121,13 +160,7 @@ ${picture({
       + glass(`${icon('check', 13, { sw: 3 })}Consejos`, 'right:2.4%;top:3.6%', 'aria-pressed="true" aria-label="Ocultar los consejos"')
       + watermark(),
   })}
-<div style="${S.col(9, 'flex:1;min-height:0;padding:0 6px 0 4px;overflow:hidden')}">
-<span style="${S.eyebrow('font-size:10.5px')}">Ejercicio 1 · Demostración · 0:22</span>
-<h2 style="${S.h(20, 800, 'letter-spacing:-.02em;line-height:1.2')}">${EJ1}</h2>
-<span style="${S.row(8, 'font-size:13.5px;font-weight:600;color:var(--ink)')}"><span style="display:grid;color:var(--primary-text)">${icon('video', 15)}</span>Mira a ${SON.teacher} tocarlo una vez</span>
-<p style="${S.p(14, 'line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden')}">${DESC_EJ1}</p>
-<span style="${S.row(8, 'margin-top:1px;font-size:12.5px;line-height:1.45;color:var(--ink3)')}">${icon('repeat', 14)}Toca una sección para repetirla. Arrastra el divisor o elige un diseño.</span>
-</div>
+${info.html}
 </section>`
   const score = scorePane({
     title: 'Partitura · Cáscara timbal', meta: '10 compases · 4/4 · 120 BPM', fade: true,
@@ -141,7 +174,7 @@ ${score}
 </div>`)
   return dbScreen({
     ...klass(f, dark), i: 1, title: 'Son Cubano Timbal · Ejercicio: la demostración del profesor',
-    body,
+    body, extraCss: info.css,
     bar: transport({ time: '0:07', total: '0:22', pct: 31.8, playing: true, sections: [[1.6, 85.8]], loop: [26.8, 43.7], loopOn: true, reads: [['Compás', '4 / 10'], ['Tiempo', '3']], bpm: 120, cc: false, action: { label: 'Tu turno', icon: 'arrow-right', href: H(f.revision) }, clips: 1 }),
     navHrefs: { prevHref: H(f.leccion) },
   })
@@ -153,33 +186,34 @@ export function sonRevision({ dark = true } = {}) {
   const badge = (state) => state === 'done'
     ? `<span role="img" aria-label="Listo" style="display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;background:var(--success);color:var(--surface)">${icon('check', 12, { sw: 3.4 })}</span>`
     : state === 'on' ? `<span role="img" aria-label="Midiendo" style="display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;background:var(--tint2);color:var(--primary-text)"><span style="display:grid;animation:lmm-spin 1.4s linear infinite">${icon('loader', 13, { sw: 2.6 })}</span></span>` : ''
-  const card = ({ title, state = 'todo', art, body }) => `<article aria-label="${title}" style="${S.col(9, `min-width:0;padding:10px 12px 12px;border:1px solid ${state === 'on' ? 'var(--primary)' : 'var(--line2)'};border-radius:16px;background:var(--sunken);${state === 'on' ? 'box-shadow:0 0 0 3px var(--tint),0 16px 30px -18px var(--glow);' : ''}`)}">
+  const card = ({ title, state = 'todo', art, body }) => `<article aria-label="${title}" style="${S.col(9, `container:rvcard / inline-size;min-width:0;padding:10px 12px 12px;border:1px solid ${state === 'on' ? 'var(--primary)' : 'var(--line2)'};border-radius:16px;background:var(--sunken);${state === 'on' ? 'box-shadow:0 0 0 3px var(--tint),0 16px 30px -18px var(--glow);' : ''}`)}">
 <div style="position:relative;display:grid;place-items:center;height:92px;border-radius:11px;background:radial-gradient(70% 100% at 50% 35%,var(--tint2),transparent 72%),var(--well);color:var(--primary-text);overflow:hidden">${art}</div>
 <div style="${S.row(8, 'justify-content:space-between;min-height:22px')}"><h3 style="${S.h(15.5, 800, 'letter-spacing:-.01em')}">${title}</h3>${badge(state)}</div>
 ${body}
 </article>`
   const note = (t, x = '') => `<p style="${S.p(12.5, `line-height:1.45;${x}`)}">${t}</p>`
-  const choice = (label, name, on = false) => `<button role="radio" aria-checked="${on}" class="${on ? '' : 'ghost'}" style="${S.col(4, `align-items:center;justify-content:center;min-width:0;height:54px;padding:0 2px;border:1px solid ${on ? 'var(--primary)' : 'var(--line)'};border-radius:11px;background:${on ? 'var(--tint)' : 'transparent'};font-size:11px;font-weight:${on ? 700 : 600};color:${on ? 'var(--primary-text)' : 'var(--ink2)'};white-space:nowrap`)}">${icon(name, 16)}${label}</button>`
+  const choice = (label, name, on = false) => `<button role="radio" aria-checked="${on}" class="rv-choice${on ? '' : ' ghost'}" style="${S.col(4, `align-items:center;justify-content:center;min-width:0;height:54px;padding:0 2px;border:1px solid ${on ? 'var(--primary)' : 'var(--line)'};border-radius:11px;background:${on ? 'var(--tint)' : 'transparent'};font-size:11px;font-weight:${on ? 700 : 600};color:${on ? 'var(--primary-text)' : 'var(--ink2)'};white-space:nowrap`)}">${icon(name, 16)}${label}</button>`
   const select = (value, aria) => `<button aria-haspopup="listbox" aria-label="${aria}: ${value}" class="ghost" style="${S.row(6, 'justify-content:space-between;width:100%;min-width:0;height:34px;padding:0 8px 0 10px;border:1px solid var(--line);border-radius:9px;background:var(--raised);font-size:12.5px;font-weight:600;color:var(--ink)')}"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${value}</span>${icon('chevron-down', 14)}</button>`
   const field = (label, control) => `<div style="${S.col(4, 'min-width:0')}"><span style="font-size:11.5px;font-weight:600;color:var(--ink3)">${label}</span>${control}</div>`
   const mini = (name, label, x = '') => `<button aria-label="${label}" title="${label}" class="ghost" style="${S.iconBtn(`flex:none;width:32px;height:32px;border:1px solid var(--line);border-radius:9px;background:var(--raised);${x}`)}">${icon(name, 15)}</button>`
-  const small = (label, name, x = '') => `<button class="lift" style="${S.btn(`height:32px;padding:0 11px;border-radius:9px;font-size:12.5px;${x}`)}">${icon(name, 14)}${label}</button>`
+  const small = (label, name, x = '') => `<button class="lift rv-small" style="${S.btn(`max-width:100%;height:32px;padding:0 11px;border-radius:9px;font-size:12.5px;${x}`)}">${icon(name, 14)}${label}</button>`
   const confirmed = `<span style="${S.row(6, 'margin-top:auto;font-size:12px;font-weight:700;color:var(--success)')}">${icon('check', 13, { sw: 3 })}Confirmado</span>`
 
   const sonido = card({
     title: 'Sonido', state: 'done', art: icon('headphones', 30, { sw: 1.7 }),
     body: `${note('Con audífonos la pista no se mete en tu micrófono.')}
-<div role="radiogroup" aria-label="Cómo vas a escuchar" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">${choice('Audífonos', 'headphones', true)}${choice('Altavoces', 'volume-2')}${choice('PlaySense', 'bluetooth')}</div>
+<div role="radiogroup" aria-label="Cómo vas a escuchar" class="rv-choices" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">${choice('Audífonos', 'headphones', true)}${choice('Altavoces', 'volume-2')}${choice('PlaySense', 'bluetooth')}</div>
 ${confirmed}`,
   })
-  const meter = `<div style="${S.col(5, 'width:100%;padding:0 12px')}">
-<div style="${S.row(6, 'justify-content:space-between;font-size:10.5px;font-weight:700;white-space:nowrap')}"><span style="${S.row(5, 'min-width:0;overflow:hidden;color:var(--success)')}"><span aria-hidden="true" style="flex:none;width:7px;height:7px;border-radius:50%;background:var(--success)"></span>Escuchando<span style="overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums;color:var(--ink)">· -12.3 dBFS</span></span><span style="font-variant-numeric:tabular-nums;color:var(--danger)">−1 dBFS</span></div>
+  // The level sits beside the status; the limit (−1 dBFS) is the red end of the scale, under its dashed mark.
+  const meter = `<div style="${S.col(5, 'width:100%;min-width:0;padding:0 12px')}">
+<div style="${S.row(6, 'justify-content:space-between;min-width:0;font-size:10.5px;font-weight:700;white-space:nowrap')}"><span style="${S.row(5, 'min-width:0;color:var(--success)')}"><span aria-hidden="true" style="flex:none;width:7px;height:7px;border-radius:50%;background:var(--success)"></span><span style="min-width:0;overflow:hidden;text-overflow:ellipsis">Escuchando</span></span><span style="flex:none;font-variant-numeric:tabular-nums;color:var(--ink)">-12.3 dBFS</span></div>
 <div role="img" aria-label="Nivel del micrófono: -12.3 dBFS. Límite: −1 dBFS" style="position:relative;height:12px;border-radius:99px;background:var(--line)">
 <span style="position:absolute;left:0;top:0;bottom:0;width:71%;border-radius:99px;background:linear-gradient(90deg,var(--success),#C9D45A 82%,#E3B455)"></span>
 <span style="position:absolute;left:79.5%;top:-2px;bottom:-2px;width:2px;border-radius:2px;background:var(--ink)"></span>
 <span style="position:absolute;left:98.3%;top:-4px;bottom:-4px;border-left:2px dashed var(--danger)"></span>
 </div>
-<div aria-hidden="true" style="position:relative;height:11px;font-size:9.5px;line-height:11px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink3)"><span style="position:absolute;left:0">-60</span><span style="position:absolute;left:50%;transform:translateX(-50%)">-30</span><span style="position:absolute;left:80%;transform:translateX(-50%)">-12</span><span style="position:absolute;right:0">0</span></div>
+<div aria-hidden="true" style="position:relative;height:11px;font-size:9.5px;line-height:11px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink3)"><span style="position:absolute;left:0">-60</span><span style="position:absolute;left:50%;transform:translateX(-50%)">-30</span><span style="position:absolute;left:80%;transform:translateX(-50%)">-12</span><span style="position:absolute;right:0;font-weight:700;color:var(--danger)">−1</span></div>
 </div>`
   const micro = card({
     title: 'Micrófono', state: 'done', art: meter,
@@ -247,7 +281,7 @@ ${preview}
   return dbScreen({
     ...klass(f, dark), i: 1, title: 'Son Cubano Timbal · Ejercicio: revisión antes de tocar',
     ...twoStates('Midiendo el tiempo', 'Preparación completa'),
-    extraCss: '@keyframes lmm-spin{to{transform:rotate(360deg)}}',
+    extraCss: '@keyframes lmm-spin{to{transform:rotate(360deg)}}@container rvcard (max-width:215px){.rv-choices{gap:4px!important}.rv-choice{font-size:10px!important;letter-spacing:-.015em;padding:0!important}.rv-small{padding:0 8px!important}}',
     body: withPath(pathRow(1, f), `<div style="position:relative;min-height:0">${either(content(false), content(true))}</div>`),
     bar,
   })
@@ -345,11 +379,13 @@ const hud = ({ live, score, combo, acc }) => `<div style="position:absolute;left
 <div style="${S.col(3, 'min-width:64px')}"><span style="font-size:10.5px;font-weight:600;color:#B9AFC4">Precisión</span><span style="font-family:var(--head);font-size:24px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums">${acc === null ? '—' : `${acc}%`}</span><span aria-hidden="true" style="height:4px;border-radius:2px;background:rgba(255,255,255,.16)"><span style="display:block;width:${acc ?? 0}%;height:100%;border-radius:2px;background:#5CC98A"></span></span></div>
 </div></div>`
 const stageTools = `<div style="position:absolute;right:12px;top:12px;${S.row(8)}">
-<span style="${S.row(7, 'height:34px;padding:0 4px 0 12px;border:1px solid rgba(255,255,255,.14);border-radius:10px;background:rgba(13,9,20,.72);backdrop-filter:blur(12px);font-size:12.5px;font-weight:600;color:#B9AFC4')}">Ciudad<button aria-haspopup="listbox" aria-label="Ciudad del escenario: Miami" style="${S.row(5, 'height:26px;padding:0 6px 0 8px;border:0;border-radius:7px;background:rgba(255,255,255,.1);font-size:12.5px;font-weight:700;color:#F4EFE9')}">Miami${icon('chevron-down', 13)}</button></span>
-<button aria-haspopup="dialog" style="${S.row(7, 'height:34px;padding:0 12px 0 10px;border:1px solid rgba(255,255,255,.14);border-radius:10px;background:rgba(13,9,20,.72);backdrop-filter:blur(12px);font-size:12.5px;font-weight:700;color:#F4EFE9;white-space:nowrap')}">${icon('move', 14)}Colocar instrumentos</button>
+<span class="ps-city" style="${S.row(7, 'height:34px;padding:0 4px 0 12px;border:1px solid rgba(255,255,255,.14);border-radius:10px;background:rgba(13,9,20,.72);backdrop-filter:blur(12px);font-size:12.5px;font-weight:600;color:#B9AFC4')}"><span class="ps-lab">Ciudad</span><button aria-haspopup="listbox" aria-label="Ciudad del escenario: Miami" title="Ciudad del escenario" style="${S.row(5, 'height:26px;padding:0 6px 0 8px;border:0;border-radius:7px;background:rgba(255,255,255,.1);font-size:12.5px;font-weight:700;color:#F4EFE9')}">Miami${icon('chevron-down', 13)}</button></span>
+<button class="ps-place" aria-haspopup="dialog" aria-label="Colocar instrumentos" title="Colocar instrumentos" style="${S.row(7, 'height:34px;padding:0 12px 0 10px;border:1px solid rgba(255,255,255,.14);border-radius:10px;background:rgba(13,9,20,.72);backdrop-filter:blur(12px);font-size:12.5px;font-weight:700;color:#F4EFE9;white-space:nowrap')}">${icon('move', 14)}<span class="ps-lab">Colocar instrumentos</span></button>
 </div>`
 const laneTags = `<div aria-hidden="true" style="position:absolute;left:0;right:0;bottom:10px;display:grid;grid-template-columns:1fr 1fr;justify-items:center;padding:0 20%;pointer-events:none"><span style="height:22px;padding:0 9px;border-radius:99px;background:rgba(13,9,20,.72);font-size:11px;line-height:22px;font-weight:700;color:#D8CFC6">Paila grave</span><span style="height:22px;padding:0 9px;border-radius:99px;background:rgba(242,140,40,.92);font-size:11px;line-height:22px;font-weight:800;color:#1E1105">Paila aguda</span></div>`
-const stagePane = (inner) => `<section aria-label="PlaySense" style="position:relative;min-width:0;min-height:0;border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:#140A29">${stageScene()}${inner}${laneTags}</section>`
+// The session readout and the stage tools share the top edge: under 700 px the tools keep only their icons.
+const STAGE_CSS = '@container pstage (max-width:700px){.ps-lab{display:none!important}.ps-city{padding-left:4px!important}.ps-place{padding:0 10px!important}}'
+const stagePane = (inner) => `<section aria-label="PlaySense" style="position:relative;min-width:0;min-height:0;container:pstage / inline-size;border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:#140A29">${stageScene()}${inner}${laneTags}</section>`
 
 /** The score pane of the take: Partitura, the bar counter with its beat lights, and the notation
  *  view tools (staff layout, follow, size) on one row. The staff keeps its engraved size and follows the take. */
@@ -394,7 +430,7 @@ export function sonTurno({ dark = true } = {}) {
     caption: 'Video para tocar junto al profesor', radius: 12, x: 'width:min(100cqw,calc(100cqh * 16 / 9))',
     layers: playing
       ? coachCard({ eyebrow: 'Son cubano · Mano derecha', title: 'Mantén el pulso' })
-        + glass(`${icon('check', 13, { sw: 3 })}Consejos`, 'right:calc(2.2% + 42px);top:3.4%', 'aria-pressed="true" aria-label="Ocultar los consejos del video"')
+        + glass(`${icon('check', 13, { sw: 3 })}<span class="pv-lab">Consejos</span><span class="pv-ic" style="display:none">${icon('lightbulb', 14)}</span>`, 'right:calc(2.2% + 42px);top:3.4%', 'aria-pressed="true" aria-label="Ocultar los consejos del video" title="Consejos del video"')
         + full + sound + watermark()
       // before the take and during its first three seconds: the title card of the exercise
       : coachCard({ eyebrow: 'Son cubano · Mano derecha', title: 'Ritmo básico de la cáscara' }) + full + sound + watermark(),
@@ -452,7 +488,7 @@ ${playing ? '' : `<a href="${H(f.ver)}" aria-label="Ver la demostración" title=
   return dbScreen({
     ...klass(f, dark), i: 1, mini: true, title: 'Son Cubano Timbal · Ejercicio: tu turno con PlaySense',
     ...twoStates('Tocando', 'Antes de empezar'),
-    extraCss: '@container stage (max-width:1200px){.tk-wide{display:none!important}}@container stage (max-width:1010px){.tk-mid{display:none!important}}',
+    extraCss: `@container stage (max-width:1200px){.tk-wide{display:none!important}}@container stage (max-width:1010px){.tk-mid{display:none!important}}${STAGE_CSS}@container (max-width:380px){.pv-lab{display:none!important}.pv-ic{display:grid!important}}`,
     body,
     bar: `<div>${either(takeBar(true), takeBar(false))}</div>`,
   })

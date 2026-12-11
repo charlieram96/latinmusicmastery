@@ -337,7 +337,7 @@ ${review}
     buttons: sideBtn('Intentar de nuevo', 'rotate-ccw') + nextBtn('Continuar a la siguiente parte', { href: H('Son-jam') }),
   })
   return dbScreen({
-    course: SON, ...RITMO, i: 5, doneItems: 6, doneClasses: ['3.1'], title: 'Son Cubano Timbal · Resultados del cuestionario', hrefs: T32, body, bar,
+    course: SON, ...RITMO, i: 5, doneItems: 6, doneClasses: ['3.1'], comments: 3, title: 'Son Cubano Timbal · Resultados del cuestionario', hrefs: T32, body, bar,
     extraCss: `.rs-body{container:rsbody / size}
 @container rsbody (min-width:800px) and (min-height:400px){.rs-sum{position:sticky;top:14px;align-self:flex-start;height:calc(100cqh - 28px)}}
 `,
@@ -404,7 +404,7 @@ const con = (this.props.estado ?? 'Sin pista (hoy)') === 'Con pista de audio';
 vals.conPista = con; vals.sinPista = !con;
 `
   return dbScreen({
-    course: SON, ...RITMO, i: 6, doneClasses: ['3.1'], title: 'Son Cubano Timbal · Jam Session', hrefs: T32, body, bar, logic,
+    course: SON, ...RITMO, i: 6, doneClasses: ['3.1'], comments: 3, title: 'Son Cubano Timbal · Jam Session', hrefs: T32, body, bar, logic,
     extraCss: '.jm-body{container:jmbody / size}',
     props: { estado: { editor: 'enum', options: ['Sin pista (hoy)', 'Con pista de audio'], default: 'Sin pista (hoy)', section: 'Estado' } },
     navHrefs: { prevHref: H('Son-quiz-resultados') },

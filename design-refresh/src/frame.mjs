@@ -377,7 +377,7 @@ ${rail({ kids })}
 ${side}
 <div class="lmm-main">
 ${header({ kids, classId, classTitle, course, moduleLabel, ...head })}
-${under ? `<div class="lmm-scroll lmm-under" style="min-height:0;overflow:${underScroll ? 'hidden' : 'auto'}"><div style="${S.col(16, `height:100%;${underScroll ? `margin-top:-${underScroll}px;` : ''}`)}">${stageCard({ tabList, activeTab, kids, body, bar, x: `flex:none;height:100%;${stageStyle}`, fit })}${under}</div></div>` : stageCard({ tabList, activeTab, kids, body, bar, x: stageStyle, fit })}
+${under ? `<div class="lmm-scroll lmm-under" ${underScroll ? 'data-shown-scrolled ' : ''}style="min-height:0;overflow:${underScroll ? 'hidden' : 'auto'}"><div style="${S.col(16, `height:100%;${underScroll ? `margin-top:-${underScroll}px;` : ''}`)}">${stageCard({ tabList, activeTab, kids, body, bar, x: `flex:none;height:100%;${stageStyle}`, fit })}${under}</div></div>` : stageCard({ tabList, activeTab, kids, body, bar, x: stageStyle, fit })}
 ${courseNav({ ...nav, kids })}
 </div>
 </div>`
