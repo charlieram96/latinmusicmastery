@@ -11,7 +11,7 @@ const voices=[{name:'Paulina',lang:'es-US',voiceURI:'es-female',localService:fal
 beforeEach(()=>{
  Object.assign(globalThis,{React,IS_REACT_ACT_ENVIRONMENT:true})
  vi.stubGlobal('SpeechSynthesisUtterance',class {constructor(public text:string){}})
- vi.stubGlobal('speechSynthesis',{getVoices:()=>voices,speak,cancel,pause,resume,addEventListener:vi.fn(),removeEventListener:vi.fn()})
+ vi.stubGlobal('speechSynthesis',{getVoices:()=>[...voices,{...voices[0],name:"Jorge",voiceURI:"jorge"},{...voices[1],name:"Daniel",voiceURI:"daniel"}],speak,cancel,pause,resume,addEventListener:vi.fn(),removeEventListener:vi.fn()})
  vi.spyOn(HTMLElement.prototype,'getClientRects').mockReturnValue([{}] as unknown as DOMRectList)
  host=document.createElement('div');document.body.append(host);root=createRoot(host);vi.clearAllMocks()
 })
@@ -113,7 +113,7 @@ it('offers distinct male and female readers, preferring a Spanish woman from Spa
  expect(readingVoicePair([male],'es','').female).toBeUndefined()
 })
 
-it('sends the named Spanish female voice to the speech engine across pause and resume',async()=>{
+it('uses the male reader even with a saved female preference across pause and resume',async()=>{
  const monica={...voices[0],name:'Mónica',lang:'es-ES',voiceURI:'monica'}
  const generic={...monica,name:'Google español',voiceURI:'generic'}
  expect(readingVoicePair([generic],'es','generic').female).toBeUndefined()
@@ -123,9 +123,9 @@ it('sends the named Spanish female voice to the speech engine across pause and r
  try {
   await act(async()=>root.render(<Fixture/>))
   await click('Escuchar la lección')
-  expect(speak.mock.calls[0][0].voice).toBe(monica)
+  expect(speak.mock.calls[0][0].voice).toBe(eddy)
   await click('Pausar narración');await click('Continuar narración')
   await act(async()=>speak.mock.calls[0][0].onend())
-  expect(speak.mock.calls[1][0].voice).toBe(monica)
+  expect(speak.mock.calls[1][0].voice).toBe(eddy)
  } finally {localStorage.removeItem('lmm-narration:es')}
 })
