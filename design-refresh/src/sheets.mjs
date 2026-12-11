@@ -124,11 +124,15 @@ export function cobertura() {
   const waiting = all.reduce((n, c) => n + c.classes - c.ready, 0)
   const fact = (n, t) => `<div style="${S.col(3)}"><strong style="font-family:var(--head);font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums">${n}</strong><span style="font-size:12.5px;line-height:1.4;color:var(--ink2)">${t}</span></div>`
   const solfeoRow = (what, boards) => `<div style="${S.col(5, 'padding:8px 0 9px;border-top:1px solid var(--line2)')}"><span style="font-size:13px;line-height:1.4;color:var(--ink2)">${what}</span><span style="${S.row(5, 'flex-wrap:wrap;row-gap:4px')}">${chips(boards)}</span></div>`
+  // The module list is a plain table, so its rows and columns can be edited by hand on the canvas.
+  const cell = 'padding-top:5px;padding-bottom:5px;border-top:1px solid var(--line2);font-size:12.5px;line-height:1.35;vertical-align:baseline;'
   const solfeo = `<section style="${S.col(0, 'min-width:0;padding:20px 22px 18px;border:1px solid var(--line);border-radius:22px;background:var(--surface);box-shadow:var(--shadow-sm)')}">
 <header style="${S.row(13)}"><span style="display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:12px;background:linear-gradient(180deg,var(--primary-hi),var(--primary));color:var(--on-primary);box-shadow:0 8px 18px -8px var(--glow)">${icon('music', 22)}</span><div style="${S.col(2, 'min-width:0')}"><strong style="font-family:var(--head);font-size:18px;font-weight:800;letter-spacing:-.02em;color:var(--ink)">Solfeo Aplicado</strong><span style="font-size:12.5px;color:var(--ink2)">Clásico e Infantil · 12 módulos · 156 clases · 515 actividades</span></div></header>
-<ol style="display:grid;grid-template-columns:minmax(0,1fr);margin:14px 0 4px;padding:0;list-style:none">
-${MODULES.map((m) => `<li style="display:grid;grid-template-columns:24px minmax(0,1fr) auto;column-gap:8px;align-items:baseline;padding:5px 0;border-top:1px solid var(--line2);font-size:12.5px;line-height:1.35"><span style="font-family:var(--head);font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink3)">${m.n}</span><span style="color:var(--ink)">${m.title}</span><span style="font-variant-numeric:tabular-nums;color:var(--ink3);white-space:nowrap">${m.count} clases</span></li>`).join('')}
-</ol>
+<table class="t-mod" style="width:100%;margin:14px 0 4px">
+<tbody>
+${MODULES.map((m, k) => `<tr><td style="${k ? '' : 'width:6.5%;'}${cell}padding-right:8px;font-family:var(--head);font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink3)">${m.n}</td><th scope="row" style="${k ? '' : 'width:77.5%;'}${cell}padding-right:8px;font-weight:400;text-align:left;color:var(--ink)">${m.title}</th><td style="${k ? '' : 'width:16%;'}${cell}text-align:right;font-variant-numeric:tabular-nums;color:var(--ink3);white-space:nowrap">${m.count} clases</td></tr>`).join('\n')}
+</tbody>
+</table>
 ${h2('How its classes are built', 'margin:14px 0 8px')}
 ${solfeoRow('<strong style="color:var(--ink)">127 clases</strong> · Lección, Ejercicio y Quiz', ['Leccion-pagina', 'Leccion-manual', 'Ejercicio-rutina', 'Quiz-pregunta', 'Quiz-resultados'])}
 ${solfeoRow('<strong style="color:var(--ink)">15 clases del módulo 4</strong> · Lección, seis Ejercicios y Quiz: ocho pestañas', ['Ejercicio-rutina', 'Dia-rutina'])}
@@ -208,5 +212,5 @@ ${stripRow('Bomba Timbal · class 1.1 · eight lessons, each named on its second
 ${stripRow('Son Cubano Timbal · class 3.2 · seven activities of four kinds', '', SON_7, 2)}
 </section>
 </div>`
-  return page({ title: 'Cobertura · Cada clase y su pantalla', dark: false, body, w: W, h: Hh, fixed: true })
+  return page({ title: 'Cobertura · Cada clase y su pantalla', dark: false, body, w: W, h: Hh, fixed: true, extraCss: '.t-mod{border-collapse:separate;border-spacing:0;overflow:clip}\n' })
 }
