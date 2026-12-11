@@ -16,6 +16,9 @@ it('offers lesson 1.1 first and keeps the manual cover in the closed introductio
   const host=document.createElement('div')
   host.innerHTML=renderToStaticMarkup(<ClassicModuleWelcome moduleNumber={1} lessons={['1.1 · Origen y nombres de las notas']} startHref="/?class=first" headerContext={{module:'Módulo 1',title:'Módulo 1'}}/>)
   const start=host.querySelector('a[href="/?class=first"]')!
+  const welcome=host.querySelector('p')!
+  expect(welcome.textContent).toContain('Te damos la bienvenida a Solfeo Aplicado')
+  expect(welcome.compareDocumentPosition(start)&Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   expect(start.textContent).toContain('Comenzar este módulo')
   expect(start.closest('details')).toBeNull()
   const manual=host.querySelector('details')!
