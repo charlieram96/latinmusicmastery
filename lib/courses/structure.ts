@@ -150,3 +150,8 @@ export function formatDurationFromSeconds(seconds: number): string {
   const remaining = mins % 60
   return remaining > 0 ? `${hours}h ${remaining}m` : `${hours}h`
 }
+
+/** The sidebar already displays the module number in its own heading. */
+export function moduleTopic(title: string) {
+  return title.replace(/^\s*(?:m[oó]dulo|module)\s+\d+\s*[:.–—-]\s*/iu, '').trim() || title
+}

@@ -1,5 +1,6 @@
 'use client'
 import { useTranslation } from '@/components/language-provider'
+import { moduleTopic } from '@/lib/courses/structure'
 import { pick } from '@/lib/i18n/localize'
 
 import { AdminText } from '@/components/admin/admin-text'
@@ -28,6 +29,7 @@ import { InlineComposer } from './outline-rail'
 import type { ClassWithItems, SectionWithClasses } from './types'
 
 interface OutlineModuleProps {
+  moduleNumber: number
   section: SectionWithClasses
   selectedClassId: string | null
   selectedModuleId: string | null
@@ -40,6 +42,7 @@ interface OutlineModuleProps {
 
 export function OutlineModule({
   section,
+  moduleNumber,
   selectedClassId,
   selectedModuleId,
   onSelectClass,
@@ -109,7 +112,8 @@ export function OutlineModule({
           )}
           title={pick(locale, section.title, section.title_es ?? '')}
         >
-          {pick(locale, section.title, section.title_es ?? '')}
+          <span className="block text-[10px] text-terracotta">{locale==='es'?'Módulo':'Module'} {moduleNumber}</span>
+          {moduleTopic(pick(locale, section.title, section.title_es ?? ''))}
         </button>
 
         <span className="flex-shrink-0 text-[10px] tabular-nums text-muted-foreground/50">

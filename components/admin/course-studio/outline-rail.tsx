@@ -82,9 +82,10 @@ export function OutlineRail({
           onDragEnd={handleModuleDragEnd}
         >
           <SortableContext items={sections.map((s) => s.id)} strategy={verticalListSortingStrategy}>
-            {sections.map((section) => (
+            {sections.map((section,index) => (
               <OutlineModule
                 key={section.id}
+                moduleNumber={index+1}
                 section={section}
                 selectedClassId={selectedClassId}
                 selectedModuleId={selectedModuleId}

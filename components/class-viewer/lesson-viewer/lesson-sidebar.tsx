@@ -24,6 +24,7 @@ import { useTranslation } from '@/components/language-provider'
 import {
   classState,
   moduleOverviewHref,
+  moduleTopic,
   type LessonSidebarClass,
   type LessonSidebarSection,
   type RowState,
@@ -307,7 +308,7 @@ function SidebarModule({
               highlightModule && 'text-primary'
             )}
           >
-            {kids ? <><div className="kid-world-name">{worldName(section.title,moduleIndex,locale === 'es')}</div><div className="kid-world-topic">{section.title}</div></> : section.title}
+            {kids ? <><div className="kid-world-name">{worldName(section.title,moduleIndex,locale === 'es')}</div><div className="kid-world-topic">{moduleTopic(section.title)}</div></> : moduleTopic(section.title)}
           </div>
           {section.description && open && (
             <div className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
