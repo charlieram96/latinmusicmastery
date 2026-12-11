@@ -157,7 +157,7 @@ En todo Solfeo, iluminar en naranja la cabeza de cada nota que suena según el r
 
 - En las rutinas de Solfeo, al intentar Terminar o Continuar con tareas pendientes, mostrar el aviso compartido de completar toda la rutina; en infantil lo acompaña la arañita. No avanzar ni perder los trazos. En marcación indicar los modelos pendientes de 2/4, 3/4, 4/4 y 6/8.
 
-- Mantener la referencia digital Do4/C4 visible en todos los cursos, lecciones y actividades, alumno/autor y clásico/infantil, día/noche y pantalla completa. En clásico, mostrar un teclado de Do a Mi con Do4 marcado en naranja, centrado en el tercio superior del área del curso por defecto. En infantil, usar la estrella dorada. Usar el componente global ReferencePitch y la nota C4 de lib/solfeo/notes.ts; no duplicar controles por actividad ni usar voz humana.
+- Mantener la referencia digital Do4/C4 visible en todos los cursos, lecciones y actividades, alumno/autor y clásico/infantil, día/noche y pantalla completa. En clásico, mostrar un teclado de Do a Mi con Do4 marcado en naranja. En infantil, usar la estrella dorada. Ambos controles aparecen cerca del borde derecho, a un tercio de la altura de la ventana, y se pueden arrastrar. Usar el componente global ReferencePitch y la nota C4 de lib/solfeo/notes.ts; no duplicar controles por actividad ni usar voz humana.
 
 - Los pentagramas de preguntas y quizzes comparten `QuestionImage` en infantil, clásico, autor y alumno. El tamaño estándar nunca debe ocultar la barra final fuera del marco en escritorio: ajustar el ancho al espacio disponible; en móvil conservar un mínimo legible con desplazamiento horizontal accesible. Comprobar el extremo derecho, no solo la presencia de la barra en el SVG.
 - Cierres de Solfeo: las partituras SVG del manual y de los quizzes usan `withFinalBarlines` (`lib/solfeo/final-barline.ts`) para completar los cierres ausentes. Conservar barras dobles/finales y repeticiones ya escritas; verificar también que el cierre quede dentro del marco visible.
@@ -218,3 +218,6 @@ En todo Solfeo, iluminar en naranja la cabeza de cada nota que suena según el r
 - Cabezas huecas de redondas y blancas: usar interiores transparentes; no tapar con color de papel las líneas del pentagrama ni las adicionales, inferiores o superiores. La línea debe verse continua a través del interior, centrada en la cabeza. Aplicar en tablas, lecciones, ejercicios, quizzes y autoría, día/noche.
 
 - En todos los modelos actuales y futuros de Solfeo con pentagrama y piano, tocar una cabeza con ratón, dedo o teclado debe reproducir su altura y octava reales, abrir el piano de referencia y resaltar a la vez esa cabeza y la tecla correspondiente durante el sonido. Respetar cambios de clave, voces, alteraciones y silencios.
+
+## Publicación oficial y respaldo local
+- Hasta que el usuario indique lo contrario, cada cambio solicitado al sitio debe quedar aplicado y verificado en localhost y publicado en LatinMusicMastery.com mediante el repositorio y despliegue oficiales. Esta instrucción constituye la autorización de publicación para esos cambios. Conservar la copia local como respaldo.

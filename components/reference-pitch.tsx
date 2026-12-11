@@ -57,8 +57,8 @@ export function ReferencePitch(){
     bounds.current=b
     const saved=placement.current
     const classic=document.documentElement.dataset.learningMode!=='kids'
-    const defaultX=classic?(edge+right-(size?.width||56))/2:edge+12
-    const defaultY=classic?window.innerHeight*.323-(size?.height||48)/2:window.innerHeight*.48
+    const defaultX=edge+(right-edge)*.932-(size?.width||56)/2
+    const defaultY=window.innerHeight*.327-(size?.height||48)/2
     // The lesson may scroll inside the course frame as well as in the window.
     let content=scope.querySelector('[data-flow-page] [role="region"],article [aria-label="Contenido de la página"],article [aria-label="Page content"]')??scope.querySelector('[data-course-scroll]')??header
     let offset=classic&&!document.fullscreenElement?window.scrollY:0

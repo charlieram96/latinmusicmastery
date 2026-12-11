@@ -5,7 +5,8 @@ import {it,expect,vi} from 'vitest'
 import {ReferencePitch} from '../reference-pitch'
 vi.mock('next/navigation',()=>({usePathname:()=>'/dashboard/course/solfeo-aplicado'}))
 vi.mock('@/components/language-provider',()=>({useTranslation:()=>({locale:'es'})}))
-it('plays digital middle C, replaces a previous tone, and follows fullscreen',async()=>{
+it.each(['classic','kids'])('plays and drags the reference in %s mode and follows fullscreen',async mode=>{
+ document.documentElement.dataset.learningMode=mode
  vi.stubGlobal('React',React);vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT',true)
  const voices:any[]=[]
  const param=()=>({setValueAtTime:vi.fn(),linearRampToValueAtTime:vi.fn()})
@@ -20,6 +21,10 @@ it('plays digital middle C, replaces a previous tone, and follows fullscreen',as
  const button=()=>document.querySelector('[data-reference-pitch] button') as HTMLButtonElement
  const pointer=(type:string,x:number,y:number)=>act(()=>{const event=new MouseEvent(type,{bubbles:true,clientX:x,clientY:y,button:0});Object.defineProperty(event,'pointerId',{value:1});button().dispatchEvent(event)})
  button().setPointerCapture=vi.fn();button().hasPointerCapture=()=>true;button().releasePointerCapture=vi.fn()
+ await act(async()=>{window.dispatchEvent(new Event('resize'));await new Promise(resolve=>requestAnimationFrame(resolve))})
+ const anchor=document.querySelector<HTMLElement>('[data-reference-pitch]')!
+ expect(parseFloat(anchor.style.left)).toBeCloseTo(window.innerWidth*.932-28)
+ expect(parseFloat(anchor.style.top)).toBeCloseTo(window.innerHeight*.327-24)
  const before=document.querySelector('[data-reference-pitch]')!.getAttribute('style')
  pointer('pointerdown',20,20);pointer('pointermove',200,240);pointer('pointerup',200,240)
  act(()=>button().dispatchEvent(new MouseEvent('click',{bubbles:true,detail:1})))
@@ -38,6 +43,7 @@ it('plays digital middle C, replaces a previous tone, and follows fullscreen',as
  act(()=>document.dispatchEvent(new Event('fullscreenchange')))
  expect(full.querySelector('[data-reference-pitch]')).not.toBeNull()
  act(()=>root.unmount());expect(close).toHaveBeenCalledOnce();expect(voices[1].stop).toHaveBeenCalledTimes(2)
+ delete document.documentElement.dataset.learningMode
  host.remove();full.remove();Object.defineProperty(document,'fullscreenElement',{configurable:true,value:null});vi.unstubAllGlobals()
 })
 
