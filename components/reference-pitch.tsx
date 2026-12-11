@@ -12,12 +12,13 @@ export function ReferencePitch(){
  const pathname=usePathname(),{locale}=useTranslation(),es=locale==='es'
  const visible=pathname==='/solfeo-preview'||/^\/(dashboard|admin)\/(courses?|playsense)(\/|$)/.test(pathname??'')
  const [position,setPosition]=useState({x:16,y:200}),[paused,setPaused]=useState(false),[dragging,setDragging]=useState(false)
- const button=useRef<HTMLButtonElement|null>(null),placement=useRef<{x:number;y:number}|null>(null)
+ const button=useRef<HTMLButtonElement|null>(null),placement=useRef<{x:number;y:number;scroll:number}|null>(null)
+ const scrollOffset=useRef(0)
  const bounds=useRef({left:8,top:8,right:800,bottom:600})
  const gesture=useRef<{id:number;x:number;y:number;left:number;top:number;moved:boolean}|null>(null),suppressClick=useRef(false)
  const place=useCallback((x:number,y:number)=>{
   const b=bounds.current,point={x:Math.max(b.left,Math.min(b.right,x)),y:Math.max(b.top,Math.min(b.bottom,y))}
-  placement.current={x:(point.x-b.left)/Math.max(1,b.right-b.left),y:(point.y-b.top)/Math.max(1,b.bottom-b.top)}
+  placement.current={scroll:scrollOffset.current,x:(point.x-b.left)/Math.max(1,b.right-b.left),y:(point.y-b.top)/Math.max(1,b.bottom-b.top)}
   setPosition(point)
  },[])
  function pointerDown(e:PointerEvent<HTMLButtonElement>){
@@ -58,7 +59,19 @@ export function ReferencePitch(){
     const classic=document.documentElement.dataset.learningMode!=='kids'
     const defaultX=classic?(edge+right-(size?.width||56))/2:edge+12
     const defaultY=classic?window.innerHeight*.323-(size?.height||48)/2:window.innerHeight*.48
-    setPosition(saved?{x:b.left+saved.x*(b.right-b.left),y:b.top+saved.y*(b.bottom-b.top)}:{x:Math.max(b.left,Math.min(b.right,defaultX)),y:Math.max(b.top,Math.min(b.bottom,defaultY))})
+    // The lesson may scroll inside the course frame as well as in the window.
+    let content=scope.querySelector('[data-flow-page] [role="region"],article [aria-label="Contenido de la página"],article [aria-label="Page content"]')??scope.querySelector('[data-course-scroll]')??header
+    let offset=classic&&!document.fullscreenElement?window.scrollY:0
+    while(classic&&content&&content!==document.scrollingElement){
+     offset+=content.scrollTop
+     if(content===document.fullscreenElement)break
+     content=content.parentElement
+    }
+    scrollOffset.current=offset
+    const x=saved?b.left+saved.x*(b.right-b.left):defaultX
+    const anchorY=saved?b.top+saved.y*(b.bottom-b.top):Math.max(b.top,Math.min(b.bottom,defaultY))
+    const y=anchorY+(classic?(saved?.scroll??0)-offset:0)
+    setPosition({x:Math.max(b.left,Math.min(b.right,x)),y:Math.max(b.top,Math.min(b.bottom,y))})
     setPaused(Array.from(scope.querySelectorAll('[data-first-garden][data-paused="true"]')).some(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<window.innerHeight&&r.bottom>0}))
    })
   }

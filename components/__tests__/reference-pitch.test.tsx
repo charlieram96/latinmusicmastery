@@ -40,3 +40,22 @@ it('plays digital middle C, replaces a previous tone, and follows fullscreen',as
  act(()=>root.unmount());expect(close).toHaveBeenCalledOnce();expect(voices[1].stop).toHaveBeenCalledTimes(2)
  host.remove();full.remove();Object.defineProperty(document,'fullscreenElement',{configurable:true,value:null});vi.unstubAllGlobals()
 })
+
+it('docks at the upper edge while scrolling and returns to the original position',async()=>{
+ vi.stubGlobal('React',React);vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT',true)
+ const panel=document.createElement('main')
+ panel.dataset.courseScroll=''
+ document.body.append(panel)
+ const root=createRoot(panel)
+ const measure=()=>act(async()=>{panel.dispatchEvent(new Event('scroll'));await new Promise(resolve=>requestAnimationFrame(resolve))})
+ try{
+  await act(async()=>root.render(<ReferencePitch/>))
+  await measure()
+  const top=()=>parseFloat(document.querySelector<HTMLElement>('[data-reference-pitch]')!.style.top)
+  const initial=top()
+  expect(initial).toBeGreaterThan(8)
+  panel.scrollTop=40;await measure();expect(top()).toBe(initial-40)
+  panel.scrollTop=1000;await measure();expect(top()).toBe(8)
+  panel.scrollTop=0;await measure();expect(top()).toBe(initial)
+ }finally{act(()=>root.unmount());panel.remove();vi.unstubAllGlobals()}
+})
