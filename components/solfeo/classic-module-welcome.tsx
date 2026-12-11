@@ -21,10 +21,6 @@ export function ClassicModuleWelcome({ moduleNumber, startHref, lessons, headerC
   return <div className="space-y-5">
     <LessonHeader title={title} context={{ ...headerContext, title }} tabs={null}/>
     <div className="space-y-6 px-3 pb-6 md:px-6">
-      {moduleNumber === 1 && <div className="relative overflow-hidden rounded-xl">
-        <ManualBookPage page={moduleOneLessons[0].pages[0]} settings={{bpm:100,volume:.5}}/>
-        <VideoWatermark staticStage/>
-      </div>}
       <section className={s.chapter}>
         <div className={s.hero}>
           <div className={s.copy}>
@@ -43,6 +39,10 @@ export function ClassicModuleWelcome({ moduleNumber, startHref, lessons, headerC
       </section>
       {moduleNumber===1 && <details className="rounded-xl border p-5">
         <summary className="cursor-pointer font-semibold">{es?'Presentación del manual y método de estudio':'Manual introduction and study method'}</summary>
+        <div className="relative mt-4 overflow-hidden rounded-xl">
+          <ManualBookPage page={moduleOneLessons[0].pages[0]} settings={{bpm:100,volume:.5}}/>
+          <VideoWatermark staticStage/>
+        </div>
         {moduleOneLessons[0].pages.slice(1,3).map((page,i)=><ManualBookPage key={i} page={page} settings={{bpm:100,volume:.5}}/>)}
       </details>}
     </div>
