@@ -72,13 +72,16 @@ export function LessonNarration({target, resetKey, language, onStart}: {
     root?.addEventListener('play',pauseNarration,true)
     return ()=>root?.removeEventListener('play',pauseNarration,true)
   },[target,resetKey,stop])
-  const voice=readingVoicePair(voices,lang,selected).male
+  // Spanish lessons use the first Spain voice in the original quality-ranked menu.
+  const voice = /^es(?:[-_]|$)/i.test(lang)
+    ? voices.find(candidate => /^es[-_]ES$/i.test(candidate.lang))
+    : readingVoicePair(voices, lang, selected).male
   useEffect(()=>{stop()},[voice?.voiceURI,stop])
   const toggle=()=>{
     if(state==='playing'){window.speechSynthesis.pause();setState('paused');return}
     if(state==='paused'){window.speechSynthesis.resume();const pending=pendingSpeech.current;pendingSpeech.current=null;pending?.();setState('playing');return}
     if(!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)){setError(es?'Este navegador no admite la lectura en voz alta.':'This browser does not support reading aloud.');return}
-    if(!voice){setError(es?'Esta voz no está disponible. Instala una voz masculina compatible en tu dispositivo.':'This voice is unavailable. Install a compatible male system voice.');return}
+    if(!voice){setError(es?'Esta voz no está disponible. Instala una voz de español de España en tu dispositivo.':'This voice is unavailable. Install a compatible male system voice.');return}
     const root=target?.current??anchor.current?.closest<HTMLElement>('[data-narration-scope]')
     const parts=root?collectNarration(root):[]
     if(!parts.length){setError(es?'Esta página no tiene texto para narrar.':'This page has no text to narrate.');return}

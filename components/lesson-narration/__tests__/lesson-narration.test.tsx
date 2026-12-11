@@ -11,7 +11,7 @@ const voices=[{name:'Paulina',lang:'es-US',voiceURI:'es-female',localService:fal
 beforeEach(()=>{
  Object.assign(globalThis,{React,IS_REACT_ACT_ENVIRONMENT:true})
  vi.stubGlobal('SpeechSynthesisUtterance',class {constructor(public text:string){}})
- vi.stubGlobal('speechSynthesis',{getVoices:()=>[...voices,{...voices[0],name:"Jorge",voiceURI:"jorge"},{...voices[1],name:"Daniel",voiceURI:"daniel"}],speak,cancel,pause,resume,addEventListener:vi.fn(),removeEventListener:vi.fn()})
+ vi.stubGlobal('speechSynthesis',{getVoices:()=>[...voices,{...voices[0],name:"Jorge",lang:"es-ES",voiceURI:"jorge"},{...voices[1],name:"Daniel",voiceURI:"daniel"}],speak,cancel,pause,resume,addEventListener:vi.fn(),removeEventListener:vi.fn()})
  vi.spyOn(HTMLElement.prototype,'getClientRects').mockReturnValue([{}] as unknown as DOMRectList)
  host=document.createElement('div');document.body.append(host);root=createRoot(host);vi.clearAllMocks()
 })
@@ -96,7 +96,7 @@ it('cancels the old language and reads changed lesson text using the matching ne
  }
  await act(async()=>root.render(<Localized language="es"/>));await click('Escuchar la lección')
  const old=speak.mock.calls[0][0]
- expect(old.lang).toBe('es-US')
+ expect(old.lang).toBe('es-ES')
  await act(async()=>root.render(<Localized language="en"/>))
  expect(cancel).toHaveBeenCalled();expect(host.querySelector('[data-narration-active]')).toBeNull()
  await click('Escuchar la lección')
@@ -113,19 +113,19 @@ it('offers distinct male and female readers, preferring a Spanish woman from Spa
  expect(readingVoicePair([male],'es','').female).toBeUndefined()
 })
 
-it('uses the male reader even with a saved female preference across pause and resume',async()=>{
+it('uses the first ranked Spain voice from the original menu across pause and resume',async()=>{
  const monica={...voices[0],name:'Mónica',lang:'es-ES',voiceURI:'monica'}
  const generic={...monica,name:'Google español',voiceURI:'generic'}
  expect(readingVoicePair([generic],'es','generic').female).toBeUndefined()
  const eddy={...monica,name:'Eddy (Spanish (Spain))',voiceURI:'eddy'}
  localStorage.setItem('lmm-narration:es',JSON.stringify({voice:'female'}))
- window.speechSynthesis.getVoices=vi.fn().mockReturnValue([generic,eddy,monica])
+ window.speechSynthesis.getVoices=vi.fn().mockReturnValue([voices[0],generic,eddy,monica])
  try {
   await act(async()=>root.render(<Fixture/>))
   await click('Escuchar la lección')
-  expect(speak.mock.calls[0][0].voice).toBe(eddy)
+  expect(speak.mock.calls[0][0].voice).toBe(generic)
   await click('Pausar narración');await click('Continuar narración')
   await act(async()=>speak.mock.calls[0][0].onend())
-  expect(speak.mock.calls[1][0].voice).toBe(eddy)
+  expect(speak.mock.calls[1][0].voice).toBe(generic)
  } finally {localStorage.removeItem('lmm-narration:es')}
 })
