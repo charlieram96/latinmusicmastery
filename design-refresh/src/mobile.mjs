@@ -13,7 +13,12 @@ const T11 = [
   { label: 'Ejercicio 3', kind: 'exercise' }, { label: 'Ejercicio 4', kind: 'exercise' }, { label: 'Quiz', kind: 'quiz' },
 ]
 
-function phone({ kids = false, moduleLine, classId, classTitle, tabList = T11, active = 0, body, bar, nav, overlay = '' }) {
+/**
+ * The phone frame. tabScroll = how far the tab strip is shown scrolled (the app scrolls the active
+ * tab into view); nav.prevFull / nav.nextFull = the complete destination for assistive tech when
+ * the visible text is the short one; more = what the "more" button also holds on this screen.
+ */
+export function phone({ kids = false, moduleLine, classId, classTitle, tabList = T11, active = 0, body, bar, nav, overlay = '', tabScroll = 0, more = '' }) {
   const dots = Array.from({ length: nav.steps }, (_, i) => `<span style="width:${i === nav.step ? 16 : 5}px;height:5px;border-radius:99px;background:${i === nav.step ? 'var(--primary)' : i < nav.step ? 'var(--success)' : 'var(--line)'}"></span>`).join('')
   return `<div style="position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;width:390px;height:844px;background:radial-gradient(520px 300px at 90% -10%,var(--ambient),transparent 66%),var(--bg);overflow:hidden">
 <header data-course-lesson-header style="${S.row(8, 'min-height:70px;padding:8px 8px 8px 10px')}">
@@ -23,17 +28,17 @@ function phone({ kids = false, moduleLine, classId, classTitle, tabList = T11, a
 <h1 style="${S.row(7, 'margin:0;min-width:0;align-items:flex-start')}"><span style="flex:none;display:grid;place-items:center;height:20px;padding:0 7px;border-radius:${kids ? 99 : 7}px;background:var(--tint);color:var(--primary-text);font-family:var(--head);font-size:11px;font-weight:${kids ? 700 : 800}">${classId}</span><span style="${S.h(kids ? 16 : 15, kids ? 600 : 800, 'line-height:1.22;text-wrap:balance;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden')}">${classTitle}</span></h1>
 </div>
 <button aria-label="Escuchar la nota de referencia Do4" style="${S.row(5, 'flex:none;height:40px;padding:0 11px 0 9px;border:1px solid var(--gold-line);border-radius:99px;background:var(--gold-tint);color:var(--gold);font-size:12.5px;font-weight:700')}">${icon('star', 14, { fill: 'currentColor' })}Do4</button>
-<button aria-label="Más opciones: mundo clásico o infantil, idioma, día o noche, pantalla completa y editor" class="ghost" style="${S.iconBtn('flex:none;width:38px;height:44px')}">${icon('ellipsis', 20)}</button>
+<button aria-label="Más opciones: ${more}mundo clásico o infantil, idioma, día o noche, pantalla completa y editor" class="ghost" style="${S.iconBtn('flex:none;width:38px;height:44px')}">${icon('ellipsis', 20)}</button>
 </header>
 <main class="lmm-stage" style="margin:0 8px;border-radius:${kids ? 26 : 22}px">
-${tabs(tabList, active, { kids })}
+${tabScroll ? `<div data-shown-scrolled style="min-width:0;overflow:hidden"><div style="width:calc(100% + ${tabScroll}px);margin-left:-${tabScroll}px">${tabs(tabList, active, { kids, phone: true })}</div></div>` : tabs(tabList, active, { kids, phone: true })}
 ${body}
 ${bar}
 </main>
 <nav aria-label="Navegación del curso" style="display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto;align-items:center;gap:6px;height:56px;padding:0 4px 0 8px">
-<a href="#" aria-label="Anterior: ${nav.prev}" class="ghost" style="${S.row(3, `justify-self:start;min-width:0;max-width:100%;height:40px;padding:0 10px 0 4px;border-radius:${kids ? 99 : 10}px;font-size:13px;font-weight:${kids ? 800 : 600};color:var(--ink2)`)}">${icon('chevron-left', 16)}<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${nav.prev}</span></a>
+<a href="#" aria-label="Anterior: ${nav.prevFull ?? nav.prev}" class="ghost" style="${S.row(3, `justify-self:start;min-width:0;max-width:100%;height:40px;padding:0 10px 0 4px;border-radius:${kids ? 99 : 10}px;font-size:13px;font-weight:${kids ? 800 : 600};color:var(--ink2)`)}">${icon('chevron-left', 16)}<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${nav.prev}</span>${nav.prevTail ? `<span style="flex:none">${nav.prevTail}</span>` : ''}</a>
 <div aria-current="step" style="${S.col(5, 'align-items:center')}"><span style="font-family:var(--head);font-size:${kids ? 14.5 : 13}px;font-weight:${kids ? 600 : 800};color:var(--ink)">${nav.current}</span><span aria-hidden="true" style="${S.row(3)}">${dots}</span></div>
-<a href="#" aria-label="Siguiente: ${nav.next}" style="${S.row(3, `justify-self:end;min-width:0;max-width:100%;height:40px;padding:0 6px 0 13px;border-radius:${kids ? 99 : 10}px;background:var(--tint);font-size:13px;font-weight:${kids ? 800 : 700};color:var(--primary-text)`)}"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${nav.next}</span>${icon('chevron-right', 16)}</a>
+<a href="${nav.nextHref ?? '#'}" aria-label="Siguiente: ${nav.nextFull ?? nav.next}" style="${S.row(3, `justify-self:end;min-width:0;max-width:100%;height:40px;padding:0 6px 0 13px;border-radius:${kids ? 99 : 10}px;background:var(--tint);font-size:13px;font-weight:${kids ? 800 : 700};color:var(--primary-text)`)}"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${nav.next}</span>${nav.nextTail ? `<span style="flex:none">${nav.nextTail}</span>` : ''}${icon('chevron-right', 16)}</a>
 <button class="ghost" aria-label="Ocultar la barra de navegación" style="${S.iconBtn('width:34px;height:40px')}">${icon('panel-bottom-close', 17)}</button>
 </nav>
 ${overlay}

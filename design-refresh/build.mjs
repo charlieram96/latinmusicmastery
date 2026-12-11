@@ -60,6 +60,7 @@ for (const [key, file] of [['son', 'screens-son.mjs'], ['cursos', 'screens-curso
 if (want('menu') || want('phone') || want('system')) {
   const F = await import('./src/foundations.mjs')
   const M = await import('./src/mobile.mjs')
+  const MC = await import('./src/mobile-cursos.mjs')
   // One title per row of several artboards: the class-menu sheet sits with the system sheets.
   const { menuCursos, MENU_CURSOS } = await import('./src/screens-cursos.mjs')
   const SH = await import('./src/sheets.mjs')
@@ -74,6 +75,10 @@ if (want('menu') || want('phone') || want('system')) {
     ['Movil-leccion', 'Phone · Lesson page', M.movilLeccion(), sheet(390, 844)],
     ['Movil-menu', 'Phone · Class menu', M.movilMenu(), sheet(390, 844)],
     ['Movil-infantil', 'Phone · Kids lesson', M.movilInfantil(), sheet(390, 844)],
+    ['Movil-son-leccion', 'Phone · Son Cubano · Video lesson with score', MC.movilSonLeccion(), sheet(390, 844)],
+    ['Movil-son-turno', 'Phone · Son Cubano · Your turn', MC.movilSonTurno(), sheet(390, 844)],
+    ['Movil-son-quiz', 'Phone · Son Cubano · Listening quiz', MC.movilSonQuiz(), { ...sheet(390, 844), ...live }],
+    ['Movil-aula', 'Phone · Kids · Son Cubano · Lesson in the classroom', MC.movilAula(), sheet(390, 844)],
   ] })
 }
 

@@ -115,7 +115,7 @@ const stripRow = (label, cls, list, at, kids = false) => `<div style="${S.col(8)
 <div style="display:flex;gap:40px;align-items:flex-start">${strip(cls, list, at, 1018, kids)}${strip(cls, list, at, 860, kids)}</div>
 </div>`
 
-export const COBERTURA = { w: 2046, h: 2930 }
+export const COBERTURA = { w: 2046, h: 2994 }
 export function cobertura() {
   const { w: W, h: Hh } = COBERTURA
   const all = COURSES.map(census)
@@ -158,6 +158,7 @@ ${kindCard('book-open', 'Lección', [
     ['Sin video ni texto todavía', ['Son-leccion-vacia']],
     ['Páginas interactivas de Solfeo', ['Leccion-pagina', 'Leccion-manual', 'Infantil-notas']],
     ['Descripción, notas y discusión', ['Son-notas']],
+    ['En un teléfono', ['Movil-son-leccion', 'Movil-leccion', 'Movil-infantil', 'Movil-aula']],
   ])}
 ${kindCard('music', 'Ejercicio', [
     ['Evaluado con PlaySense: demostración, revisión, toma y resultados', GRADED.concat('Dia-son-turno')],
@@ -165,6 +166,7 @@ ${kindCard('music', 'Ejercicio', [
     ['Video con efectos y vueltas', ['Video-ejercicio', 'Dia-video']],
     ['Rutina de Solfeo', ['Ejercicio-rutina', 'Infantil-rutina']],
     ['Sin video ni partitura todavía', ['Timba-ejercicio']],
+    ['En un teléfono', ['Movil-son-turno']],
   ])}
 ${kindCard('list-checks', 'Cuestionario', [
     ['Opción múltiple y verdadero o falso', ['Quiz-pregunta', 'Dia-quiz', 'Infantil-quiz']],
@@ -172,6 +174,7 @@ ${kindCard('list-checks', 'Cuestionario', [
     ['Colocar las piezas', ['Son-quiz-piezas']],
     ['Resultados y repaso', ['Quiz-resultados', 'Son-quiz-resultados', 'Infantil-evaluacion']],
     ['Sin preguntas todavía', ['Timba-cuestionario']],
+    ['En un teléfono', ['Movil-son-quiz']],
   ])}
 ${kindCard('layers', 'Jam Session y estados de una clase', [
     ['Jam Session, con y sin pista', ['Son-jam']],
@@ -179,6 +182,7 @@ ${kindCard('layers', 'Jam Session y estados de una clase', [
     ['Clase sin actividades', ['Son-clase-vacia', 'Infantil-son-espera']],
     ['Clase con suscripción, para un visitante', ['Son-clase-bloqueada']],
     ['Menú de clases de cada curso', ['Menu-cursos', 'Menu-clases']],
+    ['Menú de clases en un teléfono', ['Movil-menu']],
   ])}
 </div>
 </section>

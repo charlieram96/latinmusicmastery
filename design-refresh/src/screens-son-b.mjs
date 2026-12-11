@@ -74,6 +74,36 @@ function clipPlayer({ length = '0:03', bpm = 90 } = {}) {
 </div>`
 }
 
+/** How a "listen and choose" question works: pick, check, and what each state shows (shared with the phone board). */
+export const LISTEN_STATES = ['Sin responder', 'Respuesta elegida', 'Correcta', 'Incorrecta']
+export const listenLogic = (q, at) => `
+const start = { 'Sin responder': [null, false], 'Respuesta elegida': [0, false], 'Correcta': [0, true], 'Incorrecta': [1, true] }[this.props.estado ?? 'Respuesta elegida'] || [0, false];
+const sel = this.state.touched ? this.state.sel : start[0];
+const checked = this.state.touched ? !!this.state.checked : start[1];
+const correct = ${q.correct};
+const texts = ${JSON.stringify(q.options)};
+const good = checked && sel === correct;
+vals.options = texts.map((text, i) => {
+  const on = sel === i, ok = checked && i === correct, bad = checked && on && i !== correct;
+  return {
+    text, letter: 'ABCD'[i], ok, bad, pressed: on ? 'true' : 'false',
+    tagged: ok || bad, tag: bad ? 'Tu elección' : good ? 'Correcta' : 'Respuesta', tagStyle: 'color:var(--' + (bad ? 'danger' : 'success') + ')',
+    pick: () => { if (!checked) this.setState({ touched: true, sel: i, checked: false }); },
+    style: 'border-color:' + (ok ? 'var(--success)' : bad ? 'var(--danger)' : on ? 'var(--primary)' : 'var(--line)') + ';background:' + (ok ? 'var(--success-tint)' : bad ? 'var(--danger-tint)' : on ? 'var(--tint)' : 'var(--raised)') + ';box-shadow:' + (on && !checked ? '0 14px 26px -16px var(--glow)' : 'var(--shadow-sm)'),
+    badge: ok ? 'background:var(--success);color:var(--surface)' : bad ? 'background:var(--danger);color:var(--surface)' : on ? 'background:var(--primary);color:var(--on-primary)' : 'background:var(--sunken);color:var(--ink2);border:1px solid var(--line)',
+  };
+});
+vals.open = !checked; vals.right = good; vals.wrong = checked && !good;
+vals.noPick = sel === null;
+vals.checkedN = checked ? ${at + 1} : ${at};
+vals.streak = !checked || good;
+vals.streakText = good ? '${at + 1} seguidas' : '${at} seguidas';
+vals.segNow = 'background:var(--' + (!checked ? 'primary' : good ? 'success' : 'danger') + ')';
+vals.mapBox = !checked ? '${BOX_STATE.now}' : 'background:var(--' + (good ? 'success' : 'danger') + ');color:var(--surface)';
+vals.checkStyle = sel === null ? 'opacity:.45;cursor:default;box-shadow:none' : '';
+vals.check = () => { if (sel !== null) this.setState({ touched: true, sel, checked: true }); };
+`
+
 // ---------- B1 · quiz question "listen and choose" (class 3.1, Cuestionario 3; works: pick, check, continue) ----------
 export function sonQuizAudio() {
   const at = 2, q = QUIZ_SONIDOS[at], total = QUIZ_SONIDOS.length
@@ -141,33 +171,7 @@ ${msg('danger', 'x', 'No es correcto', `<strong style="font-weight:600">Respuest
 </div>
 </sc-if>
 </div>`
-  const logic = `
-const start = { 'Sin responder': [null, false], 'Respuesta elegida': [0, false], 'Correcta': [0, true], 'Incorrecta': [1, true] }[this.props.estado ?? 'Respuesta elegida'] || [0, false];
-const sel = this.state.touched ? this.state.sel : start[0];
-const checked = this.state.touched ? !!this.state.checked : start[1];
-const correct = ${q.correct};
-const texts = ${JSON.stringify(q.options)};
-const good = checked && sel === correct;
-vals.options = texts.map((text, i) => {
-  const on = sel === i, ok = checked && i === correct, bad = checked && on && i !== correct;
-  return {
-    text, letter: 'ABCD'[i], ok, bad, pressed: on ? 'true' : 'false',
-    tagged: ok || bad, tag: bad ? 'Tu elección' : good ? 'Correcta' : 'Respuesta', tagStyle: 'color:var(--' + (bad ? 'danger' : 'success') + ')',
-    pick: () => { if (!checked) this.setState({ touched: true, sel: i, checked: false }); },
-    style: 'border-color:' + (ok ? 'var(--success)' : bad ? 'var(--danger)' : on ? 'var(--primary)' : 'var(--line)') + ';background:' + (ok ? 'var(--success-tint)' : bad ? 'var(--danger-tint)' : on ? 'var(--tint)' : 'var(--raised)') + ';box-shadow:' + (on && !checked ? '0 14px 26px -16px var(--glow)' : 'var(--shadow-sm)'),
-    badge: ok ? 'background:var(--success);color:var(--surface)' : bad ? 'background:var(--danger);color:var(--surface)' : on ? 'background:var(--primary);color:var(--on-primary)' : 'background:var(--sunken);color:var(--ink2);border:1px solid var(--line)',
-  };
-});
-vals.open = !checked; vals.right = good; vals.wrong = checked && !good;
-vals.noPick = sel === null;
-vals.checkedN = checked ? ${at + 1} : ${at};
-vals.streak = !checked || good;
-vals.streakText = good ? '${at + 1} seguidas' : '${at} seguidas';
-vals.segNow = 'background:var(--' + (!checked ? 'primary' : good ? 'success' : 'danger') + ')';
-vals.mapBox = !checked ? '${BOX_STATE.now}' : 'background:var(--' + (good ? 'success' : 'danger') + ');color:var(--surface)';
-vals.checkStyle = sel === null ? 'opacity:.45;cursor:default;box-shadow:none' : '';
-vals.check = () => { if (sel !== null) this.setState({ touched: true, sel, checked: true }); };
-`
+  const logic = listenLogic(q, at)
   return dbScreen({
     course: SON, ...INTRO, i: 3, title: 'Son Cubano Timbal · Cuestionario de escucha', hrefs: T31, body, bar, logic, extraCss,
     props: { estado: { editor: 'enum', options: ['Sin responder', 'Respuesta elegida', 'Correcta', 'Incorrecta'], default: 'Respuesta elegida', section: 'Estado' } },

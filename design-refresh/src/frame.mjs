@@ -308,7 +308,7 @@ ${tools}
 
 // ---------- activity tabs (top row of the stage) ----------
 /** tabs: [{label, kind:'lesson'|'exercise'|'quiz'|'jam', href, done}] */
-export function tabs(list, active, { kids = false } = {}) {
+export function tabs(list, active, { kids = false, phone = false } = {}) {
   const ic = { lesson: 'book-open', exercise: 'music', quiz: 'list-checks', jam: 'drum' }
   // When a class repeats a kind of activity, each tab also names its activity on a second line.
   const two = list.some((t) => t.sub)
@@ -323,7 +323,7 @@ export function tabs(list, active, { kids = false } = {}) {
     if (two) {
       return `<a href="${t.href || '#'}" role="tab" aria-selected="${on}" ${t.sub ? `title="${t.sub}"` : ''} class="${on ? '' : 'tab'}" style="position:relative;${S.col(3, `align-items:center;justify-content:center;min-width:0;height:${h}px;padding:0 ${tight ? 7 : 14}px;color:${on ? 'var(--primary-text)' : 'var(--ink2)'}`)}">
 <span style="${S.row(tight ? 5 : 7, `max-width:100%;min-width:0;font-size:${kids ? 15 : 14}px;font-weight:${on ? 700 : kids ? 700 : 500};white-space:nowrap`)}">${mark}<span style="overflow:hidden;text-overflow:ellipsis">${t.label}</span></span>
-${t.sub ? `<span style="max-width:100%;font-size:${kids ? 12 : 11.5}px;line-height:1.2;font-weight:${kids ? 700 : 500};color:${on ? 'var(--ink2)' : 'var(--ink3)'};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${t.sub}</span>` : ''}
+${t.sub ? `<span style="${phone ? 'width:0;min-width:100%;text-align:center;' : 'max-width:100%;'}font-size:${kids ? 12 : 11.5}px;line-height:1.2;font-weight:${kids ? 700 : 500};color:${on ? 'var(--ink2)' : 'var(--ink3)'};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${t.sub}</span>` : ''}
 ${line}${chev}</a>`
     }
     return `<a href="${t.href || '#'}" role="tab" aria-selected="${on}" class="${on ? '' : 'tab'}" style="position:relative;${S.row(tight ? 6 : 8, `justify-content:center;height:${h}px;padding:0 ${tight ? 10 : 18}px;font-size:${kids ? 15 : 14}px;font-weight:${on ? 700 : kids ? 700 : 500};color:${on ? 'var(--primary-text)' : 'var(--ink2)'};white-space:nowrap`)}">
@@ -331,7 +331,7 @@ ${mark}<span>${t.label}</span>
 ${line}
 ${chev}</a>`
   }).join('\n')
-  return `<div role="tablist" aria-label="Actividades de la clase" class="lmm-activity-tabs lmm-scroll${list.length > 6 ? ' lmm-tabs-tight' : ''}" style="display:grid;grid-template-columns:repeat(${list.length},minmax(${two ? (list.length > 6 ? '90px' : '112px') : 'max-content'},1fr));padding:0 14px;border-bottom:${kids ? 2 : 1}px solid var(--line2);overflow-x:auto">
+  return `<div role="tablist" aria-label="Actividades de la clase" class="lmm-activity-tabs lmm-scroll${list.length > 6 ? ' lmm-tabs-tight' : ''}" style="display:grid;grid-template-columns:repeat(${list.length},minmax(${two && !phone ? (list.length > 6 ? '90px' : '112px') : 'max-content'},1fr));padding:0 14px;border-bottom:${kids ? 2 : 1}px solid var(--line2);overflow-x:auto">
 ${cells}
 </div>`
 }
