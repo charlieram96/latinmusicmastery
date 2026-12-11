@@ -10,7 +10,7 @@ import styles from './reference-pitch.module.css'
 /** One reference for every course shell, including fullscreen lesson surfaces. */
 export function ReferencePitch(){
  const pathname=usePathname(),{locale}=useTranslation(),es=locale==='es'
- const visible=/^\/(dashboard|admin)\/(courses?|playsense)(\/|$)/.test(pathname??'')
+ const visible=pathname==='/solfeo-preview'||/^\/(dashboard|admin)\/(courses?|playsense)(\/|$)/.test(pathname??'')
  const [position,setPosition]=useState({x:16,y:200}),[paused,setPaused]=useState(false),[dragging,setDragging]=useState(false)
  const button=useRef<HTMLButtonElement|null>(null),placement=useRef<{x:number;y:number}|null>(null)
  const bounds=useRef({left:8,top:8,right:800,bottom:600})
@@ -55,12 +55,15 @@ export function ReferencePitch(){
     const b={left:Math.max(8,edge+8),top,right:Math.max(edge+8,Math.min(window.innerWidth,right)-8-(size?.width||44)),bottom:Math.max(top,bottom-8-(size?.height||60))}
     bounds.current=b
     const saved=placement.current
-    setPosition(saved?{x:b.left+saved.x*(b.right-b.left),y:b.top+saved.y*(b.bottom-b.top)}:{x:Math.max(b.left,Math.min(b.right,edge+12)),y:Math.max(b.top,Math.min(b.bottom,window.innerHeight*.48))})
+    const classic=document.documentElement.dataset.learningMode!=='kids'
+    const defaultX=classic?(edge+right-(size?.width||56))/2:edge+12
+    const defaultY=classic?window.innerHeight*.323-(size?.height||48)/2:window.innerHeight*.48
+    setPosition(saved?{x:b.left+saved.x*(b.right-b.left),y:b.top+saved.y*(b.bottom-b.top)}:{x:Math.max(b.left,Math.min(b.right,defaultX)),y:Math.max(b.top,Math.min(b.bottom,defaultY))})
     setPaused(Array.from(scope.querySelectorAll('[data-first-garden][data-paused="true"]')).some(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<window.innerHeight&&r.bottom>0}))
    })
   }
   measure();window.addEventListener('resize',measure);window.addEventListener('scroll',measure,true)
-  const observer=new MutationObserver(measure);observer.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['data-paused','data-navigation-collapsed']})
+  const observer=new MutationObserver(measure);observer.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['data-paused','data-navigation-collapsed','data-learning-mode']})
   return()=>{cancelAnimationFrame(frame);window.removeEventListener('resize',measure);window.removeEventListener('scroll',measure,true);observer.disconnect()}
  },[pathname,target])
  useEffect(()=>{stop();setError(false)},[pathname,stop])
@@ -79,7 +82,14 @@ export function ReferencePitch(){
  }
  if(!visible||!target)return null
  return createPortal(<div className={styles.reference} style={{left:position.x,top:position.y}} data-dragging={dragging} data-paused={paused} data-reference-pitch>
-  <button ref={button} type="button" className={styles.button} data-playing={playing} onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointerEnd} onPointerCancel={pointerEnd} onLostPointerCapture={pointerEnd} onDragStart={e=>e.preventDefault()} onClick={e=>{if(suppressClick.current&&e.detail!==0){suppressClick.current=false;return}void play()}} onKeyDown={e=>{const delta:Record<string,[number,number]>={ArrowLeft:[-16,0],ArrowRight:[16,0],ArrowUp:[0,-16],ArrowDown:[0,16]};if(delta[e.key]){e.preventDefault();place(position.x+delta[e.key][0],position.y+delta[e.key][1])}}} title={es?'Do4 · Clic para escuchar. Arrastra para mover; también puedes usar las flechas del teclado.':'C4 · Click to hear. Drag to move; arrow keys also move the star.'} aria-label={es?'Escuchar referencia de Do4, do central':'Hear reference pitch C4, middle C'}>
+  <button ref={button} type="button" className={styles.button} data-playing={playing} onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointerEnd} onPointerCancel={pointerEnd} onLostPointerCapture={pointerEnd} onDragStart={e=>e.preventDefault()} onClick={e=>{if(suppressClick.current&&e.detail!==0){suppressClick.current=false;return}void play()}} onKeyDown={e=>{const delta:Record<string,[number,number]>={ArrowLeft:[-16,0],ArrowRight:[16,0],ArrowUp:[0,-16],ArrowDown:[0,16]};if(delta[e.key]){e.preventDefault();place(position.x+delta[e.key][0],position.y+delta[e.key][1])}}} title={es?'Do4 · Clic para escuchar. Arrastra para mover; también puedes usar las flechas del teclado.':'C4 · Click to hear. Drag to move; arrow keys also move the control.'} aria-label={es?'Escuchar referencia de Do4, do central':'Hear reference pitch C4, middle C'}>
+   <svg viewBox="0 0 60 42" aria-hidden="true" className={styles.keyboard}>
+    <rect x="1" y="1" width="58" height="40" rx="3" fill="#fff" stroke="#34302c" strokeWidth="1.5"/>
+    <path d="M2 2h18v38H4q-2 0-2-2Z" fill="#ffe2bf" className={styles.middleC}/>
+    <path d="M20 2v38m20-38v38" stroke="#34302c"/>
+    <path d="M15 1h10v23H15zm20 0h10v23H35z" fill="#242220"/>
+    <text x="10.5" y="36" textAnchor="middle" fill="#a24200" fontSize="9" fontWeight="700">{es?'Do4':'C4'}</text>
+   </svg>
    <svg viewBox="0 0 80 80" aria-hidden="true" className={styles.star}>
     <defs><linearGradient id="reference-star-gold" x1="0" y1="0" x2=".7" y2="1"><stop stopColor="#fff9c5"/><stop offset=".3" stopColor="#ffe88a"/><stop offset=".58" stopColor="#f5b72b"/><stop offset="1" stopColor="#b96a0b"/></linearGradient></defs>
     <path d="M40 5 50 27 75 30 57 48 62 73 40 61 18 73 23 48 5 30 30 27Z" fill="#99520b" transform="translate(0 3)"/>
@@ -89,6 +99,6 @@ export function ReferencePitch(){
    </svg>
    <span className={styles.label}>{es?'Do4':'C4'}</span>
   </button>
-  <span role="status" className={error?styles.error:'sr-only'}>{error?(es?'No se pudo reproducir. Vuelve a tocar la estrella.':'Unable to play. Tap the star again.'):playing?(es?'Sonando Do4':'Playing C4'):''}</span>
+  <span role="status" className={error?styles.error:'sr-only'}>{error?(es?'No se pudo reproducir. Vuelve a pulsar Do4.':'Unable to play. Tap C4 again.'):playing?(es?'Sonando Do4':'Playing C4'):''}</span>
  </div>,target)
 }

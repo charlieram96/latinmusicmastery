@@ -16,3 +16,10 @@
 
 .reference[data-dragging=true] .button{cursor:grabbing}
 .reference[data-dragging=true] .star{animation-play-state:paused}
+
+.keyboard{display:block;width:56px;height:auto;filter:drop-shadow(0 2px 2px #0003)}
+:global(html:not([data-learning-mode='kids'])) .button{width:58px;min-height:44px;border-radius:5px}
+:global(html:not([data-learning-mode='kids'])) .star,
+:global(html:not([data-learning-mode='kids'])) .label,
+:global(html[data-learning-mode='kids']) .keyboard{display:none}
+.button[data-playing=true] .middleC{fill:#ffa640}
