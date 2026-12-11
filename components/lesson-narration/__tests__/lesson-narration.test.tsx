@@ -3,7 +3,7 @@ import React, {act, useRef} from 'react'
 import {createRoot, type Root} from 'react-dom/client'
 import {beforeEach, afterEach, it, expect, vi} from 'vitest'
 import {LessonNarration, collectNarration} from '../lesson-narration'
-import {femaleVoices, lessonVoices, narrationChunks} from '@/lib/narration/text'
+import {femaleVoices, lessonVoices, readingVoicePair, narrationChunks} from '@/lib/narration/text'
 vi.mock('@/components/language-provider',()=>({useTranslation:()=>({locale:'es'})}))
 let root:Root,host:HTMLDivElement
 const speak=vi.fn(),cancel=vi.fn(),pause=vi.fn(),resume=vi.fn()
@@ -104,4 +104,11 @@ it('cancels the old language and reads changed lesson text using the matching ne
  expect(speak.mock.calls.at(-1)![0].lang).toBe('en-US')
  const count=speak.mock.calls.length
  await act(async()=>old.onend());expect(speak).toHaveBeenCalledTimes(count)
+})
+
+it('offers distinct male and female readers, preferring a Spanish woman from Spain',()=>{
+ const male={name:'Jorge Natural',lang:'es-ES',voiceURI:'jorge',localService:true}
+ const female={...male,name:'Mónica',voiceURI:'monica'}
+ expect(readingVoicePair([...voices,male,female],'es','')).toEqual({male,female})
+ expect(readingVoicePair([male],'es','').female).toBeUndefined()
 })

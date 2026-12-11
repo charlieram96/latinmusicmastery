@@ -24,6 +24,16 @@ export function lessonVoices<T extends NarrationVoice>(voices: T[], language: st
   return voices.filter(voice => voice.lang.toLowerCase().split(/[-_]/)[0] === base)
     .sort((a,b) => voiceQuality(b) - voiceQuality(a))
 }
+export function readingVoicePair<T extends NarrationVoice>(voices:T[], language:string, previousURI:string) {
+  const ranked = lessonVoices(voices, language)
+  const maleNames = /(?<!\p{L})(male|jorge|diego|pablo|álvaro|alvaro|andrés|andres|carlos|miguel|juan|gonzalo|raul|raúl|alonso|enrique|antonio|javier|rodrigo|david|mark|daniel|alex|guy|ryan|george|aaron|tom|evan|oliver)(?!\p{L})/iu
+  const males = ranked.filter(v => maleNames.test(v.name))
+  const females = femaleVoices(ranked.filter(v => !maleNames.test(v.name)), language)
+  const female = females.find(v => v.voiceURI === previousURI)
+    ?? females.find(v => /^es[-_]ES$/i.test(v.lang)) ?? females[0]
+  const male = males.find(v => v.voiceURI === previousURI) ?? males[0]
+  return {male, female}
+}
 function voiceQuality(v: NarrationVoice) {
   return (/natural|neural|premium/i.test(v.name) ? 100 : /enhanced/i.test(v.name) ? 80 : !v.localService ? 60 : 20)
 }
