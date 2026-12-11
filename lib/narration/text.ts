@@ -16,7 +16,7 @@ export type NarrationVoice = { name: string; lang: string; voiceURI: string; loc
 // SpeechSynthesis exposes no gender field. Use documented voice names, never pitch-shift a male voice.
 export function femaleVoices<T extends NarrationVoice>(voices: T[], language: string): T[] {
   return voices.filter(v => v.lang.toLowerCase().split(/[-_]/)[0] === language.split('-')[0]
-    && /monica|mónica|paulina|angelica|angélica|sabina|elvira|dalia|helena|laura|lucia|lucía|samantha|ava|allison|susan|zira|aria|jenny|sonia|salli|joanna|female|google español|google español de estados unidos|google us english|google uk english female/i.test(v.name))
+    && /(?<!\p{L})(m[oó]nica|paulina|ang[eé]lica|sabina|elvira|dalia|helena|laura|luc[ií]a|samantha|ava|allison|susan|zira|aria|jenny|sonia|salli|joanna|female|flo|sandy|shelley|grandma)(?!\p{L})/iu.test(v.name))
     .sort((a,b) => (voiceQuality(b) + (/es-(US|MX)/i.test(b.lang) ? 5 : 0)) - (voiceQuality(a) + (/es-(US|MX)/i.test(a.lang) ? 5 : 0)))
 }
 export function lessonVoices<T extends NarrationVoice>(voices: T[], language: string): T[] {
@@ -26,11 +26,14 @@ export function lessonVoices<T extends NarrationVoice>(voices: T[], language: st
 }
 export function readingVoicePair<T extends NarrationVoice>(voices:T[], language:string, previousURI:string) {
   const ranked = lessonVoices(voices, language)
-  const maleNames = /(?<!\p{L})(male|jorge|diego|pablo|álvaro|alvaro|andrés|andres|carlos|miguel|juan|gonzalo|raul|raúl|alonso|enrique|antonio|javier|rodrigo|david|mark|daniel|alex|guy|ryan|george|aaron|tom|evan|oliver)(?!\p{L})/iu
+  const maleNames = /(?<!\p{L})(male|jorge|diego|pablo|álvaro|alvaro|andrés|andres|carlos|miguel|juan|gonzalo|raul|raúl|alonso|enrique|antonio|javier|rodrigo|david|mark|daniel|alex|guy|ryan|george|aaron|tom|evan|oliver|eddy|reed|rocko|grandpa)(?!\p{L})/iu
   const males = ranked.filter(v => maleNames.test(v.name))
   const females = femaleVoices(ranked.filter(v => !maleNames.test(v.name)), language)
+  const spanishWomen = females.filter(v => /^es[-_]ES$/i.test(v.lang))
   const female = females.find(v => v.voiceURI === previousURI)
-    ?? females.find(v => /^es[-_]ES$/i.test(v.lang)) ?? females[0]
+    ?? spanishWomen.find(v => voiceQuality(v) >= 80)
+    ?? spanishWomen.find(v => /m[oó]nica/i.test(v.name))
+    ?? spanishWomen[0] ?? females[0]
   const male = males.find(v => v.voiceURI === previousURI) ?? males[0]
   return {male, female}
 }

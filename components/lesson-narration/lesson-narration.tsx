@@ -75,11 +75,12 @@ export function LessonNarration({target, resetKey, language, onStart}: {
   const pair=readingVoicePair(voices,lang,selected)
   const profile=selected==='female'||selected==='male'?selected:pair.female && (pair.female.voiceURI===selected||!pair.male)?'female':'male'
   const voice=pair[profile]
+  useEffect(()=>{stop()},[voice?.voiceURI,stop])
   const toggle=()=>{
     if(state==='playing'){window.speechSynthesis.pause();setState('paused');return}
     if(state==='paused'){window.speechSynthesis.resume();const pending=pendingSpeech.current;pendingSpeech.current=null;pending?.();setState('playing');return}
     if(!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)){setError(es?'Este navegador no admite la lectura en voz alta.':'This browser does not support reading aloud.');return}
-    if(!voice && window.speechSynthesis.getVoices().length){setError(es?'Esta voz no está disponible. Elige la otra voz o instala una voz compatible en tu dispositivo.':'This voice is unavailable. Choose the other voice or install a compatible system voice.');return}
+    if(!voice){setError(es?'Esta voz no está disponible. Elige la otra voz o instala una voz compatible en tu dispositivo.':'This voice is unavailable. Choose the other voice or install a compatible system voice.');return}
     const root=target?.current??anchor.current?.closest<HTMLElement>('[data-narration-scope]')
     const parts=root?collectNarration(root):[]
     if(!parts.length){setError(es?'Esta página no tiene texto para narrar.':'This page has no text to narrate.');return}
@@ -87,6 +88,7 @@ export function LessonNarration({target, resetKey, language, onStart}: {
     onStart?.(); window.dispatchEvent(new Event('lmm-book-sound-start'))
     // Pause visible lesson media rather than competing with its soundtrack.
     root?.querySelectorAll<HTMLMediaElement>('video,audio').forEach(media=>media.pause())
+    if(window.speechSynthesis.paused)window.speechSynthesis.resume()
     let id=++generation.current
     const starts=parts.map((_,index)=>parts.slice(0,index).reduce((sum,p)=>sum+p.text.length+1,0))
     const total=parts.reduce((sum,p)=>sum+p.text.length+1,0)
@@ -99,7 +101,7 @@ export function LessonNarration({target, resetKey, language, onStart}: {
       const speech=new SpeechSynthesisUtterance(parts[index].text.slice(offset))
       const speechGeneration=id
       speech.onboundary=(event)=>{if(speechGeneration===generation.current)setProgress(Math.min(100,Math.round((starts[index]+offset+event.charIndex)/total*100)))}
-      utterance.current=speech;if(voice)speech.voice=voice;speech.lang=voice?.lang??lang;speech.rate=rate;speech.pitch=1
+      utterance.current=speech;speech.lang=voice.lang;speech.voice=voice;speech.rate=rate;speech.pitch=1
       speech.onend=(event)=>{
         if(speechGeneration!==generation.current)return
         if(typeof event?.elapsedTime==='number' && event.elapsedTime<=0 && speech.text.length>50){stop();setError(es?'Esta voz no produjo audio. Prueba otra voz en ajustes.':'This voice produced no audio. Try another voice in settings.');return}
@@ -147,6 +149,7 @@ export function LessonNarration({target, resetKey, language, onStart}: {
           <option value="male" disabled={!pair.male}>{es?'Hombre':'Male'}</option>
           <option value="female" disabled={!pair.female}>{es?'Mujer':'Female'}</option>
         </select></label>
+        {voice&&<p className="text-xs text-muted-foreground">{voice.name} · {voice.lang}</p>}
         <label className="flex items-center gap-2 text-sm">{es?'Velocidad':'Speed'}<select value={rate} onChange={e=>{stop();setRate(Number(e.target.value));savePreference(selected||profile,Number(e.target.value))}} className="rounded border bg-background p-1">{[.8,.9,1,1.1,1.2].map(r=><option key={r} value={r}>{r}×</option>)}</select></label>
         <p className="text-xs text-muted-foreground">{es?'Voz sintética. Se priorizan las voces naturales disponibles; la calidad depende del navegador y del dispositivo.':'Synthetic voice. Available natural voices are preferred; quality depends on your browser and device.'}</p>
       </PopoverContent>

@@ -7,7 +7,7 @@ import {femaleVoices, lessonVoices, readingVoicePair, narrationChunks} from '@/l
 vi.mock('@/components/language-provider',()=>({useTranslation:()=>({locale:'es'})}))
 let root:Root,host:HTMLDivElement
 const speak=vi.fn(),cancel=vi.fn(),pause=vi.fn(),resume=vi.fn()
-const voices=[{name:'Google español de Estados Unidos',lang:'es-US',voiceURI:'es-female',localService:false},{name:'Google US English',lang:'en-US',voiceURI:'en-female',localService:false}]
+const voices=[{name:'Paulina',lang:'es-US',voiceURI:'es-female',localService:false},{name:'Samantha',lang:'en-US',voiceURI:'en-female',localService:false}]
 beforeEach(()=>{
  Object.assign(globalThis,{React,IS_REACT_ACT_ENVIRONMENT:true})
  vi.stubGlobal('SpeechSynthesisUtterance',class {constructor(public text:string){}})
@@ -111,4 +111,21 @@ it('offers distinct male and female readers, preferring a Spanish woman from Spa
  const female={...male,name:'Mónica',voiceURI:'monica'}
  expect(readingVoicePair([...voices,male,female],'es','')).toEqual({male,female})
  expect(readingVoicePair([male],'es','').female).toBeUndefined()
+})
+
+it('sends the named Spanish female voice to the speech engine across pause and resume',async()=>{
+ const monica={...voices[0],name:'Mónica',lang:'es-ES',voiceURI:'monica'}
+ const generic={...monica,name:'Google español',voiceURI:'generic'}
+ expect(readingVoicePair([generic],'es','generic').female).toBeUndefined()
+ const eddy={...monica,name:'Eddy (Spanish (Spain))',voiceURI:'eddy'}
+ localStorage.setItem('lmm-narration:es',JSON.stringify({voice:'female'}))
+ window.speechSynthesis.getVoices=vi.fn().mockReturnValue([generic,eddy,monica])
+ try {
+  await act(async()=>root.render(<Fixture/>))
+  await click('Escuchar la lección')
+  expect(speak.mock.calls[0][0].voice).toBe(monica)
+  await click('Pausar narración');await click('Continuar narración')
+  await act(async()=>speak.mock.calls[0][0].onend())
+  expect(speak.mock.calls[1][0].voice).toBe(monica)
+ } finally {localStorage.removeItem('lmm-narration:es')}
 })
