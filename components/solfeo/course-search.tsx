@@ -12,7 +12,10 @@ export function CourseSearch({sections,es}:{sections:LessonSidebarSection[];es:b
   const [open,setOpen] = useState(false)
   const phrase = query.trim().normalize('NFC')
   const escaped = phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-  const match = new RegExp('(?<![\\p{L}\\p{N}])' + escaped + '(?![\\p{L}\\p{N}])', 'iu')
+  // Accept unaccented Spanish vowels while keeping ñ distinct from n.
+  const vowels: Record<string,string> = {a:'[aá]',e:'[eé]',i:'[ií]',o:'[oó]',u:'[uúü]'}
+  const prefix = escaped.replace(/[aeiou]/gi, vowel => vowels[vowel.toLowerCase()])
+  const match = new RegExp('(?<![\\p{L}\\p{N}])' + prefix, 'iu')
   const results = open && phrase ? sections.flatMap(section=>{
     const entries = []
     if (section.href && match.test(section.title)) entries.push({href:section.href,title:section.title,context:'',rank:0})
@@ -23,7 +26,7 @@ export function CourseSearch({sections,es}:{sections:LessonSidebarSection[];es:b
       const id = lesson.id.replace(/^local-solfeo-(?!kids-)/,'local-solfeo-kids-')
       for (const page of pagesByLesson[id] ?? []) {
         const [heading,...lines] = page[es?'es':'en']
-        const line = lines.find(text=>match.test(text))
+        const line = [heading,...lines].find(text=>text && match.test(text))
         if (!line) continue
         const at = line.search(match)
         const excerpt = line.slice(Math.max(0,at-45),at+phrase.length+60)
