@@ -1,5 +1,5 @@
 {
-  "release": "2026-12-11-solfeo",
+  "release": "2026-12-11-solfeo-outline",
   "files": {
     "public/local-course-assets/codex-ritmo/codex-ritmo-audio-corrected.mp4": {
       "sha": "0256b5ed1e952064cd822af5948d06f990f011b04fa50078b50575338895ca06",
@@ -12398,10 +12398,10 @@
       "bytes": 384392
     },
     "local-artifacts/solfeo-infantil-course/structure.json": {
-      "sha": "dc50ce8ecbaa40010660af2970734c5923615b2855abe0866b96e1b019e59e97",
+      "sha": "a43187cb3d42c4a3326bd255694c9aa3d11b086b9e288b51f74c65c5fa388352",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-12-11-solfeo/local-artifacts/solfeo-infantil-course/structure.json.zip",
-      "bytes": 230456
+      "key": "releases/2026-12-11-solfeo-outline/local-artifacts/solfeo-infantil-course/structure.json.zip",
+      "bytes": 214385
     },
     "local-artifacts/solfeo-infantil-course/studio.json": {
       "sha": "beee5f14e31ee09b0d63a2c592ecf4b7f10f0fc509e948f8c16dc0cc0d425e7a",
@@ -12410,10 +12410,10 @@
       "bytes": 2768974
     },
     "local-artifacts/solfeo-course/structure.json": {
-      "sha": "ab5eb80c22ceffe53c378a04f353c0bccf0147f4679f192043fcbdf93ca0c672",
+      "sha": "94a434a476ea27e84315c0337e2cde957627cf05c834aef0ae7e003682c0e6bb",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-12-11-solfeo/local-artifacts/solfeo-course/structure.json.zip",
-      "bytes": 225920
+      "key": "releases/2026-12-11-solfeo-outline/local-artifacts/solfeo-course/structure.json.zip",
+      "bytes": 360153
     },
     "local-artifacts/solfeo-course/questions.json": {
       "sha": "ec5aa80050bc4e398b86eb0ff6899b2adefda77bb75b92154e38f286e9af200e",

@@ -1,3 +1,4 @@
+import {readLocalSolfeo} from '@/lib/courses/local-solfeo-draft'
 import {localQuestions} from '@/lib/courses/local-solfeo-questions'
 import {localActivities} from '@/lib/courses/local-solfeo-activities'
 import {localizeRow} from '@/lib/i18n/localize'
@@ -28,7 +29,12 @@ async function read<T>(file:string):Promise<T> {
  if (!await kidsEnabled()) throw new Error('Children’s course is available only on localhost')
  return JSON.parse(publishedContentEnabled() ? await readReleaseDocument('local-artifacts/solfeo-infantil-course/'+file) : await readFile(path.join(root,file),'utf8'))
 }
-export function readKidsOutline(){return read<{courseId:string;title:string;title_es:string;description:string;description_es:string;thumbnail_url:string;sections:SectionWithClasses[]}>('structure.json')}
+type KidsOutline = {courseId:string;title:string;title_es:string;description:string;description_es:string;thumbnail_url:string;sections:SectionWithClasses[]}
+export async function readKidsOutline() {
+ const [outline, classic] = await Promise.all([read<KidsOutline>('structure.json'), readLocalSolfeo()])
+ const activeSections = new Set(classic.sections.map(section => section.id))
+ return {...outline, sections: outline.sections.filter(section => activeSections.has(section.id.replace('local-solfeo-kids-', 'local-solfeo-')))}
+}
 export function rekeyQuestions(questions:QuizQuestion[],classId:string,kind='quiz') {
  return questions.map((q,i)=>({...q,id:`${classId}-${kind}-q${i+1}`,class_item_id:`${classId}-${kind}`}))
 }
