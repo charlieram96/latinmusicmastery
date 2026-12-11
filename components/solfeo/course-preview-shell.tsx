@@ -1,5 +1,6 @@
 'use client'
 import { moduleTopic } from '@/lib/courses/structure'
+import { LessonNarration } from '@/components/lesson-narration/lesson-narration'
 import { CourseSearch } from './course-search'
 import { SOLFEO_ID, solfeoPresentation } from '@/lib/solfeo/hybrid'
 import { CourseSequenceHeaderProvider, CourseNavigationDock, CourseSequenceContext } from './course-sequence-navigation'
@@ -14,6 +15,7 @@ import { ListMusic } from 'lucide-react'
 import { useTranslation } from '@/components/language-provider'
 
 export function CoursePreviewShell({sections,classId,sectionId,children,courseId='12468ffa-f23f-4e89-b2a2-ac28ffec3540',courseTitle,courseImageUrl='/local-course-assets/solfeo-aplicado-cover.png'}:{courseId?:string;courseTitle?:string;courseImageUrl?:string;sections:LessonSidebarSection[];classId:string|null;sectionId:string;children:ReactNode}) {
+ const readingArea=useRef<HTMLDivElement>(null)
  const shell=useRef<HTMLDivElement>(null)
  useLayoutEffect(()=>{
   const element=shell.current;if(!element)return
@@ -46,7 +48,13 @@ export function CoursePreviewShell({sections,classId,sectionId,children,courseId
   <LessonSidebar courseId={courseId} currentClassId={classId} currentSectionId={sectionId} sections={sections} courseTitle={courseTitle??(es?'Solfeo Aplicado':'Applied Solfege')} courseImageUrl={courseImageUrl} teacherName="Raffy Pérez" hasAccess collapsed={collapsed} onToggle={()=>setCollapsed(!collapsed)}/>
   <CourseNavigationDock.Provider value={dock}><div className="flex h-full min-w-0 flex-1 flex-col">{(courseId===SOLFEO_ID||courseId==='solfeo-infantil-aplicado')&&<CourseSearch es={es} sections={sections}/>}<div data-course-scroll className="min-h-0 flex-1 overflow-y-auto pb-6 [container-type:size] [&_[data-lesson-first-frame]]:min-h-[100cqh]">
    <div className="p-2 lg:hidden"><Sheet><SheetTrigger asChild><Button variant="outline"><ListMusic size={16} className="mr-2"/>{es?'Módulos y clases':'Modules and lessons'}</Button></SheetTrigger><SheetContent side="left" className={kids ? "overflow-y-auto p-4" : "overflow-y-auto"}><SheetTitle>{courseTitle??(es?'Solfeo Aplicado':'Applied Solfege')}</SheetTitle><nav className="mt-5 space-y-5">{sections.map((section,index)=><details key={section.id} open={section.id===sectionId}><summary className="cursor-pointer font-semibold"><span className="block text-[10px] font-bold uppercase tracking-widest text-terracotta">{es?'Módulo':'Module'} {index+1}</span>{kids && <span className="block">{worldName(section.title,index,es)}</span>}{moduleTopic(section.title)}</summary><div className="mt-2 grid gap-2">{section.href&&<Link className="rounded-lg border border-primary/30 p-2 text-sm font-semibold text-primary" href={section.href}>{es?'Ir al inicio del módulo':'Go to module introduction'}</Link>}{section.classes.map((cls,lessonIndex)=><Link key={cls.id} href={cls.href!} className={`kid-mobile-lesson rounded p-2 text-sm ${cls.id===classId?'bg-primary/15 text-primary':''}`}>{kids && <LessonArt title={cls.title} index={lessonIndex}/ >}{cls.title}</Link>)}</div></details>)}</nav></SheetContent></Sheet></div>
+   <div className="group/reading">
+    <div className="mx-4 my-2 group-has-[[data-reading-area]_[data-narration-state]]/reading:hidden">
+     <LessonNarration target={readingArea} resetKey={JSON.stringify([sectionId,classId,introVisit,kids])} language={locale}/>
+    </div>
+    <div ref={readingArea} data-reading-area>
    <CourseSequenceContext.Provider key={`${sectionId}:${introVisit}`} value={sequence}>{children}</CourseSequenceContext.Provider>
+    </div></div>
   </div><div ref={setDock} data-course-navigation-dock className="relative z-30 shrink-0 bg-background pb-[env(safe-area-inset-bottom)]"/></div></CourseNavigationDock.Provider>
  </div></CourseSequenceHeaderProvider>
 }

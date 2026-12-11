@@ -5,7 +5,7 @@ import { Headphones, Pause, Play, Square, Settings2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { useTranslation } from '@/components/language-provider'
-import { femaleVoices, narrationChunks } from '@/lib/narration/text'
+import { lessonVoices, narrationChunks } from '@/lib/narration/text'
 
 const OMIT = 'button,nav,input,textarea,select,script,style,svg,canvas,video,audio,[aria-hidden="true"],[hidden],[inert],[data-narration-ignore],[data-lesson-community],.sr-only'
 /** Read authored visible text only, never player controls, answers, comments or hidden content. */
@@ -14,7 +14,7 @@ export function collectNarration(root: HTMLElement) {
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
   while (walker.nextNode()) {
     const node = walker.currentNode, parent = node.parentElement
-    if (!parent || parent.closest(OMIT) || !node.textContent?.trim()) continue
+    if (!parent || (parent.closest('details:not([open])') && !parent.closest('summary')) || parent.closest(OMIT) || !node.textContent?.trim()) continue
     const block = parent.closest<HTMLElement>('p,h1,h2,h3,h4,li,td,th,figcaption,blockquote') ?? parent.closest<HTMLElement>('div') ?? parent
     if (getComputedStyle(parent).visibility === 'hidden' || !parent.getClientRects().length) continue
     const previous = paragraphs[paragraphs.length-1]
@@ -45,7 +45,7 @@ export function LessonNarration({target, resetKey, language, onStart}: {
   },[clearHighlight])
   useEffect(() => {
     if (!('speechSynthesis' in window)) return
-    const load=()=>setVoices(femaleVoices(window.speechSynthesis.getVoices(),lang))
+    const load=()=>setVoices(lessonVoices(window.speechSynthesis.getVoices(),lang))
     load(); window.speechSynthesis.addEventListener('voiceschanged',load)
     return ()=>window.speechSynthesis.removeEventListener('voiceschanged',load)
   },[lang])
@@ -76,7 +76,8 @@ export function LessonNarration({target, resetKey, language, onStart}: {
   const toggle=()=>{
     if(state==='playing'){window.speechSynthesis.pause();setState('paused');return}
     if(state==='paused'){window.speechSynthesis.resume();const pending=pendingSpeech.current;pendingSpeech.current=null;pending?.();setState('playing');return}
-    if(!voice){setError(es?'No hay una voz femenina disponible para este idioma en este navegador.':'No female voice is available for this language in this browser.');return}
+    if(!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)){setError(es?'Este navegador no admite la lectura en voz alta.':'This browser does not support reading aloud.');return}
+    if(!voice && window.speechSynthesis.getVoices().length){setError(es?'Activa una voz en español en los ajustes de voz de tu dispositivo.':'Enable an English voice in your device’s speech settings.');return}
     const root=target?.current??anchor.current?.closest<HTMLElement>('[data-narration-scope]')
     const parts=root?collectNarration(root):[]
     if(!parts.length){setError(es?'Esta página no tiene texto para narrar.':'This page has no text to narrate.');return}
@@ -96,7 +97,7 @@ export function LessonNarration({target, resetKey, language, onStart}: {
       const speech=new SpeechSynthesisUtterance(parts[index].text.slice(offset))
       const speechGeneration=id
       speech.onboundary=(event)=>{if(speechGeneration===generation.current)setProgress(Math.min(100,Math.round((starts[index]+offset+event.charIndex)/total*100)))}
-      utterance.current=speech;speech.voice=voice;speech.lang=voice.lang;speech.rate=rate;speech.pitch=1
+      utterance.current=speech;if(voice)speech.voice=voice;speech.lang=voice?.lang??lang;speech.rate=rate;speech.pitch=1
       speech.onend=(event)=>{
         if(speechGeneration!==generation.current)return
         if(typeof event?.elapsedTime==='number' && event.elapsedTime<=0 && speech.text.length>50){stop();setError(es?'Esta voz no produjo audio. Prueba otra voz en ajustes.':'This voice produced no audio. Try another voice in settings.');return}
@@ -125,8 +126,8 @@ export function LessonNarration({target, resetKey, language, onStart}: {
   }
   const label=state==='playing'?(es?'Pausar narración':'Pause narration'):state==='paused'?(es?'Continuar narración':'Resume narration'):(es?'Escuchar la lección':'Listen to lesson')
   return <div ref={anchor} data-narration-ignore data-narration-state={state} className="flex flex-wrap items-center gap-2">
-    <Button type="button" size="icon" variant={state==='idle'?'outline':'default'} aria-label={label} title={label} onClick={toggle}>
-      {state==='playing'?<Pause size={18}/>:state==='paused'?<Play size={18}/>:<Headphones size={19}/>}
+    <Button type="button" size="sm" variant={state==='idle'?'outline':'default'} aria-label={label} title={label} onClick={toggle}>
+      {state==='playing'?<Pause size={18}/>:state==='paused'?<Play size={18}/>:<Headphones size={19}/>}<span>{label}</span>
     </Button>
     {state!=='idle'&&<Button type="button" size="icon" variant="outline" onClick={stop} aria-label={es?'Detener narración':'Stop narration'}><Square size={15}/></Button>}
     {state!=='idle'&&<div className="flex items-center gap-2">
@@ -140,8 +141,8 @@ export function LessonNarration({target, resetKey, language, onStart}: {
     <Popover><PopoverTrigger asChild><Button type="button" size="icon" variant="ghost" aria-label={es?'Ajustes de narración':'Narration settings'} title={es?'Ajustes de narración':'Narration settings'}><Settings2 size={15}/></Button></PopoverTrigger>
       <PopoverContent side="top" align="start" className="z-[250] w-80 max-w-[90vw] space-y-3">
         <h3 className="font-semibold">{es?'Escuchar la lección':'Listen to lesson'}</h3>
-        <label className="grid gap-1 text-sm">{es?'Voz femenina':'Female voice'}<select className="w-full rounded border bg-background p-2" value={voice?.voiceURI??''} onChange={e=>{stop();setSelected(e.target.value);savePreference(e.target.value,rate)}}>
-          {!voices.length&&<option value="">{es?'Sin voz disponible':'No voice available'}</option>}
+        <label className="grid gap-1 text-sm">{es?'Voz de lectura':'Reading voice'}<select className="w-full rounded border bg-background p-2" value={voice?.voiceURI??''} onChange={e=>{stop();setSelected(e.target.value);savePreference(e.target.value,rate)}}>
+          {!voices.length&&<option value="">{es?'Voz del sistema':'System voice'}</option>}
           {voices.map(v=><option key={v.voiceURI} value={v.voiceURI}>{v.name} · {v.lang}</option>)}
         </select></label>
         <label className="flex items-center gap-2 text-sm">{es?'Velocidad':'Speed'}<select value={rate} onChange={e=>{stop();setRate(Number(e.target.value));savePreference(voice?.voiceURI??'',Number(e.target.value))}} className="rounded border bg-background p-1">{[.8,.9,1,1.1,1.2].map(r=><option key={r} value={r}>{r}×</option>)}</select></label>

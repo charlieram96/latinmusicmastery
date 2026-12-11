@@ -1,5 +1,6 @@
 'use client'
 
+import { LessonNarration } from '@/components/lesson-narration/lesson-narration'
 import Link from 'next/link'
 import {ArrowRight} from 'lucide-react'
 import {ModuleChapterArt,moduleChapter} from './module-chapter-art'
@@ -20,12 +21,13 @@ export function ClassicModuleWelcome({ moduleNumber, startHref, lessons, headerC
   const title = bookText(headerContext.module, locale)
   return <div className="space-y-5">
     <LessonHeader title={title} context={{ ...headerContext, title }} tabs={null}/>
-    <div className="space-y-6 px-3 pb-6 md:px-6">
+    <div className="space-y-6 px-3 pb-6 md:px-6" data-narration-scope>
       <section className={s.chapter}>
         <div className={s.hero}>
           <div className={s.copy}>
             <div className={s.eyebrow}>{es?'SOLFEO APLICADO · CAPÍTULO':'APPLIED SOLFEGE · CHAPTER'} {String(moduleNumber).padStart(2,'0')}</div>
             <h2>{title}</h2>
+            <div className="mb-3"><LessonNarration resetKey={moduleNumber} language={locale}/></div>
             {moduleNumber === 1 ? <div className={s.welcome}>
               <p>{es ? '¡Te damos la bienvenida a Solfeo Aplicado! Aquí aprenderás a leer y escribir música relacionando lo que ves en la partitura con lo que escuchas y cantas.' : 'Welcome to Applied Solfege! You’ll learn to read and write music by connecting what you see on the page with what you hear and sing.'}</p>
               <p>{es ? 'Primero conocerás los nombres de las notas y su lugar en el pentagrama. Después marcarás el pulso, leerás ritmos y entonarás intervalos y escalas. Con estas herramientas podrás analizar cómo se construye una melodía y cantarla con mayor seguridad. Para empezar, descubre de dónde vienen los nombres de las notas.' : 'First, you’ll learn the note names and where to find them on the staff. Then you’ll keep the beat, read rhythms and sing intervals and scales. These skills will help you understand how a melody is built and sing it with confidence. To begin, discover where the note names come from.'}</p>

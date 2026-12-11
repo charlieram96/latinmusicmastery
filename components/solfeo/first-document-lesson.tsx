@@ -144,6 +144,7 @@ export function FirstSolfeoDocumentLesson({nextHref:nextHrefOverride,exercise=fa
   <LessonHeader title={page===introPage?title:readingTitle} context={headerContext&&repertoire&&page!==introPage?{...headerContext,title:readingTitle}:headerContext} tabs={<nav aria-label={es?'Elementos de la clase':'Class elements'} className="flex max-w-full items-center gap-1 overflow-x-auto py-1 [&>button]:shrink-0 [&>button]:px-3">
    {sections.map((item,i)=>{const Icon=[BookOpen,BookOpen,ListChecks,Music2][item.tab];return <Button key={i} aria-current={sectionIndex===i?'page':undefined} variant={sectionIndex===i?'default':'ghost'} onClick={()=>selectSection(i)}><Icon size={16} className="mr-2"/>{item.label}</Button>})}
   </nav>}/>
+  {tab===0 && <LessonNarration target={narrationTarget} resetKey={`${classId}:${page}:${tab}`} language={locale} onStart={()=>{request.current++;stop();window.dispatchEvent(new Event(BOOK_SOUND_STOP))}}/>}
   {book?.sharedPlaybackControls&&(tab===1||(tab===0&&page!==introPage&&page!==completionPage))&&<div className="ml-auto flex w-fit flex-col gap-2 rounded-lg border border-orange-500/40 p-3"><HumanVoicePlaceholder/><label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={showPlaybackNames} onChange={e=>setShowPlaybackNames(e.target.checked)}/>{es?'Mostrar nombres al sonar':'Show names during playback'}</label></div>}
   {tab===0?<SplitWorkspace controller={workspace} initialHeight={680} sizing="content" music={
    <article data-flow-page={pages[contentIndex]?.blocks.some(b=>b.kind==='pyramid')||(hasRhythmHistory&&(page===1||page===2||page===3))||(hasHistory&&page===1)||(hasClefHistory&&(page===2||page===3))||(page===completionPage&&!CoverRenderer&&(book?.module??1)===1&&(book?.number??lessonNumber)===1)||(book&&book.module>=3&&page!==introPage&&page!==completionPage)||undefined} ref={narrationTarget} lang={locale} aria-label={es?'Lección por páginas':'Paged lesson'} className={`${styles.page} ${pages[contentIndex]?.blocks[0]?.type==='manual-cover'?styles.greenPage:''}`} aria-live="polite">
@@ -187,7 +188,7 @@ export function FirstSolfeoDocumentLesson({nextHref:nextHrefOverride,exercise=fa
       <label className="flex items-center gap-2 text-sm">{es?'Volumen':'Volume'}<input aria-label={es?'Volumen del metrónomo':'Metronome volume'} type="range" min="0" max="1" step=".05" value={volume} onChange={e=>setVolume(Number(e.target.value))} className="w-28 accent-primary"/></label>
      </DialogContent>
     </Dialog>
-    <LessonNarration target={narrationTarget} resetKey={`${classId}:${page}:${tab}`} language={locale} onStart={()=>{request.current++;stop();window.dispatchEvent(new Event(BOOK_SOUND_STOP))}}/>
+
     {(metro.isPlaying||linked.playing)&&<span className="text-sm tabular-nums text-primary" aria-label={es?'Pulso actual':'Current beat'}>{linked.playing?linked.beat:metro.currentBeat} / {linked.playing?linked.beatsPerBar:pulseCount}{linked.count>0?` · ${es?"Precuenta":"Count-in"}`:""}</span>}
    </div>
    {error&&<p role="alert" className="text-sm">{es?'No se pudo iniciar el sonido. Vuelve a intentarlo.':'Audio could not start. Please try again.'}</p>}

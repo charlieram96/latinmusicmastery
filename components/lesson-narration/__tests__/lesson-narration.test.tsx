@@ -3,7 +3,7 @@ import React, {act, useRef} from 'react'
 import {createRoot, type Root} from 'react-dom/client'
 import {beforeEach, afterEach, it, expect, vi} from 'vitest'
 import {LessonNarration, collectNarration} from '../lesson-narration'
-import {femaleVoices, narrationChunks} from '@/lib/narration/text'
+import {femaleVoices, lessonVoices, narrationChunks} from '@/lib/narration/text'
 vi.mock('@/components/language-provider',()=>({useTranslation:()=>({locale:'es'})}))
 let root:Root,host:HTMLDivElement
 const speak=vi.fn(),cancel=vi.fn(),pause=vi.fn(),resume=vi.fn()
@@ -55,6 +55,10 @@ it('never substitutes a voice from a different language or a male default',()=>{
  const male={name:'Jorge',lang:'es-ES',voiceURI:'male',localService:true}
  expect(femaleVoices([male,...voices],'es')).toEqual([voices[0]])
  expect(femaleVoices(voices,'fr')).toEqual([])
+})
+it('prefers a natural voice and accepts male and female voices in the lesson language',()=>{
+ const natural={name:'Jorge Natural',lang:'es-ES',voiceURI:'jorge',localService:true}
+ expect(lessonVoices([...voices,natural],'es')).toEqual([natural,voices[0]])
 })
 it('splits long lessons without losing words',()=>{
  const text='Una explicación extensa para escuchar con tranquilidad. '.repeat(50).trim()

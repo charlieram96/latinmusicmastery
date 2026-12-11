@@ -19,6 +19,11 @@ export function femaleVoices<T extends NarrationVoice>(voices: T[], language: st
     && /monica|mónica|paulina|angelica|angélica|sabina|elvira|dalia|helena|laura|lucia|lucía|samantha|ava|allison|susan|zira|aria|jenny|sonia|salli|joanna|female|google español|google español de estados unidos|google us english|google uk english female/i.test(v.name))
     .sort((a,b) => (voiceQuality(b) + (/es-(US|MX)/i.test(b.lang) ? 5 : 0)) - (voiceQuality(a) + (/es-(US|MX)/i.test(a.lang) ? 5 : 0)))
 }
+export function lessonVoices<T extends NarrationVoice>(voices: T[], language: string): T[] {
+  const base = language.toLowerCase().split(/[-_]/)[0]
+  return voices.filter(voice => voice.lang.toLowerCase().split(/[-_]/)[0] === base)
+    .sort((a,b) => voiceQuality(b) - voiceQuality(a))
+}
 function voiceQuality(v: NarrationVoice) {
   return (/natural|neural|premium/i.test(v.name) ? 100 : /enhanced/i.test(v.name) ? 80 : !v.localService ? 60 : 20)
 }
