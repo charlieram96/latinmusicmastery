@@ -457,6 +457,28 @@ export function sonClaseVacia() {
   })
 }
 
+// ---------- B6b · the first class of the course: its lesson has no video and no text yet (class 1.1) ----------
+// The app draws an empty grey 16:9 card here. The frame says what is missing and where to go next.
+export function sonLeccionVacia() {
+  const art = `<span style="position:relative;display:grid;place-items:center;width:264px;height:148px;border-radius:22px;background:var(--sunken);border:1px solid var(--line2)">
+<svg aria-hidden="true" width="216" height="104" viewBox="0 0 216 104" fill="none">
+<rect x="33" y="5" width="150" height="84" rx="12" stroke="var(--ink3)" stroke-width="1.5" stroke-dasharray="5 4"></rect>
+<circle cx="108" cy="47" r="19" stroke="var(--ink2)" stroke-width="1.5"></circle><path d="M102.5 38.5v17l14-8.5z" fill="var(--ink2)"></path>
+<path d="M33 99H125M135 99H163" stroke="var(--ink3)" stroke-opacity=".7" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7"></path>
+</svg><span aria-hidden="true" style="position:absolute;right:-13px;top:-13px;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--tint);border:3px solid var(--surface);color:var(--primary-text)">${icon('hourglass', 16, { sw: 2.2 })}</span></span>`
+  return dbScreen({
+    course: SON, m: 0, c: 0, i: 0, title: 'Son Cubano Timbal · Lección sin video ni texto', doneItems: 0,
+    body: emptyState({
+      art, eyebrow: 'Lección', title: 'Esta lección aún no está lista',
+      text: 'Todavía no tiene video ni texto. Puedes pasar a la siguiente clase.',
+      x: 'background:radial-gradient(46% 56% at 50% 44%,var(--tint),transparent 74%)',
+    }),
+    bar: actionBar({ badge: 'clock', title: 'Lección en progreso', detail: '0 de 1 parte completada', progress: 0, buttons: nextBtn('Siguiente lección', { href: H('Son-clase-vacia') }) }),
+    navHrefs: { nextHref: H('Son-clase-vacia') },
+    under: discussion({ count: 0 }),
+  })
+}
+
 // ---------- B7 · a paid class as a visitor without a subscription sees it (class 3.1) ----------
 export function sonClaseBloqueada() {
   // The visitor's client receives no activity of a paid class, so the class arrives without items.

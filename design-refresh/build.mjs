@@ -61,7 +61,11 @@ if (want('menu') || want('phone') || want('system')) {
   const F = await import('./src/foundations.mjs')
   const M = await import('./src/mobile.mjs')
   // One title per row of several artboards: the class-menu sheet sits with the system sheets.
-  if (want('menu') || want('system')) rows.push({ key: 'system', title: 'The class menu and the system behind the screens', boards: [
+  const { menuCursos, MENU_CURSOS } = await import('./src/screens-cursos.mjs')
+  const SH = await import('./src/sheets.mjs')
+  if (want('menu') || want('system')) rows.push({ key: 'system', title: 'Coverage of the real courses, the class menu and the system behind the screens', boards: [
+    ['Cobertura', 'Coverage · Every class and the board that draws it', SH.cobertura(), sheet(SH.COBERTURA.w, SH.COBERTURA.h)],
+    ['Menu-cursos', 'Class menu · every real course', menuCursos(), sheet(MENU_CURSOS.w, MENU_CURSOS.h)],
     ['Menu-clases', 'Class menu · every state', F.menuClases(), sheet(1640, 1200)],
     ['Sistema-clasico', 'System · Classic world', F.sistemaClasico(), sheet(1440, 1440)],
     ['Sistema-infantil', 'System · Kids world', F.sistemaInfantil(), sheet(1440, 1440)],

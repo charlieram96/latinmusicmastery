@@ -721,6 +721,7 @@ export const rows = ({ live }) => [
     ['Son-quiz-resultados', 'Quiz · Results', B.sonQuizResultados()],
     ['Son-jam', 'Jam session · No track yet, and with a track', B.sonJam()],
     ['Son-clase-completada', 'Class finished · The celebration', sonCompletada()],
+    ['Son-leccion-vacia', 'Lesson with no video and no text yet', B.sonLeccionVacia()],
     ['Son-clase-vacia', 'Class without content yet', B.sonClaseVacia()],
     ['Son-clase-bloqueada', 'Locked class · Visitor without a subscription', B.sonClaseBloqueada()],
   ] },

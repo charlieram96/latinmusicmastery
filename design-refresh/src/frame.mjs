@@ -326,7 +326,7 @@ export function tabs(list, active, { kids = false } = {}) {
 ${t.sub ? `<span style="max-width:100%;font-size:${kids ? 12 : 11.5}px;line-height:1.2;font-weight:${kids ? 700 : 500};color:${on ? 'var(--ink2)' : 'var(--ink3)'};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${t.sub}</span>` : ''}
 ${line}${chev}</a>`
     }
-    return `<a href="${t.href || '#'}" role="tab" aria-selected="${on}" class="${on ? '' : 'tab'}" style="position:relative;${S.row(8, `justify-content:center;height:${h}px;padding:0 18px;font-size:${kids ? 15 : 14}px;font-weight:${on ? 700 : kids ? 700 : 500};color:${on ? 'var(--primary-text)' : 'var(--ink2)'};white-space:nowrap`)}">
+    return `<a href="${t.href || '#'}" role="tab" aria-selected="${on}" class="${on ? '' : 'tab'}" style="position:relative;${S.row(tight ? 6 : 8, `justify-content:center;height:${h}px;padding:0 ${tight ? 10 : 18}px;font-size:${kids ? 15 : 14}px;font-weight:${on ? 700 : kids ? 700 : 500};color:${on ? 'var(--primary-text)' : 'var(--ink2)'};white-space:nowrap`)}">
 ${mark}<span>${t.label}</span>
 ${line}
 ${chev}</a>`
