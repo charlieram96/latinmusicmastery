@@ -20,6 +20,8 @@ const sheet = (w, h) => ({ w, h, fixed: true })
 const rows = []
 if (want('classic')) {
   const C = await import('./src/screens-classic.mjs')
+  // The filmed exercise is the real one of Son Cubano Timbal, class 3.3.
+  const { sonEfectos, sonLeccion, sonTurno } = await import('./src/screens-son.mjs')
   const set = (dark, f, t) => [
     [f[0], `${t}Lesson · Cover`, C.leccionPortada({ dark })],
     [f[1], `${t}Lesson · Interactive page`, C.leccionPagina({ dark })],
@@ -27,10 +29,14 @@ if (want('classic')) {
     [f[3], `${t}Exercise · Tracing routine`, C.ejercicioRutina({ dark })],
     [f[4], `${t}Quiz · Question`, C.quizPregunta({ dark }), live],
     [f[5], `${t}Quiz · Results`, C.quizResultados({ dark })],
-    [f[6], `${t}Exercise · Video with transport`, C.videoWatch({ dark })],
+    [f[6], `${t}Exercise · Video with effects and transport`, sonEfectos({ dark })],
   ]
   rows.push({ key: 'classic-night', title: 'Classic world · night, the app default', boards: set(true, ['Main', 'Leccion-pagina', 'Leccion-manual', 'Ejercicio-rutina', 'Quiz-pregunta', 'Quiz-resultados', 'Video-ejercicio'], '') })
-  rows.push({ key: 'classic-day', title: 'Classic world · day', boards: set(false, ['Dia-portada', 'Dia-pagina', 'Dia-manual', 'Dia-rutina', 'Dia-quiz', 'Dia-resultados', 'Dia-video'], 'Day · ') })
+  rows.push({ key: 'classic-day', title: 'Classic world · day', boards: [
+    ...set(false, ['Dia-portada', 'Dia-pagina', 'Dia-manual', 'Dia-rutina', 'Dia-quiz', 'Dia-resultados', 'Dia-video'], 'Day · '),
+    ['Dia-son-leccion', 'Day · Son Cubano · Lesson with synchronized score', sonLeccion({ dark: false })],
+    ['Dia-son-turno', 'Day · Son Cubano · Your turn with PlaySense', sonTurno({ dark: false })],
+  ] })
 }
 if (want('kids')) {
   const K = await import('./src/screens-kids.mjs')
@@ -47,7 +53,7 @@ if (want('kids')) {
 }
 // The instrument courses of the database: each module lists its own rows, so a row and its
 // screens live in one file. rows({ live, sheet }) returns [{ key, title, boards }].
-for (const [key, file] of [['son', 'screens-son.mjs'], ['son-b', 'screens-son-b.mjs'], ['cursos', 'screens-cursos.mjs'], ['aula', 'screens-aula.mjs']]) {
+for (const [key, file] of [['son', 'screens-son.mjs'], ['cursos', 'screens-cursos.mjs'], ['aula', 'screens-aula.mjs']]) {
   if (!want(key) || !fs.existsSync(path.join(import.meta.dirname, 'src', file))) continue
   rows.push(...(await import('./src/' + file)).rows({ live, sheet }))
 }

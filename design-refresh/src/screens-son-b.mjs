@@ -431,7 +431,7 @@ ${scorePane({ title: 'Ritmo Basico de la Cascara en el Son', meta: '8 compases �
 </div>`
   return dbScreen({
     course: SON, ...RITMO, i: 0, doneItems: 0, doneClasses: ['3.1'], comments: 3, title: 'Son Cubano Timbal · Notas y discusión bajo la lección', hrefs: T32, body,
-    bar: roomy(transport({ time: '2:22', total: '7:22', pct: 32.1, sections: RITMO_SECTIONS, bpm: 120, action: { label: 'Siguiente', icon: 'arrow-right', href: H('Son-ejercicio-ver') }, clips: 2 })),
+    bar: roomy(transport({ time: '2:22', total: '7:20', pct: 32.3, sections: RITMO_SECTIONS, bpm: 120, action: { label: 'Siguiente', icon: 'arrow-right', href: H('Son-ejercicio-ver') }, clips: 2 })),
     under, underScroll: 0.01, extraCss: '.lmm-under{container-type:size}', stageStyle: 'margin-top:calc(114px - 100cqh);',
     navHrefs: { nextHref: H('Son-ejercicio-ver') },
   })
@@ -477,14 +477,3 @@ export function sonClaseBloqueada() {
 }
 
 // ---------- the row ----------
-export const rows = ({ live }) => [
-  { key: 'son-b', title: 'Son Cubano Timbal · quizzes, jam session and the states of a class', boards: [
-    ['Son-quiz-audio', 'Quiz · Listen and choose', sonQuizAudio(), live],
-    ['Son-quiz-piezas', 'Quiz · Place the pieces', sonQuizPiezas()],
-    ['Son-quiz-resultados', 'Quiz · Results', sonQuizResultados()],
-    ['Son-jam', 'Jam session · No track yet, and with a track', sonJam()],
-    ['Son-notas', 'Lesson · Notes and discussion below the stage', sonNotas()],
-    ['Son-clase-vacia', 'Class without content yet', sonClaseVacia()],
-    ['Son-clase-bloqueada', 'Locked class · Visitor without a subscription', sonClaseBloqueada()],
-  ] },
-]

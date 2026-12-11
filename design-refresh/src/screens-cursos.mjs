@@ -411,6 +411,5 @@ export const rows = ({ live, sheet }) => [
     ['Bomba-leccion', 'Bomba Timbal · Lesson 1 of 8, text and no video yet', bombaLeccion()],
     ['Conga-leccion', 'Timba Conga · Lesson 1, video and score stacked (staff is a stand-in)', congaLeccion()],
     ['Conga-lectura', 'Timba Conga · Lesson 2, to read or listen to', congaLectura(), live],
-    ['Menu-cursos', 'Class menu · every real course', menuCursos(), sheet(MENU_CURSOS.w, MENU_CURSOS.h)],
   ] },
 ]

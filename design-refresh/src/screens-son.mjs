@@ -5,6 +5,7 @@ import { icon, S, ring, chunkyTone } from './kit.mjs'
 import { SON, GUIDANCE, TRACKS_120, RITMO_SECTIONS, SCORE_LECCION, SCORE_WATCH, SCORE_GRADED } from './courses.mjs'
 import { dbScreen, actionBar, sideBtn, H } from './coursekit.mjs'
 import { picture, watermark, glass, banner, percStaff, scoreHeading, scorePane, transport, startCard, coachCard, demoBanner } from './player.mjs'
+import * as B from './screens-son-b.mjs'
 
 const F = (dark) => (dark
   ? { leccion: 'Son-leccion', inicio: 'Son-ejercicio-inicio', ver: 'Son-ejercicio-ver', revision: 'Son-ejercicio-revision', turno: 'Son-ejercicio-turno', resultados: 'Son-ejercicio-resultados' }
@@ -27,6 +28,12 @@ const either = (a, b) => `<sc-if value="{{ uno }}" hint-placeholder-val="{{ true
 const twoStates = (first, second) => ({
   props: { estado: { editor: 'enum', options: [first, second], default: first, section: 'Estado' } },
   logic: `vals.dos = (this.props.estado ?? ${JSON.stringify(first)}) === ${JSON.stringify(second)}; vals.uno = !vals.dos;`,
+})
+/** Several states of one board: the "estado" tweak shows one island of each group. */
+const states = (list, start = 0) => ({
+  props: { estado: { editor: 'enum', options: list, default: list[start], section: 'Estado' } },
+  logic: `const e = this.props.estado ?? ${JSON.stringify(list[start])}; ${list.map((n, k) => `vals.e${k} = e === ${JSON.stringify(n)};`).join(' ')}`,
+  isle: (k, html) => `<sc-if value="{{ e${k} }}" hint-placeholder-val="{{ ${k === start} }}">${html}</sc-if>`,
 })
 const tick = icon('check', 12, { sw: 3.2, style: 'display:inline-block;vertical-align:-1.5px' })
 
@@ -510,14 +517,211 @@ ${stat('info', 'clock', 'Tiempo', time)}
   })
 }
 
+// ---------- S0 · a video lesson without a score: the authored presentation layers (class 3.1) ----------
+export function sonVideo({ dark = true } = {}) {
+  const st = states(['Instructor', 'Título de sección', 'Línea de tiempo', 'Géneros'], 0)
+  const pill = glass(`${icon('sparkles', 13)}<span class="ef-lab">Animaciones</span>${icon('check', 13, { sw: 3 })}`, 'right:2.4%;top:3.6%', 'aria-pressed="true" aria-label="Animaciones de la lección" title="Mostrar u ocultar animaciones"')
+  // 1900 … 1960 on one axis; the span the teacher is talking about is lit and carries the decade tab
+  const years = ['1900', '1910', '1920', '', '1940', '1950', '1960']
+  const timeline = `<div style="position:absolute;left:7%;right:7%;top:65%;height:24%;pointer-events:none">
+<div style="position:absolute;left:${(2 / 6) * 100}%;width:${(2 / 6) * 100}%;top:0;height:47%;display:grid;place-items:center;border-radius:1.4cqw 1.4cqw 0 0;background:linear-gradient(90deg,#DF4934,#F5B83A);font-family:var(--head);font-size:3.5cqw;font-weight:800;letter-spacing:-.01em;color:#fff;text-shadow:0 .2cqw .6cqw rgba(0,0,0,.35);white-space:nowrap">1920s-1930s</div>
+<div style="position:absolute;left:0;right:0;top:47%;height:53%;border-radius:1.2cqw;background:rgba(22,18,16,.92);border:1px solid rgba(255,255,255,.14);box-shadow:0 1.6cqw 3cqw -1.6cqw rgba(0,0,0,.8)">
+<span style="position:absolute;left:5%;right:5%;top:34%;height:.42cqw;border-radius:99px;background:rgba(255,255,255,.22)"></span>
+<span style="position:absolute;left:35%;width:30%;top:34%;height:.42cqw;border-radius:99px;background:linear-gradient(90deg,#DF4934,#F5B83A)"></span>
+${years.map((y, k) => { const on = k >= 2 && k <= 4; return `<span style="position:absolute;left:${5 + k * 15}%;top:34%;transform:translate(-50%,-38%);${S.col(0, 'align-items:center;gap:.5cqw')}"><span style="width:1.15cqw;height:1.15cqw;border-radius:50%;background:${on ? '#F5B83A' : '#8C8279'};box-shadow:0 0 0 .3cqw rgba(12,10,9,.9)"></span><span style="font-family:var(--head);font-size:1.5cqw;font-weight:800;line-height:1;color:${on ? '#fff' : '#B9AFA5'};font-variant-numeric:tabular-nums;min-height:1em">${y}</span></span>` }).join('')}
+</div>
+</div>`
+  const under = (w) => `<svg viewBox="0 0 ${w} 14" aria-hidden="true" style="display:block;width:100%;height:1.5cqw;overflow:visible"><path d="M2 8 C ${w * 0.3} 3, ${w * 0.62} 12, ${w - 9} 6 M ${w - 16} 1.5 L ${w - 8} 6 L ${w - 17} 11.5" fill="none" stroke="#DF4934" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>`
+  const genres = `<div style="position:absolute;inset:0;pointer-events:none">
+<div style="position:absolute;left:6%;top:15%;display:grid;place-items:center;padding:1.6cqw 3.4cqw"><svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible"><path d="M24 54 C 14 22, 78 4, 128 10 C 178 16, 196 44, 178 70 C 158 96, 62 98, 30 78 C 12 66, 18 40, 46 26" fill="none" stroke="#9B2A1C" stroke-width="3.4" stroke-linecap="round" vector-effect="non-scaling-stroke"></path></svg><span style="position:relative;font-family:var(--head);font-size:5.4cqw;font-weight:800;letter-spacing:-.02em;line-height:1;color:#fff;text-shadow:0 .3cqw 1cqw rgba(0,0,0,.6);white-space:nowrap">El Son</span></div>
+<div style="position:absolute;right:7%;top:24%;${S.col(0, 'gap:3.1cqw;align-items:flex-start')}">${[['MAMBO', 120], ['CHA CHA CHA', 210], ['LATIN JAZZ', 190]].map(([g, w], k) => `<span style="${S.col(0, `gap:.5cqw;opacity:${k === 2 ? 0.45 : 1}`)}"><span style="font-family:var(--head);font-size:3.5cqw;font-weight:800;letter-spacing:.02em;line-height:1;color:#fff;text-shadow:0 .3cqw 1cqw rgba(0,0,0,.6);white-space:nowrap">${g}</span>${under(w)}</span>`).join('')}</div>
+</div>`
+  const layers = [
+    banner({ parts: ['PATRICIO', '"el chino"', 'DIAZ'], label: 'INSTRUCTOR MASTER' }),
+    banner({ title: 'APRENDIENDO', label: 'A TOCAR SON EN EL TIMBAL' }),
+    timeline,
+    genres,
+  ]
+  const lifts = ['bottom:21.5%', 'bottom:21.5%', '', '']
+  const info = `<div style="${S.row(28, 'justify-content:space-between;align-items:flex-start;padding:2px 6px 0')}">
+<div style="${S.col(7, 'flex:none;min-width:0')}">
+<span style="${S.eyebrow('font-size:10.5px')}">Lección · Subtítulos en 9 idiomas</span>
+<h2 style="${S.h(20, 800, 'letter-spacing:-.02em;line-height:1.2')}">El timbal en el Son</h2>
+${teacherRow}
+</div>
+<div class="lmm-hide-md" style="${S.col(8, 'flex:1;min-width:0;max-width:560px;align-items:flex-end')}">
+<p style="${S.p(13.5, 'line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden')}">Bienvenidos a este curso para aprender a tocar Son Cubano en el timbal. El Son Cubano es uno de los géneros más importantes de la música latinoamericana y la base de muchos estilos modernos.</p>
+<span style="${S.row(4)}"><a href="${H('Son-notas')}" class="ghost" style="${S.ghost('height:32px;font-size:13px')}">${icon('book-open', 14)}Leer la descripción${icon('chevron-down', 14)}</a><a href="${H('Son-notas')}" class="ghost" style="${S.ghost('height:32px;font-size:13px')}">${icon('message-circle', 14)}Discusión</a></span>
+</div>
+</div>`
+  const body = `<div style="display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:12px;min-height:0;padding:14px 14px 12px">
+<div style="container-type:size;display:grid;place-items:center;min-height:0">
+${picture({ caption: 'Video de la lección', x: 'width:min(100cqw,calc(100cqh * 16 / 9));outline:1px solid var(--line2);outline-offset:-1px', layers: pill + layers.map((l, k) => st.isle(k, l + watermark(lifts[k]))).join('\n') })}
+</div>
+${info}
+</div>`
+  const times = [['0:06', 1.5], ['0:21', 5.3], ['1:12', 18.2], ['2:04', 31.4]]
+  return dbScreen({
+    course: SON, m: 2, c: 0, i: 0, dark, doneClasses: [], comments: 0, doneItems: 0,
+    title: 'Son Cubano Timbal · Lección en video con capas de presentación', props: st.props, logic: st.logic,
+    extraCss: '@container (max-width:560px){.ef-lab{display:none!important}}',
+    hrefs: { 3: H('Son-quiz-audio'), 4: H('Son-quiz-piezas') },
+    body,
+    bar: `<div>${times.map(([time, pct], k) => st.isle(k, transport({ time, total: '6:35', pct, playing: true, bpm: 120, action: { label: 'Siguiente', icon: 'arrow-right' } }))).join('\n')}</div>`,
+  })
+}
+
+// ---------- S7 · the filmed exercise with effects (class 3.3, "Cáscara con Sobao Simple") ----------
+const EFECTOS = 'Cáscara con Sobao Simple'
+export function sonEfectos({ dark = true } = {}) {
+  const st = states(['Presentación', 'Cuenta regresiva', 'Consejo · 0:05', 'Técnica · 0:10', 'Última vuelta · 0:17', 'Práctica completada'], 3)
+  // Authored for this video: 120 BPM from second 0, five rounds of two 4/4 bars (4 seconds each).
+  const round = (n) => `<span aria-live="polite" style="position:absolute;left:2.4%;top:3.6%;${S.row(0, 'height:max(26px,4.2cqw);max-height:38px;padding:0 max(11px,1.8cqw);border:1px solid rgba(247,165,82,.4);border-radius:99px;background:rgba(13,11,10,.78);backdrop-filter:blur(10px);font-family:var(--head);font-size:clamp(10.5px,1.45cqw,14px);font-weight:800;letter-spacing:.1em;color:#F4EFE9;white-space:nowrap;pointer-events:none')}">VUELTA&nbsp;<span style="color:#F7A552">${n}</span>&nbsp;/ 5</span>`
+  const toggle = (name, label, aria) => glass(`${icon('check', 13, { sw: 3 })}<span class="ef-lab">${label}</span><span class="ef-ic" style="display:none">${icon(name, 15)}</span>`, 'position:static', `aria-pressed="true" aria-label="${aria}" title="${aria}"`)
+  const toggles = `<div style="position:absolute;right:2.4%;top:3.6%;${S.row(8)}">${toggle('hand', 'Señalar mano', 'Ocultar las señales de técnica de la mano')}${toggle('lightbulb', 'Consejos', 'Ocultar los consejos')}</div>`
+  // The arrows keep the geometry authored for this video (a 100 × 100 box over the picture).
+  const ARROWS = {
+    cascara: { from: [12, 35], via: [6, 49], to: [16, 61], left: '4%', top: '25%', label: 'Mano derecha · Cáscara' },
+    sobaoFront: { from: [86, 27], via: [88, 40], to: [73, 49], left: '77%', top: '16%', label: 'Mano izquierda · Sobao' },
+    sobaoOver: { from: [16, 42], via: [13, 56], to: [28, 71], left: '5%', top: '32%', label: 'Mano izquierda · Sobao' },
+  }
+  const arrow = (a) => {
+    // percent of the picture -> a 160 x 90 box, so the ring stays round and the head keeps its shape
+    const P = ([x, y]) => [x * 1.6, y * 0.9]
+    const [p0, p1, c] = [P(a.from), P(a.via), P(a.to)]
+    const at = (t) => [0, 1].map((k) => (1 - t) ** 2 * p0[k] + 2 * (1 - t) * t * p1[k] + t * t * c[k])
+    const R = 5.4
+    let t = 1
+    while (t > 0.3 && Math.hypot(at(t)[0] - c[0], at(t)[1] - c[1]) < R + 1.6) t -= 0.01
+    const end = at(t), ctrl = [0, 1].map((k) => p0[k] + (p1[k] - p0[k]) * t)
+    const ang = Math.atan2(end[1] - ctrl[1], end[0] - ctrl[0])
+    const wing = (d) => [end[0] - 5.2 * Math.cos(ang + d), end[1] - 5.2 * Math.sin(ang + d)].map((v) => v.toFixed(1)).join(' ')
+    const n = (v) => v.toFixed(1)
+    return `<div style="position:absolute;inset:0;pointer-events:none">
+<svg viewBox="0 0 160 90" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))"><g fill="none" stroke="#F28C28" stroke-linecap="round" stroke-linejoin="round"><path d="M ${n(p0[0])} ${n(p0[1])} Q ${n(ctrl[0])} ${n(ctrl[1])} ${n(end[0])} ${n(end[1])}" stroke-width="1.05"></path><path d="M ${wing(0.5)} L ${n(end[0])} ${n(end[1])} L ${wing(-0.5)}" stroke-width="1.05"></path><circle cx="${n(c[0])}" cy="${n(c[1])}" r="${R}" fill="rgba(242,140,40,.16)" stroke-width=".7" class="ef-pulse"></circle></g></svg>
+<span style="position:absolute;left:${a.left};top:${a.top};padding:max(5px,.75cqw) max(9px,1.3cqw);border:1px solid #F28C28;border-radius:max(9px,1.2cqw);background:rgba(13,11,10,.92);font-size:clamp(10.5px,1.4cqw,14px);font-weight:700;color:#F4EFE9;white-space:nowrap;box-shadow:0 10px 22px -12px rgba(0,0,0,.8)">${a.label}</span>
+</div>`
+  }
+  const tip = `<div style="position:absolute;left:2.4%;bottom:5%;${S.row(0, 'gap:max(9px,1.3cqw);max-width:min(72%,430px);padding:max(9px,1.4cqw) max(13px,2cqw) max(9px,1.4cqw) max(10px,1.5cqw);border:1px solid rgba(247,165,82,.32);border-left:max(3px,.45cqw) solid #F28C28;border-radius:max(11px,1.5cqw);background:rgba(13,11,10,.9);backdrop-filter:blur(10px);box-shadow:0 18px 36px -18px rgba(0,0,0,.85);pointer-events:none')}">
+<span style="display:grid;place-items:center;flex:none;width:max(30px,4.2cqw);height:max(30px,4.2cqw);border-radius:max(9px,1.2cqw);background:rgba(242,140,40,.16);color:#F7A552">${icon('crosshair', 20, { style: 'width:56%;height:56%' })}</span>
+<span style="${S.col(0, 'gap:max(1px,.25cqw);min-width:0')}"><span style="font-size:max(9px,1cqw);font-weight:800;letter-spacing:.16em;color:#F7A552">PRECISIÓN</span><strong style="font-family:var(--head);font-size:clamp(14px,2.05cqw,21px);font-weight:800;letter-spacing:-.02em;line-height:1.15;color:#fff">Cada golpe cuenta.</strong><span style="font-size:clamp(10.5px,1.3cqw,13px);color:#B9AFA5">Busca un ataque claro y definido.</span></span>
+</div>`
+  const last = `<div role="status" style="position:absolute;left:50%;top:18%;transform:translateX(-50%);padding:max(7px,1cqw) max(14px,2.1cqw);border-radius:99px;background:linear-gradient(180deg,#FFA94F,#F28C28);font-family:var(--head);font-size:clamp(12px,1.55cqw,18px);font-weight:800;letter-spacing:.04em;color:#1E1105;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 28px -10px rgba(242,140,40,.7)">ÚLTIMA VUELTA · ¡VAMOS!</div>`
+  const scrim = (inner) => `<div style="position:absolute;inset:0;display:grid;place-items:center;padding:3cqw;background:radial-gradient(70% 80% at 50% 30%,var(--tint),transparent 70%),var(--surface);text-align:center;color:var(--ink)"><div style="${S.col(0, 'align-items:center;max-width:82%')}">${inner}</div></div>`
+  const kick = (t, x = '') => `<span style="font-size:max(9.5px,1.1cqw);font-weight:800;letter-spacing:.2em;color:var(--primary-text);${x}">${t}</span>`
+  const count = scrim(`${kick('LATIN MUSIC MASTERY')}
+<span style="margin-top:1.4cqw;font-size:max(10.5px,1.35cqw);font-weight:800;letter-spacing:.24em;color:var(--ink2)">PREPÁRATE</span>
+<span role="status" aria-live="polite" style="display:grid;place-items:center;width:max(76px,13cqw);height:max(76px,13cqw);margin:1.8cqw 0;border:max(2px,.32cqw) solid var(--primary);border-radius:max(20px,3.3cqw);background:var(--tint);font-family:var(--head);font-size:max(46px,8.2cqw);font-weight:800;line-height:1;color:var(--primary-text);font-variant-numeric:tabular-nums">3</span>
+<span style="font-size:max(12px,1.75cqw);color:var(--ink2)">Respira. El ritmo empieza contigo.</span>
+<span aria-hidden="true" style="${S.row(0, 'gap:max(5px,.7cqw);margin-top:1.6cqw')}">${[1, 0, 0].map((on) => `<span style="width:max(18px,2.6cqw);height:max(4px,.5cqw);border-radius:99px;background:${on ? 'var(--primary)' : 'var(--line)'}"></span>`).join('')}</span>`)
+  const pill = (t) => `<span style="display:inline-flex;align-items:center;height:max(22px,3.1cqw);padding:0 max(9px,1.5cqw);border:1px solid var(--line);border-radius:99px;font-size:max(10.5px,1.35cqw);font-weight:600;color:var(--ink2)">${t}</span>`
+  const done = scrim(`<span style="display:grid;place-items:center;width:max(38px,6cqw);height:max(38px,6cqw);margin-bottom:1.6cqw;border-radius:max(12px,1.8cqw);background:var(--success-tint);color:var(--success)">${icon('check', 22, { sw: 3, style: 'width:52%;height:52%' })}</span>
+${kick('PRÁCTICA COMPLETADA')}
+<strong style="margin-top:1.2cqw;font-family:var(--head);font-size:clamp(24px,5.3cqw,56px);font-weight:800;letter-spacing:-.03em;line-height:1.04">¡Bien hecho!</strong>
+<span style="margin-top:1.2cqw;font-size:max(12px,1.75cqw);color:var(--ink2)">Cada repetición te ayuda a mejorar.</span>
+<div style="${S.row(0, 'gap:max(6px,.9cqw);margin-top:2cqw;flex-wrap:wrap;justify-content:center')}">${['Escucha', 'Siente', 'Repite'].map(pill).join('')}</div>
+<button class="press" style="${S.chunky('margin-top:2.6cqw;height:max(40px,5.6cqw);padding:0 max(20px,3.2cqw);border-radius:max(11px,1.5cqw);font-size:max(14px,1.75cqw)')}">${icon('rotate-ccw', 16, { style: 'width:1.1em;height:1.1em' })}Repetir ejercicio</button>
+<span style="margin-top:1.5cqw;font-size:max(10px,1.15cqw);color:var(--ink3)">Sin evaluación del desempeño</span>`)
+  const layers = [
+    startCard({ title: EFECTOS, label: '5 vueltas · ¿Listo para tocar?', detail: 'Encuentra el pulso. Suelta las manos.' }),
+    count,
+    demoBanner('top:max(8px,3.2%)') + round(2) + toggles + tip + watermark(),
+    round(3) + toggles + arrow(ARROWS.cascara) + arrow(ARROWS.sobaoFront) + watermark(),
+    round(5) + toggles + last + arrow(ARROWS.sobaoOver) + watermark(),
+    done,
+  ]
+  const body = `<div style="container-type:size;display:grid;place-items:center;min-height:0;padding:14px;background:var(--sunken)">
+${picture({ caption: 'Video del ejercicio', x: 'width:min(100cqw,calc(100cqh * 16 / 9));outline:1px solid var(--line2);outline-offset:-1px', layers: layers.map((l, k) => st.isle(k, l)).join('\n') })}
+</div>`
+  // One shared transport, without the metronome switch or subtitles; the button says where it leads.
+  const back = { label: 'Volver al curso', icon: 'arrow-right' }
+  const bars = [
+    { time: '0:00', pct: 0, reads: [['Vuelta', '1 / 5'], ['Compás', '1'], ['Tiempo', '1']], action: back },
+    { time: '0:00', pct: 0, playing: true, reads: [['Vuelta', '1 / 5'], ['Compás', '1'], ['Tiempo', '1']], action: back },
+    { time: '0:05', pct: 22.7, playing: true, reads: [['Vuelta', '2 / 5'], ['Compás', '3'], ['Tiempo', '3']], action: back },
+    { time: '0:10', pct: 45.5, playing: true, reads: [['Vuelta', '3 / 5'], ['Compás', '6'], ['Tiempo', '1']], action: back },
+    { time: '0:17', pct: 77.3, playing: true, reads: [['Vuelta', '5 / 5'], ['Compás', '9'], ['Tiempo', '3']], action: back },
+    { time: '0:22', pct: 100, reads: [['Vuelta', '5 / 5'], ['Compás', '10'], ['Tiempo', '4']], action: { label: 'Terminar lección', icon: 'arrow-right', href: H('Son-clase-completada') } },
+  ]
+  return dbScreen({
+    course: SON, m: 2, c: 2, i: 1, dark, mini: true, doneClasses: ['3.1', '3.2'], comments: 0,
+    title: 'Son Cubano Timbal · Ejercicio en video con efectos', props: st.props, logic: st.logic,
+    extraCss: '@keyframes ef-pulse{50%{opacity:.45}}.ef-pulse{animation:ef-pulse 1.5s ease-in-out infinite}@media (prefers-reduced-motion:reduce){.ef-pulse{animation:none}}@container (max-width:900px){.ef-lab{display:none!important}.ef-ic{display:grid!important}}',
+    hrefs: { 0: '#' },
+    body,
+    bar: `<div>${bars.map((b, k) => st.isle(k, transport({ total: '0:22', bpm: 120, metronome: null, cc: false, ...b }))).join('\n')}</div>`,
+  })
+}
+
+// ---------- S8 · the class is finished: the celebration over the stage (class 3.2) ----------
+export function sonCompletada({ dark = true } = {}) {
+  const f = F(dark)
+  const NEXT = SON.modules[2].classes[2].title
+  const week = [1, 1, 2, 0, 0, 0].map((v) => `<span style="flex:1;height:9px;border-radius:99px;background:${v === 0 ? 'var(--well)' : 'linear-gradient(90deg,var(--primary-hi),var(--primary))'};${v === 2 ? 'box-shadow:0 0 0 3px var(--tint),0 0 16px var(--glow);' : v === 0 ? 'box-shadow:inset 0 0 0 1px var(--line2);' : 'opacity:.72;'}"></span>`).join('')
+  const medal = ({ name, title, value, pct, from, open = false }) => `<article style="${S.row(13, 'min-width:0;padding:14px 16px;border:1px solid var(--line2);border-radius:16px;background:var(--surface)')}">
+<span style="display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:14px;background:${open ? 'linear-gradient(180deg,var(--primary-hi),var(--primary))' : 'var(--gold-tint)'};color:${open ? 'var(--on-primary)' : 'var(--gold)'};${open ? 'box-shadow:0 10px 20px -10px var(--glow)' : 'border:1px solid var(--gold-line)'}">${icon(name, 21)}</span>
+<div style="${S.col(8, 'flex:1;min-width:0')}">
+<div style="${S.row(10, 'justify-content:space-between')}"><strong style="font-family:var(--head);font-size:15px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${title}</strong><span style="flex:none;font-size:12.5px;font-weight:${open ? 700 : 500};font-variant-numeric:tabular-nums;color:${open ? 'var(--primary-text)' : 'var(--ink2)'}">${value}</span></div>
+<div role="img" aria-label="${title}: ${value}" style="position:relative;height:7px;border-radius:99px;background:var(--well);overflow:hidden"><span style="position:absolute;left:0;top:0;bottom:0;width:${pct}%;border-radius:99px;background:linear-gradient(90deg,var(--primary-hi),var(--primary))"></span><span style="position:absolute;left:0;top:0;bottom:0;width:${from}%;border-radius:99px;background:var(--primary);opacity:.45"></span></div>
+</div>
+</article>`
+  // confetti stays in the top band and the two side strips, clear of every text
+  const bits = [[6, 7, '#F28C28', 9, 18], [15, 12, '#5CC98A', 7, -24], [26, 5, '#7DB4F0', 6, 40], [37, 10, '#E3B455', 8, 12], [48, 4, '#F7A552', 6, -30], [59, 9, '#5CC98A', 7, 26], [70, 5, '#F7A552', 7, -18], [80, 11, '#7DB4F0', 8, 30], [91, 6, '#E3B455', 6, -36], [96, 16, '#F28C28', 9, 20], [3, 24, '#E3B455', 6, 44], [2.5, 46, '#7DB4F0', 7, 22], [4, 70, '#5CC98A', 7, -30], [96.5, 38, '#F7A552', 6, -12], [95.5, 62, '#5CC98A', 7, 34], [97, 84, '#7DB4F0', 6, -20], [3.5, 90, '#F28C28', 7, 14]]
+  const confetti = `<div aria-hidden="true" style="position:absolute;inset:0;overflow:hidden;pointer-events:none">${bits.map(([x, y, c, w, r]) => `<span style="position:absolute;left:${x}%;top:${y}%;width:${w}px;height:${Math.round(w * 1.7)}px;border-radius:2px;background:${c};opacity:.8;transform:rotate(${r}deg)"></span>`).join('')}</div>`
+  const body = `<div style="position:relative;min-height:0;display:grid;place-items:center;padding:22px 28px;background:radial-gradient(60% 70% at 50% 0%,var(--tint),transparent 72%);overflow:hidden">
+${confetti}
+<section aria-labelledby="cel-title" style="position:relative;${S.col(22, 'width:100%;max-width:860px')}">
+<div style="${S.row(30, 'justify-content:center;flex-wrap:wrap;row-gap:18px')}">
+<div role="img" aria-label="5 días de racha" style="${S.col(4, 'align-items:center;flex:none;width:176px;padding:18px 10px 16px;border-radius:26px;background:radial-gradient(80% 70% at 50% 20%,var(--tint2),transparent 75%),var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)')}">
+<span style="position:relative;display:grid;place-items:center;width:104px;height:118px"><svg viewBox="0 0 100 120" width="104" height="118" aria-hidden="true" style="filter:drop-shadow(0 14px 22px var(--glow))"><defs><linearGradient id="cel-fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB45E"></stop><stop offset="1" stop-color="#F0801A"></stop></linearGradient></defs><path d="M52 3 C55 22 76 33 82 57 C88 82 73 108 50 114 C27 108 12 83 19 59 C22 49 29 43 32 33 C37 42 42 45 44 38 C47 28 47 15 52 3 Z" fill="url(#cel-fl)"></path><path d="M50 50 C57 62 70 71 68 88 C66 101 58 108 50 110 C42 108 34 101 32 88 C30 73 44 64 50 50 Z" fill="#FFE3B8"></path></svg><span style="position:absolute;left:0;right:0;top:57%;text-align:center;font-family:var(--head);font-size:38px;font-weight:800;line-height:1;color:#3A1B02;font-variant-numeric:tabular-nums">5</span></span>
+<strong style="font-family:var(--head);font-size:15px;font-weight:800;color:var(--ink)">días de racha</strong>
+<span style="${S.row(5, 'font-size:12px;font-weight:600;color:var(--primary-text)')}">${icon('trending-up', 13)}Ayer eran 4</span>
+</div>
+<div style="${S.col(10, 'flex:1 1 380px;min-width:0')}">
+<span style="${S.eyebrow()}">Lección completada</span>
+<h2 id="cel-title" style="${S.h(34, 800, 'letter-spacing:-.03em;line-height:1.1;text-wrap:balance')}">${SON.modules[2].classes[1].title}, lista.</h2>
+<p style="${S.p(16, 'line-height:1.5')}">3 de 6 lecciones esta semana. 3 más para cumplir tu meta semanal.</p>
+<div role="img" aria-label="Meta semanal: 3 de 6" style="${S.row(7, 'margin-top:4px')}">${week}</div>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px">
+${medal({ name: 'target', title: 'Aprendiz dedicado', value: '¡Desbloqueado!', pct: 100, from: 80, open: true })}
+${medal({ name: 'flame', title: 'Guerrero de la semana', value: '5/7 días', pct: 71, from: 57 })}
+</div>
+<a href="${H('Video-ejercicio')}" class="lift" style="${S.row(16, 'padding:14px 18px 14px 14px;border:1px solid var(--line);border-radius:18px;background:var(--raised);box-shadow:var(--shadow-sm)')}">
+<span style="display:grid;place-items:center;flex:none;width:58px;height:58px;border-radius:16px;background:var(--tint);color:var(--primary-text)">${icon('video', 26, { sw: 1.7 })}</span>
+<span style="${S.col(3, 'flex:1;min-width:0')}"><span style="${S.eyebrow('font-size:10.5px')}">Sigue</span><strong style="font-family:var(--head);font-size:18px;font-weight:800;letter-spacing:-.015em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${NEXT}</strong><span style="font-size:13px;color:var(--ink2)">Video · Clase 3.3</span></span>
+<span style="display:grid;color:var(--ink3)">${icon('chevron-right', 20)}</span>
+</a>
+</section>
+</div>`
+  return dbScreen({
+    ...klass(f, dark), i: 6, doneItems: 7, doneClasses: ['3.1', '3.2'], streak: 5,
+    title: 'Son Cubano Timbal · Clase completada: la celebración',
+    body,
+    bar: actionBar({ badge: 'trophy', tone: 'ok', title: 'Guardado en tu progreso', detail: `${SON.modules[2].classes[1].title} · 7 partes`, buttons: `<a href="#" class="lift" style="${S.btn('height:46px;padding:0 16px;font-family:var(--head);font-weight:700')}">Volver al curso</a><a href="${H('Video-ejercicio')}" class="press" style="${S.chunky('height:46px;font-size:14.5px')}">Siguiente lección${icon('arrow-right', 17)}</a>` }),
+  })
+}
+
 // ---------- the rows of this course on the canvas ----------
-export const rows = ({ live, sheet }) => [
-  { key: 'son-a', title: 'Son Cubano Timbal · the course as it is today: lesson and exercise', boards: [
+export const rows = ({ live }) => [
+  { key: 'son-a', title: 'Son Cubano Timbal · the course as it is today: lessons and the graded exercise', boards: [
+    ['Son-leccion-video', 'Lesson · Video with its presentation layers', sonVideo()],
     ['Son-leccion', 'Lesson · Video with synchronized score', sonLeccion()],
+    ['Son-notas', 'Lesson · Notes and discussion below the stage', B.sonNotas()],
     ['Son-ejercicio-inicio', 'Exercise · Start card of a filmed exercise', sonInicio()],
     ['Son-ejercicio-ver', 'Exercise · The teacher demonstrates', sonVer()],
     ['Son-ejercicio-revision', 'Exercise · Ready check', sonRevision()],
     ['Son-ejercicio-turno', 'Exercise · Your turn with PlaySense', sonTurno()],
     ['Son-ejercicio-resultados', 'Exercise · Results of the take', sonResultados()],
+  ] },
+  { key: 'son-b', title: 'Son Cubano Timbal · quizzes, jam session, the end of a class and its states', boards: [
+    ['Son-quiz-audio', 'Quiz · Listen and choose', B.sonQuizAudio(), live],
+    ['Son-quiz-piezas', 'Quiz · Place the pieces', B.sonQuizPiezas()],
+    ['Son-quiz-resultados', 'Quiz · Results', B.sonQuizResultados()],
+    ['Son-jam', 'Jam session · No track yet, and with a track', B.sonJam()],
+    ['Son-clase-completada', 'Class finished · The celebration', sonCompletada()],
+    ['Son-clase-vacia', 'Class without content yet', B.sonClaseVacia()],
+    ['Son-clase-bloqueada', 'Locked class · Visitor without a subscription', B.sonClaseBloqueada()],
   ] },
 ]

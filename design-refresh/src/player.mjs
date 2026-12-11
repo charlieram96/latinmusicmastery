@@ -212,7 +212,7 @@ const mark = (t, pct) => `<span aria-hidden="true" style="position:absolute;left
  * the track. Then the musical readouts, the metronome with its tempo and speed, the class action
  * (Siguiente / Tu turno), loop A–B with saved clips, subtitles, volume and full screen.
  */
-export function transport({ time = '0:00', total = '0:00', pct = 0, playing = false, sections = [], loop = null, loopOn = false, reads = [], metronome = true, bpm = 120, rate = '1×', action = null, second = null, cc = true, clips = 0, kids = false, aria = 'Posición del video' }) {
+export function transport({ time = '0:00', total = '0:00', pct = 0, playing = false, sections = [], loop = null, loopOn = false, reads = [], metronome = true, bpm = 120, rate = '1×', action = null, second = null, cc = true, clips = 0, kids = false, aria = 'Posición del video', volume = 'Volumen del video' }) {
   const blocks = sections.map(([a, b]) => `<span aria-hidden="true" style="position:absolute;left:${a}%;width:${Math.max(0.6, b - a)}%;top:5px;height:10px;border-radius:3px;background:var(--success);opacity:.3;pointer-events:none"></span>`).join('')
   const act = action ? `<a href="${action.href || '#'}" class="press" style="${S.chunky(`height:48px;font-size:15px;padding:0 24px;${kids ? 'border-radius:16px;font-weight:600;font-size:17px;' : ''}`)}">${action.icon && action.lead ? icon(action.icon, 17) : ''}${action.label}${action.icon && !action.lead ? icon(action.icon, 17) : ''}</a>` : ''
   const sec = second ? `<a href="${second.href || '#'}" class="lift" style="${S.btn(`height:48px;padding:0 ${second.trail ? 14 : 16}px 0 16px;font-family:var(--head);font-weight:700;${kids ? 'border-radius:16px;' : ''}`)}">${second.icon && !second.trail ? icon(second.icon, 16) : ''}${second.label}${second.icon && second.trail ? icon(second.icon, 16) : ''}</a>` : ''
@@ -232,8 +232,8 @@ ${tb('rotate-ccw', 'Reiniciar')}
 ${reads.length ? `<div class="lmm-hide-md" style="${S.row(18, 'height:48px;margin-left:6px;padding:0 18px;border-radius:12px;background:var(--well);border:1px solid var(--line2)')}">${reads.map(([k, v]) => read(k, v)).join('')}</div>` : ''}
 </div>
 <div style="${S.row(10)}">
-<div role="group" aria-label="Metrónomo y tempo" style="${S.row(2, 'height:48px;padding:0 5px;border:1px solid var(--line);border-radius:12px')}">
-${tb('metronome', metronome ? 'Apagar metrónomo' : 'Encender metrónomo', '', metronome)}
+<div role="group" aria-label="${metronome === null ? 'Tempo y velocidad' : 'Metrónomo y tempo'}" style="${S.row(2, 'height:48px;padding:0 5px;border:1px solid var(--line);border-radius:12px')}">
+${metronome === null ? '' : tb('metronome', metronome ? 'Apagar metrónomo' : 'Encender metrónomo', '', metronome)}
 <button aria-haspopup="dialog" aria-label="Tempo y velocidad: ${bpm} BPM, ${rate}. Abrir cronómetro" title="Tempo, velocidad, cuenta previa y clic" class="ghost" style="${S.row(6, 'height:38px;padding:0 8px 0 10px;border:0;border-radius:10px;background:transparent;font-family:var(--head);font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap')}">${bpm}<span class="lmm-tool-label" style="font-family:var(--body);font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--ink3)">BPM · ${rate}</span>${icon('chevron-up', 14)}</button>
 </div>
 ${sec}${act}
@@ -241,7 +241,7 @@ ${sec}${act}
 <div style="${S.row(2, 'justify-self:end')}">
 <div role="group" aria-label="Repetir un tramo" style="${S.row(0, 'height:38px;padding:0 2px;margin-right:4px;border:1px solid var(--line2);border-radius:11px')}">${letter('A', 'Marcar inicio del loop (A)')}${letter('B', 'Marcar fin del loop (B)', !loop)}${tb('repeat', loop ? (loopOn ? 'Bucle activado' : 'Bucle desactivado') : 'Marca A y B para repetir un fragmento', `width:34px;${loopOn ? 'color:var(--info);background:var(--info-tint)' : ''}`, loopOn)}${loop ? tb('x', 'Quitar bucle', 'width:32px') : ''}<span aria-hidden="true" style="width:1px;height:18px;margin:0 2px;background:var(--line2)"></span><button aria-haspopup="dialog" aria-label="Fragmentos guardados${clips ? `: ${clips}` : ''}" title="Fragmentos guardados" class="ghost" style="position:relative;${S.iconBtn('width:36px;height:38px;border-radius:9px')}">${icon('bookmark', 17)}${clips ? `<span aria-hidden="true" style="position:absolute;top:3px;right:1px;display:grid;place-items:center;min-width:15px;height:15px;padding:0 3px;border-radius:99px;background:var(--info);color:var(--surface);font-size:9.5px;font-weight:800;line-height:1">${clips}</span>` : ''}</button></div>
 ${cc ? `<button aria-label="Subtítulos" title="Subtítulos" aria-pressed="true" aria-haspopup="menu" class="ghost" style="${S.iconBtn('width:38px;height:38px;border-radius:10px;color:var(--primary-text)')}"><span style="display:grid;place-items:center;width:26px;height:19px;border:1.5px solid currentColor;border-radius:5px;font-size:10px;font-weight:800;letter-spacing:.02em">CC</span></button>` : ''}
-${tb('volume-2', 'Volumen del video')}${tb('maximize', 'Pantalla completa')}
+${tb('volume-2', volume)}${tb('maximize', 'Pantalla completa')}
 </div>
 </div>
 </div>`
