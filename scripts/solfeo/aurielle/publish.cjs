@@ -60,7 +60,8 @@ async function main(){
    if(cache.get(id)!==sha)throw Error('Missing matching backup: '+file)
    if(singer==='Liam' && name!==pilot && manifest.files['public/local-course-assets/solfeo/aurielle/'+name]?.sha===sha)throw Error('Duplicate singer audio '+name)
    if(!upload||manifest.files[file]?.sha===sha)continue
-   const key='releases/'+release+'/'+file.slice(7)
+   // A new staircase take must not overwrite the previous immutable upload.
+   const key='releases/'+release+'/'+(name===pilot?sha+'/':'')+file.slice(7)
    for(let attempt=0;attempt<4;attempt++){
     try{
      const {error}=await store.upload(key,data,{contentType:'audio/mpeg',upsert:false,cacheControl:'31536000'})

@@ -10,6 +10,8 @@ import {auditionCue} from '@/lib/solfeo/vocal-audition'
 import {performanceUrl} from '@/lib/solfeo/vocal-playback'
 import {LessonSoundChoice} from '../human-voice-placeholder'
 import {AurielleProvider} from '../aurielle-provider'
+import {StaircaseRecordingProvider} from '../staircase-voice'
+import {NoteNameStaircase} from '../note-name-staircase'
 import {IntervalExampleView} from '../interval-example'
 import {useNoteDemonstration} from '../use-note-demonstration'
 
@@ -83,6 +85,35 @@ it('uses one selector for staff and keyboard, cancels on change, and never displ
   act(()=>option('Voz femenina humana').click())
   await hit()
   expect(vocals).toHaveLength(3)
+})
+it.each([false,true])('matches staircase taps to the male octave only (kids=%s)',async kids=>{
+  const pause=vi.spyOn(HTMLMediaElement.prototype,'pause').mockImplementation(()=>{})
+  try {
+    act(()=>root.render(<AurielleProvider id="local-solfeo-kids-m01-c01">
+      <StaircaseRecordingProvider src="/f.mp3" maleSrc="/m.mp3" editor={false}>
+        <NoteNameStaircase kids={kids}/>
+      </StaircaseRecordingProvider>
+    </AurielleProvider>))
+    for(const [singer,low,high] of [['liam','C3','C4'],['aurielle','C4','C5']] as const){
+      act(()=>option(singer==='liam'?'Voz masculina humana':'Voz femenina humana').click())
+      for(const [pitch,label] of [[low,'Do'],[high,'Do, más agudo']]){
+        const expected=auditionCue(demonstrationScore([step(pitch)],100).events[0],false,undefined,singer)
+        vi.stubGlobal('fetch',vi.fn(async()=>response(expected.seconds)))
+        await hit('[aria-label="Escuchar '+label+'"]')
+        expect(fetch).toHaveBeenCalledWith(expected.url)
+        expect(vocals.at(-1)?.start).toHaveBeenCalledWith(expect.any(Number),expected.from,expect.any(Number))
+      }
+    }
+    expect(vocals).toHaveLength(4)
+    expect(piano).toHaveLength(0)
+    act(()=>option('Piano').click())
+    await hit('[aria-label="Escuchar Do"]')
+    await hit('[aria-label="Escuchar Do, más agudo"]')
+    expect(piano.map(n=>n.frequency.value)).toEqual([lessonNote('C4').frequency,lessonNote('C5').frequency])
+  } finally {
+    act(()=>root.render(null))
+    pause.mockRestore()
+  }
 })
 it('ignores a late response after switching to piano',async()=>{
   let finish!:(res:ReturnType<typeof response>)=>void

@@ -1,10 +1,28 @@
 """Audit the live index, local masters and one independently usable backup per location."""
 import csv
 import json
+import re
 import wave
 from collections import Counter
 from pathlib import Path
 from archive import CAT, BASE, COURSE, backup, locations
+
+STAIRCASE = 'Modulo-01/Leccion-1.1/Clase/Pagina-04/Ejemplo-01-Escala-de-Do-mayor'
+
+
+def verify_staircase_octave():
+    folder = backup.ROOT/STAIRCASE
+    original, = folder.glob('*-Aurielle-100bpm.mid')
+    lower, = folder.glob('*-Liam-100bpm.mid')
+    # The pilot has 15 quarter notes, each 480 ticks. Change only the two
+    # pitch bytes per note, checking that timing, lyrics and metadata match.
+    expected = bytearray(original.read_bytes())
+    notes = list(re.finditer(rb'\x90([\x3c-\x48])\x50\x83\x60\x80\1\x00', expected))
+    for note in notes:
+        expected[note.start(1)] -= 12
+        expected[note.end()-2] -= 12
+    if len(notes) != 15 or lower.read_bytes() != expected:
+        raise ValueError('Expected the male staircase exactly one octave lower')
 
 
 def verify(singer='Aurielle'):
@@ -83,6 +101,10 @@ if __name__=='__main__':
     if first.keys()!=second.keys():raise ValueError('Different lesson coverage')
     for location, hashes in first.items():
         other=second[location]
-        if hashes['.mid']!=other['.mid'] or any(hashes[ext]==other[ext] for ext in ['.mp3','.wav']):
-            raise ValueError('Expected identical scores and distinct recordings at '+str(location))
+        if location == (STAIRCASE, None):
+            verify_staircase_octave()
+        elif hashes['.mid']!=other['.mid']:
+            raise ValueError('Expected identical scores at '+str(location))
+        if any(hashes[ext]==other[ext] for ext in ['.mp3','.wav']):
+            raise ValueError('Expected distinct recordings at '+str(location))
     print(len(first),'paired scores with distinct recordings')

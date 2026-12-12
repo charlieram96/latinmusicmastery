@@ -17,7 +17,7 @@ export function StaircaseRecordingProvider({ src, maleSrc, editor, children }: R
   return <RecordingContext.Provider value={{ src, maleSrc, editor }}>{children}</RecordingContext.Provider>
 }
 
-// The 15 quarter notes in the recording run from Do4 up to Do5 and back.
+// The 15 quarter notes go up and back (female C4–C5, male C3–C4).
 // Media time already accounts for the selected playback speed and buffering.
 const sourceTempo = 100
 const beat = 60 / sourceTempo
