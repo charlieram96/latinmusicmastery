@@ -51,7 +51,7 @@ it('plays ascending, descending and simultaneous intervals and lights both endpo
  expect(audio.play.mock.calls[1][0].map((n:{frequency:number})=>n.frequency)).toEqual([db,c])
  expect(audio.play.mock.calls[2][0]).toEqual([{frequencies:[c,db],pitches:['C4','Db4'],beats:4,index:2}])
  await act(async()=>card.querySelector('[aria-label="Escuchar tecla Re♭4"]')!.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true})))
- expect(audio.play.mock.calls[3][0][0].frequency).toBe(db)
+ expect(audio.play.mock.calls[3][0][0]).toMatchObject({pitch:'Db4',frequency:db})
  await act(async()=>root.unmount())
 })
 

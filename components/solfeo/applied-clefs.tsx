@@ -49,7 +49,7 @@ export function MiddleCPositions({settings}:{settings:DemonstrationSettings}){
   if(line!==null&&piano.current)piano.current.open=true
   setPitch(note)
   setSelectedLine(line)
-  void player.play([{frequency:lessonNote(note).frequency,beats:1,index:0}],{preview:true})
+  void player.play([{pitch:note,frequency:lessonNote(note).frequency,beats:1,index:0}],{preview:true})
  }
  const lines=[1,2,3,4,5]
  const title=es?'El mismo do4 en las cinco líneas':'The same middle C on all five lines'
@@ -103,7 +103,7 @@ export function AppliedClefs({kind,settings}:{kind:string;settings:Demonstration
   if(source&&piano.current)piano.current.open=true
   setKey(pitch)
   setPreviewNote(source)
-  void player.play([{frequency:lessonNote(pitch).frequency,beats:1,index:-1}],{preview:true})
+  void player.play([{pitch,frequency:lessonNote(pitch).frequency,beats:1,index:-1}],{preview:true})
  }
  const {orchestral,change,paired,clefs,slices,notesInBar,events}=clefPerformance(kind,part,reference)
  const active=player.active,bar=active===null||active<0?-1:Math.floor(active/slices)

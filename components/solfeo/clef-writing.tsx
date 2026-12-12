@@ -39,6 +39,6 @@ export function ClefWriting({clef,settings}:{clef:'F'|'C';settings:Demonstration
     </svg>
    </div>
   </div>
-  <div className={styles.actions}><Button variant="outline" onClick={()=>{demo.stop();setTime(0);setRun(n=>n+1)}}><RotateCcw size={17}/>{t('Volver a ver cómo se escribe')}</Button><Button variant="outline" disabled={time<10100} onClick={()=>void demo.play([{frequency:lessonNote(shape.pitch).frequency,beats:4,index:0}],{preview:true})}><Volume2 size={17}/>{t(clef==='F'?'Escuchar Fa':'Escuchar Do')}</Button></div>
+  <div className={styles.actions}><Button variant="outline" onClick={()=>{demo.stop();setTime(0);setRun(n=>n+1)}}><RotateCcw size={17}/>{t('Volver a ver cómo se escribe')}</Button><Button variant="outline" disabled={time<10100} onClick={()=>void demo.play([{pitch:shape.pitch,frequency:lessonNote(shape.pitch).frequency,beats:4,index:0}],{preview:true})}><Volume2 size={17}/>{t(clef==='F'?'Escuchar Fa':'Escuchar Do')}</Button></div>
  </section>
 }

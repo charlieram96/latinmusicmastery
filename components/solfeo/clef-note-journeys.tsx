@@ -22,7 +22,7 @@ export function ClefNoteJourneys({settings,explanation=[]}:{settings:Demonstrati
  useEffect(()=>{const receive=(event:Event)=>setReferencePitch((event as CustomEvent<string|null>).detail);window.addEventListener(REFERENCE_PITCH_EVENT,receive);return()=>window.removeEventListener(REFERENCE_PITCH_EVENT,receive)},[])
  const [audioError,setAudioError]=useState(false)
  const play=(row:number,only?:number)=>{
-  const notes=CLEF_NOTE_JOURNEYS[row].notes.flatMap(([pitch],i)=>only===undefined||i===only?[{frequency:lessonNote(pitch).frequency,beats:1.5,index:row*10+i}]:[])
+  const notes=CLEF_NOTE_JOURNEYS[row].notes.flatMap(([pitch],i)=>only===undefined||i===only?[{pitch,frequency:lessonNote(pitch).frequency,beats:1.5,index:row*10+i}]:[])
   setAudioError(false);void demo.play(notes,{preview:true}).catch(()=>{demo.stop();setAudioError(true)})
  }
  const title=es?'Desde Sol encontramos las otras notas':'Find the other notes from G'

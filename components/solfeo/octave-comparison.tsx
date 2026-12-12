@@ -44,6 +44,6 @@ export function OctaveComparison({low,settings}:{low:boolean;settings:Demonstrat
  })}
  </svg></div></figure>
  })}
- <ListenExampleCard playing={player.playing} detail={player.count?String(player.count):(es?'Ambas escrituras suenan igual · ♩ = 75':'Both staves sound alike · ♩ = 75')} onClick={()=>player.playing?player.stop():void player.play(sounding.map((pitch,index)=>({frequency:lessonNote(pitch).frequency,index,beats:4})))}/>
+ <ListenExampleCard playing={player.playing} detail={player.count?String(player.count):(es?'Ambas escrituras suenan igual · ♩ = 75':'Both staves sound alike · ♩ = 75')} onClick={()=>player.playing?player.stop():void player.play(sounding.map((pitch,index)=>({pitch,frequency:lessonNote(pitch).frequency,index,beats:4})))}/>
  </section>
 }

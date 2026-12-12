@@ -7,7 +7,7 @@ import styles from './staff-lines-practice.module.css'
 function SoundStaff({spaces,settings}:{spaces:boolean;settings:DemonstrationSettings&{volume?:number}}){
  const {locale}=useTranslation(),es=locale==='es',demo=useNoteDemonstration(settings)
  const pitches=spaces?['F4','A4','C5','E5']:['E4','G4','B4','D5','F5'],names=spaces?['Fa','La','Do','Mi']:['Mi','Sol','Si','Re','Fa']
- const notes=pitches.map((pitch,index)=>({frequency:lessonNote(pitch).frequency,beats:1,index}))
+ const notes=pitches.map((pitch,index)=>({pitch,frequency:lessonNote(pitch).frequency,beats:1,index}))
  const title=spaces?(es?'Espacios':'Spaces'):(es?'Líneas':'Lines')
  return <div className={styles.card} data-spaces={spaces}>
   <div className={styles.heading}><h3>{title} <span>· {names.join(' · ')}</span></h3><button onClick={()=>demo.playing?demo.stop():void demo.play(notes)} aria-label={`${demo.playing?(es?'Detener':'Stop'):(es?'Escuchar':'Listen to')} ${title.toLowerCase()}`}>{demo.playing?<Square size={15}/>:<Play size={15}/>} {demo.playing?(es?'Detener':'Stop'):(es?'Escuchar':'Listen')}</button></div>

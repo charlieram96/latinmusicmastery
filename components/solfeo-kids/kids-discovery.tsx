@@ -12,7 +12,7 @@ const staffNames=['Mi','Fa','Sol','La','Si','Do','Re','Mi','Fa']
 export function KidsDiscovery({kind}:{kind:'notes'|'staff'|'clef'}){
  const {locale}=useTranslation(),es=locale==='es',[selected,setSelected]=useState<number|null>(null),[sound,setSound]=useState(true),[error,setError]=useState(false),[noteX,setNoteX]=useState(50)
  const demo=useNoteDemonstration({metronome:false,countInBars:0,volume:sound?.5:0})
- const play=(index:number,pitch:string)=>{setSelected(index);setError(false);if(!sound)return;void demo.play([{frequency:lessonNote(pitch).frequency,beats:1,index}],{preview:true}).catch(()=>setError(true))}
+ const play=(index:number,pitch:string)=>{setSelected(index);setError(false);if(!sound)return;void demo.play([{pitch,frequency:lessonNote(pitch).frequency,beats:1,index}],{preview:true}).catch(()=>setError(true))}
  return <section className={styles.discovery}>
  <div className={styles.discoveryHeading}><span aria-hidden="true">{kind==='notes'?'🌈':kind==='staff'?'🏡':'🗝️'}</span><h2>{kind==='notes'?(es?'¡Conoce a las notas!':'Meet the notes!'):kind==='staff'?(es?'La casita de las notas':'A home for the notes'):(es?'Sol nos muestra el camino':'G shows us the way')}</h2></div>
  <p>{kind==='notes'?(es?'Toca cada personaje. Escucha cómo sube el sonido.':'Tap each friend. Listen as the sound goes higher.'):kind==='staff'?(es?'Cinco líneas, cuatro espacios. Toca y cuenta desde abajo.':'Five lines, four spaces. Tap and count from the bottom.'):(es?'La clave de Sol señala Sol4 en la segunda línea. ¡Encuéntralo!':'The treble clef marks G4 on the second line. Find it!')}</p>

@@ -15,9 +15,9 @@ export function NoteNameStaircase({kids=false,settings}:{kids?:boolean;settings?
  const [sung,setSung]=useState<number|null>(null)
  const sequence=[...C_MAJOR_OCTAVE,...C_MAJOR_OCTAVE.slice(0,-1).reverse()].map((note,index)=>({frequency:note.frequency,beats:1,index:index<8?index:14-index}))
  return <div className={s.root} data-kids={kids}>
-  <p>{es?'Toca cada nota para escucharla en el piano. Después, elige el piano o la voz para escuchar la escala de Do a Do y de regreso. El Do más agudo conserva el mismo nombre.':'Tap any note to hear it on the piano. Then choose piano or voice to hear the scale from Do to Do and back. The higher Do keeps the same name.'}</p>
+  <p>{es?'Elige el piano o la voz. Toca cada nota o escucha la escala de Do a Do y de regreso. El Do más agudo conserva el mismo nombre.':'Choose piano or voice. Tap a note or hear the scale from Do to Do and back. The higher Do keeps the same name.'}</p>
   <div className={s.scroll} tabIndex={0} role="region" aria-label={es?'Escalera de nombres de notas':'Note-name staircase'}>
-   <div className={s.steps}>{names.map((name,i)=><button key={i} className={s.step} style={{'--rise':`${i*21}px`,'--color':colors[i]} as CSSProperties} aria-label={es?`Escuchar ${name}${i===7?', más agudo':''}`:`Play ${name}${i===7?', higher':''}`} aria-pressed={(sung??demo.active)===i} onClick={()=>void demo.play([{frequency:C_MAJOR_OCTAVE[i].frequency,beats:1,index:i}],{preview:true})}>
+   <div className={s.steps}>{names.map((name,i)=><button key={i} className={s.step} style={{'--rise':`${i*21}px`,'--color':colors[i]} as CSSProperties} aria-label={es?`Escuchar ${name}${i===7?', más agudo':''}`:`Play ${name}${i===7?', higher':''}`} aria-pressed={(sung??demo.active)===i} onClick={()=>void demo.play([{pitch:C_MAJOR_OCTAVE[i].name,frequency:C_MAJOR_OCTAVE[i].frequency,beats:1,index:i}],{preview:true})}>
     {kids&&<span aria-hidden="true" className={s.face}>•‿•</span>}<strong>{name}</strong><Volume2 size={17} aria-hidden="true"/>
    </button>)}</div>
   </div>

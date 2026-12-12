@@ -33,7 +33,7 @@ export function LedgerRoutine({routine,onComplete}:{routine:number;onComplete:()
  const reset=()=>{progress.current=0;drag.current=null;setDrawn(0);setStage(0);setHint('');setReaction(undefined);sound.stop()}
  const finish=()=>{
   drag.current=null;progress.current=0;setDrawn(0);setStage(n=>n+1);setHint('');setReaction({result:'correct',id:++serial.current})
-  if(drawingHead)void sound.play([{frequency:lessonNote(note.pitch).frequency,beats:1.5,index:0}],{preview:true})
+  if(drawingHead)void sound.play([{pitch:note.pitch,frequency:lessonNote(note.pitch).frequency,beats:1.5,index:0}],{preview:true})
  }
  const advance=(next:number)=>{if(next===points.length-1){finish();return}progress.current=next;setDrawn(next)}
  const pointer=(e:PointerEvent<SVGSVGElement>,start=false)=>{

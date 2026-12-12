@@ -19,7 +19,7 @@ export function AccidentalPianoReference({kind,settings}:{kind:AccidentalPianoKi
  const names=flat?(es?['Si natural','Si bemol','Si doble bemol']:['B natural','B flat','B double flat']):(es?['Fa natural','Fa sostenido','Fa doble sostenido']:['F natural','F sharp','F double sharp'])
  const labels=enharmonic?[names[2],flat?(es?'La natural':'A natural'):(es?'Sol natural':'G natural')]:signature?[names[1],names[2],names[1]]:names
  const selected=demo.active===null?null:lessonNote(auditionPitch??pitches[demo.active]??natural).midi
- async function play(index?:number,pitch?:string){setError(false);setAuditionPitch(index===undefined?null:pitch??pitches[index]);try{await demo.play(index===undefined?pitches.map((p,i)=>({frequency:lessonNote(p).frequency,beats:enharmonic?2:signature?(i===2?4:2):(i===2?2:1),index:i})):[{frequency:lessonNote(pitch??pitches[index]).frequency,beats:1,index}],{preview:index!==undefined})}catch{setError(true)}}
+ async function play(index?:number,pitch?:string){setError(false);setAuditionPitch(index===undefined?null:pitch??pitches[index]);try{await demo.play(index===undefined?pitches.map((p,i)=>({pitch:p,frequency:lessonNote(p).frequency,beats:enharmonic?2:signature?(i===2?4:2):(i===2?2:1),index:i})):[{pitch:pitch??pitches[index],frequency:lessonNote(pitch??pitches[index]).frequency,beats:1,index}],{preview:index!==undefined})}catch{setError(true)}}
  const base=flat?650:350,end=flat?550:450,mid=(base+end)/2
  const keyLabel=(p:string)=>es?`${({C:'Do',D:'Re',E:'Mi',F:'Fa',G:'Sol',A:'La',B:'Si'} as Record<string,string>)[p[0]]}${p.slice(1).replace('#','♯').replace('b','♭')}`:p.replace('#','♯').replace('b','♭')
  return <details className={s.root} onToggle={e=>{if(!e.currentTarget.open)demo.stop()}}>

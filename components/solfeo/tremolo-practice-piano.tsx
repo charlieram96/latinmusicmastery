@@ -15,7 +15,7 @@ export function TremoloPracticePiano({es,settings,demoIndex}:{es:boolean;setting
  const player=useNoteDemonstration(settings)
  const pitches=[...naturals,...sharps]
  function play(pitch:string){
-  void player.play([{frequency:lessonNote(pitch).frequency,beats:.4,index:pitches.indexOf(pitch)}],{preview:true})
+  void player.play([{pitch,frequency:lessonNote(pitch).frequency,beats:.4,index:pitches.indexOf(pitch)}],{preview:true})
  }
  const active=player.active!==null?pitches[player.active]:demoIndex!==null?tremoloPair[demoIndex%2]:undefined
  return <details open={open} onToggle={e=>{setOpen(e.currentTarget.open);if(!e.currentTarget.open)player.stop()}}

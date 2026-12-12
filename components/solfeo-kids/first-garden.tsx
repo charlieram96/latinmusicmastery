@@ -24,7 +24,7 @@ const colors=['#ffa3b0','#ffcf8f','#ffe887','#bce79c','#8cddd5','#a9cdf8','#c8b2
 function useGardenSound(settings?:DemonstrationSettings&{volume?:number}) {
  const [error,setError]=useState(false)
  const audio=useNoteDemonstration({...settings,bpm:100,metronome:false,countInBars:0})
- const play=(index:number,beats=1)=>{setError(false);void audio.play([{frequency:lessonNote(pitches[index]).frequency,beats,index}],{preview:true}).catch(()=>setError(true))}
+ const play=(index:number,beats=1)=>{setError(false);void audio.play([{pitch:pitches[index],frequency:lessonNote(pitches[index]).frequency,beats,index}],{preview:true}).catch(()=>setError(true))}
  return {...audio,play,error}
 }
 function Corchea({message,footnote,surprised=false,onReplay,dreamOpen}:{message?:string;footnote?:string;surprised?:boolean;onReplay?:()=>void;dreamOpen?:boolean}) {

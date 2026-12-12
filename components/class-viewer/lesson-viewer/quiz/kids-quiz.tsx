@@ -95,7 +95,7 @@ export function KidsQuiz({questions,engine,finished,onFinish,onRestart,nextHref,
  }
  const choose=(value:unknown)=>{if(done)return;engine.setAnswer(q.id,value);setRetry(false)
   const label=((q.options as {choices?:Choice[]})?.choices??[]).find(c=>c.id===value)?.text?.trim()
-  if(label&&notePitches[label])void sound.play([{frequency:lessonNote(notePitches[label]).frequency,beats:1,index:0}],{preview:true}).catch(()=>{})
+  if(label&&notePitches[label])void sound.play([{pitch:notePitches[label],frequency:lessonNote(notePitches[label]).frequency,beats:1,index:0}],{preview:true,neutral:true}).catch(()=>{})
  }
  const check=()=>{
   if(!hasAnswer(q,answer)||done)return

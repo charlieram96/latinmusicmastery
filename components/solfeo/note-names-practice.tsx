@@ -20,7 +20,7 @@ export function NoteNamesPractice({onComplete,routine=0,authoredNotes}:{onComple
  useEffect(()=>{setHeard(false);setError(false);sound.stop()},[routine,sound.stop])
  async function listen(index?:number){
   setError(false)
-  try{await sound.play(entry.notes.flatMap((note,i)=>index===undefined||index===i?[{frequency:lessonNote(note).frequency,beats:1.35,index:i}]:[]),{preview:true});setHeard(true)}catch{setError(true)}
+  try{await sound.play(entry.notes.flatMap((note,i)=>index===undefined||index===i?[{pitch:note,frequency:lessonNote(note).frequency,beats:1.35,index:i}]:[]),{preview:true});setHeard(true)}catch{setError(true)}
  }
  const title=`${es?'Ejercicio':'Exercise'} ${routine+1} · ${es?'Escucha y repite':'Listen and repeat'}`
  const detail=es?'Escucha los sonidos y canta sus nombres a tu ritmo. Puedes escuchar la secuencia o tocar cada nota por separado.':'Listen to the sounds and sing their names at your own pace. Play the sequence or tap each note separately.'

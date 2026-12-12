@@ -39,7 +39,7 @@ export function PianoReferences({compact=false}:{compact?:boolean}){
  const audio=useNoteDemonstration({metronome:false,countInBars:0})
  useEffect(()=>{window.dispatchEvent(new CustomEvent(REFERENCE_PITCH_EVENT,{detail:audio.active===0?selected:null}));return()=>{window.dispatchEvent(new CustomEvent(REFERENCE_PITCH_EVENT,{detail:null}))}},[audio.active,selected])
  const referenceNotes=['C3','C4','C5','G4','G5','D4','A4','B4']
- const play=(note:string)=>{setSelected(note);void audio.play([{frequency:lessonNote(note).frequency,beats:1.5,index:0}],{preview:true})}
+ const play=(note:string)=>{setSelected(note);void audio.play([{pitch:note,frequency:lessonNote(note).frequency,beats:1.5,index:0}],{preview:true})}
  return <div className={s.references}>
  <p>{es?'Ver en el piano · toca una referencia':'View on the piano · select a reference'}</p>
  <div className={s.buttons}>{(compact?referenceNotes:[...referenceNotes,'C0','A0','C8']).map(n=><Button key={n} variant="outline" onClick={()=>{setSelected(n);setEnlarged(false)}}>{label(n,es)} <span aria-hidden="true">⌨</span></Button>)}</div>

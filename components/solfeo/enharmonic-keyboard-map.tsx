@@ -19,8 +19,8 @@ export function EnharmonicKeyboardMap({vector,settings,prose}:{vector:{svg:strin
  const label=(p:string)=>(es?names[p[0]]:p[0])+p.slice(1).replace('##','𝄪').replace('bb','𝄫').replace('#','♯').replace('b','♭')
  const naturalIndex=whites.findIndex(p=>lessonNote(p).midi===midi)
  const keyX=naturalIndex>=0?127+naturalIndex*58:null
- async function playNote(pitch:string,index:number){setPicked(pitch);setAudition(pitch);setError(false);try{await demo.play([{frequency:lessonNote(pitch).frequency,beats:1,index}],{preview:true})}catch{setError(true)}}
- async function playRow(row:number){setAudition(null);setError(false);try{await demo.play(vector.notes.slice(row*8,row*8+8).map((n,i)=>({frequency:lessonNote(n.pitch).frequency,beats:1,index:row*8+i})))}catch{setError(true)}}
+ async function playNote(pitch:string,index:number){setPicked(pitch);setAudition(pitch);setError(false);try{await demo.play([{pitch,frequency:lessonNote(pitch).frequency,beats:1,index}],{preview:true})}catch{setError(true)}}
+ async function playRow(row:number){setAudition(null);setError(false);try{await demo.play(vector.notes.slice(row*8,row*8+8).map((n,i)=>({pitch:n.pitch,frequency:lessonNote(n.pitch).frequency,beats:1,index:row*8+i})))}catch{setError(true)}}
  return <section className={s.root} aria-label={es?(vector.descending?'Equivalencias descendentes':'Equivalencias ascendentes'):(vector.descending?'Descending equivalents':'Ascending equivalents')}>
  {prose}
  <p className={s.hint}>{es?'Toca una nota o su nombre: se iluminan sus tres escrituras equivalentes y la tecla que comparten. Usa las teclas blancas de Do mayor.':'Tap a note or its name: its three equivalent spellings and their shared key light up. Use the white keys of C major.'}</p>

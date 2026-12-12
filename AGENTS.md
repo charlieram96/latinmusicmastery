@@ -127,12 +127,12 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Reafirmación del usuario (2026-11-13): en todas las clases de Solfeo, Ejercicio contiene solo rutinas de práctica; toda pregunta, suma con respuesta evaluada o emparejamiento va a Quiz. Al trasladar preguntas, evitar duplicados y sustituir las actividades retiradas por rutinas digitales.
 
 ## Solfeo: reconocimiento auditivo con metrónomo
-- Todas las preguntas auditivas y de reconocimiento ofrecen clic de metrónomo activado por defecto, con opción de desactivarlo. Compartir el reproductor entre clásico, infantil y vistas previas. Usar el BPM y los tiempos de pulso propios del audio; respetar pausas, reproducción, búsqueda y fin del clip. En reconocimiento de alturas usar sonido digital, sin voces que revelen el nombre de la nota.
+- Todas las preguntas auditivas y de reconocimiento ofrecen clic de metrónomo activado por defecto, con opción de desactivarlo. Compartir el reproductor entre clásico, infantil y vistas previas. Usar el BPM y los tiempos de pulso propios del audio; respetar pausas, reproducción, búsqueda y fin del clip. En reconocimiento de alturas, la opción de voz canta «la» para no revelar la nota.
 
 - Todo audio de práctica o reconocimiento debe comenzar con cuenta previa audible y visible, antes del contenido musical, a su mismo tempo. Usar un compás de preparación con sus pulsos principales según la métrica del ejemplo, también en los quizzes. Evitar duplicar la cuenta previa grabada. Cancelar la preparación al detener, cambiar de actividad o desmontar el reproductor.
 
-## Solfeo: sonido digital únicamente (2026-11-20)
-- Todas las notas de lecciones, ejercicios y reconocimientos usan sonido digital. Mantener «Voz humana» visible, desmarcada y deshabilitada como recordatorio, sin conectar grabaciones antiguas ni la voz de Katy. No reactivar voces hasta recibir nuevas grabaciones y autorización expresa del usuario. Esta regla no retira la narración de instrucciones.
+## Solfeo: selector de sonido (2026-12-11)
+- El selector compartido muestra únicamente «Piano digital» y «Voz humana», sin el nombre de la cantante. La elección rige tanto la reproducción completa como las notas individuales del pentagrama y del teclado de cada ejemplo, con ratón, táctil o teclado. Al cambiar de opción, cancelar el audio en curso y el pendiente. Conservar aparte el metrónomo y la narración de instrucciones.
 
 - Solfeo inicial (2.5): las rutinas melódicas alternan redondas, blancas, negras, corcheas y silencios, sin puntillos ni saltos mayores de tercera en esta etapa, y cierran en do. Reutilizar en quizzes el modelo de comparación entre partitura y audio digital con una sola discrepancia identificable por compás, metrónomo y cuatro tiempos de preparación; nunca revelar la discrepancia antes de responder.
 
@@ -224,4 +224,4 @@ En todo Solfeo, iluminar en naranja la cabeza de cada nota que suena según el r
 
 ## Solfeo · audios y MIDI
 - Conservar siempre un respaldo local del WAV original, MIDI con melodía y sílabas, MP3 de distribución y proyecto de canto cuando exista. Usar `scripts/solfeo/respaldar-audio.py` en `local-artifacts/solfeo-course/Respaldos/`. Organizar por módulo, lección, tipo de actividad (Clase, Ejercicio, Quiz o Examen), página y ejemplo. Identificar cada archivo por su ubicación en el curso y actualizar el índice. Conservar los originales fuera de la publicación.
-- Mostrar Piano digital y Voz humana en las lecciones de todos los módulos. Habilitar el canto únicamente donde haya una interpretación autorizada para el ejemplo exacto. La primera es la escala de Do mayor de la lección 1.1, página 4, con Aurielle. Mantener digitales la referencia Do4, el reconocimiento de alturas y las notas individuales.
+- Usar las interpretaciones autorizadas de Aurielle y sus posiciones de escucha para todas las actividades de Solfeo. Respetar la altura, la octava y el nombre escrito de cada nota. Si el audio vocal no está disponible, ofrecer un reintento y conservar la elección. Mantener desactivadas las grabaciones antiguas y la voz de Katy.

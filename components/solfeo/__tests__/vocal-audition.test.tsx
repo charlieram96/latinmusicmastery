@@ -1,0 +1,167 @@
+// @vitest-environment jsdom
+import React,{act} from 'react'
+import {createRoot} from 'react-dom/client'
+import {afterEach,beforeEach,expect,it,vi} from 'vitest'
+import {INTERVAL_FAMILIES} from '@/lib/solfeo/interval-examples'
+import recordings from '@/lib/solfeo/aurielle-recordings.json'
+import {lessonNote} from '@/lib/solfeo/notes'
+import {demonstrationScore} from '@/lib/solfeo/aurielle'
+import {auditionCue} from '@/lib/solfeo/vocal-audition'
+import {performanceUrl} from '@/lib/solfeo/vocal-playback'
+import {LessonSoundChoice} from '../human-voice-placeholder'
+import {AurielleProvider} from '../aurielle-provider'
+import {IntervalExampleView} from '../interval-example'
+import {useNoteDemonstration} from '../use-note-demonstration'
+
+vi.mock('@/components/language-provider',()=>({useTranslation:()=>({locale:'es'})}))
+vi.mock('../use-book-translation',()=>({useBookTranslation:()=>({es:true})}))
+Object.assign(globalThis,{React,IS_REACT_ACT_ENVIRONMENT:true})
+
+const step=(pitch:string,index=0)=>({index,pitch,frequency:lessonNote(pitch).frequency,beats:4})
+const cue=(pitch:string,neutral=false)=>auditionCue(demonstrationScore([step(pitch)],100).events[0],neutral)
+const source=()=>({start:vi.fn(),stop:vi.fn(),connect:vi.fn(),disconnect:vi.fn(),playbackRate:{value:1},frequency:{value:0}})
+const vocals:ReturnType<typeof source>[]=[],piano:ReturnType<typeof source>[]=[]
+let sampleRate=44099
+class FakeAudio{
+  sampleRate=sampleRate
+  currentTime=0
+  destination={}
+  resume=vi.fn(async()=>{})
+  close=vi.fn()
+  createBufferSource(){const node=source();vocals.push(node);return node}
+  createOscillator(){const node=source();piano.push(node);return node}
+  createGain(){return {gain:{setValueAtTime:vi.fn(),linearRampToValueAtTime:vi.fn()},connect:vi.fn(),disconnect:vi.fn()}}
+  async decodeAudioData(data:ArrayBuffer){return {duration:new Float64Array(data)[0]}}
+}
+function response(seconds:number){
+  return {ok:true,arrayBuffer:async()=>new Float64Array([seconds]).buffer}
+}
+let host:HTMLElement, root:ReturnType<typeof createRoot>
+function mount(assessment=false){
+  act(()=>root.render(<AurielleProvider id="local-solfeo-kids-m05-c01">
+    <LessonSoundChoice/>
+    <IntervalExampleView item={INTERVAL_FAMILIES.seconds[0]} settings={{bpm:100}} assessment={assessment}/>
+  </AurielleProvider>))
+}
+const option=(name:string)=>host.querySelector<HTMLInputElement>('input[aria-label="'+name+'"]')!
+const hit=async(selector='[data-pitch="Db4"]')=>{
+  await act(async()=>{host.querySelector(selector)!.dispatchEvent(new MouseEvent('click',{bubbles:true}))})
+}
+beforeEach(()=>{
+  sessionStorage.clear()
+  sampleRate++
+  piano.length=vocals.length=0
+  host=document.createElement('div')
+  root=createRoot(host)
+  vi.stubGlobal('AudioContext',FakeAudio)
+  vi.stubGlobal('fetch',vi.fn(async()=>response(cue('Db4').seconds)))
+})
+afterEach(()=>{
+  act(()=>root.unmount())
+  vi.unstubAllGlobals()
+  sessionStorage.clear()
+})
+it('uses one selector for staff and keyboard, cancels on change, and never displays the singer name',async()=>{
+  mount()
+  expect(host.textContent).not.toMatch(/Aurielle/i)
+  expect(option('Voz humana').checked).toBe(true)
+  await hit()
+  expect(fetch).toHaveBeenCalledWith(cue('Db4').url)
+  expect(vocals[0].start).toHaveBeenCalledOnce()
+  expect(piano).toHaveLength(0)
+  const key=host.querySelector('[aria-label="Escuchar tecla Re♭4"]')!
+  await act(async()=>{key.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}))})
+  expect(vocals[0].stop).toHaveBeenCalledOnce()
+  expect(vocals[1].start).toHaveBeenCalledOnce()
+  expect(fetch).toHaveBeenCalledOnce()
+  act(()=>option('Piano digital').click())
+  expect(vocals[1].stop).toHaveBeenCalledOnce()
+  await hit()
+  await hit('[aria-label="Escuchar tecla Re♭4"]')
+  expect(piano.map(n=>n.frequency.value)).toEqual([lessonNote('Db4').frequency,lessonNote('Db4').frequency])
+  expect(vocals).toHaveLength(2)
+  act(()=>option('Voz humana').click())
+  await hit()
+  expect(vocals).toHaveLength(3)
+})
+it('ignores a late response after switching to piano',async()=>{
+  let finish!:(res:ReturnType<typeof response>)=>void
+  vi.stubGlobal('fetch',vi.fn(()=>new Promise(resolve=>{finish=resolve})))
+  mount()
+  await hit()
+  act(()=>option('Piano digital').click())
+  await hit()
+  await act(async()=>finish(response(cue('Db4').seconds)))
+  expect(vocals).toHaveLength(0)
+  expect(piano).toHaveLength(1)
+})
+it('reports a failed vocal request, retries and never substitutes a piano',async()=>{
+  vi.mocked(fetch).mockRejectedValueOnce(new Error('offline'))
+  mount()
+  await hit()
+  expect(host.textContent).toContain('No se pudo cargar la voz')
+  expect(option('Voz humana').checked).toBe(true)
+  expect(piano).toHaveLength(0)
+  await hit()
+  expect(vocals).toHaveLength(1)
+  expect(host.textContent).not.toContain('No se pudo cargar la voz')
+})
+it('respects enharmonic names and uses the neutral syllable in assessment hints',async()=>{
+  expect(cue('C#4')).not.toEqual(cue('Db4'))
+  expect(cue('Gb4')).not.toEqual(cue('F#4'))
+  expect(cue('B#3')).not.toEqual(cue('C4'))
+  const neutral=cue('Db4',true)
+  expect(neutral).toEqual(cue('C#4',true))
+  expect(neutral).not.toEqual(cue('Db4'))
+  vi.stubGlobal('fetch',vi.fn(async()=>response(neutral.seconds)))
+  mount(true)
+  await hit()
+  expect(fetch).toHaveBeenCalledWith(neutral.url)
+  expect(vocals[0].playbackRate.value).toBe(1)
+})
+it('seeks the selected note in the matching performance and cuts before its neighbour',async()=>{
+  const score=demonstrationScore([step('C4'),step('Db4',1)],100)
+  const url=performanceUrl(score)
+  expect(url).toBeTruthy()
+  vi.stubGlobal('fetch',vi.fn(async()=>response(score.duration)))
+  function Player(){
+    const demo=useNoteDemonstration({})
+    return <>{score.events.map(event=><button key={event.pitch} onClick={()=>void demo.play([step(event.pitch)],{
+      preview:true,original:{score,event}
+    })}>{event.pitch}</button>)}</>
+  }
+  act(()=>root.render(<AurielleProvider id="local-solfeo-m05-c01"><Player/></AurielleProvider>))
+  await hit('button:first-child')
+  await hit('button:last-child')
+  expect(fetch).toHaveBeenCalledWith(url)
+  expect(fetch).toHaveBeenCalledOnce()
+  expect(vocals[0].start.mock.calls[0][2]).toBeLessThan(score.events[1].start)
+  expect(vocals[1].start.mock.calls[0][1]).toBeCloseTo(score.events[1].start,1)
+  expect(piano).toHaveLength(0)
+})
+
+it('keeps each bookmark inside a published performance and preserves its sounded pitch',()=>{
+  for(const [name,[key,seconds,start,end]] of Object.entries(recordings.cues)){
+    expect(recordings.keys).toContain(key)
+    expect(start).toBeGreaterThanOrEqual(0)
+    expect(end).toBeGreaterThan(Number(start))
+    expect(end).toBeLessThanOrEqual(Number(seconds))
+    if(!name.startsWith('la/')){
+      const selected=cue(name)
+      expect(selected.url).toContain(key)
+      expect(selected.rate).toBe(1)
+    }
+  }
+})
+it('includes the consonant before the beat with room between the notes',()=>{
+  const pitches=['C4','D4','E4','F4','G4','A4','B4','C5']
+  const scale=[...pitches,...pitches.reverse()]
+  const score=demonstrationScore(scale.map(step),75)
+  for(const e of score.events)e.duration=3.0666666666666664
+  for(const e of score.events){
+    const selected=auditionCue(e,false,{score,event:e})
+    expect(selected.url).toBe(performanceUrl(score))
+    expect(selected.from).toBeCloseTo(e.start?e.start-2/15:0)
+    expect(selected.to).toBeCloseTo(e.start+e.duration)
+  }
+})

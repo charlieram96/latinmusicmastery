@@ -19,6 +19,26 @@ for(const row of fs.readdirSync('local-artifacts/solfeo-course/Respaldos',{recur
  const record=read('local-artifacts/solfeo-course/Respaldos/'+row)
  if(record.Clave)cache.set(record.Clave,Object.entries(record.SHA256).find(([name])=>name.endsWith('.mp3'))[1])
 }
+// Bookmarks into the released performances for interactive notes that have
+// no solo passage in their own example (e.g. a chord or a keyboard diagram).
+function auditionCues(rows){
+ const choices=new Map()
+ for(const row of rows){
+  const neutral=!!row.src
+  for(const e of row.events){
+   if(e.endFrequency || !e.gain || e.duration<.2 || (neutral && e.lyric!=='la'))continue
+   const end=e.start+e.duration
+   if(row.events.some(other=>other!==e && other.start<end-.001 && other.start+other.duration>e.start+.001))continue
+   const name=neutral?'la/'+e.midi:e.pitch.replace('n','')
+   // Prefer an isolated attack and a sustained vowel from a short example.
+   const gap=row.events.every(other=>other===e || other.start>e.start || other.start+other.duration<=e.start-.12)
+   const rank=Math.min(2,e.duration)+(gap?1:0)-Math.min(1,row.duration/60)
+   if(choices.has(name)&&choices.get(name).rank>=rank)continue
+   choices.set(name,{rank,cue:[row.key,row.duration,e.start,Math.min(row.duration,end)]})
+  }
+ }
+ return Object.fromEntries([...choices.keys()].sort().map(k=>[k,choices.get(k).cue]))
+}
 async function main(){
  let store
  if(upload){
@@ -63,7 +83,8 @@ async function main(){
    x.src,[x.bpm,x.meter??4,x.duration,x.events.map(e=>[e.pitch,e.start,e.duration,e.gain])]
  ]))
  const lessons=[...new Set(ready.map(x=>x.id))]
- fs.writeFileSync('lib/solfeo/aurielle-recordings.json',JSON.stringify({keys,quiz,lessons,images},null,2)+'\n')
+ const cues=auditionCues(ready)
+ fs.writeFileSync('lib/solfeo/aurielle-recordings.json',JSON.stringify({keys,quiz,lessons,images,cues},null,2)+'\n')
  console.log({upload,changed,files:keys.length,places:ready.length,lessons:lessons.length,missing:tracks.size-keys.length})
 }
 main().catch(e=>{console.error(e.message);process.exitCode=1})

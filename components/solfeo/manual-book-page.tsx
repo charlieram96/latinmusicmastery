@@ -123,8 +123,19 @@ function Diagram({id,settings,prose,conductingSource,controlsAside,compactCompar
  const showNames=sharedNames?.showNames??localShowNames,setShowNames=sharedNames?.setShowNames??setLocalShowNames
  const raw:Vector=ledgerMap?{...vectors[id],noteNameRows:[{first:0,last:4,x:300,y:96,top:10,bottom:90},{first:5,last:9,x:300,y:190,top:100,bottom:176}]}:vectors[id]
  const v=useMemo(()=>raw.audio?{...raw,audio:withReadingTempo(raw.audio,raw.notes)}:raw,[raw])
- const demo=useNoteDemonstration({...settings,bpm:v.audio?.bpm??readingTempo(v.notes)}),performance=useBookAudio(settings.volume,()=>{demo.stop();settings.onDemoStart?.()},settings.bpm)
- const play=(i:number)=>{if(v.notes[i].pitch==='rest')return;if(ledgerMap)setInspected(i);performance.stop();const event=v.audio?.events.find(e=>e.visualIndex===i&&(!e.vectorId||e.vectorId===id));void demo.play([{frequency:event?.frequency??lessonNote(v.notes[i].pitch).frequency,beats:event?event.duration/.92*(settings.bpm??100)/60:v.notes[i].beats??4/v.notes[i].dur,index:i}],{preview:true})}
+ const demo=useNoteDemonstration({...settings,bpm:v.audio?.bpm??readingTempo(v.notes)}),performance=useBookAudio(settings.volume,()=>{demo.stop();settings.onDemoStart?.()},settings.bpm,false,!!v.staffAudioControls)
+ const play=(i:number)=>{
+  const note=v.notes[i]
+  if(note.pitch==='rest')return
+  if(ledgerMap)setInspected(i)
+  performance.stop()
+  const event=v.audio?.events.find(e=>e.visualIndex===i&&(!e.vectorId||e.vectorId===id)&&e.pitch!=='rest'&&!e.pitch.startsWith('click'))
+  const pitch=event?.pitch||note.pitch
+  const beats=event&&v.audio?event.duration/.92*v.audio.bpm/60:note.beats??4/note.dur
+  void demo.play([{pitch,frequency:event?.frequency??lessonNote(pitch).frequency,beats,index:i}],{
+   preview:true,original:event&&v.audio?{score:v.audio,event}:undefined
+  })
+ }
  if(v.kind==='enharmonic-map')return <EnharmonicKeyboardMap vector={v} settings={settings} prose={prose}/>
  if(kids&&v.kind==='pyramid')return <DurationGarden settings={settings}/>
  if(v.kind==='pyramid')return <DurationTree settings={settings}/>

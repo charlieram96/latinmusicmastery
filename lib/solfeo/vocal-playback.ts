@@ -6,7 +6,7 @@ const recorded = new Set<string>(recordings.keys)
 const lessons = new Set<string>(recordings.lessons)
 const clips: Record<string,string> = recordings.quiz
 export const hasVocalLesson = (id='') => lessons.has(id.replace('local-solfeo-kids-', 'local-solfeo-'))
-function vocalUrl(key:string) {
+export function vocalUrl(key:string) {
   return recorded.has(key) ? '/local-course-assets/solfeo/aurielle/'+key+'.mp3' : null
 }
 export const assessmentVoice = (src:string) => vocalUrl(clips[src])
@@ -42,12 +42,35 @@ export function followTempo(ctx:AudioContext, input:AudioBuffer, ratio:number) {
   return output
 }
 
+// Share an in-flight decode between repeated taps. Keep only a few recent
+// full takes, with a frame budget so long repertoire tracks cannot pile up.
+const recent=new Map<string,{seconds:number;pending:Promise<AudioBuffer>}>()
+const maxSeconds=150
 export async function loadPerformance(ctx:AudioContext,url:string,seconds:number,ratio:number) {
-  const response=await fetch(url)
-  if(!response.ok)throw Error('Voice unavailable')
-  const audio=await ctx.decodeAudioData(await response.arrayBuffer())
-  if(Math.abs(audio.duration-seconds)>.12)throw Error('Wrong performance duration')
-  return followTempo(ctx,audio,ratio)
+  const key=ctx.sampleRate+':'+seconds+':'+url
+  let pending=recent.get(key)?.pending
+  if (!pending) {
+    pending=(async()=>{
+      const response=await fetch(url)
+      if(!response.ok)throw Error('Voice unavailable')
+      const audio=await ctx.decodeAudioData(await response.arrayBuffer())
+      if(Math.abs(audio.duration-seconds)>.12)throw Error('Wrong performance duration')
+      return audio
+    })()
+  }
+  recent.delete(key)
+  recent.set(key,{seconds,pending})
+  let total=0, count=0
+  for(const [id,entry] of Array.from(recent).reverse()){
+    total+=entry.seconds
+    if(total>maxSeconds || ++count>8)recent.delete(id)
+  }
+  try{
+    return followTempo(ctx,await pending,ratio)
+  }catch(error){
+    if(recent.get(key)?.pending===pending)recent.delete(key)
+    throw error
+  }
 }
 
 export function startPerformance(ctx:AudioContext,buffer:AudioBuffer,at:number,volume:number){

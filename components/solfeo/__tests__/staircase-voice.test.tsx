@@ -52,6 +52,7 @@ it('keeps the original digital scale and no vocal source when the recording is m
 it.each([false, true])('synchronizes both directions to media time and stops with the book (kids=%s)', async kids => {
   render('/scale.mp3', false, kids)
   const audio = load(9.025)
+  expect(host.textContent).not.toMatch(/Aurielle/i)
   expect(audio.playbackRate).toBe(.8)
   expect(audio.preservesPitch).toBe(true)
   expect(audio.volume).toBe(.4)

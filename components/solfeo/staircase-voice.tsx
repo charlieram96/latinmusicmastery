@@ -101,7 +101,7 @@ export function StaircaseVoice({ settings, onNote, children }: {
   const available = !!source && status !== 'invalid' && status !== 'error'
   const singing = available && preferVoice
   return <>
-    <LessonSoundChoice voice={singing} onChange={available ? value => {
+    <LessonSoundChoice voice={course.choose ? course.voice : singing} onChange={available || course.choose ? value => {
       if (!course.choose) window.dispatchEvent(new Event(BOOK_SOUND_STOP))
       setPreferVoice(value)
     } : undefined}/>
@@ -119,7 +119,7 @@ export function StaircaseVoice({ settings, onNote, children }: {
         {playing ? <Square aria-hidden/> : <Mic2 aria-hidden/>}
         {playing ? (es ? 'Detener voz' : 'Stop singing') : (es ? 'Escuchar escala cantada' : 'Hear the sung scale')}
       </Button>}
-      {singing && !preview && <span className="text-sm text-muted-foreground">{es?'Aurielle · Voz generada por IA':'Aurielle · AI singing voice'}</span>}
+      {singing && !preview && <span className="text-sm text-muted-foreground">{es?'Voz generada por IA':'AI singing voice'}</span>}
       {status === 'invalid' && <span role="alert">{es ? 'Elige la escala de 15 notas a 100 BPM, de unos 9 segundos.' : 'Choose the 15-note scale at 100 BPM, about 9 seconds long.'}</span>}
       {status === 'error' && <span role="alert">{es ? 'No se pudo reproducir la voz. Puedes seguir con el sonido digital.' : 'The voice could not play. You can still use digital sound.'}</span>}
     </>}
