@@ -3,7 +3,7 @@ import json
 from copy import deepcopy
 from pathlib import Path
 from uuid import uuid4
-from math import ceil
+from math import ceil, log2
 from itertools import count
 
 COURSE = Path(__file__).resolve().parents[3]/'local-artifacts/solfeo-course'
@@ -26,6 +26,29 @@ def parts(entry):
             voices.append(v)
         v.append(e)
     return voices
+
+def pack_for_mixdown(s):
+    """Keep the batch editor responsive. The musical clock and individual SVPs are unchanged."""
+    groups={g['uuid']:g for g in s['library']}
+    packed=[]
+    for track in s['tracks']:
+        refs=[]
+        last=None
+        for ref in track['groups']:
+            g=groups[ref['groupID']]
+            curves=any(p.get('points') for p in g['parameters'].values())
+            if last is None or curves or ref['blickOffset']-refs[-1]['blickOffset']>=150*TICKS:
+                packed.append(g)
+                refs.append(ref)
+                last=None if curves else g
+            else:
+                assert ref['database']==refs[-1]['database'] and ref['voice']==refs[-1]['voice']
+                delta=ref['blickOffset']-refs[-1]['blickOffset']
+                assert last['notes'][-1]['onset']+last['notes'][-1]['duration']<=delta+g['notes'][0]['onset']
+                last['notes'].extend(dict(n,onset=n['onset']+delta) for n in g['notes'])
+        track['groups']=refs
+    s['library']=packed
+    return s
 
 def project(name,entries,individual=False):
     s=deepcopy(MODEL)
@@ -57,11 +80,18 @@ def project(name,entries,individual=False):
                     prev['duration']=min(prev['duration'],start-prev['onset'])
                 note.update(uuid=uuid4().hex[:16],pitch=e['midi'],lyrics=e['lyric'],onset=start,duration=end-start)
                 g['notes'].append(note)
+                if e.get('endFrequency'):
+                    origin=440*2**((e['midi']-69)/12)
+                    delta=1200*log2(e['endFrequency']/origin)
+                    curve=g['parameters']['pitchDelta']
+                    curve['mode']='linear'
+                    curve['points'].extend([start,0,end-1,delta,end,0])
             ref=deepcopy(VOICE)
             ref.update(uuid=uid(),groupID=g['uuid'],blickOffset=round(offset*TICKS*bpm/60))
             s['library'].append(g)
             s['tracks'][i]['groups'].append(ref)
         offset+=ceil(x['duration'])+2
+    if not individual:pack_for_mixdown(s)
     return s,cuts
 
 def prepare():

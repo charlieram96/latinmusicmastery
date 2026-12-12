@@ -2,6 +2,7 @@
 import {useCallback,useEffect,useRef,useState} from 'react'
 import {configureMetronomeClick,METRONOME_CLICK} from '@/lib/audio/metronome-click'
 import {BOOK_SOUND_STOP} from '@/lib/solfeo/book-playback'
+import {imagePiano} from '@/lib/solfeo/assessment-score'
 import {quizClickGrid,type QuizClickSettings} from '@/lib/quiz/audio-metronome'
 
 /** One AudioContext schedules preparation, decoded music and click; no media-event handoff. */
@@ -34,6 +35,7 @@ export function useQuizAudio(src:string,settings:QuizClickSettings,tempo:number,
    const ctx=ctxRef.current??new AudioContext();ctxRef.current=ctx
    await ctx.resume()
    let buffer=bufferRef.current?.src===src?bufferRef.current.buffer:null
+   if(!buffer&&src.endsWith('.svg'))buffer=imagePiano(ctx,src)
    if(!buffer){const response=await fetch(src);if(!response.ok)throw new Error('audio fetch');buffer=await ctx.decodeAudioData(await response.arrayBuffer())}
    if(token!==generation.current)return
    bufferRef.current={src,buffer};setLoading(false)

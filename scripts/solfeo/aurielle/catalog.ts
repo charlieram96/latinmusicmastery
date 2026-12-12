@@ -28,7 +28,7 @@ function add(loc:Location, score:BookAudio, neutral=false){
     const events=notes.map(e=>{
       const note=lessonNote(e.pitch)
       if(Math.abs(note.frequency-e.frequency)>.6)throw Error('Pitch mismatch '+e.pitch+' '+e.frequency)
-      return {midi:note.midi,lyric:neutral?'la':names[note.name[0]],start:e.start,duration:e.duration,gain:e.gain}
+      return {pitch:e.pitch,endFrequency:e.endFrequency,gainAfterAttack:e.gainAfterAttack,midi:note.midi,lyric:neutral?'la':names[note.name[0]],start:e.start,duration:e.duration,gain:e.gain}
     })
     entries.push({...loc,example,key,bpm:score.bpm,duration:score.duration,events})
   }catch(e){pending.push(loc.id+' '+key+' '+String(e))}
@@ -76,6 +76,52 @@ function examples(loc:Location,type:string,kind:string){
   if(type==='measure-shorthand')for(const pattern of kind==='rests'?['0--1----2','0------2']:['01223','012310103','013201323'])tune(loc,[...pattern].map(n=>['E4','F4','G4','A4'][Number(n)]??'-'),4,96)
   if(type==='octave-comparison')tune(loc,kind==='low'?['E3','F3','G3','E3']:['D6','E6','F6','D6'],4,75)
 }
+import {agogicSample,AGOGIC_REFERENCES} from '../../../lib/solfeo/agogic-samples'
+import {articulationSample,ARTICULATION_REFERENCES} from '../../../lib/solfeo/articulation-samples'
+import {ornamentSample,ORNAMENT_REFERENCES} from '../../../lib/solfeo/ornament-samples'
+import {mixedExpressionSample,MIXED_REFERENCES} from '../../../lib/solfeo/mixed-expression-samples'
+import {tremoloPerformance,tremoloVisualPerformance} from '../../../lib/solfeo/tremolo-performance'
+import {completeUnitBar,metricUnitActivities,unitRoutines,unitValue} from '../../../lib/solfeo/metric-unit-routines'
+import meters from '../../../lib/solfeo/meter-comparison-graphics.json'
+
+const tables={
+  agogics:AGOGIC_REFERENCES.map((_,i)=>agogicSample(i).score),
+  articulation:ARTICULATION_REFERENCES.map((_,i)=>articulationSample(i).score),
+  mixed:MIXED_REFERENCES.map((_,i)=>mixedExpressionSample(i).score),
+  ornaments:ORNAMENT_REFERENCES.map((_,i)=>ornamentSample(i).score),
+}
+function extraModels(loc:Location,type:string,kind:string,text=''){
+ const pulse=(beats:number[],bpm=100)=>tune(loc,beats.map(()=>'G4'),beats,bpm)
+ for(const [id,samples] of Object.entries(tables)){
+   if(text.includes('data-expression-table="'+id+'"'))samples.forEach(sample=>add(loc,sample))
+ }
+ if(type==='tremolo-visual')add(loc,demonstrationScore(tremoloVisualPerformance(kind==='unmeasured',kind==='whole'),72))
+ if(type==='tremolo-example')add(loc,demonstrationScore(tremoloPerformance(kind).events,72))
+ if(type==='meter-clarifying-note')for(const tempo of [100,120])pulse([1,1,1,1],tempo)
+ if(type==='time-signature-explanation')pulse([1,1,1,1,2,1,1,4])
+ if(type==='meter-conducting-6')pulse(Array(24).fill(1/3),80)
+ if(type==='meter-examples'){
+  for(const beats of [[1,1,2,1,.5,.5],[1,1,1,2,1,1,1,.5,.5],[1,1,1,1,2,2,2,1,1],[1,1,1,1,1,1,1,.5,.5]])pulse(beats)
+ }
+ if(type==='meter-comparison-interactive')for(const g of meters){
+   const parts=g.compound?3:2
+   add(loc,demonstrationScore(Array.from({length:g.beats*parts},(_,i)=>({pitch:'G4',frequency:lessonNote('G4').frequency,beats:1/parts,index:i,gain:i===0?.23:i%parts===0?.19:.12})),80))
+ }
+}
+function meterPractices(base:Location){
+ metricUnitActivities().forEach((a,j)=>{
+  const loc={...base,activity:'Ejercicio',number:j+1,title:a.title_es}
+  if(j===2)for(const row of [[2,1],[2,.5,.5],[1.5,.5],[1.5,.25,.25],[.75,.25,.75,.25]])tune(loc,row.map(()=>'G4'),row,60)
+  for(const i of [[0,1],[2],[],[3,2],[4,1,5],[6,7]][j]){
+    const r=unitRoutines[i],unit=r.meter[0]===6?1.5:1
+    for(const notes of r.rows){
+     const bar=completeUnitBar(notes,r.meter)
+     tune(loc,bar.map(n=>n.rest?'-':'G4'),bar.map(n=>unitValue(n)/unit),60/unit)
+    }
+  }
+ })
+}
+const first=read('lib/solfeo/module-one-book.json')
 const activities=read(root+'/activities.json')
 
 for (const [mi,m] of outline.sections.entries()){
@@ -92,9 +138,21 @@ for (const [mi,m] of outline.sections.entries()){
       }
     }
     if(mi===0){
+      if(li===1){
+       tune({...base,page:3},['E4','G4','B4','D5','F5'],1,100)
+       tune({...base,page:4},['F4','A4','C5','E5'],1,100)
+      }
       if(li===2)for(const row of CLEF_NOTE_JOURNEYS)tune({...base,page:4,title:row.es},row.notes.map(n=>n[0]),1.5,100)
+      const loc={...base,page:2}
+      if(li===3){
+       const v=first.vectors['b66cddc8198c7b01']
+       for(const section of bookAudioSections(withReadingTempo(v.audio,v.notes),'b66cddc8198c7b01'))add(loc,section)
+      }
+      if(li===4)tune(loc,Array(9).fill('C4'),Array.from({length:9},(_,i)=>4/2**i),60)
+      if(li===5)for(let i=0;i<=5;i++)tune(loc,Array(2**i).fill('C4'),4/2**i,100)
       continue
     }
+    if(id==='local-solfeo-m02-c03')meterPractices(base)
     if(mi===1&&li===4)sing.forEach((item,number)=>add({...base,activity:'Ejercicio',number:number+1},{bpm:90,duration:32*60/90,events:item.pitches.map((pitch,i)=>({pitch,frequency:lessonNote(pitch).frequency,start:i*4*60/90,duration:4*60/90,gain:.17,visualIndex:i}))}))
     const b=read(root+'/book-audit/'+id+'.json')
     for(const [activity,pages] of [['Clase',b.pages],['Ejercicio',b.practice]] as const){
@@ -102,6 +160,7 @@ for (const [mi,m] of outline.sections.entries()){
         const loc={module:mi+1,lesson:li+1,id,activity,page:i+1+Number(activity==='Clase'&&mi!==9),number:activity==='Ejercicio'?i+1:undefined,title:page.title||c.title_es}
         for(const block of page.blocks){
           examples(loc,block.type,block.kind)
+          extraModels(loc,block.type,block.kind,block.text)
           if(block.type==='repeat-route')add(loc,repeatRouteAudio(block.kind as RepeatRoute))
           const v=b.vectors[block.vector]
           if(!v?.audio){
@@ -109,6 +168,7 @@ for (const [mi,m] of outline.sections.entries()){
               v.notes.map((n:{beats?:number;dur:number})=>n.beats??4/n.dur),readingTempo(v.notes))
             continue
           }
+          if(page.blocks.some((item:{type:string;kind:string})=>item.type==='interval-routine'&&item.kind==='listening'))add(loc,v.audio)
           const audio=withReadingTempo(v.audio,v.notes)
           const sections=bookAudioSections(audio,block.vector)
           for(const [j,section] of sections.entries()){
@@ -120,7 +180,7 @@ for (const [mi,m] of outline.sections.entries()){
     }
   }
 }
-for(const row of read(out+'/prompts.json')){
+for(const row of [...read(out+'/prompts.json'),...read(out+'/illustrations.json')]){
   const {notes,duration,...loc}=row
   add(loc,{duration,bpm:loc.bpm,events:notes.map(([start,duration,pitch,gain]:[number,number,string,number],visualIndex:number)=>
     ({start,duration,pitch,gain,visualIndex,frequency:lessonNote(pitch).frequency}))},true)

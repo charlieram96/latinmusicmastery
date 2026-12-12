@@ -19020,6 +19020,2748 @@
       "bucket": "play-sense-audio",
       "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/ffad7b6b2e79c985.mp3",
       "bytes": 401324
+    },
+    "public/local-course-assets/solfeo/aurielle/00fbc1e86fd3e84c.mp3": {
+      "sha": "193c0fe5a93b69715d6ed2226bb26624b98d539589b76001b5c60f3ddb7a86d0",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/00fbc1e86fd3e84c.mp3",
+      "bytes": 97004
+    },
+    "public/local-course-assets/solfeo/aurielle/014c5d1207f40aba.mp3": {
+      "sha": "a7d49308b9868c4fb7393e3155efb88e892a82886be538fe0dcb99bf361ef39a",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/014c5d1207f40aba.mp3",
+      "bytes": 61004
+    },
+    "public/local-course-assets/solfeo/aurielle/0253b158d9e2c162.mp3": {
+      "sha": "221eaddbee9da69887978591325560d9bb0da13a3d4e26bd46009d5ff3a411ee",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/0253b158d9e2c162.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/02cb90530e0bd875.mp3": {
+      "sha": "63c061f63d768dade49fb9ae0b11383b8c4dfcfbb6b7e65832ba763be59da9c4",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/02cb90530e0bd875.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/03bde0d43cf134d2.mp3": {
+      "sha": "2fdf804dc1e5c6704806c245e9343449b8eac30fd2c097fcfbbd821ad54d126e",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/03bde0d43cf134d2.mp3",
+      "bytes": 705164
+    },
+    "public/local-course-assets/solfeo/aurielle/047061babeb2016c.mp3": {
+      "sha": "d3037d29daaf4ca3ecd04b273c997566e12f76f85fc6c56a9bf458dc2a0eb091",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/047061babeb2016c.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/048083409121b00c.mp3": {
+      "sha": "b075a75338bc76e8cf107452969552bbaf7202fc525e1cb676896dbd363a5446",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/048083409121b00c.mp3",
+      "bytes": 241004
+    },
+    "public/local-course-assets/solfeo/aurielle/04f6d3e16c8a21c5.mp3": {
+      "sha": "35d8b4012470ab73692588dd357b469918a1f0d2d1e1188a20632d4e778068d1",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/04f6d3e16c8a21c5.mp3",
+      "bytes": 705164
+    },
+    "public/local-course-assets/solfeo/aurielle/0695c36c03e5d6b8.mp3": {
+      "sha": "3a311273330ebaa6d66618f1543f086749c6b1637448d4ebd84d6c633f7b1b68",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/0695c36c03e5d6b8.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/06aa2cdb2aea0609.mp3": {
+      "sha": "f93b3d4b7395b6d9b2d0a594f185678195fdd77d1d537ab0794168ab180b4504",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/06aa2cdb2aea0609.mp3",
+      "bytes": 401324
+    },
+    "public/local-course-assets/solfeo/aurielle/07710e1f594c260b.mp3": {
+      "sha": "3e342c2f05a4fb60ed649760765682d58c5781b8f276166bb3e3deceeb5d8044",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/07710e1f594c260b.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/07d33bd23a0e49da.mp3": {
+      "sha": "d9c3c1c902bfdfa3294fe8fd02c99e699faac1c72724d15f0c3cd88d49972cdd",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/07d33bd23a0e49da.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/07e2633eb7d1af0e.mp3": {
+      "sha": "221f6ae035334a52c9d89046088c50b99b2c324275848198b2b0eae523cf9949",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/07e2633eb7d1af0e.mp3",
+      "bytes": 705164
+    },
+    "public/local-course-assets/solfeo/aurielle/07e5359f0c9a7377.mp3": {
+      "sha": "2ff41e62bc61076b4658b83320505d59e1ecacb1e52c227190c4bea87a06f161",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/07e5359f0c9a7377.mp3",
+      "bytes": 61004
+    },
+    "public/local-course-assets/solfeo/aurielle/080923bcfcd263fe.mp3": {
+      "sha": "c40c8cfe13af2e20e2504e5abea8629fb70b88a10dcc2de7270804d49e187484",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/080923bcfcd263fe.mp3",
+      "bytes": 577004
+    },
+    "public/local-course-assets/solfeo/aurielle/081856544399db64.mp3": {
+      "sha": "edd46d0eecc8f5e3ebccaca918ea64a0b173cae72f6701970588d0f2164c7a1f",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/081856544399db64.mp3",
+      "bytes": 61004
+    },
+    "public/local-course-assets/solfeo/aurielle/0925e250c8bae61c.mp3": {
+      "sha": "13f2c12bdac39f1433cdbaabca2bff987448cf19176dd5530c301eca8e0e4e3a",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/0925e250c8bae61c.mp3",
+      "bytes": 241004
+    },
+    "public/local-course-assets/solfeo/aurielle/097d3232d5930574.mp3": {
+      "sha": "2e5bd375cf9bd9a5e587045b913e4f785552e7a5638b634f3385ed2253b45869",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/097d3232d5930574.mp3",
+      "bytes": 61004
+    },
+    "public/local-course-assets/solfeo/aurielle/09edd428081cb684.mp3": {
+      "sha": "7909d8cd382134a86f326d197db187772a8da83a0ee539640902ba6480127331",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/09edd428081cb684.mp3",
+      "bytes": 241004
+    },
+    "public/local-course-assets/solfeo/aurielle/09ef865a8af3c8b6.mp3": {
+      "sha": "c54b6370e43b5bb39455dab63c7d63eb34d1af5f195c90a56ef5c45b6c695e80",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/09ef865a8af3c8b6.mp3",
+      "bytes": 97004
+    },
+    "public/local-course-assets/solfeo/aurielle/0ab520ffd03bbfb9.mp3": {
+      "sha": "499111d8e15ebbe03f0c4ca8c5727bef1d9d8a0607b4660d7da9e6c9a405e151",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/0ab520ffd03bbfb9.mp3",
+      "bytes": 61004
+    },
+    "public/local-course-assets/solfeo/aurielle/0b266d4c17b3a2b2.mp3": {
+      "sha": "3b8891895fcc1d5aa504426f838ca48768d74bb79a51fd3ee4cf677e350ede77",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/0b266d4c17b3a2b2.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/0c42eefb34c3cd69.mp3": {
+      "sha": "93614e6438be2c24bcbc3e50766e51ce2d46db2b805c734f37a8c9458702e56f",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/0c42eefb34c3cd69.mp3",
+      "bytes": 61004
+    },
+    "public/local-course-assets/solfeo/aurielle/0ca39efd36059545.mp3": {
+      "sha": "98c085c3106cc50856b98b38fb1fc3d3a7667af562117c0608e63b5e27b6d2f8",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/0ca39efd36059545.mp3",
+      "bytes": 1025324
+    },
+    "public/local-course-assets/solfeo/aurielle/0d418fb794e06ceb.mp3": {
+      "sha": "a9dbe352bff171fa6d85bef15a92a756684e7548ca80c58f0fde08492ffc7650",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/0d418fb794e06ceb.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/0d623db593333457.mp3": {
+      "sha": "c6b770549aafa299863d8d88319d93b8793d491a4fc5150ec80a78ece80920d0",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/0d623db593333457.mp3",
+      "bytes": 129164
+    },
+    "public/local-course-assets/solfeo/aurielle/0d733da46315e9f0.mp3": {
+      "sha": "d475a0eaa850fd88846a04ce602657ac1a145d7f50d3792b880ca34408da1ed3",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/0d733da46315e9f0.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/0dd3fb3e594fb48a.mp3": {
+      "sha": "033b196ad3cdec3fb16c45d0c15e7a1fd689746e8f53f8c69dcbefb28fb2bcc3",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/0dd3fb3e594fb48a.mp3",
+      "bytes": 705164
+    },
+    "public/local-course-assets/solfeo/aurielle/0dec66929ec9d788.mp3": {
+      "sha": "6030e1205dc3934f675b76840374e6aad405a79138a508ec66d607b6c2d8c65b",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/0dec66929ec9d788.mp3",
+      "bytes": 97004
+    },
+    "public/local-course-assets/solfeo/aurielle/0e3054969f977f06.mp3": {
+      "sha": "82ff80d6d384be94c7d2cd4c6b3faffe3dfafda283dff36f84e03a5318d597fb",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/0e3054969f977f06.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/0f098c7152a9e8d9.mp3": {
+      "sha": "8f7c9bdc209acfae23ab39920f29b2ebd0a1213c27646fcad156f51148f9ec11",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/0f098c7152a9e8d9.mp3",
+      "bytes": 401324
+    },
+    "public/local-course-assets/solfeo/aurielle/0f5c7d52fe72c84c.mp3": {
+      "sha": "31aaf75ce0ca1cd77dc1062e3b9744fa18c04a22e852a9b112cc11b872abda8b",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/0f5c7d52fe72c84c.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/0fbde0eb3b2713eb.mp3": {
+      "sha": "0b57912ad552ae28df6cbaa82c109425598b283d1a9706cf705fc68d88810184",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/0fbde0eb3b2713eb.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/10a99d09780de3b1.mp3": {
+      "sha": "149a911688fc00f5c0d6a76ba11ae272c819e03bd93467ccf29e7f350c527baa",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/10a99d09780de3b1.mp3",
+      "bytes": 577004
+    },
+    "public/local-course-assets/solfeo/aurielle/12588a0a6ca2cb5c.mp3": {
+      "sha": "695f107a9459a25a141786d5b7f7f724df87223be1ee3e67a884b50cc35f13f7",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/12588a0a6ca2cb5c.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/130253ed9a8ce45d.mp3": {
+      "sha": "60e7d3eb676dd52851b9437c01dc1de9d4ca3847f9daca92a90947b640f0f388",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/130253ed9a8ce45d.mp3",
+      "bytes": 65324
+    },
+    "public/local-course-assets/solfeo/aurielle/130a65f27eb6318c.mp3": {
+      "sha": "e8b436220dc8a2745cf87baaed5408265d18fc3a8b06786f35a11af8329d75ac",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/130a65f27eb6318c.mp3",
+      "bytes": 61004
+    },
+    "public/local-course-assets/solfeo/aurielle/13bfd5e3ae07f94b.mp3": {
+      "sha": "ccdccde4342e3ff999cb33b164f414023947fdaf8f667dc0f8fd67d79bd0c7c2",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/13bfd5e3ae07f94b.mp3",
+      "bytes": 401324
+    },
+    "public/local-course-assets/solfeo/aurielle/15b029d9859b77e9.mp3": {
+      "sha": "bc014c2f5b61f71caf131df64b71823eb4da6efc91d5aaf19c8b9b8843e554dd",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/15b029d9859b77e9.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/15de5d8306855d73.mp3": {
+      "sha": "279cb29fc271dd5bbc07bb26a792d169e08c3d6b8f4eff33c3b9c507464b39a6",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/15de5d8306855d73.mp3",
+      "bytes": 129164
+    },
+    "public/local-course-assets/solfeo/aurielle/162a464b264857c9.mp3": {
+      "sha": "58c962e96b1d7ed5466fd122881f2e208260aa976b5f47c8bab51af27b741d62",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/162a464b264857c9.mp3",
+      "bytes": 97004
+    },
+    "public/local-course-assets/solfeo/aurielle/164cf1b5879ab3d1.mp3": {
+      "sha": "e8175946fc8d844577be622bbc673c06d0de0ea1ea2d0543567f3675b77b4ddf",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/164cf1b5879ab3d1.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/16cb8cdce4821bea.mp3": {
+      "sha": "184a2962da26bbebf1e627dafa734d8eb7d3151372c1e032aedaca37483e9918",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/16cb8cdce4821bea.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/177fb8de84441572.mp3": {
+      "sha": "95bc2f395b296fd59538f6d39002f1f54ce50eb688008fb0cad710e6ac74320d",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/177fb8de84441572.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/180abe4d3802c42b.mp3": {
+      "sha": "0543099c4216d07d8659bcf011546cd85beeaa40bbcfcee162cdbbbd85e43e9e",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/180abe4d3802c42b.mp3",
+      "bytes": 49004
+    },
+    "public/local-course-assets/solfeo/aurielle/18b9aa3008bad8e0.mp3": {
+      "sha": "7783f6771d0860265507f43bf734ae8443ca302d33067b72f4863ba258708bbb",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/18b9aa3008bad8e0.mp3",
+      "bytes": 61004
+    },
+    "public/local-course-assets/solfeo/aurielle/18c750f5e1dc4ac7.mp3": {
+      "sha": "85a8a91829329230022e984d5fe87d50671973af89cd23376d5c4adc62ee49b2",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/18c750f5e1dc4ac7.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/18ce211d025fd0a9.mp3": {
+      "sha": "b30263b3ae8eaf0b9422d50a03d403eb2b333d5c25ed7b5f8c14bbeec40ab8c8",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/18ce211d025fd0a9.mp3",
+      "bytes": 49004
+    },
+    "public/local-course-assets/solfeo/aurielle/18ee872e8fc6f9f6.mp3": {
+      "sha": "0d8741a70f10eafd0b3c255c51d0b163f702468ab7ea9f222acb18ba344ac751",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/18ee872e8fc6f9f6.mp3",
+      "bytes": 705164
+    },
+    "public/local-course-assets/solfeo/aurielle/1a0c6d3e21cd6dba.mp3": {
+      "sha": "4f687a5d3e4af66f149fdbb97f25e668ca4af59513a45e930f509e2b02d6331f",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/1a0c6d3e21cd6dba.mp3",
+      "bytes": 513164
+    },
+    "public/local-course-assets/solfeo/aurielle/1a0da417fb09d4e5.mp3": {
+      "sha": "26b3c5d2dcb47b7388dc78da9936976d2071f3628f80eda9cb5d81e88e85c5f8",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/1a0da417fb09d4e5.mp3",
+      "bytes": 129164
+    },
+    "public/local-course-assets/solfeo/aurielle/1d4c0417ccbabae9.mp3": {
+      "sha": "8901fe3dd080908200c200dbbb7465be6d1f292aa1eb2312152aba5df91dbbf4",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/1d4c0417ccbabae9.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/1f17e7dba8cbced3.mp3": {
+      "sha": "bc9390e2888a275b235fee1f196595aa9250be60c6487453adc1a2ee937beb67",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/1f17e7dba8cbced3.mp3",
+      "bytes": 769004
+    },
+    "public/local-course-assets/solfeo/aurielle/2139a1328f416202.mp3": {
+      "sha": "5306762d26b1a9b5e27a6cd9f1d9c3de279abf83581907b7f4845dfdf67eee4b",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/2139a1328f416202.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/217c46e8c0124e86.mp3": {
+      "sha": "ab1cf8f7ca0a351ff45fc559deb3a4ffa95822b2615b70dfd8361aaabdd72077",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/217c46e8c0124e86.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/221b0c2461fce1c2.mp3": {
+      "sha": "fb74874089dc1bad3bad1b66b187859d0f01cacf3a80188064e024c5032a3f18",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/221b0c2461fce1c2.mp3",
+      "bytes": 49004
+    },
+    "public/local-course-assets/solfeo/aurielle/2366a6b4b86f2fbe.mp3": {
+      "sha": "339a6a22852826147714559859355259f0a53afe0962b26d17fdd1ee7657f897",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/2366a6b4b86f2fbe.mp3",
+      "bytes": 401324
+    },
+    "public/local-course-assets/solfeo/aurielle/237d1808b4c91e98.mp3": {
+      "sha": "cfe53986597bb62ee3e8069c5407ca034e7e8d5f815bb82842c9efb9fa11cd98",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/237d1808b4c91e98.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/24534f6c4b9da974.mp3": {
+      "sha": "c165f9891aac6faa1d19606c36176f6f8334f1b758e54780715487f224cd6e5b",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/24534f6c4b9da974.mp3",
+      "bytes": 385004
+    },
+    "public/local-course-assets/solfeo/aurielle/24554b0cbd0e67f4.mp3": {
+      "sha": "aafe95e2707be4faab04a57c29fd9009125c8ed7ba8f71d13875547ec30f7b1d",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/24554b0cbd0e67f4.mp3",
+      "bytes": 129164
+    },
+    "public/local-course-assets/solfeo/aurielle/24e815acbd7be5d6.mp3": {
+      "sha": "37a89df872f22532ea367bc2da3319f14a25fc4aeaba3ea5fc98c1eec1cc284b",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/24e815acbd7be5d6.mp3",
+      "bytes": 385004
+    },
+    "public/local-course-assets/solfeo/aurielle/2516b93e7ed4ebb0.mp3": {
+      "sha": "ed82e40de6c32b8e5882fecf1d8dbf20d36f8e19f8090155d498ab4094eb025e",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/2516b93e7ed4ebb0.mp3",
+      "bytes": 241004
+    },
+    "public/local-course-assets/solfeo/aurielle/255db68cafd66440.mp3": {
+      "sha": "39e759248dbd18aecf60638e6ca8d286f447409a16a36a154e9161f1a14f03dd",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/255db68cafd66440.mp3",
+      "bytes": 49004
+    },
+    "public/local-course-assets/solfeo/aurielle/26b29eeb456ef649.mp3": {
+      "sha": "c6d7659cd09198f5144aec9f94449e13b9097e2d77aa5e80e6893c6be059397d",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/26b29eeb456ef649.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/277c13d59a689871.mp3": {
+      "sha": "a74c3b11c65e44c6aba55326e31b9104a11d0f96bf1e31f8b8d9a1fa80ef065b",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/277c13d59a689871.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/27decc293a2d0785.mp3": {
+      "sha": "8d52ed101978ea4b35136d16aafd6f33a0387c93ad7a0cbe85dfe6b59088bae6",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/27decc293a2d0785.mp3",
+      "bytes": 97004
+    },
+    "public/local-course-assets/solfeo/aurielle/28bb20df03958d7b.mp3": {
+      "sha": "d703b5e4f7e3ee5242fa446b6def25207118f87bc5344ec9101c37d89b0098e8",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/28bb20df03958d7b.mp3",
+      "bytes": 97004
+    },
+    "public/local-course-assets/solfeo/aurielle/29b51430f535ba7c.mp3": {
+      "sha": "5ca5e8b67b2f048e2427cff64fc57817f03731378c5c2c7921d64e5d786e6fd7",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/29b51430f535ba7c.mp3",
+      "bytes": 61004
+    },
+    "public/local-course-assets/solfeo/aurielle/2db8ed65399eaaad.mp3": {
+      "sha": "0c4c60d45770fd86899210845d72c4373854d3563a4cf21d0f16bbb435ac4c5a",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/2db8ed65399eaaad.mp3",
+      "bytes": 61004
+    },
+    "public/local-course-assets/solfeo/aurielle/2dd6083fd61bd607.mp3": {
+      "sha": "122cf8cf8bef3e4cc60350abcb1eb19fac687d2e89f4bc0ec920e5bdaed78705",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/2dd6083fd61bd607.mp3",
+      "bytes": 49004
+    },
+    "public/local-course-assets/solfeo/aurielle/2e22b4db36bb8e15.mp3": {
+      "sha": "103d1adada43fa9f7b4801af5f4a27b829f223fcc9d2d497cbb29d140c54cba2",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/2e22b4db36bb8e15.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/2e850f33b1a7c0af.mp3": {
+      "sha": "5f8b8d95837edb35cd6daa4d0ce5ebe0755669d1ac928123a36e783a1d927d8f",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/2e850f33b1a7c0af.mp3",
+      "bytes": 705164
+    },
+    "public/local-course-assets/solfeo/aurielle/2ece210dfecb7527.mp3": {
+      "sha": "fc31b7f738cdbf70cb7c41291b9b4d314686a1a0bcf9e3b00b9861501a2ab48f",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/2ece210dfecb7527.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/2f33ec1590f664d3.mp3": {
+      "sha": "da71577cf206ed113f1e675b620cfecab83a6c74988153dcb1e4999b2d8e104d",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/2f33ec1590f664d3.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/3016cd9043e0796a.mp3": {
+      "sha": "c438fa5f14bcf77f2dba4a9292434629d7513f5357292da06c439c17f1e1c361",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/3016cd9043e0796a.mp3",
+      "bytes": 705164
+    },
+    "public/local-course-assets/solfeo/aurielle/3050763e1b00b834.mp3": {
+      "sha": "856f2371170425ddb1abacbad6add888a2bdaaa89fb2fa6788b8b84f5c49158d",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/3050763e1b00b834.mp3",
+      "bytes": 129164
+    },
+    "public/local-course-assets/solfeo/aurielle/30f4aed9f9f43aaf.mp3": {
+      "sha": "243456cf767464904f7592c4ec8644c5283e450696875169dd8ba50955d0cbe0",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/30f4aed9f9f43aaf.mp3",
+      "bytes": 129164
+    },
+    "public/local-course-assets/solfeo/aurielle/312684fe0d3c47d0.mp3": {
+      "sha": "8718aa1de9498dc428c463c6bb8859cc08a76f4d471bc91bdca56ef4e8b87732",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/312684fe0d3c47d0.mp3",
+      "bytes": 241004
+    },
+    "public/local-course-assets/solfeo/aurielle/3183777c287f3a16.mp3": {
+      "sha": "93d4cee2f8a831edc9bdf2c09ab5df8dee3cd3e5d40d980c38c4f69eb5a08c3c",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/3183777c287f3a16.mp3",
+      "bytes": 129164
+    },
+    "public/local-course-assets/solfeo/aurielle/32312c2f6fffc499.mp3": {
+      "sha": "847f8c5f023074e56d1dc43ce4c0086192e8ce3453e80f20aeb54966872c4fc5",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/32312c2f6fffc499.mp3",
+      "bytes": 1025324
+    },
+    "public/local-course-assets/solfeo/aurielle/32c1d2671cb54c9d.mp3": {
+      "sha": "3d722934d39d70c226735402a02e0ab40e85d3a4fedda0fa79330e6863d6c10b",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/32c1d2671cb54c9d.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/32e714857e74a0a5.mp3": {
+      "sha": "6c887ce5b3b49f9d19360fd49e6dd189f2a500c8f1fb157faf7380c42d7110db",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/32e714857e74a0a5.mp3",
+      "bytes": 65324
+    },
+    "public/local-course-assets/solfeo/aurielle/33403e04a2797b80.mp3": {
+      "sha": "81558fb2014df3676baa7f64078956a13cb97ec437530fb1472baf991c70feff",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/33403e04a2797b80.mp3",
+      "bytes": 401324
+    },
+    "public/local-course-assets/solfeo/aurielle/33e7ace31e404f67.mp3": {
+      "sha": "d9380a8a788bef287258ec2e24870b60dc3a9f3b6c083007a8de0e0412964e7b",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/33e7ace31e404f67.mp3",
+      "bytes": 129164
+    },
+    "public/local-course-assets/solfeo/aurielle/3477d42f8b5a5129.mp3": {
+      "sha": "74bfc6fcad664ea3aa1037327cbc034d5d0586a4026b900f40a3cb2fcf79e51d",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/3477d42f8b5a5129.mp3",
+      "bytes": 401324
+    },
+    "public/local-course-assets/solfeo/aurielle/347c74a34cdc84e1.mp3": {
+      "sha": "a74f505edd69da2c2ab5bd07102ff9c59ca5c4f1c48dbead8013fed1fe54c6c7",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/347c74a34cdc84e1.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/3499e3ddbcdcf697.mp3": {
+      "sha": "b7797ea4f51dcc5c5dfe1c3537829cb68bbb715080a8c009f977f8245c233984",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/3499e3ddbcdcf697.mp3",
+      "bytes": 401324
+    },
+    "public/local-course-assets/solfeo/aurielle/34e6df3411dbba08.mp3": {
+      "sha": "76053ae1b99c03f78f978705721435e9708c9618ebaf8f3dcaa92da950e5cd60",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/34e6df3411dbba08.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/3594c1234845820f.mp3": {
+      "sha": "15b15e5e5f28b6a576aae54e92675d9a5fb6f6aede7e89b3654ee6b2599f38b0",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/3594c1234845820f.mp3",
+      "bytes": 97004
+    },
+    "public/local-course-assets/solfeo/aurielle/36afb74712ef1f17.mp3": {
+      "sha": "52f37424597e2a7ea584786151329fdfe4eb08cff88e9d684ca1701bd182ae37",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/36afb74712ef1f17.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/3769bf1116e84a37.mp3": {
+      "sha": "e49dc2fd9c5248f6c8eef41f851c981d32dc90a096ea4b2fe9d422ab02dceed2",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/3769bf1116e84a37.mp3",
+      "bytes": 1025324
+    },
+    "public/local-course-assets/solfeo/aurielle/377db665ea4e0d91.mp3": {
+      "sha": "43e4d1738ff368db751569711559ea83e910acc57a7a05b48c1aa7a563a3a56a",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/377db665ea4e0d91.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/37f142a0dada0b54.mp3": {
+      "sha": "8986f92f376a0ef0fac7d148d1411b11915db35ffcfeac1ce45838eef631711b",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/37f142a0dada0b54.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/38225d401c017e10.mp3": {
+      "sha": "7c026f45b8b5c6c45f43f9943c51270e2a72756d70c4117e677ea33a75b0b5c2",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/38225d401c017e10.mp3",
+      "bytes": 129164
+    },
+    "public/local-course-assets/solfeo/aurielle/387e1166926284d4.mp3": {
+      "sha": "bc954326a101f24c84b40c2430590471be70db3b77ff34ef9f76df86f44a9b20",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/387e1166926284d4.mp3",
+      "bytes": 705164
+    },
+    "public/local-course-assets/solfeo/aurielle/38ec2cb16cb73bcf.mp3": {
+      "sha": "87c1e126b46390a4504a1deef0405d0ba6de5057e16029fbfad84c6a1401d69f",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/38ec2cb16cb73bcf.mp3",
+      "bytes": 705164
+    },
+    "public/local-course-assets/solfeo/aurielle/39ae15d14d416203.mp3": {
+      "sha": "12e4f1e0570078a14c93e26552d7423683c32ddfc267347e76ff6b48a4a52ec8",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/39ae15d14d416203.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/39ee00376138a481.mp3": {
+      "sha": "928d2956e511b0e66bd7c9d3cd0e426d5250e3b3b3da95f5c532b577fd87e988",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/39ee00376138a481.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/3a8408e5d74e235f.mp3": {
+      "sha": "a29d08d0764efc11ca186619eeec162540d03d4999799534a751a0c685f6a8e1",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/3a8408e5d74e235f.mp3",
+      "bytes": 97004
+    },
+    "public/local-course-assets/solfeo/aurielle/3b220a40a1f71f2c.mp3": {
+      "sha": "f8aeb0c1555b16616d1512d677be33d237a8d2d735455673f53fad72e2e568c4",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/3b220a40a1f71f2c.mp3",
+      "bytes": 401324
+    },
+    "public/local-course-assets/solfeo/aurielle/3b2ab617d54aad2f.mp3": {
+      "sha": "896c44aed6abe32cdbcbf9374e367e5f697021c0f73a8dba8de685bdce10ba76",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/3b2ab617d54aad2f.mp3",
+      "bytes": 385004
+    },
+    "public/local-course-assets/solfeo/aurielle/3c0ed16bab302a6b.mp3": {
+      "sha": "76fa23a89fb544ace22be401f704d41fa3f69bf38b5b91d28288f2f0a5ff6473",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/3c0ed16bab302a6b.mp3",
+      "bytes": 513164
+    },
+    "public/local-course-assets/solfeo/aurielle/3c7ece3f16f43e29.mp3": {
+      "sha": "934e7bd1f17fe3ab60b338991f71d68dbcc3a0c1e001b482a70815f45918b457",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/3c7ece3f16f43e29.mp3",
+      "bytes": 1025324
+    },
+    "public/local-course-assets/solfeo/aurielle/3cd51778e3bb91cc.mp3": {
+      "sha": "0f696c1e6f22fae56016109dc81499084c4a8069c7dd5dd30ad32e037c9b6e43",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/3cd51778e3bb91cc.mp3",
+      "bytes": 241004
+    },
+    "public/local-course-assets/solfeo/aurielle/3cfa0735cf07c97b.mp3": {
+      "sha": "e5f6b2af89b47f58e4191a243258d583cf42e42a7e5abb172127a2ee97f28488",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/3cfa0735cf07c97b.mp3",
+      "bytes": 401324
+    },
+    "public/local-course-assets/solfeo/aurielle/3d04d1ab386375a5.mp3": {
+      "sha": "8853336d51d39256d8652577f4b386b305366b2e68be2b1ddb40daf601146662",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/3d04d1ab386375a5.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/3dc93b7b48f28887.mp3": {
+      "sha": "dbcc7eb97b830759da7ab0f0487896483d4b71afa5c5e19353f974cbfa85bbf5",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/3dc93b7b48f28887.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/3e065e63b22db5eb.mp3": {
+      "sha": "263144d8e7529908700441c7f5982d091e750f35619c0e8550193540031b667a",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/3e065e63b22db5eb.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/3e8d35ac84947fa4.mp3": {
+      "sha": "f74683bd26b325f543752a35e376322cb0c9ffb510ba695122d8d08ff19309b9",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/3e8d35ac84947fa4.mp3",
+      "bytes": 97004
+    },
+    "public/local-course-assets/solfeo/aurielle/3f2f9434187be378.mp3": {
+      "sha": "c2a8bbdffeba8e51780f4dbeec1580cfac6c69cf0a559d97ad8655699e747d06",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/3f2f9434187be378.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/3f99bd96c22f5ade.mp3": {
+      "sha": "31776b6776828b1cf7a81b7c14106355604824c48aaa3b8d0bfc111747fbdd50",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/3f99bd96c22f5ade.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/3fb506ab2f121e59.mp3": {
+      "sha": "bc528559f11387b32b631318649beaf3859907a6222bcea6c7644cf7402c3caa",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/3fb506ab2f121e59.mp3",
+      "bytes": 257324
+    },
+    "public/local-course-assets/solfeo/aurielle/4028cd3f8f16b971.mp3": {
+      "sha": "759fec0f2969fba9b4800d9e9c29fae51c56dd99c6848bc4ec3d7e81ed15cafc",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/4028cd3f8f16b971.mp3",
+      "bytes": 49004
+    },
+    "public/local-course-assets/solfeo/aurielle/408f5d71939fb8b5.mp3": {
+      "sha": "9465134d89c085ed7d41c6dbcc79eb06eebff1f2267aa4cf90e369d183cb7b16",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/408f5d71939fb8b5.mp3",
+      "bytes": 1025324
+    },
+    "public/local-course-assets/solfeo/aurielle/41a01060c20d7720.mp3": {
+      "sha": "645e4741eec84ff430abe9eaeb679d4adba5ed8ff36397ce5728ae9799549983",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/41a01060c20d7720.mp3",
+      "bytes": 257324
+    },
+    "public/local-course-assets/solfeo/aurielle/41af4e5eccb3e33c.mp3": {
+      "sha": "2a27bfaf0131397c95c3589984ece9294101d4703e4fbc337f3c0ce4eb3d50ed",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/41af4e5eccb3e33c.mp3",
+      "bytes": 61004
+    },
+    "public/local-course-assets/solfeo/aurielle/41bca47bd691cb69.mp3": {
+      "sha": "fdb94398a832ca8a49c101b6984ac0e3c05f9e462d134b45423e8f65c6ce25f2",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/41bca47bd691cb69.mp3",
+      "bytes": 401324
+    },
+    "public/local-course-assets/solfeo/aurielle/421616e4ce168154.mp3": {
+      "sha": "5e1ccae94af1e3303e2a8da6896e47e0a18eaf98cf92122a793117d429e8867c",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/421616e4ce168154.mp3",
+      "bytes": 577004
+    },
+    "public/local-course-assets/solfeo/aurielle/423ec4e8ee116d92.mp3": {
+      "sha": "f95ceb630d5071d7401ae911bfce535d8bfbe92ff71411ea831d97bb8ed95a70",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/423ec4e8ee116d92.mp3",
+      "bytes": 61004
+    },
+    "public/local-course-assets/solfeo/aurielle/44d2733c46e10e58.mp3": {
+      "sha": "1cf684c2e9042d5d6951585ff42166e0d5ff7047c0a2dde4ab4ff3fe91578289",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/44d2733c46e10e58.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/4500a7eac5d5dac8.mp3": {
+      "sha": "e118bfc3f82220de77f7ebab237360e5a0cd43a6ab61376c1a9e557fa4bc0112",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/4500a7eac5d5dac8.mp3",
+      "bytes": 513164
+    },
+    "public/local-course-assets/solfeo/aurielle/455bd99ffa18ec85.mp3": {
+      "sha": "0c367aad366e8375609f04056b0162da1ee775009f6ce33079f5b4d219882f2a",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/455bd99ffa18ec85.mp3",
+      "bytes": 1665164
+    },
+    "public/local-course-assets/solfeo/aurielle/459f7c8de7339c3b.mp3": {
+      "sha": "ecee08e2039bded23b784e29fb945161a1541f625698aa14027e2adbaa0b0457",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/459f7c8de7339c3b.mp3",
+      "bytes": 705164
+    },
+    "public/local-course-assets/solfeo/aurielle/45e1426264cfcd14.mp3": {
+      "sha": "78978404827c099340cf6d53a21033b792f74cbef2a885bb5c802f36c45b6202",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/45e1426264cfcd14.mp3",
+      "bytes": 65324
+    },
+    "public/local-course-assets/solfeo/aurielle/460ff0bb785c89eb.mp3": {
+      "sha": "846ae4e9bfcf649494bd9476e3c3ca5320182d9439017e0af4e15f0c207fa08f",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/460ff0bb785c89eb.mp3",
+      "bytes": 97004
+    },
+    "public/local-course-assets/solfeo/aurielle/46ba4a1c3813969e.mp3": {
+      "sha": "e419025b1b803166ce5e08e15ad43d387e7f929ac617171362df470c8d7a3dc2",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/46ba4a1c3813969e.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/46c092fb8115f595.mp3": {
+      "sha": "6f18ad61c09688c338bffbf1becf4f9c20618d90d57aecf9b0056d42a6952bcb",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/46c092fb8115f595.mp3",
+      "bytes": 705164
+    },
+    "public/local-course-assets/solfeo/aurielle/4743508552b95f61.mp3": {
+      "sha": "4d3b1248ba056b3b82b438500ff5ebe79373af3716516570efa02f2400769103",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/4743508552b95f61.mp3",
+      "bytes": 97004
+    },
+    "public/local-course-assets/solfeo/aurielle/47638e691d6ee681.mp3": {
+      "sha": "92d4afc781250059d353ee6b9a25b8717c2bf009b5edf0a191e3e228c7ac22b3",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/47638e691d6ee681.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/47ae13a602740e46.mp3": {
+      "sha": "72d1a23e90c95c9b7e7f800de34f41e24da7724a035d7fdfa3026cf849d973b6",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/47ae13a602740e46.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/47b0de25e218e765.mp3": {
+      "sha": "6832ffa55880646eb953a3e0937614945a7993a93e5e1f8974855a5df7878a1e",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/47b0de25e218e765.mp3",
+      "bytes": 97004
+    },
+    "public/local-course-assets/solfeo/aurielle/488c88566a47fa9e.mp3": {
+      "sha": "74e2601e2703eaa5f1e0d6f1ef94d3b1bee26783208e8298cd272ff3ae0ffa3f",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/488c88566a47fa9e.mp3",
+      "bytes": 49004
+    },
+    "public/local-course-assets/solfeo/aurielle/48beb37b3066f797.mp3": {
+      "sha": "e2823b51fa64b155f4b90173c192ac0be6b73977a10540a69817cb2a4213ad56",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/48beb37b3066f797.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/48d2b8d7173257c9.mp3": {
+      "sha": "2417409a5ce41f3593596b684f7a4f3ea21d698e0c447c18e3367bdf742e8d09",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/48d2b8d7173257c9.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/49b7d3aa3d75da10.mp3": {
+      "sha": "bb8df0f74168e9b5fadd5569687401aea1a40e4cd5b4eb929ca9e425228bdcc6",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/49b7d3aa3d75da10.mp3",
+      "bytes": 577004
+    },
+    "public/local-course-assets/solfeo/aurielle/49bd86d65f1e5c6e.mp3": {
+      "sha": "df2800a714cca932ff73cc47246cff06416f9c30c823eee4d8ba01cd1e86cff2",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/49bd86d65f1e5c6e.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/4a2ccf0179315aad.mp3": {
+      "sha": "515375642a01e328cf27171062aa4ee44d53306f18d44ba0ecaefd75ed714a7b",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/4a2ccf0179315aad.mp3",
+      "bytes": 1025324
+    },
+    "public/local-course-assets/solfeo/aurielle/4a3f1d4c033d4e78.mp3": {
+      "sha": "a3025e64021216aefcadcd71196b811227a6cbe53c65a77f10b293a051d09719",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/4a3f1d4c033d4e78.mp3",
+      "bytes": 321164
+    },
+    "public/local-course-assets/solfeo/aurielle/4a64aeedcf809e2b.mp3": {
+      "sha": "00112ba5e51df75777db03a2436d25a4e27d44b65c11f05be6de5e5872561d8e",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/4a64aeedcf809e2b.mp3",
+      "bytes": 49004
+    },
+    "public/local-course-assets/solfeo/aurielle/4ac8bdf3173396ab.mp3": {
+      "sha": "2e7c76a8369ea0c3bd168f2952fb5f4c455992d7ef939afceff9ec807614d1f6",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/4ac8bdf3173396ab.mp3",
+      "bytes": 385004
+    },
+    "public/local-course-assets/solfeo/aurielle/4c92887aeaa99362.mp3": {
+      "sha": "ee2f7586905b9c51371cdb3312136e449c6fdc7ec30aee26e73cbcde4f2a91ac",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/4c92887aeaa99362.mp3",
+      "bytes": 97004
+    },
+    "public/local-course-assets/solfeo/aurielle/4d0bee35472a45eb.mp3": {
+      "sha": "0d7ee4aaf283739fd16316ce04406d2b66f024227487df82600ee2a5662684b6",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/4d0bee35472a45eb.mp3",
+      "bytes": 61004
+    },
+    "public/local-course-assets/solfeo/aurielle/4d57df2abc946b68.mp3": {
+      "sha": "ce325276f00e9a18a932414f9033fbe92176a3497e6e73f5cfa08c97d273e134",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/4d57df2abc946b68.mp3",
+      "bytes": 401324
+    },
+    "public/local-course-assets/solfeo/aurielle/4dc9f0cbe8bdf229.mp3": {
+      "sha": "231dda4b47b00a697c1f9a6ad7cbf53d28e28c4602fc79e61b9b2812c4d11a8e",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/4dc9f0cbe8bdf229.mp3",
+      "bytes": 129164
+    },
+    "public/local-course-assets/solfeo/aurielle/4ddb6b0c07ec0276.mp3": {
+      "sha": "4b1d7120c7ea467ea75f5383f6c944ab30b1940876134b867f1b96a00626a268",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/4ddb6b0c07ec0276.mp3",
+      "bytes": 577004
+    },
+    "public/local-course-assets/solfeo/aurielle/4e5c4ac10c56fbcb.mp3": {
+      "sha": "589db34e4ad03339b49a9148561cae1a1caf9114bd25289c24812d2f1f61d26e",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/4e5c4ac10c56fbcb.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/4e60b5e8cbd830d6.mp3": {
+      "sha": "0bc0de6b03e2422c5940d6f3c7777d28ff473cdd930adce5dcc6fbf1e1d9b01e",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/4e60b5e8cbd830d6.mp3",
+      "bytes": 705164
+    },
+    "public/local-course-assets/solfeo/aurielle/4f61ca9d8776710d.mp3": {
+      "sha": "2475617651132100487c1dd2f48cb05aede2d477ea0b12319cf13913fc26b1df",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/4f61ca9d8776710d.mp3",
+      "bytes": 1025324
+    },
+    "public/local-course-assets/solfeo/aurielle/4f655847d30afaed.mp3": {
+      "sha": "94f718b61fc1d3e2d064f1a9764dd3b0996ebfe8d880dc022383068ce8e2f591",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/4f655847d30afaed.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/4f9ebe6b289b0161.mp3": {
+      "sha": "c2c49af65259532ad9a02cf487f634284980351fd92d2f00bfdbba1a6d939430",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/4f9ebe6b289b0161.mp3",
+      "bytes": 129164
+    },
+    "public/local-course-assets/solfeo/aurielle/50139fce196d44e8.mp3": {
+      "sha": "cd19b12cb43df6006867c779ba08502795f21bf2dcb8ccc5365b8c06e278646b",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/50139fce196d44e8.mp3",
+      "bytes": 241004
+    },
+    "public/local-course-assets/solfeo/aurielle/50ea843da8af9c4d.mp3": {
+      "sha": "37f067b4c16580850ad3f6b56ec62a4d18e3d66e5926309b85db4dd33f0f7f77",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/50ea843da8af9c4d.mp3",
+      "bytes": 1025324
+    },
+    "public/local-course-assets/solfeo/aurielle/5137d135bc3a0ddd.mp3": {
+      "sha": "c65b0ea18b0c400e3c917ce4c7bd0bc2e1ae842304f6629746814d82e8ac4080",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/5137d135bc3a0ddd.mp3",
+      "bytes": 61004
+    },
+    "public/local-course-assets/solfeo/aurielle/516e72dee03d4b2a.mp3": {
+      "sha": "36ec4cb1db3df911071338b31e0bec5d970f65149294c7701328784409c079f8",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/516e72dee03d4b2a.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/518d997be1942047.mp3": {
+      "sha": "48fc9876062e08b27836a8ae9b7d0934fd9925a287d2a3472615939cb016be0f",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/518d997be1942047.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/51ca7a9e84137f28.mp3": {
+      "sha": "306049c2885a7bcb7a6259bcbc1d1fc4cb1ef0c2e92f37da5802475d77a2f488",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/51ca7a9e84137f28.mp3",
+      "bytes": 241004
+    },
+    "public/local-course-assets/solfeo/aurielle/5209aac0fd4cccb8.mp3": {
+      "sha": "25b8d6a5ae284be1295a92fa7610422a748824e8e9d6958dea4015449fb3dffb",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/5209aac0fd4cccb8.mp3",
+      "bytes": 49004
+    },
+    "public/local-course-assets/solfeo/aurielle/529728ed0c32ffbf.mp3": {
+      "sha": "59672462dbd2843b04f0087cb7c9ef0007cd8d4e8dd27130cd8aea702c8f69c4",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/529728ed0c32ffbf.mp3",
+      "bytes": 129164
+    },
+    "public/local-course-assets/solfeo/aurielle/536659b67b4590e2.mp3": {
+      "sha": "2f8697e9c377a809a54a5ebf2ecf880caca1184412bf81471bb00fe41605af00",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/536659b67b4590e2.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/544065693b859ff7.mp3": {
+      "sha": "16d4fb28ef6badc0b1497fad8c406cf22cf1c72178abf70eb06474b4cee09cef",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/544065693b859ff7.mp3",
+      "bytes": 129164
+    },
+    "public/local-course-assets/solfeo/aurielle/54ef0c20f00e2b50.mp3": {
+      "sha": "7bbec90d5dbc2be20639e2a1c84391de020e9f6c315bf906ddc8b9c1097a594d",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/54ef0c20f00e2b50.mp3",
+      "bytes": 1025324
+    },
+    "public/local-course-assets/solfeo/aurielle/57566819ef8be21f.mp3": {
+      "sha": "4eeea9cf1aa4d205b84c9b764ed9c03697c558ed0e2c66a89314fc4bc65639e1",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/57566819ef8be21f.mp3",
+      "bytes": 61004
+    },
+    "public/local-course-assets/solfeo/aurielle/5783d7b1d0dfc163.mp3": {
+      "sha": "9c2f756bc9024dd1276c8ec1435582b9144d089af5309db9c04f186ff63e9280",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/5783d7b1d0dfc163.mp3",
+      "bytes": 705164
+    },
+    "public/local-course-assets/solfeo/aurielle/57d4c834793b9e9a.mp3": {
+      "sha": "d1ae884a01ee4b5be4a1c96473bc561a219c15cc46eeb1257d3b3b944b51fd42",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/57d4c834793b9e9a.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/589f20bacdc41b94.mp3": {
+      "sha": "e3b8c93c7cddc605bdeca11393e10d39a580b986d9e48d92db3ed06777a56c20",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/589f20bacdc41b94.mp3",
+      "bytes": 705164
+    },
+    "public/local-course-assets/solfeo/aurielle/59a55e3073fe9e4e.mp3": {
+      "sha": "1702b68a20d2e24909a0144f440c10fbbf85fb29d29794d7635e6bee51792a89",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/59a55e3073fe9e4e.mp3",
+      "bytes": 705164
+    },
+    "public/local-course-assets/solfeo/aurielle/59ddf216e4cbb772.mp3": {
+      "sha": "72140be136e77fc87a48b6b4eea7ed3c443b3c9e050429893cc82e30d5deae65",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/59ddf216e4cbb772.mp3",
+      "bytes": 49004
+    },
+    "public/local-course-assets/solfeo/aurielle/5c3aaa0f58fae803.mp3": {
+      "sha": "afcbe71843fb30973dba260ff5c6821151f84295676b4fa36516b8b910d14982",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/5c3aaa0f58fae803.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/5d263408c0e853e6.mp3": {
+      "sha": "1e1418c4b5e73aa0a5aea1c0a9b31b9b00a507dc7d7faf6f8d96e51cbaaf6f84",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/5d263408c0e853e6.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/5d686c0a74ced94c.mp3": {
+      "sha": "a6bc48282a6fdfc5c9ce2eee9cacf0a9434011fbfb3255c2ec749277a7758390",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/5d686c0a74ced94c.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/5da474f5b9dba363.mp3": {
+      "sha": "948e71fe3e26da3e0903a11a5770044b55d94fec5552fcf70ca0a7eaf7daf3f9",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/5da474f5b9dba363.mp3",
+      "bytes": 129164
+    },
+    "public/local-course-assets/solfeo/aurielle/5dc84628591e34fc.mp3": {
+      "sha": "9e183f15157c04f60ad806bf33b15bd90bb351a1cb326e473361c71a3da79c61",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/5dc84628591e34fc.mp3",
+      "bytes": 577004
+    },
+    "public/local-course-assets/solfeo/aurielle/5e188cdf07b9c151.mp3": {
+      "sha": "7d6575f00c9a836797f5a4e4c4d654fdae9f617fcdfc36d7c0bef3eb24e232f3",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/5e188cdf07b9c151.mp3",
+      "bytes": 257324
+    },
+    "public/local-course-assets/solfeo/aurielle/5e861ea6e70f1aee.mp3": {
+      "sha": "12b626629f28fd793155c773e63f13a725ba3d545da7193ab518f72d4298a5ac",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/5e861ea6e70f1aee.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/5eb777a2cb3ff4f0.mp3": {
+      "sha": "b5e549de839adbac26011572aaf2dba3b85aa0b73451d48a642e759b8ecd7c2a",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/5eb777a2cb3ff4f0.mp3",
+      "bytes": 241004
+    },
+    "public/local-course-assets/solfeo/aurielle/5ed9e4e5bddec2a5.mp3": {
+      "sha": "21cbf4109c4654de696aff16fad704b7448071edc5f06d85aecfcdfa6f8ce660",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/5ed9e4e5bddec2a5.mp3",
+      "bytes": 1025324
+    },
+    "public/local-course-assets/solfeo/aurielle/60ac3de2b22bbc8e.mp3": {
+      "sha": "fa4aa979057c9c78f8c6066c01ab0eadea58977332dc8615bd983878d40085d5",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/60ac3de2b22bbc8e.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/60b79b47a98e0f43.mp3": {
+      "sha": "167c890df0208f0272443ad322452f134b8c1fa428e392f75d40402048b8a0b4",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/60b79b47a98e0f43.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/60e282ad656ed82f.mp3": {
+      "sha": "906bafb7546b88475bb8d4d17342c1426f8db3ef3c95a1cd67f619653e63b44c",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/60e282ad656ed82f.mp3",
+      "bytes": 97004
+    },
+    "public/local-course-assets/solfeo/aurielle/60f0d094aeb1fb46.mp3": {
+      "sha": "1d84510f0273e741c47ac03b92354923b31f99196ba5754e39300ca8ddc40f58",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/60f0d094aeb1fb46.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/61f5354998c9d153.mp3": {
+      "sha": "d3057b0cdfe1fa7b8de353ae4427c618e6d47c63cb1cc3d18af610a10460d60c",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/61f5354998c9d153.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/623351dd463873cd.mp3": {
+      "sha": "89c2a5f74db6550bfdd211b953209033d3efa2df39506f9087bf85c8fde44706",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/623351dd463873cd.mp3",
+      "bytes": 1025324
+    },
+    "public/local-course-assets/solfeo/aurielle/6309a855d6c9048f.mp3": {
+      "sha": "4f2fc4b734efc70d610fd8b875ac8c3adce32fe7d3a9f7470612f4283bb7d7bc",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/6309a855d6c9048f.mp3",
+      "bytes": 513164
+    },
+    "public/local-course-assets/solfeo/aurielle/637ab7e1ce970035.mp3": {
+      "sha": "ef2381efefbc59670028b672092928ea3c25107d77a602e65300ae411ded1da5",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/637ab7e1ce970035.mp3",
+      "bytes": 513164
+    },
+    "public/local-course-assets/solfeo/aurielle/644c02dffc5e7693.mp3": {
+      "sha": "975e881173cb01c729b7dc0c9fe1fea4cb6eeeb8de95dc6f62533d3ecf1d624b",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/644c02dffc5e7693.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/64c8060b9431bd69.mp3": {
+      "sha": "3a64f1a6c63c2758cb1cf7e8cb8cc20ac88258e4760853c8eab2ae5780a9a396",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/64c8060b9431bd69.mp3",
+      "bytes": 401324
+    },
+    "public/local-course-assets/solfeo/aurielle/64c9d785bf1e05e1.mp3": {
+      "sha": "d0fe0215d6c907b6a6fe38ec9175c8d0d2e4ca78856396bd6e1e1e52d5440a9b",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/64c9d785bf1e05e1.mp3",
+      "bytes": 97004
+    },
+    "public/local-course-assets/solfeo/aurielle/64d7fbca356ff420.mp3": {
+      "sha": "540b1bc5941b1f36a3d9187d86033fe9d2af79a8a038a9ebe1235112594211d7",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/64d7fbca356ff420.mp3",
+      "bytes": 577004
+    },
+    "public/local-course-assets/solfeo/aurielle/665661439e6460eb.mp3": {
+      "sha": "53abb959d3c899b1e448975fc049d2bff3838a82da05d32f87556b7a924f91d3",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/665661439e6460eb.mp3",
+      "bytes": 705164
+    },
+    "public/local-course-assets/solfeo/aurielle/668b91a79df654c3.mp3": {
+      "sha": "6d40272fffce11eb66ca90e791d290518c15e209af52b11ec6488f7020d77795",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/668b91a79df654c3.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/66d684d51e5a6d03.mp3": {
+      "sha": "5ab07fd60408ea0ba961f83f88a7d814d0f2a6a6385ce5bfc6afa05dbf1ea4a5",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/66d684d51e5a6d03.mp3",
+      "bytes": 401324
+    },
+    "public/local-course-assets/solfeo/aurielle/67094c56988cecb2.mp3": {
+      "sha": "0cfd7fbc77c5f1150e2aef7d9f92907c522b3a0a7a62b1100565b07e3ee5a3ac",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/67094c56988cecb2.mp3",
+      "bytes": 1025324
+    },
+    "public/local-course-assets/solfeo/aurielle/67c6fb022112cfec.mp3": {
+      "sha": "f57e50b84bcddac32113b2548311ec824f06c67ec5d2abc3a9cbecc3cce374fd",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/67c6fb022112cfec.mp3",
+      "bytes": 833324
+    },
+    "public/local-course-assets/solfeo/aurielle/68b97d0f1e9c166d.mp3": {
+      "sha": "89257edcebc1974afb898e5614969f6ce63e0b80e1f456692aa7f3c7b1bda3c6",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/68b97d0f1e9c166d.mp3",
+      "bytes": 61004
+    },
+    "public/local-course-assets/solfeo/aurielle/6960cd672a7a350b.mp3": {
+      "sha": "873ce35b2e67d7e474a15ab0fa7956f565c4b1cb430edc926cc46f0567a75f95",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/6960cd672a7a350b.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/6a3d409c9c317e5a.mp3": {
+      "sha": "f799fe4a5bb7390b7f5a7731f088fc53b3ee3ebb38b43b4d72a0ff699aefc4f4",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/6a3d409c9c317e5a.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/6a68ca6d10fc2c3d.mp3": {
+      "sha": "ba09b09e9754b1315a0dd51575f4d7f76bc6fbb7eb34e0748bf2669f67de4f2b",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/6a68ca6d10fc2c3d.mp3",
+      "bytes": 1025324
+    },
+    "public/local-course-assets/solfeo/aurielle/6a82c1125cd5a30e.mp3": {
+      "sha": "b4a3db9d6cea030cb14dd79ee79bb961e59eb26ab0c4cdd138d6cafe9ea8ed89",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/6a82c1125cd5a30e.mp3",
+      "bytes": 61004
+    },
+    "public/local-course-assets/solfeo/aurielle/6aae71eaacf280d8.mp3": {
+      "sha": "63d29616a3667e2cb53a15dc858eab945b0b29fefe8d43b383849370f81b7ff0",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/6aae71eaacf280d8.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/6ace188c40c76b94.mp3": {
+      "sha": "55590eedd41beed114be139984f81e37404c0372320179419cfe4812aa76ef6e",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/6ace188c40c76b94.mp3",
+      "bytes": 97004
+    },
+    "public/local-course-assets/solfeo/aurielle/6bba5c68e5e33e78.mp3": {
+      "sha": "8f13d66af7079b6780340a747dc6d8bb2db2992f73155efe60e58e6c92f99206",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/6bba5c68e5e33e78.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/6c38b6ca590a1106.mp3": {
+      "sha": "02a02552dd35af06810a3063d1e07784bb76ed7c7054671949087aeeabacb7eb",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/6c38b6ca590a1106.mp3",
+      "bytes": 401324
+    },
+    "public/local-course-assets/solfeo/aurielle/6c42dae817161882.mp3": {
+      "sha": "ab8f909fee88e2f872c810584f9b1bbd402320d442a31236b26b282f7046b05d",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/6c42dae817161882.mp3",
+      "bytes": 513164
+    },
+    "public/local-course-assets/solfeo/aurielle/6ccd5d8772e535c7.mp3": {
+      "sha": "bf045e62eb44f47cd1963c93d93b0661f85059ada30148ce32df670141a08364",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/6ccd5d8772e535c7.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/6cebc7b3a98bffb1.mp3": {
+      "sha": "a808a2120aaa3124baf016ce7f60c50ec284666d207bfa2b4cad6fdb17e876e1",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/6cebc7b3a98bffb1.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/6d6dd4152a6a4eef.mp3": {
+      "sha": "ee5ff8164b822b0ca2286695f389767a32868ac77660db8e1091b13849145d40",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/6d6dd4152a6a4eef.mp3",
+      "bytes": 97004
+    },
+    "public/local-course-assets/solfeo/aurielle/6de7ffffd9c8d963.mp3": {
+      "sha": "e2d81f3d2baeafd01c814f7a7a183ce4881d0a2add6c9fc8499c1de9ccc31760",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/6de7ffffd9c8d963.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/6e11985f8cea451b.mp3": {
+      "sha": "bebeee275e21ff0a5df526aab94d3934744b3b8aaade4ef09a07d7786dadbca9",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/6e11985f8cea451b.mp3",
+      "bytes": 129164
+    },
+    "public/local-course-assets/solfeo/aurielle/6eac02e8e1a7b34c.mp3": {
+      "sha": "9dfc2bbdbe86ef7a890ec075e2276ab4cfc6468467cfd2ded606b2b4ee55e37b",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/6eac02e8e1a7b34c.mp3",
+      "bytes": 401324
+    },
+    "public/local-course-assets/solfeo/aurielle/6ef9ecd923c9f087.mp3": {
+      "sha": "b606861534a9971b370966f7c6b480e73835173d3012b8cef953c5e23e0cc0f0",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/6ef9ecd923c9f087.mp3",
+      "bytes": 61004
+    },
+    "public/local-course-assets/solfeo/aurielle/704ad321ac68b21f.mp3": {
+      "sha": "a80aa6a7a5b3fb79bc097d3d091738a2f41e0664dbeb98952ec641ca33f832b2",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/704ad321ac68b21f.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/70bedf15a9dda961.mp3": {
+      "sha": "92598df9875d4e748ad4beba7b1e69f05580210fc050dd83721937c2ec35bcbf",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/70bedf15a9dda961.mp3",
+      "bytes": 705164
+    },
+    "public/local-course-assets/solfeo/aurielle/70d97b49118747c3.mp3": {
+      "sha": "e9adb093f8ef85ade510632b4005fd98dc15ffe4eacb0c7a44e0a42ef39662ac",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/70d97b49118747c3.mp3",
+      "bytes": 49004
+    },
+    "public/local-course-assets/solfeo/aurielle/71e4ad189fa69512.mp3": {
+      "sha": "c951346e87fe4b4fea3f241b13020ff9d385663359970a48005075592f455c30",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/71e4ad189fa69512.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/720dd1e03291885e.mp3": {
+      "sha": "70e606aed702ff51c06051e994bb188942533b9d73f3772a42c1936bf7b2c012",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/720dd1e03291885e.mp3",
+      "bytes": 257324
+    },
+    "public/local-course-assets/solfeo/aurielle/73d5f10959f59777.mp3": {
+      "sha": "22bdf05059902bcccded0f53c407ef8ab884b4dbb1d1aeb9c0a91bd8ae1cafb0",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/73d5f10959f59777.mp3",
+      "bytes": 129164
+    },
+    "public/local-course-assets/solfeo/aurielle/73dc33a47c339c0e.mp3": {
+      "sha": "75c62a0fe8c33e7e5651e3c67e3b3dbf87959670d1aa63b7523d7691486a838d",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/73dc33a47c339c0e.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/7465368188938b1d.mp3": {
+      "sha": "5895d359d8170c53718bd36aa15e3875855ccacff49c98ce78651e25128d9a73",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/7465368188938b1d.mp3",
+      "bytes": 705164
+    },
+    "public/local-course-assets/solfeo/aurielle/74a7c703d361eff7.mp3": {
+      "sha": "68c84df01b614f1915c8566269a3b0f720d728fd2b252af955ee29a1c422f0ed",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/74a7c703d361eff7.mp3",
+      "bytes": 705164
+    },
+    "public/local-course-assets/solfeo/aurielle/74b2eb4398c33c79.mp3": {
+      "sha": "dff0699e5b7c2a06c6d90a618383d4cd64dd12360b448f4b72626e3d71f1ce48",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/74b2eb4398c33c79.mp3",
+      "bytes": 1025324
+    },
+    "public/local-course-assets/solfeo/aurielle/76318efbff378a83.mp3": {
+      "sha": "b6207ab3733ff714ef9d648d1446bfeec851d932af2f018e10a11e63fa3aab39",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/76318efbff378a83.mp3",
+      "bytes": 401324
+    },
+    "public/local-course-assets/solfeo/aurielle/774525b3447d1a59.mp3": {
+      "sha": "bc7688f48608103ebb7256cc72bf10af6988e0308ea491ac62b433f3c5a035f4",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/774525b3447d1a59.mp3",
+      "bytes": 129164
+    },
+    "public/local-course-assets/solfeo/aurielle/78088095cf5377ef.mp3": {
+      "sha": "968cff15793f4989a42000f5d984ba06f856d133886e6d858b804686706a515b",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/78088095cf5377ef.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/781b668f7c2af20d.mp3": {
+      "sha": "0de8355b634b3ca4fbbc2460dcc48fc0ff3f711c951edb7823b66f572cac3bb9",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/781b668f7c2af20d.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/78559ed2b0cd9036.mp3": {
+      "sha": "9c1ae347881476cc1dd43421242d18d333c9f7ac4248c086e1133e36c243314c",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/78559ed2b0cd9036.mp3",
+      "bytes": 61004
+    },
+    "public/local-course-assets/solfeo/aurielle/786de7ce28664ed0.mp3": {
+      "sha": "1d3e658c73dc340a45694bfa3495d4b37b5a0a295b7684ac01d97c342f6de163",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/786de7ce28664ed0.mp3",
+      "bytes": 705164
+    },
+    "public/local-course-assets/solfeo/aurielle/79abc233e3b94121.mp3": {
+      "sha": "91072daac590863a10a1dd909a9797b7d1613c8ea411a2473624f0b20d5ba063",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/79abc233e3b94121.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/79d0312626e95564.mp3": {
+      "sha": "980c59c671d10cac99f1b322c89c2f1f4dc57561bc87b507947e5e4181a356ae",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/79d0312626e95564.mp3",
+      "bytes": 401324
+    },
+    "public/local-course-assets/solfeo/aurielle/7a739f63c4617f99.mp3": {
+      "sha": "be8f43cb9f9826b9e2a86aecccedc308dc58de96da6a8b17884383483b911b2f",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/7a739f63c4617f99.mp3",
+      "bytes": 1025324
+    },
+    "public/local-course-assets/solfeo/aurielle/7a74ca414e490b57.mp3": {
+      "sha": "4730f0afec801e3393eef827864f20498fc6031a2255a1f199fee8c074540258",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/7a74ca414e490b57.mp3",
+      "bytes": 97004
+    },
+    "public/local-course-assets/solfeo/aurielle/7afa00a6ec85c6f4.mp3": {
+      "sha": "4f76af229b3d8bc8208a889ff4fc2d7075bf4678394407b7f16db77e107d4068",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/7afa00a6ec85c6f4.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/7b5f1571c5c58e4f.mp3": {
+      "sha": "569f0885e3768e39dc40775d567c14a1daab2121aca152ee2c456764abfc9433",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/7b5f1571c5c58e4f.mp3",
+      "bytes": 705164
+    },
+    "public/local-course-assets/solfeo/aurielle/7b631609b94aac37.mp3": {
+      "sha": "30525502bbce52c9f158c7333707c7ffd5f733c031dbc7e6b277cf57582d6ea6",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/7b631609b94aac37.mp3",
+      "bytes": 1025324
+    },
+    "public/local-course-assets/solfeo/aurielle/7bb45102712ad294.mp3": {
+      "sha": "fb059dc68adacb891dca48361300e39865557303ebb14eee5d667d44775a8c39",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/7bb45102712ad294.mp3",
+      "bytes": 61004
+    },
+    "public/local-course-assets/solfeo/aurielle/7c4b4316ea1bad02.mp3": {
+      "sha": "861d622b042523eaf68a20b64b7a4667064908eda6e3b71e2ec4667e997d6d1c",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/7c4b4316ea1bad02.mp3",
+      "bytes": 129164
+    },
+    "public/local-course-assets/solfeo/aurielle/7c6b5c66cd70ce3a.mp3": {
+      "sha": "b5b66de5cf359320e84c18e22331c3fd5bbc433486614bf7b939f4bc1b580909",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/7c6b5c66cd70ce3a.mp3",
+      "bytes": 577004
+    },
+    "public/local-course-assets/solfeo/aurielle/7c73e42aa32c1546.mp3": {
+      "sha": "98a795a4e4035bc0da8a56efd84c5d2dd5d1030d4093365fb85cc039ec0d9251",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/7c73e42aa32c1546.mp3",
+      "bytes": 129164
+    },
+    "public/local-course-assets/solfeo/aurielle/7cf8954bdff0979d.mp3": {
+      "sha": "6aacb0814a6ceb6c8b72066e2428a6af5eefb9d94f007c059fe362d34fb360ec",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/7cf8954bdff0979d.mp3",
+      "bytes": 97004
+    },
+    "public/local-course-assets/solfeo/aurielle/7dd35b4420d1d572.mp3": {
+      "sha": "7baf8b83778811cf46218026488e2a5080d9b2c1a4ac2f419650d49d481be3e8",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/7dd35b4420d1d572.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/8152b03df2a2f899.mp3": {
+      "sha": "f116bd32c02f3a04cb42d093e19e183c0464f22792079f8e4f1bb1d6651ab4a1",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/8152b03df2a2f899.mp3",
+      "bytes": 705164
+    },
+    "public/local-course-assets/solfeo/aurielle/8170e7529a30e796.mp3": {
+      "sha": "f2ad1e386e34d5af17a76994a3fd12c3cfa68f844d62a520046c3647449da991",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/8170e7529a30e796.mp3",
+      "bytes": 513164
+    },
+    "public/local-course-assets/solfeo/aurielle/828c7248f3790f9a.mp3": {
+      "sha": "5785bf41da1edfba590f89d9f81f2c89fabbdc39cc3c058ae9472cbdf4d0fdf2",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/828c7248f3790f9a.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/82c7ea500e3afb3e.mp3": {
+      "sha": "4b4e1c4086af753884391390ff59fbd49b457cf148e6b91def974a6fb210b3fd",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/82c7ea500e3afb3e.mp3",
+      "bytes": 129164
+    },
+    "public/local-course-assets/solfeo/aurielle/832d89c5f8718af7.mp3": {
+      "sha": "718ab51f79e9500357414190d66a768d2a74c57cf1eb3a959dbf7ae7408e262b",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/832d89c5f8718af7.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/83fd170d04583a8d.mp3": {
+      "sha": "ee933205e8a8ce1b8142968bd93ecc0ace6ba20c5a83156fc9daf3f2dc6cc38c",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/83fd170d04583a8d.mp3",
+      "bytes": 61004
+    },
+    "public/local-course-assets/solfeo/aurielle/84a805b16ffce847.mp3": {
+      "sha": "03251b9ce80aa8d9c5ac3a8fcfee281ff94b3bf01faa3ccfb4463ebcd733a7c2",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/84a805b16ffce847.mp3",
+      "bytes": 129164
+    },
+    "public/local-course-assets/solfeo/aurielle/85cca1ad00ec54e1.mp3": {
+      "sha": "095a3a372a711455e4e969e2d70e187c41e4f2fe788e6666e1f118d10d797acd",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/85cca1ad00ec54e1.mp3",
+      "bytes": 705164
+    },
+    "public/local-course-assets/solfeo/aurielle/86f21d71e06505d7.mp3": {
+      "sha": "8dc1f7f07e9dfe37440cfbb1752429dc26056e1523b1aff74e0d52e5c29ef65f",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/86f21d71e06505d7.mp3",
+      "bytes": 97004
+    },
+    "public/local-course-assets/solfeo/aurielle/8715cf44ac717868.mp3": {
+      "sha": "2236aab5ef135b9b136f0f3d2c5f7933c91e824c17034cc968e1aaf06c90bd37",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/8715cf44ac717868.mp3",
+      "bytes": 577004
+    },
+    "public/local-course-assets/solfeo/aurielle/878888d34386ee23.mp3": {
+      "sha": "0bf60ed0f2f6eb07ca8715a314e7cd5f5c00d714f3b73d32b82e2bf03a5f9091",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/878888d34386ee23.mp3",
+      "bytes": 385004
+    },
+    "public/local-course-assets/solfeo/aurielle/87c0d3afee966dab.mp3": {
+      "sha": "9f363516456ab3ea31f3417c00bb63bd4eff4f34c250f5703de8cae8d645b1f5",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/87c0d3afee966dab.mp3",
+      "bytes": 97004
+    },
+    "public/local-course-assets/solfeo/aurielle/87dfcd5c4d1f3f24.mp3": {
+      "sha": "0a48f60506dcad7bddcf9b864539f5d86b46765a6fbc3f13982d6dc7a997431d",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/87dfcd5c4d1f3f24.mp3",
+      "bytes": 401324
+    },
+    "public/local-course-assets/solfeo/aurielle/87eae551550676cf.mp3": {
+      "sha": "2027d6d95b1123a71b4cac8a9a11503ab59abc01c9d8a95c2bc67e3397edbc0c",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/87eae551550676cf.mp3",
+      "bytes": 1025324
+    },
+    "public/local-course-assets/solfeo/aurielle/880e1f3541253c6f.mp3": {
+      "sha": "307930b387010ebbdd88e61410fa771ff97ecc188974e48afc5cb27e7cc0c166",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/880e1f3541253c6f.mp3",
+      "bytes": 705164
+    },
+    "public/local-course-assets/solfeo/aurielle/88fcde75379ab689.mp3": {
+      "sha": "e42bae3e7d78f32eb304df258aefd02ffb47cb68f6b2cc40d93c4f1f3aa8f0f3",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/88fcde75379ab689.mp3",
+      "bytes": 61004
+    },
+    "public/local-course-assets/solfeo/aurielle/89247c8c2ee1d448.mp3": {
+      "sha": "73fedd2f9f5e236004bbd2153bffb82161764cd62401de402768343ef2dec6c5",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/89247c8c2ee1d448.mp3",
+      "bytes": 401324
+    },
+    "public/local-course-assets/solfeo/aurielle/8a2e21ace726cfd2.mp3": {
+      "sha": "cbd961c21888ccbcb73daf7677c8bab430e9f9d812a800c37352ad08d7a4746a",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/8a2e21ace726cfd2.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/8a87c236eef6a81a.mp3": {
+      "sha": "d0cd99a1fe39588cfdba05d4f2d3dde5bd17280120ccb91600d13026822c887a",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/8a87c236eef6a81a.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/8b17717825c6b750.mp3": {
+      "sha": "642e364f91ec1795ed159e5d483217a3fb91f405e42caa8587e265aec4a18b5b",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/8b17717825c6b750.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/8b994e7c5657328c.mp3": {
+      "sha": "6d883a4c5d27ebc6f46edadef179f3ba45bebe5d9ae0acad85bbbb5023d60e52",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/8b994e7c5657328c.mp3",
+      "bytes": 193004
+    },
+    "public/local-course-assets/solfeo/aurielle/8ddc654a8493a88e.mp3": {
+      "sha": "f244326a15722ccb47fbf0865e9ba199f45f44b0f698280acfe605a5ba5f7a01",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/8ddc654a8493a88e.mp3",
+      "bytes": 129164
+    },
+    "public/local-course-assets/solfeo/aurielle/8ed788c0b936f5fa.mp3": {
+      "sha": "03f0b7453f69994fbcb6799627f73eb113c8c9c5133f814030a30bcd804e2ced",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/8ed788c0b936f5fa.mp3",
+      "bytes": 401324
+    },
+    "public/local-course-assets/solfeo/aurielle/8f2a2c87274799bb.mp3": {
+      "sha": "750f3e531aa74693c5364fc1d0555b9019eae541ef32e700b5d82a9a7ffb6cc1",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/8f2a2c87274799bb.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/8fdc0db9ffe61d1d.mp3": {
+      "sha": "3ccd5627cc22c392b72921aeb846149bfad02c2493ee1982501c2d8398e164d8",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/8fdc0db9ffe61d1d.mp3",
+      "bytes": 1025324
+    },
+    "public/local-course-assets/solfeo/aurielle/9006f499924ddd6f.mp3": {
+      "sha": "aa8b879e02f06bf8be52f7c182f2fad0d1f81940cc768b9776997fbd4da62bc1",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/9006f499924ddd6f.mp3",
+      "bytes": 129164
+    },
+    "public/local-course-assets/solfeo/aurielle/90435168f198ceb6.mp3": {
+      "sha": "08d60b899b0d08901a922f76d88cb2959dee8bc99f800c1f527371f87bf652a3",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/90435168f198ceb6.mp3",
+      "bytes": 97004
+    },
+    "public/local-course-assets/solfeo/aurielle/9057a4a2d6fde70e.mp3": {
+      "sha": "da4bf8a25422e83625f497d2d510b69b30a26d727531e3a38f8cea4276c318dc",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/9057a4a2d6fde70e.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/90647b255ee8ba07.mp3": {
+      "sha": "a7bb1c270f06be3d9da24f5abdd88e45202c538d770dbcf5ec4da72969a5d32c",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/90647b255ee8ba07.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/91e6ff91cbc48287.mp3": {
+      "sha": "6c4459f9d3f3a3fb6e1e81081b80e97d6395defc24e4c847357eb8bc468e066c",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/91e6ff91cbc48287.mp3",
+      "bytes": 129164
+    },
+    "public/local-course-assets/solfeo/aurielle/921a0644b88862d4.mp3": {
+      "sha": "dbbba6ba51addb2ad816f4cf210c4a108d279213664b0dbf44b0c19153c6ff9f",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/921a0644b88862d4.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/92deb960ad08311c.mp3": {
+      "sha": "0fe84db4dc96a345c7f634b0a7ac3a47c18701dfd027db859a892e134ba7959e",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/92deb960ad08311c.mp3",
+      "bytes": 241004
+    },
+    "public/local-course-assets/solfeo/aurielle/93880a9f4d75cd55.mp3": {
+      "sha": "2e6a7aae8125a5b9e27c7e7d9bfb30ad952d8e0382bc322aa853adc9b588d759",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/93880a9f4d75cd55.mp3",
+      "bytes": 321164
+    },
+    "public/local-course-assets/solfeo/aurielle/93f32c398fef44fd.mp3": {
+      "sha": "5f6a9084483326b6b6e3c20bcbb19a3564778acf977b94b3ad5e442665a98f62",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/93f32c398fef44fd.mp3",
+      "bytes": 1025324
+    },
+    "public/local-course-assets/solfeo/aurielle/941c8f61cec5072f.mp3": {
+      "sha": "d4887b472a2399b9cdc0d1914b0bafc7530629a1931d845a2c184df00224a174",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/941c8f61cec5072f.mp3",
+      "bytes": 97004
+    },
+    "public/local-course-assets/solfeo/aurielle/9435781c0a5547e8.mp3": {
+      "sha": "3317191a86d4e20c3af7ab6bf9d2b0c37c7a6e6d30647a71c0b1429b9305c960",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/9435781c0a5547e8.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/94bb8e39f32fa827.mp3": {
+      "sha": "8a273eec1b5f878305f2f733d5388e59d677a46222a412d030cfd67f17cdd85a",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/94bb8e39f32fa827.mp3",
+      "bytes": 61004
+    },
+    "public/local-course-assets/solfeo/aurielle/94c2dd9336282799.mp3": {
+      "sha": "4a3aafcd4bcc99a0ec0dae3259e603292ad5af64eb048c38600c57fe836a20fa",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/94c2dd9336282799.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/94d801b3b475a743.mp3": {
+      "sha": "487acba21aa0ee9aa7b047fa0007cbd54441ebbf99d8ec7ff4516cced7c43c56",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/94d801b3b475a743.mp3",
+      "bytes": 193004
+    },
+    "public/local-course-assets/solfeo/aurielle/951f1a2d2c4b2929.mp3": {
+      "sha": "d4baa5a6b1f9dd03294b2823fd7a6eb6f413aaa4dfca2da6f1d2ae72d448d941",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/951f1a2d2c4b2929.mp3",
+      "bytes": 705164
+    },
+    "public/local-course-assets/solfeo/aurielle/95298b907c6b32e4.mp3": {
+      "sha": "002270b95ed66dfd2c33c61993fb71d5ca1f64f1c63e8fb89669625aed5fdf92",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/95298b907c6b32e4.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/95353fced38eb3ac.mp3": {
+      "sha": "726e32a653d7b13da5713812a101d92cf6ba7ecac75f619e294afe19c1ade554",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/95353fced38eb3ac.mp3",
+      "bytes": 401324
+    },
+    "public/local-course-assets/solfeo/aurielle/958a475d28f87b17.mp3": {
+      "sha": "58645869af5f26b2ac071286f67c394b8d8024cc2d22a0bad86268af1ab3d1bf",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/958a475d28f87b17.mp3",
+      "bytes": 705164
+    },
+    "public/local-course-assets/solfeo/aurielle/972f63f65733c67a.mp3": {
+      "sha": "edd1020113cb2b93a7ad01d0ede88ddd47d6d04471cbd77ac021af5c6ec9cee0",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/972f63f65733c67a.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/982729ae30b9f7e2.mp3": {
+      "sha": "cbbcf00302d59b29164aae507193e7f60e1ab6d717bd476c5c5cf96c254521f4",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/982729ae30b9f7e2.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/982ee6ea2973f208.mp3": {
+      "sha": "89bcfadc576aa99852b424e8810132aebdb58539647b2afbc64bdd276c619bed",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/982ee6ea2973f208.mp3",
+      "bytes": 513164
+    },
+    "public/local-course-assets/solfeo/aurielle/991a7a8c2a657f60.mp3": {
+      "sha": "786c4612145fb2b6cba2309b63dc76d5db588caf99de1c9cc17c4d66b8eddd2f",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/991a7a8c2a657f60.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/993a5b37d3e55e73.mp3": {
+      "sha": "2016bdf6e8a927ebbaeddeea02414036e04cf2d38d1b31dd58a41190fdb13cc8",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/993a5b37d3e55e73.mp3",
+      "bytes": 257324
+    },
+    "public/local-course-assets/solfeo/aurielle/9987be89b61eca8d.mp3": {
+      "sha": "2fa36a0f0906bf2d4ada3069e2e52de768b5862c32a25cee075cce372e8795b4",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/9987be89b61eca8d.mp3",
+      "bytes": 1025324
+    },
+    "public/local-course-assets/solfeo/aurielle/9acd6ed0db7788a8.mp3": {
+      "sha": "5a0f326521b888d4366a873b72820a56ab95e5b12804f055f47b34512cee1d40",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/9acd6ed0db7788a8.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/9af363f5dd1174b5.mp3": {
+      "sha": "b1b4db1419f2734758c6b6496e47b72bbeee951a947c107ac215861872cddc66",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/9af363f5dd1174b5.mp3",
+      "bytes": 1025324
+    },
+    "public/local-course-assets/solfeo/aurielle/9b240ac4d0a5da34.mp3": {
+      "sha": "51df9166d5e8cb44757f18f133a8869158fcadb290e965b6d1285f8d9c2eee30",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/9b240ac4d0a5da34.mp3",
+      "bytes": 257324
+    },
+    "public/local-course-assets/solfeo/aurielle/9e709269ec32fc13.mp3": {
+      "sha": "254b4143ba93d3ce6394d72ede77deadf87a730ac81683c7b79268cb61c6fc6f",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/9e709269ec32fc13.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/a1871b4f9e1fc309.mp3": {
+      "sha": "9725a4db40e0c21bb18bbe0a01caae75253f594335a10edd9229b6d4652024ac",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/a1871b4f9e1fc309.mp3",
+      "bytes": 705164
+    },
+    "public/local-course-assets/solfeo/aurielle/a19d90be7db75b46.mp3": {
+      "sha": "3f06285d52b8d783eb53a19dac66824835ae386499c2a3c90197212f9044a666",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/a19d90be7db75b46.mp3",
+      "bytes": 401324
+    },
+    "public/local-course-assets/solfeo/aurielle/a2398f3ae0c55b36.mp3": {
+      "sha": "527183f63a0488b17ce0d080f833debc80e4ce5ab3d06aed94585c7a57f39ec2",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/a2398f3ae0c55b36.mp3",
+      "bytes": 97004
+    },
+    "public/local-course-assets/solfeo/aurielle/a2bae7e53ec2bd87.mp3": {
+      "sha": "bac9bb7b55010d3099c18677ff7f69eb316402df1d9afc4eb4af7aa846643c85",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/a2bae7e53ec2bd87.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/a445fa03768f733f.mp3": {
+      "sha": "16b5e2eb4caa0cdedc010cc91bd901cfd18360a828c0fb230d123f0cd4c96e55",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/a445fa03768f733f.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/a545e34345ab08a9.mp3": {
+      "sha": "836cd05879eea2fda7842441bb4ef9310a7d97c13e0a372b57edc3c0eaef64fd",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/a545e34345ab08a9.mp3",
+      "bytes": 705164
+    },
+    "public/local-course-assets/solfeo/aurielle/a551a0499b30c27f.mp3": {
+      "sha": "cbc4cf2a980a85c35a9e058d390149d3709ef5a17646575fe00744e6185b926e",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/a551a0499b30c27f.mp3",
+      "bytes": 129164
+    },
+    "public/local-course-assets/solfeo/aurielle/a621693b6e5a80c1.mp3": {
+      "sha": "dafa4e99f9f433c916380d0037865ef2b81062e6706c35b040ff23863901657e",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/a621693b6e5a80c1.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/a75c2c8e8d18ee58.mp3": {
+      "sha": "aa91f19e1d5af4eb6a30dfb570dffb0d4f0fd6e43d0deeb807f96689e3dab0fc",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/a75c2c8e8d18ee58.mp3",
+      "bytes": 241004
+    },
+    "public/local-course-assets/solfeo/aurielle/a7c84d61962fe353.mp3": {
+      "sha": "2d71faec7f8dbb72510fe7d9a6d560797f9bb38ecc9686f0f5da9d914d907dab",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/a7c84d61962fe353.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/a7ce40b52da2acc7.mp3": {
+      "sha": "db22c750f7651dddc21e818824e5a84bb3d362350401e59fd1a8e7d9b197467b",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/a7ce40b52da2acc7.mp3",
+      "bytes": 577004
+    },
+    "public/local-course-assets/solfeo/aurielle/a90459a1e8854c1f.mp3": {
+      "sha": "b944e036fb92a107be22e6e3cf6852d62e0e14049e4250395a28baedafd7d304",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/a90459a1e8854c1f.mp3",
+      "bytes": 129164
+    },
+    "public/local-course-assets/solfeo/aurielle/ab057a22cae753ee.mp3": {
+      "sha": "6cf412c516a61eb2a0e7aa28ebd422f52e33f0c6a756b9080e4a3b02c3e3925a",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/ab057a22cae753ee.mp3",
+      "bytes": 385004
+    },
+    "public/local-course-assets/solfeo/aurielle/ab3151bc3bc29430.mp3": {
+      "sha": "fdd33f8b981840ec23539d2d77fd216cb0b733a5f5c568845f975ec8a2979a64",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/ab3151bc3bc29430.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/ab47a2cd36325479.mp3": {
+      "sha": "880045e314acc17ff884821aecffc61f5a05ac6372ed794f31232e9b89783150",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/ab47a2cd36325479.mp3",
+      "bytes": 577004
+    },
+    "public/local-course-assets/solfeo/aurielle/ab53bb1096cc9d74.mp3": {
+      "sha": "36f1f23387fd75d298608122466eb5b5df2064a48eb436ce04155b9b191c9e5b",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/ab53bb1096cc9d74.mp3",
+      "bytes": 577004
+    },
+    "public/local-course-assets/solfeo/aurielle/abd5121a7098ecd2.mp3": {
+      "sha": "23c627da572e24f9485db933803619a95dcd080292d41e6fb4c99b8b8815ad6e",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/abd5121a7098ecd2.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/ad05c20ea768d4d4.mp3": {
+      "sha": "2429cb2363e4fdb1f9e493937dc772ce9aecfbbf6cd22e4439aeb680434302e0",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/ad05c20ea768d4d4.mp3",
+      "bytes": 705164
+    },
+    "public/local-course-assets/solfeo/aurielle/ad0d9bb2383943e0.mp3": {
+      "sha": "f2a3ad3561e2b621d3e817de3e56b3091a4acebd573266b484b20bf78a697b9c",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/ad0d9bb2383943e0.mp3",
+      "bytes": 61004
+    },
+    "public/local-course-assets/solfeo/aurielle/ad3b7fd204b17174.mp3": {
+      "sha": "9908580a0b2677b164633b6a36438c094aa2f2d00b773a4d60c81cdce3d1912e",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/ad3b7fd204b17174.mp3",
+      "bytes": 577004
+    },
+    "public/local-course-assets/solfeo/aurielle/ada668387c04f352.mp3": {
+      "sha": "af70ca3b5f6ee7d1d48173413a4055a54b1af6e0fa68dca9902e22db1fdaef28",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/ada668387c04f352.mp3",
+      "bytes": 61004
+    },
+    "public/local-course-assets/solfeo/aurielle/ae427e0100d6764b.mp3": {
+      "sha": "6d0a924e72c10e5c3370dcff6aeb44fcf921cc7ddefe7e8acb2dce54a9a80402",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/ae427e0100d6764b.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/aee09f2dca0b6d8f.mp3": {
+      "sha": "e35555467b1f2a2e883bffda1b7d49ab6b6089e2ec4c93f13f8632b264745d52",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/aee09f2dca0b6d8f.mp3",
+      "bytes": 129164
+    },
+    "public/local-course-assets/solfeo/aurielle/b077175d79ed1cab.mp3": {
+      "sha": "6de44506fbf4322a774b1f01e6638e6947f225edef1a319ac0d8e0251896b9ec",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/b077175d79ed1cab.mp3",
+      "bytes": 97004
+    },
+    "public/local-course-assets/solfeo/aurielle/b27eca47217e7c71.mp3": {
+      "sha": "fa276caefaa10dedb9705744deb7dd9a9e94d1e2e7d100908d60924b9d04a681",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/b27eca47217e7c71.mp3",
+      "bytes": 61004
+    },
+    "public/local-course-assets/solfeo/aurielle/b297999ce7105c4c.mp3": {
+      "sha": "3cb2c1839b021165508b34ad78cab9b9a717a5d775c0d34a4a28357c02d860fb",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/b297999ce7105c4c.mp3",
+      "bytes": 401324
+    },
+    "public/local-course-assets/solfeo/aurielle/b2e3bde585b7e575.mp3": {
+      "sha": "b81408daa9f362016850b5daac522a2e27530b14fa735c012912c7884f0d798e",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/b2e3bde585b7e575.mp3",
+      "bytes": 61004
+    },
+    "public/local-course-assets/solfeo/aurielle/b310eb277e2194e5.mp3": {
+      "sha": "c2dd7d60cbc2f01f5e6c0d17f4ace8414692c94a47c90f8ab575997f7d7a74e2",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/b310eb277e2194e5.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/b32dafa1aecc5347.mp3": {
+      "sha": "8f48ca5af0327d55822b60741def61be20d9e42f7a2eeb89247d23b0398cfb26",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/b32dafa1aecc5347.mp3",
+      "bytes": 129164
+    },
+    "public/local-course-assets/solfeo/aurielle/b3c90f66850e4bc4.mp3": {
+      "sha": "9756b8870dd85f18ca1d88921e0b9796ab9cdee2ac3ef0ad40f9fb353d138bde",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/b3c90f66850e4bc4.mp3",
+      "bytes": 61004
+    },
+    "public/local-course-assets/solfeo/aurielle/b43445ee106396c6.mp3": {
+      "sha": "aee1eb9f89a4a028b2b8a15d1fcdf5179c7fc675b204d1a30a09b32032018fb5",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/b43445ee106396c6.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/b44de2846315c0b6.mp3": {
+      "sha": "4ffbecb902dc80fa6ab53925279484b6feb7478c251326da19979006555e8d47",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/b44de2846315c0b6.mp3",
+      "bytes": 1025324
+    },
+    "public/local-course-assets/solfeo/aurielle/b4e9ffb781a48307.mp3": {
+      "sha": "f6fa0428caa881ee9740d00135812cf1148954a7a0fcdbc924ff17962ae47cd9",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/b4e9ffb781a48307.mp3",
+      "bytes": 61004
+    },
+    "public/local-course-assets/solfeo/aurielle/b511dbc3599fa1b7.mp3": {
+      "sha": "894585a0bd7d45f3b5c8bcceb6a8b3c85f9ce0a65a6872375e6d27bc6c14479b",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/b511dbc3599fa1b7.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/b51bc38b42251309.mp3": {
+      "sha": "87e2fe801ad777a739d1592d99efa7896d4eb2b09819fbeda006fc1c2506ca92",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/b51bc38b42251309.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/b5567812d67b7622.mp3": {
+      "sha": "cf04052d40059175d2acd7cc03ea3684195ce2beb6697c44acfe7775cd5bf73d",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/b5567812d67b7622.mp3",
+      "bytes": 705164
+    },
+    "public/local-course-assets/solfeo/aurielle/b5e76d692ab117cb.mp3": {
+      "sha": "ecb34a162923ca149b4f98002319e4eba9496d4e6ad4248ad76524160322ab44",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/b5e76d692ab117cb.mp3",
+      "bytes": 577004
+    },
+    "public/local-course-assets/solfeo/aurielle/b687b7fb5d2097b3.mp3": {
+      "sha": "ca0fff24ee2d07acbd6dcb3a8c6b5416aef7345b090a93ae738245fc09946279",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/b687b7fb5d2097b3.mp3",
+      "bytes": 385004
+    },
+    "public/local-course-assets/solfeo/aurielle/b7267ca3778d130b.mp3": {
+      "sha": "4edf5e65bec480c1a6ffc10c1540489c6eb70af51761f14040690b75af4c7128",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/b7267ca3778d130b.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/b7abaff448782e20.mp3": {
+      "sha": "9e555766e3f46af468be81c16833999ef70f58bbff4d7571cf451b02a89f6b73",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/b7abaff448782e20.mp3",
+      "bytes": 129164
+    },
+    "public/local-course-assets/solfeo/aurielle/b7d32c0fd72b6945.mp3": {
+      "sha": "f6ffde93b8d302499a21237b4f460a70e0daf314148da4b88f65a7d9da9f6961",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/b7d32c0fd72b6945.mp3",
+      "bytes": 97004
+    },
+    "public/local-course-assets/solfeo/aurielle/b89ede71102e3029.mp3": {
+      "sha": "f1e470aa9a136c4449f785eaaf6f442a28c660d77296eea96e45cd102a68d768",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/b89ede71102e3029.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/b8d4aada13a350d0.mp3": {
+      "sha": "f0fb8536f62b06e728ce54bbd402b1b201a6bffe8e297aaaeaab10684cc704fd",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/b8d4aada13a350d0.mp3",
+      "bytes": 385004
+    },
+    "public/local-course-assets/solfeo/aurielle/b943a9676289e1cf.mp3": {
+      "sha": "d2b1249000808d345aaf79b20a9d37320d93894ef26b2afe7d8cffcdff6a70b3",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/b943a9676289e1cf.mp3",
+      "bytes": 705164
+    },
+    "public/local-course-assets/solfeo/aurielle/b96417cbc6dfbc55.mp3": {
+      "sha": "5130c08e3f673db09402e957699d67b11d078df4d2ae6b2207516a0240e51f4e",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/b96417cbc6dfbc55.mp3",
+      "bytes": 129164
+    },
+    "public/local-course-assets/solfeo/aurielle/ba775feed2a35b04.mp3": {
+      "sha": "aabf242dc704ce2a346c36e8153087038fb11f8bc15a39e26f11069d53f79a9f",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/ba775feed2a35b04.mp3",
+      "bytes": 129164
+    },
+    "public/local-course-assets/solfeo/aurielle/bad31bfd38a15d7d.mp3": {
+      "sha": "77b11a204f1ddd4b85f5cb2f80f4388a42f1124969b80788c0260e1bb06eef30",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/bad31bfd38a15d7d.mp3",
+      "bytes": 705164
+    },
+    "public/local-course-assets/solfeo/aurielle/bb4d96075ed08549.mp3": {
+      "sha": "5e7de4213320d35dd8b6efe49d25341a1720f35dce2c328313cb44bd6febcef0",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/bb4d96075ed08549.mp3",
+      "bytes": 1025324
+    },
+    "public/local-course-assets/solfeo/aurielle/bb91af8b60eef947.mp3": {
+      "sha": "fa93c57bf6fcfbb123b90104cbee9fd46c32a1ed98a24742b8aa93fcdb9a0cb4",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/bb91af8b60eef947.mp3",
+      "bytes": 705164
+    },
+    "public/local-course-assets/solfeo/aurielle/bbeb2fe56c77a967.mp3": {
+      "sha": "ab9317317d72500a5ead4e23d9064fec6ca81a322089a12f9c277d2e538dc6cd",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/bbeb2fe56c77a967.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/bc41b4760c72769c.mp3": {
+      "sha": "e0914a1117262b768390f5fc467fbba8df22f24f04fe3021f8b017ce16ddb298",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/bc41b4760c72769c.mp3",
+      "bytes": 61004
+    },
+    "public/local-course-assets/solfeo/aurielle/bc4c58182103bab4.mp3": {
+      "sha": "fca8a39d15f1acd332156074444fa9fec530cb1d2d767900442865bcb50098df",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/bc4c58182103bab4.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/bc5ea8a9a13424b1.mp3": {
+      "sha": "4d540f97709a9043fb501a0a880f7d4e4c275e8e516d3a4160e236fd153f46c9",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/bc5ea8a9a13424b1.mp3",
+      "bytes": 513164
+    },
+    "public/local-course-assets/solfeo/aurielle/bc87b4096ed83295.mp3": {
+      "sha": "5f77d2b3332c26da4c79143ec5f00e67ee9367995183a09bbd3dee352a318c94",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/bc87b4096ed83295.mp3",
+      "bytes": 49004
+    },
+    "public/local-course-assets/solfeo/aurielle/bcfeec2084c9fa54.mp3": {
+      "sha": "4792f541005b34112a18fcb493ecdfa46b3d0ddbb832a0338b848fc486b5d4f0",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/bcfeec2084c9fa54.mp3",
+      "bytes": 241004
+    },
+    "public/local-course-assets/solfeo/aurielle/bd3a6db3e6751b51.mp3": {
+      "sha": "5ed10a925687706d273cd98c7babd8010ccb29c257f73186a2376754cdfb85d9",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/bd3a6db3e6751b51.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/bd4cf1da3c41d720.mp3": {
+      "sha": "2d3fd302e6429dfccdeb26964de09578a444f52d43d5ae5ee435781471420423",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/bd4cf1da3c41d720.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/bdc846a85b4020f2.mp3": {
+      "sha": "9b70a7a92e8afd5a3e56901710ddbf809b8eda48e5e033f591eb215a54cca2b5",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/bdc846a85b4020f2.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/bef9da985ee08e4c.mp3": {
+      "sha": "4106b0cf339aaf4d3ccb09c11f5f9f15be7dc504dab535a0c4d52d96ce07a0d2",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/bef9da985ee08e4c.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/c01064728f7d33ce.mp3": {
+      "sha": "11fe38210ebde17d9adcf1efe02f86fca0049b6d0cdd18f62b15877d84028cf2",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/c01064728f7d33ce.mp3",
+      "bytes": 97004
+    },
+    "public/local-course-assets/solfeo/aurielle/c0172eddb24ca21d.mp3": {
+      "sha": "618571b0757decdbddc4d791e809247a9c593a93681f255771bfce8f16c80823",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/c0172eddb24ca21d.mp3",
+      "bytes": 705164
+    },
+    "public/local-course-assets/solfeo/aurielle/c020b2ddd8038dab.mp3": {
+      "sha": "e505db26b210c587e34876b77a661c99214274403e98ba6f86e4d18d995a2543",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/c020b2ddd8038dab.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/c037d3e57c5a8635.mp3": {
+      "sha": "5625c5f2f62f232f98d392e70d80c3e0e8b6d5611271902c7072a35a652507d4",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/c037d3e57c5a8635.mp3",
+      "bytes": 1025324
+    },
+    "public/local-course-assets/solfeo/aurielle/c1bb2dfbd719eea3.mp3": {
+      "sha": "6e83ce75ffcab65cb185df4cf64b6469e03bd6d74d5ba961354bdd514dcf6630",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/c1bb2dfbd719eea3.mp3",
+      "bytes": 577004
+    },
+    "public/local-course-assets/solfeo/aurielle/c1fb243c12416106.mp3": {
+      "sha": "6388418ac780f32e0bebfba3c759b39977690d567715301d236cb0289fd40f3c",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/c1fb243c12416106.mp3",
+      "bytes": 705164
+    },
+    "public/local-course-assets/solfeo/aurielle/c2488e928bc7381e.mp3": {
+      "sha": "54e6d7c54370f6989cb755ee43c1f1ce2b0f27f56b2199c3db750637f2ddce81",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/c2488e928bc7381e.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/c301eb7ec5d8d4a2.mp3": {
+      "sha": "e1efaf787085b5cde2d35e3691fd575ddbf489696ddcea2a9f44e29f4a6e15dd",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/c301eb7ec5d8d4a2.mp3",
+      "bytes": 401324
+    },
+    "public/local-course-assets/solfeo/aurielle/c59ff32160d1036d.mp3": {
+      "sha": "4a40e396cfbc392d404da97985b278ba0b9a09e4c3f4288c8c4c072fffda4114",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/c59ff32160d1036d.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/c5c6a2a40c8e67be.mp3": {
+      "sha": "c5a6aab8b3b85dd881d284ebbdf7c33ba33e76966dfd3ed204da857042ae5ac0",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/c5c6a2a40c8e67be.mp3",
+      "bytes": 193004
+    },
+    "public/local-course-assets/solfeo/aurielle/c5cdad8fab7077d1.mp3": {
+      "sha": "046f8cb6696e475336e5d64643b4c987ec5c9f5347b6a4d26537410bd26e2eeb",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/c5cdad8fab7077d1.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/c67eecadd76fecc3.mp3": {
+      "sha": "dbf605ff703c04e98886c05201936c0c1b7e9f91a5d05bf6f788223380f64d36",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/c67eecadd76fecc3.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/c6858d127115deb4.mp3": {
+      "sha": "af6ddcf8004dafc71594d46e21895da04cb4e07232bfe6f3c011fbaf4bab1ee6",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/c6858d127115deb4.mp3",
+      "bytes": 705164
+    },
+    "public/local-course-assets/solfeo/aurielle/c7ceef1a31012568.mp3": {
+      "sha": "3ebba2db7f016e27ce78f9a1aaf836f127cabf02b71f099cf964ff8eb2631405",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/c7ceef1a31012568.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/c872709776fc5d71.mp3": {
+      "sha": "46a2e72c1f4025424f2bf68e29c44fdc1d35642c9a081811b13d0084bf6b689a",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/c872709776fc5d71.mp3",
+      "bytes": 577004
+    },
+    "public/local-course-assets/solfeo/aurielle/c8ebf4f2415ceb88.mp3": {
+      "sha": "0ebc3e29ee1663468a5514a299d3f2bd498c96cd8a3292ce28ab196fd76b5fb2",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/c8ebf4f2415ceb88.mp3",
+      "bytes": 241004
+    },
+    "public/local-course-assets/solfeo/aurielle/c9957ee1d7eb6d47.mp3": {
+      "sha": "4c0fa7dccc9c04f15c7da3a3e5395ff74db3004ec4da3dec0a259dcc96d0d7f4",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/c9957ee1d7eb6d47.mp3",
+      "bytes": 129164
+    },
+    "public/local-course-assets/solfeo/aurielle/c9a0b02b844ce089.mp3": {
+      "sha": "f5d6c86347f2bfbf7bd1e4cc76d35e95f6818b1b41c1200bda3c694e1e8108e1",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/c9a0b02b844ce089.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/c9a2345a9693ddac.mp3": {
+      "sha": "2a078fb1e5befbe714afc8fa7a6b7ca636d97a594f87eaa50e89026ff6574e5f",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/c9a2345a9693ddac.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/c9ec239c9d95d9fc.mp3": {
+      "sha": "c7436689bde3266710e9f65252507e7427278cf25236c13dcb0dff042f112014",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/c9ec239c9d95d9fc.mp3",
+      "bytes": 193004
+    },
+    "public/local-course-assets/solfeo/aurielle/cb208ac56b92392f.mp3": {
+      "sha": "b3892c622998fdacb084ec37c24ca926fda42b29e1d2c4837f62c4450e938c0a",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/cb208ac56b92392f.mp3",
+      "bytes": 49004
+    },
+    "public/local-course-assets/solfeo/aurielle/cc0ccfa80798729a.mp3": {
+      "sha": "ee2210237a95c22dceae1953c2f5ffefbe28675db0a3915b9ab0b5ac47b1d36a",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/cc0ccfa80798729a.mp3",
+      "bytes": 705164
+    },
+    "public/local-course-assets/solfeo/aurielle/cc112109a0a8a89f.mp3": {
+      "sha": "e3a720beff766269cf6c6fb37e4084fba965269189baecce1df16a3b5073c36a",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/cc112109a0a8a89f.mp3",
+      "bytes": 61004
+    },
+    "public/local-course-assets/solfeo/aurielle/cca1cf77e67f7469.mp3": {
+      "sha": "0ebef0216f6159c53fb909f023790985a005fe5ddfcefb526db1a200d1ebef8a",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/cca1cf77e67f7469.mp3",
+      "bytes": 401324
+    },
+    "public/local-course-assets/solfeo/aurielle/ccf5833c0adcd5d6.mp3": {
+      "sha": "aa09ebe7d7722adcf672de6aaa4d53b95e215b9e1f211ae900aa8f7c98ab9a20",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/ccf5833c0adcd5d6.mp3",
+      "bytes": 97004
+    },
+    "public/local-course-assets/solfeo/aurielle/cd59c99bd6a74b01.mp3": {
+      "sha": "7ac595bba2f472ea78d04afc633754b3300a46c62a352499af0c6009b574b0b5",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/cd59c99bd6a74b01.mp3",
+      "bytes": 1025324
+    },
+    "public/local-course-assets/solfeo/aurielle/cd6163cd1bf7c147.mp3": {
+      "sha": "2aa521773c39d340d70e59d4f42fc19ed9b441ecdeb93d51b1812afa91c83c9a",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/cd6163cd1bf7c147.mp3",
+      "bytes": 61004
+    },
+    "public/local-course-assets/solfeo/aurielle/cd7f4c021df4778a.mp3": {
+      "sha": "a3f4c04a59cc2805b5066f691dfcedcf07507a41d04a6762748b3826e263d713",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/cd7f4c021df4778a.mp3",
+      "bytes": 705164
+    },
+    "public/local-course-assets/solfeo/aurielle/ce65853747022337.mp3": {
+      "sha": "bf465e90ba40664b749e488270be5218baf178197a8d416e252e5fb00ba27dde",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/ce65853747022337.mp3",
+      "bytes": 129164
+    },
+    "public/local-course-assets/solfeo/aurielle/ceda95f64ec56d02.mp3": {
+      "sha": "3ec7bad24bf7b7559823d2332428551ddcc4538412500dec07ce427a7b8053e8",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/ceda95f64ec56d02.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/cf330e17567e18fb.mp3": {
+      "sha": "ee4036d2310555525cab6699702cb5e8c4e854ac4e2269c5e80a5633acf8537a",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/cf330e17567e18fb.mp3",
+      "bytes": 401324
+    },
+    "public/local-course-assets/solfeo/aurielle/cfc7daa5c7622fa7.mp3": {
+      "sha": "d751af14040efae05f8c382def7c12881f0ce52801a5eada2611d0b94f87979e",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/cfc7daa5c7622fa7.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/d0cbd129306934d9.mp3": {
+      "sha": "bbc1e70cf0c0de5e6219e0fc542a7611fefa9e0c18794b31a34cb73a81c5b995",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/d0cbd129306934d9.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/d2afa543aba8d3e3.mp3": {
+      "sha": "63d6fc6a394de03415324804a47cec752e51f61bbf57d4f56a7605bd4f4b16c2",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/d2afa543aba8d3e3.mp3",
+      "bytes": 129164
+    },
+    "public/local-course-assets/solfeo/aurielle/d319529e2f3d3bd6.mp3": {
+      "sha": "1792ccc4ed24053a948e9519d74db993785b41f94e134c530a8bd5cfa9414345",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/d319529e2f3d3bd6.mp3",
+      "bytes": 705164
+    },
+    "public/local-course-assets/solfeo/aurielle/d332858ff9e749ef.mp3": {
+      "sha": "f50c13e00145ea7162efb08d55a674d47e314c747f652af7732b08eac344a1a5",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/d332858ff9e749ef.mp3",
+      "bytes": 129164
+    },
+    "public/local-course-assets/solfeo/aurielle/d353cefd936fe0cd.mp3": {
+      "sha": "b3c96e2e8d28fb0398f0853b6ff0f897c16ec70f799313ec6c6b9e271449503e",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/d353cefd936fe0cd.mp3",
+      "bytes": 577004
+    },
+    "public/local-course-assets/solfeo/aurielle/d50239c40bb11d32.mp3": {
+      "sha": "ecbdd81e64d97bca46b895ad7ed45f2c982cabe703439174cae0c999d5100b5f",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/d50239c40bb11d32.mp3",
+      "bytes": 705164
+    },
+    "public/local-course-assets/solfeo/aurielle/d5ed55710d419ce7.mp3": {
+      "sha": "1a66136737be7fa310b824e2388f524acd0e7e3e2bfb673b732f682d7a0609d6",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/d5ed55710d419ce7.mp3",
+      "bytes": 61004
+    },
+    "public/local-course-assets/solfeo/aurielle/d6c6abb1c2acd2f5.mp3": {
+      "sha": "af1a024121ca5a95557fbb05e66c58cd28f833f06604f99a4afe22ec84c03e06",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/d6c6abb1c2acd2f5.mp3",
+      "bytes": 49004
+    },
+    "public/local-course-assets/solfeo/aurielle/d79020aabd55631a.mp3": {
+      "sha": "8b0dca790165cb7dfc8b48c57c1fbb54283a9c46664a5b98d61eaa338a3fe0ff",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/d79020aabd55631a.mp3",
+      "bytes": 49004
+    },
+    "public/local-course-assets/solfeo/aurielle/d7e9370b68ec3239.mp3": {
+      "sha": "ff51a093955cd55dac96bd9402a09a868e0ff9ef71a3671fd0b677a952c26eb7",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/d7e9370b68ec3239.mp3",
+      "bytes": 577004
+    },
+    "public/local-course-assets/solfeo/aurielle/d8016f0a791b8506.mp3": {
+      "sha": "172b7ec53831b213a1ae4e105c552fb6d8fff6b3ea910205b938e30eeb71056a",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/d8016f0a791b8506.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/d8abd25b8b5bb0bf.mp3": {
+      "sha": "e813cbe8725b67d84c3f92b4e80e46009881ddc3d0fee569f8af8904f7ae9d47",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/d8abd25b8b5bb0bf.mp3",
+      "bytes": 129164
+    },
+    "public/local-course-assets/solfeo/aurielle/da1b4da6ec1b5654.mp3": {
+      "sha": "4eea3daf6c8a1887b698bb0aa7418ad4565206e62fe1952681f839432a07df59",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/da1b4da6ec1b5654.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/da7ae9391f6f769d.mp3": {
+      "sha": "7fd8988ea03b07424b9b0d4cf31a4676e219eedb44cf97e9179bf53c70770a8e",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/da7ae9391f6f769d.mp3",
+      "bytes": 1025324
+    },
+    "public/local-course-assets/solfeo/aurielle/dc7bcc28f0a4a8d6.mp3": {
+      "sha": "091ac9f03f9ef4bd44d469b485607a8e76e468fcdb9d5143b8ab52e65eec4977",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/dc7bcc28f0a4a8d6.mp3",
+      "bytes": 97004
+    },
+    "public/local-course-assets/solfeo/aurielle/dd89c592b261fed8.mp3": {
+      "sha": "34c9cd480b4d22bb862c6d71ea0d03d628b4f21446bd0f843773b91fdd88f9cf",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/dd89c592b261fed8.mp3",
+      "bytes": 241004
+    },
+    "public/local-course-assets/solfeo/aurielle/df67e4374c81d595.mp3": {
+      "sha": "ddd58a381776694575c50b07ac930b70b9ff1d9b91dfa56a6f10c201a238e2c2",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/df67e4374c81d595.mp3",
+      "bytes": 97004
+    },
+    "public/local-course-assets/solfeo/aurielle/dfdf0999af2c9647.mp3": {
+      "sha": "f043b7a09fe9f5c7ad425c06ae3040022673051dba94e7ebc54e8dbbb846b6f9",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/dfdf0999af2c9647.mp3",
+      "bytes": 129164
+    },
+    "public/local-course-assets/solfeo/aurielle/e05aa73eca4b082c.mp3": {
+      "sha": "e3a1560ec0a733e43bede86ffadaf1c719889ba7388b48b830cf902803454757",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/e05aa73eca4b082c.mp3",
+      "bytes": 129164
+    },
+    "public/local-course-assets/solfeo/aurielle/e08b640f55ebe885.mp3": {
+      "sha": "b3d12160ecc1888e30220744a6d8d493b0c91f8c3d90e9f92e5efc7396292881",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/e08b640f55ebe885.mp3",
+      "bytes": 61004
+    },
+    "public/local-course-assets/solfeo/aurielle/e0bf19a977ceeeb5.mp3": {
+      "sha": "f7c7bd719ecd36aeeedbf078194d73b47a3914a52cf6878f207da2bf9b74f294",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/e0bf19a977ceeeb5.mp3",
+      "bytes": 1025324
+    },
+    "public/local-course-assets/solfeo/aurielle/e1b111bbd2ced6fb.mp3": {
+      "sha": "fc867bf712a69f88aea87aedbe18cb4a73715a2d4df7635ce68ad8d4719eefb1",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/e1b111bbd2ced6fb.mp3",
+      "bytes": 97004
+    },
+    "public/local-course-assets/solfeo/aurielle/e1be6d484b49db80.mp3": {
+      "sha": "10c1f410fcf8edd34f3ffa87df9f04ab24acb0a83fd66f05a9bd7ae430233aa8",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/e1be6d484b49db80.mp3",
+      "bytes": 401324
+    },
+    "public/local-course-assets/solfeo/aurielle/e1e325d289da7264.mp3": {
+      "sha": "3ab5be1e26cc195afafcb1e0f424358b5fe44581dd10cd438c54d01cac494cfd",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/e1e325d289da7264.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/e2a415353a9bd3db.mp3": {
+      "sha": "9185febb62a2d3af1605b164aa71f601712a2bdf96c06b10efe097367a79f7a3",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/e2a415353a9bd3db.mp3",
+      "bytes": 49004
+    },
+    "public/local-course-assets/solfeo/aurielle/e2d0ae3ce06cc61a.mp3": {
+      "sha": "6b54aa5a9a78ea5ff75a33d9cef5392b9f4744b35363cd581f9d0cf5c954e891",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/e2d0ae3ce06cc61a.mp3",
+      "bytes": 705164
+    },
+    "public/local-course-assets/solfeo/aurielle/e2da8db31ae00861.mp3": {
+      "sha": "c821b5c9504e069ca52bde724ec616a5f837b93b4610546c271b3035b308fd25",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/e2da8db31ae00861.mp3",
+      "bytes": 1025324
+    },
+    "public/local-course-assets/solfeo/aurielle/e3a51cad54b9245d.mp3": {
+      "sha": "86d029e2307b61433cf7dcb817b9521d43d92fd941eb7a58df26abc7d4882498",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/e3a51cad54b9245d.mp3",
+      "bytes": 129164
+    },
+    "public/local-course-assets/solfeo/aurielle/e4787dfb59980929.mp3": {
+      "sha": "5bfb28c622d16ac655617ff4640d171e3c8fba4d1ffef440de834745f425fefa",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/e4787dfb59980929.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/e4aa5e58c3b239a6.mp3": {
+      "sha": "22efa679a9f9d1d55047a2d5d04262957fa3eb9c290d1caa5a1c7f54b2b9bf61",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/e4aa5e58c3b239a6.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/e5bacc13176e433f.mp3": {
+      "sha": "530caa8d4d2a436f33a0eb6d2a4b243b670eaaaa97ac854293fd8ab4b8a3934f",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/e5bacc13176e433f.mp3",
+      "bytes": 129164
+    },
+    "public/local-course-assets/solfeo/aurielle/e654254ec3c3285e.mp3": {
+      "sha": "7795c60f7baa8d28d56879edea3fa504dba4b5b893f9d2abc89eb77706dc620b",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/e654254ec3c3285e.mp3",
+      "bytes": 401324
+    },
+    "public/local-course-assets/solfeo/aurielle/e65aafa893b36268.mp3": {
+      "sha": "20fa0fbc9c2f93af706e413e81391364b429fa4d03af064acf3e77e0f38ba716",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/e65aafa893b36268.mp3",
+      "bytes": 401324
+    },
+    "public/local-course-assets/solfeo/aurielle/e66cdf1448db674c.mp3": {
+      "sha": "7c73ff419513413c17a5d9241ad82f07dcd84ffb60bf4d92b9dfb037430b3673",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/e66cdf1448db674c.mp3",
+      "bytes": 241004
+    },
+    "public/local-course-assets/solfeo/aurielle/e6ddc5b7cf7b4653.mp3": {
+      "sha": "f45b34e7cb5e638e42e0aaf7b7ccfa32211fe0d56ea91344ac9fe7b269691bf1",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/e6ddc5b7cf7b4653.mp3",
+      "bytes": 833324
+    },
+    "public/local-course-assets/solfeo/aurielle/e7d715c686a0de36.mp3": {
+      "sha": "22910345351f2106843fa631b10fdc04022a53dbadac50c88450f638b6323835",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/e7d715c686a0de36.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/e7f6c8046b36e554.mp3": {
+      "sha": "8cbe59f9e925a61163427a1bd304b15ec8c928799236f69b94c5b7c2daff69c8",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/e7f6c8046b36e554.mp3",
+      "bytes": 705164
+    },
+    "public/local-course-assets/solfeo/aurielle/e80ff57b082a1a7d.mp3": {
+      "sha": "c7943c211a98360c21cd76145b77bb304b8e87a7b48ef2fe274e1f1fa4c2ca32",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/e80ff57b082a1a7d.mp3",
+      "bytes": 257324
+    },
+    "public/local-course-assets/solfeo/aurielle/e92898209385fa46.mp3": {
+      "sha": "df87f9acc569c608e297d344a6bb84d03a07cafc930315088550bf4ed3ac4630",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/e92898209385fa46.mp3",
+      "bytes": 401324
+    },
+    "public/local-course-assets/solfeo/aurielle/e92bfaca1ca55d6a.mp3": {
+      "sha": "1048aa4d54f165a896c860f353c2a0768a3d9796a1da8f2fc8b29f4e340b1e51",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/e92bfaca1ca55d6a.mp3",
+      "bytes": 1025324
+    },
+    "public/local-course-assets/solfeo/aurielle/e9ea60c953668e05.mp3": {
+      "sha": "361b701f0e57a0b232de776533aaeaa2809bed52f605a44bc309d1b9543828d7",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/e9ea60c953668e05.mp3",
+      "bytes": 1025324
+    },
+    "public/local-course-assets/solfeo/aurielle/ea27d3bc746ad36a.mp3": {
+      "sha": "790352e90056af8a7b574c3ea2189c95c0111cab0696e1cba196057b65e0dd7d",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/ea27d3bc746ad36a.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/eb4d4485a1bc8907.mp3": {
+      "sha": "290d1a7fa878e11af2c05d78e3c16f87c3d9bb732fa80edb4b54a850852ba91a",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/eb4d4485a1bc8907.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/ecb30fb3f8273603.mp3": {
+      "sha": "b5b308ac6e6d8ca649a5751aa4518ff7e8b419b6ce43c1ef3aa4b798c5258c1a",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/ecb30fb3f8273603.mp3",
+      "bytes": 385004
+    },
+    "public/local-course-assets/solfeo/aurielle/edf01e7e75bced64.mp3": {
+      "sha": "b71f1aec5b402b9a31021c4ae644dc5dbb421fb16634b73084460be4c4938d88",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/edf01e7e75bced64.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/ee397ed61f36e4f6.mp3": {
+      "sha": "056ae873bf3e6a27109d73704ccb2314fdd554acebc61eb598e08dea542d4b63",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/ee397ed61f36e4f6.mp3",
+      "bytes": 513164
+    },
+    "public/local-course-assets/solfeo/aurielle/eeafeef588b75ebd.mp3": {
+      "sha": "f6104d9e803b8b701baefaeb7da3bfb38d4436cebd6dc41d256c8253a3127b0d",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/eeafeef588b75ebd.mp3",
+      "bytes": 1025324
+    },
+    "public/local-course-assets/solfeo/aurielle/f0ad012eaf4222f8.mp3": {
+      "sha": "65c9f8dfff2ccfad6e930f75da15f3b37a549e874ab8f0a2186c8792149fa34a",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/f0ad012eaf4222f8.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/f0dc703abfd54656.mp3": {
+      "sha": "c58ba9e25c6966e0fd14a01652c9de7fc87d198b9733f0c2dc72846958c89cc5",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/f0dc703abfd54656.mp3",
+      "bytes": 129164
+    },
+    "public/local-course-assets/solfeo/aurielle/f110d5d9cfe4115d.mp3": {
+      "sha": "d15f123973fbba68b8c2572a7f6c93772b4c9c03364736d1374b62293a367ed6",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/f110d5d9cfe4115d.mp3",
+      "bytes": 705164
+    },
+    "public/local-course-assets/solfeo/aurielle/f169d72116bb97bd.mp3": {
+      "sha": "4eef5091dcd58aa37d5fa7940e300832b9c1eef90011b58c306ce7e2432701c7",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/f169d72116bb97bd.mp3",
+      "bytes": 97004
+    },
+    "public/local-course-assets/solfeo/aurielle/f2afe429d6d0ac17.mp3": {
+      "sha": "3b1a0c9ec82bae9c0c93a4f9cd3b2ef76fc4f67abbdb7fa69fe225c96592abc0",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/f2afe429d6d0ac17.mp3",
+      "bytes": 129164
+    },
+    "public/local-course-assets/solfeo/aurielle/f2d7ce909356b47a.mp3": {
+      "sha": "9941a9d2f607f0566c135cca89c9ec58fcbea788c025a2f63e93224e70412626",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/f2d7ce909356b47a.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/f3026e77be404d93.mp3": {
+      "sha": "b4224011969af8f5aea4f0734ba671e08c86605df95a0853cb3862c587c03cb7",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/f3026e77be404d93.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/f3a9f83ffe58199f.mp3": {
+      "sha": "b54a54165af0064e28c92f80c94fdc7c81816487871b40a442a2c39bf1608c04",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/f3a9f83ffe58199f.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/f3eb0eb1ec6baaab.mp3": {
+      "sha": "0d9d316bd2ced401dbd1bcf5394da9607bdebb9cb6b75768e49a9171f25978c6",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/f3eb0eb1ec6baaab.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/f44c85ab4c138b6d.mp3": {
+      "sha": "72f9e5b5237a2727b61abe6c9671b05c50b59e67eab7fa7a904df3c8c3f30f56",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/f44c85ab4c138b6d.mp3",
+      "bytes": 513164
+    },
+    "public/local-course-assets/solfeo/aurielle/f4917a661bda6f06.mp3": {
+      "sha": "3cc08cbe56a7982da41cb8182717ac9f25d9148dd7a993343c59af086f391824",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/f4917a661bda6f06.mp3",
+      "bytes": 97004
+    },
+    "public/local-course-assets/solfeo/aurielle/f79950224babceba.mp3": {
+      "sha": "5da389d468100da5abd0aeb622286225e27cb601daaba65a0dbcfb70d1cc922f",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/f79950224babceba.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/f7f1227834570536.mp3": {
+      "sha": "a4e01e464dc3c4bdd6abc7e0a04329a51a0c109fac4ba37436ea292178c9aefe",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/f7f1227834570536.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/f91b4b47d06cf187.mp3": {
+      "sha": "a2c0a87a4430082050112fb255e86497782716c254f2dbc961e528d58ecf1152",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/f91b4b47d06cf187.mp3",
+      "bytes": 129164
+    },
+    "public/local-course-assets/solfeo/aurielle/f98ef3b08044b89e.mp3": {
+      "sha": "ddec98e24391b217ebd7727b426265664861e4214eebca7da38498e736064df0",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/f98ef3b08044b89e.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/fa06563e85da7564.mp3": {
+      "sha": "b1f6eb2f393903cdb87959ee16ce36bf31d53e651d016393cda31e11c19c94ab",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/fa06563e85da7564.mp3",
+      "bytes": 705164
+    },
+    "public/local-course-assets/solfeo/aurielle/fa45f8e50c877039.mp3": {
+      "sha": "fbeac54970f60eb769a2d88b56ef47fe9193c0bafef096f18cff024caf25ae79",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/fa45f8e50c877039.mp3",
+      "bytes": 49004
+    },
+    "public/local-course-assets/solfeo/aurielle/fa78f72ef91a4a7e.mp3": {
+      "sha": "e86aae944c83de55e6bf9ef72cbeef43b98bdec9501634a9ca49012b43e23b8e",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/fa78f72ef91a4a7e.mp3",
+      "bytes": 121004
+    },
+    "public/local-course-assets/solfeo/aurielle/fc064c86e96a2236.mp3": {
+      "sha": "b52b3d53c9417db8271c9c62d1b63f0cff0c8ed79549edf0563ccd7b36df5199",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/fc064c86e96a2236.mp3",
+      "bytes": 61004
+    },
+    "public/local-course-assets/solfeo/aurielle/fc1cab48d15822b0.mp3": {
+      "sha": "7c2517d4791ecb04505117532144354ca73792454dd93214f6785c7aac3c2c53",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/fc1cab48d15822b0.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/fd28a2f417ff7dd6.mp3": {
+      "sha": "3a6ccb4b8861600168a38ebd5e44997d6d53bad87638bae2539259b345362294",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/fd28a2f417ff7dd6.mp3",
+      "bytes": 401324
+    },
+    "public/local-course-assets/solfeo/aurielle/fd6acd77ee9e18c7.mp3": {
+      "sha": "b3601d0b7a9879d90a978e76901d781da51d7b300d07ce3a3caf3a890970eaec",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/fd6acd77ee9e18c7.mp3",
+      "bytes": 401324
+    },
+    "public/local-course-assets/solfeo/aurielle/fdd64a277478ea45.mp3": {
+      "sha": "e267f9e4a4b971572a870a34cd3ccef42773c37017f13bc858e4184dee31fff9",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/fdd64a277478ea45.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/fe344bebdae4b079.mp3": {
+      "sha": "2a263814017a6da9aa6ac0cb4a611fdf432b9c353d5b8c057b675ff7794d8a15",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/fe344bebdae4b079.mp3",
+      "bytes": 61004
+    },
+    "public/local-course-assets/solfeo/aurielle/ff464f668a43c5d4.mp3": {
+      "sha": "b221b5526b081286460ca4f087b9b5f77d5488b57a5c4b0112faf9f80410bab7",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/ff464f668a43c5d4.mp3",
+      "bytes": 449324
+    },
+    "public/local-course-assets/solfeo/aurielle/ffea3bd44c611f56.mp3": {
+      "sha": "a3fee98f9d24cf1570f7096e10c04fd7cc53df8a0f452eed194d402cdf34fa9e",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/ffea3bd44c611f56.mp3",
+      "bytes": 1025324
+    },
+    "public/local-course-assets/solfeo/aurielle/fff91f6149788259.mp3": {
+      "sha": "8f3f44879a1d77a8caa9e572548b512d9311678a318b9c1400f372ab214506b0",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-aurielle/local-course-assets/solfeo/aurielle/fff91f6149788259.mp3",
+      "bytes": 705164
     }
   }
 }

@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { useTranslation } from '@/components/language-provider'
 import { BOOK_SOUND_STOP } from '@/lib/solfeo/book-playback'
 import type { DemonstrationSettings } from './use-note-demonstration'
+import { useCourseVoice } from './aurielle-provider'
 import { LessonSoundChoice } from './human-voice-placeholder'
 
 type Recording = { src: string | null; editor: boolean }
@@ -32,7 +33,10 @@ export function StaircaseVoice({ settings, onNote, children }: {
   const es = useTranslation().locale === 'es'
   const { src, editor } = useContext(RecordingContext)
   const [preview, setPreview] = useState<string | null>(null)
-  const [preferVoice, setPreferVoice] = useState(true)
+  const course = useCourseVoice()
+  const [localVoice, setLocalVoice] = useState(true)
+  const preferVoice = course.choose ? course.voice : localVoice
+  const setPreferVoice = course.choose ?? setLocalVoice
   const [status, setStatus] = useState<'loading' | 'ready' | 'playing' | 'invalid' | 'error'>('loading')
   const audio = useRef<HTMLAudioElement>(null)
   const input = useRef<HTMLInputElement>(null)
@@ -98,7 +102,7 @@ export function StaircaseVoice({ settings, onNote, children }: {
   const singing = available && preferVoice
   return <>
     <LessonSoundChoice voice={singing} onChange={available ? value => {
-      window.dispatchEvent(new Event(BOOK_SOUND_STOP))
+      if (!course.choose) window.dispatchEvent(new Event(BOOK_SOUND_STOP))
       setPreferVoice(value)
     } : undefined}/>
     {!singing && children}

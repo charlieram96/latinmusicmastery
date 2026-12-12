@@ -59,8 +59,11 @@ async function main(){
  const keys=files.map(f=>f.slice(0,16)),set=new Set(keys)
  const ready=catalog.filter(x=>set.has(x.key))
  const quiz=Object.fromEntries(ready.filter(x=>x.src).map(x=>[x.src,x.key]))
+ const images=Object.fromEntries(ready.filter(x=>x.src?.endsWith('.svg')).map(x=>[
+   x.src,[x.bpm,x.meter??4,x.duration,x.events.map(e=>[e.pitch,e.start,e.duration,e.gain])]
+ ]))
  const lessons=[...new Set(ready.map(x=>x.id))]
- fs.writeFileSync('lib/solfeo/aurielle-recordings.json',JSON.stringify({keys,quiz,lessons},null,2)+'\n')
+ fs.writeFileSync('lib/solfeo/aurielle-recordings.json',JSON.stringify({keys,quiz,lessons,images},null,2)+'\n')
  console.log({upload,changed,files:keys.length,places:ready.length,lessons:lessons.length,missing:tracks.size-keys.length})
 }
 main().catch(e=>{console.error(e.message);process.exitCode=1})

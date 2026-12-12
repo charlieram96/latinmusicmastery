@@ -4,6 +4,9 @@ import { useEffect, useState } from 'react'
 import { centerWholeNoteLedgers } from '@/lib/solfeo/ledger-alignment'
 import { withFinalBarlines } from '@/lib/solfeo/final-barline'
 import { staffDisplayWidth } from '@/lib/solfeo/staff-display'
+import { useCourseVoice } from '@/components/solfeo/aurielle-provider'
+import { assessmentScore } from '@/lib/solfeo/assessment-score'
+import { AudioPrompt } from './audio-prompt'
 import styles from './question-image.module.css'
 
 /** Remove only the imported paper, not notation rectangles such as rests. */
@@ -72,7 +75,11 @@ export function QuestionImage({ src, alt, className }: { src: string; alt: strin
     return () => { active = false }
   }, [src])
   const width = size?.src === src ? size.width : undefined
-  return <div className={styles.frame} data-standard-staff-image={width ? '' : undefined}>
+  const course=useCourseVoice()
+  const score=course.choose && assessmentScore(src)
+  return <><div className={styles.frame} data-standard-staff-image={width ? '' : undefined}>
     <img src={size?.src === src ? size.image : src} alt={alt} className={className} style={width ? { width, minWidth: 0, maxWidth: '100%', height: 'auto', maxHeight: 'none' } : undefined} />
   </div>
+  {score && <AudioPrompt key={src} src={src} metronome={{bpm:score[0],beatsPerBar:score[1]}}/>}
+  </>
 }

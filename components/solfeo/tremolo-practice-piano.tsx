@@ -6,7 +6,8 @@ import {useNoteDemonstration, type DemonstrationSettings} from './use-note-demon
 const naturals = ['C4','D4','E4','F4','G4','A4','B4']
 const names = ['do','re','mi','fa','sol','la','si']
 const sharps = ['C#4','D#4','F#4','G#4','A#4']
-export const tremoloPair = ['E4','G4'] as const
+import {tremoloPair} from '@/lib/solfeo/tremolo-performance'
+export {tremoloPair}
 const shortcuts = ['F','J']
 
 export function TremoloPracticePiano({es,settings,demoIndex}:{es:boolean;settings:DemonstrationSettings;demoIndex:number|null}){

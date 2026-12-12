@@ -1,4 +1,4 @@
-import {lessonNote} from '@/lib/solfeo/notes'
+import {tremoloVisualPerformance as performance} from '@/lib/solfeo/tremolo-performance'
 import {useNoteDemonstration,type DemonstrationSettings} from './use-note-demonstration'
 import {ListenExampleCard} from './listen-example-card'
 import {RhythmGlyph} from './rhythm-value-symbol'
@@ -20,23 +20,6 @@ function Half({x,y,down=false}:{x:number;y:number;down?:boolean}){
 }
 
 // Both spellings of a sustained four-beat tremolo share the same performance.
-function performance(single:boolean,whole:boolean){
- const phrase=single?
-  [['D5',1,11],['A4',.75,8],['G4',.25,1],['F4',2,23]] as const:
-  [['F4',4,46],['E5',4,46]] as const
- return phrase.flatMap(([pitch,duration,count],note)=>{
-  const weights=Array.from({length:count},(_,i)=>1+.14*Math.sin(i*2.3))
-  const total=weights.reduce((sum,weight)=>sum+weight,0)
-  let elapsed=0
-  return weights.map(weight=>{
-   const beats=weight*duration/total
-   const index=single||whole?note:note*2+Number(elapsed+beats/2>=2)
-   elapsed+=beats
-   return {frequency:lessonNote(pitch).frequency,beats,index}
-  })
- })
-}
-
 export function TremoloVisual({kind,settings}:{kind:string;settings:DemonstrationSettings}){
  const {es}=useBookTranslation()
  const player=useNoteDemonstration({...settings,bpm:72,beatsPerBar:4})

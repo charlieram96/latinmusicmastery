@@ -36,6 +36,27 @@ def midi(x):
     trk+=vlq(max(0,tick(x['duration'])-previous))+b'\xff\x2f\x00'
     return b'MThd'+struct.pack('>IHHH',6,0,1,ppq)+b'MTrk'+struct.pack('>I',len(trk))+trk
 
+def expressive_audio(audio, entry, rate):
+    # The singer supplies the timbre. Apply written accents, crescendos and
+    # forte-piano envelopes to the mono recording, preserving gain ratios.
+    if entry['module'] not in (5,7):return audio
+    notes=entry['events']
+    gains={g for e in notes for g in (e['gain'],e.get('gainAfterAttack',e['gain']))}
+    if len(gains)<2:return audio
+    ceiling=min(1/.14, .95*8388607/(max(gains)*max(1,audioop.max(audio,3))))
+    at=0
+    last=notes[0]['gain']
+    out=bytearray()
+    for first in range(0,len(audio)//3,48):
+        t=first/rate
+        while at+1<len(notes) and notes[at+1]['start']<=t:at+=1
+        e=notes[at]
+        decay=min(1,max(0,(t-e['start']-.008)/min(.072,e['duration']*.3)))
+        target=e['gain']+decay*(e.get('gainAfterAttack',e['gain'])-e['gain'])
+        last+=.23*(target-last)
+        out.extend(audioop.mul(audio[3*first:3*(first+48)],3,last*ceiling))
+    return bytes(out)
+
 def mixdown(name,check):
     cuts=json.loads((OUT/(name+'.cuts.json')).read_text())
     dest=OUT/'masters'
@@ -54,6 +75,7 @@ def mixdown(name,check):
             size=round(rate*c['duration'])
             audio=w.readframes(size)
             audio+=bytes(size*3-len(audio))
+            audio=expressive_audio(audio,BY_KEY[c['key']],rate)
             peak=audioop.max(audio,3)
             silent=sum(audioop.rms(audio[3*round(e['start']*rate):3*round((e['start']+e['duration'])*rate)],3)<120 for e in BY_KEY[c['key']]['events'])
             if peak<1000 or silent:

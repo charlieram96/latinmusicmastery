@@ -67,6 +67,7 @@ export function AudioPrompt({ src, metronome = {} }: { src: string; metronome?: 
       <span className="text-xs tabular-nums text-muted-foreground">{sound.loading ? (locale==='es'?'Cargando audio…':'Loading audio…') : preparation.count ? `${locale==='es'?'Preparación':'Count-in'}: ${preparation.count} / ${beatsPerBar}` : playing ? t('dashboard.classViewer.quiz.audio.playing') : fmt(duration)}</span>
       <div className="col-span-3 flex flex-wrap items-center gap-3 text-sm">
         {sung&&<LessonSoundChoice/>}
+        {sung&&src.includes('/examen-modulo-8/')&&src.endsWith('.svg')&&<span className="text-xs">{locale==='es'?'Escucha los compases escritos en orden, sin repeticiones ni saltos.':'Listen in written order, without repeats or jumps.'}</span>}
         {sung&&course.voice&&<span className="text-xs">{locale==='es'?'Escucha con la sílaba «la».':'Listen to the syllable “la”.'}</span>}
         <label className="flex items-center gap-2"><input type="checkbox" disabled={preparation.count>0} checked={click} onChange={e=>setClick(e.target.checked)}/>{locale==='es'?'Metrónomo':'Metronome'}</label>
         <label className="flex items-center gap-2">♩ BPM<input aria-label={locale==='es'?'Tempo del metrónomo':'Metronome tempo'} type="number" disabled={active || clipSettings.bpm !== undefined} min={20} max={300} value={playbackTempo} onChange={e=>{const n=Number(e.target.value);if(n>=20&&n<=300)setTempo(n)}} className="w-20 rounded border bg-background px-2 py-1"/></label>
