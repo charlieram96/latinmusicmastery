@@ -1,5 +1,5 @@
 {
-  "release": "2026-12-11-solfeo-outline",
+  "release": "2026-12-11-solfeo-1-1-aurielle",
   "files": {
     "public/local-course-assets/codex-ritmo/codex-ritmo-audio-corrected.mp4": {
       "sha": "0256b5ed1e952064cd822af5948d06f990f011b04fa50078b50575338895ca06",
@@ -17862,6 +17862,12 @@
       "bucket": "quiz-media",
       "key": "releases/2026-12-11-solfeo/local-course-assets/solfeo/reading-expression/module-six-final-9.svg",
       "bytes": 19137
+    },
+    "public/local-course-assets/solfeo/lesson-1-1/M01-L1.1-Clase-P04-Ej01-Escala-de-Do-mayor-Aurielle-100bpm.mp3": {
+      "sha": "a8b6b2d2f8bc9a739bc12c598a5180a2543b6ed5216533bddd3f10a6c5d6adfb",
+      "bucket": "play-sense-audio",
+      "key": "releases/2026-12-11-solfeo-1-1-aurielle/local-course-assets/solfeo/lesson-1-1/M01-L1.1-Clase-P04-Ej01-Escala-de-Do-mayor-Aurielle-100bpm.mp3",
+      "bytes": 222434
     }
   }
 }

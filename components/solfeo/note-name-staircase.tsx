@@ -15,15 +15,16 @@ export function NoteNameStaircase({kids=false,settings}:{kids?:boolean;settings?
  const [sung,setSung]=useState<number|null>(null)
  const sequence=[...C_MAJOR_OCTAVE,...C_MAJOR_OCTAVE.slice(0,-1).reverse()].map((note,index)=>({frequency:note.frequency,beats:1,index:index<8?index:14-index}))
  return <div className={s.root} data-kids={kids}>
-  <p>{es?'Toca cada nota para escucharla. Sube de Do a Do y después regresa. El último Do repite el nombre, pero suena más agudo.':'Tap each note to hear it. Go up from Do to Do, then come back. The final Do repeats the name, but sounds higher.'}</p>
+  <p>{es?'Toca cada nota para escucharla en el piano. Después, elige el piano o la voz para escuchar la escala de Do a Do y de regreso. El Do más agudo conserva el mismo nombre.':'Tap any note to hear it on the piano. Then choose piano or voice to hear the scale from Do to Do and back. The higher Do keeps the same name.'}</p>
   <div className={s.scroll} tabIndex={0} role="region" aria-label={es?'Escalera de nombres de notas':'Note-name staircase'}>
    <div className={s.steps}>{names.map((name,i)=><button key={i} className={s.step} style={{'--rise':`${i*21}px`,'--color':colors[i]} as CSSProperties} aria-label={es?`Escuchar ${name}${i===7?', más agudo':''}`:`Play ${name}${i===7?', higher':''}`} aria-pressed={(sung??demo.active)===i} onClick={()=>void demo.play([{frequency:C_MAJOR_OCTAVE[i].frequency,beats:1,index:i}],{preview:true})}>
     {kids&&<span aria-hidden="true" className={s.face}>•‿•</span>}<strong>{name}</strong><Volume2 size={17} aria-hidden="true"/>
    </button>)}</div>
   </div>
   <div className="flex flex-wrap items-center gap-3" role="group" aria-label={es?'Escuchar la escala':'Listen to the scale'} data-narration-ignore>
-   <Button type="button" className="min-h-11" onClick={()=>demo.playing?demo.stop():void demo.play(sequence,{preview:true})}>{demo.playing?(es?'Detener':'Stop'):(es?'▶ Escuchar Do–Do y regreso':'▶ Play Do–Do and back')}</Button>
-   <StaircaseVoice settings={settings} onNote={setSung}/>
+   <StaircaseVoice settings={settings} onNote={setSung}>
+    <Button type="button" className="min-h-11" onClick={()=>demo.playing?demo.stop():void demo.play(sequence,{preview:true})}>{demo.playing?(es?'Detener':'Stop'):(es?'▶ Escuchar Do–Do y regreso':'▶ Play Do–Do and back')}</Button>
+   </StaircaseVoice>
   </div>
  </div>
 }

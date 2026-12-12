@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button'
 import { useTranslation } from '@/components/language-provider'
 import { BOOK_SOUND_STOP } from '@/lib/solfeo/book-playback'
 import type { DemonstrationSettings } from './use-note-demonstration'
-import { HumanVoicePlaceholder } from './human-voice-placeholder'
+import { LessonSoundChoice } from './human-voice-placeholder'
 
 type Recording = { src: string | null; editor: boolean }
 const RecordingContext = createContext<Recording>({ src: null, editor: false })
@@ -24,13 +24,15 @@ export function sungStep(seconds: number) {
   return note >= 0 && note < 15 ? Math.min(note, 14 - note) : null
 }
 
-export function StaircaseVoice({ settings, onNote }: {
+export function StaircaseVoice({ settings, onNote, children }: {
+  children: ReactNode
   settings?: DemonstrationSettings & { volume?: number }
   onNote: (step: number | null) => void
 }) {
   const es = useTranslation().locale === 'es'
   const { src, editor } = useContext(RecordingContext)
   const [preview, setPreview] = useState<string | null>(null)
+  const [preferVoice, setPreferVoice] = useState(true)
   const [status, setStatus] = useState<'loading' | 'ready' | 'playing' | 'invalid' | 'error'>('loading')
   const audio = useRef<HTMLAudioElement>(null)
   const input = useRef<HTMLInputElement>(null)
@@ -85,14 +87,22 @@ export function StaircaseVoice({ settings, onNote }: {
   }
 
   function selectFile(file?: File) {
-    stop()
+    window.dispatchEvent(new Event(BOOK_SOUND_STOP))
+    setPreferVoice(true)
     setStatus('loading')
     setPreview(file ? URL.createObjectURL(file) : null)
   }
 
   const playing = status === 'playing'
+  const available = !!source && status !== 'invalid' && status !== 'error'
+  const singing = available && preferVoice
   return <>
-    {source ? <>
+    <LessonSoundChoice voice={singing} onChange={available ? value => {
+      window.dispatchEvent(new Event(BOOK_SOUND_STOP))
+      setPreferVoice(value)
+    } : undefined}/>
+    {!singing && children}
+    {source && <>
       <audio key={source} ref={audio} src={source} preload="metadata" onEnded={stop}
         onLoadedMetadata={event => {
           const duration = event.currentTarget.duration
@@ -100,14 +110,15 @@ export function StaircaseVoice({ settings, onNote }: {
           setStatus(duration >= 14.5 * beat && duration <= 15 * beat + 2 ? 'ready' : 'invalid')
         }}
         onError={() => { stop(); setStatus('error') }} />
-      <Button type="button" variant={playing ? 'default' : 'outline'} className={playing ? 'min-h-11' : 'min-h-11 border-primary bg-background text-foreground hover:bg-primary/10'}
-        disabled={status === 'loading' || status === 'invalid'} onClick={playing ? stop : play}>
+      {singing && <Button type="button" className="min-h-11"
+        disabled={status === 'loading'} onClick={playing ? stop : play}>
         {playing ? <Square aria-hidden/> : <Mic2 aria-hidden/>}
         {playing ? (es ? 'Detener voz' : 'Stop singing') : (es ? 'Escuchar escala cantada' : 'Hear the sung scale')}
-      </Button>
+      </Button>}
+      {singing && !preview && <span className="text-sm text-muted-foreground">{es?'Aurielle · Voz generada por IA':'Aurielle · AI singing voice'}</span>}
       {status === 'invalid' && <span role="alert">{es ? 'Elige la escala de 15 notas a 100 BPM, de unos 9 segundos.' : 'Choose the 15-note scale at 100 BPM, about 9 seconds long.'}</span>}
       {status === 'error' && <span role="alert">{es ? 'No se pudo reproducir la voz. Puedes seguir con el sonido digital.' : 'The voice could not play. You can still use digital sound.'}</span>}
-    </> : <HumanVoicePlaceholder/>}
+    </>}
     {editor && <div className="flex w-full flex-wrap items-center gap-2 text-sm">
       <input ref={input} type="file" hidden accept=".wav,.mp3,audio/wav,audio/mpeg" onChange={event => {
         const file = event.currentTarget.files?.[0]

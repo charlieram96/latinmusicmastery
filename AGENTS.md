@@ -221,3 +221,7 @@ En todo Solfeo, iluminar en naranja la cabeza de cada nota que suena según el r
 
 ## Publicación oficial y respaldo local
 - Hasta que el usuario indique lo contrario, cada cambio solicitado al sitio debe quedar aplicado y verificado en localhost y publicado en LatinMusicMastery.com mediante el repositorio y despliegue oficiales. Esta instrucción constituye la autorización de publicación para esos cambios. Conservar la copia local como respaldo.
+
+## Solfeo · audios y MIDI
+- Conservar siempre un respaldo local del WAV original, MIDI con melodía y sílabas, MP3 de distribución y proyecto de canto cuando exista. Usar `scripts/solfeo/respaldar-audio.py` en `local-artifacts/solfeo-course/Respaldos/`. Organizar por módulo, lección, tipo de actividad (Clase, Ejercicio, Quiz o Examen), página y ejemplo. Identificar cada archivo por su ubicación en el curso y actualizar el índice. Conservar los originales fuera de la publicación.
+- Mostrar Piano digital y Voz humana en las lecciones de todos los módulos. Habilitar el canto únicamente donde haya una interpretación autorizada para el ejemplo exacto. La primera es la escala de Do mayor de la lección 1.1, página 4, con Aurielle. Mantener digitales la referencia Do4, el reconocimiento de alturas y las notas individuales.

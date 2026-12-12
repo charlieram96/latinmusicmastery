@@ -39,12 +39,14 @@ function load(duration: number) {
   act(() => { audio.dispatchEvent(new Event('loadedmetadata')) })
   return audio
 }
-const voiceButton = () => host.querySelectorAll<HTMLButtonElement>('[role=group] button')[1]
+const voiceButton = () => host.querySelector<HTMLButtonElement>('[role=group] button')!
+const option = (label:string) => host.querySelector<HTMLInputElement>(`input[type=radio][aria-label="${label}"]`)!
 
 it('keeps the original digital scale and no vocal source when the recording is missing', () => {
   render(null)
   expect(host.querySelector('audio,input[type=file]')).toBeNull()
-  expect(host.querySelector('input[type=checkbox]:disabled')).toBeTruthy()
+  expect(option('Voz humana').disabled).toBe(true)
+  expect(option('Piano digital').checked).toBe(true)
   expect(host.textContent).toContain('Escuchar Do–Do y regreso')
 })
 it.each([false, true])('synchronizes both directions to media time and stops with the book (kids=%s)', async kids => {
@@ -80,7 +82,7 @@ it('keeps the editor file in memory only and rejects the wrong duration', async 
   Object.defineProperty(field, 'files', { value: [new File(['test'], 'escala.wav')] })
   act(() => { field.dispatchEvent(new Event('change', { bubbles: true })) })
   const player = load(2)
-  expect(voiceButton().disabled).toBe(true)
+  expect(option('Voz humana').disabled).toBe(true)
   expect(player.getAttribute('src')).toBe('blob:preview')
   expect(host.querySelector('[role=alert]')?.textContent).toContain('15 notas')
   load(9)
@@ -89,4 +91,18 @@ it('keeps the editor file in memory only and rejects the wrong duration', async 
   act(() => { root.render(null) })
   expect(player.paused).toBe(true)
   expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:preview')
+})
+it('stops singing when switching to digital piano and offers the complete scale again', async () => {
+  render('/scale.mp3')
+  const player = load(9.2)
+  expect(option('Voz humana').checked).toBe(true)
+  await act(async () => voiceButton().click())
+  act(() => option('Piano digital').click())
+  expect(player.paused).toBe(true)
+  expect(option('Piano digital').checked).toBe(true)
+  expect(host.querySelector('[aria-pressed=true]')).toBeNull()
+  expect(host.textContent).toContain('Escuchar Do–Do y regreso')
+  act(() => option('Voz humana').click())
+  expect(voiceButton().textContent).toContain('Escuchar escala cantada')
+  expect(player.play).toHaveBeenCalledOnce()
 })

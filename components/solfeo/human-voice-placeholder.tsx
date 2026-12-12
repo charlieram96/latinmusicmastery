@@ -1,7 +1,33 @@
 'use client'
+import {createContext, useContext, useId} from 'react'
 import {useTranslation} from '@/components/language-provider'
-/** Kept visible for the future recordings; no vocal source is connected. */
+import {Mic2, Piano} from 'lucide-react'
+
+export const LessonSoundInHeader = createContext(false)
+
+export function LessonSoundChoice({voice=false, onChange}:{
+  voice?:boolean
+  onChange?:(voice:boolean)=>void
+}){
+ const es=useTranslation().locale==='es'
+ const name=useId()
+ return <fieldset data-narration-ignore className="flex min-w-0 flex-wrap items-center gap-1 rounded-xl border border-primary/70 bg-background p-1 text-sm text-foreground">
+  <legend className="sr-only">{es?'Sonido de las notas':'Note sound'}</legend>
+  {[false,true].map(singing=>{
+   const disabled=singing&&!onChange
+   const selected=singing===voice
+   const Icon=singing?Mic2:Piano
+   const label=singing?(es?'Voz humana':'Human voice'):(es?'Piano digital':'Digital piano')
+   return <label key={label} className={`flex min-h-10 items-center gap-1.5 rounded-lg px-2.5 font-medium focus-within:ring-2 focus-within:ring-primary ${disabled?'text-muted-foreground':selected?'bg-primary text-primary-foreground':'cursor-pointer hover:bg-primary/10'}`}>
+    <input type="radio" className="sr-only" name={name} aria-label={label} checked={selected} disabled={disabled} onChange={()=>onChange?.(singing)}/>
+    <Icon aria-hidden size={16}/>{label}
+    {disabled&&<span className="text-xs font-normal">{es?'(pendiente)':'(pending)'}</span>}
+   </label>
+  })}
+ </fieldset>
+}
+
+/** Standalone exercises also have a sound choice, without duplicating the lesson toolbar. */
 export function HumanVoicePlaceholder(){
- const {locale}=useTranslation()
- return <label className="flex items-center gap-2 text-sm text-muted-foreground"><input type="checkbox" checked={false} disabled readOnly/>{locale==='es'?'Voz humana (pendiente de nuevas grabaciones)':'Human voice (awaiting new recordings)'}</label>
+ return useContext(LessonSoundInHeader)?null:<LessonSoundChoice/>
 }

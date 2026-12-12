@@ -5,7 +5,7 @@ import manifest from '@/lib/release/manifest.json'
 
 // One complete, licensed performance, starting on the first beat. Never use
 // individual voice samples or the editor's private test file as a fallback.
-const track = '/local-course-assets/solfeo/lesson-1-1/aurielle-do4-do5-100.mp3'
+const track = '/local-course-assets/solfeo/lesson-1-1/M01-L1.1-Clase-P04-Ej01-Escala-de-Do-mayor-Aurielle-100bpm.mp3'
 
 export async function staircaseRecording() {
   const file = 'public' + track
