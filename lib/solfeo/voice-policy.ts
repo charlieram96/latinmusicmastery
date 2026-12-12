@@ -1,2 +1,2 @@
-/** User requested all Solfeo playback remain digital until new recordings are approved. */
+/** Legacy note samples stay disabled. Approved Aurielle performances use vocal-playback.ts. */
 export const SOLFEO_HUMAN_VOICE_ENABLED = false

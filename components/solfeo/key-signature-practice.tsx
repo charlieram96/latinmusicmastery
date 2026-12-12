@@ -15,7 +15,7 @@ function BuildRoutine({routine,onDone}:{routine:KeyRoutine;onDone:()=>void}){
  const edit=(next:string[])=>{demo.stop();setUndo(h=>[...h,notes]);setRedo([]);setNotes(next)}
  const scale=routine.notes.length===8,directions=scale?majorScaleDirections(routine.notes):null,target=directions?directions.flatMap(d=>d.pitches):routine.notes,shown=model?target:notes
  const palette=[...new Set(routine.notes)]
- const play=async(pitches:string[],preview=false)=>{setError(false);try{await demo.play(pitches.map((p,i)=>({frequency:lessonNote(p).frequency,beats:preview?1:scale?1:routine.notes.length===3?(i===2?4:2):2,index:i})),{preview})}catch{setError(true)}}
+ const play=async(pitches:string[],preview=false)=>{setError(false);try{await demo.play(pitches.map((p,i)=>({pitch:p,frequency:lessonNote(p).frequency,beats:preview?1:scale?1:routine.notes.length===3?(i===2?4:2):2,index:i})),{preview})}catch{setError(true)}}
  const signatureNames=(routine.signature>0?sharpOrder:flatOrder).slice(0,Math.abs(routine.signature)).map(p=>practiceNoteName(p+(routine.signature>0?'#':'b')+'4',es).replace('4',''))
  const signs=(routine.signature>0?['F5','C5','G5','D5','A4','E5','B4']:['B4','E5','A4','D5','G4','C5','F4']).slice(0,Math.abs(routine.signature))
  const prefix=staffPrefixLayout({keyCount:routine.signature})

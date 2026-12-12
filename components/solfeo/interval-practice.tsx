@@ -12,7 +12,7 @@ export function IntervalPractice({page,onComplete}:{page:ManualPage;onComplete:(
  const {es}=useBookTranslation(),group=INTERVAL_PRACTICE[Number(page.blocks.find(b=>b.type==='interval-practice')?.kind??0)]
  const [index,setIndex]=useState(0),[model,setModel]=useState(true),[done,setDone]=useState<number[]>([]),[error,setError]=useState(false)
  const demo=useNoteDemonstration({bpm:80,volume:.5}),item=group.items[index]
- async function listen(down:boolean){setError(false);try{const frequencies=intervalFrequencies(item);await demo.play(item.id==='P1'?[{frequencies,beats:4,index:2}]:(down?[1,0]:[0,1]).map(i=>({frequency:frequencies[i],beats:4,index:i})),{preview:false})}catch{setError(true)}}
+ async function listen(down:boolean){setError(false);try{const frequencies=intervalFrequencies(item);await demo.play(item.id==='P1'?[{frequencies,pitches:[item.lower??"C4",item.upper],beats:4,index:2}]:(down?[1,0]:[0,1]).map(i=>({pitch:i?item.upper:item.lower??"C4",frequency:frequencies[i],beats:4,index:i})),{preview:false})}catch{setError(true)}}
  function select(i:number){demo.stop();setIndex(i);setModel(true);setError(false)}
  return <section className={`${s.family} ${s.practice}`}>
  <h2>{group.title[es?0:1]}</h2>

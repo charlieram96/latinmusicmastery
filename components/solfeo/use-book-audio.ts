@@ -1,4 +1,6 @@
 'use client'
+import {useCourseVoice} from './aurielle-provider'
+import {loadPerformance,performanceUrl,startPerformance} from '@/lib/solfeo/vocal-playback'
 import {connectExampleClick} from '@/lib/solfeo/example-click'
 import {SOLFEO_HUMAN_VOICE_ENABLED} from '@/lib/solfeo/voice-policy'
 import {METRONOME_CLICK} from '@/lib/audio/metronome-click'
@@ -8,6 +10,7 @@ import {BOOK_SOUND_STOP,publishBookPlayback,type BookPulse} from '@/lib/solfeo/b
 export type BookAudio={dynamicGainCeiling?:number;preserveTempo?:boolean;readingDurations?:number[];authoredTempo?:boolean;duration:number;bpm:number;completeScore?:boolean;stops?:number[];pulses?:BookPulse[];events:{endFrequency?:number;frequency:number;start:number;duration:number;gain:number;gainAfterAttack?:number;connected?:boolean;visualIndex:number;continuations?:{offset:number;visualIndex:number}[];pitch:string;vectorId?:string}[]}
 export type VoiceSamples=Record<string,string>|((event:BookAudio['events'][number])=>string|undefined)
 export function useBookAudio(volume=.7,onStart?:()=>void,targetBpm?:number,auditionClick=false){
+ const course=useCourseVoice()
  const context=useRef<AudioContext|null>(null),voices=useRef<(OscillatorNode|AudioBufferSourceNode)[]>([]),frame=useRef(0),generation=useRef(0),ownsPlayback=useRef(false),selection=useRef({source:null as BookAudio|null,vectorId:"",index:0})
  const muted=useRef(new Set<number>()),noteGates=useRef<{index:number;gate:GainNode}[]>([])
  const setMutedIndices=useCallback((indices:number[])=>{muted.current=new Set(indices);for(const {index,gate} of noteGates.current)gate.gain.setValueAtTime(muted.current.has(index)?0:1,context.current?.currentTime??0)},[])
@@ -28,9 +31,18 @@ export function useBookAudio(volume=.7,onStart?:()=>void,targetBpm?:number,audit
   if(selection.current.source!==source||selection.current.vectorId!==vectorId)selection.current={source,vectorId,index:0}
   const sections=bookAudioSections(source,vectorId),index=selection.current.index%Math.max(1,sections.length)
   setSection(index);setSectionCount(sections.length)
-  const {score,origin,precount,clicks}=bookAudioTimeline(sections[index]??source,resume?.bpm??(source.authoredTempo?source.bpm:targetBpm))
+  const phrase=sections[index]??source
+  const {score,origin,precount,clicks}=bookAudioTimeline(phrase,resume?.bpm??(source.authoredTempo?source.bpm:targetBpm))
   stop();window.dispatchEvent(new Event(BOOK_SOUND_STOP));onStart?.();const id=generation.current
   try{const ctx=context.current??new AudioContext();context.current=ctx;await ctx.resume();if(id!==generation.current)return;setError(false)
+   const url=course.voice&&!muted.current.size?performanceUrl(phrase):null
+   let recording:AudioBuffer|null=null
+   if(url){
+    setPlaying(true)
+    recording=await loadPerformance(ctx,url,phrase.duration,phrase.bpm/score.bpm).catch(()=>null)
+    if(id!==generation.current)return
+   }
+   if(course.voice&&!recording&&score.events.some(e=>e.gain>0))course.fallback?.()
    const samples=new Map<string,AudioBuffer>()
    const sampleUrl=(e:BookAudio['events'][number])=>typeof voiceSamples==='function'?voiceSamples(e):voiceSamples?.[e.pitch]
    if(voiceSamples)await Promise.all([...new Set(score.events.filter(e=>!e.pitch.startsWith('click')).map(e=>{const url=sampleUrl(e);if(!url)throw new Error('Missing vocal note');return url}))].map(async url=>{
@@ -50,7 +62,9 @@ export function useBookAudio(volume=.7,onStart?:()=>void,targetBpm?:number,audit
    motionClock.current={context:ctx,start:start+precount}
    const gainCeiling=source.dynamicGainCeiling===.6?.6:.3
    const tone=(frequency:number,at:number,length:number,gain:number,type:OscillatorType,clickGate=false,visualIndex?:number,gainAfterAttack?:number,connected=false,endFrequency?:number)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=frequency;if(endFrequency!==undefined&&endFrequency>0){o.frequency.setValueAtTime(frequency,at);o.frequency.exponentialRampToValueAtTime(endFrequency,at+length);}g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(Math.min(gainCeiling,gain)*volume,at+Math.min(.008,length/4));if(gainAfterAttack!==undefined)g.gain.linearRampToValueAtTime(Math.min(gainCeiling,gainAfterAttack)*volume,at+Math.min(.08,length*.3));g.gain.setValueAtTime(Math.min(gainCeiling,gainAfterAttack??gain)*volume,at+(connected?Math.max(0,length-.008):length*.8));g.gain.linearRampToValueAtTime(0,at+length);o.connect(g);let disconnect=()=>{};if(clickGate)disconnect=connectExampleClick(ctx,g);else if(visualIndex!==undefined){const gate=ctx.createGain();gate.gain.setValueAtTime(muted.current.has(visualIndex)?0:1,ctx.currentTime);g.connect(gate);gate.connect(ctx.destination);noteGates.current.push({index:visualIndex,gate});disconnect=()=>gate.disconnect()}else g.connect(ctx.destination);o.start(at);o.stop(at+length);voices.current.push(o);o.onended=()=>{o.disconnect();g.disconnect();disconnect()}}
+   if(recording)voices.current.push(startPerformance(ctx,recording,start+precount-origin,volume))
    for(const e of score.events){const click=e.pitch.startsWith('click');const onset=start+precount+e.start-origin
+    if(recording&&!click)continue
     if(resume&&(onset+e.duration<=now||(click&&onset<now)))continue
     const sample=samples.get(sampleUrl(e)??'')
     if(sample){e.duration=sample.duration;const node=ctx.createBufferSource(),gain=ctx.createGain();node.buffer=sample;gain.gain.value=volume;node.connect(gain);gain.connect(ctx.destination);const at=start+precount+e.start-origin;node.start(at);node.stop(at+sample.duration);voices.current.push(node);node.onended=()=>{node.disconnect();gain.disconnect()};continue}
@@ -65,7 +79,7 @@ export function useBookAudio(volume=.7,onStart?:()=>void,targetBpm?:number,audit
    marker.start(Math.max(now,start));marker.stop(end);voices.current.push(marker)
    setPlaying(true);ownsPlayback.current=true;let previous=-1
    const tick=()=>{if(id!==generation.current)return;const elapsed=ctx.currentTime-start,t=elapsed-precount+origin;if(t>=score.duration){stop();return}const pulse=clicks.findLastIndex(p=>p.start<=elapsed);if(pulse!==previous||previous===-1){previous=pulse;const p=clicks[Math.max(0,pulse)];setCount(p.count);setPulseIndex(p.count===0?pulse-clicks[0].beatsPerBar:null);publishBookPlayback({playing:true,beat:p.beat,beatsPerBar:p.beatsPerBar,count:p.count,sourceId:vectorId})}setActive(elapsed<precount?[]:score.events.filter(e=>(!e.vectorId||e.vectorId===vectorId)&&t>=e.start&&t<e.start+e.duration).map(e=>e.visualIndex));setContinuations(elapsed<precount?[]:score.events.filter(e=>(!e.vectorId||e.vectorId===vectorId)&&t>=e.start&&t<e.start+e.duration).flatMap(e=>{const note=e.continuations?.findLast(n=>t>=e.start+n.offset);return note?[note.visualIndex]:[]}));frame.current=requestAnimationFrame(tick)};tick()
-  }catch{stop();setError(true)}
+  }catch{if(id===generation.current){stop();setError(true)}}
  }
  return {setMutedIndices,playing,active,continuations,play,stop,error,count,section,sectionCount,getElapsed,pulseIndex}
 }

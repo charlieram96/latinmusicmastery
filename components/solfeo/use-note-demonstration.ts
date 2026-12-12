@@ -1,4 +1,7 @@
 'use client'
+import {useCourseVoice} from './aurielle-provider'
+import {demonstrationScore,type DemoStep} from '@/lib/solfeo/aurielle'
+import {loadPerformance,performanceUrl,startPerformance} from '@/lib/solfeo/vocal-playback'
 import {connectExampleClick} from '@/lib/solfeo/example-click'
 import {METRONOME_CLICK} from '@/lib/audio/metronome-click'
 import {BOOK_SOUND_STOP,publishBookPlayback} from '@/lib/solfeo/book-playback'
@@ -6,22 +9,41 @@ import {useCallback,useEffect,useRef,useState} from 'react'
 export interface DemonstrationSettings {onBpmChange?:(tempo:number)=>void;bpm?:number;metronome?:boolean;countInBars?:0|1|2;onDemoStart?:()=>void;beatsPerBar?:number}
 /** Notes and clicks are scheduled on one AudioContext clock, never separate intervals. */
 export function useNoteDemonstration({bpm=100,metronome=true,countInBars=1,onDemoStart,volume=.7,beatsPerBar=4}:DemonstrationSettings&{volume?:number}){
- const audio=useRef<AudioContext|null>(null),voices=useRef<OscillatorNode[]>([]),timers=useRef<ReturnType<typeof setTimeout>[]>([]),generation=useRef(0),ownsPlayback=useRef(false)
+ const course=useCourseVoice()
+ const audio=useRef<AudioContext|null>(null),voices=useRef<AudioScheduledSourceNode[]>([]),timers=useRef<ReturnType<typeof setTimeout>[]>([]),generation=useRef(0),ownsPlayback=useRef(false)
  const motionClock=useRef<null|{context:AudioContext;start:number}>(null)
  const getElapsed=useCallback(()=>motionClock.current?motionClock.current.context.currentTime-motionClock.current.start:null,[])
  const [active,setActive]=useState<number|null>(null),[playing,setPlaying]=useState(false),[count,setCount]=useState(0),[beatNumber,setBeatNumber]=useState(0)
  const stop=useCallback(()=>{motionClock.current=null;if(ownsPlayback.current){ownsPlayback.current=false;publishBookPlayback({playing:false,beat:0,beatsPerBar:4,count:0})}generation.current++;timers.current.forEach(clearTimeout);timers.current=[];voices.current.forEach(v=>{try{v.stop()}catch{}});voices.current=[];setPlaying(false);setCount(0);setBeatNumber(0);setActive(null)},[])
  useEffect(()=>{stop();return stop},[bpm,metronome,countInBars,beatsPerBar,stop])
  useEffect(()=>{window.addEventListener('lmm-book-sound-start',stop);return()=>{window.removeEventListener('lmm-book-sound-start',stop);const previous=audio.current;audio.current=null;void previous?.close()}},[stop])
- async function play(notes:Array<{frequency?:number;frequencies?:number[];tones?:{frequency:number;beats:number}[];beats:number;index:number;gain?:number}>,options:{preview?:boolean;minimumBeats?:number;onComplete?:()=>void}={}){
+ async function play(notes:DemoStep[],options:{preview?:boolean;minimumBeats?:number;onComplete?:()=>void}={}){
   stop();window.dispatchEvent(new Event(BOOK_SOUND_STOP));onDemoStart?.();const id=generation.current,ctx=audio.current&&audio.current.state!=='closed'?audio.current:new AudioContext();audio.current=ctx;await ctx.resume();if(id!==generation.current)return
+  let recording:AudioBuffer|null=null
+  if(course.voice&&(!options.preview||notes.length>1)){
+   let phrase=demonstrationScore(notes,bpm)
+   let url=performanceUrl(phrase)
+   // The lesson toolbar can change the tempo without changing the phrase.
+   for(const original of [100,80,96,75,60,120]){
+    if(url)break
+    phrase=demonstrationScore(notes,original)
+    url=performanceUrl(phrase)
+   }
+   if(url){
+    setPlaying(true)
+    recording=await loadPerformance(ctx,url,phrase.duration,phrase.bpm/bpm).catch(()=>null)
+    if(id!==generation.current)return
+   }
+   if(!recording&&phrase.events.length)course.fallback?.()
+  }
   const beat=60/bpm,start=ctx.currentTime+.03,precount=options.preview?0:beatsPerBar;let cursor=precount*beat
   motionClock.current={context:ctx,start:start+precount*beat}
   const tone=(frequency:number,at:number,length:number,gainValue:number,type:OscillatorType,clickGate=false)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=frequency;g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(gainValue*volume,at+Math.min(METRONOME_CLICK.attack,length/4));g.gain.setValueAtTime(gainValue*volume,at+length*.8);g.gain.linearRampToValueAtTime(0,at+length);o.connect(g);const disconnect=clickGate?connectExampleClick(ctx,g):()=>{};if(!clickGate)g.connect(ctx.destination);o.start(at);o.stop(at+length);voices.current.push(o);o.onended=()=>{o.disconnect();g.disconnect();disconnect()}}
   const later=(fn:()=>void,seconds:number)=>timers.current.push(setTimeout(fn,Math.max(0,seconds*1000)))
   setPlaying(true);ownsPlayback.current=!options.preview
   if(ownsPlayback.current)publishBookPlayback({playing:true,beat:1,beatsPerBar,count:precount})
-  for(const n of notes){const pitches=n.frequencies??(n.frequency?[n.frequency]:[]);for(const voice of n.tones??[])tone(voice.frequency,start+cursor,voice.beats*beat*.96,(n.gain??.17)/Math.max(1,n.tones!.length),'triangle');for(const frequency of pitches)tone(frequency,start+cursor,n.beats*beat*.92,(n.gain??.17)/Math.max(1,pitches.length),'triangle');later(()=>setActive(n.index),.03+cursor);cursor+=n.beats*beat}
+  if(recording)voices.current.push(startPerformance(ctx,recording,start+cursor,volume))
+  for(const n of notes){if(!recording){const pitches=n.frequencies??(n.frequency?[n.frequency]:[]);for(const voice of n.tones??[])tone(voice.frequency,start+cursor,voice.beats*beat*.96,(n.gain??.17)/Math.max(1,n.tones!.length),'triangle');for(const frequency of pitches)tone(frequency,start+cursor,n.beats*beat*.92,(n.gain??.17)/Math.max(1,pitches.length),'triangle')}later(()=>setActive(n.index),.03+cursor);cursor+=n.beats*beat}
   cursor=Math.max(cursor,(precount+(options.minimumBeats??0))*beat)
   for(let i=0;i<cursor/beat-1e-8;i++){if(!options.preview&&(i<precount||metronome))tone((i<precount?i:i-precount)%beatsPerBar===0?METRONOME_CLICK.accentHz:METRONOME_CLICK.beatHz,start+i*beat,METRONOME_CLICK.duration,.08,'sine',i>=precount);if(i<precount)later(()=>setCount(precount-i),.03+i*beat);if(!options.preview)later(()=>{setBeatNumber(i<precount?0:(i-precount)%beatsPerBar+1);publishBookPlayback({playing:true,beat:(i<precount?i:i-precount)%beatsPerBar+1,beatsPerBar,count:i<precount?precount-i:0})},.03+i*beat)}
   later(()=>setCount(0),.03+precount*beat);later(()=>{stop();options.onComplete?.()},.03+cursor)

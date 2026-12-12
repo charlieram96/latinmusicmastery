@@ -73,3 +73,5 @@ next-env.d.ts
 # Published media is versioned by checksum in lib/release/manifest.json.
 /public/local-course-assets/
 /local-artifacts/solfeo-course/Respaldos/
+
+/local-artifacts/solfeo-course/Aurielle/

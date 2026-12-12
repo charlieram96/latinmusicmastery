@@ -1,5 +1,6 @@
 'use client'
 
+import {AurielleProvider} from '@/components/solfeo/aurielle-provider'
 import {AuthoredPractice} from '@/components/solfeo/authored-practice'
 import type {PracticeActivity} from '@/lib/solfeo/activity-catalog'
 import {KnowledgeChestIcon} from './knowledge-chest-icon'
@@ -75,10 +76,10 @@ export function KidsCourseExperience({book,quiz,exercise,headerContext,welcome,a
  const context={...headerContext,courseTitle:es?`Solfeo Aplicado · Mundo ${kids?'infantil':'clásico'}`:`Applied Solfege · ${kids?'Kids':'Classic'} world`}
  // Keep the reader at the same React position across mode changes: page, activity,
  // tempo and practice progress belong to the lesson, not to its decoration.
- return <PulseScoreContext.Provider value={pulseScore}><LessonContext.Provider value={book}><AdventureThemeContext.Provider value={theme}><div className={kids?styles.course:undefined} data-kids-course={kids||undefined}>
+ return <AurielleProvider id={book.id}><PulseScoreContext.Provider value={pulseScore}><LessonContext.Provider value={book}><AdventureThemeContext.Provider value={theme}><div className={kids?styles.course:undefined} data-kids-course={kids||undefined}>
  {welcome?(kids?<ModuleWelcome moduleNumber={book.module} {...welcome} headerContext={context}/>:<ClassicModuleWelcome moduleNumber={book.module} {...welcome} headerContext={context}/>):book.exam?
   book.module===1?<ModuleOneExperience questions={quiz} number={8} nextHref={book.nextHref} headerContext={context}/>:
   book.module===2?<ModuleTwoExam book={book} headerContext={context}/>:<CourseBookExam book={book} headerContext={context}/>:
   <FirstSolfeoDocumentLesson book={book} lessonNumber={book.number} questions={quiz} authoredActivities={activities!==undefined||(book.module===3&&(book.number===2||book.number===3))} exerciseQuestions={(book.module===1||book.module===2)&&book.number===1?[]:exercise} childFriendly={kids} headerContext={context} renderPage={SharedLessonPage} renderCover={kids?KidsLessonCover:undefined} practiceRenderers={authored??(book.module===2&&book.number===1?pulsePractices:book.module===1&&book.number===1?noteNamesPractices:undefined)}/>}
- </div></AdventureThemeContext.Provider></LessonContext.Provider></PulseScoreContext.Provider>
+ </div></AdventureThemeContext.Provider></LessonContext.Provider></PulseScoreContext.Provider></AurielleProvider>
 }
