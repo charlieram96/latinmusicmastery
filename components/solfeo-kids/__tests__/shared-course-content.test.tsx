@@ -19,10 +19,9 @@ vi.mock('@/components/solfeo/classic-module-welcome',()=>({ClassicModuleWelcome:
 vi.mock('@/components/solfeo/module-one-experience',()=>({ModuleOneExperience:()=>null}))
 vi.mock('@/components/solfeo/module-two-exam',()=>({ModuleTwoExam:()=>null}))
 vi.mock('@/components/solfeo/course-book-exam',()=>({CourseBookExam:()=>null}))
-vi.mock('@/components/solfeo/note-names-practice',()=>({NoteNamesPractice:()=>null}))
-vi.mock('@/components/solfeo/first-document-lesson',()=>({FirstSolfeoDocumentLesson:({book,questions,exerciseQuestions,renderPage:Page}:any)=>{
+vi.mock('@/components/solfeo/first-document-lesson',()=>({FirstSolfeoDocumentLesson:({book,questions,exerciseQuestions,practiceRenderers,renderPage:Page}:any)=>{
  const [page,setPage]=useState(0)
- return <div data-pages={book.pages.length} data-quiz={questions.length} data-exercise={exerciseQuestions.length}><button onClick={()=>setPage(page+1)}>Next</button><output>{page}</output><Page page={book.pages[page]} settings={{bpm:100}}/></div>
+ return <div data-pages={book.pages.length} data-quiz={questions.length} data-exercise={exerciseQuestions.length} data-routines={practiceRenderers?.length}><button onClick={()=>setPage(page+1)}>Next</button><output>{page}</output><Page page={book.pages[page]} settings={{bpm:100}}/></div>
 }}))
 import {KidsCourseExperience} from '../kids-course-experience'
 it('changes decoration without replacing the source, sequence, assessments or current page',async()=>{
@@ -36,10 +35,12 @@ it('changes decoration without replacing the source, sequence, assessments or cu
  await act(async()=>root.render(<KidsCourseExperience {...props}/>))
  expect(host.querySelector('output')?.textContent).toBe('1')
  expect(host.textContent).toContain('Ut queant laxis · Resonare fibris')
- expect(host.querySelector('[data-pages="2"][data-quiz="1"][data-exercise="2"]')).not.toBeNull()
+ // Lesson 1.1 has four practice routines. Evaluated questions belong to Quiz.
+ expect(host.querySelector('[data-pages="2"][data-quiz="1"][data-exercise="0"][data-routines="4"]')).not.toBeNull()
  expect(host.querySelector('[data-theme="kids"]')).not.toBeNull()
  mode.value='classic'
  await act(async()=>root.render(<KidsCourseExperience {...props}/>))
+ expect(host.querySelector('[data-pages="2"][data-quiz="1"][data-exercise="0"][data-routines="4"]')).not.toBeNull()
  expect(host.querySelector('output')?.textContent).toBe('1')
  expect(host.textContent).toContain('Ut queant laxis · Resonare fibris')
  await act(async()=>root.unmount())

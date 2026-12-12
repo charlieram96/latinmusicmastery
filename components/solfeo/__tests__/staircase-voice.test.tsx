@@ -1,0 +1,92 @@
+// @vitest-environment jsdom
+import React, { act } from 'react'
+import { createRoot } from 'react-dom/client'
+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import { BOOK_SOUND_STOP } from '@/lib/solfeo/book-playback'
+import { NoteNameStaircase } from '../note-name-staircase'
+import { StaircaseRecordingProvider, sungStep } from '../staircase-voice'
+
+vi.mock('@/components/language-provider', () => ({ useTranslation: () => ({ locale: 'es' }) }))
+Object.assign(globalThis, { React, IS_REACT_ACT_ENVIRONMENT: true })
+
+let host: HTMLElement, root: ReturnType<typeof createRoot>
+let tick: FrameRequestCallback
+beforeEach(() => {
+  host = document.createElement('div')
+  root = createRoot(host)
+  vi.spyOn(HTMLMediaElement.prototype, 'play').mockImplementation(async function (this: HTMLMediaElement) {
+    Object.defineProperty(this, 'paused', { configurable: true, value: false })
+  })
+  vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(function (this: HTMLMediaElement) {
+    Object.defineProperty(this, 'paused', { configurable: true, value: true })
+  })
+  vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback) => { tick = cb; return 1 })
+  vi.stubGlobal('cancelAnimationFrame', vi.fn())
+})
+afterEach(() => {
+  act(() => root.unmount())
+  vi.restoreAllMocks()
+  vi.unstubAllGlobals()
+})
+function render(src: string | null, editor = false, kids = false) {
+  act(() => root.render(<StaircaseRecordingProvider src={src} editor={editor}>
+    <NoteNameStaircase kids={kids} settings={{ bpm: 80, volume: .4 }}/>
+  </StaircaseRecordingProvider>))
+}
+function load(duration: number) {
+  const audio = host.querySelector('audio')!
+  Object.defineProperty(audio, 'duration', { configurable: true, value: duration })
+  act(() => { audio.dispatchEvent(new Event('loadedmetadata')) })
+  return audio
+}
+const voiceButton = () => host.querySelectorAll<HTMLButtonElement>('[role=group] button')[1]
+
+it('keeps the original digital scale and no vocal source when the recording is missing', () => {
+  render(null)
+  expect(host.querySelector('audio,input[type=file]')).toBeNull()
+  expect(host.querySelector('input[type=checkbox]:disabled')).toBeTruthy()
+  expect(host.textContent).toContain('Escuchar Do–Do y regreso')
+})
+it.each([false, true])('synchronizes both directions to media time and stops with the book (kids=%s)', async kids => {
+  render('/scale.mp3', false, kids)
+  const audio = load(9.025)
+  expect(audio.playbackRate).toBe(.8)
+  expect(audio.preservesPitch).toBe(true)
+  expect(audio.volume).toBe(.4)
+  expect(audio.play).not.toHaveBeenCalled()
+  await act(async () => voiceButton().click())
+  const steps = [...host.querySelectorAll('button[aria-pressed]')]
+  expect(steps).toHaveLength(8)
+  for (const [i, step] of [0,1,2,3,4,5,6,7,6,5,4,3,2,1,0].entries()) {
+    audio.currentTime = i * .6 + .02
+    act(() => tick(0))
+    expect(host.querySelector('[aria-pressed=true]')).toBe(steps[step])
+  }
+  expect(sungStep(9)).toBeNull()
+  act(() => { window.dispatchEvent(new Event(BOOK_SOUND_STOP)) })
+  expect(audio.paused).toBe(true)
+  expect(host.querySelector('[aria-pressed=true]')).toBeNull()
+  expect(cancelAnimationFrame).toHaveBeenCalled()
+  await act(async () => voiceButton().click())
+  expect(audio.currentTime).toBe(0)
+  act(() => { audio.dispatchEvent(new Event('ended')) })
+  expect(host.querySelector('[aria-pressed=true]')).toBeNull()
+  expect(voiceButton().textContent).toContain('Escuchar')
+})
+it('keeps the editor file in memory only and rejects the wrong duration', async () => {
+  vi.stubGlobal('URL', { createObjectURL: vi.fn(() => 'blob:preview'), revokeObjectURL: vi.fn() })
+  render(null, true)
+  const field = host.querySelector('input[type=file]')!
+  Object.defineProperty(field, 'files', { value: [new File(['test'], 'escala.wav')] })
+  act(() => { field.dispatchEvent(new Event('change', { bubbles: true })) })
+  const player = load(2)
+  expect(voiceButton().disabled).toBe(true)
+  expect(player.getAttribute('src')).toBe('blob:preview')
+  expect(host.querySelector('[role=alert]')?.textContent).toContain('15 notas')
+  load(9)
+  await act(async () => voiceButton().click())
+  expect(player.play).toHaveBeenCalledOnce()
+  act(() => { root.render(null) })
+  expect(player.paused).toBe(true)
+  expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:preview')
+})

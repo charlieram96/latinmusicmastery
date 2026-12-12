@@ -1,0 +1,124 @@
+'use client'
+
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
+import { Mic2, Square, FolderOpen } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { useTranslation } from '@/components/language-provider'
+import { BOOK_SOUND_STOP } from '@/lib/solfeo/book-playback'
+import type { DemonstrationSettings } from './use-note-demonstration'
+import { HumanVoicePlaceholder } from './human-voice-placeholder'
+
+type Recording = { src: string | null; editor: boolean }
+const RecordingContext = createContext<Recording>({ src: null, editor: false })
+
+export function StaircaseRecordingProvider({ src, editor, children }: Recording & { children: ReactNode }) {
+  return <RecordingContext.Provider value={{ src, editor }}>{children}</RecordingContext.Provider>
+}
+
+// The 15 quarter notes in the recording run from Do4 up to Do5 and back.
+// Media time already accounts for the selected playback speed and buffering.
+const sourceTempo = 100
+const beat = 60 / sourceTempo
+export function sungStep(seconds: number) {
+  const note = Math.floor(seconds * sourceTempo / 60)
+  return note >= 0 && note < 15 ? Math.min(note, 14 - note) : null
+}
+
+export function StaircaseVoice({ settings, onNote }: {
+  settings?: DemonstrationSettings & { volume?: number }
+  onNote: (step: number | null) => void
+}) {
+  const es = useTranslation().locale === 'es'
+  const { src, editor } = useContext(RecordingContext)
+  const [preview, setPreview] = useState<string | null>(null)
+  const [status, setStatus] = useState<'loading' | 'ready' | 'playing' | 'invalid' | 'error'>('loading')
+  const audio = useRef<HTMLAudioElement>(null)
+  const input = useRef<HTMLInputElement>(null)
+  const frame = useRef<number | null>(null)
+  const source = preview ?? src
+  const { bpm = sourceTempo, volume = .7, onDemoStart } = settings ?? {}
+
+  const stop = useCallback(() => {
+    if (frame.current !== null) cancelAnimationFrame(frame.current)
+    frame.current = null
+    audio.current?.pause()
+    onNote(null)
+    setStatus(old => old === 'playing' ? 'ready' : old)
+  }, [onNote])
+
+  useEffect(() => {
+    window.addEventListener(BOOK_SOUND_STOP, stop)
+    const player = audio.current
+    return () => {
+      window.removeEventListener(BOOK_SOUND_STOP, stop)
+      player?.pause()
+      stop()
+    }
+  }, [source, stop])
+  useEffect(() => () => { if (preview) URL.revokeObjectURL(preview) }, [preview])
+  useEffect(() => {
+    if (!audio.current) return
+    audio.current.volume = volume
+    audio.current.preservesPitch = true
+    audio.current.playbackRate = bpm / sourceTempo
+  }, [bpm, volume, source])
+
+  function play() {
+    const player = audio.current
+    if (!player) return
+    window.dispatchEvent(new Event(BOOK_SOUND_STOP))
+    onDemoStart?.()
+    player.currentTime = 0
+    setStatus('playing')
+    function sync() {
+      if (player !== audio.current || !player || player.paused) return
+      onNote(sungStep(player.currentTime))
+      frame.current = requestAnimationFrame(sync)
+    }
+    void player.play().then(() => {
+      if (frame.current === null) sync()
+    }).catch(error => {
+      if (player !== audio.current || error.name === 'AbortError') return
+      stop()
+      setStatus('error')
+    })
+  }
+
+  function selectFile(file?: File) {
+    stop()
+    setStatus('loading')
+    setPreview(file ? URL.createObjectURL(file) : null)
+  }
+
+  const playing = status === 'playing'
+  return <>
+    {source ? <>
+      <audio key={source} ref={audio} src={source} preload="metadata" onEnded={stop}
+        onLoadedMetadata={event => {
+          const duration = event.currentTarget.duration
+          // Permit a short reverb tail and MP3 padding, but reject unrelated clips.
+          setStatus(duration >= 14.5 * beat && duration <= 15 * beat + 2 ? 'ready' : 'invalid')
+        }}
+        onError={() => { stop(); setStatus('error') }} />
+      <Button type="button" variant={playing ? 'default' : 'outline'} className={playing ? 'min-h-11' : 'min-h-11 border-primary bg-background text-foreground hover:bg-primary/10'}
+        disabled={status === 'loading' || status === 'invalid'} onClick={playing ? stop : play}>
+        {playing ? <Square aria-hidden/> : <Mic2 aria-hidden/>}
+        {playing ? (es ? 'Detener voz' : 'Stop singing') : (es ? 'Escuchar escala cantada' : 'Hear the sung scale')}
+      </Button>
+      {status === 'invalid' && <span role="alert">{es ? 'Elige la escala de 15 notas a 100 BPM, de unos 9 segundos.' : 'Choose the 15-note scale at 100 BPM, about 9 seconds long.'}</span>}
+      {status === 'error' && <span role="alert">{es ? 'No se pudo reproducir la voz. Puedes seguir con el sonido digital.' : 'The voice could not play. You can still use digital sound.'}</span>}
+    </> : <HumanVoicePlaceholder/>}
+    {editor && <div className="flex w-full flex-wrap items-center gap-2 text-sm">
+      <input ref={input} type="file" hidden accept=".wav,.mp3,audio/wav,audio/mpeg" onChange={event => {
+        const file = event.currentTarget.files?.[0]
+        if (file) selectFile(file)
+        event.currentTarget.value = ''
+      }}/>
+      <Button type="button" variant="outline" className="min-h-11 border-primary" onClick={() => input.current?.click()}>
+        <FolderOpen aria-hidden/>{es ? 'Probar WAV o MP3' : 'Preview WAV or MP3'}
+      </Button>
+      {preview && <Button type="button" variant="ghost" onClick={() => selectFile()}>{es ? 'Quitar prueba' : 'Clear preview'}</Button>}
+      <span role="status">{es ? 'Solo en este navegador. El archivo no se publica.' : 'Only in this browser. The file is not published.'}</span>
+    </div>}
+  </>
+}
