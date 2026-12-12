@@ -1,194 +1,419 @@
 {
   "keys": [
+    "000f84c9ec24f287",
+    "002604df4cf6aa2f",
+    "005fecf0e7086e4e",
+    "008bc8a91d248d5f",
     "00bcfef89509c5a0",
+    "00d83a5cee01430a",
     "00fbc1e86fd3e84c",
     "014c5d1207f40aba",
+    "015a7b97e658394b",
+    "01af59593ec2a335",
+    "01c6c0009557235a",
     "0253b158d9e2c162",
+    "0278167d5397c687",
+    "027a9f1c67bebc4c",
     "02cb90530e0bd875",
     "02cc47edc2cca9f5",
     "03bde0d43cf134d2",
+    "03c5dca0b2911896",
     "03ffbadf1779968b",
+    "0410bd3d2d716c7f",
     "047061babeb2016c",
     "048083409121b00c",
+    "04b42953e0c64ba9",
     "04d7312c94831b34",
     "04df16a79834dd13",
     "04f6d3e16c8a21c5",
+    "051d357a171ac320",
     "0570a66fc646c6fd",
     "05db1a6351e093e9",
     "069305134e1656d3",
     "0695c36c03e5d6b8",
     "06aa2cdb2aea0609",
     "06f6f143ce08c1c7",
+    "070cfb2cf2dc4e52",
     "07710e1f594c260b",
+    "07774a9a738a0d76",
     "07d33bd23a0e49da",
     "07e2633eb7d1af0e",
     "07e5359f0c9a7377",
     "080923bcfcd263fe",
     "081856544399db64",
+    "081a9001fca608a5",
+    "08288857de24568b",
+    "08963067868b1447",
+    "08e896ada8748709",
+    "09018f52f3e4f362",
     "0925e250c8bae61c",
+    "0952367be6699a9d",
     "097d3232d5930574",
+    "09b06365b231ac2d",
     "09edd428081cb684",
     "09ef865a8af3c8b6",
     "09f5cb7e9af23d1c",
     "0a136845a005bf09",
+    "0ab358b38e455e65",
     "0ab520ffd03bbfb9",
+    "0ae669ebe2dd616b",
     "0b266d4c17b3a2b2",
+    "0b5e37219ec0e6e5",
+    "0b943423e67a31cf",
     "0b9adb460906a0f8",
+    "0bb3dedb03b7ba7d",
+    "0bcb20b716b3cec3",
+    "0bf52c191a25016d",
     "0c42eefb34c3cd69",
     "0ca39efd36059545",
+    "0d064717e64e6c13",
+    "0d15c3e49d18f76c",
+    "0d32ced0d23a58ba",
     "0d418fb794e06ceb",
+    "0d60bb88c4e714ec",
     "0d623db593333457",
     "0d733da46315e9f0",
+    "0d7b656e49ee0ea2",
+    "0db4b053a75d568f",
+    "0dd135431fbfe751",
     "0dd3fb3e594fb48a",
     "0dec66929ec9d788",
     "0e3054969f977f06",
+    "0ef5c19c10fa0a74",
     "0f098c7152a9e8d9",
     "0f1134d50010d91d",
+    "0f16f5827e8498f4",
     "0f51624d81cfec51",
     "0f5c7d52fe72c84c",
+    "0f8b944f0002b81d",
     "0fbde0eb3b2713eb",
+    "1006d9f31cf7d90f",
+    "10772f776a388e8f",
+    "10832f520781837a",
     "1090618421da3ada",
+    "10a9523d6ebd9999",
     "10a99d09780de3b1",
+    "10b4b7053a34f431",
+    "10c48c594e6cc02b",
+    "10e8b4762814c258",
     "11386bee6161083c",
+    "115fd419ad32e319",
+    "117fa3f89abf97fc",
+    "11b7bcb9023e7593",
+    "11d5952fbd5e595d",
+    "11f3bd9bc4c97ccd",
+    "12036b1e3d12c4ec",
     "12588a0a6ca2cb5c",
     "127e6bf4b403e660",
+    "1286286172930729",
+    "12a18d38b91cf64e",
+    "12bde78b9e578c67",
     "12cba8b0038ee72a",
     "130253ed9a8ce45d",
     "130a65f27eb6318c",
+    "1355a86a41fe3f94",
     "13bfd5e3ae07f94b",
+    "13e14d8662e33ca2",
     "13f756ea23cb1e02",
+    "140550d8de468f7e",
+    "142c043358d1d075",
     "14303bf27879352c",
+    "14497d5c19b9e360",
+    "14e86e3bc6972e5d",
+    "14eab4ca10862576",
+    "14ee7d3df5f506d7",
+    "14fd0e84e52a68c8",
+    "153943f3008fe617",
     "15b029d9859b77e9",
+    "15bac7ee35ed855a",
     "15de5d8306855d73",
     "162a464b264857c9",
     "164cf1b5879ab3d1",
+    "165a3cd3cbc193c5",
     "166c81f956c4f83d",
     "16cb8cdce4821bea",
+    "1707ffdc083e3bf0",
+    "1746eb6ff3e98d89",
     "1752af5ce345ffaa",
     "177fb8de84441572",
     "180abe4d3802c42b",
+    "184bbd339afc72df",
+    "18a2643ebd1fa0f0",
+    "18aa43428c42a398",
     "18b9aa3008bad8e0",
     "18c750f5e1dc4ac7",
     "18ce211d025fd0a9",
     "18ee872e8fc6f9f6",
     "19245079d190f4ed",
+    "19bdec73855ebde9",
     "1a0c6d3e21cd6dba",
     "1a0da417fb09d4e5",
+    "1a356a1729ec78a1",
+    "1a3aabdbb4be4c13",
+    "1acafe4cf1f1a6fe",
+    "1b5be23e527a0012",
+    "1b706b79fb99b3c3",
+    "1b737a2f860ac041",
+    "1b7cf59ef9bc4df2",
     "1ba8b501fd9bb847",
+    "1becd63136c8dcef",
     "1c7d8517cb7d0def",
+    "1ceb97ecfa419f56",
+    "1cf5cde6ce72c4b2",
+    "1d49f2a992966c75",
     "1d4c0417ccbabae9",
+    "1d6d32acf57962c2",
+    "1d86221c1c523bd6",
     "1d90805ddc9cb1c1",
     "1dd4d2af1f648f9f",
     "1eb345fcc7238df8",
     "1f17e7dba8cbced3",
+    "1f8b22322a8667f0",
+    "1fa068f924ed188b",
+    "1fa0ffe63ead98ba",
+    "1fbb1a3152b7bc4f",
+    "20529a404036a254",
+    "20fa26faa7642118",
+    "211df448a92070f8",
+    "2132d3c137386e0f",
     "2139a1328f416202",
+    "215e2d68b1ef3e3c",
     "217c46e8c0124e86",
+    "217eccb4e4a48300",
+    "21b2cbd14a3aa199",
     "221b0c2461fce1c2",
     "221d91a2303b4e7e",
+    "225653855b925c21",
+    "22795d97711702c5",
+    "22f18eb7c2e287d7",
+    "2353cecd38a33531",
     "2366a6b4b86f2fbe",
     "2372f35047e1efee",
     "237d1808b4c91e98",
+    "23a493d492465926",
+    "23b38848fa391c60",
+    "242b8fc079c16a74",
     "24534f6c4b9da974",
     "24554b0cbd0e67f4",
     "24e815acbd7be5d6",
     "2516b93e7ed4ebb0",
     "255db68cafd66440",
+    "256cf64d44be1737",
+    "257c5ef1e67a2303",
     "25d0466c4d57ece0",
+    "2696626d330d04cd",
     "26b29eeb456ef649",
+    "26b6958719b92d99",
+    "26da606e3e5979c8",
+    "270fb15975668fbd",
     "277c13d59a689871",
+    "2793ac7878b669a0",
+    "27a9729e9f9634e0",
     "27b4e40fef031cd7",
+    "27dc37444bee6290",
     "27decc293a2d0785",
+    "27e9923648348552",
+    "280b348e7401b282",
+    "2847cb3bd85abd35",
+    "2884da404c9088ce",
     "28bb20df03958d7b",
+    "28bfd1b0455868f6",
     "29b51430f535ba7c",
+    "29d44530b332d924",
+    "2a410e618a1a5af7",
     "2a6f0486508c94b4",
+    "2aab7741f2b2c847",
+    "2ad7790c2f67b9fc",
+    "2b1006ed27f41129",
+    "2b18023c7061a718",
+    "2b5ba874adc10bb8",
+    "2cd834dbf86db253",
+    "2d540116d52fb962",
+    "2d68efdefed5baa2",
     "2db8ed65399eaaad",
+    "2dcae7de85648af6",
     "2dd6083fd61bd607",
     "2df49a4f6a090be7",
     "2e22b4db36bb8e15",
+    "2e2d2f00dbe9124e",
+    "2e3c6728b5d112b0",
+    "2e3f1525e7955c33",
     "2e464b0e174c0fde",
     "2e850f33b1a7c0af",
+    "2ea6863128eb22cb",
     "2ece210dfecb7527",
+    "2f014cbb0788b897",
     "2f33ec1590f664d3",
+    "2f6ddf9707dd75b1",
+    "2f82a6f5bb9909bb",
+    "2fd3f00ceef58808",
     "2ff982e8c3c0d1bc",
     "3016cd9043e0796a",
     "301cbad85ad61116",
+    "301e6480b957339c",
     "3050763e1b00b834",
+    "305d40c3846935a5",
+    "3075e699d255c8e5",
+    "30a7c0368b929e48",
+    "30ae6d9127b48933",
+    "30ec3face7073d1c",
     "30f4aed9f9f43aaf",
     "312684fe0d3c47d0",
+    "3155f4297b7ef1d9",
+    "3162d641412c3a8d",
+    "3166cdaad4acd2b8",
     "3183777c287f3a16",
     "31ba545c2ce8a972",
     "31bcaa7bdcae86d9",
+    "31c9c1b4fa65e1ca",
+    "31f2295cc7429aa8",
+    "31ff8a7da930dc51",
     "32312c2f6fffc499",
     "32c1d2671cb54c9d",
+    "32c71e4426c700d2",
     "32e714857e74a0a5",
+    "3325bfc4b3f6b1d0",
     "33403e04a2797b80",
+    "3351b4569455fa48",
+    "33aa276625fb88b0",
     "33e7ace31e404f67",
+    "3475450dac5eee79",
     "3477d42f8b5a5129",
     "347c74a34cdc84e1",
+    "349126d2350f5896",
     "3499e3ddbcdcf697",
     "34e6df3411dbba08",
+    "352391202d2b6986",
     "3594c1234845820f",
+    "35f7ce2c1f60bb5a",
+    "36307121389de38b",
+    "365715534e9ae7c7",
+    "36787cfbf68434c1",
+    "3696df5351501989",
+    "36a244cd52a30c05",
     "36afb74712ef1f17",
+    "36d75a3efc07c9cc",
     "3769bf1116e84a37",
+    "376ff6750ce67b87",
+    "37729c4ab2d4db2a",
     "377db665ea4e0d91",
+    "378bc7e87b00ac36",
+    "37b912ca28c2ef26",
     "37f142a0dada0b54",
     "38225d401c017e10",
+    "3874adbfe754926d",
     "387e1166926284d4",
     "38886b64862dacba",
+    "389638c97630a523",
+    "38d6683d5bc8d76d",
     "38ec2cb16cb73bcf",
+    "38f1dbf063622e62",
+    "391990a00074cb90",
+    "3936aa16def57588",
+    "3973832cb4f855fc",
     "39ae15d14d416203",
     "39ee00376138a481",
+    "3a308c9d899ec741",
     "3a8408e5d74e235f",
     "3b220a40a1f71f2c",
+    "3b263d994e83f789",
     "3b2ab617d54aad2f",
+    "3bf3f88bade16535",
     "3c0ed16bab302a6b",
+    "3c17ea4c1018a83a",
+    "3c335d2196df6697",
     "3c466f07a420d0f9",
     "3c46f50002dc2c20",
+    "3c531ad178bf15cd",
     "3c7ece3f16f43e29",
+    "3ca202176e2bc0d5",
     "3cd51778e3bb91cc",
     "3cdf20b3fb2b5ef9",
+    "3ce5b1e9bf7a38e7",
     "3cfa0735cf07c97b",
     "3d04d1ab386375a5",
+    "3d1b36be754cc1fc",
     "3d2934b52220934d",
+    "3d2a9fc7ee181d69",
     "3d9e866be89560b1",
     "3dc93b7b48f28887",
     "3dde8599a0925a47",
+    "3dea9d2852eb6f98",
     "3df75af1a7c4ffbd",
     "3e065e63b22db5eb",
     "3e8d35ac84947fa4",
     "3f2f9434187be378",
+    "3f91fcdb18211f29",
     "3f99bd96c22f5ade",
     "3fb506ab2f121e59",
+    "3ff6cbdc3d7b0872",
     "4028cd3f8f16b971",
+    "40695153e00468d7",
+    "4083c5a540100217",
     "408f5d71939fb8b5",
     "409dc078ff30fc3a",
+    "412a1657e0844fed",
     "413449e471d31154",
+    "414ad10cb9d6e238",
     "4175133f3a363ef3",
     "41a01060c20d7720",
     "41af4e5eccb3e33c",
     "41bca47bd691cb69",
+    "41e193b2129db588",
     "421616e4ce168154",
     "423ec4e8ee116d92",
+    "42886a4a49ff8788",
+    "42ab97c7d91bb979",
+    "430afecc8899e0c6",
+    "433d21b909119ee7",
+    "435af9ba340cdf1e",
+    "43ed746bc02339f3",
+    "43ee2ce8e7b7fbf0",
+    "43f104d9bfbb9ebd",
+    "441eb6a4ff5dab86",
+    "443f25ec7cb5458c",
+    "44a0d1293d5b9137",
     "44d2733c46e10e58",
+    "44e579cf75f764b9",
     "4500a7eac5d5dac8",
+    "4521ba2b8cb242ab",
     "453c1266863fde0c",
     "455bd99ffa18ec85",
+    "456405bd9787d25b",
     "459f7c8de7339c3b",
     "45a1255ab0997dea",
     "45e1426264cfcd14",
+    "4608fc43fbb96739",
     "460ff0bb785c89eb",
+    "46559064d24a1a68",
+    "467f2f16eb973b98",
     "46ba4a1c3813969e",
     "46c092fb8115f595",
+    "4712b0cca845a674",
     "4743508552b95f61",
     "47638e691d6ee681",
+    "47782e46fb316286",
+    "47a376b538bda0a3",
     "47ae13a602740e46",
     "47b0de25e218e765",
+    "47c62982d4c8895a",
+    "47dc30180ba73ff0",
+    "480ccf89a0c0fcfd",
+    "4827321e8e58bd80",
+    "48461d3d3a542a65",
+    "48537f803ed6776c",
     "488c88566a47fa9e",
+    "489a0de8c7d17ca0",
     "48beb37b3066f797",
     "48d2b8d7173257c9",
+    "49285625cbda83b9",
     "492f551d663ec02f",
+    "4939769e90e8175c",
+    "498ee41dc23551d5",
+    "49928e66ead98160",
     "49b7d3aa3d75da10",
     "49bd86d65f1e5c6e",
+    "49bf12bac1f9d67a",
     "49cbdcd02229dc36",
     "49d26cce55b05a1e",
     "49d5e84702bb95c3",
@@ -198,63 +423,142 @@
     "4a64aeedcf809e2b",
     "4ac8bdf3173396ab",
     "4af5be1022cb8a7c",
+    "4b0071de4baffa2e",
     "4b9658d93bbd0423",
+    "4bfae1c3c9bc9273",
     "4c75f5ab8a439abd",
     "4c92887aeaa99362",
+    "4c9340a058e52fae",
     "4d0bee35472a45eb",
+    "4d49b85d6faea3cf",
+    "4d5103afdd67ad1b",
     "4d57df2abc946b68",
+    "4da513a4104bcd2c",
     "4dc9f0cbe8bdf229",
     "4ddb6b0c07ec0276",
+    "4e2866d124e4b18d",
     "4e5c4ac10c56fbcb",
     "4e60b5e8cbd830d6",
+    "4ebac7806ba2da7e",
     "4f61ca9d8776710d",
     "4f655847d30afaed",
+    "4f72d0fbc5433441",
+    "4f75b6b7b0514fdf",
     "4f9ebe6b289b0161",
+    "4fb63b084b1f5134",
+    "4ff118592e7d6f81",
     "50139fce196d44e8",
+    "5024974b7e811f17",
     "5065dff5d5336fb9",
     "50ea843da8af9c4d",
+    "5112cac413c224a8",
     "5137d135bc3a0ddd",
     "516e72dee03d4b2a",
     "518d997be1942047",
     "51ca7a9e84137f28",
     "5209aac0fd4cccb8",
+    "5233e57432d29592",
+    "52486c4f556048cf",
+    "525834bdf526fbe5",
     "529728ed0c32ffbf",
+    "53099c3053657878",
+    "533cfe93e922a71b",
     "536659b67b4590e2",
+    "53f970f7cb94e457",
     "541ed3890a56f6bf",
     "544065693b859ff7",
+    "544d6453d0203c57",
+    "548f5e605fcee920",
+    "54cbc1f5e708ad9f",
     "54ef0c20f00e2b50",
+    "5534f46c68499666",
+    "5567ae796419c033",
+    "559c7c2155685493",
     "55e11a5e6908562e",
+    "560c0ba023430fc4",
+    "5636145a703bc3d6",
+    "569ffd40506dae88",
+    "56bb6b66320b9680",
     "57566819ef8be21f",
     "57644ce77b7f0319",
+    "577506d34e1293f9",
     "5783d7b1d0dfc163",
+    "57b6b756bd9ab0e2",
     "57d4c834793b9e9a",
     "589f20bacdc41b94",
+    "58a30640d2a3775c",
+    "58b7b9ffb6d18837",
+    "5901c645e8cdc32b",
     "5916b3ead099a850",
+    "591b71da927b7e88",
     "59a55e3073fe9e4e",
     "59b6b52bff216949",
     "59ddf216e4cbb772",
+    "5a1f32bb13fddd5b",
+    "5a61cf3dd466ae3d",
+    "5a96183ea348fde6",
+    "5a9bd3e677431df4",
+    "5b23dd47f97abf87",
+    "5b2f6bc1a1105d31",
+    "5b52f033cd5e6e2d",
+    "5b7133bb5f17b2a1",
+    "5be5df167544ad96",
+    "5bf4296ca68c4a24",
+    "5c28b7407ddaf714",
     "5c3aaa0f58fae803",
+    "5cdbd3ff57c3551d",
+    "5cf25ac35c7f15ab",
     "5d263408c0e853e6",
+    "5d44d77579c1573d",
     "5d686c0a74ced94c",
+    "5d705d92cefc332a",
+    "5d809957d8918495",
     "5da474f5b9dba363",
     "5dc84628591e34fc",
+    "5dd6398b7e6d16fd",
     "5ddd7a9afeff836e",
+    "5e1554a6ad015672",
     "5e188cdf07b9c151",
+    "5e1f2421adb4d34b",
+    "5e4fbd31de24ec9f",
+    "5e84ead08abfb45a",
     "5e861ea6e70f1aee",
     "5eb777a2cb3ff4f0",
+    "5ec598d3fe781957",
     "5ed9e4e5bddec2a5",
     "5eda17287ff454de",
+    "5ee5cdabcf5ed42d",
+    "5fd704b01c6846c6",
+    "5fe502acd12e023e",
     "5ff03a0d3c030ba9",
+    "606ed3a3345f072f",
+    "6073d7c338a9ea45",
+    "60783147e9026829",
     "60ac3de2b22bbc8e",
     "60b79b47a98e0f43",
+    "60bf9368883dea86",
     "60e282ad656ed82f",
     "60f0d094aeb1fb46",
+    "614f4dfbee7954e5",
+    "61b6052126875db5",
+    "61bba3fcab629c04",
     "61f5354998c9d153",
+    "6209d2f73ce76c6d",
+    "62259f40fde53778",
+    "622d07404a1ac1bc",
     "623351dd463873cd",
+    "625f7d7b3c0d04f1",
+    "627031798c3541e9",
+    "629bab3226601b96",
     "6309a855d6c9048f",
     "630d83c4766c2922",
+    "637478e7d085f9db",
+    "63760dfb4bfc01fb",
+    "6377f39ca92f67de",
     "637ab7e1ce970035",
     "638e8dcd24e9d611",
+    "63ba9235da1d4dd7",
+    "63e629841bbd497e",
     "643c0d7945e7f325",
     "644c02dffc5e7693",
     "646f3a7145c9b6ad",
@@ -263,395 +567,1118 @@
     "64d7fbca356ff420",
     "64e020285442ca32",
     "6533500cb9777fb0",
+    "65ce386d4a6b85a7",
+    "662edcb687252b8e",
     "665661439e6460eb",
     "665844bca13dba64",
     "668b91a79df654c3",
     "66a471115f3acce5",
     "66d684d51e5a6d03",
+    "66eff40f4d1ac731",
     "67094c56988cecb2",
+    "6764854256c2c022",
     "67c6fb022112cfec",
+    "67dc9c6915d3da25",
     "6833d1a6bc11cdac",
+    "68a33cdf48a2fa75",
     "68b0a60f77956d2b",
     "68b97d0f1e9c166d",
+    "6925954c32206da6",
     "693d971e9cc5bd3c",
     "69570afb909d1e47",
     "6960cd672a7a350b",
+    "696d461111298731",
+    "698e6bd6a5237808",
+    "69cecb302ef69842",
     "69f7931a93447904",
     "6a3d409c9c317e5a",
     "6a68ca6d10fc2c3d",
     "6a82c1125cd5a30e",
+    "6a8af76e3934f010",
     "6aae71eaacf280d8",
     "6ace188c40c76b94",
     "6ad90b56d09edb84",
+    "6adcb4bfb137cea1",
     "6b16be9718d737c5",
     "6b2fd36b38d3b403",
+    "6b549e14e888112e",
+    "6b5e7b5469b9a292",
+    "6b6319a256a5725a",
+    "6ba4bbba4afc57d2",
     "6bba5c68e5e33e78",
     "6c25fac86c06f99a",
     "6c38b6ca590a1106",
     "6c42dae817161882",
+    "6cb83250a97ec20e",
+    "6cc80c5e7c38dc8a",
     "6ccd5d8772e535c7",
     "6cebc7b3a98bffb1",
+    "6cfd533a32cdc744",
     "6d6dd4152a6a4eef",
     "6dd9bd00348188e8",
     "6de7ffffd9c8d963",
     "6e11985f8cea451b",
+    "6e18481f1e6c9bdd",
+    "6e1e4abac28900fc",
+    "6e4421a5fbc792e7",
     "6eac02e8e1a7b34c",
+    "6eb741ec7b298caa",
+    "6ee421b07451c630",
     "6ef9ecd923c9f087",
+    "6f05a48ee00395ec",
+    "6f0ad4acf441eea2",
+    "6f46d45912ba427f",
+    "6f8f475c746ced34",
+    "6ffe26ac83492286",
+    "701e100234a34d84",
     "702d8511c0211c4f",
+    "7036821131ea6387",
+    "703708160b64e91a",
     "704ad321ac68b21f",
+    "7061aaf51ebc4ab5",
+    "70a35f6d5ef44203",
     "70bedf15a9dda961",
     "70d97b49118747c3",
+    "70f3fd30fe1be4c4",
+    "7101fc29bbf3a57f",
+    "715f907103d81499",
+    "71b9cc92eff8ff3c",
     "71e4ad189fa69512",
     "720dd1e03291885e",
+    "722d5da6bf5faf10",
+    "7236c9fddfb42b09",
     "723f952297f92a94",
     "72673e8d9d0d70fd",
+    "728dc13af878f264",
+    "72ab40eabc15186c",
+    "72d9160ee7b29d44",
+    "72fe621d8a119a1f",
+    "73368997f605e337",
     "73402cdd07e3c345",
+    "734f7d54eda88752",
+    "7356da056bce0a83",
+    "7376297c0935d92e",
+    "73a666ec9a3d955c",
     "73c3fb44e84f1716",
+    "73d24a9b8e368d43",
     "73d5f10959f59777",
     "73dc33a47c339c0e",
+    "741083f26c96e3b6",
+    "745aebbe5a72b0b6",
     "7465368188938b1d",
     "74a7c703d361eff7",
     "74b2eb4398c33c79",
+    "74bc0924163c6352",
+    "74d8003e39d696b6",
+    "74d85f648b613dd2",
+    "753ac531f391f117",
     "75617a59fff65b49",
+    "7568753320052d4f",
     "76318efbff378a83",
+    "763e31a21ebcf934",
     "774525b3447d1a59",
+    "77b83d33c98200d1",
     "78088095cf5377ef",
     "781b668f7c2af20d",
     "783a19512dec932b",
     "78559ed2b0cd9036",
     "786de7ce28664ed0",
+    "78712941f1794231",
+    "78b9bdcc8af04f66",
+    "78c0bf7e848d7d22",
+    "78f7d23f94ebe92b",
+    "7925729f8bdd003d",
+    "797bd0031d5508fb",
     "79abc233e3b94121",
     "79d0312626e95564",
+    "79ed9fcb95b2a987",
+    "7a3bbf162af0bfa0",
     "7a58e92c3ed277ce",
     "7a739f63c4617f99",
     "7a74ca414e490b57",
+    "7a874f0d0a25fe03",
+    "7a8d8f74b763b2e2",
+    "7aab1bb475c15948",
+    "7af6ba64aa2ed3d6",
     "7afa00a6ec85c6f4",
+    "7b02d73c9ab31cb4",
+    "7b197140f5981eec",
     "7b5f1571c5c58e4f",
     "7b631609b94aac37",
     "7b6a372c6c77e980",
+    "7b71a938f9f9a0ca",
     "7bb45102712ad294",
+    "7bc6801b7eb7ea3d",
+    "7c020d4728261e19",
     "7c4b4316ea1bad02",
     "7c5f21b1be47d5e5",
     "7c6b5c66cd70ce3a",
     "7c73e42aa32c1546",
+    "7c9898f1964ce9af",
+    "7cbf61f614f91412",
     "7cf8954bdff0979d",
+    "7d8e52d3318dfadb",
+    "7dbf595360ef57d1",
     "7dd35b4420d1d572",
+    "7e58d13c0693fde6",
     "7ea0fee9f396f24f",
     "7eb478339de30e11",
+    "7ec3995628529b8c",
+    "7ec468c0665dcb6e",
+    "7f71d87e9279a5d4",
+    "7fac9b8033f589fa",
     "7fba510ea6698ac2",
+    "7fdad8939d52b80f",
+    "7fdcbd572c323b53",
+    "80707acfbdcc2c8d",
     "80991c28f0f20fe4",
+    "80b9ce7cdf6fe17c",
     "80e3b68f90c46855",
     "80ef9e2c2bae167a",
     "811fc7217ca9842d",
     "813b15fcdf377686",
+    "8146a79f3e9d4d97",
     "8152b03df2a2f899",
     "81590ff30d1f78fd",
+    "816b7207201bd291",
     "8170e7529a30e796",
+    "819182ca7408e600",
+    "819f9fbe02f1622e",
+    "81d05b4b566365c1",
+    "81f97fbddade88cb",
+    "8259f32cfe15411a",
     "828c7248f3790f9a",
+    "8292aacb8ed20483",
     "82c7ea500e3afb3e",
     "832d89c5f8718af7",
+    "83be22f4777750e8",
     "83fd170d04583a8d",
+    "841e7dd1066c5307",
+    "8448dbbc378f507a",
     "84a805b16ffce847",
+    "84d63042dee40066",
+    "84dad8246edbafb6",
+    "84facb002eb18dba",
+    "8509acf40b0a2ec4",
     "851a20349f471180",
+    "8553b8378dd9cb77",
+    "8556cac1064fbe63",
+    "855c1c5290774414",
+    "856c60c35b812acd",
     "85cca1ad00ec54e1",
+    "85d04f1e3f94940c",
+    "8605d2ce0746e1dc",
     "8661dc45b6f681dd",
+    "86729b4e5717c27a",
+    "86be6b915b68e121",
     "86f21d71e06505d7",
     "8715cf44ac717868",
     "878888d34386ee23",
     "87c0d3afee966dab",
+    "87cc146a2c461a48",
     "87dfcd5c4d1f3f24",
     "87eae551550676cf",
     "880e1f3541253c6f",
     "8850742f68c37659",
     "88fcde75379ab689",
+    "8919ba3d94b1605b",
     "89247c8c2ee1d448",
+    "89273f07c2b9cb49",
+    "892ab875241e8bb1",
+    "898dc6698f6789e7",
+    "89b93619200ac8bd",
+    "89e6967a1906302a",
+    "8a2dcd7489bb361a",
     "8a2e21ace726cfd2",
+    "8a2f24d87d5c8e6e",
+    "8a6d0de06ad19720",
     "8a87c236eef6a81a",
+    "8ac9eabeff02dcac",
     "8b17717825c6b750",
+    "8b53f12419aa9eb8",
+    "8b6f5eb0600d7ae2",
     "8b994e7c5657328c",
     "8baec712f6dab620",
+    "8c067f02b815a84e",
+    "8c471919e90596d7",
+    "8c64f1dffef6c005",
+    "8c6796498f48b159",
+    "8c79055db0997b4d",
+    "8c8e75b41f981000",
+    "8cd9d4906bb9ea0c",
+    "8d6b965d1198e85b",
+    "8da712e4e1f59332",
+    "8ddadbc77776ec23",
     "8ddc654a8493a88e",
+    "8df3fe491b9528bd",
+    "8df86219895c86ed",
+    "8e12cb782e269222",
+    "8eb6d8e43ddbd810",
     "8ed788c0b936f5fa",
     "8f2a2c87274799bb",
     "8f6195f4e2478512",
+    "8f93efcff06bb233",
+    "8fc2c01940efe3ed",
     "8fdc0db9ffe61d1d",
+    "9001b91c8291ce3c",
+    "90039e851bb6a903",
     "9006f499924ddd6f",
     "90435168f198ceb6",
     "9057a4a2d6fde70e",
     "90647b255ee8ba07",
+    "907c3d6cd209f23c",
+    "90c47b3ecf076e44",
+    "914a5ac91d2124cd",
+    "91bd4e4a995e5268",
     "91e6ff91cbc48287",
+    "91f0f7eab7f69f94",
     "921a0644b88862d4",
+    "9224d3f1f58db9f3",
+    "92880ce17866cfe7",
+    "928fbf0c6c418dcc",
+    "92cdf96f5ec2d063",
     "92deb960ad08311c",
+    "931a3111a7b27e7d",
     "9378b43890e23bfe",
+    "938073672dd6eec9",
     "93824bd19e427d47",
     "93880a9f4d75cd55",
+    "93a2e01f98aa18dd",
+    "93ad8318d09930d4",
     "93f32c398fef44fd",
     "941c8f61cec5072f",
     "9435781c0a5547e8",
+    "9461e19138250359",
     "94bb8e39f32fa827",
     "94c2dd9336282799",
     "94d801b3b475a743",
     "951f1a2d2c4b2929",
     "95298b907c6b32e4",
     "95353fced38eb3ac",
+    "95511b68d2369176",
+    "95680ced1f048d2f",
     "958a475d28f87b17",
+    "959cf944ce1e8b9c",
     "95e85df5e56c27c5",
+    "9646de1f7511b6c1",
+    "966f6ea742a6f72b",
+    "96a144011247cd63",
+    "96fcba3cf11fac06",
+    "972a6535cf4194db",
     "972f63f65733c67a",
     "9762ca7ff8624dc1",
+    "9765953fb9bf7137",
     "976a9364c622db06",
+    "9776d44d8d0ac9e5",
+    "9777eacf79f7d507",
+    "97ec473b3870dcd9",
     "982729ae30b9f7e2",
     "982ee6ea2973f208",
+    "989b1b9d59fe82e9",
     "991a7a8c2a657f60",
     "993a5b37d3e55e73",
+    "9968af60a4a3ac3c",
+    "998017557acd7561",
     "9987be89b61eca8d",
+    "99c71daf03703abb",
+    "9a2607c19f587ead",
+    "9a428df751ab81a7",
+    "9a85274c5661abe2",
+    "9a954a563b3faee0",
+    "9ac1c7f0e3c86abe",
     "9acd6ed0db7788a8",
     "9af363f5dd1174b5",
     "9b240ac4d0a5da34",
     "9b62cf6a10eca480",
+    "9bacfbb179c5d8b3",
+    "9bfab90288c2c0d4",
     "9c339f80626087f6",
+    "9c43d93567f72973",
+    "9c54739f2b0eff9d",
+    "9ca0364d5e22d8d5",
+    "9cae18d5c9044a27",
+    "9ce6aac59cfd8f33",
+    "9d054b7fbc77bb01",
     "9d178df8bb9a2166",
+    "9d51e5f703952c1f",
+    "9d555892ec350d34",
+    "9d9338a6fbc4d1a8",
+    "9db355814516bbdd",
     "9dec9aba06711138",
+    "9df083ed2e962e05",
+    "9e2c45dcfcc9e226",
     "9e709269ec32fc13",
+    "9e7c0cc5c8b02cb5",
+    "9ed02961aa45080b",
     "9edc57f8538a11e6",
+    "9ef8b6b926c07991",
     "9f37892c141a1d90",
+    "9f84b17d41009c9f",
     "9fab1343175f6551",
+    "9fb56ee1c9bb8cdd",
+    "a04cfa3e65bf7004",
     "a05ab9904428b1ec",
+    "a103f45308eba353",
+    "a1381ebf41f09c57",
     "a1871b4f9e1fc309",
     "a19d90be7db75b46",
+    "a2051c0b02ced3d7",
+    "a218420ac514329e",
+    "a22968563f767476",
     "a2398f3ae0c55b36",
+    "a252c0fbb58d9be1",
+    "a285b8eb01da42ed",
+    "a2950f6b704c2fc5",
     "a2bae7e53ec2bd87",
+    "a30213ce226c0bda",
     "a3603efbaa47b1fd",
     "a3a43b7709587feb",
+    "a3e4ea18751b37e0",
     "a43b13bc87d0c958",
     "a445fa03768f733f",
+    "a4a811ad6166f0ab",
     "a4cb00d45c471dc0",
+    "a4db36e0fd7a8368",
+    "a5179fa3b5223667",
     "a545e34345ab08a9",
     "a551a0499b30c27f",
     "a56bc5ac808ac276",
+    "a585def8900380fe",
     "a599176267745382",
+    "a5d9ef72bc963c1a",
     "a621693b6e5a80c1",
+    "a6ab846b5dceef4b",
+    "a6e7cd2b71f4982d",
     "a75c2c8e8d18ee58",
+    "a7b216811d99f59b",
     "a7c84d61962fe353",
     "a7ce40b52da2acc7",
     "a84912c952bb9c47",
+    "a866afbdbdc2d429",
+    "a875a07a1c1f2006",
+    "a8fe8a8ea7a0f5dc",
     "a90459a1e8854c1f",
+    "a98a88a4a8da9916",
     "a9f2709d67ce641d",
+    "aa126e9ecd001fac",
+    "aa235cebf3a17a07",
+    "aa4b359dbd4f93f1",
+    "aaafa5cd49144477",
     "ab057a22cae753ee",
+    "ab2d1fe95e07b721",
     "ab3151bc3bc29430",
     "ab47a2cd36325479",
     "ab53bb1096cc9d74",
+    "ab571b2b86cf5193",
+    "ab775716031f9fd8",
     "abd5121a7098ecd2",
+    "abff168f858d55b5",
     "ac45bfd8aec7682c",
     "ad05c20ea768d4d4",
     "ad0d9bb2383943e0",
+    "ad25cbdefe1eb6c8",
+    "ad293632890480fc",
     "ad3b7fd204b17174",
     "ad3db80b2635500f",
+    "ad69a807c2eb7099",
     "ad78930be8767735",
     "ada3d2692908cf69",
     "ada668387c04f352",
+    "ae10cfe2b6394bdc",
     "ae427e0100d6764b",
     "aee09f2dca0b6d8f",
+    "af1e35ce5b4154e4",
+    "af2a4106e13d3fd6",
     "af4cefcdab130a0d",
+    "afb0eda8149893b2",
+    "b03f8e84e09b61bc",
+    "b054a92da3940a8b",
     "b077175d79ed1cab",
+    "b09b2e7ebe0710f4",
+    "b0b030220fff4618",
+    "b0bed85961783aeb",
+    "b1bb1e6a8aa7d9da",
+    "b1d04421862cd23d",
+    "b220f76ca7df31fa",
     "b25600104602859a",
+    "b278edc1d49fb2fb",
     "b27eca47217e7c71",
     "b297999ce7105c4c",
+    "b2c4dfe1d3524361",
     "b2e3bde585b7e575",
+    "b3083ecaad927d0c",
     "b310eb277e2194e5",
     "b32dafa1aecc5347",
+    "b38b8ba264b1443a",
+    "b3b5ab4d7b591e6f",
     "b3c90f66850e4bc4",
     "b43445ee106396c6",
     "b44de2846315c0b6",
     "b49b31d12446ff4d",
+    "b4c9a0f26fe30946",
+    "b4ced6ba5615be1a",
+    "b4e85b91a87986b3",
     "b4e9ffb781a48307",
     "b50bb25f19174eef",
     "b511dbc3599fa1b7",
     "b51bc38b42251309",
+    "b535ee44c818356a",
     "b5567812d67b7622",
     "b59c411dbe9ff051",
     "b5e76d692ab117cb",
     "b64adcc87233fd34",
     "b687b7fb5d2097b3",
     "b6a8760df3fcf71d",
+    "b6d2398b1e7da3cd",
+    "b70a97da344b2742",
     "b7267ca3778d130b",
+    "b76ff1136306cfa3",
     "b7abaff448782e20",
     "b7d32c0fd72b6945",
+    "b80a20dcc288db52",
+    "b846c10264e8ccfc",
     "b89ede71102e3029",
     "b8d4aada13a350d0",
+    "b8ed56f2c1458d44",
     "b943a9676289e1cf",
     "b96417cbc6dfbc55",
+    "b9b5e53bc1774795",
+    "b9fbe2c5c3a3c12f",
+    "ba689910db5c065e",
     "ba775feed2a35b04",
+    "ba959d4cc0df85fa",
+    "bab69af9a3f67609",
+    "bac215890c4c0847",
     "bad31bfd38a15d7d",
+    "bb4533ecc7804af4",
     "bb4d96075ed08549",
     "bb91af8b60eef947",
+    "bbd0931e41c26f5e",
     "bbeb2fe56c77a967",
+    "bbf8861d43cc1679",
     "bc41b4760c72769c",
     "bc4c58182103bab4",
     "bc5ea8a9a13424b1",
     "bc87b4096ed83295",
     "bcfeec2084c9fa54",
+    "bd0638b6324d1844",
+    "bd16097f78c29cfd",
+    "bd1ac893c39535bb",
+    "bd3237394084f8b9",
     "bd3a6db3e6751b51",
     "bd4cf1da3c41d720",
+    "bdc2a7e91b5ff085",
     "bdc846a85b4020f2",
+    "be3e0351f474ab23",
     "bef9da985ee08e4c",
     "bf240a5faddf7ff9",
+    "bf5a349795ab64b1",
     "bf6245a0cade8766",
+    "bfdb09b4f089e620",
     "c01064728f7d33ce",
     "c0172eddb24ca21d",
     "c020b2ddd8038dab",
     "c02cc1805b9f96f2",
     "c037d3e57c5a8635",
     "c05dc0419d1883cd",
+    "c06e6ce4f764cdda",
     "c0775fba66162bc6",
+    "c09eb66775ffa1d1",
+    "c11981e69d302866",
+    "c1a7acdb36bcdd65",
     "c1bb2dfbd719eea3",
+    "c1c6acfa4a88c532",
     "c1fa071f4a80b381",
     "c1fb243c12416106",
+    "c2473675d2fe2f05",
     "c2488e928bc7381e",
+    "c28b30baaf387b4c",
+    "c2c7c6e34890b075",
     "c301eb7ec5d8d4a2",
+    "c3969565316034e5",
+    "c397d3eb5b76c249",
+    "c3a0bd00cd01002a",
+    "c3c4cfa9ba284aaf",
     "c4397d57fd330b09",
+    "c4697b12f6aca6b2",
+    "c48ef959368124d3",
+    "c4e316782943bfe6",
     "c56f780f8cb5328b",
     "c59ff32160d1036d",
     "c5c6a2a40c8e67be",
     "c5cdad8fab7077d1",
+    "c5e699385be26150",
+    "c6483678d5b182ba",
+    "c666f5b212a20a52",
     "c67eecadd76fecc3",
     "c6858d127115deb4",
+    "c76cb13e59ce5f34",
+    "c772187bd8f22063",
     "c78ba3d576057963",
+    "c7b7d6d25c6bad04",
+    "c7be9b4976f2c03f",
     "c7ceef1a31012568",
+    "c7df870e3b9d6f40",
+    "c804e0f468a4e066",
+    "c83906c674f7a3b0",
+    "c8537320c0be9e80",
+    "c85bb3de50af4c78",
     "c872709776fc5d71",
+    "c8cfe3d2e0380cea",
+    "c8e79ac5591f9c81",
     "c8ebf4f2415ceb88",
     "c9957ee1d7eb6d47",
     "c9a0b02b844ce089",
     "c9a2345a9693ddac",
     "c9ec239c9d95d9fc",
+    "ca2c3c5b6cccdc4f",
+    "ca93651a735815f8",
+    "caf074951d379e0f",
+    "cb043fd2610d0ec6",
     "cb208ac56b92392f",
+    "cb43c9ece373c38e",
+    "cbd23ff2457429d8",
     "cc0ccfa80798729a",
     "cc112109a0a8a89f",
+    "cc7028acfc3a2cd8",
+    "cc75e53e65f578b0",
     "cca1cf77e67f7469",
     "ccf5833c0adcd5d6",
     "ccff2a6ecedca58a",
     "cd59c99bd6a74b01",
     "cd6163cd1bf7c147",
+    "cd63c756f789c552",
     "cd7f4c021df4778a",
     "cdc802610cdc3453",
+    "ce20ba91dc279aed",
+    "ce2fa5d2e38978f4",
     "ce613cbfde2cffa1",
     "ce65853747022337",
     "ceda95f64ec56d02",
+    "ceebbcdc5c7808e8",
     "cf330e17567e18fb",
     "cf6e276460e63316",
     "cf7219cc0499e6d2",
+    "cf8023675f073439",
     "cfc7daa5c7622fa7",
+    "cfeaed47fbaedbed",
+    "cff4e5894c485cfb",
     "d01073e1c6437603",
     "d0cbd129306934d9",
+    "d1d9275acb8a276c",
     "d1f60e45592e5a0f",
+    "d1f86bff3b1af575",
     "d2afa543aba8d3e3",
     "d319529e2f3d3bd6",
     "d332858ff9e749ef",
     "d353cefd936fe0cd",
+    "d36e5b85b756c22f",
+    "d3776d258b3ca493",
     "d377886883ba6dae",
+    "d38e9a18536b9cee",
+    "d3a9ddd2320a11ae",
+    "d3b058315bc46919",
+    "d421f147bfea6d53",
+    "d46912800b67f512",
     "d487fa3e6b50f4f4",
+    "d48b211a68c9782e",
     "d50239c40bb11d32",
+    "d511ba8db3dae753",
+    "d533d57ffdd54df9",
+    "d5509a31591d48f3",
+    "d580b95fe77a2fe3",
+    "d58c1835190fcab1",
+    "d5a5d9aeae413126",
+    "d5b642771a675175",
     "d5ed55710d419ce7",
+    "d5f20bf3d33fbaaf",
     "d6c6abb1c2acd2f5",
     "d76e3eeea3e8b658",
     "d79020aabd55631a",
+    "d7c399bc62762ce8",
+    "d7d632fe5c40df66",
     "d7e9370b68ec3239",
+    "d7f16be85586e648",
     "d8016f0a791b8506",
+    "d834f03b7dba2c59",
+    "d89133836daf6259",
     "d8abd25b8b5bb0bf",
+    "d8c30dfb70261d2d",
+    "d92e56872bae2af7",
     "d94b94f476dfdf7c",
+    "d96377d30a42053f",
+    "da15c6bbc5d5e75d",
     "da1b4da6ec1b5654",
     "da580fba05a80e26",
     "da7ae9391f6f769d",
+    "db8c20d70e9cfd31",
     "dc089ff791e7b15b",
     "dc7bcc28f0a4a8d6",
+    "dc881aa9e8349bbd",
+    "dcc3cf37b529c903",
+    "dce11474fd74cd60",
+    "dd5694dad49a5504",
+    "dd8874e32ba8fce5",
     "dd89c592b261fed8",
     "ddaec2684dac1464",
+    "ddd60ea521ddee41",
+    "df06752ad1d48812",
+    "df0da39276c2c43a",
+    "df14a01d8ba81f8d",
+    "df3c0dbfcab65cf1",
+    "df495b3067d34f4c",
     "df67e4374c81d595",
+    "df8cfd6d48038cbd",
+    "dfcab94eab7da042",
     "dfdf0999af2c9647",
+    "dffffcef974fb79b",
+    "e002d93ae8ad4702",
     "e05aa73eca4b082c",
+    "e07042c337dbaaa9",
     "e08b640f55ebe885",
+    "e093ef4260856fe2",
     "e0bf19a977ceeeb5",
     "e0c36df0f134c0f0",
+    "e0f2c69e6d6cfbd2",
     "e12e03a35c08e01d",
     "e1b111bbd2ced6fb",
     "e1be6d484b49db80",
+    "e1d013a550558c31",
+    "e1de5e17a47fc365",
     "e1e325d289da7264",
     "e20a43ee51a2c53e",
+    "e217b1539358b769",
+    "e22611f19e0abea3",
+    "e259494577ea0d37",
+    "e28417a85cd973c6",
     "e28a575bb73006c1",
+    "e2a11695a631abbd",
     "e2a415353a9bd3db",
+    "e2b6f176d5148026",
     "e2d0ae3ce06cc61a",
     "e2da8db31ae00861",
+    "e2f32f5c6acf6864",
+    "e2fdb070ba02bfe2",
+    "e34d0aa17eaddc15",
     "e3a51cad54b9245d",
+    "e3ab946bf0b2702b",
+    "e429bb8b2fd85d6d",
     "e4787dfb59980929",
     "e4aa5e58c3b239a6",
+    "e4e71b67310e4c2d",
+    "e4efa377ee57b41d",
+    "e5300a00fc5922e8",
     "e5bacc13176e433f",
+    "e618189baf2a4ba3",
     "e63ec8be8ba61d40",
     "e654254ec3c3285e",
     "e65aafa893b36268",
     "e66cdf1448db674c",
+    "e680aa407bfc4ffc",
+    "e697ac4bd1f8b233",
+    "e6a32985e80e4f91",
     "e6ddc5b7cf7b4653",
+    "e73e116002a1e45e",
+    "e75b4c26d7c9aff0",
+    "e76b2e96b08894f4",
+    "e77a3038e7351518",
     "e7d715c686a0de36",
     "e7f6c8046b36e554",
     "e80ff57b082a1a7d",
+    "e812004be67c9b0d",
+    "e81f9f91de81279b",
     "e8725748d37b0faa",
+    "e87aa6c51365f8a9",
+    "e8cf913d8ad6a82f",
+    "e8e2304e0f9d9ee8",
     "e92898209385fa46",
     "e92bfaca1ca55d6a",
+    "e940be024e5212a8",
+    "e9911889794a265f",
     "e9ea60c953668e05",
     "ea27d3bc746ad36a",
+    "ea8e8164a04fb388",
+    "ead8b270448f1a14",
+    "eadd1082e5c04982",
+    "eae73bff25a8b051",
     "eb4d4485a1bc8907",
+    "eb694055a8fd9cc7",
+    "ec1ecac4a332aa3c",
+    "ec2b15722d1de806",
+    "ec509d4c01112408",
+    "ec5bc5249a8498f0",
+    "eca8cbd95007fead",
     "ecb30fb3f8273603",
+    "eccce7f7682e8bc9",
+    "ecdae58e636d67aa",
     "ed634af7ad61d62f",
+    "edda2a27ea74e211",
     "edf01e7e75bced64",
     "edf1007f3d4e6953",
     "ee397ed61f36e4f6",
+    "ee4b886bc250b031",
+    "ee97ade62bbf0e32",
     "eeafeef588b75ebd",
     "eed0a436f5adb3ea",
+    "eee42f81d21f5309",
+    "ef2c38401d9cf7c0",
+    "ef5309eb9e14f6ad",
+    "efa0b1cc860a8d82",
+    "f084b148ef85ec2a",
     "f0ad012eaf4222f8",
     "f0dc703abfd54656",
+    "f101dc8f99845555",
     "f110d5d9cfe4115d",
     "f169d72116bb97bd",
+    "f16f28f797ffd637",
+    "f1751ea8df18b1f8",
+    "f17ca897760f8977",
     "f1952c36d374131c",
+    "f252724fe70c3559",
+    "f2629fe941f81db5",
     "f293880608afb314",
+    "f2a93f423c7efd06",
     "f2afe429d6d0ac17",
     "f2d7ce909356b47a",
     "f3026e77be404d93",
+    "f31ca3b7a76f7c99",
     "f3a9f83ffe58199f",
     "f3eb0eb1ec6baaab",
+    "f4177e28f49f54da",
+    "f42a0b927eb865f0",
     "f44c85ab4c138b6d",
     "f4917a661bda6f06",
+    "f4a482dd241dc259",
+    "f4e12d8469696af4",
+    "f523446a86ba5742",
+    "f546dccbddab7255",
+    "f584f654db31931c",
+    "f59cbfcc438d9a40",
     "f5ca9f8587bbaa5d",
+    "f613c358e33db3d0",
     "f6385f551ea0cc55",
     "f641ef1d0ca0075b",
+    "f688b95b9418ee1b",
+    "f68dc57f1340af59",
+    "f6a199cfecfa449b",
+    "f6b424eb9da35631",
+    "f6cfb4e1a6d44c9d",
     "f6ecfc7108cab12b",
     "f6f6bf5285c597b2",
+    "f766afceacb8de9c",
     "f79950224babceba",
+    "f7a48f50a8af5336",
     "f7a890545da0f37c",
     "f7f1227834570536",
+    "f83180d877a87782",
+    "f84aca7c5992b378",
+    "f88f8b3dd62ca68d",
+    "f918e9a50ee9448f",
     "f91b4b47d06cf187",
     "f969fde8eb971ac6",
+    "f96e6cd13bdda4ff",
     "f985a80c31635bda",
     "f98ef3b08044b89e",
+    "f99005e35dde9705",
     "f99526335094732f",
+    "f9c1123102f6d7c7",
     "f9dcb4e41f042be0",
     "fa06563e85da7564",
+    "fa099fd7bed03f6f",
+    "fa1389177c2e8ab5",
+    "fa13fea93d0364eb",
     "fa45f8e50c877039",
     "fa78f72ef91a4a7e",
+    "fb42a967cdf22dab",
+    "fb7f34490880f735",
+    "fbe66ddd949e3e45",
     "fc064c86e96a2236",
     "fc1cab48d15822b0",
+    "fc444fbba3a4cea3",
+    "fc482d40bf193918",
+    "fc5f617afbd78bf6",
+    "fc73ecdcf948140a",
+    "fc7c5342b52dd5fc",
     "fccb022566d0abe5",
+    "fcda5d915bebd887",
     "fd28a2f417ff7dd6",
+    "fd4ae93c15dff0e6",
+    "fd4b6f442d52a8b4",
     "fd6acd77ee9e18c7",
     "fda252af2e9d4081",
+    "fdd4bb7122239b6b",
     "fdd64a277478ea45",
+    "fe06333e2b1501a2",
     "fe09d3996c943b97",
     "fe344bebdae4b079",
+    "fe39a7f932775fcd",
+    "fe6d999d22ef36e5",
+    "feadda0797596e85",
+    "fedfcd6b2fb70ef1",
     "ff464f668a43c5d4",
     "ff51a5afb1ffe1b5",
+    "ff90aedaa9bd3b78",
+    "ff94ea098a2b3bb3",
     "ffad7b6b2e79c985",
+    "ffb02e64a906bf0a",
+    "ffd8eca8ed5e0946",
     "ffea3bd44c611f56",
     "fff91f6149788259"
   ],
-  "quiz": {},
+  "quiz": {
+    "/local-course-assets/solfeo-note-names/three-sounds.wav": "5a9bd3e677431df4",
+    "/local-course-assets/duration-subdivision-16.wav": "ad25cbdefe1eb6c8",
+    "/local-course-assets/module-one-exam-do-fa.wav": "56bb6b66320b9680",
+    "/local-course-assets/module-one-exam-meter.wav": "5be5df167544ad96",
+    "/local-course-assets/solfeo/reading-quiz/listening-2-sync.wav": "9a954a563b3faee0",
+    "/local-course-assets/solfeo/reading-quiz/listening-4-sync.wav": "7c020d4728261e19",
+    "/local-course-assets/solfeo/reading-quiz/listening-6-interval.wav": "1fa0ffe63ead98ba",
+    "/local-course-assets/solfeo/combinations-quiz/q1.wav": "637478e7d085f9db",
+    "/local-course-assets/solfeo/combinations-quiz/q2.wav": "8ac9eabeff02dcac",
+    "/local-course-assets/solfeo/combinations-quiz/q3.wav": "2b1006ed27f41129",
+    "/local-course-assets/solfeo/combinations-quiz/q4.wav": "b846c10264e8ccfc",
+    "/local-course-assets/solfeo/combinations-quiz/lesson-example-1.wav": "c4e316782943bfe6",
+    "/local-course-assets/solfeo/intervals-31/pair-2.wav": "2b5ba874adc10bb8",
+    "/local-course-assets/solfeo/intervals-31/pair-9.wav": "1fa068f924ed188b",
+    "/local-course-assets/solfeo/intervals-31/pair-6.wav": "560c0ba023430fc4",
+    "/local-course-assets/solfeo/armaduras-32/rise.wav": "c6483678d5b182ba",
+    "/local-course-assets/solfeo/armaduras-32/fall.wav": "0d064717e64e6c13",
+    "/local-course-assets/solfeo/armaduras-32/same.wav": "2dcae7de85648af6",
+    "/local-course-assets/solfeo/intervalos-33/second-major.wav": "c7df870e3b9d6f40",
+    "/local-course-assets/solfeo/intervalos-33/third-down.wav": "a5179fa3b5223667",
+    "/local-course-assets/solfeo/intervalos-33/fifth.wav": "66eff40f4d1ac731",
+    "/local-course-assets/solfeo/intervalos-33/sixth.wav": "2353cecd38a33531",
+    "/local-course-assets/solfeo/intervalos-33/octave.wav": "376ff6750ce67b87",
+    "/local-course-assets/solfeo/intervalos-33/harmonic.wav": "32c71e4426c700d2",
+    "/local-course-assets/course-quiz/local-solfeo-m03-c04.wav": "1707ffdc083e3bf0",
+    "/local-course-assets/course-quiz/local-solfeo-m03-c05.wav": "1707ffdc083e3bf0",
+    "/local-course-assets/course-quiz/local-solfeo-m03-c06.wav": "1707ffdc083e3bf0",
+    "/local-course-assets/course-quiz/local-solfeo-m03-c07.wav": "1707ffdc083e3bf0",
+    "/local-course-assets/course-quiz/local-solfeo-m03-c08.wav": "1707ffdc083e3bf0",
+    "/local-course-assets/course-quiz/local-solfeo-m03-c09.wav": "1707ffdc083e3bf0",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/0-chord-0-24bd5a87-sync.wav": "ba689910db5c065e",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/0-minor-v7-94a3a8fa-sync.wav": "7af6ba64aa2ed3d6",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/1-chord-1-aba2a2d6-sync.wav": "af1e35ce5b4154e4",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/1-minor-v7-97368b43-sync.wav": "544d6453d0203c57",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/2-chord-2-7cfc390f-sync.wav": "99c71daf03703abb",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/2-minor-v7-410a05cf-sync.wav": "3ff6cbdc3d7b0872",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/3-chord-3-489be1ff-sync.wav": "698e6bd6a5237808",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/3-minor-v7-489be1ff-sync.wav": "698e6bd6a5237808",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/4-chord-0-30208ebd-sync.wav": "5e1f2421adb4d34b",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/4-minor-v7-f0729f10-sync.wav": "305d40c3846935a5",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/5-chord-1-410a05cf-sync.wav": "3ff6cbdc3d7b0872",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/5-minor-v7-b2c4bc34-sync.wav": "81f97fbddade88cb",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/6-chord-2-43d1b3e2-sync.wav": "8cd9d4906bb9ea0c",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/6-minor-v7-ee397674-sync.wav": "dffffcef974fb79b",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/7-chord-3-9fc336f1-sync.wav": "62259f40fde53778",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/7-minor-v7-9fc336f1-sync.wav": "62259f40fde53778",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/8-chord-0-f4d081ef-sync.wav": "5bf4296ca68c4a24",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/8-minor-v7-bfd98a46-sync.wav": "3f91fcdb18211f29",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/9-chord-1-569f3bd6-sync.wav": "62259f40fde53778",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/9-minor-v7-aba2a2d6-sync.wav": "af1e35ce5b4154e4",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/10-chord-2-9913e705-sync.wav": "63e629841bbd497e",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/10-minor-v7-dbde78c6-sync.wav": "d1f86bff3b1af575",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/11-chord-3-5b2205a4-sync.wav": "4ebac7806ba2da7e",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/11-minor-v7-5b2205a4-sync.wav": "4ebac7806ba2da7e",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/12-chord-0-77e4bc34-sync.wav": "95680ced1f048d2f",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/12-minor-v7-569f3bd6-sync.wav": "62259f40fde53778",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/13-chord-1-b6edbfc9-sync.wav": "698e6bd6a5237808",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/13-minor-v7-0da91b41-sync.wav": "dffffcef974fb79b",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/14-chord-2-c691103b-sync.wav": "20529a404036a254",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/14-minor-v7-a0c6fb77-sync.wav": "81f97fbddade88cb",
+    "/local-course-assets/course-quiz/local-solfeo-m07-c01.wav": "1707ffdc083e3bf0",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/0-natural-50f16fd9-sync.wav": "0d32ced0d23a58ba",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/6-melodic-9a6bb80d-sync.wav": "73a666ec9a3d955c",
+    "/local-course-assets/solfeo/puntillo-practice/double-dot.wav": "c11981e69d302866",
+    "/local-course-assets/solfeo/puntillo-practice/sustained.wav": "c7b7d6d25c6bad04",
+    "/local-course-assets/solfeo/syncopation-practice/q1.wav": "cff4e5894c485cfb",
+    "/local-course-assets/solfeo/syncopation-practice/q4.wav": "938073672dd6eec9",
+    "/local-course-assets/solfeo/syncopation-practice/q7.wav": "b278edc1d49fb2fb",
+    "/local-course-assets/solfeo/irregular-practice/q3.wav": "a5d9ef72bc963c1a",
+    "/local-course-assets/solfeo/irregular-practice/q6.wav": "f96e6cd13bdda4ff",
+    "/local-course-assets/solfeo/tuplets/q3.wav": "f688b95b9418ee1b",
+    "/local-course-assets/solfeo/tuplets/q6.wav": "f918e9a50ee9448f",
+    "/local-course-assets/solfeo/tuplets/q8.wav": "3075e699d255c8e5",
+    "/local-course-assets/solfeo/reading-expression/modulation-1.wav": "2d68efdefed5baa2",
+    "/local-course-assets/solfeo/reading-expression/modulation-3.wav": "4712b0cca845a674",
+    "/local-course-assets/solfeo/reading-expression/modulation-5.wav": "3c17ea4c1018a83a",
+    "/local-course-assets/solfeo/reading-expression/expression-1-2.wav": "27dc37444bee6290",
+    "/local-course-assets/solfeo/reading-expression/expression-1-5.wav": "89273f07c2b9cb49",
+    "/local-course-assets/solfeo/reading-expression/expression-2-2.wav": "ea8e8164a04fb388",
+    "/local-course-assets/solfeo/reading-expression/expression-2-5.wav": "12bde78b9e578c67",
+    "/local-course-assets/solfeo/reading-expression/expression-2-8.wav": "8e12cb782e269222",
+    "/local-course-assets/solfeo/reading-expression/expression-3-2.wav": "f16f28f797ffd637",
+    "/local-course-assets/solfeo/reading-expression/expression-4-2.wav": "70a35f6d5ef44203",
+    "/local-course-assets/solfeo/reading-expression/expression-4-5.wav": "5233e57432d29592",
+    "/local-course-assets/solfeo/reading-expression/expression-5-2.wav": "577506d34e1293f9",
+    "/local-course-assets/solfeo/reading-expression/expression-5-5.wav": "e28417a85cd973c6",
+    "/local-course-assets/solfeo/reading-expression/expression-5-8.wav": "1b7cf59ef9bc4df2",
+    "/local-course-assets/solfeo/reading-expression/expression-6-2.wav": "6209d2f73ce76c6d",
+    "/local-course-assets/solfeo/reading-expression/expression-6-5.wav": "7a3bbf162af0bfa0",
+    "/local-course-assets/solfeo/reading-expression/expression-6-8.wav": "6209d2f73ce76c6d",
+    "/local-course-assets/course-quiz/local-solfeo-m09-c03.wav": "1707ffdc083e3bf0",
+    "/local-course-assets/solfeo/examen-modulo-8/a.wav": "e34d0aa17eaddc15",
+    "/local-course-assets/solfeo/examen-modulo-8/b.wav": "7036821131ea6387",
+    "/local-course-assets/solfeo/examen-modulo-8/c.wav": "df06752ad1d48812",
+    "/local-course-assets/solfeo/examen-modulo-8/d.wav": "378bc7e87b00ac36",
+    "/local-course-assets/duration-two-halves.svg": "5636145a703bc3d6",
+    "/local-course-assets/solfeo/conducting/two-four-subdivision.svg": "13e14d8662e33ca2",
+    "/local-course-assets/solfeo/reading-quiz/visual-1.svg": "8fc2c01940efe3ed",
+    "/local-course-assets/solfeo/reading-quiz/visual-3.svg": "11d5952fbd5e595d",
+    "/local-course-assets/solfeo/reading-quiz/visual-5.svg": "dd5694dad49a5504",
+    "/local-course-assets/solfeo/combinations-quiz/lesson-example-1.svg": "c4e316782943bfe6",
+    "/local-course-assets/solfeo/intervals-31/pair-1.svg": "9ca0364d5e22d8d5",
+    "/local-course-assets/solfeo/intervals-31/pair-11.svg": "931a3111a7b27e7d",
+    "/local-course-assets/solfeo/intervals-31/pair-10.svg": "1ceb97ecfa419f56",
+    "/local-course-assets/solfeo/intervals-31/pair-5.svg": "f9c1123102f6d7c7",
+    "/local-course-assets/solfeo/armaduras-32/piano-g.svg": "a218420ac514329e",
+    "/local-course-assets/solfeo/armaduras-32/piano-a.svg": "f766afceacb8de9c",
+    "/local-course-assets/solfeo/intervalos-33/first.svg": "467f2f16eb973b98",
+    "/local-course-assets/solfeo/intervalos-33/second.svg": "d533d57ffdd54df9",
+    "/local-course-assets/solfeo/intervalos-33/piano-third.svg": "49928e66ead98160",
+    "/local-course-assets/solfeo/intervalos-33/fourth.svg": "31ff8a7da930dc51",
+    "/local-course-assets/solfeo/intervalos-33/seventh.svg": "90039e851bb6a903",
+    "/local-course-assets/solfeo/examen-modulo-3/sharps.svg": "a218420ac514329e",
+    "/local-course-assets/solfeo/examen-modulo-3/flats.svg": "f4a482dd241dc259",
+    "/local-course-assets/solfeo/examen-modulo-3/natural.svg": "bac215890c4c0847",
+    "/local-course-assets/solfeo/examen-modulo-3/unison.svg": "78b9bdcc8af04f66",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/0-dominant.svg": "cf8023675f073439",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/0-raised-seventh-piano.svg": "d7d632fe5c40df66",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/0-melodic-descent.svg": "f59cbfcc438d9a40",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/0-minor-triad-piano.svg": "5e84ead08abfb45a",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/0-progression.svg": "1286286172930729",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/1-raised-seventh-piano.svg": "fc5f617afbd78bf6",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/1-melodic-descent.svg": "c2c7c6e34890b075",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/1-minor-triad-piano.svg": "a4db36e0fd7a8368",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/1-progression.svg": "5d44d77579c1573d",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/2-raised-seventh-piano.svg": "9d555892ec350d34",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/2-melodic-descent.svg": "430afecc8899e0c6",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/2-minor-triad-piano.svg": "14eab4ca10862576",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/2-progression.svg": "7aab1bb475c15948",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/3-raised-seventh-piano.svg": "b76ff1136306cfa3",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/3-melodic-descent.svg": "701e100234a34d84",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/3-minor-triad-piano.svg": "4c9340a058e52fae",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/3-progression.svg": "44a0d1293d5b9137",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/4-raised-seventh-piano.svg": "7101fc29bbf3a57f",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/4-melodic-descent.svg": "9c54739f2b0eff9d",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/4-minor-triad-piano.svg": "7356da056bce0a83",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/4-progression.svg": "989b1b9d59fe82e9",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/5-raised-seventh-piano.svg": "c8cfe3d2e0380cea",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/5-melodic-descent.svg": "43ee2ce8e7b7fbf0",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/5-minor-triad-piano.svg": "b8ed56f2c1458d44",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/5-progression.svg": "0ef5c19c10fa0a74",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/6-raised-seventh-piano.svg": "ddd60ea521ddee41",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/6-melodic-descent.svg": "3166cdaad4acd2b8",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/6-minor-triad-piano.svg": "1d49f2a992966c75",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/6-progression.svg": "9776d44d8d0ac9e5",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/7-raised-seventh-piano.svg": "8c067f02b815a84e",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/7-melodic-descent.svg": "959cf944ce1e8b9c",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/7-minor-triad-piano.svg": "d5a5d9aeae413126",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/7-progression.svg": "e812004be67c9b0d",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/8-raised-seventh-piano.svg": "b3083ecaad927d0c",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/8-melodic-descent.svg": "728dc13af878f264",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/8-minor-triad-piano.svg": "5567ae796419c033",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/8-progression.svg": "36787cfbf68434c1",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/9-raised-seventh-piano.svg": "d7c399bc62762ce8",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/9-melodic-descent.svg": "a98a88a4a8da9916",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/9-minor-triad-piano.svg": "9d9338a6fbc4d1a8",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/9-progression.svg": "e4efa377ee57b41d",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/10-raised-seventh-piano.svg": "9e7c0cc5c8b02cb5",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/10-melodic-descent.svg": "3ce5b1e9bf7a38e7",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/10-minor-triad-piano.svg": "abff168f858d55b5",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/10-progression.svg": "90c47b3ecf076e44",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/11-raised-seventh-piano.svg": "1fbb1a3152b7bc4f",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/11-melodic-descent.svg": "bfdb09b4f089e620",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/11-minor-triad-piano.svg": "6e4421a5fbc792e7",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/11-progression.svg": "856c60c35b812acd",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/12-raised-seventh-piano.svg": "f766afceacb8de9c",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/12-melodic-descent.svg": "7f71d87e9279a5d4",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/12-minor-triad-piano.svg": "96fcba3cf11fac06",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/12-progression.svg": "a04cfa3e65bf7004",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/13-raised-seventh-piano.svg": "84facb002eb18dba",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/13-melodic-descent.svg": "ce20ba91dc279aed",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/13-minor-triad-piano.svg": "1b706b79fb99b3c3",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/13-progression.svg": "7fdcbd572c323b53",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/14-raised-seventh-piano.svg": "a218420ac514329e",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/14-melodic-descent.svg": "01c6c0009557235a",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/14-minor-triad-piano.svg": "256cf64d44be1737",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/14-progression.svg": "fc482d40bf193918",
+    "/local-course-assets/solfeo/tonalidades-modulo-4/13-exam-melodic-descent-upper.svg": "ce20ba91dc279aed",
+    "/local-course-assets/solfeo/puntillo-practice/dot-2.svg": "7a8d8f74b763b2e2",
+    "/local-course-assets/solfeo/puntillo-practice/dot-4.svg": "e77a3038e7351518",
+    "/local-course-assets/solfeo/puntillo-practice/dot-8.svg": "7c9898f1964ce9af",
+    "/local-course-assets/solfeo/puntillo-practice/tie.svg": "c48ef959368124d3",
+    "/local-course-assets/solfeo/syncopation-practice/q2.svg": "e9911889794a265f",
+    "/local-course-assets/solfeo/syncopation-practice/q3.svg": "af2a4106e13d3fd6",
+    "/local-course-assets/solfeo/syncopation-practice/q6.svg": "58b7b9ffb6d18837",
+    "/local-course-assets/solfeo/irregular-practice/q2.svg": "9fb56ee1c9bb8cdd",
+    "/local-course-assets/solfeo/irregular-practice/q5.svg": "b9b5e53bc1774795",
+    "/local-course-assets/solfeo/tuplets/q2.svg": "1acafe4cf1f1a6fe",
+    "/local-course-assets/solfeo/tuplets/q5.svg": "153943f3008fe617",
+    "/local-course-assets/solfeo/tuplets/q7.svg": "eae73bff25a8b051",
+    "/local-course-assets/solfeo/reading-expression/modulation-2.svg": "b4ced6ba5615be1a",
+    "/local-course-assets/solfeo/reading-expression/modulation-4.svg": "10772f776a388e8f",
+    "/local-course-assets/solfeo/reading-expression/modulation-6.svg": "fc7c5342b52dd5fc",
+    "/local-course-assets/solfeo/reading-expression/module-six-final-19.svg": "eca8cbd95007fead",
+    "/local-course-assets/solfeo/reading-expression/module-six-final-20.svg": "8da712e4e1f59332",
+    "/local-course-assets/solfeo/reading-expression/expression-1-1.svg": "92cdf96f5ec2d063",
+    "/local-course-assets/solfeo/reading-expression/expression-1-4.svg": "d92e56872bae2af7",
+    "/local-course-assets/solfeo/reading-expression/expression-1-6.svg": "f83180d877a87782",
+    "/local-course-assets/solfeo/reading-expression/expression-2-1.svg": "36a244cd52a30c05",
+    "/local-course-assets/solfeo/reading-expression/expression-2-4.svg": "9a85274c5661abe2",
+    "/local-course-assets/solfeo/reading-expression/expression-2-7.svg": "6ba4bbba4afc57d2",
+    "/local-course-assets/solfeo/reading-expression/expression-3-1.svg": "53f970f7cb94e457",
+    "/local-course-assets/solfeo/reading-expression/expression-3-4.svg": "38d6683d5bc8d76d",
+    "/local-course-assets/solfeo/reading-expression/expression-3-7.svg": "3c531ad178bf15cd",
+    "/local-course-assets/solfeo/reading-expression/expression-4-1.svg": "96a144011247cd63",
+    "/local-course-assets/solfeo/reading-expression/expression-4-4.svg": "ec2b15722d1de806",
+    "/local-course-assets/solfeo/reading-expression/expression-4-7.svg": "31f2295cc7429aa8",
+    "/local-course-assets/solfeo/reading-expression/expression-5-1.svg": "9e2c45dcfcc9e226",
+    "/local-course-assets/solfeo/reading-expression/expression-5-4.svg": "6377f39ca92f67de",
+    "/local-course-assets/solfeo/reading-expression/expression-5-7.svg": "9ef8b6b926c07991",
+    "/local-course-assets/solfeo/reading-expression/expression-6-1.svg": "f31ca3b7a76f7c99",
+    "/local-course-assets/solfeo/reading-expression/expression-6-4.svg": "0b943423e67a31cf",
+    "/local-course-assets/solfeo/reading-expression/expression-6-7.svg": "f31ca3b7a76f7c99",
+    "/local-course-assets/solfeo/examen-modulo-8/casillas.svg": "797bd0031d5508fb",
+    "/local-course-assets/solfeo/examen-modulo-8/fine.svg": "ba959d4cc0df85fa",
+    "/local-course-assets/solfeo/examen-modulo-8/coda.svg": "000f84c9ec24f287",
+    "/local-course-assets/solfeo/applied-clefs/C3-E4.svg": "11d5952fbd5e595d",
+    "/local-course-assets/solfeo/applied-clefs/C4-C4.svg": "78b9bdcc8af04f66",
+    "/local-course-assets/solfeo/applied-clefs/C1-D4.svg": "8fc2c01940efe3ed",
+    "/local-course-assets/solfeo/applied-clefs/C2-B3.svg": "dd8874e32ba8fce5",
+    "/local-course-assets/solfeo/applied-clefs/C5-A3.svg": "22f18eb7c2e287d7",
+    "/local-course-assets/solfeo/applied-clefs/F4-F3.svg": "d834f03b7dba2c59",
+    "/local-course-assets/solfeo/applied-clefs/F4-C3.svg": "e2fdb070ba02bfe2",
+    "/local-course-assets/solfeo/applied-clefs/F3-C4.svg": "78b9bdcc8af04f66",
+    "/local-course-assets/solfeo/applied-clefs/C4-A3.svg": "22f18eb7c2e287d7",
+    "/local-course-assets/solfeo/applied-clefs/G2-C4.svg": "78b9bdcc8af04f66",
+    "/local-course-assets/solfeo/applied-clefs/F4-C4.svg": "78b9bdcc8af04f66",
+    "/local-course-assets/solfeo/applied-clefs/C3-C4.svg": "78b9bdcc8af04f66",
+    "/local-course-assets/solfeo/applied-clefs/C1-C4.svg": "78b9bdcc8af04f66",
+    "/local-course-assets/solfeo/applied-clefs/C2-D4.svg": "8fc2c01940efe3ed",
+    "/local-course-assets/solfeo/applied-clefs/C3-F4.svg": "dd5694dad49a5504",
+    "/local-course-assets/solfeo/applied-clefs/C4-B3.svg": "dd8874e32ba8fce5",
+    "/local-course-assets/solfeo/applied-clefs/C5-G3.svg": "a7b216811d99f59b",
+    "/local-course-assets/solfeo/applied-clefs/F3-F3.svg": "d834f03b7dba2c59",
+    "/local-course-assets/solfeo/applied-clefs/F4-G2.svg": "2847cb3bd85abd35",
+    "/local-course-assets/solfeo/applied-clefs/F4-A3.svg": "22f18eb7c2e287d7",
+    "/local-course-assets/solfeo/applied-clefs/G2-E4.svg": "11d5952fbd5e595d",
+    "/local-course-assets/solfeo/applied-clefs/C4-D4.svg": "8fc2c01940efe3ed"
+  },
   "lessons": [
+    "local-solfeo-m01-c01",
+    "local-solfeo-m01-c02",
+    "local-solfeo-m01-c03",
+    "local-solfeo-m01-c04",
+    "local-solfeo-m01-c05",
+    "local-solfeo-m01-c06",
+    "local-solfeo-m02-c01",
+    "local-solfeo-m02-c02",
+    "local-solfeo-m02-c03",
+    "local-solfeo-m02-c06",
+    "local-solfeo-m02-c04",
+    "local-solfeo-m02-c05",
+    "local-solfeo-m02-c10",
     "local-solfeo-m03-c01",
     "local-solfeo-m03-c02",
     "local-solfeo-m03-c14",
@@ -679,6 +1706,30 @@
     "local-solfeo-m05-c32",
     "local-solfeo-m05-c33",
     "local-solfeo-m07-c01",
+    "local-solfeo-m04-c12",
+    "local-solfeo-m04-c02",
+    "local-solfeo-m04-c03",
+    "local-solfeo-m04-c04",
+    "local-solfeo-m04-c05",
+    "local-solfeo-m04-c06",
+    "local-solfeo-m04-c07",
+    "local-solfeo-m04-c08",
+    "local-solfeo-m04-c09",
+    "local-solfeo-m02-c07",
+    "local-solfeo-m07-c02",
+    "local-solfeo-m08-c01",
+    "local-solfeo-m08-c02",
+    "local-solfeo-m08-c03",
+    "local-solfeo-m08-c04",
+    "local-solfeo-m08-c05",
+    "local-solfeo-m08-c06",
+    "local-solfeo-m09-c01",
+    "local-solfeo-m09-c02",
+    "local-solfeo-m09-c03",
+    "local-solfeo-m09-c04",
+    "local-solfeo-m10-c01",
+    "local-solfeo-m10-c02",
+    "local-solfeo-m10-c03",
     "local-solfeo-m11-c43",
     "local-solfeo-m11-c44",
     "local-solfeo-m11-c45",
@@ -738,7 +1789,6284 @@
     "local-solfeo-m11-c38",
     "local-solfeo-m11-c39",
     "local-solfeo-m11-c40",
-    "local-solfeo-m11-c41"
+    "local-solfeo-m11-c41",
+    "local-solfeo-m01-c08",
+    "local-solfeo-m03-c10",
+    "local-solfeo-m05-c07",
+    "local-solfeo-m07-c03",
+    "local-solfeo-m08-c07",
+    "local-solfeo-m09-c06",
+    "local-solfeo-m10-c06"
   ],
-  "images": {}
+  "images": {
+    "/local-course-assets/duration-two-halves.svg": [
+      80,
+      4,
+      3,
+      [
+        [
+          "C4",
+          0,
+          1.5,
+          0.17
+        ],
+        [
+          "C4",
+          1.5,
+          1.5,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/conducting/two-four-subdivision.svg": [
+      60,
+      2,
+      12,
+      [
+        [
+          "C4",
+          0,
+          0.9200000000000002,
+          0.17
+        ],
+        [
+          "D4",
+          1,
+          0.9200000000000002,
+          0.17
+        ],
+        [
+          "D4",
+          2,
+          0.9199999999999999,
+          0.17
+        ],
+        [
+          "C4",
+          3,
+          0.9200000000000003,
+          0.17
+        ],
+        [
+          "C4",
+          4,
+          0.4599999999999998,
+          0.17
+        ],
+        [
+          "D4",
+          4.5,
+          0.4599999999999998,
+          0.17
+        ],
+        [
+          "E4",
+          4.999999999999999,
+          0.9200000000000003,
+          0.17
+        ],
+        [
+          "E4",
+          6,
+          0.4599999999999998,
+          0.17
+        ],
+        [
+          "D4",
+          6.499999999999999,
+          0.4599999999999998,
+          0.17
+        ],
+        [
+          "C4",
+          6.999999999999999,
+          0.9199999999999996,
+          0.17
+        ],
+        [
+          "C4",
+          7.999999999999998,
+          1.8400000000000005,
+          0.17
+        ],
+        [
+          "E4",
+          9.999999999999998,
+          1.8400000000000005,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/reading-quiz/visual-1.svg": [
+      80,
+      4,
+      3,
+      [
+        [
+          "D4",
+          0,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/reading-quiz/visual-3.svg": [
+      80,
+      4,
+      3,
+      [
+        [
+          "E4",
+          0,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/reading-quiz/visual-5.svg": [
+      80,
+      4,
+      3,
+      [
+        [
+          "F4",
+          0,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/combinations-quiz/lesson-example-1.svg": [
+      100,
+      4,
+      19.2,
+      [
+        [
+          "C4",
+          0,
+          0.552,
+          0.2
+        ],
+        [
+          "D4",
+          0.6,
+          0.551,
+          0.2
+        ],
+        [
+          "C4",
+          1.2,
+          0.552,
+          0.2
+        ],
+        [
+          "D4",
+          1.8,
+          0.551,
+          0.2
+        ],
+        [
+          "E4",
+          2.4,
+          0.552,
+          0.2
+        ],
+        [
+          "F4",
+          3,
+          0.552,
+          0.2
+        ],
+        [
+          "E4",
+          3.6,
+          0.552,
+          0.2
+        ],
+        [
+          "F4",
+          4.2,
+          0.552,
+          0.2
+        ],
+        [
+          "G4",
+          4.8,
+          2.208,
+          0.2
+        ],
+        [
+          "E4",
+          7.2,
+          1.104,
+          0.2
+        ],
+        [
+          "D4",
+          9.6,
+          0.551,
+          0.2
+        ],
+        [
+          "E4",
+          10.2,
+          0.552,
+          0.2
+        ],
+        [
+          "D4",
+          10.8,
+          0.551,
+          0.2
+        ],
+        [
+          "E4",
+          11.4,
+          0.552,
+          0.2
+        ],
+        [
+          "F4",
+          12,
+          0.552,
+          0.2
+        ],
+        [
+          "G4",
+          12.6,
+          0.552,
+          0.2
+        ],
+        [
+          "F4",
+          13.2,
+          0.552,
+          0.2
+        ],
+        [
+          "G4",
+          13.8,
+          0.552,
+          0.2
+        ],
+        [
+          "A4",
+          14.4,
+          2.208,
+          0.2
+        ],
+        [
+          "C4",
+          16.8,
+          2.208,
+          0.2
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/intervals-31/pair-1.svg": [
+      75,
+      4,
+      6.3999999999999995,
+      [
+        [
+          "C4",
+          0,
+          2.94,
+          0.17
+        ],
+        [
+          "D4",
+          3.1999999999999997,
+          2.94,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/intervals-31/pair-11.svg": [
+      75,
+      4,
+      6.3999999999999995,
+      [
+        [
+          "C#4",
+          0,
+          2.94,
+          0.17
+        ],
+        [
+          "D4",
+          3.1999999999999997,
+          2.94,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/intervals-31/pair-10.svg": [
+      75,
+      4,
+      6.3999999999999995,
+      [
+        [
+          "F4",
+          0,
+          2.94,
+          0.17
+        ],
+        [
+          "F#4",
+          3.1999999999999997,
+          2.94,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/intervals-31/pair-5.svg": [
+      75,
+      4,
+      6.3999999999999995,
+      [
+        [
+          "F4",
+          0,
+          2.94,
+          0.17
+        ],
+        [
+          "E4",
+          3.1999999999999997,
+          2.94,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/armaduras-32/piano-g.svg": [
+      80,
+      4,
+      3,
+      [
+        [
+          "G4",
+          0,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/armaduras-32/piano-a.svg": [
+      80,
+      4,
+      3,
+      [
+        [
+          "A4",
+          0,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/intervalos-33/first.svg": [
+      80,
+      4,
+      6,
+      [
+        [
+          "F4",
+          0,
+          3,
+          0.17
+        ],
+        [
+          "F#4",
+          3,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/intervalos-33/second.svg": [
+      80,
+      4,
+      6,
+      [
+        [
+          "E4",
+          0,
+          3,
+          0.17
+        ],
+        [
+          "F4",
+          3,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/intervalos-33/piano-third.svg": [
+      80,
+      4,
+      6,
+      [
+        [
+          "F4",
+          0,
+          3,
+          0.17
+        ],
+        [
+          "A4",
+          3,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/intervalos-33/fourth.svg": [
+      80,
+      4,
+      6,
+      [
+        [
+          "F4",
+          0,
+          3,
+          0.17
+        ],
+        [
+          "B4",
+          3,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/intervalos-33/seventh.svg": [
+      80,
+      4,
+      6,
+      [
+        [
+          "F4",
+          0,
+          3,
+          0.17
+        ],
+        [
+          "E5",
+          3,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/examen-modulo-3/sharps.svg": [
+      80,
+      4,
+      3,
+      [
+        [
+          "G4",
+          0,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/examen-modulo-3/flats.svg": [
+      80,
+      4,
+      3,
+      [
+        [
+          "Ab4",
+          0,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/examen-modulo-3/natural.svg": [
+      80,
+      4,
+      6,
+      [
+        [
+          "B4",
+          0,
+          3,
+          0.17
+        ],
+        [
+          "Bb4",
+          3,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/examen-modulo-3/unison.svg": [
+      80,
+      4,
+      3,
+      [
+        [
+          "C4",
+          0,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/0-dominant.svg": [
+      80,
+      4,
+      12,
+      [
+        [
+          "G3",
+          0,
+          3,
+          0.17
+        ],
+        [
+          "B3",
+          3,
+          3,
+          0.17
+        ],
+        [
+          "D4",
+          6,
+          3,
+          0.17
+        ],
+        [
+          "F4",
+          9,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/0-raised-seventh-piano.svg": [
+      80,
+      4,
+      3,
+      [
+        [
+          "G#4",
+          0,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/0-melodic-descent.svg": [
+      80,
+      4,
+      24,
+      [
+        [
+          "A4",
+          0,
+          3,
+          0.17
+        ],
+        [
+          "G4",
+          3,
+          3,
+          0.17
+        ],
+        [
+          "F4",
+          6,
+          3,
+          0.17
+        ],
+        [
+          "E4",
+          9,
+          3,
+          0.17
+        ],
+        [
+          "D4",
+          12,
+          3,
+          0.17
+        ],
+        [
+          "C4",
+          15,
+          3,
+          0.17
+        ],
+        [
+          "B3",
+          18,
+          3,
+          0.17
+        ],
+        [
+          "A3",
+          21,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/0-minor-triad-piano.svg": [
+      80,
+      4,
+      4.5,
+      [
+        [
+          "A3",
+          0,
+          1.5,
+          0.17
+        ],
+        [
+          "C4",
+          1.5,
+          1.5,
+          0.17
+        ],
+        [
+          "E4",
+          3,
+          1.5,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/0-progression.svg": [
+      80,
+      4,
+      6,
+      [
+        [
+          "C4",
+          0,
+          0.75,
+          0.17
+        ],
+        [
+          "D4",
+          0.75,
+          0.75,
+          0.17
+        ],
+        [
+          "E4",
+          1.5,
+          0.75,
+          0.17
+        ],
+        [
+          "F4",
+          2.25,
+          0.75,
+          0.17
+        ],
+        [
+          "D4",
+          3,
+          0.75,
+          0.17
+        ],
+        [
+          "E4",
+          3.75,
+          0.75,
+          0.17
+        ],
+        [
+          "F4",
+          4.5,
+          0.75,
+          0.17
+        ],
+        [
+          "G4",
+          5.25,
+          0.75,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/1-raised-seventh-piano.svg": [
+      80,
+      4,
+      3,
+      [
+        [
+          "D#5",
+          0,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/1-melodic-descent.svg": [
+      80,
+      4,
+      24,
+      [
+        [
+          "E5",
+          0,
+          3,
+          0.17
+        ],
+        [
+          "D5",
+          3,
+          3,
+          0.17
+        ],
+        [
+          "C5",
+          6,
+          3,
+          0.17
+        ],
+        [
+          "B4",
+          9,
+          3,
+          0.17
+        ],
+        [
+          "A4",
+          12,
+          3,
+          0.17
+        ],
+        [
+          "G4",
+          15,
+          3,
+          0.17
+        ],
+        [
+          "F#4",
+          18,
+          3,
+          0.17
+        ],
+        [
+          "E4",
+          21,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/1-minor-triad-piano.svg": [
+      80,
+      4,
+      4.5,
+      [
+        [
+          "E4",
+          0,
+          1.5,
+          0.17
+        ],
+        [
+          "G4",
+          1.5,
+          1.5,
+          0.17
+        ],
+        [
+          "B4",
+          3,
+          1.5,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/1-progression.svg": [
+      80,
+      4,
+      6,
+      [
+        [
+          "G4",
+          0,
+          0.75,
+          0.17
+        ],
+        [
+          "A4",
+          0.75,
+          0.75,
+          0.17
+        ],
+        [
+          "B4",
+          1.5,
+          0.75,
+          0.17
+        ],
+        [
+          "C5",
+          2.25,
+          0.75,
+          0.17
+        ],
+        [
+          "A4",
+          3,
+          0.75,
+          0.17
+        ],
+        [
+          "B4",
+          3.75,
+          0.75,
+          0.17
+        ],
+        [
+          "C5",
+          4.5,
+          0.75,
+          0.17
+        ],
+        [
+          "D5",
+          5.25,
+          0.75,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/2-raised-seventh-piano.svg": [
+      80,
+      4,
+      3,
+      [
+        [
+          "A#4",
+          0,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/2-melodic-descent.svg": [
+      80,
+      4,
+      24,
+      [
+        [
+          "B4",
+          0,
+          3,
+          0.17
+        ],
+        [
+          "A4",
+          3,
+          3,
+          0.17
+        ],
+        [
+          "G4",
+          6,
+          3,
+          0.17
+        ],
+        [
+          "F#4",
+          9,
+          3,
+          0.17
+        ],
+        [
+          "E4",
+          12,
+          3,
+          0.17
+        ],
+        [
+          "D4",
+          15,
+          3,
+          0.17
+        ],
+        [
+          "C#4",
+          18,
+          3,
+          0.17
+        ],
+        [
+          "B3",
+          21,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/2-minor-triad-piano.svg": [
+      80,
+      4,
+      4.5,
+      [
+        [
+          "B3",
+          0,
+          1.5,
+          0.17
+        ],
+        [
+          "D4",
+          1.5,
+          1.5,
+          0.17
+        ],
+        [
+          "F#4",
+          3,
+          1.5,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/2-progression.svg": [
+      80,
+      4,
+      6,
+      [
+        [
+          "D4",
+          0,
+          0.75,
+          0.17
+        ],
+        [
+          "E4",
+          0.75,
+          0.75,
+          0.17
+        ],
+        [
+          "F#4",
+          1.5,
+          0.75,
+          0.17
+        ],
+        [
+          "G4",
+          2.25,
+          0.75,
+          0.17
+        ],
+        [
+          "E4",
+          3,
+          0.75,
+          0.17
+        ],
+        [
+          "F#4",
+          3.75,
+          0.75,
+          0.17
+        ],
+        [
+          "G4",
+          4.5,
+          0.75,
+          0.17
+        ],
+        [
+          "A4",
+          5.25,
+          0.75,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/3-raised-seventh-piano.svg": [
+      80,
+      4,
+      3,
+      [
+        [
+          "E#5",
+          0,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/3-melodic-descent.svg": [
+      80,
+      4,
+      24,
+      [
+        [
+          "F#5",
+          0,
+          3,
+          0.17
+        ],
+        [
+          "E5",
+          3,
+          3,
+          0.17
+        ],
+        [
+          "D5",
+          6,
+          3,
+          0.17
+        ],
+        [
+          "C#5",
+          9,
+          3,
+          0.17
+        ],
+        [
+          "B4",
+          12,
+          3,
+          0.17
+        ],
+        [
+          "A4",
+          15,
+          3,
+          0.17
+        ],
+        [
+          "G#4",
+          18,
+          3,
+          0.17
+        ],
+        [
+          "F#4",
+          21,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/3-minor-triad-piano.svg": [
+      80,
+      4,
+      4.5,
+      [
+        [
+          "F#4",
+          0,
+          1.5,
+          0.17
+        ],
+        [
+          "A4",
+          1.5,
+          1.5,
+          0.17
+        ],
+        [
+          "C#5",
+          3,
+          1.5,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/3-progression.svg": [
+      80,
+      4,
+      6,
+      [
+        [
+          "A3",
+          0,
+          0.75,
+          0.17
+        ],
+        [
+          "B3",
+          0.75,
+          0.75,
+          0.17
+        ],
+        [
+          "C#4",
+          1.5,
+          0.75,
+          0.17
+        ],
+        [
+          "D4",
+          2.25,
+          0.75,
+          0.17
+        ],
+        [
+          "B3",
+          3,
+          0.75,
+          0.17
+        ],
+        [
+          "C#4",
+          3.75,
+          0.75,
+          0.17
+        ],
+        [
+          "D4",
+          4.5,
+          0.75,
+          0.17
+        ],
+        [
+          "E4",
+          5.25,
+          0.75,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/4-raised-seventh-piano.svg": [
+      80,
+      4,
+      3,
+      [
+        [
+          "B#4",
+          0,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/4-melodic-descent.svg": [
+      80,
+      4,
+      24,
+      [
+        [
+          "C#5",
+          0,
+          3,
+          0.17
+        ],
+        [
+          "B4",
+          3,
+          3,
+          0.17
+        ],
+        [
+          "A4",
+          6,
+          3,
+          0.17
+        ],
+        [
+          "G#4",
+          9,
+          3,
+          0.17
+        ],
+        [
+          "F#4",
+          12,
+          3,
+          0.17
+        ],
+        [
+          "E4",
+          15,
+          3,
+          0.17
+        ],
+        [
+          "D#4",
+          18,
+          3,
+          0.17
+        ],
+        [
+          "C#4",
+          21,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/4-minor-triad-piano.svg": [
+      80,
+      4,
+      4.5,
+      [
+        [
+          "C#4",
+          0,
+          1.5,
+          0.17
+        ],
+        [
+          "E4",
+          1.5,
+          1.5,
+          0.17
+        ],
+        [
+          "G#4",
+          3,
+          1.5,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/4-progression.svg": [
+      80,
+      4,
+      6,
+      [
+        [
+          "E4",
+          0,
+          0.75,
+          0.17
+        ],
+        [
+          "F#4",
+          0.75,
+          0.75,
+          0.17
+        ],
+        [
+          "G#4",
+          1.5,
+          0.75,
+          0.17
+        ],
+        [
+          "A4",
+          2.25,
+          0.75,
+          0.17
+        ],
+        [
+          "F#4",
+          3,
+          0.75,
+          0.17
+        ],
+        [
+          "G#4",
+          3.75,
+          0.75,
+          0.17
+        ],
+        [
+          "A4",
+          4.5,
+          0.75,
+          0.17
+        ],
+        [
+          "B4",
+          5.25,
+          0.75,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/5-raised-seventh-piano.svg": [
+      80,
+      4,
+      3,
+      [
+        [
+          "F##5",
+          0,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/5-melodic-descent.svg": [
+      80,
+      4,
+      24,
+      [
+        [
+          "G#5",
+          0,
+          3,
+          0.17
+        ],
+        [
+          "F#5",
+          3,
+          3,
+          0.17
+        ],
+        [
+          "E5",
+          6,
+          3,
+          0.17
+        ],
+        [
+          "D#5",
+          9,
+          3,
+          0.17
+        ],
+        [
+          "C#5",
+          12,
+          3,
+          0.17
+        ],
+        [
+          "B4",
+          15,
+          3,
+          0.17
+        ],
+        [
+          "A#4",
+          18,
+          3,
+          0.17
+        ],
+        [
+          "G#4",
+          21,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/5-minor-triad-piano.svg": [
+      80,
+      4,
+      4.5,
+      [
+        [
+          "G#3",
+          0,
+          1.5,
+          0.17
+        ],
+        [
+          "B3",
+          1.5,
+          1.5,
+          0.17
+        ],
+        [
+          "D#4",
+          3,
+          1.5,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/5-progression.svg": [
+      80,
+      4,
+      6,
+      [
+        [
+          "B3",
+          0,
+          0.75,
+          0.17
+        ],
+        [
+          "C#4",
+          0.75,
+          0.75,
+          0.17
+        ],
+        [
+          "D#4",
+          1.5,
+          0.75,
+          0.17
+        ],
+        [
+          "E4",
+          2.25,
+          0.75,
+          0.17
+        ],
+        [
+          "C#4",
+          3,
+          0.75,
+          0.17
+        ],
+        [
+          "D#4",
+          3.75,
+          0.75,
+          0.17
+        ],
+        [
+          "E4",
+          4.5,
+          0.75,
+          0.17
+        ],
+        [
+          "F#4",
+          5.25,
+          0.75,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/6-raised-seventh-piano.svg": [
+      80,
+      4,
+      3,
+      [
+        [
+          "C##5",
+          0,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/6-melodic-descent.svg": [
+      80,
+      4,
+      24,
+      [
+        [
+          "D#5",
+          0,
+          3,
+          0.17
+        ],
+        [
+          "C#5",
+          3,
+          3,
+          0.17
+        ],
+        [
+          "B4",
+          6,
+          3,
+          0.17
+        ],
+        [
+          "A#4",
+          9,
+          3,
+          0.17
+        ],
+        [
+          "G#4",
+          12,
+          3,
+          0.17
+        ],
+        [
+          "F#4",
+          15,
+          3,
+          0.17
+        ],
+        [
+          "E#4",
+          18,
+          3,
+          0.17
+        ],
+        [
+          "D#4",
+          21,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/6-minor-triad-piano.svg": [
+      80,
+      4,
+      4.5,
+      [
+        [
+          "D#4",
+          0,
+          1.5,
+          0.17
+        ],
+        [
+          "F#4",
+          1.5,
+          1.5,
+          0.17
+        ],
+        [
+          "A#4",
+          3,
+          1.5,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/6-progression.svg": [
+      80,
+      4,
+      6,
+      [
+        [
+          "F#4",
+          0,
+          0.75,
+          0.17
+        ],
+        [
+          "G#4",
+          0.75,
+          0.75,
+          0.17
+        ],
+        [
+          "A#4",
+          1.5,
+          0.75,
+          0.17
+        ],
+        [
+          "B4",
+          2.25,
+          0.75,
+          0.17
+        ],
+        [
+          "G#4",
+          3,
+          0.75,
+          0.17
+        ],
+        [
+          "A#4",
+          3.75,
+          0.75,
+          0.17
+        ],
+        [
+          "B4",
+          4.5,
+          0.75,
+          0.17
+        ],
+        [
+          "C#5",
+          5.25,
+          0.75,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/7-raised-seventh-piano.svg": [
+      80,
+      4,
+      3,
+      [
+        [
+          "G##4",
+          0,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/7-melodic-descent.svg": [
+      80,
+      4,
+      24,
+      [
+        [
+          "A#4",
+          0,
+          3,
+          0.17
+        ],
+        [
+          "G#4",
+          3,
+          3,
+          0.17
+        ],
+        [
+          "F#4",
+          6,
+          3,
+          0.17
+        ],
+        [
+          "E#4",
+          9,
+          3,
+          0.17
+        ],
+        [
+          "D#4",
+          12,
+          3,
+          0.17
+        ],
+        [
+          "C#4",
+          15,
+          3,
+          0.17
+        ],
+        [
+          "B#3",
+          18,
+          3,
+          0.17
+        ],
+        [
+          "A#3",
+          21,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/7-minor-triad-piano.svg": [
+      80,
+      4,
+      4.5,
+      [
+        [
+          "A#3",
+          0,
+          1.5,
+          0.17
+        ],
+        [
+          "C#4",
+          1.5,
+          1.5,
+          0.17
+        ],
+        [
+          "E#4",
+          3,
+          1.5,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/7-progression.svg": [
+      80,
+      4,
+      6,
+      [
+        [
+          "C#4",
+          0,
+          0.75,
+          0.17
+        ],
+        [
+          "D#4",
+          0.75,
+          0.75,
+          0.17
+        ],
+        [
+          "E#4",
+          1.5,
+          0.75,
+          0.17
+        ],
+        [
+          "F#4",
+          2.25,
+          0.75,
+          0.17
+        ],
+        [
+          "D#4",
+          3,
+          0.75,
+          0.17
+        ],
+        [
+          "E#4",
+          3.75,
+          0.75,
+          0.17
+        ],
+        [
+          "F#4",
+          4.5,
+          0.75,
+          0.17
+        ],
+        [
+          "G#4",
+          5.25,
+          0.75,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/8-raised-seventh-piano.svg": [
+      80,
+      4,
+      3,
+      [
+        [
+          "C#5",
+          0,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/8-melodic-descent.svg": [
+      80,
+      4,
+      24,
+      [
+        [
+          "D5",
+          0,
+          3,
+          0.17
+        ],
+        [
+          "C5",
+          3,
+          3,
+          0.17
+        ],
+        [
+          "Bb4",
+          6,
+          3,
+          0.17
+        ],
+        [
+          "A4",
+          9,
+          3,
+          0.17
+        ],
+        [
+          "G4",
+          12,
+          3,
+          0.17
+        ],
+        [
+          "F4",
+          15,
+          3,
+          0.17
+        ],
+        [
+          "E4",
+          18,
+          3,
+          0.17
+        ],
+        [
+          "D4",
+          21,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/8-minor-triad-piano.svg": [
+      80,
+      4,
+      4.5,
+      [
+        [
+          "D4",
+          0,
+          1.5,
+          0.17
+        ],
+        [
+          "F4",
+          1.5,
+          1.5,
+          0.17
+        ],
+        [
+          "A4",
+          3,
+          1.5,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/8-progression.svg": [
+      80,
+      4,
+      6,
+      [
+        [
+          "F4",
+          0,
+          0.75,
+          0.17
+        ],
+        [
+          "G4",
+          0.75,
+          0.75,
+          0.17
+        ],
+        [
+          "A4",
+          1.5,
+          0.75,
+          0.17
+        ],
+        [
+          "Bb4",
+          2.25,
+          0.75,
+          0.17
+        ],
+        [
+          "G4",
+          3,
+          0.75,
+          0.17
+        ],
+        [
+          "A4",
+          3.75,
+          0.75,
+          0.17
+        ],
+        [
+          "Bb4",
+          4.5,
+          0.75,
+          0.17
+        ],
+        [
+          "C5",
+          5.25,
+          0.75,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/9-raised-seventh-piano.svg": [
+      80,
+      4,
+      3,
+      [
+        [
+          "F#5",
+          0,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/9-melodic-descent.svg": [
+      80,
+      4,
+      24,
+      [
+        [
+          "G5",
+          0,
+          3,
+          0.17
+        ],
+        [
+          "F5",
+          3,
+          3,
+          0.17
+        ],
+        [
+          "Eb5",
+          6,
+          3,
+          0.17
+        ],
+        [
+          "D5",
+          9,
+          3,
+          0.17
+        ],
+        [
+          "C5",
+          12,
+          3,
+          0.17
+        ],
+        [
+          "Bb4",
+          15,
+          3,
+          0.17
+        ],
+        [
+          "A4",
+          18,
+          3,
+          0.17
+        ],
+        [
+          "G4",
+          21,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/9-minor-triad-piano.svg": [
+      80,
+      4,
+      4.5,
+      [
+        [
+          "G3",
+          0,
+          1.5,
+          0.17
+        ],
+        [
+          "Bb3",
+          1.5,
+          1.5,
+          0.17
+        ],
+        [
+          "D4",
+          3,
+          1.5,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/9-progression.svg": [
+      80,
+      4,
+      6,
+      [
+        [
+          "Bb3",
+          0,
+          0.75,
+          0.17
+        ],
+        [
+          "C4",
+          0.75,
+          0.75,
+          0.17
+        ],
+        [
+          "D4",
+          1.5,
+          0.75,
+          0.17
+        ],
+        [
+          "Eb4",
+          2.25,
+          0.75,
+          0.17
+        ],
+        [
+          "C4",
+          3,
+          0.75,
+          0.17
+        ],
+        [
+          "D4",
+          3.75,
+          0.75,
+          0.17
+        ],
+        [
+          "Eb4",
+          4.5,
+          0.75,
+          0.17
+        ],
+        [
+          "F4",
+          5.25,
+          0.75,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/10-raised-seventh-piano.svg": [
+      80,
+      4,
+      3,
+      [
+        [
+          "B4",
+          0,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/10-melodic-descent.svg": [
+      80,
+      4,
+      24,
+      [
+        [
+          "C5",
+          0,
+          3,
+          0.17
+        ],
+        [
+          "Bb4",
+          3,
+          3,
+          0.17
+        ],
+        [
+          "Ab4",
+          6,
+          3,
+          0.17
+        ],
+        [
+          "G4",
+          9,
+          3,
+          0.17
+        ],
+        [
+          "F4",
+          12,
+          3,
+          0.17
+        ],
+        [
+          "Eb4",
+          15,
+          3,
+          0.17
+        ],
+        [
+          "D4",
+          18,
+          3,
+          0.17
+        ],
+        [
+          "C4",
+          21,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/10-minor-triad-piano.svg": [
+      80,
+      4,
+      4.5,
+      [
+        [
+          "C4",
+          0,
+          1.5,
+          0.17
+        ],
+        [
+          "Eb4",
+          1.5,
+          1.5,
+          0.17
+        ],
+        [
+          "G4",
+          3,
+          1.5,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/10-progression.svg": [
+      80,
+      4,
+      6,
+      [
+        [
+          "Eb4",
+          0,
+          0.75,
+          0.17
+        ],
+        [
+          "F4",
+          0.75,
+          0.75,
+          0.17
+        ],
+        [
+          "G4",
+          1.5,
+          0.75,
+          0.17
+        ],
+        [
+          "Ab4",
+          2.25,
+          0.75,
+          0.17
+        ],
+        [
+          "F4",
+          3,
+          0.75,
+          0.17
+        ],
+        [
+          "G4",
+          3.75,
+          0.75,
+          0.17
+        ],
+        [
+          "Ab4",
+          4.5,
+          0.75,
+          0.17
+        ],
+        [
+          "Bb4",
+          5.25,
+          0.75,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/11-raised-seventh-piano.svg": [
+      80,
+      4,
+      3,
+      [
+        [
+          "E5",
+          0,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/11-melodic-descent.svg": [
+      80,
+      4,
+      24,
+      [
+        [
+          "F5",
+          0,
+          3,
+          0.17
+        ],
+        [
+          "Eb5",
+          3,
+          3,
+          0.17
+        ],
+        [
+          "Db5",
+          6,
+          3,
+          0.17
+        ],
+        [
+          "C5",
+          9,
+          3,
+          0.17
+        ],
+        [
+          "Bb4",
+          12,
+          3,
+          0.17
+        ],
+        [
+          "Ab4",
+          15,
+          3,
+          0.17
+        ],
+        [
+          "G4",
+          18,
+          3,
+          0.17
+        ],
+        [
+          "F4",
+          21,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/11-minor-triad-piano.svg": [
+      80,
+      4,
+      4.5,
+      [
+        [
+          "F4",
+          0,
+          1.5,
+          0.17
+        ],
+        [
+          "Ab4",
+          1.5,
+          1.5,
+          0.17
+        ],
+        [
+          "C5",
+          3,
+          1.5,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/11-progression.svg": [
+      80,
+      4,
+      6,
+      [
+        [
+          "Ab3",
+          0,
+          0.75,
+          0.17
+        ],
+        [
+          "Bb3",
+          0.75,
+          0.75,
+          0.17
+        ],
+        [
+          "C4",
+          1.5,
+          0.75,
+          0.17
+        ],
+        [
+          "Db4",
+          2.25,
+          0.75,
+          0.17
+        ],
+        [
+          "Bb3",
+          3,
+          0.75,
+          0.17
+        ],
+        [
+          "C4",
+          3.75,
+          0.75,
+          0.17
+        ],
+        [
+          "Db4",
+          4.5,
+          0.75,
+          0.17
+        ],
+        [
+          "Eb4",
+          5.25,
+          0.75,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/12-raised-seventh-piano.svg": [
+      80,
+      4,
+      3,
+      [
+        [
+          "A4",
+          0,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/12-melodic-descent.svg": [
+      80,
+      4,
+      24,
+      [
+        [
+          "Bb4",
+          0,
+          3,
+          0.17
+        ],
+        [
+          "Ab4",
+          3,
+          3,
+          0.17
+        ],
+        [
+          "Gb4",
+          6,
+          3,
+          0.17
+        ],
+        [
+          "F4",
+          9,
+          3,
+          0.17
+        ],
+        [
+          "Eb4",
+          12,
+          3,
+          0.17
+        ],
+        [
+          "Db4",
+          15,
+          3,
+          0.17
+        ],
+        [
+          "C4",
+          18,
+          3,
+          0.17
+        ],
+        [
+          "Bb3",
+          21,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/12-minor-triad-piano.svg": [
+      80,
+      4,
+      4.5,
+      [
+        [
+          "Bb3",
+          0,
+          1.5,
+          0.17
+        ],
+        [
+          "Db4",
+          1.5,
+          1.5,
+          0.17
+        ],
+        [
+          "F4",
+          3,
+          1.5,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/12-progression.svg": [
+      80,
+      4,
+      6,
+      [
+        [
+          "Db4",
+          0,
+          0.75,
+          0.17
+        ],
+        [
+          "Eb4",
+          0.75,
+          0.75,
+          0.17
+        ],
+        [
+          "F4",
+          1.5,
+          0.75,
+          0.17
+        ],
+        [
+          "Gb4",
+          2.25,
+          0.75,
+          0.17
+        ],
+        [
+          "Eb4",
+          3,
+          0.75,
+          0.17
+        ],
+        [
+          "F4",
+          3.75,
+          0.75,
+          0.17
+        ],
+        [
+          "Gb4",
+          4.5,
+          0.75,
+          0.17
+        ],
+        [
+          "Ab4",
+          5.25,
+          0.75,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/13-raised-seventh-piano.svg": [
+      80,
+      4,
+      3,
+      [
+        [
+          "D5",
+          0,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/13-melodic-descent.svg": [
+      80,
+      4,
+      24,
+      [
+        [
+          "Eb5",
+          0,
+          3,
+          0.17
+        ],
+        [
+          "Db5",
+          3,
+          3,
+          0.17
+        ],
+        [
+          "Cb5",
+          6,
+          3,
+          0.17
+        ],
+        [
+          "Bb4",
+          9,
+          3,
+          0.17
+        ],
+        [
+          "Ab4",
+          12,
+          3,
+          0.17
+        ],
+        [
+          "Gb4",
+          15,
+          3,
+          0.17
+        ],
+        [
+          "F4",
+          18,
+          3,
+          0.17
+        ],
+        [
+          "Eb4",
+          21,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/13-minor-triad-piano.svg": [
+      80,
+      4,
+      4.5,
+      [
+        [
+          "Eb4",
+          0,
+          1.5,
+          0.17
+        ],
+        [
+          "Gb4",
+          1.5,
+          1.5,
+          0.17
+        ],
+        [
+          "Bb4",
+          3,
+          1.5,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/13-progression.svg": [
+      80,
+      4,
+      6,
+      [
+        [
+          "Gb4",
+          0,
+          0.75,
+          0.17
+        ],
+        [
+          "Ab4",
+          0.75,
+          0.75,
+          0.17
+        ],
+        [
+          "Bb4",
+          1.5,
+          0.75,
+          0.17
+        ],
+        [
+          "Cb5",
+          2.25,
+          0.75,
+          0.17
+        ],
+        [
+          "Ab4",
+          3,
+          0.75,
+          0.17
+        ],
+        [
+          "Bb4",
+          3.75,
+          0.75,
+          0.17
+        ],
+        [
+          "Cb5",
+          4.5,
+          0.75,
+          0.17
+        ],
+        [
+          "Db5",
+          5.25,
+          0.75,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/14-raised-seventh-piano.svg": [
+      80,
+      4,
+      3,
+      [
+        [
+          "G4",
+          0,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/14-melodic-descent.svg": [
+      80,
+      4,
+      24,
+      [
+        [
+          "Ab4",
+          0,
+          3,
+          0.17
+        ],
+        [
+          "Gb4",
+          3,
+          3,
+          0.17
+        ],
+        [
+          "Fb4",
+          6,
+          3,
+          0.17
+        ],
+        [
+          "Eb4",
+          9,
+          3,
+          0.17
+        ],
+        [
+          "Db4",
+          12,
+          3,
+          0.17
+        ],
+        [
+          "Cb4",
+          15,
+          3,
+          0.17
+        ],
+        [
+          "Bb3",
+          18,
+          3,
+          0.17
+        ],
+        [
+          "Ab3",
+          21,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/14-minor-triad-piano.svg": [
+      80,
+      4,
+      4.5,
+      [
+        [
+          "Ab3",
+          0,
+          1.5,
+          0.17
+        ],
+        [
+          "Cb4",
+          1.5,
+          1.5,
+          0.17
+        ],
+        [
+          "Eb4",
+          3,
+          1.5,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/14-progression.svg": [
+      80,
+      4,
+      6,
+      [
+        [
+          "Cb4",
+          0,
+          0.75,
+          0.17
+        ],
+        [
+          "Db4",
+          0.75,
+          0.75,
+          0.17
+        ],
+        [
+          "Eb4",
+          1.5,
+          0.75,
+          0.17
+        ],
+        [
+          "Fb4",
+          2.25,
+          0.75,
+          0.17
+        ],
+        [
+          "Db4",
+          3,
+          0.75,
+          0.17
+        ],
+        [
+          "Eb4",
+          3.75,
+          0.75,
+          0.17
+        ],
+        [
+          "Fb4",
+          4.5,
+          0.75,
+          0.17
+        ],
+        [
+          "Gb4",
+          5.25,
+          0.75,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tonalidades-modulo-4/13-exam-melodic-descent-upper.svg": [
+      80,
+      4,
+      24,
+      [
+        [
+          "Eb5",
+          0,
+          3,
+          0.17
+        ],
+        [
+          "Db5",
+          3,
+          3,
+          0.17
+        ],
+        [
+          "Cb5",
+          6,
+          3,
+          0.17
+        ],
+        [
+          "Bb4",
+          9,
+          3,
+          0.17
+        ],
+        [
+          "Ab4",
+          12,
+          3,
+          0.17
+        ],
+        [
+          "Gb4",
+          15,
+          3,
+          0.17
+        ],
+        [
+          "F4",
+          18,
+          3,
+          0.17
+        ],
+        [
+          "Eb4",
+          21,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/puntillo-practice/dot-2.svg": [
+      80,
+      4,
+      6,
+      [
+        [
+          "G4",
+          0,
+          2.25,
+          0.16
+        ],
+        [
+          "A4",
+          2.25,
+          0.75,
+          0.16
+        ],
+        [
+          "E4",
+          3,
+          2.25,
+          0.16
+        ],
+        [
+          "C4",
+          5.25,
+          0.75,
+          0.16
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/puntillo-practice/dot-4.svg": [
+      80,
+      3,
+      4.5,
+      [
+        [
+          "G4",
+          0,
+          1.125,
+          0.16
+        ],
+        [
+          "A4",
+          1.125,
+          0.375,
+          0.16
+        ],
+        [
+          "C4",
+          1.5,
+          0.75,
+          0.16
+        ],
+        [
+          "E4",
+          2.25,
+          1.125,
+          0.16
+        ],
+        [
+          "C4",
+          3.375,
+          0.375,
+          0.16
+        ],
+        [
+          "C4",
+          3.75,
+          0.75,
+          0.16
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/puntillo-practice/dot-8.svg": [
+      80,
+      2,
+      3,
+      [
+        [
+          "G4",
+          0,
+          0.5625,
+          0.16
+        ],
+        [
+          "A4",
+          0.5625,
+          0.1875,
+          0.16
+        ],
+        [
+          "C4",
+          0.75,
+          0.75,
+          0.16
+        ],
+        [
+          "E4",
+          1.5,
+          0.5625,
+          0.16
+        ],
+        [
+          "C4",
+          2.0625,
+          0.1875,
+          0.16
+        ],
+        [
+          "C4",
+          2.25,
+          0.75,
+          0.16
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/puntillo-practice/tie.svg": [
+      75,
+      4,
+      6.4,
+      [
+        [
+          "C4",
+          0,
+          1.6,
+          0.16
+        ],
+        [
+          "G4",
+          1.6,
+          3.2,
+          0.16
+        ],
+        [
+          "C4",
+          4.8,
+          1.6,
+          0.16
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/syncopation-practice/q2.svg": [
+      60,
+      2,
+      6,
+      [
+        [
+          "E4",
+          0.5,
+          0.5,
+          0.16
+        ],
+        [
+          "G4",
+          1.5,
+          0.5,
+          0.16
+        ],
+        [
+          "E4",
+          2.5,
+          0.5,
+          0.16
+        ],
+        [
+          "G4",
+          3.5,
+          0.5,
+          0.16
+        ],
+        [
+          "C4",
+          4,
+          2,
+          0.16
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/syncopation-practice/q3.svg": [
+      80,
+      3,
+      6,
+      [
+        [
+          "D4",
+          1.5,
+          0.375,
+          0.16
+        ],
+        [
+          "E4",
+          1.875,
+          0.1875,
+          0.16
+        ],
+        [
+          "F4",
+          2.0625,
+          0.1875,
+          0.16
+        ],
+        [
+          "G4",
+          2.25,
+          0.75,
+          0.16
+        ],
+        [
+          "E4",
+          3,
+          0.75,
+          0.16
+        ],
+        [
+          "D4",
+          3.75,
+          0.75,
+          0.16
+        ],
+        [
+          "C4",
+          4.5,
+          1.5,
+          0.16
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/syncopation-practice/q6.svg": [
+      60,
+      4,
+      12,
+      [
+        [
+          "C4",
+          0,
+          2,
+          0.16
+        ],
+        [
+          "D4",
+          2,
+          1,
+          0.16
+        ],
+        [
+          "G4",
+          3.5,
+          1.5,
+          0.16
+        ],
+        [
+          "F4",
+          5,
+          1,
+          0.16
+        ],
+        [
+          "E4",
+          6,
+          1,
+          0.16
+        ],
+        [
+          "D4",
+          7,
+          1,
+          0.16
+        ],
+        [
+          "C4",
+          8,
+          4,
+          0.16
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/irregular-practice/q2.svg": [
+      60,
+      5,
+      15,
+      [
+        [
+          "C4",
+          0,
+          2,
+          0.17
+        ],
+        [
+          "D4",
+          2,
+          1,
+          0.17
+        ],
+        [
+          "E4",
+          3,
+          0.5,
+          0.17
+        ],
+        [
+          "G4",
+          3.5,
+          0.5,
+          0.17
+        ],
+        [
+          "D4",
+          4,
+          1,
+          0.17
+        ],
+        [
+          "E4",
+          5,
+          1,
+          0.17
+        ],
+        [
+          "D4",
+          6,
+          0.5,
+          0.17
+        ],
+        [
+          "F4",
+          6.5,
+          0.5,
+          0.17
+        ],
+        [
+          "G4",
+          7,
+          0.25,
+          0.17
+        ],
+        [
+          "E4",
+          7.25,
+          0.25,
+          0.17
+        ],
+        [
+          "D4",
+          7.5,
+          0.25,
+          0.17
+        ],
+        [
+          "C4",
+          7.75,
+          0.25,
+          0.17
+        ],
+        [
+          "D4",
+          8,
+          2,
+          0.17
+        ],
+        [
+          "C4",
+          10,
+          5,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/irregular-practice/q5.svg": [
+      60,
+      7,
+      21,
+      [
+        [
+          "C4",
+          0,
+          4,
+          0.17
+        ],
+        [
+          "D4",
+          4,
+          1,
+          0.17
+        ],
+        [
+          "E4",
+          5,
+          0.5,
+          0.17
+        ],
+        [
+          "G4",
+          5.5,
+          0.5,
+          0.17
+        ],
+        [
+          "D4",
+          6,
+          1,
+          0.17
+        ],
+        [
+          "E4",
+          7,
+          2,
+          0.17
+        ],
+        [
+          "D4",
+          9,
+          1,
+          0.17
+        ],
+        [
+          "F4",
+          10,
+          0.25,
+          0.17
+        ],
+        [
+          "G4",
+          10.25,
+          0.25,
+          0.17
+        ],
+        [
+          "E4",
+          10.5,
+          0.25,
+          0.17
+        ],
+        [
+          "D4",
+          10.75,
+          0.25,
+          0.17
+        ],
+        [
+          "C4",
+          11,
+          2,
+          0.17
+        ],
+        [
+          "D4",
+          13,
+          1,
+          0.17
+        ],
+        [
+          "C4",
+          14,
+          7,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tuplets/q2.svg": [
+      60,
+      4,
+      12,
+      [
+        [
+          "G4",
+          0,
+          0.5,
+          0.17
+        ],
+        [
+          "G4",
+          0.5,
+          0.5,
+          0.17
+        ],
+        [
+          "G4",
+          1,
+          2,
+          0.17
+        ],
+        [
+          "G4",
+          3,
+          1,
+          0.17
+        ],
+        [
+          "G4",
+          4,
+          0.3333333333333333,
+          0.17
+        ],
+        [
+          "G4",
+          4.333333333333333,
+          0.3333333333333333,
+          0.17
+        ],
+        [
+          "G4",
+          4.666666666666667,
+          0.3333333333333333,
+          0.17
+        ],
+        [
+          "G4",
+          5,
+          2,
+          0.17
+        ],
+        [
+          "G4",
+          7,
+          1,
+          0.17
+        ],
+        [
+          "G4",
+          8,
+          0.5,
+          0.17
+        ],
+        [
+          "G4",
+          8.5,
+          0.5,
+          0.17
+        ],
+        [
+          "G4",
+          9,
+          2,
+          0.17
+        ],
+        [
+          "G4",
+          11,
+          1,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tuplets/q5.svg": [
+      60,
+      2,
+      6,
+      [
+        [
+          "G4",
+          0,
+          0.3333333333333333,
+          0.17
+        ],
+        [
+          "G4",
+          0.3333333333333333,
+          0.3333333333333333,
+          0.17
+        ],
+        [
+          "G4",
+          0.6666666666666666,
+          0.3333333333333333,
+          0.17
+        ],
+        [
+          "G4",
+          1,
+          0.3333333333333333,
+          0.17
+        ],
+        [
+          "G4",
+          1.3333333333333333,
+          0.3333333333333333,
+          0.17
+        ],
+        [
+          "G4",
+          1.6666666666666665,
+          0.3333333333333333,
+          0.17
+        ],
+        [
+          "G4",
+          2,
+          0.25,
+          0.17
+        ],
+        [
+          "G4",
+          2.25,
+          0.25,
+          0.17
+        ],
+        [
+          "G4",
+          2.5,
+          0.25,
+          0.17
+        ],
+        [
+          "G4",
+          2.75,
+          0.25,
+          0.17
+        ],
+        [
+          "G4",
+          3,
+          0.25,
+          0.17
+        ],
+        [
+          "G4",
+          3.25,
+          0.25,
+          0.17
+        ],
+        [
+          "G4",
+          3.5,
+          0.25,
+          0.17
+        ],
+        [
+          "G4",
+          3.75,
+          0.25,
+          0.17
+        ],
+        [
+          "G4",
+          4,
+          0.3333333333333333,
+          0.17
+        ],
+        [
+          "G4",
+          4.333333333333333,
+          0.3333333333333333,
+          0.17
+        ],
+        [
+          "G4",
+          4.666666666666666,
+          0.3333333333333333,
+          0.17
+        ],
+        [
+          "G4",
+          5,
+          0.3333333333333333,
+          0.17
+        ],
+        [
+          "G4",
+          5.333333333333333,
+          0.3333333333333333,
+          0.17
+        ],
+        [
+          "G4",
+          5.666666666666666,
+          0.3333333333333333,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/tuplets/q7.svg": [
+      60,
+      4,
+      12,
+      [
+        [
+          "G4",
+          0,
+          0.25,
+          0.17
+        ],
+        [
+          "G4",
+          0.25,
+          0.25,
+          0.17
+        ],
+        [
+          "G4",
+          0.5,
+          0.25,
+          0.17
+        ],
+        [
+          "G4",
+          0.75,
+          0.25,
+          0.17
+        ],
+        [
+          "G4",
+          1,
+          0.25,
+          0.17
+        ],
+        [
+          "G4",
+          1.25,
+          0.25,
+          0.17
+        ],
+        [
+          "G4",
+          1.5,
+          0.25,
+          0.17
+        ],
+        [
+          "G4",
+          1.75,
+          0.25,
+          0.17
+        ],
+        [
+          "G4",
+          2,
+          2,
+          0.17
+        ],
+        [
+          "G4",
+          4,
+          0.2222222222222222,
+          0.17
+        ],
+        [
+          "G4",
+          4.222222222222222,
+          0.2222222222222222,
+          0.17
+        ],
+        [
+          "G4",
+          4.444444444444445,
+          0.2222222222222222,
+          0.17
+        ],
+        [
+          "G4",
+          4.666666666666667,
+          0.2222222222222222,
+          0.17
+        ],
+        [
+          "G4",
+          4.888888888888889,
+          0.2222222222222222,
+          0.17
+        ],
+        [
+          "G4",
+          5.111111111111111,
+          0.2222222222222222,
+          0.17
+        ],
+        [
+          "G4",
+          5.333333333333333,
+          0.2222222222222222,
+          0.17
+        ],
+        [
+          "G4",
+          5.555555555555555,
+          0.2222222222222222,
+          0.17
+        ],
+        [
+          "G4",
+          5.777777777777778,
+          0.2222222222222222,
+          0.17
+        ],
+        [
+          "G4",
+          6,
+          2,
+          0.17
+        ],
+        [
+          "G4",
+          8,
+          0.25,
+          0.17
+        ],
+        [
+          "G4",
+          8.25,
+          0.25,
+          0.17
+        ],
+        [
+          "G4",
+          8.5,
+          0.25,
+          0.17
+        ],
+        [
+          "G4",
+          8.75,
+          0.25,
+          0.17
+        ],
+        [
+          "G4",
+          9,
+          0.25,
+          0.17
+        ],
+        [
+          "G4",
+          9.25,
+          0.25,
+          0.17
+        ],
+        [
+          "G4",
+          9.5,
+          0.25,
+          0.17
+        ],
+        [
+          "G4",
+          9.75,
+          0.25,
+          0.17
+        ],
+        [
+          "G4",
+          10,
+          2,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/reading-expression/modulation-2.svg": [
+      60,
+      4,
+      32,
+      [
+        [
+          "F4",
+          0,
+          0.5,
+          0.17
+        ],
+        [
+          "G4",
+          0.5,
+          0.5,
+          0.17
+        ],
+        [
+          "F4",
+          1,
+          1,
+          0.17
+        ],
+        [
+          "E4",
+          2,
+          0.5,
+          0.17
+        ],
+        [
+          "D4",
+          2.5,
+          0.5,
+          0.17
+        ],
+        [
+          "C4",
+          3,
+          1,
+          0.17
+        ],
+        [
+          "G4",
+          4,
+          1,
+          0.17
+        ],
+        [
+          "F4",
+          5,
+          0.5,
+          0.17
+        ],
+        [
+          "E4",
+          5.5,
+          0.5,
+          0.17
+        ],
+        [
+          "D4",
+          6,
+          2,
+          0.17
+        ],
+        [
+          "G4",
+          8,
+          2,
+          0.17
+        ],
+        [
+          "D4",
+          10,
+          1,
+          0.17
+        ],
+        [
+          "B3",
+          11,
+          1,
+          0.17
+        ],
+        [
+          "C4",
+          12,
+          4,
+          0.17
+        ],
+        [
+          "G4",
+          16,
+          0.5,
+          0.17
+        ],
+        [
+          "A4",
+          16.5,
+          0.5,
+          0.17
+        ],
+        [
+          "F4",
+          17,
+          2,
+          0.17
+        ],
+        [
+          "G4",
+          19,
+          0.5,
+          0.17
+        ],
+        [
+          "A4",
+          19.5,
+          0.5,
+          0.17
+        ],
+        [
+          "A4",
+          20,
+          2,
+          0.17
+        ],
+        [
+          "F4",
+          22,
+          0.5,
+          0.17
+        ],
+        [
+          "G4",
+          22.5,
+          0.5,
+          0.17
+        ],
+        [
+          "A4",
+          23,
+          1,
+          0.17
+        ],
+        [
+          "C5",
+          24,
+          2,
+          0.17
+        ],
+        [
+          "G4",
+          26,
+          1,
+          0.17
+        ],
+        [
+          "E4",
+          27,
+          1,
+          0.17
+        ],
+        [
+          "F4",
+          28,
+          4,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/reading-expression/modulation-4.svg": [
+      60,
+      4,
+      32,
+      [
+        [
+          "E4",
+          0,
+          0.5,
+          0.17
+        ],
+        [
+          "F#4",
+          0.5,
+          0.5,
+          0.17
+        ],
+        [
+          "D4",
+          1,
+          2,
+          0.17
+        ],
+        [
+          "E4",
+          3,
+          0.5,
+          0.17
+        ],
+        [
+          "F#4",
+          3.5,
+          0.5,
+          0.17
+        ],
+        [
+          "F#4",
+          4,
+          2,
+          0.17
+        ],
+        [
+          "D4",
+          6,
+          0.5,
+          0.17
+        ],
+        [
+          "E4",
+          6.5,
+          0.5,
+          0.17
+        ],
+        [
+          "F#4",
+          7,
+          1,
+          0.17
+        ],
+        [
+          "G4",
+          8,
+          2,
+          0.17
+        ],
+        [
+          "G#4",
+          10,
+          1,
+          0.17
+        ],
+        [
+          "B4",
+          11,
+          1,
+          0.17
+        ],
+        [
+          "E5",
+          12,
+          2,
+          0.17
+        ],
+        [
+          "B4",
+          14,
+          1,
+          0.17
+        ],
+        [
+          "G#4",
+          15,
+          1,
+          0.17
+        ],
+        [
+          "B4",
+          16,
+          0.5,
+          0.17
+        ],
+        [
+          "A4",
+          16.5,
+          0.5,
+          0.17
+        ],
+        [
+          "B4",
+          17,
+          1,
+          0.17
+        ],
+        [
+          "C#5",
+          18,
+          0.5,
+          0.17
+        ],
+        [
+          "D5",
+          18.5,
+          0.5,
+          0.17
+        ],
+        [
+          "E5",
+          19,
+          1,
+          0.17
+        ],
+        [
+          "A4",
+          20,
+          1,
+          0.17
+        ],
+        [
+          "B4",
+          21,
+          0.5,
+          0.17
+        ],
+        [
+          "C#5",
+          21.5,
+          0.5,
+          0.17
+        ],
+        [
+          "D5",
+          22,
+          2,
+          0.17
+        ],
+        [
+          "E5",
+          24,
+          2,
+          0.17
+        ],
+        [
+          "B4",
+          26,
+          1,
+          0.17
+        ],
+        [
+          "G#4",
+          27,
+          1,
+          0.17
+        ],
+        [
+          "A4",
+          28,
+          4,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/reading-expression/modulation-6.svg": [
+      60,
+      4,
+      32,
+      [
+        [
+          "F4",
+          0,
+          0.5,
+          0.17
+        ],
+        [
+          "Eb4",
+          0.5,
+          0.5,
+          0.17
+        ],
+        [
+          "F4",
+          1,
+          1,
+          0.17
+        ],
+        [
+          "G4",
+          2,
+          0.5,
+          0.17
+        ],
+        [
+          "Ab4",
+          2.5,
+          0.5,
+          0.17
+        ],
+        [
+          "Bb4",
+          3,
+          1,
+          0.17
+        ],
+        [
+          "Eb4",
+          4,
+          1,
+          0.17
+        ],
+        [
+          "F4",
+          5,
+          0.5,
+          0.17
+        ],
+        [
+          "G4",
+          5.5,
+          0.5,
+          0.17
+        ],
+        [
+          "Ab4",
+          6,
+          2,
+          0.17
+        ],
+        [
+          "Bb4",
+          8,
+          2,
+          0.17
+        ],
+        [
+          "F4",
+          10,
+          1,
+          0.17
+        ],
+        [
+          "D4",
+          11,
+          1,
+          0.17
+        ],
+        [
+          "Eb4",
+          12,
+          4,
+          0.17
+        ],
+        [
+          "C5",
+          16,
+          0.5,
+          0.17
+        ],
+        [
+          "Eb5",
+          16.5,
+          0.5,
+          0.17
+        ],
+        [
+          "Db5",
+          17,
+          2,
+          0.17
+        ],
+        [
+          "C5",
+          19,
+          0.5,
+          0.17
+        ],
+        [
+          "Bb4",
+          19.5,
+          0.5,
+          0.17
+        ],
+        [
+          "Eb5",
+          20,
+          2,
+          0.17
+        ],
+        [
+          "Db5",
+          22,
+          0.5,
+          0.17
+        ],
+        [
+          "C5",
+          22.5,
+          0.5,
+          0.17
+        ],
+        [
+          "Bb4",
+          23,
+          1,
+          0.17
+        ],
+        [
+          "Eb5",
+          24,
+          2,
+          0.17
+        ],
+        [
+          "Bb4",
+          26,
+          1,
+          0.17
+        ],
+        [
+          "G4",
+          27,
+          1,
+          0.17
+        ],
+        [
+          "Ab4",
+          28,
+          4,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/reading-expression/module-six-final-19.svg": [
+      60,
+      3,
+      12,
+      [
+        [
+          "D4",
+          0,
+          0.5,
+          0.17
+        ],
+        [
+          "E4",
+          0.5,
+          0.25,
+          0.17
+        ],
+        [
+          "C4",
+          0.75,
+          0.25,
+          0.17
+        ],
+        [
+          "D4",
+          1,
+          2,
+          0.17
+        ],
+        [
+          "E4",
+          3,
+          2,
+          0.17
+        ],
+        [
+          "C4",
+          5,
+          1,
+          0.17
+        ],
+        [
+          "F4",
+          6.25,
+          0.25,
+          0.17
+        ],
+        [
+          "E4",
+          6.5,
+          0.25,
+          0.17
+        ],
+        [
+          "C4",
+          6.75,
+          0.25,
+          0.17
+        ],
+        [
+          "D4",
+          7,
+          0.5,
+          0.17
+        ],
+        [
+          "E4",
+          7.5,
+          0.25,
+          0.17
+        ],
+        [
+          "D4",
+          7.75,
+          0.25,
+          0.17
+        ],
+        [
+          "C4",
+          8,
+          0.25,
+          0.17
+        ],
+        [
+          "E4",
+          8.25,
+          0.25,
+          0.17
+        ],
+        [
+          "B3",
+          8.5,
+          0.5,
+          0.17
+        ],
+        [
+          "C4",
+          9,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/reading-expression/module-six-final-20.svg": [
+      60,
+      2,
+      7.999999999999998,
+      [
+        [
+          "C5",
+          0,
+          0.3333333333333333,
+          0.17
+        ],
+        [
+          "D5",
+          0.3333333333333333,
+          0.3333333333333333,
+          0.17
+        ],
+        [
+          "Bb4",
+          0.6666666666666666,
+          0.3333333333333333,
+          0.17
+        ],
+        [
+          "C5",
+          1,
+          1,
+          0.17
+        ],
+        [
+          "D5",
+          2,
+          1,
+          0.17
+        ],
+        [
+          "Bb4",
+          3,
+          0.3333333333333333,
+          0.17
+        ],
+        [
+          "C5",
+          3.3333333333333335,
+          0.3333333333333333,
+          0.17
+        ],
+        [
+          "D5",
+          3.666666666666667,
+          0.3333333333333333,
+          0.17
+        ],
+        [
+          "Eb5",
+          4.333333333333333,
+          0.3333333333333333,
+          0.17
+        ],
+        [
+          "D5",
+          4.666666666666666,
+          0.3333333333333333,
+          0.17
+        ],
+        [
+          "Bb4",
+          4.999999999999999,
+          0.3333333333333333,
+          0.17
+        ],
+        [
+          "C5",
+          5.333333333333332,
+          0.3333333333333333,
+          0.17
+        ],
+        [
+          "A4",
+          5.666666666666665,
+          0.3333333333333333,
+          0.17
+        ],
+        [
+          "Bb4",
+          5.999999999999998,
+          2,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/reading-expression/expression-1-1.svg": [
+      75,
+      4,
+      12.8,
+      [
+        [
+          "G4",
+          0,
+          0.752,
+          0.04427188724235732
+        ],
+        [
+          "A4",
+          0.8,
+          0.752,
+          0.04427188724235732
+        ],
+        [
+          "B4",
+          1.6,
+          0.7520000000000002,
+          0.04427188724235732
+        ],
+        [
+          "A4",
+          2.4000000000000004,
+          0.7519999999999998,
+          0.04427188724235732
+        ],
+        [
+          "G4",
+          3.2,
+          1.5040000000000004,
+          0.04427188724235732
+        ],
+        [
+          "E4",
+          4.800000000000001,
+          1.5039999999999996,
+          0.04427188724235732
+        ],
+        [
+          "F4",
+          6.4,
+          0.7519999999999998,
+          0.04427188724235732
+        ],
+        [
+          "E4",
+          7.2,
+          0.7519999999999998,
+          0.04427188724235732
+        ],
+        [
+          "D4",
+          8,
+          0.7520000000000007,
+          0.04427188724235732
+        ],
+        [
+          "A4",
+          8.8,
+          0.7520000000000007,
+          0.04427188724235732
+        ],
+        [
+          "C4",
+          9.600000000000001,
+          3.007999999999999,
+          0.04427188724235732
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/reading-expression/expression-1-4.svg": [
+      75,
+      4,
+      12.8,
+      [
+        [
+          "G4",
+          0,
+          0.752,
+          0.04427188724235732
+        ],
+        [
+          "A4",
+          0.8,
+          0.752,
+          0.05322651548487858
+        ],
+        [
+          "B4",
+          1.6,
+          0.7520000000000002,
+          0.0639923465460825
+        ],
+        [
+          "A4",
+          2.4000000000000004,
+          0.7519999999999998,
+          0.07693572234006744
+        ],
+        [
+          "G4",
+          3.2,
+          1.5040000000000004,
+          0.09249708272106347
+        ],
+        [
+          "E4",
+          4.800000000000001,
+          1.5039999999999996,
+          0.11120595286139943
+        ],
+        [
+          "F4",
+          6.4,
+          0.7519999999999998,
+          0.13369896204300105
+        ],
+        [
+          "E4",
+          7.2,
+          0.7519999999999998,
+          0.1607415070095636
+        ],
+        [
+          "D4",
+          8,
+          0.7520000000000007,
+          0.19325379704440393
+        ],
+        [
+          "G4",
+          8.8,
+          0.7520000000000007,
+          0.2323421670412585
+        ],
+        [
+          "C4",
+          9.600000000000001,
+          3.007999999999999,
+          0.27933672409564325
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/reading-expression/expression-1-6.svg": [
+      75,
+      4,
+      12.8,
+      [
+        [
+          "G4",
+          0,
+          0.752,
+          0.04427188724235732
+        ],
+        [
+          "A4",
+          0.8,
+          0.752,
+          0.06018127285915188
+        ],
+        [
+          "B4",
+          1.6,
+          0.7520000000000002,
+          0.08180779787229248
+        ],
+        [
+          "A4",
+          2.4000000000000004,
+          0.7519999999999998,
+          0.11120595286139943
+        ],
+        [
+          "G4",
+          3.2,
+          1.5040000000000004,
+          0.15116852272587936
+        ],
+        [
+          "E4",
+          4.800000000000001,
+          1.5039999999999996,
+          0.2054918974670898
+        ],
+        [
+          "F4",
+          6.4,
+          0.7519999999999998,
+          0.27933672409564325
+        ],
+        [
+          "E4",
+          7.2,
+          0.7519999999999998,
+          0.17624955765118341
+        ],
+        [
+          "D4",
+          8,
+          0.7520000000000007,
+          0.11120595286139943
+        ],
+        [
+          "G4",
+          8.8,
+          0.7520000000000007,
+          0.07016621270781813
+        ],
+        [
+          "C4",
+          9.600000000000001,
+          3.007999999999999,
+          0.04427188724235732
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/reading-expression/expression-2-1.svg": [
+      75,
+      4,
+      12.8,
+      [
+        [
+          "G4",
+          0,
+          0.752,
+          0.14
+        ],
+        [
+          "A4",
+          0.8,
+          0.752,
+          0.21000000000000002
+        ],
+        [
+          "B4",
+          1.6,
+          0.7520000000000002,
+          0.14
+        ],
+        [
+          "A4",
+          2.4000000000000004,
+          0.7519999999999998,
+          0.14
+        ],
+        [
+          "G4",
+          3.2,
+          1.5040000000000004,
+          0.14
+        ],
+        [
+          "E4",
+          4.800000000000001,
+          1.5039999999999996,
+          0.21000000000000002
+        ],
+        [
+          "F4",
+          6.4,
+          0.7519999999999998,
+          0.14
+        ],
+        [
+          "E4",
+          7.2,
+          0.7519999999999998,
+          0.14
+        ],
+        [
+          "D4",
+          8,
+          0.7520000000000007,
+          0.14
+        ],
+        [
+          "G4",
+          8.8,
+          0.7520000000000007,
+          0.21000000000000002
+        ],
+        [
+          "C4",
+          9.600000000000001,
+          3.007999999999999,
+          0.14
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/reading-expression/expression-2-4.svg": [
+      75,
+      4,
+      12.8,
+      [
+        [
+          "G4",
+          0,
+          0.752,
+          0.27933672409564314
+        ],
+        [
+          "A4",
+          0.8,
+          0.752,
+          0.04427188724235732
+        ],
+        [
+          "B4",
+          1.6,
+          0.7520000000000002,
+          0.04427188724235732
+        ],
+        [
+          "A4",
+          2.4000000000000004,
+          0.7519999999999998,
+          0.04427188724235732
+        ],
+        [
+          "G4",
+          3.2,
+          1.5040000000000004,
+          0.04427188724235732
+        ],
+        [
+          "E4",
+          4.800000000000001,
+          1.5039999999999996,
+          0.04427188724235732
+        ],
+        [
+          "F4",
+          6.4,
+          0.7519999999999998,
+          0.04427188724235732
+        ],
+        [
+          "E4",
+          7.2,
+          0.7519999999999998,
+          0.04427188724235732
+        ],
+        [
+          "D4",
+          8,
+          0.7520000000000007,
+          0.04427188724235732
+        ],
+        [
+          "B3",
+          8.8,
+          0.7520000000000007,
+          0.04427188724235732
+        ],
+        [
+          "C4",
+          9.600000000000001,
+          3.007999999999999,
+          0.04427188724235732
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/reading-expression/expression-2-7.svg": [
+      75,
+      4,
+      12.8,
+      [
+        [
+          "G4",
+          0,
+          0.752,
+          0.14
+        ],
+        [
+          "A4",
+          0.8,
+          0.752,
+          0.21000000000000002
+        ],
+        [
+          "B4",
+          1.6,
+          0.7520000000000002,
+          0.14
+        ],
+        [
+          "A4",
+          2.4000000000000004,
+          0.7519999999999998,
+          0.14
+        ],
+        [
+          "G4",
+          3.2,
+          1.5040000000000004,
+          0.14
+        ],
+        [
+          "E4",
+          4.800000000000001,
+          1.5039999999999996,
+          0.21000000000000002
+        ],
+        [
+          "F4",
+          6.4,
+          0.7519999999999998,
+          0.14
+        ],
+        [
+          "E4",
+          7.2,
+          0.7519999999999998,
+          0.14
+        ],
+        [
+          "D4",
+          8,
+          0.7520000000000007,
+          0.14
+        ],
+        [
+          "E4",
+          8.8,
+          0.7520000000000007,
+          0.21000000000000002
+        ],
+        [
+          "C4",
+          9.600000000000001,
+          3.007999999999999,
+          0.14
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/reading-expression/expression-3-1.svg": [
+      48,
+      4,
+      20,
+      [
+        [
+          "G4",
+          0,
+          2.3499999999999996,
+          0.14
+        ],
+        [
+          "A4",
+          2.5,
+          1.1749999999999998,
+          0.14
+        ],
+        [
+          "B4",
+          3.75,
+          1.1749999999999998,
+          0.14
+        ],
+        [
+          "A4",
+          5,
+          0.5874999999999999,
+          0.14
+        ],
+        [
+          "G4",
+          5.625,
+          0.5874999999999999,
+          0.14
+        ],
+        [
+          "F4",
+          6.25,
+          1.1749999999999998,
+          0.14
+        ],
+        [
+          "E4",
+          7.5,
+          2.3499999999999996,
+          0.14
+        ],
+        [
+          "F4",
+          10,
+          1.1749999999999998,
+          0.14
+        ],
+        [
+          "E4",
+          11.25,
+          1.1749999999999998,
+          0.14
+        ],
+        [
+          "D4",
+          12.5,
+          0.5874999999999999,
+          0.14
+        ],
+        [
+          "C4",
+          13.125,
+          0.5874999999999999,
+          0.14
+        ],
+        [
+          "E4",
+          13.75,
+          1.1749999999999998,
+          0.14
+        ],
+        [
+          "C4",
+          15,
+          4.699999999999999,
+          0.14
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/reading-expression/expression-3-4.svg": [
+      120,
+      4,
+      8,
+      [
+        [
+          "G4",
+          0,
+          0.47,
+          0.14
+        ],
+        [
+          "A4",
+          0.5,
+          0.235,
+          0.14
+        ],
+        [
+          "B4",
+          0.75,
+          0.235,
+          0.14
+        ],
+        [
+          "A4",
+          1,
+          0.94,
+          0.14
+        ],
+        [
+          "G4",
+          2,
+          0.94,
+          0.14
+        ],
+        [
+          "F4",
+          3,
+          0.47,
+          0.14
+        ],
+        [
+          "E4",
+          3.5,
+          0.47,
+          0.14
+        ],
+        [
+          "F4",
+          4,
+          0.47,
+          0.14
+        ],
+        [
+          "E4",
+          4.5,
+          0.235,
+          0.14
+        ],
+        [
+          "D4",
+          4.75,
+          0.235,
+          0.14
+        ],
+        [
+          "D4",
+          5,
+          0.47,
+          0.14
+        ],
+        [
+          "E4",
+          5.5,
+          0.47,
+          0.14
+        ],
+        [
+          "C4",
+          6,
+          1.88,
+          0.14
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/reading-expression/expression-3-7.svg": [
+      72,
+      4,
+      16,
+      [
+        [
+          "G4",
+          0,
+          1.0966666666666667,
+          0.14
+        ],
+        [
+          "A4",
+          1.1666666666666667,
+          1.0966666666666667,
+          0.14
+        ],
+        [
+          "B4",
+          2.3333333333333335,
+          0.5483333333333335,
+          0.14
+        ],
+        [
+          "C5",
+          2.916666666666667,
+          0.548333333333333,
+          0.14
+        ],
+        [
+          "B4",
+          3.5,
+          1.096666666666667,
+          0.14
+        ],
+        [
+          "A4",
+          4.666666666666667,
+          2.193333333333333,
+          0.14
+        ],
+        [
+          "G4",
+          7,
+          2.193333333333334,
+          0.14
+        ],
+        [
+          "F4",
+          9.333333333333334,
+          0.3916666666666661,
+          0.14
+        ],
+        [
+          "E4",
+          9.75,
+          0.3916666666666678,
+          0.14
+        ],
+        [
+          "D4",
+          10.166666666666668,
+          0.7833333333333322,
+          0.14
+        ],
+        [
+          "G4",
+          11,
+          0.7833333333333339,
+          0.14
+        ],
+        [
+          "A4",
+          11.833333333333334,
+          0.7833333333333339,
+          0.14
+        ],
+        [
+          "C4",
+          12.666666666666668,
+          3.133333333333332,
+          0.14
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/reading-expression/expression-4-1.svg": [
+      75,
+      4,
+      12.8,
+      [
+        [
+          "G4",
+          0,
+          0.808,
+          0.14
+        ],
+        [
+          "A4",
+          0.8,
+          0.808,
+          0.14
+        ],
+        [
+          "B4",
+          1.6,
+          0.8080000000000003,
+          0.14
+        ],
+        [
+          "A4",
+          2.4000000000000004,
+          0.7199999999999999,
+          0.14
+        ],
+        [
+          "G4",
+          3.2,
+          1.6080000000000005,
+          0.14
+        ],
+        [
+          "E4",
+          4.800000000000001,
+          1.4399999999999997,
+          0.14
+        ],
+        [
+          "F4",
+          6.4,
+          0.8079999999999998,
+          0.14
+        ],
+        [
+          "E4",
+          7.2,
+          0.8079999999999998,
+          0.14
+        ],
+        [
+          "D4",
+          8,
+          0.8080000000000007,
+          0.14
+        ],
+        [
+          "G4",
+          8.8,
+          0.7200000000000006,
+          0.14
+        ],
+        [
+          "C4",
+          9.600000000000001,
+          3.1999999999999993,
+          0.14
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/reading-expression/expression-4-4.svg": [
+      75,
+      4,
+      12.8,
+      [
+        [
+          "G4",
+          0,
+          0.6400000000000001,
+          0.14
+        ],
+        [
+          "A4",
+          0.8,
+          0.6400000000000001,
+          0.14
+        ],
+        [
+          "B4",
+          1.6,
+          0.6400000000000002,
+          0.14
+        ],
+        [
+          "A4",
+          2.4000000000000004,
+          0.6399999999999999,
+          0.14
+        ],
+        [
+          "G4",
+          3.2,
+          1.2800000000000005,
+          0.14
+        ],
+        [
+          "E4",
+          4.800000000000001,
+          1.2799999999999998,
+          0.14
+        ],
+        [
+          "F4",
+          6.4,
+          0.6399999999999999,
+          0.14
+        ],
+        [
+          "E4",
+          7.2,
+          0.6399999999999999,
+          0.14
+        ],
+        [
+          "D4",
+          8,
+          0.6400000000000006,
+          0.14
+        ],
+        [
+          "B3",
+          8.8,
+          0.6400000000000006,
+          0.14
+        ],
+        [
+          "C4",
+          9.600000000000001,
+          2.5599999999999996,
+          0.14
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/reading-expression/expression-4-7.svg": [
+      75,
+      4,
+      12.8,
+      [
+        [
+          "G4",
+          0,
+          0.36000000000000004,
+          0.14
+        ],
+        [
+          "A4",
+          0.8,
+          0.36000000000000004,
+          0.14
+        ],
+        [
+          "B4",
+          1.6,
+          0.36000000000000015,
+          0.14
+        ],
+        [
+          "A4",
+          2.4000000000000004,
+          0.35999999999999993,
+          0.14
+        ],
+        [
+          "B4",
+          3.2,
+          0.35999999999999993,
+          0.14
+        ],
+        [
+          "C5",
+          4,
+          0.3600000000000003,
+          0.14
+        ],
+        [
+          "D5",
+          4.800000000000001,
+          0.35999999999999993,
+          0.14
+        ],
+        [
+          "B4",
+          5.6000000000000005,
+          0.35999999999999993,
+          0.14
+        ],
+        [
+          "F4",
+          6.4,
+          0.35999999999999993,
+          0.14
+        ],
+        [
+          "E4",
+          7.2,
+          0.35999999999999993,
+          0.14
+        ],
+        [
+          "D4",
+          8,
+          0.3600000000000003,
+          0.14
+        ],
+        [
+          "E4",
+          8.8,
+          0.3600000000000003,
+          0.14
+        ],
+        [
+          "C4",
+          9.600000000000001,
+          1.4399999999999997,
+          0.14
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/reading-expression/expression-5-1.svg": [
+      60,
+      4,
+      12,
+      [
+        [
+          "C4",
+          0,
+          0.508,
+          0.14
+        ],
+        [
+          "D4",
+          0.5,
+          0.508,
+          0.14
+        ],
+        [
+          "E4",
+          1,
+          0.508,
+          0.14
+        ],
+        [
+          "F4",
+          1.5,
+          0.508,
+          0.14
+        ],
+        [
+          "G4",
+          2,
+          0.508,
+          0.14
+        ],
+        [
+          "F4",
+          2.5,
+          0.508,
+          0.14
+        ],
+        [
+          "E4",
+          3,
+          0.508,
+          0.14
+        ],
+        [
+          "D4",
+          3.5,
+          0.45,
+          0.14
+        ],
+        [
+          "E4",
+          4,
+          0.508,
+          0.14
+        ],
+        [
+          "F4",
+          4.5,
+          0.508,
+          0.14
+        ],
+        [
+          "G4",
+          5,
+          0.508,
+          0.14
+        ],
+        [
+          "A4",
+          5.5,
+          0.508,
+          0.14
+        ],
+        [
+          "G4",
+          6,
+          0.508,
+          0.14
+        ],
+        [
+          "F4",
+          6.5,
+          0.508,
+          0.14
+        ],
+        [
+          "E4",
+          7,
+          0.508,
+          0.14
+        ],
+        [
+          "D4",
+          7.5,
+          0.45,
+          0.14
+        ],
+        [
+          "F4",
+          8,
+          0.508,
+          0.14
+        ],
+        [
+          "E4",
+          8.5,
+          0.508,
+          0.14
+        ],
+        [
+          "D4",
+          9,
+          0.508,
+          0.14
+        ],
+        [
+          "E4",
+          9.5,
+          0.508,
+          0.14
+        ],
+        [
+          "D4",
+          10,
+          0.508,
+          0.14
+        ],
+        [
+          "B3",
+          10.5,
+          0.508,
+          0.14
+        ],
+        [
+          "C4",
+          11,
+          0.508,
+          0.14
+        ],
+        [
+          "C4",
+          11.5,
+          0.5,
+          0.14
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/reading-expression/expression-5-4.svg": [
+      75,
+      4,
+      13.600000000000001,
+      [
+        [
+          "G4",
+          0,
+          0.752,
+          0.14
+        ],
+        [
+          "A4",
+          0.8,
+          0.752,
+          0.14
+        ],
+        [
+          "B4",
+          1.6,
+          0.7520000000000002,
+          0.14
+        ],
+        [
+          "A4",
+          2.4000000000000004,
+          0.7519999999999998,
+          0.14
+        ],
+        [
+          "G4",
+          3.2,
+          1.5040000000000004,
+          0.14
+        ],
+        [
+          "E4",
+          4.800000000000001,
+          1.5039999999999996,
+          0.14
+        ],
+        [
+          "F4",
+          6.4,
+          0.7519999999999998,
+          0.14
+        ],
+        [
+          "E4",
+          7.2,
+          0.7519999999999998,
+          0.14
+        ],
+        [
+          "D4",
+          8,
+          0.7520000000000007,
+          0.14
+        ],
+        [
+          "B3",
+          8.8,
+          0.7520000000000007,
+          0.14
+        ],
+        [
+          "C4",
+          9.600000000000001,
+          3.76,
+          0.14
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/reading-expression/expression-5-7.svg": [
+      75,
+      4,
+      12.8,
+      [
+        [
+          "G4",
+          0,
+          0.752,
+          0.14
+        ],
+        [
+          "A4",
+          0.8,
+          0.752,
+          0.14
+        ],
+        [
+          "B4",
+          1.6,
+          0.7520000000000002,
+          0.14
+        ],
+        [
+          "A4",
+          2.4000000000000004,
+          0.7519999999999998,
+          0.14
+        ],
+        [
+          "G4",
+          3.2,
+          1.0400000000000005,
+          0.14
+        ],
+        [
+          "E4",
+          4.800000000000001,
+          1.5039999999999996,
+          0.14
+        ],
+        [
+          "F4",
+          6.4,
+          0.7519999999999998,
+          0.14
+        ],
+        [
+          "E4",
+          7.2,
+          0.7519999999999998,
+          0.14
+        ],
+        [
+          "D4",
+          8,
+          0.7520000000000007,
+          0.14
+        ],
+        [
+          "E4",
+          8.8,
+          0.7520000000000007,
+          0.14
+        ],
+        [
+          "C4",
+          9.600000000000001,
+          3.007999999999999,
+          0.14
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/reading-expression/expression-6-1.svg": [
+      75,
+      4,
+      12.8,
+      [
+        [
+          "A4",
+          0,
+          0.388,
+          0.14
+        ],
+        [
+          "G4",
+          0.4,
+          0.388,
+          0.14
+        ],
+        [
+          "A4",
+          0.8,
+          0.752,
+          0.14
+        ],
+        [
+          "B4",
+          1.6,
+          0.7520000000000002,
+          0.14
+        ],
+        [
+          "A4",
+          2.4000000000000004,
+          0.7519999999999998,
+          0.14
+        ],
+        [
+          "G4",
+          3.2,
+          1.5040000000000004,
+          0.14
+        ],
+        [
+          "E4",
+          4.800000000000001,
+          1.5039999999999996,
+          0.14
+        ],
+        [
+          "F4",
+          6.4,
+          0.7519999999999998,
+          0.14
+        ],
+        [
+          "E4",
+          7.2,
+          0.7519999999999998,
+          0.14
+        ],
+        [
+          "D4",
+          8,
+          0.7520000000000007,
+          0.14
+        ],
+        [
+          "G4",
+          8.8,
+          0.7520000000000007,
+          0.14
+        ],
+        [
+          "C4",
+          9.600000000000001,
+          3.007999999999999,
+          0.14
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/reading-expression/expression-6-4.svg": [
+      75,
+      4,
+      12.8,
+      [
+        [
+          "G4",
+          0,
+          0.194,
+          0.14
+        ],
+        [
+          "F4",
+          0.2,
+          0.194,
+          0.14
+        ],
+        [
+          "G4",
+          0.4,
+          0.388,
+          0.14
+        ],
+        [
+          "A4",
+          0.8,
+          0.752,
+          0.14
+        ],
+        [
+          "B4",
+          1.6,
+          0.7520000000000002,
+          0.14
+        ],
+        [
+          "A4",
+          2.4000000000000004,
+          0.7519999999999998,
+          0.14
+        ],
+        [
+          "G4",
+          3.2,
+          1.5040000000000004,
+          0.14
+        ],
+        [
+          "E4",
+          4.800000000000001,
+          1.5039999999999996,
+          0.14
+        ],
+        [
+          "F4",
+          6.4,
+          0.7519999999999998,
+          0.14
+        ],
+        [
+          "E4",
+          7.2,
+          0.7519999999999998,
+          0.14
+        ],
+        [
+          "D4",
+          8,
+          0.7520000000000007,
+          0.14
+        ],
+        [
+          "B3",
+          8.8,
+          0.7520000000000007,
+          0.14
+        ],
+        [
+          "C4",
+          9.600000000000001,
+          3.007999999999999,
+          0.14
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/reading-expression/expression-6-7.svg": [
+      75,
+      4,
+      12.8,
+      [
+        [
+          "A4",
+          0,
+          0.388,
+          0.14
+        ],
+        [
+          "G4",
+          0.4,
+          0.388,
+          0.14
+        ],
+        [
+          "A4",
+          0.8,
+          0.752,
+          0.14
+        ],
+        [
+          "B4",
+          1.6,
+          0.7520000000000002,
+          0.14
+        ],
+        [
+          "A4",
+          2.4000000000000004,
+          0.7519999999999998,
+          0.14
+        ],
+        [
+          "G4",
+          3.2,
+          1.5040000000000004,
+          0.14
+        ],
+        [
+          "E4",
+          4.800000000000001,
+          1.5039999999999996,
+          0.14
+        ],
+        [
+          "F4",
+          6.4,
+          0.7519999999999998,
+          0.14
+        ],
+        [
+          "E4",
+          7.2,
+          0.7519999999999998,
+          0.14
+        ],
+        [
+          "D4",
+          8,
+          0.7520000000000007,
+          0.14
+        ],
+        [
+          "G4",
+          8.8,
+          0.7520000000000007,
+          0.14
+        ],
+        [
+          "C4",
+          9.600000000000001,
+          3.007999999999999,
+          0.14
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/examen-modulo-8/casillas.svg": [
+      80,
+      2,
+      9,
+      [
+        [
+          "C4",
+          0,
+          1.5,
+          0.17
+        ],
+        [
+          "E4",
+          1.5,
+          1.5,
+          0.17
+        ],
+        [
+          "G4",
+          3,
+          1.5,
+          0.17
+        ],
+        [
+          "D4",
+          4.5,
+          1.5,
+          0.17
+        ],
+        [
+          "F4",
+          6,
+          1.5,
+          0.17
+        ],
+        [
+          "E4",
+          7.5,
+          1.5,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/examen-modulo-8/fine.svg": [
+      80,
+      2,
+      7.5,
+      [
+        [
+          "C4",
+          0,
+          1.5,
+          0.17
+        ],
+        [
+          "E4",
+          1.5,
+          1.5,
+          0.17
+        ],
+        [
+          "G4",
+          3,
+          1.5,
+          0.17
+        ],
+        [
+          "D4",
+          4.5,
+          1.5,
+          0.17
+        ],
+        [
+          "F4",
+          6,
+          1.5,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/examen-modulo-8/coda.svg": [
+      80,
+      2,
+      12,
+      [
+        [
+          "C4",
+          0,
+          1.5,
+          0.17
+        ],
+        [
+          "E4",
+          1.5,
+          1.5,
+          0.17
+        ],
+        [
+          "G4",
+          3,
+          1.5,
+          0.17
+        ],
+        [
+          "D4",
+          4.5,
+          1.5,
+          0.17
+        ],
+        [
+          "F4",
+          6,
+          1.5,
+          0.17
+        ],
+        [
+          "E4",
+          7.5,
+          1.5,
+          0.17
+        ],
+        [
+          "D4",
+          9,
+          1.5,
+          0.17
+        ],
+        [
+          "C4",
+          10.5,
+          1.5,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/applied-clefs/C3-E4.svg": [
+      80,
+      4,
+      3,
+      [
+        [
+          "E4",
+          0,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/applied-clefs/C4-C4.svg": [
+      80,
+      4,
+      3,
+      [
+        [
+          "C4",
+          0,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/applied-clefs/C1-D4.svg": [
+      80,
+      4,
+      3,
+      [
+        [
+          "D4",
+          0,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/applied-clefs/C2-B3.svg": [
+      80,
+      4,
+      3,
+      [
+        [
+          "B3",
+          0,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/applied-clefs/C5-A3.svg": [
+      80,
+      4,
+      3,
+      [
+        [
+          "A3",
+          0,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/applied-clefs/F4-F3.svg": [
+      80,
+      4,
+      3,
+      [
+        [
+          "F3",
+          0,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/applied-clefs/F4-C3.svg": [
+      80,
+      4,
+      3,
+      [
+        [
+          "C3",
+          0,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/applied-clefs/F3-C4.svg": [
+      80,
+      4,
+      3,
+      [
+        [
+          "C4",
+          0,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/applied-clefs/C4-A3.svg": [
+      80,
+      4,
+      3,
+      [
+        [
+          "A3",
+          0,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/applied-clefs/G2-C4.svg": [
+      80,
+      4,
+      3,
+      [
+        [
+          "C4",
+          0,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/applied-clefs/F4-C4.svg": [
+      80,
+      4,
+      3,
+      [
+        [
+          "C4",
+          0,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/applied-clefs/C3-C4.svg": [
+      80,
+      4,
+      3,
+      [
+        [
+          "C4",
+          0,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/applied-clefs/C1-C4.svg": [
+      80,
+      4,
+      3,
+      [
+        [
+          "C4",
+          0,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/applied-clefs/C2-D4.svg": [
+      80,
+      4,
+      3,
+      [
+        [
+          "D4",
+          0,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/applied-clefs/C3-F4.svg": [
+      80,
+      4,
+      3,
+      [
+        [
+          "F4",
+          0,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/applied-clefs/C4-B3.svg": [
+      80,
+      4,
+      3,
+      [
+        [
+          "B3",
+          0,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/applied-clefs/C5-G3.svg": [
+      80,
+      4,
+      3,
+      [
+        [
+          "G3",
+          0,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/applied-clefs/F3-F3.svg": [
+      80,
+      4,
+      3,
+      [
+        [
+          "F3",
+          0,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/applied-clefs/F4-G2.svg": [
+      80,
+      4,
+      3,
+      [
+        [
+          "G2",
+          0,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/applied-clefs/F4-A3.svg": [
+      80,
+      4,
+      3,
+      [
+        [
+          "A3",
+          0,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/applied-clefs/G2-E4.svg": [
+      80,
+      4,
+      3,
+      [
+        [
+          "E4",
+          0,
+          3,
+          0.17
+        ]
+      ]
+    ],
+    "/local-course-assets/solfeo/applied-clefs/C4-D4.svg": [
+      80,
+      4,
+      3,
+      [
+        [
+          "D4",
+          0,
+          3,
+          0.17
+        ]
+      ]
+    ]
+  }
 }

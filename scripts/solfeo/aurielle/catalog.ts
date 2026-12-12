@@ -138,12 +138,13 @@ for (const [mi,m] of outline.sections.entries()){
       }
     }
     if(mi===0){
+      if(li===0)tune({...base,page:7,title:'Cierre · escala de Do mayor'},['C4','D4','E4','F4','G4','A4','B4','C5'],1,100)
       if(li===1){
        tune({...base,page:3},['E4','G4','B4','D5','F5'],1,100)
-       tune({...base,page:4},['F4','A4','C5','E5'],1,100)
+       tune({...base,page:3},['F4','A4','C5','E5'],1,100)
       }
       if(li===2)for(const row of CLEF_NOTE_JOURNEYS)tune({...base,page:4,title:row.es},row.notes.map(n=>n[0]),1.5,100)
-      const loc={...base,page:2}
+      const loc={...base,page:li===4?4:2}
       if(li===3){
        const v=first.vectors['b66cddc8198c7b01']
        for(const section of bookAudioSections(withReadingTempo(v.audio,v.notes),'b66cddc8198c7b01'))add(loc,section)
