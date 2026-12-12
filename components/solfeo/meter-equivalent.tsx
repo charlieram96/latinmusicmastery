@@ -1,4 +1,5 @@
 'use client'
+import {staffSize} from '@/lib/solfeo/staff-display'
 import {lessonNote} from '@/lib/solfeo/notes'
 import {ListenExampleCard} from './listen-example-card'
 import {RhythmGlyph} from './rhythm-value-symbol'
@@ -23,7 +24,7 @@ export function MeterEquivalent({cut,settings}:{cut:boolean;settings:Demonstrati
  })))
  return <section className={`${surface.surface} space-y-3 rounded-xl border p-4`} aria-label={meter}>
   {[true,false].map(symbolic=><figure key={String(symbolic)}>
-   <div className="overflow-x-auto"><svg viewBox="0 -18 842 154" style={{display:'block',width:'100%',minWidth:842,maxWidth:1100,margin:'auto'}} role="img" aria-label={symbolic?(cut?'𝄵':'C'):meter}>
+   <div data-staff-viewport tabIndex={0}><svg data-standard-staff viewBox="0 -18 842 154" style={staffSize(842,1100)} role="img" aria-label={symbolic?(cut?'𝄵':'C'):meter}>
     <g className={surface.annotation}>
      <text x="91" y="9">{symbolic?(es?(cut?'Compás partido':'Compasillo'):(cut?'Cut time':'Common time')):(es?'Cifra equivalente':'Equivalent signature')+' · '+meter}</text>
      <path d="M88 13 L70 32 M71 24 L70 32 L78 29" fill="none" stroke="currentColor" style={{color:'var(--notation-annotation)'}} strokeWidth="1.5"/>

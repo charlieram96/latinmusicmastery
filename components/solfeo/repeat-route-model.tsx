@@ -1,4 +1,5 @@
 'use client'
+import {staffSize} from '@/lib/solfeo/staff-display'
 import {useState} from 'react'
 import {repeatRoutes,repeatRouteAudio,routeBars,routeNoteIndex,tacetBars,type RepeatRoute} from '@/lib/solfeo/repeat-routes'
 import {useBookAudio} from './use-book-audio'
@@ -16,8 +17,8 @@ export function RepeatRouteModel({kind='dcfine',onComplete}:{kind?:RepeatRoute;o
  return <section className="my-5 space-y-4 rounded-xl border border-orange-500/60 p-4" data-repeat-route={kind}>
  <h3 className="text-center text-lg font-semibold">{route.title[es?0:1]}</h3>{route.tip[es?0:1].split('\n\n').map(paragraph=><p key={paragraph}>{paragraph}</p>)}
  <style>{`@font-face{font-family:Bravura;src:url('/fonts/notation/bravura.woff2') format('woff2');font-display:swap}[data-repeat-route] svg{height:auto!important;max-height:none!important}`}</style>
- <div className={`overflow-x-auto ${surface.surface}`} role="region" tabIndex={0} aria-label={es?'Partitura del recorrido':'Route score'}>
- {(repeated?[0,4]:[0]).map(firstBar=><svg key={firstBar} viewBox="0 0 1000 250" style={{width:'100%',height:'auto',minWidth:1000,maxWidth:1100,display:'block',margin:'auto'}} role="img" aria-label={route.title[es?0:1]}>
+ <div data-staff-viewport className={surface.surface} role="region" tabIndex={0} aria-label={es?'Partitura del recorrido':'Route score'}>
+ {(repeated?[0,4]:[0]).map(firstBar=><svg key={firstBar} viewBox="0 0 1000 250" style={staffSize(1000,1100)} role="img" aria-label={route.title[es?0:1]}>
  {silentBars>0&&firstBar===0&&<g className={surface.annotation}>
    <text x="115" y="58" fontSize="18">{es?'Tacet la primera vez':'Tacet on the first pass'}</text>
    <path d={`M115 78v-8H${110+215*silentBars}v8`} fill="none" stroke="currentColor"/>

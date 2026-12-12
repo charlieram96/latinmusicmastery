@@ -1,4 +1,5 @@
 'use client'
+import {staffSize} from '@/lib/solfeo/staff-display'
 import {useState} from 'react'
 import {Button} from '@/components/ui/button'
 import {Dialog,DialogContent,DialogTitle,DialogDescription} from '@/components/ui/dialog'
@@ -36,7 +37,7 @@ function BuildRoutine({routine,onDone}:{routine:KeyRoutine;onDone:()=>void}){
  {(directions??[null]).map((direction,rowIndex)=><section key={rowIndex} className="space-y-2 rounded-xl border p-3" aria-label={direction?(rowIndex===0?(es?'Escala ascendente':'Ascending scale'):(es?'Escala descendente':'Descending scale')):(es?'Modelo de escritura':'Notation model')}>
  {direction&&<h4 className="text-lg font-semibold">{rowIndex===0?(es?'Escala ascendente':'Ascending scale'):(es?'Escala descendente':'Descending scale')}</h4>}
  {controls(rowIndex)}
- <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={es?'Pentagrama de práctica':'Practice staff'}><svg viewBox={`0 100 1000 ${scale?280:190}`} style={{width:'100%',minWidth:800,maxWidth:1200,margin:'auto'}}>
+ <div data-staff-viewport tabIndex={0} role="region" aria-label={es?'Pentagrama de práctica':'Practice staff'}><svg data-standard-staff viewBox={`0 100 1000 ${scale?280:190}`} style={staffSize(800,1200)}>
  {[148,160,172,184,196].map(v=><line key={v} x1="20" x2="980" y1={v} y2={v} stroke="currentColor" opacity=".7"/>)}
  <text x="25" y="184" fontFamily="Bravura" fontSize="48" fill="currentColor">{'\uE050'}</text>
  {signs.map((p,i)=><text key={p} x={prefix.keyX+i*prefix.keyStep} y={y(p)} fontFamily="Bravura" fontSize="48" fill="currentColor">{routine.signature>0?'\uE262':'\uE260'}</text>)}

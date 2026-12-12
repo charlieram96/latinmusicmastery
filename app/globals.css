@@ -2030,6 +2030,25 @@ video::cue {
   filter: grayscale(1) invert(1) brightness(1.25);
 }
 
+/* Size each score against its own column, including editor previews and quizzes. */
+[data-staff-viewport] {
+  container: staff / inline-size;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+[data-staff-viewport] > :is(svg, img) {
+  display: block;
+  height: auto;
+  margin-inline: auto;
+}
+@media (width < 768px) {
+  @container staff (width < 640px) {
+    [data-staff-viewport] > * { min-width: var(--staff-reading-width, 0px); }
+  }
+}
+
 /* Shared notation ink: authored SVGs must never retain black ink at night. */
 :root { --notation-ink: #252723; --notation-staff: #686d67; }
 .dark { --notation-ink: #fff; --notation-staff: #fff; }

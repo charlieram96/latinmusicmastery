@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import { centerWholeNoteLedgers } from '@/lib/solfeo/ledger-alignment'
 import { withFinalBarlines } from '@/lib/solfeo/final-barline'
-import { staffDisplayWidth } from '@/lib/solfeo/staff-display'
+import { engravedStaves, staffDisplayWidth, staffSize } from '@/lib/solfeo/staff-display'
 import { useCourseVoice } from '@/components/solfeo/aurielle-provider'
 import { assessmentScore } from '@/lib/solfeo/assessment-score'
 import { AudioPrompt } from './audio-prompt'
@@ -35,30 +35,16 @@ function notationWidth(src: string) {
       const svg = doc.documentElement
       const viewBox = svg.getAttribute('viewBox')?.trim().split(/[\s,]+/).map(Number)
       if (svg.localName !== 'svg' || !viewBox || !(viewBox[2] > 0)) return null
-      const groups = new Map<string, number[]>()
-      for (const line of doc.querySelectorAll('line')) {
-        const x1 = Number(line.getAttribute('x1')), x2 = Number(line.getAttribute('x2'))
-        const y1 = Number(line.getAttribute('y1')), y2 = Number(line.getAttribute('y2'))
-        if (y1 !== y2 || Math.abs(x2 - x1) < viewBox[2] / 4) continue
-        const transform = line.getAttribute('transform') || ''
-        const matrix = transform.match(/matrix\(([^)]+)\)/)?.[1].trim().split(/[\s,]+/).map(Number)
-        const scale = matrix ? Math.hypot(matrix[2], matrix[3]) : 1
-        const key = `${x1}:${x2}:${transform}`
-        const ys = groups.get(key) || []
-        ys.push(y1 * scale)
-        groups.set(key, ys)
+      clearNotationPaper(svg, viewBox)
+      const serialized = new XMLSerializer().serializeToString(svg)
+      const { staves } = engravedStaves(serialized, viewBox[2] / 4)
+      if (!staves.length) return null
+      const gap = Math.min(...staves.map(staff => staff.spacing))
+      if (!(gap > 0) || !Number.isFinite(gap)) return null
+      return {
+        width: staffDisplayWidth(viewBox[2], gap),
+        image: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(centerWholeNoteLedgers(withFinalBarlines(serialized))),
       }
-      for (const ys of groups.values()) {
-        ys.sort((a, b) => a - b)
-        for (let i = 0; i + 4 < ys.length; i++) {
-          const gap = ys[i + 1] - ys[i]
-          if (gap > 0 && [2, 3, 4].every(n => Math.abs(ys[i + n] - ys[i] - gap * n) < .1)) {
-            clearNotationPaper(svg,viewBox)
-            return {width:staffDisplayWidth(viewBox[2], gap),image:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(centerWholeNoteLedgers(withFinalBarlines(new XMLSerializer().serializeToString(svg))))}
-          }
-        }
-      }
-      return null
     }).catch(() => null)
     widths.set(src, pending)
   }
@@ -77,8 +63,8 @@ export function QuestionImage({ src, alt, className }: { src: string; alt: strin
   const width = size?.src === src ? size.width : undefined
   const course=useCourseVoice()
   const score=course.choose && assessmentScore(src)
-  return <><div className={styles.frame} data-standard-staff-image={width ? '' : undefined}>
-    <img src={size?.src === src ? size.image : src} alt={alt} className={className} style={width ? { width, minWidth: 0, maxWidth: '100%', height: 'auto', maxHeight: 'none' } : undefined} />
+  return <><div className={styles.frame} data-staff-viewport={width ? true : undefined} tabIndex={width ? 0 : undefined} data-standard-staff-image={width ? '' : undefined}>
+    <img src={size?.src === src ? size.image : src} alt={alt} className={className} style={width ? staffSize(width) : undefined} />
   </div>
   {score && <AudioPrompt key={src} src={src} metronome={{bpm:score[0],beatsPerBar:score[1]}}/>}
   </>

@@ -2,7 +2,7 @@
 import {useRef,useState} from 'react'
 import {clefPerformance} from '@/lib/solfeo/clef-performance'
 import {lessonNote} from '@/lib/solfeo/notes'
-import {staffDisplayWidth} from '@/lib/solfeo/staff-display'
+import {staffDisplayWidth,staffSize} from '@/lib/solfeo/staff-display'
 import {RhythmGlyph} from './rhythm-value-symbol'
 import {ListenExampleCard} from './listen-example-card'
 import {useBookTranslation} from './use-book-translation'
@@ -55,8 +55,8 @@ export function MiddleCPositions({settings}:{settings:DemonstrationSettings}){
  const title=es?'El mismo do4 en las cinco líneas':'The same middle C on all five lines'
  return <figure className={`${paper.surface} rounded-xl border p-3`}>
   <figcaption className="font-semibold">{title}</figcaption>
-  <div className="overflow-x-auto" tabIndex={0}>
-   <svg role="group" aria-label={title} viewBox="0 0 820 155" style={{width:'100%',minWidth:staffDisplayWidth(820,12),maxWidth:900,margin:'auto'}}>
+  <div data-staff-viewport tabIndex={0}>
+   <svg data-standard-staff role="group" aria-label={title} viewBox="0 0 820 155" style={staffSize(staffDisplayWidth(820,12),900)}>
     <style>{"svg{--clef-reference:#268162}.dark svg{--clef-reference:#89d4b6}@font-face{font-family:AppliedBravura;src:url('/fonts/notation/bravura.woff2')}"}</style>
     {lines.map(line=><path key={line} d={`M8 ${110-(line-1)*12}H810`} stroke="currentColor" opacity=".65"/>)}
     {lines.map((line,i)=>{
@@ -119,7 +119,7 @@ export function AppliedClefs({kind,settings}:{kind:string;settings:Demonstration
  {referenceClefs.map(c=>{const n=c[1],label=c[0]==='C'?(es?'Do':'C'):c[0]==='F'?(es?'Fa':'F'):(es?'Sol':'G')
  const position=c==='F4'?(es?'Primera línea adicional superior':'First ledger line above'):c==='G2'?(es?'Primera línea adicional inferior':'First ledger line below'):(es?'Línea ':'Line ')+(c==='F3'?'5':n)
  return <tr key={c} className="odd:bg-teal-600/10"><td className="p-2"><button className="rounded border border-orange-500 px-3 py-1" aria-pressed={c===selected} onClick={()=>{player.stop();setSelected(c)}}>{c===selected?'✓ ':''}{label} · {n}</button></td><td>{position}</td></tr>})}</tbody></table>}
- {[0,4].map(start=><div key={start} className="overflow-x-auto" tabIndex={0}><svg role="group" aria-label={(es?'Compases ':'Measures ')+(start+1)+'–'+(start+4)} viewBox={`0 0 830 ${height}`} style={{minWidth:staffDisplayWidth(830,12),width:'100%',maxWidth:900,height:'auto',maxHeight:'none',margin:'auto'}}>
+ {[0,4].map(start=><div key={start} data-staff-viewport tabIndex={0}><svg data-standard-staff role="group" aria-label={(es?'Compases ':'Measures ')+(start+1)+'–'+(start+4)} viewBox={`0 0 830 ${height}`} style={staffSize(staffDisplayWidth(830,12),900)}>
  <style>{"svg{--clef-reference:#268162}.dark svg{--clef-reference:#89d4b6}@font-face{font-family:AppliedBravura;src:url('/fonts/notation/bravura.woff2')}"}</style>
  {clefs.map((initial,v)=>{
  const bottom=105+v*staffGap,clef=midBar?midBarClef(start*2):change&&start===4?'G2':initial,cy=(c:string)=>bottom-(Number(c[1])-1)*12

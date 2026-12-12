@@ -1,4 +1,5 @@
 'use client'
+import {staffSize} from '@/lib/solfeo/staff-display'
 import {useMemo} from 'react'
 import {jumpScore, type JumpMark} from '@/lib/solfeo/jump-score'
 import {useExampleClick} from '@/lib/solfeo/example-click'
@@ -48,7 +49,7 @@ export function JumpExample({kind}:{kind:string}){
  const destination=(m:JumpMark)=>m.startsWith('D.C.')?0:m.startsWith('D.S.')?score.marks.findIndex(b=>b.includes('Segno')):score.marks.findIndex(b=>b.includes('Coda'))
  const caption=(m:JumpMark)=>m==='Fine'?(es?'Termina aquí al volver':'Stop here on return'):m==='Segno'?(es?'Retoma aquí':'Resume here'):m==='Coda'?(es?'Entra aquí':'Enter here'):(es?'Salta al compás ':'Jump to bar ')+(destination(m)+1)
 
- return <section data-jump-staff>{font}<div className={'overflow-x-auto '+surface.surface} tabIndex={0} role="region" aria-label={es?'Partitura del recorrido':'Jump score'}>{Array.from({length:Math.ceil(score.bars.length/2)},(_,row)=><svg key={row} viewBox="0 -9 760 197" style={{width:'100%',minWidth:760}} role="img" aria-label={es?`Compases ${row*2+1} y ${row*2+2}`:`Bars ${row*2+1} and ${row*2+2}`}>
+ return <section data-jump-staff>{font}<div data-staff-viewport className={surface.surface} tabIndex={0} role="region" aria-label={es?'Partitura del recorrido':'Jump score'}>{Array.from({length:Math.ceil(score.bars.length/2)},(_,row)=><svg key={row} viewBox="0 -9 760 197" style={staffSize(760,'none')} role="img" aria-label={es?`Compases ${row*2+1} y ${row*2+2}`:`Bars ${row*2+1} and ${row*2+2}`}>
  {[102,114,126,138,150].map(y=><path key={y} d={`M12 ${y}H746`} stroke="currentColor"/>)}<text x="18" y="138" fontFamily="Bravura" fontSize="48">{'\uE050'}</text>{row===0&&<text x="54" y="125" fontSize="26">4<tspan x="54" dy="24">4</tspan></text>}
  {score.bars.slice(row*2,row*2+2).map((notes,c)=>{const bar=row*2+c,x=86+c*330,marks=score.marks[bar]
  const nx=(onset:number)=>x+25+onset*74

@@ -10,5 +10,4 @@
 .example svg { display:block; width:min(100%,430px); height:auto; margin:14px auto; }
 
 @font-face { font-family:Bravura; src:url('/fonts/notation/bravura.woff2') format('woff2'); font-display:swap; }
-.staffScroll { overflow-x:auto; margin:12px 0; }
-.staffScroll svg { width:100%; min-width:920px; }
+.staffScroll { margin:12px 0; }

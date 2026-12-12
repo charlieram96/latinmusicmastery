@@ -1,4 +1,5 @@
 'use client'
+import {staffSize} from '@/lib/solfeo/staff-display'
 import {RhythmGlyph} from './rhythm-value-symbol'
 import {useBookTranslation} from './use-book-translation'
 import bookStyles from './manual-book-page.module.css'
@@ -14,8 +15,8 @@ export function MetricUnitsChart({meter}:{meter?:string}){
  <p>{es?'Lee de arriba hacia abajo: una figura abarca todo el compás; debajo aparecen sus tiempos y, finalmente, sus subdivisiones. Cada fila representa la misma duración total.':'Read from top to bottom: one note fills the measure; below it are its beats, then their subdivisions. Each row represents the same total duration.'}</p>
  {meters.filter(m=>!meter||m.meter===meter).map(m=>{const start=205,end=725,span=end-start,center=(start+end)/2;return <figure key={m.meter} className={`${surface.surface} rounded-xl border border-orange-500 p-4`}>
  <figcaption className="mb-3 font-semibold text-orange-500">{m.meter} · {m.meter==='2/2'?<>{es?'Compás partido':'Cut time'} (<span className={bookStyles.cutTimeSign}>𝄵</span>)</>:es?(m.parts===3?'Dos tiempos de negra con puntillo':'Tiempos de negra'):(m.parts===3?'Two dotted-quarter beats':'Quarter-note beats')}</figcaption>
- <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={`${m.meter} · ${es?'Compás, tiempos y subdivisiones':'Measure, beats and subdivisions'}`}>
- <svg viewBox="0 0 760 315" role="img" aria-label={`${m.meter}: ${labels.join(', ')}`} style={{width:'100%',minWidth:720,maxWidth:'none',height:'auto',maxHeight:'none'}}>
+ <div data-staff-viewport tabIndex={0} role="region" aria-label={`${m.meter} · ${es?'Compás, tiempos y subdivisiones':'Measure, beats and subdivisions'}`}>
+ <svg data-standard-staff viewBox="0 0 760 315" role="img" aria-label={`${m.meter}: ${labels.join(', ')}`} style={staffSize(720,'none')}>
  {labels.map((label,i)=><text key={label} x="8" y={66+i*100} fill="currentColor" fontSize="14">{label}</text>)}
  <g stroke="var(--notation-guide)" strokeWidth="1" fill="none">
  <path d={`M${center} 78 V94 M${start+span/(2*m.beats)} 94 H${end-span/(2*m.beats)}`}/>

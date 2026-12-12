@@ -11,7 +11,7 @@ import {ScalePianoReference} from './scale-piano-reference'
 import {IntervalFamily} from './interval-family'
 import {EnharmonicKeyboardMap} from './enharmonic-keyboard-map'
 import {AccidentalPianoReference,type AccidentalPianoKind} from './accidental-piano-reference'
-import {staffDisplayWidth} from '@/lib/solfeo/staff-display'
+import {manualStaffLayout,staffSize} from '@/lib/solfeo/staff-display'
 import {withFinalBarlines} from '@/lib/solfeo/final-barline'
 import {notationInk} from '@/lib/solfeo/notation-ink'
 import {TupletEquivalence} from './tuplet-equivalence'
@@ -123,6 +123,7 @@ function Diagram({id,settings,prose,conductingSource,controlsAside,compactCompar
  const showNames=sharedNames?.showNames??localShowNames,setShowNames=sharedNames?.setShowNames??setLocalShowNames
  const raw:Vector=ledgerMap?{...vectors[id],noteNameRows:[{first:0,last:4,x:300,y:96,top:10,bottom:90},{first:5,last:9,x:300,y:190,top:100,bottom:176}]}:vectors[id]
  const v=useMemo(()=>raw.audio?{...raw,audio:withReadingTempo(raw.audio,raw.notes)}:raw,[raw])
+ const staff=useMemo(()=>v.kind==='score'?manualStaffLayout(v):null,[v])
  const demo=useNoteDemonstration({...settings,bpm:v.audio?.bpm??readingTempo(v.notes)}),performance=useBookAudio(settings.volume,()=>{demo.stop();settings.onDemoStart?.()},settings.bpm,false,!!v.staffAudioControls)
  const play=(i:number)=>{
   const note=v.notes[i]
@@ -148,7 +149,15 @@ function Diagram({id,settings,prose,conductingSource,controlsAside,compactCompar
  const engravingBottom=row?.bottom??(row?row.y-(rowIndex===0||rowIndex===1?5:18):0)
  const guides=(v.conductingGuides??[]).filter(g=>!clip||(g.top>=clip.top-35&&g.top<clip.top+40))
  const guideBottom=Math.max(0,...guides.map(g=>g.y+18))
- return <svg data-compact-reading={v.compactReading||undefined} data-standard-staff={v.kind==='score'||undefined} data-staff-map={v.kind==='staffmap'||undefined} viewBox={clip?`25 ${clip.top} ${v.width-50} ${Math.max(clip.bottom,guideBottom)-clip.top}`:row?`25 ${top} ${v.width-50} ${row.y+10-top}`:v.kind==='staffmap'?'25 8 475 220':`${v.minDisplayWidth?0:v.kind.startsWith('grand')?10:25} ${(v.viewY??0)-(vectors!==defaultVectors?10:0)} ${v.width-(v.minDisplayWidth?0:v.kind.startsWith('grand')?20:50)} ${Math.max(v.height+(vectors!==defaultVectors?20:0),guideBottom)}`} aria-label={`${es?"Diagrama del manual":"Manual diagram"}: ${v.kind}`} role="group" style={{width:v.kind==='score'?Math.max(v.minDisplayWidth??0,staffDisplayWidth(v.width-(v.minDisplayWidth?0:50),6.8)):'100%',marginInline:v.kind==='score'?'auto':undefined,display:v.kind==='score'?'block':undefined,minWidth:v.kind==='score'?Math.max(v.minDisplayWidth??0,staffDisplayWidth(v.width-(v.minDisplayWidth?0:50),6.8)):v.minDisplayWidth,maxHeight:v.kind==='score'?undefined:v.kind==='values'?290:v.kind==='pyramid'?420:vectors!==defaultVectors?520:380}}>
+ const margin=staff?.margin??(v.minDisplayWidth?0:v.kind.startsWith('grand')?10:25)
+ const width=staff?.width??v.width-2*margin
+ const viewBox=clip?`${margin} ${clip.top} ${width} ${Math.max(clip.bottom,guideBottom)-clip.top}`
+  :row?`${margin} ${top} ${width} ${row.y+10-top}`
+  :v.kind==='staffmap'?'25 8 475 220'
+  :`${margin} ${(v.viewY??0)-(vectors!==defaultVectors?10:0)} ${width} ${Math.max(v.height+(vectors!==defaultVectors?20:0),guideBottom)}`
+ const graphic=<svg data-compact-reading={v.compactReading||undefined} data-standard-staff={staff?true:undefined} data-staff-map={v.kind==='staffmap'||undefined}
+  viewBox={viewBox} aria-label={`${es?"Diagrama del manual":"Manual diagram"}: ${v.kind}`} role="group"
+  style={staff?staffSize(staff.preferred):{width:'100%',minWidth:v.minDisplayWidth,maxHeight:v.kind==='values'?290:v.kind==='pyramid'?420:vectors!==defaultVectors?520:380}}>
    {v.kind==='staffmap'?<StaffMapLabels/>:row?<svg x={0} y={top} width={v.width} height={engravingBottom-top} viewBox={`0 ${top} ${v.width} ${engravingBottom-top}`} overflow="hidden"><EngravedScore finalBars={v.kind==='score'&&!v.continuousScale&&!v.authoredBarlines} svg={translateSvg(clip?.svg??v.svg)}/></svg>:clip?.engravingBottom?<svg x={0} y={clip.top} width={v.width} height={clip.engravingBottom-clip.top} viewBox={`0 ${clip.top} ${v.width} ${clip.engravingBottom-clip.top}`} overflow="hidden"><EngravedScore finalBars={v.kind==='score'&&!v.continuousScale&&!v.authoredBarlines} svg={translateSvg(clip?.svg??v.svg)}/></svg>:<EngravedScore finalBars={v.kind==='score'&&!v.continuousScale&&!v.authoredBarlines} svg={translateSvg(clip?.svg??v.svg)}/>}
    {v.staffAudioControls?.map((staff,index)=><foreignObject key={staff.kind} x={v.width-180} y={staff.y} width={145} height={28}><button type="button" aria-pressed={!mutedStaves.includes(index)} aria-label={`${es?'Sonido del valor':'Sound for'} ${staff.kind==='regular'?(es?'regular':'regular'):(es?'irregular':'tuplet')}`} style={{fontSize:8,padding:'4px 7px',border:mutedStaves.includes(index)?'1px solid var(--notation-border)':'1px solid #f58215',borderRadius:4,color:mutedStaves.includes(index)?'var(--manual-muted)':'#ff9500',background:mutedStaves.includes(index)?'var(--notation-paper)':'#f5821526',fontWeight:mutedStaves.includes(index)?400:700,cursor:'pointer'}} onClick={()=>{const next=mutedStaves.includes(index)?mutedStaves.filter(i=>i!==index):[...mutedStaves,index];setMutedStaves(next);performance.setMutedIndices(next.flatMap(i=>{const row=v.staffAudioControls![i];return Array.from({length:row.last-row.first+1},(_,j)=>row.first+j)}))}}>{mutedStaves.includes(index)?(es?'Sonido desactivado · Activar':'Sound off · Unmute'):(es?'Sonido activado · Silenciar':'Sound on · Mute')}</button></foreignObject>)}
    {guides.map((g,i)=><ConductingBeatGuide key={i} {...g} active={conductingBeat!==null?i===conductingBeat-1:performance.playing&&(exampleIndex===undefined||selectedExample===exampleIndex)&&performance.pulseIndex===i}/>)}
@@ -168,20 +177,21 @@ function Diagram({id,settings,prose,conductingSource,controlsAside,compactCompar
     </g>
    })}
   </svg>
+ return staff?<div data-staff-viewport data-expanded-score={v.minDisplayWidth?true:undefined} tabIndex={0} role="region" aria-label={es?'Pentagrama':'Staff'}>{graphic}</div>:graphic
  }
  const graphic=v.noteNameRows?<div className={`${styles.noteMaps} ${ledgerMap?styles.ledgerMaps:''}`} data-kids-ledgers={ledgerMap&&kids||undefined}>{v.noteNameRows.map((row,i)=>{
  const index=inspected!==null&&inspected>=row.first&&inspected<=row.last?inspected:sounding.find(n=>n>=row.first&&n<=row.last)
  const note=index===undefined?undefined:v.notes[index]
  return <div key={i}>{drawGraphic(i)}{ledgerMap&&<div className={styles.ledgerCaption} role="status" aria-live="polite" aria-atomic="true">{note?<><strong>{es?names[note.pitch[0]]+note.pitch.slice(1):note.pitch}</strong><span>{ledgerPositions[note.pitch]?.[es?0:1]}</span></>:<span className={styles.ledgerHint}>{es?'Pasa el mouse o toca una nota para ver su posición.':'Hover over or tap a note to see its position.'}</span>}</div>}</div>
  })}</div>:drawGraphic()
- const scoreGraphic=v.minDisplayWidth?<div data-expanded-score tabIndex={0} role="region" aria-label={es?'Cuadro musical; desplázate horizontalmente para ver todas las columnas':'Music chart; scroll horizontally to see all columns'} style={{overflowX:'auto',maxWidth:'100%'}}>{graphic}</div>:graphic
+ const scoreGraphic=!staff&&v.minDisplayWidth?<div data-expanded-score tabIndex={0} role="region" aria-label={es?'Cuadro musical; desplázate horizontalmente para ver todas las columnas':'Music chart; scroll horizontally to see all columns'} style={{overflowX:'auto',maxWidth:'100%'}}>{graphic}</div>:graphic
  const readableGraphic=<>{v.captionTitle&&<div className={styles.diagramCaption}><h3>{t(v.captionTitle)}</h3>{v.captionHtml&&<div className={styles.bookProse} dangerouslySetInnerHTML={{__html:t(v.captionHtml)}}/>}</div>}{scoreGraphic}{v.conductingGroups&&<GroupedConductingGuide groups={v.conductingGroups} seconds={60/(settings.bpm??v.audio?.bpm??80)} getElapsed={performance.getElapsed} playing={performance.playing} pulseIndex={performance.pulseIndex}/ >}{v.scalePiano&&<ScalePianoReference directionLength={v.scaleDirectionLength} notes={v.notes} active={sounding} onNote={play} onListen={direction=>{if(!v.audio)return;const split=v.audio.events.find(e=>e.visualIndex===(v.scaleDirectionLength??8))?.start;if(split===undefined)return;const section=bookAudioSections({...v.audio,stops:[split,v.audio.duration]},id)[direction];if(section)void performance.play(section,id)}} onStop={()=>{demo.stop();performance.stop()}}/>}{v.pianoReference&&<AccidentalPianoReference kind={v.pianoReference} settings={settings}/>}</>
  if(compactComparison){
   const clean=v.svg.replace(/<g data-slur-guide="true">[\s\S]*?<\/g>/g,'').replace(/(<g data-phrase-guide="true">[\s\S]*?)<text[\s\S]*?<\/text>/g,'$1')
   const top=v.svg.includes('data-phrase-guide')?Math.min(...v.notes.map(n=>n.y))-85:Math.min(...v.notes.map(n=>n.y))-44
   const bottom=Math.max(...v.notes.map(n=>n.y))+24
   const active=performance.playing
-  return <div className={styles.ligatureCompactScore}><div className={styles.ligatureCompactControls}><button type="button" aria-label={es?(active?'Detener ejemplo':'Escuchar ejemplo'):(active?'Stop example':'Play example')} aria-pressed={active} onClick={()=>{if(active)performance.stop();else if(v.audio)void performance.play(v.audio,id)}}>{active?'■':'▶'}</button><label><input type="checkbox" checked={click} onChange={e=>setClick(e.target.checked)}/>{es?'Clic':'Click'}</label><span role="status">{performance.count?`${es?'Preparación':'Count-in'}: ${performance.count}`:`${v.audio?.bpm??60} BPM`}</span></div><div className={styles.ligatureCompactGraphic} tabIndex={0} role="region" aria-label={es?'Pentagrama comparativo':'Comparison staff'}>{drawGraphic(undefined,{top,bottom,svg:clean})}</div>{performance.error&&<p role="alert">{t('No se pudo iniciar el sonido. Inténtalo de nuevo.')}</p>}</div>
+  return <div className={styles.ligatureCompactScore}><div className={styles.ligatureCompactControls}><button type="button" aria-label={es?(active?'Detener ejemplo':'Escuchar ejemplo'):(active?'Stop example':'Play example')} aria-pressed={active} onClick={()=>{if(active)performance.stop();else if(v.audio)void performance.play(v.audio,id)}}>{active?'■':'▶'}</button><label><input type="checkbox" checked={click} onChange={e=>setClick(e.target.checked)}/>{es?'Clic':'Click'}</label><span role="status">{performance.count?`${es?'Preparación':'Count-in'}: ${performance.count}`:`${v.audio?.bpm??60} BPM`}</span></div><div className={styles.ligatureCompactGraphic}>{drawGraphic(undefined,{top,bottom,svg:clean})}</div>{performance.error&&<p role="alert">{t('No se pudo iniciar el sonido. Inténtalo de nuevo.')}</p>}</div>
  }
  const examples=v.continuousScale||v.repertoire?[]:listeningExamples({...v,showPlaybackNames:playbackNames},id)
  const cropExamples=!v.noteNameRows&&examples.every(e=>e.crop)

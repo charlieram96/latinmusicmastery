@@ -1,5 +1,5 @@
 'use client'
-import {staffDisplayWidth} from '@/lib/solfeo/staff-display'
+import {staffDisplayWidth,staffSize} from '@/lib/solfeo/staff-display'
 import {ConductingBeatGuide} from './conducting-beat-guide'
 import {RhythmGlyph} from './rhythm-value-symbol'
 import {TREBLE_CLEF_PATH} from './treble-clef-path'
@@ -7,7 +7,7 @@ import {useBookTranslation} from './use-book-translation'
 export type MeterNote={denominator:number;rest?:boolean;dot?:boolean}
 export function MeterStaff({meter,bars,activeBar,onBar,activeNote,onNote,final=true,conducting=false,activeBeat}:{activeBeat?:number;conducting?:boolean;meter:number[];bars:MeterNote[][];activeBar?:number;onBar?:(i:number)=>void;final?:boolean;activeNote?:number;onNote?:(i:number)=>void}){
  const {es}=useBookTranslation()
- return <div className="grid grid-cols-1 gap-4">{Array.from({length:Math.ceil(bars.length/4)},(_,row)=>{const barWidth=728/Math.min(4,bars.length-row*4);return <div key={row} className="min-w-0 overflow-x-auto"><svg viewBox={`0 14 818 ${conducting?140:110}`} className="meter-staff" style={{width:'100%',height:'auto',maxHeight:'none',minWidth:staffDisplayWidth(818,10),maxWidth:1100,display:'block',margin:'0 auto'}} role="group" aria-label={es?`Pentagrama ${row+1}`:`Staff ${row+1}`}>
+ return <div className="grid grid-cols-1 gap-4">{Array.from({length:Math.ceil(bars.length/4)},(_,row)=>{const barWidth=728/Math.min(4,bars.length-row*4);return <div key={row} data-staff-viewport tabIndex={0}><svg data-standard-staff viewBox={`0 14 818 ${conducting?140:110}`} className="meter-staff" style={staffSize(staffDisplayWidth(818,10),1100)} role="group" aria-label={es?`Pentagrama ${row+1}`:`Staff ${row+1}`}>
  <g stroke="currentColor" opacity=".4">{[55,65,75,85,95].map(y=><line key={y} x1="10" x2={805} y1={y} y2={y}/>)}</g>
  <path d={TREBLE_CLEF_PATH} transform="translate(-61 8.2) scale(.32)" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round"/>
  {row===0&&<g fill="currentColor" fontFamily="serif" fontSize="26" fontWeight="bold" textAnchor="middle"><text x="52" y="75">{meter[0]}</text><text x="52" y="95">{meter[1]}</text></g>}

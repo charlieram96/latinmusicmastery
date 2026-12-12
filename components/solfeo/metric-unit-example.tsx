@@ -1,5 +1,5 @@
 'use client'
-import {staffDisplayWidth} from '@/lib/solfeo/staff-display'
+import {staffDisplayWidth,staffSize} from '@/lib/solfeo/staff-display'
 import {useId} from 'react'
 import surface from './notation-surface.module.css'
 import {RhythmGlyph} from './rhythm-value-symbol'
@@ -19,7 +19,7 @@ function MetricUnitFigure({kind,settings,notes,row}:{kind:string;settings:Demons
  const dotted=kind==='dots',unit=kind==='measure'?0:kind==='beat'?1:2
  const caption=dotted?'':es?['Unidad de compás','Unidad de tiempo','Unidad de subdivisión'][unit]:['Measure unit','Beat unit','Beat-division unit'][unit]
  return <figure className="mx-auto w-full max-w-3xl rounded-xl border bg-background/50 p-3">
- <div className="overflow-x-auto"><svg viewBox={`0 0 540 ${dotted?205:140}`} style={{width:'100%',height:'auto',minWidth:staffDisplayWidth(540,10),maxHeight:'none'}} role="group" aria-label={dotted?(es?`Puntillo: ejemplo ${row+1}`:`Dot: example ${row+1}`):caption}>
+ <div data-staff-viewport tabIndex={0}><svg data-standard-staff viewBox={`0 0 540 ${dotted?205:140}`} style={staffSize(staffDisplayWidth(540,10),'none')} role="group" aria-label={dotted?(es?`Puntillo: ejemplo ${row+1}`:`Dot: example ${row+1}`):caption}>
  <defs><marker id={`${id}-${row}`} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8" fill="var(--notation-accent)"/></marker></defs>
  <g stroke="currentColor" opacity=".45">{[55,65,75,85,95].map(y=><line key={y} x1="10" x2="515" y1={y} y2={y}/>)}</g>
  <path d={TREBLE_CLEF_PATH} transform="translate(-61 8.2) scale(.32)" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round"/>
