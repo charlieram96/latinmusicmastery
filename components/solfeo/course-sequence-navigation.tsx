@@ -11,7 +11,7 @@ export function CourseSequenceHeaderProvider({children}:{children:ReactNode}){
  const [dock,setDock]=useState<HTMLDivElement|null>(null)
  return <RegisterCourseHeaderDock.Provider value={setDock}><CourseHeaderDock.Provider value={dock}>{children}</CourseHeaderDock.Provider></RegisterCourseHeaderDock.Provider>
 }
-/** The footer owns destinations and actions; this is only its second rendering target. */
+/** Fallback for headers without activity tabs. The footer owns destinations and actions. */
 export function CourseSequenceHeader(){
  const register=useContext(RegisterCourseHeaderDock)
  return register?<div ref={register} data-course-header-sequence className="w-full min-w-0 shrink-0 border-t border-primary/25"/>:null

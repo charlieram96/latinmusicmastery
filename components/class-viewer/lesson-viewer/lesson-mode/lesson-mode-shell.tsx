@@ -1,5 +1,5 @@
 'use client'
-import {CourseSequenceHeaderProvider,CourseSequenceHeader} from '@/components/solfeo/course-sequence-navigation'
+import {CourseSequenceHeaderProvider} from '@/components/solfeo/course-sequence-navigation'
 
 // The L2 lesson frame: rail | (top bar / stage / action bar), plus the About &
 // comments drawer and the end-of-lesson celebration. Server-rendered content
@@ -150,7 +150,6 @@ function LessonModeFrame({ course, module, lesson, rail, parts, activeIndex, pro
             moduleHref={moduleOverviewHref(course.id, module.id)} title={lesson.title} parts={parts} activeIndex={activeIndex}
             completedItemIds={completedItemIds} activeStatus={progress?.activeItemId ? live?.items[progress.activeItemId]?.status : undefined}
             courseId={course.id} classId={lesson.id} streak={stats?.streak.after ?? 0} onOpenDrawer={() => setDrawerOpen(true)} />
-          <CourseSequenceHeader/>
           <main data-dashboard-main data-lesson-stage className="lx-stage">
             <div className="lx-fill" hidden={celebrating} inert={celebrating}>
               {learningMode === 'kids' && /timbal/i.test(course.title) && !['VIDEO','QUIZ'].includes(parts[activeIndex]?.item_type) && <div data-shell-timbalito className="flex justify-end"><TimbalitoGuide compact/></div>}

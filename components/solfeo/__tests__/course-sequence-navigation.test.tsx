@@ -3,6 +3,10 @@ import React,{act} from 'react'
 import {createRoot} from 'react-dom/client'
 import {expect,it,vi} from 'vitest'
 vi.mock('@/components/language-provider',()=>({useTranslation:()=>({locale:'es'})}))
+vi.mock('@/components/learning-mode-toggle',()=>({LearningModeToggle:()=>null}))
+vi.mock('@/components/theme-toggle',()=>({ThemeToggle:()=>null}))
+vi.mock('@/components/language-toggle',()=>({LanguageToggle:()=>null}))
+import {LessonHeader} from '../lesson-header'
 import {CourseSequenceContext,CourseSequenceNavigation,CourseNavigationDock,CourseSequenceHeaderProvider,CourseSequenceHeader} from '../course-sequence-navigation'
 it('keeps class links at boundaries and uses independent activity actions within the class',async()=>{
  Object.assign(globalThis,{React,IS_REACT_ACT_ENVIRONMENT:true})
@@ -49,7 +53,41 @@ it('shows only the selected activity from the shared course state',async()=>{
  await act(async()=>root.unmount())
 })
 
-it('mirrors class boundaries and activity actions in the top and bottom navigation',async()=>{
+it('keeps the activity tabs as the only top row and the synchronized sequence in the footer',async()=>{
+ Object.assign(globalThis,{React,IS_REACT_ACT_ENVIRONMENT:true})
+ const host=document.createElement('div'),dock=document.createElement('div'),root=createRoot(host)
+ const render=(labels:string[],active:number)=>root.render(
+  <CourseSequenceHeaderProvider>
+   <CourseNavigationDock.Provider value={dock}>
+    <LessonHeader title="Pentagrama, líneas y espacios" tabs={labels.length ? <nav>
+     {labels.map((label,i)=><button key={label} aria-current={i===active?'page':undefined}>{label}</button>)}
+    </nav> : null}/>
+    <CourseSequenceNavigation activity={labels[active]??'Examen'}/>
+   </CourseNavigationDock.Provider>
+  </CourseSequenceHeaderProvider>
+ )
+ try{
+  const labels=['Lección','Ejercicio','Quiz']
+  for(const index of [0,1,2]){
+   await act(async()=>render(labels,index))
+   expect(host.querySelectorAll('header nav')).toHaveLength(1)
+   expect(host.querySelector('[data-lesson-tabs] [aria-current]')?.textContent).toBe(labels[index])
+   expect(host.querySelector('[data-course-header-sequence]')).toBeNull()
+   expect(dock.querySelectorAll('nav')).toHaveLength(1)
+   expect(dock.querySelector('[aria-current]')?.textContent).toBe(labels[index])
+  }
+  await act(async()=>render([],0))
+  expect(host.querySelector('[data-course-header-sequence] [aria-current]')?.textContent).toBe('Examen')
+  await act(async()=>render(['Lección','Ejercicio 1','Ejercicio 2','Quiz'],2))
+  expect(host.querySelectorAll('header nav')).toHaveLength(1)
+  expect(host.querySelectorAll('[data-lesson-tabs] button')).toHaveLength(4)
+  expect(dock.querySelector('[aria-current]')?.textContent).toBe('Ejercicio 2')
+ }finally{
+  await act(async()=>root.unmount())
+ }
+})
+
+it('mirrors class boundaries and activity actions when the header has no activity tabs',async()=>{
  Object.assign(globalThis,{React,IS_REACT_ACT_ENVIRONMENT:true})
  const host=document.createElement('div'),root=createRoot(host),advance=vi.fn()
  const course={previous:{title:'Examen · Módulo 5',href:'/course?class=exam5'},next:{title:'6.2 · Modulación',href:'/course?class=6.2'}}

@@ -5,6 +5,7 @@
 // the right. Replaces LessonHeader + LessonPartsNav in lesson mode.
 
 import { StudentFullscreenSlot } from '@/components/dashboard/dashboard-layout-client'
+import { CourseSequenceHeader } from '@/components/solfeo/course-sequence-navigation'
 import { useEffect, useRef } from 'react'
 import { useLearningMode } from '@/components/learning-mode/store'
 import Link, { useLinkStatus } from 'next/link'
@@ -73,7 +74,7 @@ export function LessonTopBar({ courseTitle, courseHref, moduleTitle, moduleHref,
       <h1 title={title}>{title}</h1>
     </div>
 
-    {parts.length > 0 && <nav ref={partsRef} aria-label={t('dashboard.classViewer.lessonMode.partsLabel')} className="lx-parts lmm-activity-tabs">
+    {parts.length > 0 ? <nav ref={partsRef} aria-label={t('dashboard.classViewer.lessonMode.partsLabel')} className="lx-parts lmm-activity-tabs">
       {parts.map((part, i) => {
         const done = completedItemIds.includes(part.id)
         const state = done ? 'done' : i === activeIndex ? 'active' : 'todo'
@@ -92,7 +93,7 @@ export function LessonTopBar({ courseTitle, courseHref, moduleTitle, moduleHref,
           <span data-part-progress aria-hidden className="lx-part-track"><i style={{ width: `${pct}%` }} /></span>
         </Link>
       })}
-    </nav>}
+    </nav> : <CourseSequenceHeader/>}
 
     <div className="lx-right">
       <StudentFullscreenSlot />

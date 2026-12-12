@@ -97,11 +97,14 @@ describe('LessonModeShell', () => {
     expect(host.querySelector('.lx-bottom [data-action-host] [data-continue]')).not.toBeNull()
   })
 
-  it('keeps course destinations visible while an activity owns the answer controls', () => {
+  it.each(['kids', 'classic'] as const)('shows one activity strip and keeps course destinations in the footer in %s mode', mode => {
+    learningMode = mode
     act(() => root.render(<LessonModeShell {...props(1)} />))
-    const nav = host.querySelector('[data-course-sequence]')!
-    expect(nav.textContent).toContain('Current')
-    expect(nav.textContent).toContain('Quiz')
+    expect(host.querySelectorAll('[data-lesson-top-bar] .lmm-activity-tabs')).toHaveLength(1)
+    expect(host.querySelector('[data-lesson-top-bar] [aria-current="step"]')?.textContent).toContain('Quiz')
+    expect(host.querySelector('[data-course-header-sequence]')).toBeNull()
+    const nav = host.querySelector('.lx-bottom nav[data-course-sequence]')!
+    expect(nav.querySelector('[aria-current="step"]')?.textContent).toBe('Quiz')
     expect(nav.querySelector('a')?.getAttribute('href')).toBe('/dashboard/course/c/class/k?itemId=a')
     expect(nav.textContent).toContain('Montuno in F')
     expect(host.querySelector('[data-continue]')).not.toBeNull()

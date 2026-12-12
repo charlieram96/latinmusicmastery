@@ -97,11 +97,9 @@ export function ClassCanvas({
         {cls.items.find(item => item.item_type === 'VIDEO' && item.video_url)?.video_url ? <LessonVideoPlayer src={cls.items.find(item => item.item_type === 'VIDEO' && item.video_url)!.video_url!}/> : <div className="flex min-h-48 items-center justify-center p-8 text-center"><p>{locale === 'es' ? 'Escenario listo para el video de esta clase.' : 'The stage is ready for this class video.'}</p></div>}
       </TimbalTheater></div>}
       <ClassHeader cls={cls} moduleIndex={moduleIndex} classIndex={classIndex} />
-      {cls.items.length>0&&<nav aria-label={locale==='es'?'Elementos de la clase':'Class elements'} className="lmm-activity-tabs mt-5 grid w-full auto-cols-[minmax(100px,1fr)] grid-flow-col gap-1 overflow-x-auto border-b pb-2">
+      {cls.items.length > 0 ? <nav aria-label={locale==='es'?'Elementos de la clase':'Class elements'} className="lmm-activity-tabs mt-5 grid w-full auto-cols-[minmax(100px,1fr)] grid-flow-col gap-1 overflow-x-auto border-b pb-2">
         {cls.items.map((item,index)=><button key={item.id} type="button" onClick={()=>onSelectItem(item.id)} aria-current={activeItemId===item.id?'step':undefined} className={`min-w-0 rounded-lg px-3 py-3 text-center text-sm font-semibold focus-visible:outline-primary ${activeItemId===item.id?'bg-primary text-primary-foreground':'hover:bg-primary/10'}`}>{partLabels(cls.items,t)[index]}</button>)}
-      </nav>}
-
-      <CourseSequenceHeader/>
+      </nav> : <CourseSequenceHeader/>}
       <div className="mt-6 space-y-2">
         {cls.items.length === 0 ? (
           <div className="rounded-xl border border-dashed border-border bg-warm-surface/50 px-6 py-8 text-center">
