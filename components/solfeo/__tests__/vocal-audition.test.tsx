@@ -86,7 +86,7 @@ it('uses one selector for staff and keyboard, cancels on change, and never displ
   await hit()
   expect(vocals).toHaveLength(3)
 })
-it.each([false,true])('matches staircase taps to the male octave only (kids=%s)',async kids=>{
+it.each([false,true])('looks up written staircase pitches once for both registers (kids=%s)',async kids=>{
   const pause=vi.spyOn(HTMLMediaElement.prototype,'pause').mockImplementation(()=>{})
   try {
     act(()=>root.render(<AurielleProvider id="local-solfeo-kids-m01-c01">
@@ -94,9 +94,9 @@ it.each([false,true])('matches staircase taps to the male octave only (kids=%s)'
         <NoteNameStaircase kids={kids}/>
       </StaircaseRecordingProvider>
     </AurielleProvider>))
-    for(const [singer,low,high] of [['liam','C3','C4'],['aurielle','C4','C5']] as const){
+    for(const singer of ['liam','aurielle'] as const){
       act(()=>option(singer==='liam'?'Voz masculina humana':'Voz femenina humana').click())
-      for(const [pitch,label] of [[low,'Do'],[high,'Do, más agudo']]){
+      for(const [pitch,label] of [['C4','Do'],['C5','Do, más agudo']]){
         const expected=auditionCue(demonstrationScore([step(pitch)],100).events[0],false,undefined,singer)
         vi.stubGlobal('fetch',vi.fn(async()=>response(expected.seconds)))
         await hit('[aria-label="Escuchar '+label+'"]')
@@ -206,7 +206,7 @@ it.each([true,false])('uses the chosen singer on the staff and piano across less
   act(()=>option('Voz masculina humana').click())
   expect(vocals[0].stop).toHaveBeenCalledOnce()
   await hit()
-  expect(fetch).toHaveBeenLastCalledWith(original.url.replace('/aurielle/','/liam/'))
+  expect(fetch).toHaveBeenLastCalledWith(original.url.replace('/aurielle/','/liam/')+'?v=grave1')
   await hit('[aria-label="Escuchar tecla Re♭4"]')
   expect(fetch).toHaveBeenCalledTimes(2)
   expect(vocals).toHaveLength(3)

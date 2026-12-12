@@ -5,7 +5,7 @@ const {createClient}=require('@supabase/supabase-js')
 const root='local-artifacts/solfeo-course/Aurielle'
 const singer=process.argv.includes('--liam')?'Liam':'Aurielle'
 const dir='public/local-course-assets/solfeo/'+singer.toLowerCase()
-const release=singer==='Liam'?'2026-12-12-liam':'2026-12-11-aurielle'
+const release=singer==='Liam'?'2026-12-12-liam-grave':'2026-12-11-aurielle'
 const pilot='M01-L1.1-Clase-P04-Ej01-Escala-de-Do-mayor-'+singer+'-100bpm.mp3'
 const manifestFile='lib/release/manifest.json'
 const read=file=>JSON.parse(fs.readFileSync(file,'utf8'))
@@ -20,6 +20,7 @@ for(const row of fs.readdirSync('local-artifacts/solfeo-course/Respaldos',{recur
  if(!row.endsWith('.json'))continue
  const record=read('local-artifacts/solfeo-course/Respaldos/'+row)
  if(record.Voz!==singer)continue
+ if(singer==='Liam' && record.Clave && record.Semitonos!==-12)throw Error('Check male octave: '+row)
  const [name,sha]=Object.entries(record.SHA256).find(([name])=>name.endsWith('.mp3'))
  if(record.Clave||name===pilot)cache.set(record.Clave||pilot,sha)
 }

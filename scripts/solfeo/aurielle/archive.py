@@ -2,7 +2,7 @@
 import argparse, audioop, importlib.util, json, shutil, struct, subprocess, wave
 from pathlib import Path
 from projects import OUT as BASE, COURSE, project
-from second_voice import as_liam
+from second_voice import SECOND, SEMITONES, as_liam
 from concurrent.futures import ThreadPoolExecutor
 
 spec = importlib.util.spec_from_file_location('archive_audio', Path(__file__).parents[1]/'respaldar-audio.py')
@@ -11,7 +11,7 @@ spec.loader.exec_module(backup)
 def locations(singer):
     if singer not in ('Aurielle','Liam'):
         raise ValueError(singer)
-    return COURSE/singer, COURSE.parents[1]/'public/local-course-assets/solfeo'/singer.lower()
+    return (SECOND if singer=='Liam' else COURSE/singer), COURSE.parents[1]/'public/local-course-assets/solfeo'/singer.lower()
 
 OUT, PUBLIC = locations('Aurielle')
 CAT = json.loads((BASE/'catalog.json').read_text())
@@ -24,16 +24,18 @@ def vlq(n):
         seq.insert(0,128|(n&127))
     return bytes(seq)
 
-def midi(x):
+def midi(x, semitones=0):
     ppq=960
     tick=lambda seconds:round(seconds*x['bpm']*ppq/60)
     tempo=round(60000000/x['bpm'])
     events=[]
     for e in x['events']:
+        pitch=e['midi']+semitones
+        if not 0<=pitch<=127:raise ValueError('Note outside MIDI range')
         lyric=e['lyric'].encode()
         start=tick(e['start'])
-        events.append((start,1,b'\xff\x05'+vlq(len(lyric))+lyric+bytes([0,144,e['midi'],90])))
-        events.append((max(start+1,tick(e['start']+e['duration'])),0,bytes([128,e['midi'],0])))
+        events.append((start,1,b'\xff\x05'+vlq(len(lyric))+lyric+bytes([0,144,pitch,90])))
+        events.append((max(start+1,tick(e['start']+e['duration'])),0,bytes([128,pitch,0])))
     trk=bytearray(b'\x00\xff\x51\x03'+tempo.to_bytes(3,'big'))
     previous=0
     for t,_,data in sorted(events):
@@ -101,7 +103,7 @@ def mixdown(name,check,prepare_retakes=False):
                 raise ValueError(f'Silent notes in {len(failures)} phrases: {failures[:10]}')
             retry=name+'-Retomas'
             song,retakes=project(retry,[BY_KEY[key] for key,_,_ in failures])
-            if OUT.name=='Liam':song=as_liam(song,retry)
+            if OUT==SECOND:song=as_liam(song,retry)
             target=OUT/(retry+'.svp')
             if target.exists():raise FileExistsError(target)
             target.write_text(json.dumps(song))
@@ -131,6 +133,8 @@ def archive(x, singer='Aurielle'):
     if meta.exists():
         old=json.loads(meta.read_text())
         if old.get('Clave')!=key or any(backup.sha(folder/f)!=h for f,h in old['SHA256'].items()):raise ValueError(str(meta))
+        if old.get('Semitonos',0)!=(SEMITONES if singer=='Liam' else 0):
+            raise ValueError('Back up the previous register before replacing '+str(meta))
         return
     targets=[]
     for ext,src in [('wav',OUT/'masters'/(key+'.wav')),('mp3',PUBLIC/(key+'.mp3'))]:
@@ -139,7 +143,7 @@ def archive(x, singer='Aurielle'):
         if backup.sha(dst)!=backup.sha(src):raise ValueError(str(dst))
         targets.append(dst)
     mid=folder/(stem+'.mid')
-    mid.write_bytes(midi(x))
+    mid.write_bytes(midi(x, SEMITONES if singer=='Liam' else 0))
     svp=folder/(stem+'.svp')
     song=project(stem,[x],True)[0]
     if singer=='Liam':song=as_liam(song,stem)
@@ -147,6 +151,7 @@ def archive(x, singer='Aurielle'):
     record={'Módulo':m,'Lección':lesson,'Actividad':activity,'Página':page,'Ejemplo':example,'Título':x['title'],
             'Voz':singer,'BPM':x['bpm'],'Carpeta':str(folder.relative_to(backup.ROOT)),
             'Clase':x['id'],'Clave':key,'SHA256':{f.name:backup.sha(f) for f in targets+[mid,svp]}}
+    if singer=='Liam':record['Semitonos']=SEMITONES
     meta.write_text(json.dumps(record,ensure_ascii=False,indent=2)+'\n')
 
 if __name__=='__main__':

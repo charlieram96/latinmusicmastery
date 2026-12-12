@@ -2,19 +2,17 @@
 import {useState,type CSSProperties} from 'react'
 import {Volume2} from 'lucide-react'
 import {useTranslation} from '@/components/language-provider'
-import {C_MAJOR_OCTAVE,lessonNote} from '@/lib/solfeo/notes'
-import {useCourseVoice} from './aurielle-provider'
+import {C_MAJOR_OCTAVE} from '@/lib/solfeo/notes'
 import {useNoteDemonstration,type DemonstrationSettings} from './use-note-demonstration'
 import {Button} from '@/components/ui/button'
 import {StaircaseVoice} from './staircase-voice'
 import s from './note-name-staircase.module.css'
 const names=['Do','Re','Mi','Fa','Sol','La','Si','Do']
-const maleOctave=['C3','D3','E3','F3','G3','A3','B3','C4'].map(lessonNote)
 const colors=['#ffa3b0','#ffcf8f','#ffe887','#bce79c','#8cddd5','#a9cdf8','#c8b2ec','#ffa3b0']
 export function NoteNameStaircase({kids=false,settings}:{kids?:boolean;settings?:DemonstrationSettings&{volume?:number}}){
  const {locale}=useTranslation(),es=locale==='es'
- const {voice,singer}=useCourseVoice()
- const steps=voice && singer==='liam' ? maleOctave : C_MAJOR_OCTAVE
+ // All audition keys use written pitches. The male recording already sounds one octave lower.
+ const steps=C_MAJOR_OCTAVE
  const demo=useNoteDemonstration({...settings,metronome:false,countInBars:0})
  const [sung,setSung]=useState<number|null>(null)
  const sequence=[...C_MAJOR_OCTAVE,...C_MAJOR_OCTAVE.slice(0,-1).reverse()].map((note,index)=>({frequency:note.frequency,beats:1,index:index<8?index:14-index}))

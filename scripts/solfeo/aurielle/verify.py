@@ -5,7 +5,7 @@ import re
 import wave
 from collections import Counter
 from pathlib import Path
-from archive import CAT, BASE, COURSE, backup, locations
+from archive import CAT, BASE, COURSE, backup, locations, midi
 
 STAIRCASE = 'Modulo-01/Leccion-1.1/Clase/Pagina-04/Ejemplo-01-Escala-de-Do-mayor'
 
@@ -54,13 +54,22 @@ def verify(singer='Aurielle'):
         location=(info['Carpeta'],key)
         if location in pairs:raise ValueError('Repeated backup '+str(folder))
         pairs[location]={Path(name).suffix:h for name,h in info['SHA256'].items()}
-        midi = file.with_suffix('.mid')
-        if midi.read_bytes()[:4]!=b'MThd':raise ValueError(midi)
+        score = file.with_suffix('.mid')
+        if score.read_bytes()[:4]!=b'MThd':raise ValueError(score)
         if not key:
             pilot='public/local-course-assets/solfeo/lesson-1-1/'+file.stem+'.mp3'
             if release[pilot]['sha']!=backup.sha(root/pilot) or release[pilot]['sha']!=info['SHA256'][file.stem+'.mp3']:
                 raise ValueError(pilot)
             continue
+        if singer=='Liam':
+            if info.get('Semitonos')!=-12:raise ValueError('Wrong register '+str(file))
+            # Verify all parts of chords and intervals, including timing and lyrics.
+            original, = folder.glob('*-Aurielle-*.svp')
+            upper=json.loads(original.read_text().rstrip('\0'))
+            def notes(song, offset):
+                return [[(n['pitch']+offset, n['onset'], n['duration'], n['lyrics'])
+                         for n in g['notes']] for g in song['library']]
+            if notes(upper,-12)!=notes(svp,0):raise ValueError('Mismatched octave '+str(file))
         id_ = (info['Clase'],info['Actividad'],info['Página'],info['Ejemplo'],key)
         if id_ in copies:raise ValueError('Repeated location '+str(folder))
         copies[id_]=info
@@ -71,6 +80,9 @@ def verify(singer='Aurielle'):
         if key in missing:continue
         activity=x['activity']+(f"-{x['number']:02}" if x.get('number') else '')
         info=copies[(x['id'],activity,x['page'],x['example'],key)]
+        midi_path=backup.ROOT/info['Carpeta']/next(n for n in info['SHA256'] if n.endswith('.mid'))
+        if midi_path.read_bytes()!=midi(x,-12 if singer=='Liam' else 0):
+            raise ValueError('MIDI does not match the score and register '+str(midi_path))
         if x['id'] not in player['lessons']:raise ValueError(x['id'])
         if x.get('src'):
             if player['quiz'].get(x['src'])!=key:raise ValueError(x['src'])
@@ -103,8 +115,6 @@ if __name__=='__main__':
         other=second[location]
         if location == (STAIRCASE, None):
             verify_staircase_octave()
-        elif hashes['.mid']!=other['.mid']:
-            raise ValueError('Expected identical scores at '+str(location))
-        if any(hashes[ext]==other[ext] for ext in ['.mp3','.wav']):
+        if any(hashes[ext]==other[ext] for ext in ['.mp3','.wav','.mid']):
             raise ValueError('Expected distinct recordings at '+str(location))
     print(len(first),'paired scores with distinct recordings')
