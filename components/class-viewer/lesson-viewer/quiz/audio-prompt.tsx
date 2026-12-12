@@ -32,7 +32,7 @@ export function AudioPrompt({ src, metronome = {} }: { src: string; metronome?: 
   // These original dictation recordings open with one measured bar at quarter = 96.
   const dictation=/^\/local-course-assets\/solfeo\/exercise-audio\/local-solfeo-m12-c0([2-7])-tempo-v1\.m4a$/.exec(src)
   const course=useCourseVoice()
-  const sung=course.choose?assessmentVoice(src):null
+  const sung=course.choose?assessmentVoice(src,course.singer):null
   const measured=/\/(module-one-exam-meter|duration-subdivision-16)\.wav$/.test(src)
   const clipSettings:QuizClickSettings=measured?{...metronome,bpm:60,beatsPerBar:4,embeddedCountIn:true}:dictation?{...metronome,bpm:96,beatsPerBar:dictation[1]==='4'?3:2,embeddedCountIn:true}:interval?{bpm:interval.bpm,beatTimes:interval.beatTimes}:metronome
   const beatsPerBar=clipSettings.beatsPerBar??4

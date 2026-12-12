@@ -37,14 +37,14 @@ export function useBookAudio(volume=.7,onStart?:()=>void,targetBpm?:number,audit
   const {score,origin,precount,clicks}=bookAudioTimeline(phrase,resume?.bpm??(source.authoredTempo?source.bpm:targetBpm))
   stop();window.dispatchEvent(new Event(BOOK_SOUND_STOP));onStart?.();const id=generation.current
   try{const ctx=context.current??new AudioContext();context.current=ctx;await ctx.resume();if(id!==generation.current)return;setError(false)
-   const url=course.voice&&!independentStaves&&!muted.current.size?performanceUrl(phrase):null
+   const url=course.voice&&!independentStaves&&!muted.current.size?performanceUrl(phrase,course.singer):null
    let recording:AudioBuffer|null=null
    let passages:VocalPassage[]=[]
    if(course.voice&&sungEvents(score).length){
     setPlaying(true)
     try{
      if(url)recording=await loadPerformance(ctx,url,phrase.duration,phrase.bpm/score.bpm)
-     else passages=await loadPassages(ctx,score)
+     else passages=await loadPassages(ctx,score,false,undefined,course.singer)
     }catch{
      if(id===generation.current){stop();setError(true);course.fallback?.()}
      return

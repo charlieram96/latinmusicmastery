@@ -1,14 +1,20 @@
 """Validate a mixdown and archive each interpretation at every course location using respaldar-audio."""
 import argparse, audioop, importlib.util, json, shutil, struct, subprocess, wave
 from pathlib import Path
-from projects import OUT, COURSE, project
+from projects import OUT as BASE, COURSE, project
+from second_voice import as_liam
 from concurrent.futures import ThreadPoolExecutor
 
 spec = importlib.util.spec_from_file_location('archive_audio', Path(__file__).parents[1]/'respaldar-audio.py')
 backup = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(backup)
-PUBLIC = COURSE.parents[1]/'public/local-course-assets/solfeo/aurielle'
-CAT = json.loads((OUT/'catalog.json').read_text())
+def locations(singer):
+    if singer not in ('Aurielle','Liam'):
+        raise ValueError(singer)
+    return COURSE/singer, COURSE.parents[1]/'public/local-course-assets/solfeo'/singer.lower()
+
+OUT, PUBLIC = locations('Aurielle')
+CAT = json.loads((BASE/'catalog.json').read_text())
 BY_KEY = {x['key']:x for x in CAT}
 
 def vlq(n):
@@ -57,7 +63,7 @@ def expressive_audio(audio, entry, rate):
         out.extend(audioop.mul(audio[3*first:3*(first+48)],3,last*ceiling))
     return bytes(out)
 
-def mixdown(name,check):
+def mixdown(name,check,prepare_retakes=False):
     cuts=json.loads((OUT/(name+'.cuts.json')).read_text())
     dest=OUT/'masters'
     dest.mkdir(exist_ok=True)
@@ -80,6 +86,7 @@ def mixdown(name,check):
             silent=sum(audioop.rms(audio[3*round(e['start']*rate):3*round((e['start']+e['duration'])*rate)],3)<120 for e in BY_KEY[c['key']]['events'])
             if peak<1000 or silent:
                 failures.append((c['key'],peak,silent))
+                continue
             if check: continue
             path=dest/(c['key']+'.wav')
             if path.exists():
@@ -89,7 +96,18 @@ def mixdown(name,check):
                 with wave.open(str(path),'wb') as out:
                     out.setparams(w.getparams())
                     out.writeframes(audio)
-        if failures:raise ValueError(f'Silent notes in {len(failures)} phrases: {failures[:10]}')
+        if failures:
+            if not prepare_retakes or check:
+                raise ValueError(f'Silent notes in {len(failures)} phrases: {failures[:10]}')
+            retry=name+'-Retomas'
+            song,retakes=project(retry,[BY_KEY[key] for key,_,_ in failures])
+            if OUT.name=='Liam':song=as_liam(song,retry)
+            target=OUT/(retry+'.svp')
+            if target.exists():raise FileExistsError(target)
+            target.write_text(json.dumps(song))
+            (OUT/(retry+'.cuts.json')).write_text(json.dumps(retakes,indent=1))
+            print('Pending retakes:',target,len(retakes),flush=True)
+        return {c['key'] for c in cuts}-{key for key,_,_ in failures}
 
 def encode(key):
     src=OUT/'masters'/(key+'.wav')
@@ -100,7 +118,7 @@ def encode(key):
         tmp.replace(mp3)
     if mp3.stat().st_size<800: raise ValueError(str(mp3))
 
-def archive(x):
+def archive(x, singer='Aurielle'):
     m=x['module']
     lesson=f"{m}.{x['lesson']}" if x['lesson'] else 'Final'
     activity=x['activity']+(f"-{x['number']:02}" if x.get('number') else '')
@@ -108,7 +126,7 @@ def archive(x):
     page,example,key=x['page'],x['example'],x['key']
     folder=backup.ROOT/f'Modulo-{m:02}'/f'Leccion-{lesson}'/activity/f'Pagina-{page:02}'/f'Ejemplo-{example:02}-{title}'
     folder.mkdir(parents=True,exist_ok=True)
-    stem=f'M{m:02}-L{lesson}-{activity}-P{page:02}-Ej{example:02}-{title}-Aurielle-{x["bpm"]:.3g}bpm'
+    stem=f'M{m:02}-L{lesson}-{activity}-P{page:02}-Ej{example:02}-{title}-{singer}-{x["bpm"]:.3g}bpm'
     meta=folder/(stem+'.json')
     if meta.exists():
         old=json.loads(meta.read_text())
@@ -123,9 +141,11 @@ def archive(x):
     mid=folder/(stem+'.mid')
     mid.write_bytes(midi(x))
     svp=folder/(stem+'.svp')
-    svp.write_text(json.dumps(project(stem,[x],True)[0]))
+    song=project(stem,[x],True)[0]
+    if singer=='Liam':song=as_liam(song,stem)
+    svp.write_text(json.dumps(song))
     record={'Módulo':m,'Lección':lesson,'Actividad':activity,'Página':page,'Ejemplo':example,'Título':x['title'],
-            'Voz':'Aurielle','BPM':x['bpm'],'Carpeta':str(folder.relative_to(backup.ROOT)),
+            'Voz':singer,'BPM':x['bpm'],'Carpeta':str(folder.relative_to(backup.ROOT)),
             'Clase':x['id'],'Clave':key,'SHA256':{f.name:backup.sha(f) for f in targets+[mid,svp]}}
     meta.write_text(json.dumps(record,ensure_ascii=False,indent=2)+'\n')
 
@@ -133,15 +153,17 @@ if __name__=='__main__':
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument('names',nargs='+')
     cli.add_argument('--check',action='store_true')
+    cli.add_argument('--prepare-retakes',action='store_true',help='Keep only validated takes and prepare a separate project for silent phrases')
+    cli.add_argument('--singer',choices=['Aurielle','Liam'],default='Aurielle')
     a=cli.parse_args()
+    OUT, PUBLIC = locations(a.singer)
     keys=set()
     for name in a.names:
-        mixdown(name,a.check)
-        keys.update(c['key'] for c in json.loads((OUT/(name+'.cuts.json')).read_text()))
+        keys.update(mixdown(name,a.check,a.prepare_retakes))
     if not a.check:
         PUBLIC.mkdir(parents=True,exist_ok=True)
         with ThreadPoolExecutor(max_workers=4) as pool:
             list(pool.map(encode,sorted(keys)))
-            list(pool.map(archive,[x for x in CAT if x['key'] in keys]))
+            list(pool.map(lambda row:archive(row,a.singer),[x for x in CAT if x['key'] in keys]))
         backup.index()
         print(len(keys),'MP3 verified, index updated')

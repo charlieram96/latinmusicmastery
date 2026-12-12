@@ -45,8 +45,8 @@ const option = (label:string) => host.querySelector<HTMLInputElement>(`input[typ
 it('keeps the original digital scale and no vocal source when the recording is missing', () => {
   render(null)
   expect(host.querySelector('audio,input[type=file]')).toBeNull()
-  expect(option('Voz humana').disabled).toBe(true)
-  expect(option('Piano digital').checked).toBe(true)
+  expect(option('Voz femenina humana').disabled).toBe(true)
+  expect(option('Piano').checked).toBe(true)
   expect(host.textContent).toContain('Escuchar Do–Do y regreso')
 })
 it.each([false, true])('synchronizes both directions to media time and stops with the book (kids=%s)', async kids => {
@@ -83,7 +83,7 @@ it('keeps the editor file in memory only and rejects the wrong duration', async 
   Object.defineProperty(field, 'files', { value: [new File(['test'], 'escala.wav')] })
   act(() => { field.dispatchEvent(new Event('change', { bubbles: true })) })
   const player = load(2)
-  expect(option('Voz humana').disabled).toBe(true)
+  expect(option('Voz femenina humana').disabled).toBe(true)
   expect(player.getAttribute('src')).toBe('blob:preview')
   expect(host.querySelector('[role=alert]')?.textContent).toContain('15 notas')
   load(9)
@@ -96,14 +96,49 @@ it('keeps the editor file in memory only and rejects the wrong duration', async 
 it('stops singing when switching to digital piano and offers the complete scale again', async () => {
   render('/scale.mp3')
   const player = load(9.2)
-  expect(option('Voz humana').checked).toBe(true)
+  expect(option('Voz femenina humana').checked).toBe(true)
   await act(async () => voiceButton().click())
-  act(() => option('Piano digital').click())
+  act(() => option('Piano').click())
   expect(player.paused).toBe(true)
-  expect(option('Piano digital').checked).toBe(true)
+  expect(option('Piano').checked).toBe(true)
   expect(host.querySelector('[aria-pressed=true]')).toBeNull()
   expect(host.textContent).toContain('Escuchar Do–Do y regreso')
-  act(() => option('Voz humana').click())
+  act(() => option('Voz femenina humana').click())
   expect(voiceButton().textContent).toContain('Escuchar escala cantada')
   expect(player.play).toHaveBeenCalledOnce()
+})
+
+it('switches both ways between complete performances and stops on piano',async()=>{
+  act(()=>root.render(<StaircaseRecordingProvider src="/f.mp3" maleSrc="/m.mp3" editor={false}>
+    <NoteNameStaircase settings={{bpm:80}}/>
+  </StaircaseRecordingProvider>))
+  const female=load(9)
+  await act(async()=>voiceButton().click())
+  act(()=>option('Voz masculina humana').click())
+  expect(female.pause).toHaveBeenCalled()
+  const male=load(9.56)
+  expect(male.getAttribute('src')).toBe('/m.mp3')
+  expect(male.playbackRate).toBe(.8)
+  await act(async()=>voiceButton().click())
+  act(()=>option('Piano').click())
+  expect(male.pause).toHaveBeenCalled()
+  act(()=>option('Voz femenina humana').click())
+  expect(load(9).getAttribute('src')).toBe('/f.mp3')
+})
+
+it('retries a failed recording without changing the choice or offering a mismatched player',()=>{
+  const reload=vi.spyOn(HTMLMediaElement.prototype,'load').mockImplementation(()=>{})
+  act(()=>root.render(<StaircaseRecordingProvider src="/f.mp3" maleSrc="/m.mp3" editor={false}>
+    <NoteNameStaircase/>
+  </StaircaseRecordingProvider>))
+  act(()=>option('Voz masculina humana').click())
+  const player=host.querySelector('audio')!
+  act(()=>{ player.dispatchEvent(new Event('error')) })
+  expect(option('Voz masculina humana').checked).toBe(true)
+  expect(host.textContent).not.toContain('Escuchar Do–Do')
+  expect(voiceButton().textContent).toBe('Reintentar')
+  act(()=>voiceButton().click())
+  expect(reload).toHaveBeenCalledOnce()
+  expect(load(9.2).getAttribute('src')).toBe('/m.mp3')
+  expect(voiceButton().disabled).toBe(false)
 })

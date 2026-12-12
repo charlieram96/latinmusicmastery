@@ -11,7 +11,7 @@ it('keeps single keys digital and offers a complete scale without enabling unpub
  const audio=vi.fn();vi.stubGlobal('Audio',audio)
  const host=document.createElement('div'),root=createRoot(host)
  await act(async()=>root.render(<SolfegeVoiceSample/>))
- const input=host.querySelector<HTMLInputElement>('input[aria-label="Voz humana"]')!
+ const input=host.querySelector<HTMLInputElement>('input[aria-label="Voz femenina humana"]')!
  expect(input.checked).toBe(false);expect(input.disabled).toBe(true)
  const note=host.querySelector('[aria-label="Do C4"]') as HTMLButtonElement
  await act(async()=>note.click());expect(keyboard.play).toHaveBeenCalled();expect(audio).not.toHaveBeenCalled()

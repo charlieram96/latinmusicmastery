@@ -2,15 +2,18 @@ import type { BookAudio } from '@/components/solfeo/use-book-audio'
 import {performanceKey} from './aurielle'
 import recordings from './aurielle-recordings.json'
 
+export type Singer = 'aurielle' | 'liam'
+export type CourseSound = 'piano' | Singer
+
 const recorded = new Set<string>(recordings.keys)
 const lessons = new Set<string>(recordings.lessons)
 const clips: Record<string,string> = recordings.quiz
 export const hasVocalLesson = (id='') => lessons.has(id.replace('local-solfeo-kids-', 'local-solfeo-'))
-export function vocalUrl(key:string) {
-  return recorded.has(key) ? '/local-course-assets/solfeo/aurielle/'+key+'.mp3' : null
+export function vocalUrl(key:string,singer:Singer='aurielle') {
+  return recorded.has(key) ? '/local-course-assets/solfeo/'+singer+'/'+key+'.mp3' : null
 }
-export const assessmentVoice = (src:string) => vocalUrl(clips[src])
-export const performanceUrl = (score:BookAudio) => vocalUrl(performanceKey(score))
+export const assessmentVoice = (src:string,singer?:Singer) => vocalUrl(clips[src],singer)
+export const performanceUrl = (score:BookAudio,singer?:Singer) => vocalUrl(performanceKey(score),singer)
 
 // Align neighbouring grains at the best matching waveform phase. Changing the
 // AudioBufferSource playbackRate directly would transpose the exercise.

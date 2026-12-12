@@ -4,16 +4,17 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 import { Mic2, Square, FolderOpen } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useTranslation } from '@/components/language-provider'
+import type { CourseSound, Singer } from '@/lib/solfeo/vocal-playback'
 import { BOOK_SOUND_STOP } from '@/lib/solfeo/book-playback'
 import type { DemonstrationSettings } from './use-note-demonstration'
 import { useCourseVoice } from './aurielle-provider'
 import { LessonSoundChoice } from './human-voice-placeholder'
 
-type Recording = { src: string | null; editor: boolean }
+type Recording = { src: string | null; maleSrc?: string | null; editor: boolean }
 const RecordingContext = createContext<Recording>({ src: null, editor: false })
 
-export function StaircaseRecordingProvider({ src, editor, children }: Recording & { children: ReactNode }) {
-  return <RecordingContext.Provider value={{ src, editor }}>{children}</RecordingContext.Provider>
+export function StaircaseRecordingProvider({ src, maleSrc, editor, children }: Recording & { children: ReactNode }) {
+  return <RecordingContext.Provider value={{ src, maleSrc, editor }}>{children}</RecordingContext.Provider>
 }
 
 // The 15 quarter notes in the recording run from Do4 up to Do5 and back.
@@ -31,17 +32,19 @@ export function StaircaseVoice({ settings, onNote, children }: {
   onNote: (step: number | null) => void
 }) {
   const es = useTranslation().locale === 'es'
-  const { src, editor } = useContext(RecordingContext)
-  const [preview, setPreview] = useState<string | null>(null)
+  const { src, maleSrc, editor } = useContext(RecordingContext)
+  const [preview, setPreview] = useState<{url:string;singer:Singer} | null>(null)
   const course = useCourseVoice()
-  const [localVoice, setLocalVoice] = useState(true)
-  const preferVoice = course.choose ? course.voice : localVoice
-  const setPreferVoice = course.choose ?? setLocalVoice
+  const [localSound, setLocalSound] = useState<CourseSound>('aurielle')
+  const sound = course.choose ? (course.voice ? course.singer : 'piano') : localSound
+  const choose = course.choose ?? setLocalSound
+  const singer = sound==='liam' ? 'liam' : 'aurielle'
   const [status, setStatus] = useState<'loading' | 'ready' | 'playing' | 'invalid' | 'error'>('loading')
   const audio = useRef<HTMLAudioElement>(null)
   const input = useRef<HTMLInputElement>(null)
   const frame = useRef<number | null>(null)
-  const source = preview ?? src
+  const previewing = preview?.singer===singer
+  const source = previewing ? preview.url : singer==='liam' ? maleSrc : src
   const { bpm = sourceTempo, volume = .7, onDemoStart } = settings ?? {}
 
   const stop = useCallback(() => {
@@ -61,7 +64,7 @@ export function StaircaseVoice({ settings, onNote, children }: {
       stop()
     }
   }, [source, stop])
-  useEffect(() => () => { if (preview) URL.revokeObjectURL(preview) }, [preview])
+  useEffect(() => () => { if (preview) URL.revokeObjectURL(preview.url) }, [preview])
   useEffect(() => {
     if (!audio.current) return
     audio.current.volume = volume
@@ -92,20 +95,25 @@ export function StaircaseVoice({ settings, onNote, children }: {
 
   function selectFile(file?: File) {
     window.dispatchEvent(new Event(BOOK_SOUND_STOP))
-    setPreferVoice(true)
+    choose(singer)
     setStatus('loading')
-    setPreview(file ? URL.createObjectURL(file) : null)
+    setPreview(file ? {url:URL.createObjectURL(file),singer} : null)
   }
 
   const playing = status === 'playing'
   const available = !!source && status !== 'invalid' && status !== 'error'
-  const singing = available && preferVoice
+  const canRetry = !!source && status === 'error'
+  const selected = course.choose || available || canRetry ? sound : 'piano'
+  const singing = available && selected !== 'piano'
   return <>
-    <LessonSoundChoice voice={course.choose ? course.voice : singing} onChange={available || course.choose ? value => {
-      if (!course.choose) window.dispatchEvent(new Event(BOOK_SOUND_STOP))
-      setPreferVoice(value)
-    } : undefined}/>
-    {!singing && children}
+    <LessonSoundChoice sound={selected} maleAvailable={!!maleSrc}
+      onChange={available || course.choose || maleSrc || canRetry ? value => {
+        if (!course.choose) window.dispatchEvent(new Event(BOOK_SOUND_STOP))
+        if ((value==='liam') !== (singer==='liam')) setStatus('loading')
+        choose(value)
+      } : undefined}/>
+    {selected === 'piano' && children}
+    {selected !== 'piano' && !source && <span role="status">{es ? 'Grabación no disponible. Elige otro sonido.' : 'Recording unavailable. Choose another sound.'}</span>}
     {source && <>
       <audio key={source} ref={audio} src={source} preload="metadata" onEnded={stop}
         onLoadedMetadata={event => {
@@ -119,9 +127,14 @@ export function StaircaseVoice({ settings, onNote, children }: {
         {playing ? <Square aria-hidden/> : <Mic2 aria-hidden/>}
         {playing ? (es ? 'Detener voz' : 'Stop singing') : (es ? 'Escuchar escala cantada' : 'Hear the sung scale')}
       </Button>}
-      {singing && !preview && <span className="text-sm text-muted-foreground">{es?'Voz generada por IA':'AI singing voice'}</span>}
+      {singing && !previewing && <span className="text-sm text-muted-foreground">{es?'Voz generada por IA':'AI singing voice'}</span>}
       {status === 'invalid' && <span role="alert">{es ? 'Elige la escala de 15 notas a 100 BPM, de unos 9 segundos.' : 'Choose the 15-note scale at 100 BPM, about 9 seconds long.'}</span>}
-      {status === 'error' && <span role="alert">{es ? 'No se pudo reproducir la voz. Puedes seguir con el sonido digital.' : 'The voice could not play. You can still use digital sound.'}</span>}
+      {canRetry && selected !== 'piano' && <>
+        <span role="alert">{es ? 'No se pudo reproducir la voz.' : 'The voice could not play.'}</span>
+        <Button type="button" onClick={() => { setStatus('loading'); audio.current?.load() }}>
+          {es ? 'Reintentar' : 'Retry'}
+        </Button>
+      </>}
     </>}
     {editor && <div className="flex w-full flex-wrap items-center gap-2 text-sm">
       <input ref={input} type="file" hidden accept=".wav,.mp3,audio/wav,audio/mpeg" onChange={event => {
@@ -132,7 +145,7 @@ export function StaircaseVoice({ settings, onNote, children }: {
       <Button type="button" variant="outline" className="min-h-11 border-primary" onClick={() => input.current?.click()}>
         <FolderOpen aria-hidden/>{es ? 'Probar WAV o MP3' : 'Preview WAV or MP3'}
       </Button>
-      {preview && <Button type="button" variant="ghost" onClick={() => selectFile()}>{es ? 'Quitar prueba' : 'Clear preview'}</Button>}
+      {previewing && <Button type="button" variant="ghost" onClick={() => selectFile()}>{es ? 'Quitar prueba' : 'Clear preview'}</Button>}
       <span role="status">{es ? 'Solo en este navegador. El archivo no se publica.' : 'Only in this browser. The file is not published.'}</span>
     </div>}
   </>

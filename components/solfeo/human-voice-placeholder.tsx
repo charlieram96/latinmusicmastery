@@ -1,34 +1,42 @@
 'use client'
 import {createContext, useContext, useId} from 'react'
 import {useTranslation} from '@/components/language-provider'
+import type { CourseSound } from '@/lib/solfeo/vocal-playback'
 import {useCourseVoice} from './aurielle-provider'
 import {Mic2, Piano} from 'lucide-react'
 
 export const LessonSoundInHeader = createContext(false)
+const choices = [
+ ['piano','Piano','Piano'],
+ ['aurielle','Voz femenina humana','Female singing voice'],
+ ['liam','Voz masculina humana','Male singing voice'],
+] as const
 
-export function LessonSoundChoice({voice:override, onChange:change}:{
-  voice?:boolean
-  onChange?:(voice:boolean)=>void
+export function LessonSoundChoice({sound:override, onChange:change, maleAvailable=true}:{
+  sound?:CourseSound
+  onChange?:(sound:CourseSound)=>void
+  maleAvailable?:boolean
 }){
  const es=useTranslation().locale==='es'
  const course=useCourseVoice()
- const voice=override??course.voice
+ const sound=override??(course.voice?course.singer:'piano')
  const onChange=override===undefined?course.choose:change
  const name=useId()
- return <fieldset data-narration-ignore className="flex min-w-0 flex-wrap items-center gap-1 rounded-xl border border-primary/70 bg-background p-1 text-sm text-foreground">
+ return <fieldset data-narration-ignore className="flex min-w-0 max-w-full flex-wrap items-center gap-1 rounded-xl border border-primary/70 bg-background p-1 text-sm text-foreground">
   <legend className="sr-only">{es?'Sonido de las notas':'Note sound'}</legend>
-  {[false,true].map(singing=>{
-   const disabled=singing&&!onChange
-   const selected=singing===voice
+  {choices.map(([value,spanish,english])=>{
+   const singing=value!=='piano'
+   const disabled=singing&&(!onChange||(value==='liam'&&!maleAvailable))
+   const selected=value===sound
    const Icon=singing?Mic2:Piano
-   const label=singing?(es?'Voz humana':'Human voice'):(es?'Piano digital':'Digital piano')
-   return <label key={label} className={`flex min-h-10 items-center gap-1.5 rounded-lg px-2.5 font-medium focus-within:ring-2 focus-within:ring-primary ${disabled?'text-muted-foreground':selected?'bg-primary text-primary-foreground':'cursor-pointer hover:bg-primary/10'}`}>
-    <input type="radio" className="sr-only" name={name} aria-label={label} aria-description={singing?(es?'Voz cantada generada por IA':'AI-generated singing voice'):undefined} checked={selected} disabled={disabled} onChange={()=>onChange?.(singing)}/>
+   const label=es?spanish:english
+   return <label key={value} className={`flex min-h-10 items-center gap-1.5 rounded-lg px-2.5 font-medium focus-within:ring-2 focus-within:ring-primary ${disabled?'text-muted-foreground':selected?'bg-primary text-primary-foreground':'cursor-pointer hover:bg-primary/10'}`}>
+    <input type="radio" className="sr-only" name={name} aria-label={label} aria-description={singing?(es?'Voz cantada generada por IA':'AI-generated singing voice'):undefined} checked={selected} disabled={disabled} onChange={()=>onChange?.(value)}/>
     <Icon aria-hidden size={16}/>{label}
     {disabled&&<span className="text-xs font-normal">{es?'(pendiente)':'(pending)'}</span>}
    </label>
   })}
-  {voice&&course.unavailable&&<span className="px-2 text-xs" role="status">{es?'No se pudo cargar la voz. Inténtalo de nuevo o elige Piano digital.':'Could not load the voice. Try again or choose Digital piano.'}</span>}
+  {sound!=='piano'&&course.unavailable&&<span className="px-2 text-xs" role="status">{es?'No se pudo cargar la voz. Inténtalo de nuevo o elige Piano.':'Could not load the voice. Try again or choose Piano.'}</span>}
  </fieldset>
 }
 

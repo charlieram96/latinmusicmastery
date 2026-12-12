@@ -13,7 +13,9 @@ vi.mock('../aurielle-recordings.json',()=>({
 describe('sung question engravings',()=>{
   it('only enables matching published takes',()=>{
     expect(assessmentVoice('staff.svg')).toBe('/local-course-assets/solfeo/aurielle/0123456789abcdef.mp3')
+    expect(assessmentVoice('staff.svg','liam')).toBe('/local-course-assets/solfeo/liam/0123456789abcdef.mp3')
     expect(assessmentVoice('missing.wav')).toBeNull()
+    expect(assessmentVoice('missing.wav','liam')).toBeNull()
     expect(assessmentScore('signature.svg')).toBeUndefined()
     expect(assessmentScore('staff.svg')?.slice(0,2)).toEqual([80,3])
   })

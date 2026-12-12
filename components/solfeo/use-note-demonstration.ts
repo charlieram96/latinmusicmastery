@@ -32,13 +32,13 @@ export function useNoteDemonstration({bpm=100,metronome=true,countInBars=1,onDem
      if(!options.neutral && !(options.preview && score.events.length===1)){
       for(const tempo of new Set([bpm,100,80,96,75,60,120])){
        const phrase=tempo===bpm?score:demonstrationScore(notes,tempo)
-       const url=performanceUrl(phrase)
+       const url=performanceUrl(phrase,course.singer)
        if(!url)continue
        recording=await loadPerformance(ctx,url,phrase.duration,tempo/bpm)
        break
       }
      }
-     if(!recording)passages=await loadPassages(ctx,score,options.neutral,options.original)
+     if(!recording)passages=await loadPassages(ctx,score,options.neutral,options.original,course.singer)
     }catch{
      if(id===generation.current){stop();course.fallback?.()}
      return

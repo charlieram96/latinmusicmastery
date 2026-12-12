@@ -1,7 +1,7 @@
 import type {BookAudio} from '@/components/solfeo/use-book-audio'
 import {sungEvents} from './aurielle'
 import {lessonNote} from './notes'
-import {loadPerformance,performanceUrl,vocalUrl} from './vocal-playback'
+import {loadPerformance,performanceUrl,vocalUrl,type Singer} from './vocal-playback'
 import recordings from './aurielle-recordings.json'
 
 type Note = BookAudio['events'][number]
@@ -9,14 +9,14 @@ type Cue = {url:string;seconds:number;from:number;to:number;rate:number}
 export type Audition = {score:BookAudio;event:Note}
 
 // Always use the written syllable. C# and Db sound at the same frequency,
-// but Aurielle sings "do" for the former and "re" for the latter.
+// but the singer uses "do" for the former and "re" for the latter.
 const bookmarks=Object.entries(recordings.cues).map(([name,[key,seconds,from,to]])=>{
   const neutral=name.startsWith('la/')
   const midi=neutral?Number(name.slice(3)):lessonNote(name).midi
-  return {name,neutral,midi,url:vocalUrl(String(key)),seconds:Number(seconds),from:Number(from),to:Number(to)}
+  return {name,neutral,midi,key:String(key),seconds:Number(seconds),from:Number(from),to:Number(to)}
 })
 
-export function auditionCue(note:Note,neutral=false,original?:Audition):Cue {
+export function auditionCue(note:Note,neutral=false,original?:Audition,singer?:Singer):Cue {
   const written=lessonNote(note.pitch)
   if(!neutral && original){
     const {score,event}=original
@@ -25,7 +25,7 @@ export function auditionCue(note:Note,neutral=false,original?:Audition):Cue {
     const solo=event.gain>0 && !event.endFrequency && event.duration>=.32 &&
       event.pitch===note.pitch && Math.abs(event.frequency-note.frequency)<.6 &&
       notes.includes(event) && !notes.some(e=>e!==event && e.start<end-.001 && e.start+e.duration>event.start+.001)
-    const url=solo && performanceUrl(score)
+    const url=solo && performanceUrl(score,singer)
     if(url){
       // Consonants can precede the beat (especially "sol" and "si").
       // Use the available gap without including the preceding vowel.
@@ -38,23 +38,24 @@ export function auditionCue(note:Note,neutral=false,original?:Audition):Cue {
   // of its own. Seek the same syllable in a released course performance.
   let best:typeof bookmarks[number]|undefined
   for(const entry of bookmarks){
-    if(!entry.url || entry.neutral!==neutral || (!neutral && entry.name[0]!==written.name[0]))continue
+    if(entry.neutral!==neutral || (!neutral && entry.name[0]!==written.name[0]))continue
     if(!best || Math.abs(entry.midi-written.midi)<Math.abs(best.midi-written.midi))best=entry
     if(best.midi===written.midi)break
   }
-  if(!best?.url)throw Error('Missing vocal passage')
-  const {url,seconds,from,to,midi}=best
+  const url=best&&vocalUrl(best.key,singer)
+  if(!best||!url)throw Error('Missing vocal passage')
+  const {seconds,from,to,midi}=best
   return {url,seconds,from:Math.max(0,from-.035),to,rate:2**((written.midi-midi)/12)}
 }
 
 export type VocalPassage = {note:Note;buffer:AudioBuffer;cue:Cue;level:number}
-export async function loadPassages(ctx:AudioContext,score:BookAudio,neutral=false,original?:Audition){
+export async function loadPassages(ctx:AudioContext,score:BookAudio,neutral=false,original?:Audition,singer?:Singer){
   const buffers=new Map<string,Promise<AudioBuffer>>()
   const notes=sungEvents(score)
   const voices=new Map<number,number>()
   for(const note of notes)voices.set(note.start,(voices.get(note.start)??0)+1)
   return Promise.all(notes.map(async note=>{
-    const cue=auditionCue(note,neutral,original)
+    const cue=auditionCue(note,neutral,original,singer)
     let pending=buffers.get(cue.url)
     if(!pending){
       pending=loadPerformance(ctx,cue.url,cue.seconds,1)

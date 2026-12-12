@@ -3,8 +3,10 @@
 const fs=require('node:fs'), crypto=require('node:crypto')
 const {createClient}=require('@supabase/supabase-js')
 const root='local-artifacts/solfeo-course/Aurielle'
-const dir='public/local-course-assets/solfeo/aurielle'
-const release='2026-12-11-aurielle'
+const singer=process.argv.includes('--liam')?'Liam':'Aurielle'
+const dir='public/local-course-assets/solfeo/'+singer.toLowerCase()
+const release=singer==='Liam'?'2026-12-12-liam':'2026-12-11-aurielle'
+const pilot='M01-L1.1-Clase-P04-Ej01-Escala-de-Do-mayor-'+singer+'-100bpm.mp3'
 const manifestFile='lib/release/manifest.json'
 const read=file=>JSON.parse(fs.readFileSync(file,'utf8'))
 const manifest=read(manifestFile)
@@ -17,7 +19,9 @@ const hash=data=>crypto.createHash('sha256').update(data).digest('hex')
 for(const row of fs.readdirSync('local-artifacts/solfeo-course/Respaldos',{recursive:true})){
  if(!row.endsWith('.json'))continue
  const record=read('local-artifacts/solfeo-course/Respaldos/'+row)
- if(record.Clave)cache.set(record.Clave,Object.entries(record.SHA256).find(([name])=>name.endsWith('.mp3'))[1])
+ if(record.Voz!==singer)continue
+ const [name,sha]=Object.entries(record.SHA256).find(([name])=>name.endsWith('.mp3'))
+ if(record.Clave||name===pilot)cache.set(record.Clave||pilot,sha)
 }
 // Bookmarks into the released performances for interactive notes that have
 // no solo passage in their own example (e.g. a chord or a keyboard diagram).
@@ -46,12 +50,15 @@ async function main(){
    store=createClient(process.env.NEXT_PUBLIC_SUPABASE_URL,process.env.SUPABASE_SERVICE_ROLE_KEY,{auth:{persistSession:false}}).storage.from(bucket)
  }
  const entries={}, files=fs.readdirSync(dir).filter(f=>/^[0-9a-f]{16}\.mp3$/.test(f)&&tracks.has(f.slice(0,16))).sort()
+ const queue=[...files,pilot]
  let next=0, changed=0
  async function worker(){
-  while(next<files.length){
-   const name=files[next++],id=name.slice(0,16)
-   const file=dir+'/'+name, data=fs.readFileSync(file),sha=hash(data)
+  while(next<queue.length){
+   const name=queue[next++],id=name===pilot?name:name.slice(0,16)
+   const file=(name===pilot?'public/local-course-assets/solfeo/lesson-1-1':dir)+'/'+name
+   const data=fs.readFileSync(file),sha=hash(data)
    if(cache.get(id)!==sha)throw Error('Missing matching backup: '+file)
+   if(singer==='Liam' && name!==pilot && manifest.files['public/local-course-assets/solfeo/aurielle/'+name]?.sha===sha)throw Error('Duplicate singer audio '+name)
    if(!upload||manifest.files[file]?.sha===sha)continue
    const key='releases/'+release+'/'+file.slice(7)
    for(let attempt=0;attempt<4;attempt++){
@@ -77,6 +84,14 @@ async function main(){
    fs.writeFileSync(manifestFile,JSON.stringify(manifest,null,2)+'\n')
  }
  const keys=files.map(f=>f.slice(0,16)),set=new Set(keys)
+ if(singer==='Liam'){
+   // Both voices use exactly the same musical keys, lesson map and beat grid.
+   const primary=read('lib/solfeo/aurielle-recordings.json')
+   const missing=primary.keys.filter(k=>!set.has(k))
+   console.log({singer,upload,changed,files:keys.length,missing:missing.length})
+   if(!process.argv.includes('--partial')&&(missing.length||primary.keys.length!==keys.length))throw Error('Incomplete alternate voice')
+   return
+ }
  const ready=catalog.filter(x=>set.has(x.key))
  const quiz=Object.fromEntries(ready.filter(x=>x.src).map(x=>[x.src,x.key]))
  const images=Object.fromEntries(ready.filter(x=>x.src?.endsWith('.svg')).map(x=>[
