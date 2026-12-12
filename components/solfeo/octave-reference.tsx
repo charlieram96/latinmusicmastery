@@ -1,12 +1,13 @@
 'use client'
 import {useEffect,useState} from 'react'
+import {Volume2} from 'lucide-react'
 import {useTranslation} from '@/components/language-provider'
 import {Button} from '@/components/ui/button'
 import {Dialog,DialogContent,DialogTitle,DialogDescription} from '@/components/ui/dialog'
 import {GardenFrame} from '@/components/solfeo-kids/first-garden'
 import {KnowledgeChestIcon} from '@/components/solfeo-kids/knowledge-chest-icon'
 import {REFERENCE_PITCH_EVENT} from '@/lib/solfeo/reference-pitch'
-import {lessonNote} from '@/lib/solfeo/notes'
+import {C_MAJOR_OCTAVE,lessonNote} from '@/lib/solfeo/notes'
 import {useNoteDemonstration} from './use-note-demonstration'
 import s from './octave-reference.module.css'
 import {useLearningMode} from '@/components/learning-mode/store'
@@ -59,12 +60,23 @@ export function PianoReferences({compact=false}:{compact?:boolean}){
 }
 export function OctaveReferencePage({kids=false}:{kids?:boolean}){
  const {locale}=useTranslation(),es=locale==='es'
+ const audio=useNoteDemonstration({metronome:false,countInBars:0})
  const title=es?'Un mismo nombre, diferentes alturas':'One name, different pitches'
  const explanation=<><p>{es?'La música recorre una gran extensión de sonidos, desde los más graves hasta los más agudos. Los nombres Do, Re, Mi, Fa, Sol, La y Si se repiten en diferentes registros. Por eso, el nombre de una nota por sí solo no siempre nos dice qué altura queremos.':'Music spans a wide range of pitches, from low to high. Note names repeat in different registers, so a name alone does not always identify the pitch we mean.'}</p>
  <h3>{es?'¿Qué es una octava?':'What is an octave?'}</h3><p>{es?'La distancia musical entre dos notas se llama intervalo. Una octava justa separa una nota de la siguiente aparición del mismo nombre y alteración, hacia el agudo o hacia el grave. De un Do al siguiente Do contamos ocho nombres, incluyendo ambos extremos.':'The musical distance between two notes is an interval. A perfect octave separates a note from the next occurrence of the same name and accidental, higher or lower. From one C to the next C, we count eight note names, including both ends.'}</p></>
  const more=<><p>{es?'Al subir una octava, la frecuencia se duplica; al bajar, se reduce a la mitad. La frecuencia es el número de vibraciones por segundo.':'Going up an octave doubles the frequency; going down halves it. Frequency is the number of vibrations per second.'}</p><p>{es?'La notación científica añade un número para identificar cada octava. En este curso, Do4 es el Do central. El número cambia al llegar al siguiente Do: después de Si4 viene Do5. El número no indica una línea ni una duración.':'Scientific pitch notation adds a number to identify each octave. In this course, C4 is middle C. The number changes at the next C: B4 is followed by C5. It does not indicate a staff line or a duration.'}</p><p>{es?'Como referencia acústica, Do0 corresponde aproximadamente a 16,35 Hz, usando La4 = 440 Hz. Está cerca del extremo inferior de la audición humana, sin ser un límite exacto para todas las personas. El piano estándar de 88 teclas abarca desde La0 hasta Do8.':'As an acoustic reference, C0 is approximately 16.35 Hz with A4 = 440 Hz. It is near the lower end of human hearing, not an exact limit for everyone. A standard 88-key piano spans A0 to C8.'}</p></>
  const body=<div className={s.body}>{kids?<p>{es?'¡Los nombres vuelven a aparecer! Un Do puede sonar más grave y otro Do más agudo. Abre el teclado y descubre dónde vive cada uno.':'The names appear again! One C can sound lower and another higher. Open the keyboard to find each one.'}</p>:explanation}
- <p className={s.small}>{es?'Contamos ocho nombres (estos números cuentan posiciones, no octavas):':'Count eight names (these numbers count positions, not octaves):'}</p><div className={s.sequence}>{(es?['Do','Re','Mi','Fa','Sol','La','Si','Do']:['C','D','E','F','G','A','B','C']).map((n,i)=><span key={i}><strong>{n}</strong><small>{i+1}</small></span>)}</div>
+ <p className={s.small}>{es?'Toca cada nota para escucharla. Los números del 1 al 8 indican su posición en la escala.':'Tap each note to hear it. The numbers from 1 to 8 show each note’s position in the scale.'}</p>
+ <div className={s.sequence} role="group" aria-label={es?'Una octava de Do a Do':'One octave from C to C'}>
+  {C_MAJOR_OCTAVE.map(({name:pitch,frequency},index)=>{
+   const note=label(pitch[0],es)
+   return <button key={pitch} type="button" data-pitch={pitch} data-sounding={audio.active===index||undefined}
+     aria-label={es?`Escuchar ${note}, posición ${index+1} de 8`:`Play ${note}, position ${index+1} of 8`}
+     onClick={()=>void audio.play([{pitch,frequency,beats:1.5,index}],{preview:true})}>
+    <strong>{note}</strong><small>{index+1}</small><Volume2 size={15} aria-hidden="true"/>
+   </button>
+  })}
+ </div>
  <p>{es?'De un Do al siguiente Do: una octava. Podemos recorrerla hacia arriba o hacia abajo.':'From one C to the next C: one octave, upward or downward.'}</p>
  {!kids&&more}
  {kids&&<p>{es?'El número nos ayuda a distinguir las octavas. Do4 es el Do central; Do3 está una octava más abajo y Do5 una más arriba.':'The number helps us distinguish octaves. C4 is middle C; C3 is one octave lower and C5 is one octave higher.'}</p>}

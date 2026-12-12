@@ -20,7 +20,7 @@ it('auditions only the selected key in both piano sizes and synchronizes the sta
  const key=host.querySelector('[data-piano-white="C4"]')!
  expect(key.getAttribute('role')).toBe('button')
  await act(async()=>key.dispatchEvent(new MouseEvent('click',{bubbles:true})))
- expect(audio.play).toHaveBeenLastCalledWith([{frequency:lessonNote('C4').frequency,beats:1.5,index:0}],{preview:true})
+ expect(audio.play).toHaveBeenLastCalledWith([{pitch:'C4',frequency:lessonNote('C4').frequency,beats:1.5,index:0}],{preview:true})
  const calls=audio.play.mock.calls.length
  await act(async()=>host.querySelector('[data-piano-white="D4"]')!.dispatchEvent(new MouseEvent('click',{bubbles:true})))
  expect(audio.play).toHaveBeenCalledTimes(calls)

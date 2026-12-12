@@ -4,7 +4,7 @@ import {courseQuestions} from '@/lib/solfeo/course-assessment'
 import Link from 'next/link'
 import {LessonSoundChoice,LessonSoundInHeader} from './human-voice-placeholder'
 import {LessonPageMenu} from './lesson-page-menu'
-import {lessonPageTitles} from '@/lib/solfeo/lesson-page-titles'
+import {lessonPageOrder} from '@/lib/solfeo/lesson-page-titles'
 import { useAchievementReturnState } from '@/hooks/use-achievement-return-state'
 import {clefPractices} from './clef-practice'
 import {ledgerPractices} from './ledger-practice'
@@ -104,8 +104,10 @@ export function FirstSolfeoDocumentLesson({nextHref:nextHrefOverride,exercise=fa
  const manual=book??moduleOneTeachingLessons[lessonNumber-1],classId=book?.id??`local-solfeo-m01-c${String(lessonNumber).padStart(2,'0')}`
  const world=childFriendly?'kids':'classic'
  const pages=manual.pages.filter((entry:ManualPage)=>!entry.world||entry.world===world)
- const pageTitles=lessonPageTitles(pages.map(p=>bookText(p.title,locale)),book?.module??1,book?.number??lessonNumber,es)
- if(continuous){pageTitles.pop();if(!hasCover)pageTitles.shift()}
+ const writingIndex=hasClefHistory?pages.findIndex(p=>p.blocks.some(b=>b.type==='treble-writing')):-1
+ const pageOrder=lessonPageOrder(pages.map(p=>bookText(p.title,locale)),book?.module??1,book?.number??lessonNumber,es,writingIndex)
+ if(continuous){pageOrder.pop();if(!hasCover)pageOrder.shift()}
+ const pageTitles=pageOrder.map(entry=>entry.title)
  const last=pageTitles.length-1
  const completionPage=continuous?-1:last
  const introPage=hasCover?0:-1
@@ -120,7 +122,9 @@ export function FirstSolfeoDocumentLesson({nextHref:nextHrefOverride,exercise=fa
    if(panel&&target)panel.scrollTo({top:panel.scrollTop+target.getBoundingClientRect().top-panel.getBoundingClientRect().top,behavior:'instant'})
   }else lessonTop.current?.scrollIntoView({block:'start',behavior:'instant'})
  },[classId,page,tab,practiceIndex,sectionVisit,childFriendly])
- const contentIndex=page-Number(hasCover)-(hasHistory?1:0)-(hasClefHistory?1:0)-(hasRhythmHistory?2:0)
+ const contentIndex=pageOrder[page]?.contentIndex??-1
+ const octavePage=pageOrder[page]?.kind==='octave'
+ const clefLocationPage=hasClefHistory&&contentIndex===0
  const title=bookText(manual.title,locale)
  const readingTitle=repertoire?`${es?'Lección':'Lesson'} ${book?.displayNumber}`:title
  const currentPage=pages[contentIndex]&&repertoire?{...pages[contentIndex],title:readingTitle}:pages[contentIndex]
@@ -151,7 +155,7 @@ export function FirstSolfeoDocumentLesson({nextHref:nextHrefOverride,exercise=fa
   </div>}
   <LessonSoundInHeader.Provider value={tab<2}>
   {tab===0?<SplitWorkspace controller={workspace} initialHeight={680} sizing="content" music={
-   <article data-flow-page={pages[contentIndex]?.blocks.some(b=>b.kind==='pyramid')||(hasRhythmHistory&&(page===1||page===2||page===3))||(hasHistory&&page===1)||(hasClefHistory&&(page===2||page===3))||(page===completionPage&&!CoverRenderer&&(book?.module??1)===1&&(book?.number??lessonNumber)===1)||(book&&book.module>=3&&page!==introPage&&page!==completionPage)||undefined} ref={narrationTarget} lang={locale} aria-label={es?'Lección por páginas':'Paged lesson'} className={`${styles.page} ${pages[contentIndex]?.blocks[0]?.type==='manual-cover'?styles.greenPage:''}`} aria-live="polite">
+   <article data-flow-page={pages[contentIndex]?.blocks.some(b=>b.kind==='pyramid')||(hasRhythmHistory&&(page===1||page===2||page===3))||(hasHistory&&page===1)||octavePage||clefLocationPage||(page===completionPage&&!CoverRenderer&&(book?.module??1)===1&&(book?.number??lessonNumber)===1)||(book&&book.module>=3&&page!==introPage&&page!==completionPage)||undefined} ref={narrationTarget} lang={locale} aria-label={es?'Lección por páginas':'Paged lesson'} className={`${styles.page} ${pages[contentIndex]?.blocks[0]?.type==='manual-cover'?styles.greenPage:''}`} aria-live="polite">
     <div key={`${page}:${locale}`} tabIndex={0} role="region" aria-label={es?'Contenido de la página':'Page content'} className={styles.content}>
      {page===introPage && book?.displayModule===8 && book.displayNumber===4 && <aside className="mx-auto mb-3 max-w-4xl rounded-xl border-2 border-orange-500 p-4">
       <strong className="text-lg">{es?'Cómo practicar el trémolo en esta clase':'How to practice tremolo in this lesson'}</strong>
@@ -160,7 +164,7 @@ export function FirstSolfeoDocumentLesson({nextHref:nextHrefOverride,exercise=fa
       <p><b>{es?'Dos alturas. ':'Two pitches. '}</b>{es?'Practica en el piano digital del ejemplo. Alterna F para mi4 y J para sol4. En una pantalla táctil, toca directamente las dos teclas marcadas.':'Use the digital piano in the example. Alternate F for E4 and J for G4. On a touchscreen, tap the two marked piano keys.'}</p>
      </aside>}
      <div className={page===introPage||page===completionPage?styles.cover:undefined}>
-      {hasRhythmHistory&&(page===1||page===2)?<RhythmHistory key={page} kids={childFriendly} part={page-1}/>:hasStaffHistory&&page===introPage?<StaffLessonCover kids={childFriendly} onStart={()=>go(1)}/>:hasStaffHistory&&page===1?<StaffHistoryIntro/>:hasClefHistory&&page===1?<ClefHistoryIntro kids={childFriendly}/>:hasClefHistory&&page===2?<OctaveReferencePage kids={childFriendly}/>:(page===introPage||page===completionPage)&&CoverRenderer?<CoverRenderer complete={page===completionPage}/>:page===completionPage&&(book?.module??1)===1&&(book?.number??lessonNumber)===1?<section className={styles.noteNamesConclusion}>
+      {hasRhythmHistory&&(page===1||page===2)?<RhythmHistory key={page} kids={childFriendly} part={page-1}/>:hasStaffHistory&&page===introPage?<StaffLessonCover kids={childFriendly} onStart={()=>go(1)}/>:hasStaffHistory&&page===1?<StaffHistoryIntro/>:hasClefHistory&&page===1?<ClefHistoryIntro kids={childFriendly}/>:octavePage?<OctaveReferencePage kids={childFriendly}/>:(page===introPage||page===completionPage)&&CoverRenderer?<CoverRenderer complete={page===completionPage}/>:page===completionPage&&(book?.module??1)===1&&(book?.number??lessonNumber)===1?<section className={styles.noteNamesConclusion}>
        <small>{es?'ORIGEN Y NOMBRES DE LAS NOTAS':'ORIGINS AND NOTE NAMES'}</small>
        <h2>{es?'¡Ya conoces los nombres de las notas!':'You know the names of the notes!'}</h2>
        <p>{es?'Conociste las notas, sus letras y su historia. Escucha sus sonidos una vez más y prepárate para practicar.':'You explored notes, their letters and their history. Listen to their sounds once more and get ready to practice.'}</p>
@@ -173,7 +177,7 @@ export function FirstSolfeoDocumentLesson({nextHref:nextHrefOverride,exercise=fa
        <p className={styles.conclusionReminder}>{es?'Grave y agudo: cambia la altura. Corto y largo: cambia la duración. El silencio es tiempo sin sonido.':'Low and high: pitch changes. Short and long: duration changes. Silence is time without sound.'}</p>
        <p>{es?'Cuando estés listo, continúa a «Escucha y repite».':'When you are ready, continue to “Listen and repeat”.'}</p>
       </section>:page===introPage||page===completionPage?<LessonStartCard inFlow showAction title={page===introPage?title:(es?['¡Bien hecho!','¡Sigues progresando!','¡Un paso más!'][(lessonNumber-1)%3]:'Well done!')} label={page===introPage?`${childFriendly?(es?"SOLFEO INFANTIL · CLASE":"SOLFEGE FOR KIDS · LESSON"):(es?"SOLFEO APLICADO · CLASE":"APPLIED SOLFEGE · LESSON")} ${book?.displayModule??book?.module??1}.${book?.displayNumber??book?.number??lessonNumber}`:(es?'LECCIÓN COMPLETADA':'LESSON COMPLETE')} instructor={page===introPage?'Raffy Pérez':undefined} detail={page===introPage?(es?'Lee, escucha y comprende. Avanza una página a la vez, a tu ritmo.':'Read, listen and understand. Turn one page at a time, at your own pace.'):book?.courseFarewell?(es?'Has completado las cuarenta lecturas de este repertorio.':'You have completed all forty songs in this repertoire.'):(book?.lessonOnly?(es?'Terminaste la lección. Puedes repasar sus páginas o continuar a la siguiente clase.':'You have completed the lesson. Review its pages or continue to the next class.'):(es?'Terminaste la explicación. Continúa al ejercicio para aplicar lo aprendido.':'You have completed the lesson. Continue to the exercise to apply what you have learned.'))} pills={page===completionPage&&!CoverRenderer&&(book?.module??1)===1&&(book?.number??lessonNumber)===1?[]:es?['Escucha','Lectura','Precisión']:['Listen','Read','Precision']} action={page===completionPage?(book?.courseFarewell?(es?'Finalizar curso':'Finish course'):book?.lessonOnly?(es?'Siguiente clase':'Next lesson'):(es?'Ir al ejercicio':'Go to exercise')):(es?'Empezar lección':'Start lesson')} onStart={()=>page===completionPage?(book?.lessonOnly?window.location.assign(nextHref):selectSection(1)):go(page+1)}>{page===completionPage&&(book?.module??1)===1&&(book?.number??lessonNumber)===1&&<SolfegeVoiceSample settings={settings}/>}</LessonStartCard>:PageRenderer?<PageRenderer page={currentPage} settings={settings}/>:<ManualBookPage key={page} page={currentPage} settings={settings}/>}
-    {hasClefHistory&&page===3&&<PianoReferences compact/>}</div></div>
+    {clefLocationPage&&<PianoReferences compact/>}</div></div>
 <div data-lesson-page-controls className="relative z-10 flex justify-center border-t bg-background px-3 py-3">   <nav aria-label={es?'Páginas de la lección':'Lesson pages'} className={styles.navigation}>
     <Button variant="outline" asChild={page===0&&!!previousDestination?.href} disabled={page===0&&!previousDestination} onClick={page===0?previousDestination?.onClick:()=>go(page-1)} aria-label={page===0?(es?'Anterior: ':'Previous: ')+(previousDestination?.title??''):(es?'Página anterior':'Previous page')}>{page===0&&previousDestination?.href?<Link href={previousDestination.href}><ChevronLeft size={18}/><span className="ml-1 hidden sm:inline">{es?'Anterior':'Previous'}</span></Link>:<><ChevronLeft size={18}/><span className="ml-1 hidden sm:inline">{es?'Página anterior':'Previous page'}</span></>}</Button>
     {isRepertoire?<span className="self-center font-medium">{readingTitle}</span>:<LessonPageMenu page={page} titles={pageTitles} onSelect={go} es={es}/>}

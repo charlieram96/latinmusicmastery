@@ -12,6 +12,7 @@ import {LessonSoundChoice} from '../human-voice-placeholder'
 import {AurielleProvider} from '../aurielle-provider'
 import {StaircaseRecordingProvider} from '../staircase-voice'
 import {NoteNameStaircase} from '../note-name-staircase'
+import {OctaveReferencePage} from '../octave-reference'
 import {IntervalExampleView} from '../interval-example'
 import {useNoteDemonstration} from '../use-note-demonstration'
 
@@ -85,6 +86,43 @@ it('uses one selector for staff and keyboard, cancels on change, and never displ
   act(()=>option('Voz femenina humana').click())
   await hit()
   expect(vocals).toHaveLength(3)
+})
+it.each([false,true])('plays the eight 1.3 octave buttons with either voice or piano (kids=%s)',async kids=>{
+  const pitches=['C4','D4','E4','F4','G4','A4','B4','C5']
+  act(()=>root.render(<AurielleProvider id="local-solfeo-kids-m01-c03">
+    <LessonSoundChoice/>
+    <OctaveReferencePage kids={kids}/>
+  </AurielleProvider>))
+  const buttons=Array.from(host.querySelectorAll<HTMLButtonElement>('button[data-pitch]'))
+  expect(buttons.map(b=>b.dataset.pitch)).toEqual(pitches)
+  expect(buttons.map(b=>b.textContent)).toEqual(['Do1','Re2','Mi3','Fa4','Sol5','La6','Si7','Do8'])
+  expect(new Set(buttons.map(b=>b.ariaLabel)).size).toBe(8)
+  for(const singer of ['aurielle','liam'] as const){
+    act(()=>option(singer==='liam'?'Voz masculina humana':'Voz femenina humana').click())
+    for(const pitch of pitches){
+      const expected=auditionCue(demonstrationScore([step(pitch)],100).events[0],false,undefined,singer)
+      vi.stubGlobal('fetch',vi.fn(async()=>response(expected.seconds)))
+      await hit(`button[data-pitch="${pitch}"]`)
+      expect(fetch).toHaveBeenCalledWith(expected.url)
+      expect(vocals.at(-1)?.start).toHaveBeenCalledWith(expect.any(Number),expected.from,expect.any(Number))
+    }
+  }
+  expect(vocals).toHaveLength(16)
+  expect(piano).toHaveLength(0)
+  act(()=>option('Piano').click())
+  expect(vocals.at(-1)?.stop).toHaveBeenCalledOnce()
+  vi.useFakeTimers()
+  try{
+    for(const button of buttons){
+      await act(async()=>button.click())
+      act(()=>{vi.advanceTimersByTime(40)})
+      expect(Array.from(host.querySelectorAll('button[data-sounding="true"]'))).toEqual([button])
+    }
+    expect(piano.map(n=>n.frequency.value)).toEqual(pitches.map(p=>lessonNote(p).frequency))
+    expect(piano[7].frequency.value).toBeCloseTo(2*piano[0].frequency.value)
+    act(()=>{vi.advanceTimersByTime(1000)})
+    expect(host.querySelector('[data-sounding]')).toBeNull()
+  }finally{vi.useRealTimers()}
 })
 it.each([false,true])('looks up written staircase pitches once for both registers (kids=%s)',async kids=>{
   const pause=vi.spyOn(HTMLMediaElement.prototype,'pause').mockImplementation(()=>{})

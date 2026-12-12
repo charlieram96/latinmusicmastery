@@ -3,7 +3,7 @@ import type {BookAudio} from '@/components/solfeo/use-book-audio'
 import {performanceKey,sungEvents} from '../../../lib/solfeo/aurielle'
 import {bookAudioSections} from '../../../lib/solfeo/book-audio-timeline'
 import {readingTempo,withReadingTempo} from '../../../lib/solfeo/reading-tempo'
-import {lessonNote} from '../../../lib/solfeo/notes'
+import {C_MAJOR_OCTAVE,lessonNote} from '../../../lib/solfeo/notes'
 import {repeatRouteAudio, type RepeatRoute} from '../../../lib/solfeo/repeat-routes'
 
 const root='local-artifacts/solfeo-course'
@@ -143,7 +143,10 @@ for (const [mi,m] of outline.sections.entries()){
        tune({...base,page:3},['E4','G4','B4','D5','F5'],1,100)
        tune({...base,page:3},['F4','A4','C5','E5'],1,100)
       }
-      if(li===2)for(const row of CLEF_NOTE_JOURNEYS)tune({...base,page:4,title:row.es},row.notes.map(n=>n[0]),1.5,100)
+      if(li===2){
+       tune({...base,page:4,title:'Una octava de Do a Do'},C_MAJOR_OCTAVE.map(n=>n.name),1.5,100)
+       for(const row of CLEF_NOTE_JOURNEYS)tune({...base,page:5,title:row.es},row.notes.map(n=>n[0]),1.5,100)
+      }
       const loc={...base,page:li===4?4:2}
       if(li===3){
        const v=first.vectors['b66cddc8198c7b01']
