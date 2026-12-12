@@ -26,7 +26,10 @@ export async function GET(request: Request, { params }: { params: Promise<{ asse
     const headers = new Headers({
       'Content-Type': 'audio/mpeg',
       'Accept-Ranges': 'bytes',
-      'Cache-Control': upstream.status === 200 ? 'public, max-age=3600, s-maxage=86400' : 'no-store',
+      // The shared edge cache can return a cached 200 for a later seek.
+      // Cache complete files in the listener's browser only.
+      'Cache-Control': upstream.status === 200 ? 'private, max-age=3600' : 'no-store',
+      'Vary': 'Range',
     })
     for (const name of ['content-length', 'content-range', 'etag', 'last-modified']) {
       const value = upstream.headers.get(name)

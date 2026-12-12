@@ -39,6 +39,8 @@ it.each(['liam','aurielle','lesson-1-1'])('streams %s without redirects or forwa
   expect(result.headers.has('location')).toBe(false)
   expect(result.headers.has('set-cookie')).toBe(false)
   expect(result.headers.get('content-type')).toBe('audio/mpeg')
+  expect(result.headers.get('cache-control')).toBe('private, max-age=3600')
+  expect(result.headers.get('vary')).toBe('Range')
   expect(result.headers.get('content-length')).toBe('3')
   expect(await result.text()).toBe('mp3')
 })
