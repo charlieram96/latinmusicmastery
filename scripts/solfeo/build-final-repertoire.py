@@ -333,7 +333,7 @@ def introductory_c_major_reading():
         'F4/4 D4/4 E4/4 C4/4', 'D4/4 E4/4 C4/2',
     ))
 
-def e_major_reading():
+def e_major_to_a_major_reading():
     return transcribe((
         'E4/8t F#4/8t G#4/8t A4/8t G#4/8t F#4/8t E4/4 B3/4',
         'C#4/8t D#4/8t E4/8t F#4/8t G#4/8t A4/8t F#4/4 rest/4',
@@ -344,16 +344,16 @@ def e_major_reading():
         'A4/8t B4/8t A4/8t A4/4 G#4/8t A4/8t G#4/8t A4/4',
         'F#4/8t G#4/8t A4/8t G#4/8t F#4/8t E4/8t E4/4 rest/4',
         'A4/8. E4/16 A4/8. B4/16 C#5/4 A4/4',
-        'B4/8t C#5/8t D#5/8t C#5/8 B4/8 A4/4 rest/4',
+        'B4/8t C#5/8t D5/8t C#5/8 B4/8 A4/4 rest/4',
         'F#4/8. B4/16 B4/4 E4/8. A4/16 A4/4',
         'B4/8t A4/8t G#4/8t F#4/8t E4/8t F#4/8t A4/4 rest/4',
         'A4/8 E4/8 A4/8 B4/8 C#5/4 A4/4',
-        'D#5/8t E5/8t D#5/8t C#5/8 B4/8 A4/4 rest/4',
+        'D5/8t E5/8t D5/8t C#5/8 B4/8 A4/4 rest/4',
         'F#4/8 C#5/8 B4/4 E4/8. B4/16 A4/4',
         'E4/8 F#4/8 G#4/8 B4/8 A4/4 rest/4',
         'F#4/8 C#5/8 B4/4 E4/8. B4/16 A4/4',
         'E4/8 F#4/8 G#4/8 B4/8 A4/4 rest/4',
-        'A4/4 rest/4 C#5/4 rest/4', 'F#4/4 rest/4 D#5/4 rest/4',
+        'A4/4 rest/4 C#5/4 rest/4', 'F#4/4 rest/4 D5/4 rest/4',
         'G#4/4 rest/4 A4/4 rest/4',
     ))
 
@@ -539,6 +539,7 @@ def make_rows(number,key,meter,clef,bars):
              'barStyles':{},'beams':[],'tupletGroups':[],'nav':[],'slurNearHeads':True}
         if number==-16:row['startBarNumber']=112+start
         if number==-15:row['startBarNumber']=95+start
+        if number==-14 and start>=8:row['key']=SCALES['A'][1]
         if number==-13:
             if start==12:
                 row['keyChanges']={'1':-1}
@@ -647,7 +648,7 @@ def guidance(n):
     if n==-17:return ('Mantén el pulso durante los silencios de semicorchea. Cuando dos notas estén ligadas, canta la primera y prolonga su sonido durante la segunda.','Keep the beat through the sixteenth rests. When two notes are tied, sing the first and sustain its sound through the second.')
     if n==-18:return ('Vuelve a cantar la lectura. Marca las cuatro negras del compás mientras sostienes las notas ligadas.','Sing the reading again. Mark all four quarter-note beats as you sustain the tied notes.')
     if n==-16:return ('Siente dos pulsos por compás. Cada pulso reúne tres corcheas. El fa sostenido de la armadura se aplica en todas las octavas.','Feel two beats per bar, each spanning three eighth notes. The F sharp in the key signature applies in every octave.')
-    if n==-14:return ('La armadura de mi mayor lleva fa, do, sol y re sostenidos. Canta las tres corcheas de cada tresillo dentro de un pulso.','The E major key signature has F, C, G and D sharp. Sing the three eighth notes of each triplet within one beat.')
+    if n==-14:return ('En el compás 9, la melodía modula a la mayor. La armadura conserva fa, do y sol sostenidos. Desde ahí, canta re natural. Mantén las tres corcheas de cada tresillo dentro de un pulso.','In measure 9, the melody moves to A major. The key signature keeps F sharp, C sharp and G sharp. From there, sing D natural. Fit the three eighth notes of each triplet into one beat.')
     if n==-13:return ('La lectura comienza en la menor y pasa a do mayor. Ambas tonalidades comparten la armadura sin alteraciones. Al final del compás 13 aparece el si bemol de la nueva armadura. Desde el compás 14, lee en fa mayor.','The reading begins in A minor and moves to C major. Both keys share a key signature with no sharps or flats. The B flat at the end of bar 13 introduces F major, which starts in bar 14.')
     if n==-12:return ('En si menor, la armadura indica fa sostenido y do sostenido. En los compases 2 y 7, canta el la sostenido escrito junto a la nota. Desde el compás 9, en sol mayor, la armadura lleva solo fa sostenido.','In B minor, the key signature gives you F sharp and C sharp. In bars 2 and 7, sing the A sharp marked beside the note. From bar 9, the G major key signature has just F sharp.')
     if n==-11:return ('Cuenta dos pulsos por compás y reparte cada tresillo por igual dentro de un pulso. En el compás 76, la armadura añade re bemol a si bemol, mi bemol y la bemol.','Count two beats per bar and space each triplet evenly within one beat. At bar 76 the key signature adds D flat to B flat, E flat and A flat.')
@@ -719,7 +720,7 @@ def build():
     all_bars.insert(21, ('De la menor a do mayor y fa mayor','From A minor to C major and F major','Am','4/4',64,'G',a_minor_to_f_major_reading()))
     all_bars.insert(28, ('Re mayor en 6/4','D major in 6/4','D','6/4',72,'G',d_major_six_four_reading()))
     all_bars.insert(30, ('Sol mayor en 6/8','G major in 6/8','G','6/8',54,'G',g_major_six_eight_reading()))
-    all_bars.insert(39, ('Mi mayor','E major','E','4/4',64,'G',e_major_reading()))
+    all_bars.insert(39, ('De mi mayor a la mayor','From E major to A major','E','4/4',64,'G',e_major_to_a_major_reading()))
     syncopation=syncopated_c_major_reading()
     all_bars.insert(40, ('Síncopas en do mayor','Syncopation in C major','C','4/4',64,'G',syncopation))
     all_bars.insert(43, ('Repaso de síncopas en do mayor','Syncopation review in C major','C','4/4',64,'G',syncopation))

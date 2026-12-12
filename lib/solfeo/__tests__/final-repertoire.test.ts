@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { expect, it } from 'vitest'
 import { bookAudioTimeline } from '../book-audio-timeline'
 import { lessonNote } from '../notes'
+import { performanceUrl } from '../vocal-playback'
 import type { BookAudio } from '@/components/solfeo/use-book-audio'
 
 const root = 'local-artifacts/solfeo-course'
@@ -59,6 +60,30 @@ it('counts all 60 singing studies in both module titles and keeps the farewell s
   })
  }
  expect(book(41).courseFarewell).toBe(true)
+})
+
+it('changes from E major to A major at measure 9 of study 41 in both worlds',()=>{
+ const classic=book(56)
+ const kids=JSON.parse(readFileSync('local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m11-c57.json','utf8'))
+ expect(classic.displayNumber).toBe(41)
+ expect(kids.pages).toEqual(classic.pages)
+ expect(kids.vectors).toEqual(classic.vectors)
+ const diagram=classic.pages[0].blocks[1]
+ const rows=diagram.rows as (Row & {startBarNumber:number})[]
+ expect(rows.map(r=>[r.startBarNumber,r.key])).toEqual([[1,4],[5,4],[9,3],[13,3],[17,3],[21,3]])
+ const vector=classic.vectors[diagram.vector], audio:BookAudio=vector.audio
+ const bars=rows.flatMap(r=>r.bars)
+ expect(bars).toHaveLength(21)
+ const ds=audio.events.filter(e=>e.pitch.startsWith('D'))
+ expect(ds.map(e=>[Math.floor(e.start*audio.bpm/240)+1,e.pitch])).toEqual([
+  [2,'D#4'],[3,'D#4'],[6,'D#5'],[10,'D5'],[14,'D5'],[14,'D5'],[20,'D5']
+ ])
+ for(const e of ds){
+  expect(vector.notes[e.visualIndex].pitch).toBe(e.pitch)
+  expect(e.frequency).toBeCloseTo(lessonNote(e.pitch).frequency)
+ }
+ expect(performanceUrl(audio,'aurielle')).toBeTruthy()
+ expect(performanceUrl(audio,'liam')).toBeTruthy()
 })
 
 it('matches the written meter, clef, note frequencies and click grid across all 960 measures',()=>{
