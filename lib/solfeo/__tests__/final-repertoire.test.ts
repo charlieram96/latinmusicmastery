@@ -13,11 +13,15 @@ type Row = {
 }
 const book = (n:number) => JSON.parse(readFileSync(root+'/book-audit/local-solfeo-m11-c'+String(n+1).padStart(2,'0')+'.json','utf8'))
 
-it('adds the five opening songs before the forty existing songs and the farewell in both outlines',()=>{
+it('counts all 60 singing studies in both module titles and keeps the farewell separate',()=>{
  for(const folder of [root,'local-artifacts/solfeo-infantil-course']){
   const sections=JSON.parse(readFileSync(folder+'/structure.json','utf8')).sections
-  const classes=sections.find((s:{id:string})=>s.id.endsWith('-m11')).classes
+  const {classes,title,title_es}=sections.find((s:{id:string})=>s.id.endsWith('-m11'))
   expect(classes).toHaveLength(61)
+  const count=classes.filter((c:{title_es:string})=>/^Lección \d+ ·/.test(c.title_es)).length
+  expect(count).toBe(60)
+  expect(title_es).toBe(`Módulo 10: Repertorio progresivo: ${count} lecciones de entonación`)
+  expect(title).toBe(`Module 10: Progressive repertoire: ${count} singing studies`)
   expect(classes[0].id).toMatch(/-m11-c43$/)
   expect(classes[0].title_es).toBe('Lección 01 · Do mayor')
   expect(classes[1].id).toMatch(/-m11-c44$/)
