@@ -21,7 +21,7 @@ const FRAME_CSS = `
 @container stage (max-width:900px){.lmm-tool-label{display:none!important}}
 @container stage (max-width:1000px){.lmm.kids .lmm-tool-label{display:none!important}}
 @container stage (max-width:940px){.lmm-tabs-tight .lmm-tab-ic{display:none!important}}
-/* Scroll areas never take layout space: the app's ScrollArea shows its thin thumb over the content, so a board lays out the same on every system. */
+/* Scroll areas never take layout space (no classic scrollbar gutter), so a board lays out the same on every system. */
 .lmm,.lmm *{scrollbar-width:none}
 .lmm::-webkit-scrollbar,.lmm ::-webkit-scrollbar{display:none}
 .lmm-fade{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 40px),transparent)}

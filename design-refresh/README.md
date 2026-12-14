@@ -18,13 +18,24 @@ the app build and nothing in the app imports it.
   `src/foundations.mjs` compose the artboards (class screens, phone boards, the class-menu
   sheet and the two system sheets).
 
+- `src/courses.mjs`, `src/coursekit.mjs`, `src/player.mjs`, `src/notation.mjs`,
+  `src/screens-son.mjs`, `src/screens-son-b.mjs`, `src/screens-cursos.mjs`,
+  `src/screens-aula.mjs`, `src/aula.mjs`, `src/mobile-cursos.mjs` and `src/sheets.mjs` hold the
+  instrument courses: their real class lists, the players, the kids classroom, their phone
+  boards and the coverage sheets.
+- `handoff/` is the implementation brief for whoever builds the design in the app:
+  `HANDOFF.md` (the specification), `PROMPT.md` (the prompt for a coding agent),
+  `reference/` (a picture of every board and state), `tokens.css` (the four themes) and
+  `inventory/` (what the app does today).
+
 ## Build
 
 ```bash
 node design-refresh/build.mjs
 ```
 
-Pass row keys to build a subset (`classic`, `kids`, `menu`, `phone`, `system`). Every build
+Pass row keys to build a subset (`classic`, `kids`, `son`, `cursos`, `aula`, `menu`, `phone`,
+`system`). Every build
 empties `out/project` first, so run the full build before publishing.
 
 ## Stage scaling
@@ -50,3 +61,27 @@ NODE_PATH=$(npm root -g) node preview/clip.mjs <out.png> "Name[?prop=value]" x,y
 
 `shoot.mjs` prints each board's root `[scrollWidth, clientWidth, documentHeight]` and any
 console or page error, so overflow shows up as a mismatch between the first two numbers.
+
+## Browse the boards locally
+
+```bash
+node design-refresh/preview/serve.mjs
+```
+
+Then open `http://localhost:4780/`: an index of every board by row, with a link per state and
+a day/night link. It needs a full build first.
+
+## Handoff material
+
+Both are generated from the build, so rerun them after changing a board.
+
+```bash
+NODE_PATH=$(npm root -g) node design-refresh/preview/reference.mjs
+```
+
+```bash
+node design-refresh/preview/tokens.mjs
+```
+
+`reference.mjs` renders every board and every non-default state to `handoff/reference/`;
+`tokens.mjs` writes `handoff/tokens.css`.
