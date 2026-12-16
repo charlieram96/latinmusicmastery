@@ -1,5 +1,5 @@
 'use client'
-import { Corcheita } from '@/components/course/art/guides'
+import { Corcheita } from '@/components/course/illustrations/guides'
 import type { CSSProperties } from 'react'
 import { useCelebrationSound } from './use-celebration-sound'
 import s from '@/components/class-viewer/lesson-viewer/quiz/kids-quiz.module.css'

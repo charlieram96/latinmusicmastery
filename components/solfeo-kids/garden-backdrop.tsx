@@ -1,4 +1,4 @@
-import { Cloud, Flower, Moon, Sun } from '@/components/course/art/garden'
+import { Cloud, Flower, Moon, Sun } from '@/components/course/illustrations/garden'
 import { Pause, Play } from 'lucide-react'
 import { createContext } from 'react'
 import { useTranslation } from '@/components/language-provider'

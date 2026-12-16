@@ -1,5 +1,5 @@
 'use client'
-import {NoteFace} from '@/components/course/art/garden'
+import {NoteFace} from '@/components/course/illustrations/garden'
 import {useState, type ReactNode, type CSSProperties} from 'react'
 import {Volume2} from 'lucide-react'
 import {useTranslation} from '@/components/language-provider'

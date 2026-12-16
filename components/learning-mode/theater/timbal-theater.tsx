@@ -8,7 +8,7 @@ import { Timbalito, TimbalitoGuide } from '../timbalito'
 import styles from './timbal-theater.module.css'
 import { Sun, Moon, Pause, Play } from 'lucide-react'
 import { ClassroomDock } from './classroom-controls'
-import { WallClock, SolfegePoster, Harp, Trumpet, Xylophone, Window, Drums, WallLight, ChalkDrums, Pupil } from '@/components/course/art/classroom'
+import { WallClock, SolfegePoster, Harp, Trumpet, Xylophone, Window, Drums, WallLight, ChalkDrums, Pupil } from '@/components/course/illustrations/classroom'
 
 export const TheaterClassContext = createContext('')
 export function TheaterVideoSlot({children, workspace = false}: {children: ReactNode; workspace?: boolean}) {

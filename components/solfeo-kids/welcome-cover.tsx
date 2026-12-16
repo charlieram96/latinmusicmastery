@@ -1,5 +1,5 @@
 'use client'
-import {WorldMedal} from '@/components/course/art/world-medal'
+import {WorldMedal} from '@/components/course/illustrations/world-medal'
 import {Play, Sparkles} from 'lucide-react'
 import {useTranslation} from '@/components/language-provider'
 import {VideoWatermark} from '@/components/playsense-studio/shared/video-watermark'

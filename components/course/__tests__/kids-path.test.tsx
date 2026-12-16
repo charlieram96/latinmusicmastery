@@ -6,8 +6,8 @@ import { getTranslation } from '@/lib/i18n'
 import { SOLFEO_ID } from '@/lib/solfeo/hybrid'
 import { setLearningMode } from '@/components/learning-mode/store'
 import { ClassPath } from '../class-path'
-import { Corcheita, Timbalito } from '../art/guides'
-import { WorldMedal } from '../art/world-medal'
+import { Corcheita, Timbalito } from '../illustrations/guides'
+import { WorldMedal } from '../illustrations/world-medal'
 import { worlds } from '@/components/learning-mode/subjects'
 
 vi.mock('next/link', () => ({

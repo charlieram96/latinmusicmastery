@@ -1,7 +1,7 @@
 'use client'
 import {useState} from 'react'
 import { HumanVoicePlaceholder } from './human-voice-placeholder'
-import {Spider} from '@/components/course/art/garden'
+import {Spider} from '@/components/course/illustrations/garden'
 
 import { useAchievementReturnState } from '@/hooks/use-achievement-return-state'
 import {useTranslation} from '@/components/language-provider'

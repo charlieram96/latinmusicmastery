@@ -10,9 +10,9 @@ import { LearningReport } from '@/components/learning-progress/report'
 import { classHref, classState, moduleOverviewHref, type LessonSidebarClass } from '@/lib/courses/structure'
 import { useLearningMode } from '@/components/learning-mode/store'
 import { worldName } from '@/components/learning-mode/subjects'
-import { Corcheita, Timbalito } from './art/guides'
-import { GoldStar } from './art/garden'
-import { WorldMedal } from './art/world-medal'
+import { Corcheita, Timbalito } from './illustrations/guides'
+import { GoldStar } from './illustrations/garden'
+import { WorldMedal } from './illustrations/world-medal'
 import { SOLFEO_ID, SOLFEO_ROUTE } from '@/lib/solfeo/hybrid'
 
 export const moduleName = (title: string) => title.replace(/^(?:module|módulo)\s+\d+\s*[:·–-]\s*/i, '')
