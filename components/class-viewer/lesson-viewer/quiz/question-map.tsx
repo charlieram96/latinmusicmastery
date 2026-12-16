@@ -13,7 +13,11 @@ export function QuestionMap({
   graded,
   current,
   onJump,
+  expanded,
+  compact,
 }: {
+  expanded?: boolean
+  compact?: boolean
   questions: QuizQuestion[]
   graded: Record<string, number>
   current: number
@@ -24,7 +28,22 @@ export function QuestionMap({
   const checked = questions.filter((q) => q.id in graded).length
   return (
     <nav aria-label={es ? 'Mapa de preguntas' : 'Question map'} className="rounded-2xl border border-border bg-card p-4">
-      <details>
+      {compact && <div className="cf-map-row">
+        <ol>
+          {questions.map((q, i) => {
+            const tone = graded[q.id] == null ? null : outcomeOf(graded[q.id])
+            return <li key={q.id}>
+              <button type="button" aria-current={i === current ? 'step' : undefined} data-tone={tone}
+                aria-label={t('dashboard.classViewer.quiz.questionOf', { n:i+1, total:questions.length }) + ' · ' + q.question}
+                title={q.question} onClick={() => onJump(i)}>
+                {tone === null ? i+1 : tone==='ok' ? <Check size={15}/> : tone==='part' ? <Minus size={15}/> : <X size={15}/>}
+              </button>
+            </li>
+          })}
+        </ol>
+        <span>{t('dashboard.classViewer.quiz.map.checked')} <b>{checked} / {questions.length}</b></span>
+      </div>}
+      <details open={expanded}>
       <summary className="cursor-pointer rounded-lg font-heading text-[11.5px] font-bold uppercase tracking-[0.14em] text-primary focus-visible:outline focus-visible:outline-2">{t('dashboard.classViewer.quiz.map.title')} · {questions.length}</summary>
       <p className="mt-1 text-xs text-muted-foreground">{es ? 'Elige una pregunta para ir directamente a ella.' : 'Choose a question to jump directly to it.'}</p>
       <ol className="mt-2.5 grid gap-1">

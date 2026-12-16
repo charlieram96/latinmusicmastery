@@ -2,13 +2,16 @@
 
 import { useTranslation } from '@/components/language-provider'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Activity, RotateCcw, Sparkles } from 'lucide-react'
-import type { ExerciseDefinition, HitGrade, SessionState } from '@/lib/play-sense/types'
+import { Activity, MapPin, RotateCcw } from 'lucide-react'
+import type { ExerciseDefinition, SessionState } from '@/lib/play-sense/types'
 import { getExerciseDuration } from '@/lib/play-sense/exercise-utils'
 import type { StageRenderer } from './StageRenderer'
-import { createStageModel, type StageFrame } from './model'
+import { createLaneLayout, type StageFrame, type VisualResult } from './model'
 import { percussionLaneId } from '@/lib/play-sense/percussion-lanes'
 import { useLaneOrder, useHiddenInstruments } from './use-lane-order'
+import { HitFeedback } from './hit-feedback'
+import { laneColors } from './lane-colors'
+import { LaneLabels } from './lane-labels'
 import { InstrumentLayout } from './instrument-layout'
 import { getInstrumentCategory } from '@/lib/play-sense/types'
 import { CITY_CELEBRATIONS, STAGE_CITIES, type StageCity } from './cities'
@@ -32,9 +35,12 @@ export interface StageHighwayProps {
   metronomeBeat: number
   countdownBeat?: number
   eventResultsLength: number
-  eventResults: Array<{ eventIndex: number; grade: HitGrade }>
+  eventResults: VisualResult[]
   dimAlpha?: number
   showHud?: boolean
+  showFeedback?: boolean
+  showLaneGuide?: boolean
+  showStageControls?: boolean
   hideCountdown?: boolean
   fill?: boolean
   theme?: StageThemeId
@@ -51,7 +57,9 @@ export interface StageHighwayProps {
 export function StageHighway(props: StageHighwayProps) {
   const { exercise, sessionState, currentScore, currentCombo, currentAccuracy, countdownBeat,
     dimAlpha = 0, showHud = true, hideCountdown = false, fill = false, showThemePicker = true } = props
-  const {locale}=useTranslation()
+  const { locale } = useTranslation()
+  const es = locale === 'es'
+  const locked = sessionState === 'playing' || sessionState === 'countdown'
   const [city, setCity] = useStageCity()
   const [selectedTheme, setSelectedTheme] = useStageTheme()
   const theme = props.theme ?? selectedTheme
@@ -105,35 +113,53 @@ export function StageHighway(props: StageHighwayProps) {
       })
       if (!disposed) { setReady(true); latest.current.onStatus?.('ready') }
     }).catch(() => {
-      if (!disposed) { setError('This browser could not open the 3D stage. Try compatibility mode or a browser with hardware acceleration enabled.'); latest.current.onStatus?.('error') }
+      if (!disposed) { setError(locale === 'es' ? 'No se pudo abrir el escenario 3D. Prueba el modo de compatibilidad.' : 'This browser could not open the 3D stage. Try compatibility mode or a browser with hardware acceleration enabled.'); latest.current.onStatus?.('error') }
     })
     return () => { disposed = true; renderer?.destroy() }
   }, [exercise, laneOrder, hiddenInstruments, locale, city, theme, retry, lowQuality, props.quality, props.explore])
 
-  const lanes = useMemo(()=>createStageModel(exercise,laneOrder,locale).lanes,[exercise,laneOrder,locale])
+  const lanes = useMemo(() => createLaneLayout(exercise, laneOrder, locale).lanes, [exercise, laneOrder, locale])
+  const colors = useMemo(() => laneColors(createLaneLayout(exercise, [], locale).lanes, STAGE_THEMES[theme]), [exercise, locale, theme])
+  const visible = useMemo(() => lanes.filter(lane => !hiddenInstruments.includes(lane.id)), [lanes, hiddenInstruments])
+  const scoreInstruments = useMemo(() => [...new Set(exercise.events.map(percussionLaneId))], [exercise])
+  const percussion = getInstrumentCategory(exercise.instrument) === 'percussion'
+  const showGuide = props.showLaneGuide !== false && !props.explore && theme === 'studio' && exercise.instrument !== 'piano'
+  const showControls = props.showStageControls !== false
   const celebration = CITY_CELEBRATIONS[city]
-  const celebrationLocale = locale === 'es' ? 'es' : 'en'
   const lastResult = props.eventResults[props.eventResults.length - 1]
   return (
-    <div className={`ps-highway ${fill ? 'ps-highway-fill' : ''}`} style={{ '--ps-accent': STAGE_THEMES[theme].accent } as React.CSSProperties}>
-      <div ref={container} className="ps-highway-canvas" />
-      {ready && exercise.instrument==='timbale' && <div key={city} className={`ps-city-sky-sign ps-city-sky-sign-${city}`} aria-hidden="true">
+    <div data-locked={locked} className={`ps-highway ${fill ? 'ps-highway-fill' : ''}`} style={{ '--ps-accent': STAGE_THEMES[theme].accent } as React.CSSProperties}>
+      <div ref={container} className="ps-highway-canvas">
+        {ready && showGuide && <LaneLabels lanes={visible} colors={colors} locale={locale} />}
+        {ready && (props.showFeedback ?? showHud) && (sessionState === 'playing' || sessionState === 'paused') && lastResult &&
+          <HitFeedback paused={sessionState === 'paused'} key={`${lastResult.eventIndex}-${lastResult.grade}-${lastResult.offsetMs}`} result={lastResult} locale={locale} />}
+      </div>
+      {ready && !locked && exercise.instrument === 'timbale' && <div key={city} className={`ps-city-sky-sign ps-city-sky-sign-${city}`} aria-hidden="true">
         <i className="ps-sky-burst ps-sky-burst-left" /><i className="ps-sky-burst ps-sky-burst-right" />
-        <strong>{celebration.title[celebrationLocale]}</strong><span>{celebration.line[celebrationLocale]}</span>
+        <strong>{celebration.title[locale]}</strong><span>{celebration.line[locale]}</span>
       </div>}
-      {<label className="ps-city-picker">{locale==='es'?'Ciudad':'City'}<select aria-label={locale==='es'?'Ciudad del escenario':'Stage city'} value={city} disabled={sessionState==='playing'||sessionState==='countdown'} onChange={event=>setCity(event.target.value as StageCity)}>{STAGE_CITIES.map(item=><option key={item.id} value={item.id}>{locale==='es'?item.es:item.en}</option>)}</select></label>}
-      {showThemePicker && STAGE_THEME_IDS.length > 1 && !props.theme && <div className="ps-theme-picker" role="group" aria-label="Stage appearance">
+      {showControls && <div className="ps-stage-tools">
+        <label className="ps-city-picker" title={es ? 'Ciudad del escenario' : 'Stage city'}>
+          <MapPin size={16} aria-hidden="true" />
+          <select aria-label={es ? 'Ciudad del escenario' : 'Stage city'} value={city} disabled={locked}
+            onChange={event => setCity(event.target.value as StageCity)}>
+            {STAGE_CITIES.map(item => <option key={item.id} value={item.id}>{es ? item.es : item.en}</option>)}
+          </select>
+        </label>
+        {percussion && <InstrumentLayout hidden={hiddenInstruments} onVisibilityChange={setHiddenInstruments}
+          scoreInstruments={scoreInstruments} lanes={lanes} colors={colors} disabled={locked} onChange={setLaneOrder} />}
+      </div>}
+      {ready && showControls && percussion && !visible.length &&
+        <p className="ps-hidden-lanes">{es ? 'Todos los instrumentos están ocultos.' : 'All instruments are hidden.'}</p>}
+      {showThemePicker && STAGE_THEME_IDS.length > 1 && !props.theme && <div className="ps-theme-picker" role="group" aria-label={es ? 'Apariencia del escenario' : 'Stage appearance'}>
         {STAGE_THEME_IDS.map(id => <button type="button" key={id} aria-pressed={theme === id} onClick={() => setSelectedTheme(id)}>{STAGE_THEMES[id].name}</button>)}
       </div>}
-      {getInstrumentCategory(exercise.instrument) === 'percussion' && <InstrumentLayout hidden={hiddenInstruments} onVisibilityChange={setHiddenInstruments} scoreInstruments={exercise.events.map(percussionLaneId)} lanes={lanes} disabled={sessionState==='playing'||sessionState==='countdown'} onChange={setLaneOrder} />}
       {showHud && <div className="ps-game-scoreboard"><PerformanceHud score={currentScore} combo={currentCombo} accuracy={currentAccuracy}
         hasResults={props.eventResults.length > 0} playing={sessionState === 'playing'} compact /></div>}
-      {showHud && sessionState === 'playing' && lastResult && <div key={`${lastResult.eventIndex}:${lastResult.grade}`} className={`ps-judgment ps-judgment-${lastResult.grade}`}>{lastResult.grade === 'ok' ? 'Keep going' : lastResult.grade}</div>}
       {dimAlpha > 0 && <div className="ps-highway-dim" style={{ opacity: dimAlpha }} />}
-      {sessionState === 'countdown' && !hideCountdown && <div className="ps-countdown"><span>Find your rhythm</span><strong key={countdownBeat}>{countdownBeat || 'Ready'}</strong></div>}
-      {!ready && !error && <StageLoading />}
-      {error && <div className="ps-stage-message" role="alert"><Activity size={28} /><p>{error}</p><button type="button" onClick={() => { setLowQuality(true); setRetry(n => n + 1) }}><RotateCcw size={16} /> Try compatibility mode</button></div>}
-      {ready && sessionState === 'selecting' && dimAlpha === 0 && <div className="ps-stage-ready"><Sparkles size={14} /> Stage ready</div>}
+      {sessionState === 'countdown' && !hideCountdown && <div className="ps-countdown"><span>{es ? 'Sigue el pulso' : 'Find your rhythm'}</span><strong key={countdownBeat}>{countdownBeat || (es ? 'Listo' : 'Ready')}</strong></div>}
+      {!ready && !error && <StageLoading locale={locale} />}
+      {error && <div className="ps-stage-message" role="alert"><Activity size={28} /><p>{error}</p><button type="button" onClick={() => { setLowQuality(true); setRetry(n => n + 1) }}><RotateCcw size={16} /> {es ? 'Probar modo de compatibilidad' : 'Try compatibility mode'}</button></div>}
     </div>
   )
 }

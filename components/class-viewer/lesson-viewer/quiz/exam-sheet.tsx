@@ -41,7 +41,7 @@ export function ExamSheet({
   kindLabel: string
   title?: string
   nextHref?: string | null
-  onSubmit: () => void
+  onSubmit: (score: number) => void
   onRestart: () => void
 }) {
   const { t } = useTranslation()
@@ -59,7 +59,7 @@ export function ExamSheet({
     const mean = engine.checkMany(questions.map((q) => q.id))
     setSubmitted(true)
     playCue(mean >= 0.7 ? 'fanfare' : 'bad', prefs.sound)
-    onSubmit()
+    onSubmit(Math.round(mean * 100))
   }
   const restart = () => {
     setSubmitted(false)

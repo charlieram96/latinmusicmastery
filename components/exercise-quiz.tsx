@@ -1,6 +1,7 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import { useTranslation } from '@/components/language-provider'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -14,54 +15,44 @@ interface ExerciseQuizProps {
     question: string
     question_type: 'multiple_choice' | 'text' | 'audio'
     options: string[] | null
-    correct_answer: string
     explanation: string | null
   }
-  userId: string
 }
 
-export function ExerciseQuiz({ exercise, userId }: ExerciseQuizProps) {
+export function ExerciseQuiz({ exercise }: ExerciseQuizProps) {
+  const { t } = useTranslation()
+  const saving = useRef(false)
+  const [saveError, setSaveError] = useState(false)
+  const [correctAnswer, setCorrectAnswer] = useState('')
   const [selectedAnswer, setSelectedAnswer] = useState<string>('')
   const [submitted, setSubmitted] = useState(false)
   const [isCorrect, setIsCorrect] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
 
   const handleSubmit = async () => {
-    if (!selectedAnswer.trim()) {
-      alert('Please select or enter an answer')
-      return
-    }
-
+    if (saving.current || !selectedAnswer.trim()) return
+    saving.current = true
+    setSaveError(false)
     setIsLoading(true)
     try {
-      // Check if answer is correct
-      const correct = selectedAnswer.toLowerCase().trim() === exercise.correct_answer.toLowerCase().trim()
-      setIsCorrect(correct)
-
-      // Submit attempt
-      const result = await submitExerciseAttempt(
-        exercise.id,
-        userId,
-        selectedAnswer,
-        correct
-      )
-
-      if (result.error) {
-        console.error('Failed to submit attempt:', result.error)
-        alert('Failed to save your attempt. Please try again.')
+      const result = await submitExerciseAttempt(exercise.id, selectedAnswer)
+      if ('error' in result) {
+        setSaveError(true)
         return
       }
-
+      setIsCorrect(result.correct)
+      setCorrectAnswer(result.correctAnswer)
       setSubmitted(true)
-    } catch (error) {
-      console.error('Error submitting attempt:', error)
-      alert('An error occurred. Please try again.')
+    } catch {
+      setSaveError(true)
     } finally {
+      saving.current = false
       setIsLoading(false)
     }
   }
 
   const handleReset = () => {
+    setCorrectAnswer('')
     setSelectedAnswer('')
     setSubmitted(false)
     setIsCorrect(false)
@@ -70,7 +61,7 @@ export function ExerciseQuiz({ exercise, userId }: ExerciseQuizProps) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Question</CardTitle>
+        <CardTitle>{t('legacyQuiz.question')}</CardTitle>
       </CardHeader>
       <CardContent className="space-y-6">
         {/* Question */}
@@ -81,11 +72,13 @@ export function ExerciseQuiz({ exercise, userId }: ExerciseQuizProps) {
         {/* Answer Input */}
         {!submitted && (
           <div className="space-y-4">
-            {exercise.question_type === 'multiple_choice' && exercise.options && (
+            {exercise.question_type === 'multiple_choice' && !!exercise.options?.length && (
               <div className="space-y-2">
                 {exercise.options.map((option, index) => (
                   <button
                     key={index}
+                    disabled={isLoading}
+                    aria-pressed={selectedAnswer === option}
                     onClick={() => setSelectedAnswer(option)}
                     className={`w-full text-left p-4 rounded-lg border-2 transition-all ${
                       selectedAnswer === option
@@ -112,9 +105,12 @@ export function ExerciseQuiz({ exercise, userId }: ExerciseQuizProps) {
               </div>
             )}
 
-            {exercise.question_type === 'text' && (
+            {(exercise.question_type === 'text' || (exercise.question_type === 'multiple_choice' && !exercise.options?.length)) && (
               <Input
-                placeholder="Type your answer here..."
+                aria-label={t('legacyQuiz.input')}
+                placeholder={t('legacyQuiz.input')}
+                maxLength={4000}
+                disabled={isLoading}
                 value={selectedAnswer}
                 onChange={(e) => setSelectedAnswer(e.target.value)}
                 onKeyDown={(e) => {
@@ -127,20 +123,24 @@ export function ExerciseQuiz({ exercise, userId }: ExerciseQuizProps) {
 
             {exercise.question_type === 'audio' && (
               <Textarea
-                placeholder="Type what you hear..."
+                aria-label={t('legacyQuiz.dictation')}
+                placeholder={t('legacyQuiz.dictation')}
+                maxLength={4000}
+                disabled={isLoading}
                 value={selectedAnswer}
                 onChange={(e) => setSelectedAnswer(e.target.value)}
                 rows={3}
               />
             )}
 
+            {saveError && <p role="alert" className="text-sm text-destructive">{t('legacyQuiz.failed')}</p>}
             <Button
               onClick={handleSubmit}
               disabled={isLoading || !selectedAnswer.trim()}
               className="w-full"
               size="lg"
             >
-              {isLoading ? 'Submitting...' : 'Submit Answer'}
+              {isLoading ? t('legacyQuiz.saving') : t('legacyQuiz.submit')}
             </Button>
           </div>
         )}
@@ -149,7 +149,7 @@ export function ExerciseQuiz({ exercise, userId }: ExerciseQuizProps) {
         {submitted && (
           <div className="space-y-4">
             <div
-              className={`p-6 rounded-lg border-2 ${
+              role="status" className={`p-6 [overflow-wrap:anywhere] rounded-lg border-2 ${
                 isCorrect
                   ? 'bg-green-50 border-green-200'
                   : 'bg-red-50 border-red-200'
@@ -165,16 +165,16 @@ export function ExerciseQuiz({ exercise, userId }: ExerciseQuizProps) {
                   <h3 className={`text-lg font-semibold mb-1 ${
                     isCorrect ? 'text-green-900' : 'text-red-900'
                   }`}>
-                    {isCorrect ? 'Correct!' : 'Not quite right'}
+                    {isCorrect ? t('legacyQuiz.right') : t('legacyQuiz.wrong')}
                   </h3>
                   <p className={`text-sm ${
                     isCorrect ? 'text-green-700' : 'text-red-700'
                   }`}>
-                    Your answer: <strong>{selectedAnswer}</strong>
+                    {t('legacyQuiz.yours')} · <strong>{selectedAnswer}</strong>
                   </p>
                   {!isCorrect && (
                     <p className="text-sm text-red-700 mt-1">
-                      Correct answer: <strong>{exercise.correct_answer}</strong>
+                      {t('legacyQuiz.solution')} · <strong>{correctAnswer}</strong>
                     </p>
                   )}
                 </div>
@@ -187,7 +187,7 @@ export function ExerciseQuiz({ exercise, userId }: ExerciseQuizProps) {
                   <h4 className={`font-medium mb-1 text-sm ${
                     isCorrect ? 'text-green-900' : 'text-red-900'
                   }`}>
-                    Explanation:
+                    {t('legacyQuiz.explanation')}
                   </h4>
                   <p className={`text-sm ${
                     isCorrect ? 'text-green-700' : 'text-red-700'
@@ -205,7 +205,7 @@ export function ExerciseQuiz({ exercise, userId }: ExerciseQuizProps) {
               size="lg"
             >
               <RotateCcw className="w-4 h-4 mr-2" />
-              Try Again
+              {t('legacyQuiz.retry')}
             </Button>
           </div>
         )}

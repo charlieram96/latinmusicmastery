@@ -76,3 +76,6 @@ next-env.d.ts
 
 /local-artifacts/solfeo-course/Aurielle/
 /local-artifacts/solfeo-course/Liam/
+
+# Rendered promos and editable local video sources
+/local-artifacts/solfeo-reels/

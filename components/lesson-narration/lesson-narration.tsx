@@ -24,7 +24,8 @@ export function collectNarration(root: HTMLElement) {
   return paragraphs.flatMap(p => narrationChunks(p.text).map(text => ({element:p.element,text})))
 }
 
-export function LessonNarration({target, resetKey, language, onStart}: {
+export function LessonNarration({target, resetKey, language, onStart, showToolNames}: {
+  showToolNames?: boolean
   target?: RefObject<HTMLElement | null>; resetKey: string | number; language?: string; onStart?: () => void
 }) {
   const {locale} = useTranslation(), es = locale === 'es', lang = language ?? locale
@@ -131,8 +132,10 @@ export function LessonNarration({target, resetKey, language, onStart}: {
   }
   const label=state==='playing'?(es?'Pausar narración':'Pause narration'):state==='paused'?(es?'Continuar narración':'Resume narration'):(es?'Escuchar la lección':'Listen to lesson')
   return <div ref={anchor} data-narration-ignore data-narration-state={state} className="flex flex-wrap items-center gap-2">
-    <Button type="button" size="sm" variant={state==='idle'?'outline':'default'} aria-label={label} title={label} onClick={toggle}>
-      {state==='playing'?<Pause size={18}/>:state==='paused'?<Play size={18}/>:<Headphones size={19}/>}<span>{label}</span>
+    <Button type="button" size={showToolNames ? "icon" : "sm"} variant={state==='idle'?'outline':'default'} aria-label={label} title={label} onClick={toggle}>
+      {state==='playing'?<Pause size={18}/>:state==='paused'?<Play size={18}/>:<Headphones size={19}/>}
+      {!showToolNames && <span>{label}</span>}
+      {showToolNames && state==='idle' && <span className="cf-tool-name">{es?'Narración':'Narration'}</span>}
     </Button>
     {state!=='idle'&&<Button type="button" size="icon" variant="outline" onClick={stop} aria-label={es?'Detener narración':'Stop narration'}><Square size={15}/></Button>}
     {state!=='idle'&&<div className="flex items-center gap-2">
@@ -143,7 +146,7 @@ export function LessonNarration({target, resetKey, language, onStart}: {
         onChange={event=>seekTo.current?.(Number(event.target.value),state==='paused')}/>
       <span className="w-9 text-xs tabular-nums text-muted-foreground" aria-hidden="true">{progress}%</span>
     </div>}
-    <Popover><PopoverTrigger asChild><Button type="button" size="icon" variant="ghost" aria-label={es?'Ajustes de narración':'Narration settings'} title={es?'Ajustes de narración':'Narration settings'}><Settings2 size={15}/></Button></PopoverTrigger>
+    <Popover><PopoverTrigger asChild><Button type="button" size="icon" variant="ghost" aria-label={es?'Ajustes de narración':'Narration settings'} title={es?'Ajustes de narración':'Narration settings'}><Settings2 size={15}/>{showToolNames && <span className="cf-tool-name">{es?'Ajustes':'Settings'}</span>}</Button></PopoverTrigger>
       <PopoverContent side="top" align="start" className="z-[250] w-80 max-w-[90vw] space-y-3">
         <h3 className="font-semibold">{es?'Escuchar la lección':'Listen to lesson'}</h3>
         {voice&&<p className="text-xs text-muted-foreground">{voice.name} · {voice.lang}</p>}

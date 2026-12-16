@@ -1,5 +1,7 @@
 'use client'
 
+import { useState } from 'react'
+import Link from 'next/link'
 import { PageHeader } from '@/components/dashboard/page-header'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
@@ -40,7 +42,17 @@ const RESOURCE_ICONS: Record<string, typeof BookOpen> = {
 }
 
 export default function HelpPage() {
-  const { t } = useTranslation()
+  const { t, locale } = useTranslation()
+  const es = locale === 'es'
+  const [query,setQuery] = useState('')
+  const normalize = (s:string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+  const matches = FAQ_KEYS.filter(key => normalize(t(`dashboard.pages.help.faqs.items.${key}.question`) + ' ' +
+    t(`dashboard.pages.help.faqs.items.${key}.answer`)).includes(normalize(query.trim())))
+  const resources = {
+    gettingStarted: ['/dashboard/courses', es?'Cursos':'Courses',es?'Elige tu primer curso.':'Choose your first course.'],
+    videoTutorials: ['/playsense-preview', 'PlaySense',es?'Mira una demostración y practica.':'Watch a demo and play along.'],
+    documentation: ['/faq',es?'Guía de la plataforma':'Platform guide',es?'Consulta las preguntas frecuentes.':'Browse frequently asked questions.'],
+  }
   return (
     <>
       <PageHeader
@@ -51,16 +63,17 @@ export default function HelpPage() {
       {/* Search */}
       <Card className="mb-8">
         <CardContent className="p-6">
-          <div className="flex gap-2">
+          <form className="flex gap-2" role="search" onSubmit={e=>{e.preventDefault();document.getElementById('answers')?.focus()}}>
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-              <Input
+              <Input type="search" value={query} onChange={e=>setQuery(e.target.value)}
+                aria-label={t('dashboard.pages.help.searchPlaceholder')}
                 placeholder={t('dashboard.pages.help.searchPlaceholder')}
                 className="pl-10"
               />
             </div>
             <Button>{t('dashboard.pages.help.searchButton')}</Button>
-          </div>
+          </form>
         </CardContent>
       </Card>
 
@@ -75,12 +88,12 @@ export default function HelpPage() {
                   <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-3">
                     <Icon className="h-6 w-6 text-primary" />
                   </div>
-                  <h3 className="font-semibold mb-1">{t(`dashboard.pages.help.resources.${key}.title`)}</h3>
+                  <h3 className="font-semibold mb-1">{resources[key][1]}</h3>
                   <p className="text-sm text-muted-foreground mb-3">
-                    {t(`dashboard.pages.help.resources.${key}.description`)}
+                    {resources[key][2]}
                   </p>
-                  <Button variant="link" size="sm" className="p-0 h-auto">
-                    {t('dashboard.pages.help.learnMore')}
+                  <Button variant="link" size="sm" className="p-0 h-auto" asChild>
+                    <Link href={resources[key][0]} aria-label={resources[key][1]}>{t('dashboard.pages.help.learnMore')}</Link>
                   </Button>
                 </div>
               </CardContent>
@@ -90,7 +103,7 @@ export default function HelpPage() {
       </div>
 
       {/* FAQs */}
-      <Card className="mb-8">
+      <Card id="answers" tabIndex={-1} className="mb-8 scroll-mt-24">
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <HelpCircle className="h-5 w-5" />
@@ -101,9 +114,10 @@ export default function HelpPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
+          {!matches.length && <p role="status">{es?'Sin resultados. Prueba otra palabra o escribe a soporte.':'No matches. Try another word or contact support.'}</p>}
           <Accordion type="single" collapsible className="w-full">
-            {FAQ_KEYS.map((key, index) => (
-              <AccordionItem key={key} value={`item-${index}`}>
+            {matches.map((key) => (
+              <AccordionItem key={key} value={key}>
                 <AccordionTrigger className="text-left">
                   {t(`dashboard.pages.help.faqs.items.${key}.question`)}
                 </AccordionTrigger>
@@ -122,18 +136,18 @@ export default function HelpPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <MessageCircle className="h-5 w-5" />
-              {t('dashboard.pages.help.liveChat.title')}
+              {es?'Contáctanos':'Contact us'}
             </CardTitle>
             <CardDescription>
-              {t('dashboard.pages.help.liveChat.description')}
+              {es?'Envía una pregunta al equipo.':'Send the team a question.'}
             </CardDescription>
           </CardHeader>
           <CardContent>
             <p className="text-sm text-muted-foreground mb-4">
-              {t('dashboard.pages.help.liveChat.body')}
+              {es?'Cuéntanos en qué curso o actividad necesitas ayuda.':'Tell us which course or activity you need help with.'}
             </p>
-            <Button className="w-full">
-              {t('dashboard.pages.help.liveChat.cta')}
+            <Button className="w-full" asChild>
+              <Link href="/contact">{es?'Abrir formulario':'Open contact form'}</Link>
             </Button>
           </CardContent>
         </Card>

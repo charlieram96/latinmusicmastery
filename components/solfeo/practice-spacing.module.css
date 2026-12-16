@@ -18,3 +18,9 @@
 @media (max-width: 640px) {
   .practice { --practice-block-gap: .75rem; --practice-section-gap: 1.25rem; }
 }
+
+/* The workshop repeats its instructions after the intro. Keep the full authored
+   description and optional recordings directly under the interactive board. */
+.practice:has(> [data-scene=routine]):not(:has(>audio,>img)) { display:flex; flex-direction:column; gap:12px; }
+.practice:has(> [data-scene=routine]):not(:has(>audio,>img)) > [data-scene=routine] { order:-1; margin:0; }
+.practice:has(> [data-scene=routine]) > label { padding-inline:18px; }

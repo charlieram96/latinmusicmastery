@@ -2,10 +2,13 @@
 
 import {assessmentDurationLanguage} from '@/lib/solfeo/duration-language'
 import { useAchievementReturnState } from '@/hooks/use-achievement-return-state'
+import { Hourglass } from 'lucide-react'
 import { KidsQuiz } from './quiz/kids-quiz'
 import { useLearningMode } from '@/components/learning-mode/store'
 import { MotionConfig } from 'framer-motion'
-import { useEffect, useMemo } from 'react'
+import { useRecorder } from '@/components/learning-progress/session'
+import { percentScore } from '@/lib/quiz/engine'
+import { useEffect, useMemo, useRef } from 'react'
 import { useTranslation } from '@/components/language-provider'
 import { useLessonActivity } from './lesson-progress-context'
 import { useQuizEngine } from '@/hooks/use-quiz-engine'
@@ -18,6 +21,7 @@ import { cn } from '@/lib/utils'
 import { OutsideLessonFrame, useLessonFrame } from './lesson-mode/lesson-frame'
 
 interface QuizRunnerProps {
+  courseBook?: boolean
   classItemId: string
   questions: QuizQuestion[]
   /** Label shown in the header — "Quiz" or "Exercise". */
@@ -31,7 +35,7 @@ interface QuizRunnerProps {
 }
 
 /** Shell: owns the engine and the finished flag, picks the layout mode, marks completion once. */
-export function QuizRunner({ classItemId, questions, kind = 'Quiz', settings, nextHref = null, title }: QuizRunnerProps) {
+export function QuizRunner({ courseBook, classItemId, questions, kind = 'Quiz', settings, nextHref = null, title }: QuizRunnerProps) {
   const { t, locale } = useTranslation()
   const learningMode = useLearningMode()
   const kindLabel = t(kind === 'Exercise' ? 'dashboard.pages.modules.exercise' : 'dashboard.pages.modules.quiz')
@@ -46,12 +50,27 @@ export function QuizRunner({ classItemId, questions, kind = 'Quiz', settings, ne
     if (finished) completeQuestions()
   }, [finished, completeQuestions])
 
+  const record = useRecorder()
+  const submitted = useRef(false)
+  const finish = (score: number) => {
+    if (submitted.current || finished) return
+    submitted.current = true
+    record?.({ type: 'score', kind: 'questions', score })
+    setFinished(true)
+  }
   const restart = () => {
+    submitted.current = false
     engine.reset()
     setFinished(false)
   }
 
   if (ordered.length === 0) {
+    if (inLesson) return <div className="cf-no-quiz">
+      <div aria-hidden>{['A','B','C'].map(letter => <i key={letter}>{letter}</i>)}<Hourglass size={26}/></div>
+      <span className="lx-eyebrow">{kindLabel}</span>
+      <h2>{t('dashboard.classViewer.quiz.noQuestions', {kind:kindLabel.toLowerCase()})}</h2>
+      {nextHref && <p>{t('dashboard.classViewer.quiz.nextClassHint')}</p>}
+    </div>
     return (
       <div className="rounded-3xl border border-border bg-card py-10 text-center text-muted-foreground">
         {t('dashboard.classViewer.quiz.noQuestions', { kind: kindLabel.toLowerCase() })}
@@ -63,13 +82,13 @@ export function QuizRunner({ classItemId, questions, kind = 'Quiz', settings, ne
     <MotionConfig reducedMotion="user">
       <div data-quiz-root className={cn(styles.root, inLesson && styles.rootLesson)}>
         {learningMode === 'kids' ? (
-          <KidsQuiz rewardId={kind==='Quiz'?classItemId:undefined} questions={ordered} engine={engine} finished={finished} onFinish={() => setFinished(true)} onRestart={restart} nextHref={nextHref}/>
+          <KidsQuiz rewardId={kind==='Quiz'?classItemId:undefined} questions={ordered} engine={engine} finished={finished} onFinish={finish} onRestart={restart} nextHref={nextHref}/>
         ) : mode === 'sheet' ? (
-          <ExamSheet questions={ordered} engine={engine} kindLabel={kindLabel} title={title} nextHref={nextHref} onSubmit={() => setFinished(true)} onRestart={restart} />
+          <ExamSheet questions={ordered} engine={engine} kindLabel={kindLabel} title={title} nextHref={nextHref} onSubmit={finish} onRestart={restart} />
         ) : finished ? (
-          <ResultsScreen kind={kindLabel} questions={ordered} answers={engine.state.answers} graded={engine.state.graded} onRestart={restart} nextHref={nextHref} />
+          <ResultsScreen courseBook={courseBook} kind={kindLabel} questions={ordered} answers={engine.state.answers} graded={engine.state.graded} onRestart={restart} nextHref={nextHref} />
         ) : (
-          <FocusStage reviewBeforeResults={kind === 'Quiz'} questions={ordered} engine={engine} kindLabel={kindLabel} title={title} onFinish={() => setFinished(true)} />
+          <FocusStage courseBook={courseBook} reviewBeforeResults={kind === 'Quiz'} questions={ordered} engine={engine} kindLabel={kindLabel} title={title} onFinish={() => finish(percentScore(ordered, engine.state.graded))} />
         )}
       </div>
     </MotionConfig>

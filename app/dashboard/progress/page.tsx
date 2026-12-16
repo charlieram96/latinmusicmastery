@@ -37,7 +37,7 @@ export default async function MyProgressPage() {
   } = await supabase.auth.getUser()
   if (!user) redirect('/login')
 
-  const [{ data: progressRaw }, { data: attempts }] = await Promise.all([
+  const [{ data: progressRaw }, { data: attempts }, {data:saved }] = await Promise.all([
     supabase
       .from('class_item_progress')
       .select(
@@ -54,6 +54,7 @@ export default async function MyProgressPage() {
       )
       .eq('user_id', user.id),
     supabase.from('exercise_attempts').select('is_correct').eq('user_id', user.id),
+    supabase.from('play_sense_attempts').select('accuracy,created_at,max_combo').eq('user_id',user.id).order('created_at',{ascending:false}).limit(50),
   ])
 
   const locale = await getServerLocale()
@@ -141,5 +142,5 @@ export default async function MyProgressPage() {
     recent,
   }
 
-  return <ProgressView data={data} />
+  return <ProgressView data={data} saved={saved} />
 }

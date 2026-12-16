@@ -1,0 +1,266 @@
+/* Course-only palette. Keep full colors separate from the HSL channels used
+   by Tailwind and by the existing player controls (e.g. hsl(var(--primary))). */
+[data-course-frame] {
+  --course-bg: #F4EFE8;
+  --course-rail: #EEE8DF;
+  --course-surface: #FFFEFC;
+  --course-raised: #FFFFFF;
+  --course-sunken: #F7F3EE;
+  --course-well: #F0EBE4;
+  --course-ink: #1F1A16;
+  --course-ink2: #5B514A;
+  --course-ink3: #72675D;
+  --course-line: #E5DDD3;
+  --course-line2: #EFE9E1;
+  --course-primary: #EC7A13;
+  --course-primary-hi: #F7953A;
+  --course-primary-deep: #B8530F;
+  --course-primary-text: #A94C0A;
+  --course-on-primary: #20130A;
+  --course-tint: #FDF0E2;
+  --course-tint2: #FBE3CB;
+  --course-glow: rgba(236,122,19,.30);
+  --course-success: #1F7A45;
+  --course-success-tint: #E4F3EA;
+  --course-danger: #B3261E;
+  --course-danger-tint: #FBE9E7;
+  --course-gold: #8A5F0C;
+  --course-gold-tint: #FBF1D9;
+  --course-gold-line: #E9D29A;
+  --course-info: #1E5FA8;
+  --course-info-tint: #E6EFFA;
+  --course-ok-a: #24824B;
+  --course-ok-b: #1F7A45;
+  --course-ok-deep: #135230;
+  --course-on-ok: #FFFFFF;
+  --course-bad-a: #D0463C;
+  --course-bad-b: #B3261E;
+  --course-bad-deep: #7E1812;
+  --course-on-bad: #FFFFFF;
+  --notation-paper: var(--course-surface);
+  --notation-ink: #1F1A16;
+  --notation-staff: #6B635C;
+  --notation-guide: #26705A;
+  --course-art-a: #FFF9F1;
+  --course-art-b: #FBE5CB;
+  --course-art-glow: rgba(236,122,19,.22);
+  --course-art-ink: rgba(169,76,10,.09);
+  --course-shadow-sm: 0 1px 2px rgba(58,38,18,.07);
+  --course-shadow: 0 1px 2px rgba(58,38,18,.05),0 10px 28px -14px rgba(58,38,18,.20);
+  --course-shadow-lg: 0 1px 2px rgba(58,38,18,.04),0 30px 60px -30px rgba(58,38,18,.28);
+  --course-r1: 8px;
+  --course-r2: 12px;
+  --course-r3: 16px;
+  --course-r4: 22px;
+  --course-head: var(--font-montserrat), system-ui, sans-serif;
+  --course-body: var(--font-inter), system-ui, sans-serif;
+  color-scheme: light;
+  --course-head-weight: 800;
+  --course-body-weight: 400;
+
+  /* Scores and lesson illustrations share the app's notation palette. */
+  --notation-border: var(--course-line);
+  --notation-muted: var(--course-ink3);
+  --course-paper: var(--notation-paper);
+  --course-note: var(--notation-ink);
+  --course-staff: var(--notation-staff);
+  --course-guide: var(--notation-guide);
+}
+
+html.dark [data-course-frame] {
+  --course-bg: #0D0B0A;
+  --course-rail: #090807;
+  --course-surface: #161311;
+  --course-raised: #1F1B17;
+  --course-sunken: #110F0D;
+  --course-well: #0B0A09;
+  --course-ink: #F4EFE9;
+  --course-ink2: #B9AFA5;
+  --course-ink3: #8E847B;
+  --course-line: #2C2622;
+  --course-line2: #221D1A;
+  --course-primary: #F28C28;
+  --course-primary-hi: #FFA94F;
+  --course-primary-deep: #9A5311;
+  --course-primary-text: #F7A552;
+  --course-on-primary: #1E1105;
+  --course-tint: #2A1C0F;
+  --course-tint2: #3D2812;
+  --course-glow: rgba(242,140,40,.42);
+  --course-success: #5CC98A;
+  --course-success-tint: #12261A;
+  --course-danger: #F2877F;
+  --course-danger-tint: #2C1513;
+  --course-gold: #E3B455;
+  --course-gold-tint: #2A2110;
+  --course-gold-line: #5B4517;
+  --course-info: #7DB4F0;
+  --course-info-tint: #11202F;
+  --course-ok-a: #74D79D;
+  --course-ok-b: #4CBF7E;
+  --course-ok-deep: #1E7A48;
+  --course-on-ok: #06210F;
+  --course-bad-a: #F79A91;
+  --course-bad-b: #EF7A70;
+  --course-bad-deep: #9E332B;
+  --course-on-bad: #2A0906;
+  --notation-ink: #FFFFFF;
+  --notation-staff: #C9C2BB;
+  --notation-guide: #83D6B4;
+  --course-art-a: #231910;
+  --course-art-b: #12100E;
+  --course-art-glow: rgba(242,140,40,.24);
+  --course-art-ink: rgba(247,165,82,.09);
+  --course-shadow-sm: 0 1px 2px rgba(0,0,0,.4);
+  --course-shadow: 0 1px 2px rgba(0,0,0,.3),0 12px 30px -14px rgba(0,0,0,.75);
+  --course-shadow-lg: inset 0 1px 0 rgba(255,255,255,.035),0 30px 70px -30px rgba(0,0,0,.9);
+  color-scheme: dark;
+}
+
+html[data-learning-mode='kids'] [data-course-frame] {
+  --course-bg: #E9F5EE;
+  --course-rail: #DDEEE5;
+  --course-surface: #FFFDF7;
+  --course-raised: #FFFFFF;
+  --course-sunken: #F1F8F2;
+  --course-well: #E2F0E8;
+  --course-ink: #24314E;
+  --course-ink2: #4B5874;
+  --course-ink3: #5C6882;
+  --course-line: #CADDD4;
+  --course-line2: #DFEBE5;
+  --course-primary: #F98A0C;
+  --course-primary-hi: #FFAA45;
+  --course-primary-deep: #C2620A;
+  --course-primary-text: #A8500A;
+  --course-on-primary: #2B1703;
+  --course-tint: #FFF0D9;
+  --course-tint2: #FFE2B8;
+  --course-glow: rgba(249,138,12,.30);
+  --course-violet: #6B4BB0;
+  --course-violet-tint: #EEE7FB;
+  --course-success: #1F7A45;
+  --course-success-tint: #DFF3E6;
+  --course-danger: #B3261E;
+  --course-danger-tint: #FBE9E7;
+  --course-gold: #8A5F06;
+  --course-gold-tint: #FFF4CC;
+  --course-gold-line: #E9C766;
+  --notation-ink: #24314E;
+  --notation-staff: #5D6A85;
+  --notation-guide: #2B8A6E;
+  --course-sky-a: #C9E9FF;
+  --course-sky-b: #EDF9FF;
+  --course-hill0: #DDF2CF;
+  --course-hill1: #C3E7B1;
+  --course-hill2: #A6D994;
+  --course-hill-line: #7CBB68;
+  --course-cloud: #FFFFFF;
+  --course-cloud-line: #B3D1E8;
+  --course-chunk: #C6DCD0;
+  --course-shadow-sm: 0 3px 0 var(--course-chunk);
+  --course-shadow: 0 5px 0 var(--course-chunk);
+  --course-shadow-lg: 0 6px 0 var(--course-chunk);
+  --course-r1: 14px;
+  --course-r2: 18px;
+  --course-r3: 24px;
+  --course-r4: 30px;
+  --course-head: var(--course-fredoka), var(--course-nunito), system-ui, sans-serif;
+  --course-body: var(--course-nunito), system-ui, sans-serif;
+  --course-head-weight: 600;
+  --course-body-weight: 700;
+}
+
+html.dark[data-learning-mode='kids'] [data-course-frame] {
+  --course-bg: #131732;
+  --course-rail: #0E1127;
+  --course-surface: #222748;
+  --course-raised: #2B3157;
+  --course-sunken: #1B2040;
+  --course-well: #101328;
+  --course-ink: #F6EEDD;
+  --course-ink2: #C6CAE2;
+  --course-ink3: #9DA4C7;
+  --course-line: #3B4272;
+  --course-line2: #2D335A;
+  --course-primary: #FFA23A;
+  --course-primary-hi: #FFBC66;
+  --course-primary-deep: #B8660F;
+  --course-primary-text: #FFB964;
+  --course-on-primary: #2B1703;
+  --course-tint: #3A2C1F;
+  --course-tint2: #4A361F;
+  --course-glow: rgba(255,162,58,.34);
+  --course-violet: #C3ACF5;
+  --course-violet-tint: #2F2A55;
+  --course-success: #6FD79B;
+  --course-success-tint: #1C3A2C;
+  --course-danger: #F2877F;
+  --course-danger-tint: #3A1D22;
+  --course-gold: #F2CF6B;
+  --course-gold-tint: #3A3015;
+  --course-gold-line: #6A5620;
+  --notation-ink: #FFFFFF;
+  --notation-staff: #C6CAE2;
+  --notation-guide: #8FE0C4;
+  --course-sky-a: #141939;
+  --course-sky-b: #2A3166;
+  --course-hill0: #2E3F68;
+  --course-hill1: #273759;
+  --course-hill2: #202D4B;
+  --course-hill-line: #3C527A;
+  --course-cloud: #2F3663;
+  --course-cloud-line: #4C5591;
+  --course-chunk: #0B0E22;
+  color-scheme: dark;
+}
+
+html [data-course-frame] {
+  background-color: var(--course-bg);
+  color: var(--course-ink);
+  font-family: var(--course-body);
+  font-weight: var(--course-body-weight);
+  -webkit-font-smoothing: antialiased;
+}
+
+html [data-course-frame] :is(h1, h2, h3, .font-heading),
+html[data-learning-mode='kids'] [data-course-frame] :is(h1, h2, h3, .font-heading) {
+  font-family: var(--course-head);
+  font-weight: var(--course-head-weight);
+}
+
+html[data-learning-mode='kids'] [data-course-frame][data-dashboard-shell],
+html[data-learning-mode='kids'] [data-course-frame] [data-course-scroll] {
+  background: var(--course-bg);
+}
+
+[data-course-frame]:focus-visible,
+[data-course-frame] :focus-visible {
+  outline: 3px solid var(--course-primary) !important;
+  outline-offset: 2px;
+}
+
+/* Keep native scrolling, including touch and keyboard, without a layout gutter. */
+html [data-course-frame],
+html [data-course-frame] * {
+  scrollbar-width: none;
+  scrollbar-gutter: auto;
+}
+
+[data-course-frame]::-webkit-scrollbar,
+[data-course-frame] *::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-course-frame],
+  [data-course-frame]::before,
+  [data-course-frame]::after,
+  [data-course-frame] *,
+  [data-course-frame] *::before,
+  [data-course-frame] *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

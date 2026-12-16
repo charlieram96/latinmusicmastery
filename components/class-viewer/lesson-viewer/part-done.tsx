@@ -1,11 +1,17 @@
 'use client'
 
+import { EXERCISE_PASS_PERCENT } from './exercise-pass'
+
 // Part done (L2): after a take, a big accuracy ring, a heading and how the
 // take compares with the student's best, three stat tiles, and a full-width
 // bar-by-bar strip built from the scorer's per-note judgements. Again and
 // Continue live in the action bar.
 
 import { useState, type CSSProperties } from 'react'
+import { PracticePlan } from '@/components/play-sense/practice-plan'
+import type { Plan } from '@/lib/play-sense/practice'
+import { TimingReview } from '@/components/play-sense/timing-review'
+import type { TimingReview as Review } from '@/lib/play-sense/timing-review'
 import { BarPracticeDialog } from './bar-practice-dialog'
 import type { ScoreDocument } from '@/components/playsense-studio/shared/score-model/types'
 import type { BarPracticeClip } from '@/lib/play-sense/bar-practice'
@@ -19,7 +25,11 @@ import './lesson-mode/lesson-mode.css'
 
 const BASE = 'dashboard.classViewer.lessonMode.part'
 
-export function PartDone({ stats, bars, previousBest, onAgain, onContinue, onWatchDemo, onRecalibrate, demo, practice }: {
+export function PartDone({ stats, bars, previousBest, onAgain, onContinue, onWatchDemo, onRecalibrate, demo, practice, timingReview, partial = false, plan, onApplyTempo }: {
+  plan?: Plan | null
+  onApplyTempo?: () => void
+  timingReview?: Review
+  partial?: boolean
   practice?: { score?: ScoreDocument; videoUrl: string; clipForBar: (bar: number) => BarPracticeClip | null }
   stats: AttemptStats
   bars: BarResult[]
@@ -33,15 +43,20 @@ export function PartDone({ stats, bars, previousBest, onAgain, onContinue, onWat
 }) {
   const { t, locale } = useTranslation()
   const [selectedBar, setSelectedBar] = useState<BarResult | null>(null)
+  const [guided, setGuided] = useState(false)
+  const targetBar = plan && bars[plan.measure - 1]
+  const canLoop = targetBar && practice?.clipForBar(targetBar.bar)
   const selectedClip = selectedBar ? practice?.clipForBar(selectedBar.bar) : null
   const graded = stats.perfectCount + stats.goodCount + stats.okCount + stats.missCount
   const accuracy = graded ? Math.max(0, Math.min(100, Math.round(stats.accuracy))) : 0
-  const band = accuracy >= 90 ? 'great' : accuracy >= 75 ? 'good' : accuracy >= 50 ? 'ok' : 'low'
+  const band = accuracy >= 90 ? 'great' : accuracy >= EXERCISE_PASS_PERCENT ? 'good' : accuracy >= 50 ? 'ok' : 'low'
   const take = summarizeTake(bars)
-  const passed = graded > 0 && stats.accuracy >= 75 && take.unplayed === 0
+  const complete = !partial && take.unplayed === 0
+  const passed = graded > 0 && stats.accuracy >= EXERCISE_PASS_PERCENT && complete
   const prev = previousBest == null ? null : Math.round(previousBest)
   // A take stopped early is not compared with full takes.
   const comparison = take.unplayed > 0 ? t(`${BASE}.partial`, { played: take.played, total: take.played + take.unplayed })
+    : partial ? (locale === 'es' ? 'Toma parcial · termina todas las repeticiones para comparar.' : 'Partial take · finish all repeats to compare.')
     : previousBest === undefined ? null
       : prev == null ? t(`${BASE}.first`)
         : accuracy > prev ? t(`${BASE}.better`, { prev }) : accuracy === prev ? t(`${BASE}.same`, { prev }) : t(`${BASE}.below`, { prev })
@@ -60,15 +75,15 @@ export function PartDone({ stats, bars, previousBest, onAgain, onContinue, onWat
       </div>
       <div className="grid min-w-0 gap-1.5">
         <span className="lx-eyebrow">{t(`${BASE}.eyebrow`)}</span>
-        <h2 className="lx-screen-h2 lx-pd-title">{t(`${BASE}.heading.${band}`)}</h2>
+        <h2 className="lx-screen-h2 lx-pd-title">{complete ? t(`${BASE}.heading.${band}`) : (locale === 'es' ? 'Toma parcial' : 'Partial take')}</h2>
         <p className="min-h-[1.5em] text-muted-foreground">{comparison}</p>
-        {!demo && <p role="status" className={passed ? 'text-success' : 'text-danger'}>{locale === 'es' ? (passed ? 'Aprobado · mínimo 75 %' : 'No aprobado · mínimo 75 % y ejercicio completo') : (passed ? 'Passed · minimum 75%' : 'Not passed · minimum 75% and a complete exercise')}</p>}
+        {!demo && <p role="status" className={passed ? 'text-success' : 'text-danger'}>{locale === 'es' ? (passed ? `Aprobado · mínimo ${EXERCISE_PASS_PERCENT} %` : `No aprobado · mínimo ${EXERCISE_PASS_PERCENT} % y ejercicio completo`) : (passed ? `Passed · minimum ${EXERCISE_PASS_PERCENT}%` : `Not passed · minimum ${EXERCISE_PASS_PERCENT}% and a complete exercise`)}</p>}
         {stats.micLatencyMs!==undefined && <p className="text-xs text-muted-foreground">{stats.presetMicTiming ? (locale==='es'?`Compensación de latencia: ${stats.micLatencyMs.toFixed(1)} ms`:`Latency compensation: ${stats.micLatencyMs.toFixed(1)} ms`) : stats.manualMicTimingTest ? (locale==='es'?'Prueba local · compensación manual: 125 ms':'Local test · manual compensation: 125 ms') : stats.micLatencyMs>0 ? (locale==='es'?`Compensación técnica aplicada: ${stats.micLatencyMs.toFixed(1)} ms`:`Hardware timing compensation: ${stats.micLatencyMs.toFixed(1)} ms`) : (locale==='es'?'Micrófono sin compensación técnica validada para esta sesión':'Microphone: no validated hardware timing compensation for this session')}</p>}
         {stats.assessment && <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm tabular-nums" aria-label={locale==='es'?'Puntos por nivel':'Points by grade'}>
-          <span>Perfect: {stats.perfectCount} × {stats.assessment.points.perfect}</span>
-          <span>Good: {stats.goodCount} × {stats.assessment.points.good}</span>
-          <span>Keep going: {stats.okCount} × {stats.assessment.points.ok}</span>
-          <span>Miss: {stats.missCount} × 0</span>
+          <span>{locale === 'es' ? 'Perfecto' : 'Perfect'}: {stats.perfectCount} × {stats.assessment.points.perfect}</span>
+          <span>{locale === 'es' ? 'Bien' : 'Good'}: {stats.goodCount} × {stats.assessment.points.good}</span>
+          <span>{locale === 'es' ? 'Sigue así' : 'Keep going'}: {stats.okCount} × {stats.assessment.points.ok}</span>
+          <span>{locale === 'es' ? 'Fallo' : 'Miss'}: {stats.missCount} × 0</span>
           {stats.extraHits>0 && <span>{locale==='es'?'Golpes extra':'Extra hits'}: {stats.extraHits}</span>}
         </div>}
         {stats.rhythm && <details className="text-xs text-muted-foreground"><summary className="cursor-pointer">{locale==='es'?'Detalle técnico F1 (no es la calificación)':'Technical F1 details (not the grade)'}</summary><p className="text-sm text-muted-foreground">{locale === 'es' ? 'Ritmo F1' : 'Rhythm F1'}: {stats.rhythm.f1.toFixed(1)}% · ±{stats.rhythm.toleranceMs} ms · {stats.rhythm.matched}/{stats.rhythm.expected} {locale === 'es' ? 'aciertos' : 'matches'} · {stats.rhythm.extra} {locale === 'es' ? 'fuera de ventana o extra' : 'outside window or extra'} · {locale === 'es' ? 'Error medio de aciertos' : 'Matched mean error'}: {stats.rhythm.meanAbsoluteErrorMs == null ? '—' : `${stats.rhythm.meanAbsoluteErrorMs.toFixed(1)} ms`}</p></details>}
@@ -82,7 +97,10 @@ export function PartDone({ stats, bars, previousBest, onAgain, onContinue, onWat
       </div>
     </div>
 
-    <section className="lx-bars" aria-labelledby="lx-bars-title">
+    {!demo && plan && <PracticePlan plan={plan} full={!canLoop}
+      onStart={canLoop && targetBar ? () => { setGuided(true); setSelectedBar(targetBar) } : onApplyTempo} />}
+
+    <section className="lx-bars"  aria-labelledby="lx-bars-title">
       <div className="lx-pv-h"><span id="lx-bars-title" className="lx-eyebrow">{t(`${BASE}.barByBar`)}</span><span className="text-xs text-muted-foreground">{t(`${BASE}.barHint`)}</span></div>
       <ol className="lx-barrow" style={{ '--bars': Math.min(16, Math.max(1, bars.length)) } as CSSProperties}>
         {bars.map((bar, i) => <li key={bar.bar} data-bar-tile data-status={bar.status} className="lx-bar" style={{ animationDelay: `${i * 40}ms` }}
@@ -101,7 +119,13 @@ export function PartDone({ stats, bars, previousBest, onAgain, onContinue, onWat
       </div>
     </section>
 
-    {selectedBar && selectedClip && practice && <BarPracticeDialog key={selectedBar.bar} bar={selectedBar} clip={selectedClip} score={practice.score} videoUrl={practice.videoUrl} onClose={() => setSelectedBar(null)}/>}
+    {timingReview && <TimingReview review={timingReview} onPractice={measure => {
+      const bar = bars[measure - 1]
+      if (!bar || (bar.status !== 'miss' && bar.status !== 'close') || !practice?.clipForBar(measure)) return
+      return () => setSelectedBar(bar)
+    }} />}
+
+    {selectedBar && selectedClip && practice && <BarPracticeDialog key={selectedBar.bar} bar={selectedBar} clip={selectedClip} score={practice.score} videoUrl={practice.videoUrl} guide={guided ? plan ?? undefined : undefined} onClose={() => { setSelectedBar(null);setGuided(false) }}/>}
 
     <LessonAction>
       <ActionMessage icon={<Trophy className="h-5 w-5" />} title={demo ? t(`${BASE}.demo`) : t(`${BASE}.saved`)} detail={t(`${BASE}.savedDetail`)} />

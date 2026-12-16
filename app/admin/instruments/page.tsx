@@ -23,9 +23,9 @@ export default async function InstrumentsPage() {
   return (
     <div className="p-6 lg:p-8">
       {/* Header */}
-      <div className="flex items-start justify-between mb-8">
+      <div className="flex flex-wrap items-start justify-between gap-4 mb-8">
         <div>
-          <h1 className="text-4xl font-bold tracking-tight mb-1"><AdminText text={"Instruments"} /></h1>
+          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight mb-1"><AdminText text={"Instruments"} /></h1>
           <p className="text-muted-foreground"><AdminText text={"Link instruments to musical styles and countries"} /></p>
         </div>
         <Button asChild>
@@ -102,7 +102,7 @@ export default async function InstrumentsPage() {
                       'use server'
                       await deleteInstrument(instrument.id)
                     }}>
-                      <Button variant="ghost" size="sm" type="submit" className="text-destructive hover:text-destructive">
+                      <Button aria-label={(locale === 'es' ? 'Eliminar ' : 'Delete ') + instrument.name} variant="ghost" size="sm" type="submit" className="text-destructive hover:text-destructive">
                         <Trash2 className="w-3.5 h-3.5" />
                       </Button>
                     </form>

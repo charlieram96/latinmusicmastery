@@ -1,15 +1,15 @@
 import {getPulsePracticeScore} from '@/app/actions/solfeo-pulse-practice'
-import {RememberSolfeoClass} from '@/components/solfeo/local-course-resume'
 import { kidsContentId, SOLFEO_ID, SOLFEO_AUTHOR_ROUTE } from '@/lib/solfeo/hybrid'
 import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
 import { kidsEnabled, readKidsOutline, readKidsLesson, KIDS_ROUTE } from '@/lib/solfeo-kids/local-course'
+import { getTranslation } from '@/lib/i18n'
 import { getServerLocale } from '@/lib/i18n/server'
 import { CoursePreviewShell } from '@/components/solfeo/course-preview-shell'
 import { KidsCourseExperience } from './kids-course-experience'
 import { StaircaseRecordingProvider } from '@/components/solfeo/staircase-voice'
 import { staircaseRecording } from '@/lib/solfeo/staircase-recording'
-export async function KidsLocalCoursePage({searchParams,editor=false}:{searchParams:Promise<{class?:string;module?:string}>;editor?:boolean}) {
+export async function KidsLocalCoursePage({searchParams,editor=false}:{searchParams:Promise<{class?:string;module?:string;activity?:string;page?:string}>;editor?:boolean}) {
  if(!await kidsEnabled())notFound()
  const [locale,outline,query]=await Promise.all([getServerLocale(),readKidsOutline(),searchParams]),es=locale==='es'
  query.class=kidsContentId(query.class);query.module=kidsContentId(query.module)
@@ -26,14 +26,17 @@ export async function KidsLocalCoursePage({searchParams,editor=false}:{searchPar
  const [data,pulseScore]=await Promise.all([readKidsLesson(classId,locale),classId==='local-solfeo-kids-m02-c01'?getPulsePracticeScore().catch(()=>null):Promise.resolve(undefined)])
  if(!data)notFound()
  if(editor)data.book.nextHref=data.book.nextHref.replace(KIDS_ROUTE,route)
+ const resume=!editor&&typeof query.activity==='string'?{activity:query.activity,page:Number(query.page)}:undefined
  const welcome=!query.class||!!query.module
  const staircase=!welcome&&classId==='local-solfeo-kids-m01-c01'
  const title=es?outline.title_es:outline.title
  return <CoursePreviewShell sections={sections} classId={welcome?null:classId} sectionId={section.id} courseId={SOLFEO_ID} courseTitle={title} courseImageUrl={outline.thumbnail_url}>
-  {!editor&&query.class&&<RememberSolfeoClass classId={classId}/>}
-  <div className="flex flex-wrap items-center gap-4 border-b px-4 py-2 text-sm"><Link className="text-primary" href="/dashboard/courses">← {es?'Buscar cursos':'Browse courses'}</Link><span className="text-muted-foreground">{`${outline.sections.length} ${es?'módulos':'modules'} · ${outline.sections.reduce((n,s)=>n+s.classes.length,0)} ${es?'clases':'lessons'}`}</span>{editor&&<><span>{es?'Vista de autor':'Author preview'}</span><Link className="text-primary underline" href={`/admin/courses/${SOLFEO_ID}?class=${classId.replace('local-solfeo-kids-','local-solfeo-')}`}>{es?'Configurar ejercicios y quizzes':'Configure exercises and quizzes'}</Link></>}</div>
   <StaircaseRecordingProvider src={staircase?await staircaseRecording():null} maleSrc={staircase?await staircaseRecording('Liam'):null} editor={staircase&&editor}>
-   <KidsCourseExperience pulseScore={pulseScore} key={classId+locale+welcome} {...data} welcome={welcome?{startHref:lesson.href!,lessons:section.classes.map(item=>item.title)}:undefined} headerContext={{courseTitle:title,title:lesson.title,module:section.title,editorLinks:<Link className="text-primary" href={`${editor?KIDS_ROUTE:SOLFEO_AUTHOR_ROUTE}?class=${classId}`}>{editor?(es?'Vista del estudiante':'Student view'):(es?'Vista de autor':'Author preview')}</Link>}}/>
+  <KidsCourseExperience pulseScore={pulseScore} resume={resume} key={classId+locale+welcome+(resume?.activity??'')+(resume?.page??'')} {...data} welcome={welcome?{startHref:lesson.href!,lessons:section.classes.map(item=>item.title)}:undefined} headerContext={{courseTitle:title,title:lesson.title,module:section.title,editorLinks:<>
+    <span>{outline.sections.length} {es?'módulos':'modules'} · {outline.sections.reduce((n,s)=>n+s.classes.length,0)} {es?'clases':'lessons'}</span>
+    <Link href="/dashboard/courses">{getTranslation(locale,'courseFrame.browse')}</Link>
+    {editor&&<><strong>{getTranslation(locale,'courseFrame.author')}</strong><Link href={`/admin/courses/${SOLFEO_ID}?class=${classId.replace('local-solfeo-kids-','local-solfeo-')}`}>{getTranslation(locale,'courseFrame.configure')}</Link></>}
+    <Link className="text-primary" href={`${editor?KIDS_ROUTE:SOLFEO_AUTHOR_ROUTE}?class=${classId}`}>{editor?getTranslation(locale,'courseFrame.student'):getTranslation(locale,'courseFrame.author')}</Link></>}}/>
   </StaircaseRecordingProvider>
  </CoursePreviewShell>
 }

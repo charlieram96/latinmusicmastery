@@ -1,3 +1,4 @@
+import { LearningProgressProvider } from '@/components/learning-progress/session'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { DashboardHeader } from '@/components/dashboard/dashboard-header'
@@ -51,7 +52,7 @@ export default async function DashboardLayout({
           </>
         }
       >
-        {children}
+        <LearningProgressProvider key={user.id} userId={user.id}>{children}</LearningProgressProvider>
       </DashboardLayoutClient>
     </SidebarStateProvider>
   )

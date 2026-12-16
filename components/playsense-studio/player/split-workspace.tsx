@@ -87,6 +87,7 @@ export interface SplitWorkspaceProps {
    * watch transport). It is rendered once and its DOM node is moved, so it never remounts.
    */
   dock?: ReactNode;
+  dockBelow?: boolean;
   /**
    * 'card' — bordered box, `initialHeight` tall (capped to the viewport in a lesson).
    * 'bleed' — edge to edge, fitted to the viewport above the lesson footer.
@@ -111,6 +112,7 @@ export function SplitWorkspace({
   overlay,
   footer,
   dock,
+  dockBelow = false,
   frame = 'card',
   initialHeight = 560,
   sizing = 'viewport',
@@ -163,7 +165,7 @@ export function SplitWorkspace({
   // Portal only after hydration (the server has no node to render into).
   const hydrated = useSyncExternalStore(noopSubscribe, () => true, () => false);
   useEffect(() => () => { dockNode?.remove(); }, [dockNode]);
-  const dockInMedia = hasMedia && (layout === 'side' || layout === 'stack' || layout === 'video');
+  const dockInMedia = !dockBelow && hasMedia && (layout === 'side' || layout === 'stack' || layout === 'video');
   const mediaSlot = useRef<HTMLDivElement | null>(null);
   const footerSlot = useRef<HTMLDivElement | null>(null);
   useLayoutEffect(() => {

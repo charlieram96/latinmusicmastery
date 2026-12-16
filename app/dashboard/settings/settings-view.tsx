@@ -6,8 +6,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Label } from '@/components/ui/label'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
-import { Checkbox } from '@/components/ui/checkbox'
-import { Separator } from '@/components/ui/separator'
+import { useActionState } from 'react'
+import { saveProfileName } from './save-profile'
 import {
   Select,
   SelectContent,
@@ -15,7 +15,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
-import { User, Bell, Lock, Globe, Trash2 } from 'lucide-react'
+import { User, Lock, Globe } from 'lucide-react'
 import { ThemePreference } from '@/components/settings/theme-preference'
 import { useTranslation } from '@/components/language-provider'
 import { LOCALES, LOCALE_LABELS, type Locale } from '@/lib/i18n'
@@ -29,6 +29,8 @@ interface SettingsViewProps {
 export function SettingsView({ fullName, email, userId }: SettingsViewProps) {
   const { t, locale, setLocale } = useTranslation()
 
+  const [status,action,pending] = useActionState(saveProfileName,'idle')
+  const es = locale === 'es'
   return (
     <>
       <PageHeader
@@ -49,12 +51,13 @@ export function SettingsView({ fullName, email, userId }: SettingsViewProps) {
             {t('dashboard.pages.settings.profile.description')}
           </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-4">
+        <CardContent>
+          <form action={action} className="space-y-4">
           <div className="grid gap-4 md:grid-cols-2">
             <div className="space-y-2">
               <Label htmlFor="full_name">{t('dashboard.pages.settings.profile.fullName')}</Label>
               <Input
-                id="full_name"
+                id="full_name" name="full_name" maxLength={120} required
                 defaultValue={fullName}
                 placeholder={t('dashboard.pages.settings.profile.fullNamePlaceholder')}
               />
@@ -73,73 +76,12 @@ export function SettingsView({ fullName, email, userId }: SettingsViewProps) {
             </div>
           </div>
 
-          <Button>{t('dashboard.pages.settings.saveChanges')}</Button>
+          <Button type="submit" disabled={pending}>{t('dashboard.pages.settings.saveChanges')}</Button>
+          <p role="status" className="text-sm">{status==='error' ? es?'No se pudo guardar tu nombre. Inténtalo de nuevo.':'Could not save your name. Try again.' : status==='saved' ? es?'Nombre guardado.':'Name saved.' : ''}</p>
+          </form>
         </CardContent>
       </Card>
 
-      {/* Notification Settings */}
-      <Card className="mb-6">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Bell className="h-5 w-5" />
-            {t('dashboard.pages.settings.notifications.title')}
-          </CardTitle>
-          <CardDescription>
-            {t('dashboard.pages.settings.notifications.description')}
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="flex items-center justify-between">
-            <div className="space-y-0.5">
-              <Label htmlFor="email-notifications">{t('dashboard.pages.settings.notifications.emailLabel')}</Label>
-              <p className="text-sm text-muted-foreground">
-                {t('dashboard.pages.settings.notifications.emailHelp')}
-              </p>
-            </div>
-            <Checkbox id="email-notifications" defaultChecked />
-          </div>
-
-          <Separator />
-
-          <div className="flex items-center justify-between">
-            <div className="space-y-0.5">
-              <Label htmlFor="course-reminders">{t('dashboard.pages.settings.notifications.remindersLabel')}</Label>
-              <p className="text-sm text-muted-foreground">
-                {t('dashboard.pages.settings.notifications.remindersHelp')}
-              </p>
-            </div>
-            <Checkbox id="course-reminders" defaultChecked />
-          </div>
-
-          <Separator />
-
-          <div className="flex items-center justify-between">
-            <div className="space-y-0.5">
-              <Label htmlFor="achievement-alerts">{t('dashboard.pages.settings.notifications.achievementLabel')}</Label>
-              <p className="text-sm text-muted-foreground">
-                {t('dashboard.pages.settings.notifications.achievementHelp')}
-              </p>
-            </div>
-            <Checkbox id="achievement-alerts" defaultChecked />
-          </div>
-
-          <Separator />
-
-          <div className="flex items-center justify-between">
-            <div className="space-y-0.5">
-              <Label htmlFor="marketing-emails">{t('dashboard.pages.settings.notifications.marketingLabel')}</Label>
-              <p className="text-sm text-muted-foreground">
-                {t('dashboard.pages.settings.notifications.marketingHelp')}
-              </p>
-            </div>
-            <Checkbox id="marketing-emails" />
-          </div>
-
-          <Button>{t('dashboard.pages.settings.notifications.update')}</Button>
-        </CardContent>
-      </Card>
-
-      {/* Preferences */}
       <Card className="mb-6">
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
@@ -167,98 +109,22 @@ export function SettingsView({ fullName, email, userId }: SettingsViewProps) {
             </Select>
           </div>
 
-          <div className="space-y-2">
-            <Label htmlFor="timezone">{t('dashboard.pages.settings.preferences.timezoneLabel')}</Label>
-            <Select defaultValue="utc">
-              <SelectTrigger id="timezone">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="utc">{t('dashboard.pages.settings.preferences.tz.utc')}</SelectItem>
-                <SelectItem value="est">{t('dashboard.pages.settings.preferences.tz.est')}</SelectItem>
-                <SelectItem value="pst">{t('dashboard.pages.settings.preferences.tz.pst')}</SelectItem>
-                <SelectItem value="cet">{t('dashboard.pages.settings.preferences.tz.cet')}</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-
           <ThemePreference />
-
-          <div className="flex items-center justify-between">
-            <div className="space-y-0.5">
-              <Label htmlFor="autoplay">{t('dashboard.pages.settings.preferences.autoplayLabel')}</Label>
-              <p className="text-sm text-muted-foreground">
-                {t('dashboard.pages.settings.preferences.autoplayHelp')}
-              </p>
-            </div>
-            <Checkbox id="autoplay" defaultChecked />
-          </div>
-
-          <Button>{t('dashboard.pages.settings.preferences.save')}</Button>
         </CardContent>
       </Card>
 
-      {/* Security */}
-      <Card className="mb-6">
+      <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Lock className="h-5 w-5" />
-            {t('dashboard.pages.settings.security.title')}
+            {es ? 'Ayuda con tu cuenta' : 'Account assistance'}
           </CardTitle>
           <CardDescription>
-            {t('dashboard.pages.settings.security.description')}
+            {es ? 'Para consultar las notificaciones, la seguridad o la eliminación de tu cuenta, escribe al equipo de soporte. Nunca envíes tu contraseña.' : 'Contact support about notifications, account security or account deletion. Never send your password.'}
           </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-4">
-          <div>
-            <Label>{t('dashboard.pages.settings.security.passwordLabel')}</Label>
-            <p className="text-sm text-muted-foreground mb-3">
-              {t('dashboard.pages.settings.security.passwordHelp')}
-            </p>
-            <Button variant="outline">{t('dashboard.pages.settings.security.changePassword')}</Button>
-          </div>
-
-          <Separator />
-
-          <div>
-            <Label>{t('dashboard.pages.settings.security.twoFactorLabel')}</Label>
-            <p className="text-sm text-muted-foreground mb-3">
-              {t('dashboard.pages.settings.security.twoFactorHelp')}
-            </p>
-            <Button variant="outline">{t('dashboard.pages.settings.security.enable2FA')}</Button>
-          </div>
-
-          <Separator />
-
-          <div>
-            <Label>{t('dashboard.pages.settings.security.sessionsLabel')}</Label>
-            <p className="text-sm text-muted-foreground mb-3">
-              {t('dashboard.pages.settings.security.sessionsHelp')}
-            </p>
-            <Button variant="outline">{t('dashboard.pages.settings.security.viewSessions')}</Button>
-          </div>
-        </CardContent>
-      </Card>
-
-      {/* Danger Zone */}
-      <Card className="border-destructive">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-destructive">
-            <Trash2 className="h-5 w-5" />
-            {t('dashboard.pages.settings.dangerZone.title')}
-          </CardTitle>
-          <CardDescription>
-            {t('dashboard.pages.settings.dangerZone.description')}
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div>
-            <Label>{t('dashboard.pages.settings.dangerZone.deleteLabel')}</Label>
-            <p className="text-sm text-muted-foreground mb-3">
-              {t('dashboard.pages.settings.dangerZone.deleteHelp')}
-            </p>
-            <Button variant="destructive">{t('dashboard.pages.settings.dangerZone.deleteCta')}</Button>
-          </div>
+        <CardContent>
+          <Button variant="outline" asChild><a href="mailto:support@latinmusicmastery.com">{t('dashboard.pages.help.emailSupport.cta')}</a></Button>
         </CardContent>
       </Card>
     </>

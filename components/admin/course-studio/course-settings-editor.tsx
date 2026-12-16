@@ -181,7 +181,7 @@ export function CourseSettingsEditor({
             <span className="block text-[13px] font-medium text-foreground"> <AdminText text={"Fundamentals course"} /> </span>
             <span className="block text-xs leading-relaxed text-muted-foreground"> <AdminText text={"The instrument&rsquo;s genreless beginner course."} /> </span>
           </span>
-          <Switch checked={settings.is_fundamentals} onCheckedChange={handleToggleFundamentals} />
+          <Switch aria-label={locale === 'es' ? 'Curso de fundamentos' : 'Fundamentals course'} checked={settings.is_fundamentals} onCheckedChange={handleToggleFundamentals} />
         </label>
 
         {kindHint && (
@@ -207,7 +207,7 @@ export function CourseSettingsEditor({
               <SelectContent>
                 {musicalStyles.map((style) => (
                   <SelectItem key={style.id} value={style.id}>
-                    {style.name} ({style.country.name})
+                    {style.name}{style.country?.name ? ` (${style.country.name})` : null}
                   </SelectItem>
                 ))}
               </SelectContent>

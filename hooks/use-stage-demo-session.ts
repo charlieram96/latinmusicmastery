@@ -9,7 +9,8 @@ import type { useExerciseSession } from './use-exercise-session'
 /** A silent, local showcase clock. It neither opens input devices nor produces saved attempts. */
 export function useStageDemoSession(exercises: ExerciseDefinition[], enabled: boolean) {
   const [exercise, setExercise] = useState<ExerciseDefinition | null>(() => enabled ? exercises[0] ?? null : null)
-  const [running, setRunning] = useState(true)
+  const [state, setState] = useState<'playing' | 'paused' | 'selecting'>('playing')
+  const running = state === 'playing'
   const [elapsed, setElapsed] = useState(-3.5)
   const [results, setResults] = useState<EventResult[]>([])
   const [attempt, setAttempt] = useState(0)
@@ -24,14 +25,16 @@ export function useStageDemoSession(exercises: ExerciseDefinition[], enabled: bo
     setElapsed(-3.5); setResults([]); setReviewStats(null); setAttempt(value => value + 1)
   }, [])
   const selectExercise = useCallback((value: ExerciseDefinition) => {
-    reset(); setExercise(value); setRunning(true)
+    reset(); setExercise(value); setState('playing')
   }, [reset])
-  const startExercise = useCallback(async () => { reset(); setRunning(true) }, [reset])
-  const stopExercise = useCallback(() => { setRunning(false); reset() }, [reset])
+  const startExercise = useCallback(async () => { reset(); setState('playing') }, [reset])
+  const stopExercise = useCallback(() => { setState('selecting'); reset() }, [reset])
+  const pauseExercise = useCallback(() => setState('paused'), [])
+  const resumeExercise = useCallback(() => setState('playing'), [])
   const getElapsedSeconds = useCallback(() => clock.current, [])
   const review = useCallback(() => {
     if (!enabled) return
-    setRunning(false)
+    setState('selecting')
     setReviewStats(computeStats(history.current, 0, Math.max(0, clock.current)))
   }, [enabled])
 
@@ -61,14 +64,15 @@ export function useStageDemoSession(exercises: ExerciseDefinition[], enabled: bo
 
   const beat = exercise ? Math.floor(Math.max(0, elapsed) * exercise.bpm / 60) : 0
   const overrides: Partial<ReturnType<typeof useExerciseSession>> = {
-    exercise, sessionState: reviewStats ? 'results' : running ? 'playing' : 'selecting', eventResults: results, attemptStats: reviewStats,
+    exercise, sessionState: reviewStats ? 'results' : state, eventResults: results, attemptStats: reviewStats,
     audioMode: 'headphones', audioError: null, isListening: false, inputLevel: 0,
     backingTrackLoading: false, backingTrackLoaded: false, audioMetronome: false,
     playheadProgress: Math.max(0, elapsed) / duration, getElapsedSeconds,
     currentScore: results.length ? 100 : 0, currentAccuracy: results.length ? 100 : 0,
     currentCombo: results.length, lastHitGrade: results.length ? 'perfect' : null,
     countdownBeat: 0, metronomeBeat: beat % 4 + 1, metronomeDownbeat: beat % 4 === 0,
-    selectExercise, startExercise, stopExercise, retry: startExercise, goToSelect: stopExercise,
+    selectExercise, startExercise, pauseExercise, resumeExercise, restartExercise: startExercise,
+    stopExercise: review, retry: startExercise, goToSelect: stopExercise,
   }
   return { overrides, attempt, review }
 }

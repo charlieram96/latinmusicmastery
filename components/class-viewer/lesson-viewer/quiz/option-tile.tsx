@@ -58,6 +58,7 @@ export function OptionTile({
     <motion.button
       type="button"
       role="radio"
+      data-answer-state={state}
       aria-checked={state === 'selected' || state === 'correct' || state === 'wrong'}
       data-state={state}
       disabled={disabled}

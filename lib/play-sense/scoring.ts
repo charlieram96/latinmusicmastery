@@ -511,8 +511,9 @@ export function computeStats(
     score = Math.max(0, score - penalty)
   }
 
-  // Average offset (excluding misses)
-  const hitResults = results.filter(r => r.offsetMs !== null)
+  // A wrong key or drum can have a measured offset and still be a miss.
+  // Keep the offset on the event, but only average credited hits.
+  const hitResults = results.filter(r => r.grade !== 'miss' && Number.isFinite(r.offsetMs))
   const avgOffsetMs = hitResults.length > 0
     ? hitResults.reduce((sum, r) => sum + r.offsetMs!, 0) / hitResults.length
     : 0

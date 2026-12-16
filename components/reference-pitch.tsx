@@ -1,5 +1,6 @@
 'use client'
 
+import {Star} from 'lucide-react'
 import {useCallback,useEffect,useRef,useState,type PointerEvent} from 'react'
 import {createPortal} from 'react-dom'
 import {usePathname} from 'next/navigation'
@@ -38,6 +39,7 @@ export function ReferencePitch(){
   suppressClick.current=gesture.current.moved||e.type==='pointercancel';gesture.current=null;setDragging(false)
   if(e.currentTarget.hasPointerCapture(e.pointerId))e.currentTarget.releasePointerCapture(e.pointerId)
  }
+ const [slot,setSlot]=useState<Element|null>(null)
  const [target,setTarget]=useState<Element|null>(null),[playing,setPlaying]=useState(false),[error,setError]=useState(false)
  const context=useRef<AudioContext|null>(null),voice=useRef<OscillatorNode|null>(null),version=useRef(0)
  const stop=useCallback(()=>{version.current++;const old=voice.current;voice.current=null;if(old){try{old.stop()}catch{}old.disconnect()}setPlaying(false)},[])
@@ -47,6 +49,10 @@ export function ReferencePitch(){
   const measure=()=>{
    cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{
     const scope=document.fullscreenElement??document
+    const dock=scope.querySelector('[data-pitch-slot]')
+    const visibleSlot=dock&&dock.getBoundingClientRect().height>0?dock:null
+    setSlot(visibleSlot)
+    if(visibleSlot)return
     const header=scope.querySelector('[data-course-lesson-header]')??scope.querySelector('[data-lesson-stage]')??scope.querySelector('main')
     const r=header?.getBoundingClientRect(),size=button.current?.getBoundingClientRect()
     const edge=r?.width?r.left:0,right=r?.width?r.right:window.innerWidth
@@ -76,7 +82,7 @@ export function ReferencePitch(){
    })
   }
   measure();window.addEventListener('resize',measure);window.addEventListener('scroll',measure,true)
-  const observer=new MutationObserver(measure);observer.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['data-paused','data-navigation-collapsed','data-learning-mode']})
+  const observer=new MutationObserver(measure);observer.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['data-paused','data-navigation-collapsed','data-learning-mode','data-student-fullscreen']})
   return()=>{cancelAnimationFrame(frame);window.removeEventListener('resize',measure);window.removeEventListener('scroll',measure,true);observer.disconnect()}
  },[pathname,target])
  useEffect(()=>{stop();setError(false)},[pathname,stop])
@@ -94,6 +100,12 @@ export function ReferencePitch(){
   }catch{if(request===version.current){setError(true);setPlaying(false)}}
  }
  if(!visible||!target)return null
+ if(slot)return createPortal(<div data-reference-pitch className="cf-pitch">
+  <button type="button" onClick={()=>void play()} aria-label={es?'Escuchar referencia de Do4, do central':'Hear reference pitch C4, middle C'} data-playing={playing}>
+   <Star size={15} fill="currentColor" aria-hidden/>{es?'Do4':'C4'}
+  </button>
+  <span role="status" className={error?styles.error:'sr-only'}>{error?(es?'No se pudo reproducir.':'Unable to play.'):playing?(es?'Sonando Do4':'Playing C4'):''}</span>
+ </div>,slot)
  return createPortal(<div className={styles.reference} style={{left:position.x,top:position.y}} data-dragging={dragging} data-paused={paused} data-reference-pitch>
   <button ref={button} type="button" className={styles.button} data-playing={playing} onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointerEnd} onPointerCancel={pointerEnd} onLostPointerCapture={pointerEnd} onDragStart={e=>e.preventDefault()} onClick={e=>{if(suppressClick.current&&e.detail!==0){suppressClick.current=false;return}void play()}} onKeyDown={e=>{const delta:Record<string,[number,number]>={ArrowLeft:[-16,0],ArrowRight:[16,0],ArrowUp:[0,-16],ArrowDown:[0,16]};if(delta[e.key]){e.preventDefault();place(position.x+delta[e.key][0],position.y+delta[e.key][1])}}} title={es?'Do4 · Clic para escuchar. Arrastra para mover; también puedes usar las flechas del teclado.':'C4 · Click to hear. Drag to move; arrow keys also move the control.'} aria-label={es?'Escuchar referencia de Do4, do central':'Hear reference pitch C4, middle C'}>
    <svg viewBox="0 0 60 42" aria-hidden="true" className={styles.keyboard}>

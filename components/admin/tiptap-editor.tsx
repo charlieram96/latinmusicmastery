@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslation } from '@/components/language-provider'
 import { useEffect } from 'react'
 import { useEditor, EditorContent } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
@@ -30,6 +31,7 @@ interface TiptapEditorProps {
 }
 
 export function TiptapEditor({ content, onChange }: TiptapEditorProps) {
+  const es = useTranslation().locale === 'es'
   const editor = useEditor({
     immediatelyRender: false,
     extensions: [
@@ -84,14 +86,14 @@ export function TiptapEditor({ content, onChange }: TiptapEditorProps) {
   }
 
   const addImage = () => {
-    const url = window.prompt('Enter the image URL:')
+    const url = window.prompt(es ? 'URL de la imagen' : 'Image URL')
     if (url) {
       editor.chain().focus().setImage({ src: url }).run()
     }
   }
 
   const addYoutube = () => {
-    const url = window.prompt('Enter the YouTube video URL:')
+    const url = window.prompt(es ? 'URL del video de YouTube' : 'YouTube video URL')
     if (url) {
       editor.chain().focus().setYoutubeVideo({ src: url }).run()
     }
@@ -102,7 +104,7 @@ export function TiptapEditor({ content, onChange }: TiptapEditorProps) {
       editor.chain().focus().unsetLink().run()
       return
     }
-    const url = window.prompt('Enter the link URL:')
+    const url = window.prompt(es ? 'URL del enlace' : 'Link URL')
     if (url) {
       editor.chain().focus().setLink({ href: url }).run()
     }
@@ -112,6 +114,7 @@ export function TiptapEditor({ content, onChange }: TiptapEditorProps) {
     <div className="border rounded-lg overflow-hidden">
       <div className="flex flex-wrap gap-1 p-2 border-b">
         <Button
+          aria-label={es ? 'Negrita' : 'Bold'}
           type="button"
           variant="ghost"
           size="icon-sm"
@@ -121,6 +124,7 @@ export function TiptapEditor({ content, onChange }: TiptapEditorProps) {
           <Bold className="size-4" />
         </Button>
         <Button
+          aria-label={es ? 'Cursiva' : 'Italic'}
           type="button"
           variant="ghost"
           size="icon-sm"
@@ -130,6 +134,7 @@ export function TiptapEditor({ content, onChange }: TiptapEditorProps) {
           <Italic className="size-4" />
         </Button>
         <Button
+          aria-label={es ? 'Título 1' : 'Heading 1'}
           type="button"
           variant="ghost"
           size="icon-sm"
@@ -143,6 +148,7 @@ export function TiptapEditor({ content, onChange }: TiptapEditorProps) {
           <Heading1 className="size-4" />
         </Button>
         <Button
+          aria-label={es ? 'Título 2' : 'Heading 2'}
           type="button"
           variant="ghost"
           size="icon-sm"
@@ -156,6 +162,7 @@ export function TiptapEditor({ content, onChange }: TiptapEditorProps) {
           <Heading2 className="size-4" />
         </Button>
         <Button
+          aria-label={es ? 'Título 3' : 'Heading 3'}
           type="button"
           variant="ghost"
           size="icon-sm"
@@ -169,6 +176,7 @@ export function TiptapEditor({ content, onChange }: TiptapEditorProps) {
           <Heading3 className="size-4" />
         </Button>
         <Button
+          aria-label={es ? 'Lista con viñetas' : 'Bullet list'}
           type="button"
           variant="ghost"
           size="icon-sm"
@@ -178,6 +186,7 @@ export function TiptapEditor({ content, onChange }: TiptapEditorProps) {
           <List className="size-4" />
         </Button>
         <Button
+          aria-label={es ? 'Lista numerada' : 'Numbered list'}
           type="button"
           variant="ghost"
           size="icon-sm"
@@ -187,6 +196,7 @@ export function TiptapEditor({ content, onChange }: TiptapEditorProps) {
           <ListOrdered className="size-4" />
         </Button>
         <Button
+          aria-label={es ? 'Cita' : 'Block quote'}
           type="button"
           variant="ghost"
           size="icon-sm"
@@ -196,6 +206,7 @@ export function TiptapEditor({ content, onChange }: TiptapEditorProps) {
           <Quote className="size-4" />
         </Button>
         <Button
+          aria-label={es ? 'Bloque de código' : 'Code block'}
           type="button"
           variant="ghost"
           size="icon-sm"
@@ -205,6 +216,7 @@ export function TiptapEditor({ content, onChange }: TiptapEditorProps) {
           <Code2 className="size-4" />
         </Button>
         <Button
+          aria-label={es ? 'Línea horizontal' : 'Horizontal line'}
           type="button"
           variant="ghost"
           size="icon-sm"
@@ -213,6 +225,7 @@ export function TiptapEditor({ content, onChange }: TiptapEditorProps) {
           <Minus className="size-4" />
         </Button>
         <Button
+          aria-label={es ? 'Alternar enlace' : 'Toggle link'}
           type="button"
           variant="ghost"
           size="icon-sm"
@@ -222,6 +235,7 @@ export function TiptapEditor({ content, onChange }: TiptapEditorProps) {
           <Link2 className="size-4" />
         </Button>
         <Button
+          aria-label={es ? 'Insertar imagen' : 'Insert image'}
           type="button"
           variant="ghost"
           size="icon-sm"
@@ -230,6 +244,7 @@ export function TiptapEditor({ content, onChange }: TiptapEditorProps) {
           <ImageIcon className="size-4" />
         </Button>
         <Button
+          aria-label={es ? 'Insertar video de YouTube' : 'Insert YouTube video'}
           type="button"
           variant="ghost"
           size="icon-sm"

@@ -1,5 +1,6 @@
 'use client';
 import './classroom-transport.css';
+import { ClassroomControls } from '@/components/learning-mode/theater/classroom-controls';
 import {Popover, PopoverContent, PopoverTrigger} from '@/components/ui/popover';
 import { useLessonFrame } from '@/components/class-viewer/lesson-viewer/lesson-mode/lesson-frame';
 
@@ -44,6 +45,8 @@ interface TransportBarProps {
    *  single-row transport (mockup .st-transport), with the scrubber inline. */
   layout?: 'stacked' | 'row';
   /** Extra controls rendered in the row layout, just before the volume block. */
+  positionCounter?: ReactNode;
+  clipControl?: ReactNode;
   extra?: ReactNode;
   metronomeControls?: ReactNode;
   trailingControls?: ReactNode;
@@ -96,7 +99,7 @@ interface TransportBarProps {
 
 export function TransportBar({
   seekLabel,
-  fullscreenControl,
+  positionCounter, clipControl, fullscreenControl,
   currentSeconds,
   durationSeconds,
   isPlaying,
@@ -134,7 +137,7 @@ export function TransportBar({
   activeSubtitleLang = 'off',
   onSubtitleLangChange,
 }: TransportBarProps) {
-  const lessonFrame = useLessonFrame();
+  const {registerTransport,noClaim,activity} = useLessonFrame() ?? {};
   const { locale } = useTranslation();
   const st = (text: string) => studioText(text, locale);
   const [captionsOpen, setCaptionsOpen] = useState(false);
@@ -249,6 +252,8 @@ export function TransportBar({
       </div>
   );
 
+  const course = activity !== undefined && !noClaim && layout !== 'row'
+  const time = <span className="st-tp-time">{formatSeconds(currentSeconds)}<span className="sep"> / </span>{formatSeconds(durationSeconds)}</span>
   const lead = (
     <>
       <button
@@ -263,18 +268,14 @@ export function TransportBar({
         <RotateCcw className="h-4 w-4" />
       </button>
 
-      <span className="st-tp-time">
-        {formatSeconds(currentSeconds)}
-        <span className="sep">/</span>
-        {formatSeconds(durationSeconds)}
-      </span>
+      {course ? positionCounter : time}
     </>
   );
 
   const rest = (
     <>
         {/* Video and staff edit the same loop endpoints. */}
-        <div className="flex items-center gap-1 sm:ml-2">
+        <div data-loop-tools className="flex items-center gap-1 sm:ml-2">
           {onSetLoopA && <button type="button" className="st-iconbtn" aria-label={locale === 'es' ? 'Marcar inicio del loop (A)' : 'Set loop start (A)'} title={locale === 'es' ? 'Marcar inicio del loop (A)' : 'Set loop start (A)'} onClick={() => onSetLoopA(currentSeconds)} aria-pressed={loopA !== null}>A</button>}
           {onSetLoopB && <button type="button" className="st-iconbtn" aria-label={locale === 'es' ? 'Marcar fin del loop (B)' : 'Set loop end (B)'} title={locale === 'es' ? 'Marcar fin del loop (B)' : 'Set loop end (B)'} disabled={loopA === null || currentSeconds <= loopA + .01} onClick={() => onSetLoopB(currentSeconds)} aria-pressed={loopB !== null}>B</button>}
           <button
@@ -307,6 +308,7 @@ export function TransportBar({
           )}
         </div>
 
+        {clipControl}
         {/* Subtitles */}
         {subtitleOptions && subtitleOptions.length > 0 && onSubtitleLangChange && (
           <Popover open={captionsOpen} onOpenChange={setCaptionsOpen}>
@@ -322,7 +324,7 @@ export function TransportBar({
                     }
                   : undefined
               }
-              title={st('Subtitles')}
+              data-caption-control title={st('Subtitles')}
               aria-label={st('Subtitles')}
               aria-expanded={captionsOpen}
               aria-pressed={activeSubtitleLang !== 'off'}
@@ -379,18 +381,19 @@ export function TransportBar({
           clickVolume={clickVolume}
           onClickVolumeChange={onClickVolumeChange ?? (() => {})}
         />
-        {layout !== 'row' && lessonFrame?.registerTransport && !lessonFrame.noClaim && <div className="shrink-0" data-transport-actions ref={lessonFrame.registerTransport} />}
+        {layout !== 'row' && registerTransport && !noClaim && <div className="shrink-0" data-transport-actions ref={registerTransport} />}
         {layout === 'row' && onClickVolumeChange && <input type="range" min="0" max="1" step="0.05" value={clickVolume} onChange={e=>onClickVolumeChange(Number(e.target.value))} aria-label={st('Metronome volume')} className="w-16 shrink-0 accent-primary" />}
 
         {/* Reference-video audio. Only rendered where something owns it. */}
         {onVideoMutedChange && (
-          <div className="ml-auto flex items-center gap-1.5">
+          <div data-audio-controls className="ml-auto flex items-center gap-1.5">
             {fullscreenControl}
             <button
               type="button"
               onClick={() => onVideoMutedChange(!videoMuted)}
               className={`st-iconbtn${videoMuted ? '' : ' is-on'}`}
               aria-pressed={!videoMuted}
+              aria-label={locale==='es' ? (videoMuted?'Activar sonido del video':'Silenciar video') : (videoMuted?'Unmute video':'Mute video')}
               title={videoMuted ? 'Unmute the reference video' : 'Mute the reference video'}
             >
               {videoMuted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
@@ -425,13 +428,13 @@ export function TransportBar({
   }
 
   return (
-    <div className="lmm-media-transport space-y-0">
-      {scrubber}
+    <ClassroomControls><div className="lmm-media-transport space-y-0" data-course-transport={course||undefined}>
+      {course ? <div className="cf-seek">{time}{scrubber}</div> : scrubber}
       <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
         {lead}
         {rest}
       </div>
-    </div>
+    </div></ClassroomControls>
   );
 }
 

@@ -29,7 +29,7 @@ export function VideoEffectsPreview({ videoUrl, onOpen, showSobao = false, title
       <Sparkles aria-hidden className="h-4 w-4" />{es ? 'Probar efectos' : 'Preview effects'}
     </button>
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogContent className="w-[96vw] max-w-6xl gap-3 overflow-hidden rounded-2xl border-primary/20 bg-background p-3 sm:max-w-6xl sm:p-5">
+      <DialogContent data-course-frame className="w-[96vw] max-w-6xl max-h-[94dvh] gap-3 overflow-y-auto rounded-2xl border-primary/20 bg-background p-3 sm:max-w-6xl sm:p-5">
         <div className="pr-8">
           <DialogTitle className="flex items-center gap-2 font-heading"><Sparkles aria-hidden className="h-4 w-4 text-primary" />{presentation ? title : es ? 'Tu ritmo. Tu momento.' : 'Your rhythm. Your moment.'}</DialogTitle>
           <DialogDescription>{presentation ? (es ? 'Presentación de la lección · Vista previa local' : 'Lesson presentation · Local preview') : es ? 'Prueba visual · Cuenta, observa y toca a tu ritmo.' : 'Visual preview · Count in, watch and play at your pace.'}</DialogDescription>

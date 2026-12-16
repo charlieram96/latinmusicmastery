@@ -87,7 +87,7 @@ export function NewCourseForm({ musicalStyles, teachers, courseInstruments = COU
           <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground"> <AdminText text={"Name it and place it in the catalog — you&rsquo;ll build everything else in the studio."} /> </p>
 
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-            <div className="grid gap-1.5">
+            <div className="grid grid-cols-1 gap-1.5">
               <Label htmlFor="new-title" className="text-xs"> <AdminText text={"Course title"} /> </Label>
               <Input
                 id="new-title"
@@ -104,23 +104,23 @@ export function NewCourseForm({ musicalStyles, teachers, courseInstruments = COU
                 <span className="block text-[13px] font-medium text-foreground"> <AdminText text={"Fundamentals course"} /> </span>
                 <span className="block text-xs leading-relaxed text-muted-foreground"> <AdminText text={"The instrument&rsquo;s genreless beginner course."} /> </span>
               </span>
-              <Switch checked={isFundamentals} onCheckedChange={setIsFundamentals} />
+              <Switch aria-label={locale === 'es' ? 'Curso de fundamentos' : 'Fundamentals course'} checked={isFundamentals} onCheckedChange={setIsFundamentals} />
             </label>
 
             {!isFundamentals && (
-              <div className="grid gap-1.5">
-                <Label className="text-xs"><AdminText text={"Musical style"} /></Label>
+              <div className="grid grid-cols-1 gap-1.5">
+                <Label htmlFor="new-style" className="text-xs"><AdminText text={"Musical style"} /></Label>
                 <Select
                   value={musicalStyleId ?? undefined}
                   onValueChange={(value) => setMusicalStyleId(value)}
                 >
-                  <SelectTrigger>
+                  <SelectTrigger id="new-style" className="w-full min-w-0">
                     <SelectValue placeholder={adminLabel("Select a genre", locale)} />
                   </SelectTrigger>
                   <SelectContent>
                     {musicalStyles.map((style) => (
                       <SelectItem key={style.id} value={style.id}>
-                        {style.name} ({style.country.name})
+                        {style.name}{style.country?.name ? ` (${style.country.name})` : null}
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -128,10 +128,10 @@ export function NewCourseForm({ musicalStyles, teachers, courseInstruments = COU
               </div>
             )}
 
-            <div className="grid gap-1.5">
-              <Label className="text-xs">{locale === 'es' ? 'Instrumento / clasificación del curso' : 'Course instrument / classification'}</Label>
+            <div className="grid grid-cols-1 gap-1.5">
+              <Label htmlFor="new-instrument" className="text-xs">{locale === 'es' ? 'Instrumento / clasificación del curso' : 'Course instrument / classification'}</Label>
               <Select value={instrument} onValueChange={setInstrument}>
-                <SelectTrigger>
+                <SelectTrigger id="new-instrument" className="w-full min-w-0">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -145,13 +145,13 @@ export function NewCourseForm({ musicalStyles, teachers, courseInstruments = COU
               </Select>
             </div>
 
-            <div className="grid gap-1.5">
-              <Label className="text-xs"><AdminText text={"Teacher"} /></Label>
+            <div className="grid grid-cols-1 gap-1.5">
+              <Label htmlFor="new-teacher" className="text-xs"><AdminText text={"Teacher"} /></Label>
               <Select
                 value={teacherId ?? 'unassigned'}
                 onValueChange={(value) => setTeacherId(value === 'unassigned' ? null : value)}
               >
-                <SelectTrigger>
+                <SelectTrigger id="new-teacher" className="w-full min-w-0">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>

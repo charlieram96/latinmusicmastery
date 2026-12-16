@@ -12,7 +12,7 @@ export function FullSolfeoLessonPreview({lessonNumber = 1, exercise = false}: {l
   const es = locale === 'es'
   return <Dialog>
     <DialogTrigger asChild><Button variant="outline">{exercise?(es?'Abrir ejercicios':'Open exercises'):(es ? 'Abrir clase interactiva completa' : 'Open complete interactive lesson')}</Button></DialogTrigger>
-    <DialogContent className="max-h-[94dvh] overflow-y-auto sm:max-w-6xl">
+    <DialogContent data-course-frame className="max-h-[94dvh] overflow-y-auto sm:max-w-6xl">
       <DialogTitle>{moduleOneLessons[lessonNumber-1].title}</DialogTitle>
       <DialogDescription>{es ? 'La lección incluye introducción, explicación y cierre. La práctica está en Ejercicio.' : 'The lesson includes introduction, explanation and completion. Practice is in Exercise.'}</DialogDescription>
       <FirstSolfeoDocumentLesson lessonNumber={lessonNumber} exercise={exercise} />

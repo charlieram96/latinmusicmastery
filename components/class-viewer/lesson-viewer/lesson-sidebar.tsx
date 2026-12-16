@@ -5,6 +5,9 @@
 // Collapsed: 72px rail with the teacher avatar, an expand button, and
 // numbered lesson dots so navigation still works.
 
+import { ClassPath } from '@/components/course/class-path'
+import type { Trail } from '@/components/course/course-navigation'
+import { LearningReport } from '@/components/learning-progress/report'
 import Link from 'next/link'
 import { FittedNavigationTitle } from '@/components/class-viewer/fitted-navigation-title'
 import { LessonArt, worldName } from '@/components/learning-mode/art'
@@ -33,7 +36,9 @@ import styles from './lesson-viewer.module.css'
 
 export type { LessonSidebarClass, LessonSidebarSection } from '@/lib/courses/structure'
 
-interface LessonSidebarProps {
+export interface LessonSidebarProps {
+  frame?: 'desktop' | 'sheet'
+  trail?: Trail
   courseId: string
   /** Null on pages that aren't a lesson (e.g. the module overview). */
   currentClassId: string | null
@@ -61,7 +66,11 @@ function avatarInitials(name?: string | null) {
     .toUpperCase()
 }
 
-export function LessonSidebar({
+export function LessonSidebar(props: LessonSidebarProps) {
+  return props.frame ? <ClassPath {...props}/> : <OverviewSidebar {...props}/>
+}
+
+function OverviewSidebar({
   courseId,
   currentClassId,
   currentSectionId,
@@ -208,6 +217,7 @@ export function LessonSidebar({
           </button>
         </div>
 
+        {hasAccess && <div className="mx-3 empty:hidden"><LearningReport courseId={courseId} sections={sections}/></div>}
         {/* Scroll area */}
         <div className={cn(styles.scrollHide, 'min-h-0 min-w-0 flex-1 overflow-y-auto overflow-x-hidden pt-1')}>
           {numbered.map((section, i) => (
@@ -274,6 +284,8 @@ function SidebarModule({
   const { t, locale } = useTranslation()
   const kids = useLearningMode() === 'kids'
   const regionId = useId()
+  const available = section.classes.filter(c => c.totalItems > 0)
+  const complete = available.filter(c => c.completedItems === c.totalItems).length
   const containsActive = section.classes.some((c) => c.id === currentClassId)
   const isCurrent = section.id === currentSectionId
   // Route changes remount this subtree, so a mount-time default is enough.
@@ -310,6 +322,12 @@ function SidebarModule({
           >
             {kids ? <><div className="kid-world-name">{worldName(section.title,moduleIndex,locale === 'es')}</div><div className="kid-world-topic">{moduleTopic(section.title)}</div></> : moduleTopic(section.title)}
           </div>
+          {hasAccess && available.length > 0 && (open || complete > 0) && <div className="mt-2 flex items-center gap-2">
+            <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted" aria-hidden>
+              <div className="h-full rounded-full bg-success" style={{width: (100 * complete / available.length) + '%'}}/>
+            </div>
+            <span className="text-xs tabular-nums text-muted-foreground">{t('learningJournal.classes', {done:complete, total:available.length})}</span>
+          </div>}
           {section.description && open && (
             <div className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
               {section.description}

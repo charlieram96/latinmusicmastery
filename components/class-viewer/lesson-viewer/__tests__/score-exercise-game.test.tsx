@@ -148,6 +148,19 @@ describe('ScoreExerciseGame Part done', () => {
     expect(host.querySelector('[data-accuracy-ring]')?.getAttribute('aria-label')).toContain('(100)')
   })
 
+  it('keeps a perfect first pass partial when a second pass remains', () => {
+    const twoPasses = { ...exercise, loopCount: 2 }
+    session = { ...baseSession(), exercise: twoPasses, sessionState: 'results', playheadProgress: .5,
+      attemptStats: stats(50), eventResults: [hit(0, 'perfect'), hit(1, 'perfect'), hit(2, 'miss'), hit(3, 'miss')] }
+    render({ exercise: twoPasses, preview: false })
+    expect(host.querySelector('[data-accuracy-ring]')?.getAttribute('aria-label')).toContain('(100)')
+    expect(host.querySelector('[role=status]')?.textContent).toContain('Not passed')
+    expect(host.textContent).toContain('Partial take')
+    expect(host.querySelectorAll('select[aria-label="Select measure"] option')).toHaveLength(2)
+    expect(host.textContent).not.toContain('Pass 2')
+    expect(host.textContent).not.toContain('part.better')
+  })
+
   it('Finish take during the count-in cancels back to the start instead of a 0% Part done', () => {
     const retry = vi.fn(); const stop = vi.fn()
     session = { ...baseSession(), exercise, sessionState: 'countdown', playheadProgress: 0, retry, stopExercise: stop }
@@ -158,7 +171,7 @@ describe('ScoreExerciseGame Part done', () => {
   })
 
   it('a take that ran to the end counts every bar', () => {
-    session = { ...baseSession(), exercise, sessionState: 'results', attemptStats: stats(50), eventResults: [hit(0, 'perfect'), hit(1, 'miss')] }
+    session = { ...baseSession(), exercise, sessionState: 'results', playheadProgress: 1, attemptStats: stats(50), eventResults: [hit(0, 'perfect'), hit(1, 'miss')] }
     render({ preview: false })
     expect([...host.querySelectorAll('[data-bar-tile]')].map(t => t.getAttribute('data-status'))).toEqual(['clean', 'miss'])
   })
@@ -168,7 +181,7 @@ describe('ScoreExerciseGame Part done', () => {
     actions.getBestAttemptAccuracy.mockImplementationOnce(() => new Promise(r => { resolve = r }))
     session = { ...baseSession(), exercise, sessionState: 'countdown' }
     render({ preview: false })
-    session = { ...session, sessionState: 'results', attemptStats: stats(90), eventResults: [hit(0, 'perfect'), hit(1, 'perfect')] }
+    session = { ...session, sessionState: 'results', playheadProgress: 1, attemptStats: stats(90), eventResults: [hit(0, 'perfect'), hit(1, 'perfect')] }
     render({ preview: false })
     expect(host.textContent).not.toContain('part.first')
     await act(async () => { resolve(80) })
@@ -200,6 +213,42 @@ describe('ScoreExerciseGame translations (L10)', () => {
 describe('ScoreExerciseGame score shape without a video', () => {
   const score = { tracks: [], initialTempo: 90, initialTimeSignature: [4, 4] } as never
   const stored = (layout: string) => localStorage.setItem('lmm-workspace:play:stacked', JSON.stringify({ v: 1, layout }))
+
+  it('expands the highway and restores the selected panes with the same media and stage', () => {
+    session = { ...baseSession(), exercise, sessionState: 'playing' }
+    render({ score })
+    const screens = host.querySelector('[aria-label="Visible screens"]')!
+    const video = host.querySelector('video')
+    const highway = host.querySelector('[data-highway]')
+    const ws = host.querySelector('.ws')!
+    const click = (name: string) => act(() => screens.querySelector<HTMLButtonElement>(`[aria-label="${name}"]`)!.click())
+    act(() => [...screens.querySelectorAll('button')].find(button => button.textContent?.includes('Score'))!.click())
+    click('Expand PlaySense')
+    expect(ws.getAttribute('data-custom-panes')).toBe('1')
+    expect(ws.getAttribute('data-highway-visible')).toBe('true')
+    expect(host.querySelector('video')).toBe(video)
+    expect(host.querySelector('[data-highway]')).toBe(highway)
+    click('Restore layout')
+    expect(ws.getAttribute('data-custom-panes')).toBe('2')
+    expect(ws.getAttribute('data-score-visible')).toBe('false')
+    expect(ws.getAttribute('data-video-visible')).toBe('true')
+    expect(host.querySelector('video')).toBe(video)
+    expect(host.querySelector('[data-highway]')).toBe(highway)
+  })
+
+  it('keeps the introduction visible on a phone, then focuses on the highway at count-in', () => {
+    vi.stubGlobal('innerWidth', 390)
+    session = { ...baseSession(), exercise, sessionState: 'selecting' }
+    render({ score })
+    expect(host.querySelector('.ws')?.getAttribute('data-custom-panes')).toBe('3')
+    session = { ...session, sessionState: 'countdown' }
+    render({ score })
+    expect(host.querySelector('.ws')?.getAttribute('data-custom-panes')).toBe('1')
+    act(() => host.querySelector<HTMLButtonElement>('[aria-label="Restore layout"]')!.click())
+    session = { ...session, sessionState: 'playing' }
+    render({ score })
+    expect(host.querySelector('.ws')?.getAttribute('data-custom-panes')).toBe('3')
+  })
 
   it('toggles independent screens without remounting media and keeps one visible', () => {
     session = { ...baseSession(), exercise, sessionState: 'playing' }
@@ -661,6 +710,16 @@ describe('Student lesson tempo', () => {
 
 describe('Student preview playback', () => {
   const click = (el: Element) => act(() => { el.dispatchEvent(new MouseEvent('click', { bubbles: true })) })
+  it('keeps the author preview playback-only even when the engine returns a result', () => {
+    session = { ...baseSession(), exercise, sessionState: 'results', playheadProgress: 1,
+      attemptStats: stats(50), eventResults: [hit(0, 'perfect'), hit(1, 'miss')] }
+    render({ preview: true })
+    expect(sessionOptions.playbackOnly).toBe(true)
+    expect(host.querySelector('[data-part-done]')).toBeNull()
+    expect(host.querySelector('.ps-timing')).toBeNull()
+    expect(actions.saveAttempt).not.toHaveBeenCalled()
+  })
+
   it('keeps tempo controls on the shared exercise clock and shows BPM above the score', () => {
     const selectExercise = vi.fn()
     session = { ...baseSession(), exercise, selectExercise }

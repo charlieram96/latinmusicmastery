@@ -141,7 +141,7 @@ export function LiveStage() {
             currentScore={stats.score} currentCombo={combo} currentAccuracy={stats.accuracy}
             metronomeBeat={Math.floor(Math.max(0, elapsed) * exercise.bpm / 60) % 4 + 1}
             eventResultsLength={results.length} eventResults={results}
-            fill showHud={false} hideCountdown showThemePicker={false}
+            fill showHud={false} hideCountdown showThemePicker={false} showStageControls={false}
             quality={lowQuality ? 'low' : 'standard'}
             onStatus={onStatus}
           />

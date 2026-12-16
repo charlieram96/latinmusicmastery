@@ -5,10 +5,10 @@ import { TheaterVideoSlot } from '@/components/learning-mode/theater/timbal-thea
 import { ExerciseWatchProvider } from '@/components/playsense-studio/shared/watch-demonstration-banner'
 import { EffectsPlayer } from '@/components/playsense-studio/studio/video-effects-preview'
 import { SOBAO_EFFECTS_ITEM_ID, SOBAO_EFFECTS_TITLE } from '@/lib/playsense-studio/video-preview-cues'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardContent } from '@/components/ui/card'
 import { VideoWatermark } from '@/components/playsense-studio/shared/video-watermark';
 import { Badge } from '@/components/ui/badge'
-import { Video, Music } from 'lucide-react'
+import { VideoOff, Music, Drum } from 'lucide-react'
 import { LessonWrittenContent } from './lesson-written-content'
 import { PlaysenseStudioPlayer } from '@/components/playsense-studio/player/playsense-studio-player'
 import {
@@ -23,6 +23,7 @@ import { readQuizSettings } from '@/lib/quiz/quiz-settings'
 import { getServerTranslator } from '@/lib/i18n/server'
 import { localizeRows, QUIZ_FIELDS } from '@/lib/i18n/localize'
 import { QuizRunner } from '@/components/class-viewer/lesson-viewer/quiz-runner'
+import { ExerciseOpening } from './lesson-viewer/exercise-opening'
 import { ExerciseView } from '@/components/class-viewer/lesson-viewer/exercise-view'
 import { ScoreExerciseGame } from '@/components/class-viewer/lesson-viewer/score-exercise-game'
 import { LessonVideoPlayer } from '@/components/class-viewer/lesson-viewer/lesson-video-player'
@@ -42,6 +43,8 @@ import { TIMBAL_RITMO_ORIGINAL } from '@/lib/courses/local-timbal-intro'
 const playsenseStudioEnabled = process.env.PLAYSENSE_STUDIO_ENABLED !== 'false'
 
 interface ClassItemRendererProps {
+  separateNotes?: boolean
+  fallbackText?: string | null
   item: {
     id: string
     title: string
@@ -81,7 +84,7 @@ interface ClassItemRendererProps {
   teacherName?: string | null
 }
 
-export async function ClassItemRenderer({ item, playerLayout = 'stack', nextHref = null, previewExercise = false, previewLesson = false, initialExercisePart = 'watch', teacherName = null }: ClassItemRendererProps) {
+export async function ClassItemRenderer({ item, separateNotes, fallbackText, playerLayout = 'stack', nextHref = null, previewExercise = false, previewLesson = false, initialExercisePart = 'watch', teacherName = null }: ClassItemRendererProps) {
   const { t, locale } = await getServerTranslator()
 
   // Subtitle tracks for the demo video. Every language is passed to the
@@ -201,6 +204,11 @@ export async function ClassItemRenderer({ item, playerLayout = 'stack', nextHref
     })
   }
 
+  const textLesson = item.item_type === 'VIDEO' && !item.video_url && !item.soundslice_embed_url &&
+    !!(item.description?.trim() || fallbackText?.trim() || item.rich_content?.content && JSON.stringify(item.rich_content.content).includes('"text"'))
+  const written = <LessonWrittenContent description={item.description} richContent={item.rich_content} locale={locale}/>
+  const showExerciseIntro=item.item_type==='EXERCISE' && !item.video_url && !playsenseStudioMediaUrl &&
+    (playsenseStudioData ? initialExercisePart!=='exercise' : !exerciseVideo && quizQuestions.length>0)
   return (
     <LessonActivityBoundary key={item.id} classItemId={item.id}
       required={completionRequirements(item.item_type, !!playsenseStudioData, quizQuestions.length > 0)}
@@ -255,22 +263,32 @@ export async function ClassItemRenderer({ item, playerLayout = 'stack', nextHref
             trimOutSeconds={item.video_trim_out_seconds ?? null}
           />
         ) : (
-          <Card className="overflow-hidden rounded-2xl border-border shadow-warm">
-            <CardContent className="p-0">
-              {item.soundslice_embed_url ? (
-                <div className="relative aspect-video overflow-hidden bg-black">
-                  <LessonMediaEmbed
-                    src={item.soundslice_embed_url}
-                    className="w-full h-full"
-                  />
-                </div>
-              ) : (
-                <div className="aspect-video flex items-center justify-center bg-muted">
-                  <Video className="w-12 h-12 text-muted-foreground" />
-                </div>
-              )}
-            </CardContent>
-          </Card>
+          item.soundslice_embed_url ? (
+            <section className="cf-soundslice">
+              <span className="lx-eyebrow">{t('dashboard.classViewer.states.embed')}</span>
+              <h2>{item.title}</h2>
+              <LessonMediaEmbed src={item.soundslice_embed_url} className="w-full aspect-video rounded-2xl"/>
+            </section>
+          ) : textLesson ? (
+            <article className="cf-text-lesson">
+              <div>
+                <h2>{item.title}</h2>
+                {teacherName && <small data-narration-ignore>{teacherName}</small>}
+                {written}
+              </div>
+              <div className="cf-course-state" data-narration-ignore>
+                <VideoOff aria-hidden size={32}/>
+                <h3>{t('dashboard.classViewer.states.video')}</h3>
+                <p>{t('dashboard.classViewer.states.read')}</p>
+              </div>
+            </article>
+          ) : (
+            <div className="cf-course-state" data-narration-ignore>
+              <VideoOff aria-hidden size={32}/>
+              <h2>{t('dashboard.classViewer.states.lesson')}</h2>
+              <p>{t('dashboard.classViewer.states.lessonHint')}</p>
+            </div>
+          )
         ))}</TheaterVideoSlot>}
 
       {/* QUIZ — optional intro video/notation above a multi-question runner */}
@@ -322,6 +340,7 @@ export async function ClassItemRenderer({ item, playerLayout = 'stack', nextHref
       {/* EXERCISE — score-driven (video + staff + rhythm highway), with optional
           comprehension questions. Keep the video available even without a score. */}
       {item.item_type === 'EXERCISE' && (
+        <ExerciseOpening enabled={showExerciseIntro} title={item.title} detail={item.description}>
         <ExerciseWatchProvider value={!playsenseStudioData && !!item.video_url}>
           {playsenseStudioData ? (
             <ExerciseView
@@ -394,25 +413,43 @@ export async function ClassItemRenderer({ item, playerLayout = 'stack', nextHref
               trimInSeconds={exerciseVideo.startSeconds ?? 0}
               trimOutSeconds={exerciseVideo.trimOutSeconds ?? null}
             /></TheaterVideoSlot>
-          ) : null}
+          ) : quizQuestions.length ? null : (
+            <div className="cf-course-state">
+              <Drum size={36} aria-hidden/>
+              <h2>{t('dashboard.classViewer.states.exercise')}</h2>
+              <p>{t('dashboard.classViewer.states.exerciseHint')}</p>
+            </div>
+          )}
 
           {/* Optional comprehension questions authored for the exercise. */}
           {quizQuestions.length > 0 && (
             <QuizRunner key={item.id} classItemId={item.id} questions={quizQuestions} kind="Exercise" title={item.title} nextHref={nextHref} />
           )}
         </ExerciseWatchProvider>
+        </ExerciseOpening>
       )}
 
       {/* JAM_SESSION */}
       {item.item_type === 'JAM_SESSION' && (
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Music className="w-5 h-5 text-orange-500" />
-              {t('dashboard.classViewer.itemTypes.jamSession')}
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
+        <section className="cf-jam" data-scored={!!playsenseStudioData}>
+          <header>
+            <span className="lx-eyebrow"><Music aria-hidden size={16}/> {t('dashboard.classViewer.itemTypes.jamSession')}</span>
+            <h2>{item.title}</h2>
+            <div className="flex items-center gap-2 flex-wrap">
+              {item.bpm && (
+                <Badge variant="outline" className="gap-1">
+                  BPM: {item.bpm}
+                </Badge>
+              )}
+              {item.key_signature && (
+                <Badge variant="outline" className="gap-1">
+                  {t('dashboard.classViewer.renderer.key', { key: item.key_signature })}
+                </Badge>
+              )}
+            </div>
+            <LessonWrittenContent description={item.description} richContent={item.rich_content} locale={locale}/>
+          </header>
+          <div className="min-w-0 space-y-4">
             {/* A jam session's whole score is graded (Studio rework P5, Task 8):
                 the same ScoreExerciseGame an EXERCISE's play part uses, with
                 the jam's own audio_url as its media — played AUDIBLY
@@ -436,9 +473,16 @@ export async function ClassItemRenderer({ item, playerLayout = 'stack', nextHref
             ) : (
               <>
                 {item.audio_url ? (
-                  <audio controls className="w-full" src={item.audio_url} />
+                  <div className="cf-jam-track">
+                    <Music aria-hidden size={36}/>
+                    <strong>{t('dashboard.classViewer.performance.track')}</strong>
+                    <p>{t('dashboard.classViewer.performance.along')}</p>
+                    <audio controls className="w-full" src={item.audio_url} />
+                  </div>
                 ) : item.video_url ? (
                   <LessonVideoPlayer audioSourceItemId={item.id} src={item.video_url} subtitles={subtitleTracks} defaultSubtitleLang={locale} />
+                ) : !item.soundslice_embed_url ? (
+                  <div className="cf-jam-track"><Music aria-hidden size={42}/><p>{t('dashboard.classViewer.performance.missing')}</p></div>
                 ) : null}
                 {item.soundslice_embed_url && (
                   <div className="aspect-video bg-black rounded-lg overflow-hidden">
@@ -450,23 +494,11 @@ export async function ClassItemRenderer({ item, playerLayout = 'stack', nextHref
                 )}
               </>
             )}
-            <div className="flex items-center gap-2 flex-wrap">
-              {item.bpm && (
-                <Badge variant="outline" className="gap-1">
-                  BPM: {item.bpm}
-                </Badge>
-              )}
-              {item.key_signature && (
-                <Badge variant="outline" className="gap-1">
-                  {t('dashboard.classViewer.renderer.key', { key: item.key_signature })}
-                </Badge>
-              )}
-            </div>
-          </CardContent>
-        </Card>
+          </div>
+        </section>
       )}
 
-      <LessonWrittenContent description={item.description} richContent={item.rich_content} locale={locale}/>
+      {!separateNotes && !textLesson && item.item_type !== 'JAM_SESSION' && written}
 
     </LessonActivityBoundary>
   )

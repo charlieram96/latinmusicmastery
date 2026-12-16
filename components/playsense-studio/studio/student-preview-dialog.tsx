@@ -95,6 +95,7 @@ function StudentPreviewContent({
   return (
     <div
       ref={ref}
+      data-course-frame
       role="dialog"
       aria-modal="true"
       aria-label={st("Student preview")}

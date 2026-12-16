@@ -533,14 +533,11 @@ export async function getUser(userId: string) {
     .from('profiles')
     .select(`
       *,
-      subscriptions (
+      instrument_subscriptions (
         id,
         status,
-        plan_type,
         instrument,
-        current_period_end,
-        stripe_customer_id,
-        stripe_subscription_id
+        base_current_period_end
       ),
       teachers!teachers_user_id_fkey (
         id,

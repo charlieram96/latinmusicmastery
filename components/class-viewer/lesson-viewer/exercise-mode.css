@@ -79,8 +79,6 @@
   .ps-exercise-view-controls button { padding:0 9px; }
   .ps-exercise-view-controls button>span, .ps-exercise-view-controls kbd { display:none; }
   .ps-exercise-view-controls .ps-exercise-mode-toggle { margin-left:5px; }
-  .ps-exercise-mode[data-exercise-immersive=true] .ps-game-scoreboard { top:14px; left:14px; }
-  .ps-exercise-mode[data-exercise-immersive=true] .ps-scoreboard-compact { gap:10px; padding:9px 11px; }
   .ps-exercise-mode[data-exercise-immersive=true] .ps-lesson-stage-title { display:none; }
   .ps-exercise-mode .ps-lesson-preview-controls { padding:8px 14px; gap:8px; }
   .ps-exercise-mode .ps-lesson-preview-controls>span { max-width:120px; font-size:9px; }
@@ -88,7 +86,6 @@
 }
 @media(max-width:520px) {
   .ps-exercise-mode[data-exercise-immersive=true] .ps-highway { background:hsl(var(--background)); }
-  .ps-exercise-mode[data-exercise-immersive=true] .ps-highway>.ps-highway-canvas { top:82px; height:calc(100% - 82px); }
   .ps-exercise-mode[data-exercise-immersive=true] .ps-lesson-notation { height:auto; }
   .ps-exercise-mode[data-exercise-immersive=true] .ps-lesson-results,
   .ps-exercise-mode[data-exercise-immersive=true] .ps-lesson-calibration { padding:16px; }
@@ -98,3 +95,14 @@
   .ps-exercise-mode[data-exercise-immersive=true] .ps-lesson-notation { height:auto; }
 }
 @media(prefers-reduced-motion:reduce) { .ps-exercise-mode * { transition:none!important; } }
+
+/* Narrow layouts keep the focus toggle on the first line with the three screen buttons. */
+@container exercise-stage (max-width:900px) { .ps-lesson-stage-title { display:none; } }
+@media(max-width:767px) {
+  .ps-screen-tools { padding:5px 7px; gap:4px; }
+  .ps-screen-tools > button { padding-inline:7px; font-size:11px; gap:4px; }
+  .ps-screen-tools .ps-focus-toggle[aria-pressed=false] span { display:none; }
+  .ps-screen-tools > select { display:none; }
+  .ps-lesson-game .ws-arrange { flex-wrap:nowrap; overflow:auto; max-width:100%; padding:3px 6px; }
+  .ps-lesson-game .ws-arrange > * { flex-shrink:0; }
+}

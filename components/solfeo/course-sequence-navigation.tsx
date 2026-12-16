@@ -1,6 +1,7 @@
 'use client'
 
 import { createContext, useContext, useState, type ReactNode } from 'react'
+import { useCourseNavigation } from '@/components/course/course-navigation'
 import { createPortal } from 'react-dom'
 import Link from 'next/link'
 import { useTranslation } from '@/components/language-provider'
@@ -24,6 +25,7 @@ export const CourseSequenceContext = createContext<{previous?: Destination; curr
 
 /** Course order comes from the same ordered classes as the sidebar. */
 export function CourseSequenceNavigation({activity,currentTitle,previousActivity,nextActivity,onCurrentClick}:{onCurrentClick?:()=>void;activity?:string;currentTitle?:string;previousActivity?:Destination;nextActivity?:Destination}) {
+ const trail=useCourseNavigation()?.trail
  const dock=useContext(CourseNavigationDock),headerDock=useContext(CourseHeaderDock)
  const course=useContext(CourseSequenceContext)
  const {locale}=useTranslation(),es=locale==='es'
@@ -44,7 +46,7 @@ export function CourseSequenceNavigation({activity,currentTitle,previousActivity
  </nav>
  const navigation=<div className="lmm-course-footer"><span className="lmm-course-brand" aria-hidden="true"><img src="/lmm-video-watermark.png" alt="" draggable={false}/></span><nav data-course-sequence aria-label={es?'Secuencia del curso':'Course sequence'} className="mx-auto grid w-full max-w-3xl grid-cols-3 items-center gap-2 bg-background px-3 py-2 sm:gap-5">
   {item(previous,es?'Anterior':'Previous')}
-  <Current onClick={onCurrentClick} aria-label={es?`Volver al inicio: ${current}`:`Restart: ${current}`} aria-current="step" title={current} className="w-full max-w-60 min-w-0 justify-self-center truncate rounded-md bg-primary px-3 py-2 text-center text-xs font-semibold text-primary-foreground">{current}</Current>
+  <Current onClick={onCurrentClick} aria-label={es?`Volver al inicio: ${current}`:`Restart: ${current}`} aria-current="step" title={current} className="w-full max-w-60 min-w-0 justify-self-center truncate rounded-md bg-primary px-3 py-2 text-center text-xs font-semibold text-primary-foreground"><span className="cf-current">{current}</span>{trail&&<span className="cf-dots" aria-hidden>{trail.done.map((done,i)=><i key={i} data-mark={i===trail.index?'current':done?'done':'pending'}/>)}</span>}</Current>
   {item(next,es?'Siguiente':'Next',true)}
  </nav></div>
  return <>{headerDock&&createPortal(topNavigation,headerDock)}{dock ? createPortal(navigation,dock) : navigation}</>

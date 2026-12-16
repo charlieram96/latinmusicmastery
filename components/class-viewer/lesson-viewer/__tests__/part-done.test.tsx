@@ -12,6 +12,8 @@ import { PartDone } from '../part-done'
 import type { AttemptStats } from '@/lib/play-sense/types'
 import type { BarResult } from '@/lib/play-sense/bar-results'
 import { applyRhythmGrade } from '@/lib/play-sense/rhythm-grade'
+import { buildTimingReview } from '@/lib/play-sense/timing-review'
+import { makeDemoExercise } from '@/lib/play-sense/demo-exercises'
 import { evaluateRhythm } from '@/lib/play-sense/rhythm-evaluation'
 
 const stats = { score: 86, accuracy: 88, perfectCount: 20, goodCount: 10, okCount: 2, missCount: 3, extraHits: 0, maxCombo: 21, maxStreak: 9,
@@ -46,6 +48,21 @@ describe('PartDone', () => {
     expect(host.querySelector('[data-practice-dialog]')).toBeNull()
     expect(host.querySelectorAll('[data-bar-tile]')).toHaveLength(6)
     expect(onContinue).not.toHaveBeenCalled()
+  })
+
+  it('opens the existing loop for the reviewed measure and keeps the selection after closing', () => {
+    const timingReview = buildTimingReview(makeDemoExercise('conga'), [
+      { eventIndex: 0, grade: 'perfect', timing: 'on_time', onsetEnergy: 1, offsetMs: 0 },
+      { eventIndex: 16, grade: 'miss', timing: null, onsetEnergy: null, offsetMs: null },
+    ])
+    render(null, { timingReview, practice: { videoUrl: '/clip.mp4', clipForBar: n =>
+      ({ start: n * 2, end: n * 2 + 2, bpm: 120, beats: 4, beatSeconds: .5 }) } })
+    act(() => host.querySelector<HTMLButtonElement>('.ps-timing-hint button')!.click())
+    expect(host.querySelector('[data-practice-dialog]')?.textContent).toBe('Close bar 3')
+    act(() => host.querySelector<HTMLButtonElement>('[data-practice-dialog]')!.click())
+    expect(host.querySelector('select')?.selectedOptions[0].textContent).toContain('Measure 3')
+    act(() => host.querySelector<HTMLButtonElement>('[aria-label="Previous measure"]')!.click())
+    expect(host.querySelector('.ps-timing-hint button')).toBeNull()
   })
 
   it('distinguishes missing capture from detected hits outside the timing window', () => {

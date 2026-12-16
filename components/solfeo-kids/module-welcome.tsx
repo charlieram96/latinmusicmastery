@@ -40,7 +40,7 @@ export function ModuleWelcome({moduleNumber,startHref,lessons,headerContext}:{mo
   {icon:theme.friends[1],title:es?'Después lo probamos juntos':'Then we try together',text:es?'Practicaremos paso a paso y jugaremos con preguntas. Puedes repetir y pedir ayuda; cada intento te ayuda a aprender.':'We will practise step by step and play with questions. You can repeat and ask for help; every try helps you learn.'}
  ]
  const selected=discoveries[discovery]
- return <AdventureThemeContext.Provider value={theme}><div ref={welcomeTop} className="space-y-5 p-3 md:p-6" data-kids-course>
+ return <AdventureThemeContext.Provider value={theme}><div ref={welcomeTop} className={s.stage} data-kids-course>
   <LessonHeader title={officialTitle} context={{...headerContext,title:officialTitle}} tabs={null}/>
   {moduleNumber===1&&!started?<WelcomeCover onStart={()=>setStarted(true)}/>:moduleNumber===1?<MascotEntrance onMusic={playEntrance} onEnter={()=>router.push(startHref)}/>:<>
   <div ref={narration} className={s.welcome}>
@@ -56,6 +56,7 @@ export function ModuleWelcome({moduleNumber,startHref,lessons,headerContext}:{mo
   </div>
   <div className="flex items-center gap-3"><LessonNarration target={narration} resetKey={`${moduleNumber}:${discovery}`} language={locale}/><span className="text-sm">{es?'Escuchar la bienvenida':'Listen to the welcome'}</span></div>
   <details className={s.map}><summary><KidCharacter name="journey" index={3} className={s.mapIcon}/><span>{es?'Nuestro camino por este módulo':'Our path through this module'}</span><span className={s.mapToggle} aria-hidden="true">＋</span></summary><ol className="mt-3 space-y-2">{lessons.map((title,i)=><li key={title}><KidCharacter name="music" index={i} className={s.mapIcon}/><span>{title}</span></li>)}</ol></details>
-  <CourseSequenceNavigation currentTitle={name} activity={es?'Bienvenida':'Welcome'} nextActivity={{title:lessons[0],href:startHref}}/></>}
+  </>}
+  <CourseSequenceNavigation currentTitle={name} activity={es?'Bienvenida':'Welcome'} nextActivity={{title:lessons[0],href:startHref}}/>
  </div></AdventureThemeContext.Provider>
 }

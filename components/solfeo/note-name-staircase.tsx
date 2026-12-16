@@ -1,5 +1,6 @@
 'use client'
-import {useState,type CSSProperties} from 'react'
+import {NoteFace} from '@/components/course/art/garden'
+import {useState, type ReactNode, type CSSProperties} from 'react'
 import {Volume2} from 'lucide-react'
 import {useTranslation} from '@/components/language-provider'
 import {C_MAJOR_OCTAVE} from '@/lib/solfeo/notes'
@@ -9,7 +10,7 @@ import {StaircaseVoice} from './staircase-voice'
 import s from './note-name-staircase.module.css'
 const names=['Do','Re','Mi','Fa','Sol','La','Si','Do']
 const colors=['#ffa3b0','#ffcf8f','#ffe887','#bce79c','#8cddd5','#a9cdf8','#c8b2ec','#ffa3b0']
-export function NoteNameStaircase({kids=false,settings}:{kids?:boolean;settings?:DemonstrationSettings&{volume?:number}}){
+export function NoteNameStaircase({kids=false,settings,chest}:{chest?:ReactNode;kids?:boolean;settings?:DemonstrationSettings&{volume?:number}}){
  const {locale}=useTranslation(),es=locale==='es'
  // All audition keys use written pitches. The male recording already sounds one octave lower.
  const steps=C_MAJOR_OCTAVE
@@ -18,9 +19,10 @@ export function NoteNameStaircase({kids=false,settings}:{kids?:boolean;settings?
  const sequence=[...C_MAJOR_OCTAVE,...C_MAJOR_OCTAVE.slice(0,-1).reverse()].map((note,index)=>({frequency:note.frequency,beats:1,index:index<8?index:14-index}))
  return <div className={s.root} data-kids={kids}>
   <p>{es?'Elige el piano o la voz. Toca cada nota o escucha la escala de Do a Do y de regreso. El Do más agudo conserva el mismo nombre.':'Choose piano or voice. Tap a note or hear the scale from Do to Do and back. The higher Do keeps the same name.'}</p>
+  {chest}
   <div className={s.scroll} tabIndex={0} role="region" aria-label={es?'Escalera de nombres de notas':'Note-name staircase'}>
    <div className={s.steps}>{names.map((name,i)=><button key={i} className={s.step} style={{'--rise':`${i*21}px`,'--color':colors[i]} as CSSProperties} aria-label={es?`Escuchar ${name}${i===7?', más agudo':''}`:`Play ${name}${i===7?', higher':''}`} aria-pressed={(sung??demo.active)===i} onClick={()=>void demo.play([{pitch:steps[i].name,frequency:steps[i].frequency,beats:1,index:i}],{preview:true})}>
-    {kids&&<span aria-hidden="true" className={s.face}>•‿•</span>}<strong>{name}</strong><Volume2 size={17} aria-hidden="true"/>
+    {kids&&<NoteFace width={32} className={s.face}/>}<strong>{name}{kids&&i===7?' ↑':''}</strong><Volume2 size={17} aria-hidden="true"/>
    </button>)}</div>
   </div>
   <div className="flex flex-wrap items-center gap-3" role="group" aria-label={es?'Escuchar la escala':'Listen to the scale'} data-narration-ignore>

@@ -22,7 +22,6 @@ import {
   Loader2,
   Link as LinkIcon,
   Unlink,
-  Crown,
   Music,
 } from 'lucide-react'
 import {
@@ -65,7 +64,7 @@ export default function UserDetailPage({ params }: UserDetailPageProps) {
 
       setLoading(false)
     }
-    loadData()
+    void loadData().catch(() => setLoading(false))
   }, [params])
 
   const handleSave = async () => {
@@ -125,7 +124,7 @@ export default function UserDetailPage({ params }: UserDetailPageProps) {
 
   if (loading) {
     return (
-      <div className="container mx-auto px-6 py-8">
+      <div className="container mx-auto px-4 py-6 sm:px-6 sm:py-8">
         <div className="flex items-center justify-center py-12">
           <Loader2 className="w-8 h-8 animate-spin" />
         </div>
@@ -135,7 +134,7 @@ export default function UserDetailPage({ params }: UserDetailPageProps) {
 
   if (!user) {
     return (
-      <div className="container mx-auto px-6 py-8">
+      <div className="container mx-auto px-4 py-6 sm:px-6 sm:py-8">
         <div className="text-center py-12">
           <p className="text-muted-foreground mb-4"><AdminText text={"User not found"} /></p>
           <Button asChild>
@@ -148,10 +147,10 @@ export default function UserDetailPage({ params }: UserDetailPageProps) {
 
   const linkedTeacher = user.teachers?.[0]
   const availableTeachers = teachers.filter(t => !t.user_id || t.user_id === user.id)
-  const activeSubs = (user.subscriptions || []).filter((s: any) => s.status === 'active')
+  const activeSubs = (user.instrument_subscriptions || []).filter((s: any) => s.status === 'active')
 
   return (
-    <div className="container mx-auto px-6 py-8">
+    <div className="container mx-auto px-4 py-6 sm:px-6 sm:py-8">
       <div className="mb-6">
         <Button asChild variant="ghost" size="sm" className="mb-4">
           <Link href="/admin/users">
@@ -160,7 +159,7 @@ export default function UserDetailPage({ params }: UserDetailPageProps) {
         <h1 className="text-3xl font-bold"><AdminText text={"User Details"} /></h1>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 [overflow-wrap:anywhere] lg:grid-cols-3">
         {/* User Info */}
         <Card>
           <CardHeader>
@@ -174,7 +173,7 @@ export default function UserDetailPage({ params }: UserDetailPageProps) {
                 {user.email?.slice(0, 2).toUpperCase()}
               </AvatarFallback>
             </Avatar>
-            <h3 className="text-xl font-bold mb-1">{user.full_name || 'No name'}</h3>
+            <h3 className="text-xl font-bold mb-1">{user.full_name || <AdminText text="No name" />}</h3>
             <p className="text-muted-foreground mb-3">{user.email}</p>
             <div className="flex flex-wrap gap-2 justify-center">
               {user.is_admin && (
@@ -210,15 +209,16 @@ export default function UserDetailPage({ params }: UserDetailPageProps) {
               />
             </div>
 
-            <div className="flex items-center justify-between p-4 border rounded-lg">
+            <div className="flex flex-wrap items-center justify-between gap-3 p-4 border rounded-lg">
               <div className="flex items-center gap-3">
                 <Shield className="w-5 h-5 text-destructive" />
                 <div>
-                  <p className="font-medium"><AdminText text={"Admin Access"} /></p>
+                  <p id="admin-access" className="font-medium"><AdminText text={"Admin Access"} /></p>
                   <p className="text-sm text-muted-foreground"> <AdminText text={"Grant full administrative privileges"} /> </p>
                 </div>
               </div>
               <Switch
+                aria-labelledby="admin-access"
                 checked={isAdmin}
                 onCheckedChange={setIsAdmin}
               />
@@ -242,13 +242,13 @@ export default function UserDetailPage({ params }: UserDetailPageProps) {
         {/* Teacher Link */}
         <Card className="lg:col-span-2">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2">
+            <CardTitle id="teacher-access" className="flex items-center gap-2">
               <GraduationCap className="w-5 h-5" /> <AdminText text={"Teacher Access"} /> </CardTitle>
             <CardDescription> <AdminText text={"Link this user to a teacher profile to grant teacher portal access"} /> </CardDescription>
           </CardHeader>
           <CardContent>
             {linkedTeacher ? (
-              <div className="flex items-center justify-between p-4 border rounded-lg">
+              <div className="flex flex-wrap items-center justify-between gap-3 p-4 border rounded-lg">
                 <div>
                   <p className="font-medium">{linkedTeacher.name}</p>
                   <p className="text-sm text-muted-foreground">{linkedTeacher.instrument}</p>
@@ -266,11 +266,12 @@ export default function UserDetailPage({ params }: UserDetailPageProps) {
                   )} <AdminText text={"Remove Access"} /> </Button>
               </div>
             ) : (
-              <div className="flex gap-4">
+              <div className="flex flex-col gap-3 sm:flex-row">
                 <select
+                  aria-labelledby="teacher-access"
                   value={selectedTeacherId}
                   onChange={(e) => setSelectedTeacherId(e.target.value)}
-                  className="flex-1 px-3 py-2 rounded-md border bg-background text-sm"
+                  className="w-full min-w-0 sm:flex-1 px-3 py-2 rounded-md border bg-background text-sm"
                 >
                   <option value=""><AdminText text={"Select a teacher profile..."} /></option>
                   {availableTeachers.map((teacher) => (
@@ -289,7 +290,7 @@ export default function UserDetailPage({ params }: UserDetailPageProps) {
                   ) : (
                     <LinkIcon className="w-4 h-4 mr-2" />
                   )}
-                  Link
+                  <AdminText text="Link" />
                 </Button>
               </div>
             )}
@@ -306,25 +307,21 @@ export default function UserDetailPage({ params }: UserDetailPageProps) {
             {activeSubs.length > 0 ? (
               <div className="space-y-4">
                 {activeSubs.map((sub: any) => (
-                  <div key={sub.id} className="flex items-center justify-between p-3 border rounded-lg">
+                  <div key={sub.id} className="flex flex-wrap items-center justify-between gap-2 p-3 border rounded-lg">
                     <div className="flex items-center gap-2">
-                      {sub.plan_type === 'all_access' ? (
-                        <Crown className="w-4 h-4 text-primary" />
-                      ) : (
-                        <Music className="w-4 h-4" />
-                      )}
+                      <Music className="w-4 h-4" />
                       <div>
                         <p className="font-medium text-sm">
-                          {sub.plan_type === 'all_access' ? 'All-Access' : sub.instrument}
+                          {sub.instrument}
                         </p>
-                        {sub.current_period_end && (
-                          <p className="text-xs text-muted-foreground"> <AdminText text={"Renews"} /> {new Date(sub.current_period_end).toLocaleDateString()}
+                        {sub.base_current_period_end && (
+                          <p className="text-xs text-muted-foreground"> <AdminText text={"Period ends"} /> {new Date(sub.base_current_period_end).toLocaleDateString()}
                           </p>
                         )}
                       </div>
                     </div>
                     <Badge variant="default" className="capitalize text-xs">
-                      {sub.status}
+                      <AdminText text="Active" />
                     </Badge>
                   </div>
                 ))}

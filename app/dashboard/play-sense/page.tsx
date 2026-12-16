@@ -6,7 +6,7 @@ import { scoreToExerciseDefinition } from '@/lib/play-sense/score-to-exercise'
 import type { ExerciseDefinition } from '@/lib/play-sense/types'
 import { makeDemoExercise } from '@/lib/play-sense/demo-exercises'
 
-export default async function PlaySensePage({ searchParams }: { searchParams: Promise<{ preview?: string }> }) {
+export default async function PlaySensePage({ searchParams }: { searchParams: Promise<{ preview?: string; song?: string }> }) {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
 
@@ -31,5 +31,6 @@ export default async function PlaySensePage({ searchParams }: { searchParams: Pr
   )
 
   // The stage fills the dashboard content area, retaining the app navigation.
-  return <StagePlayer exercises={exerciseDefinitions} />
+  const { song } = await searchParams
+  return <StagePlayer key={song} initialId={song} exercises={exerciseDefinitions} />
 }

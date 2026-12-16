@@ -1,3 +1,6 @@
+import { strikeStrip } from './strike-strip'
+import { frameRunway } from './framing'
+import { laneColors } from './lane-colors'
 import type { StageCity } from './cities'
 import { strokeSymbolTexture } from './stroke-symbol'
 import { buildSonPiece } from './timbal-instruments'
@@ -12,7 +15,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js'
 import type { ExerciseDefinition, ExerciseGrid, HitGrade } from '@/lib/play-sense/types'
 import { gridBeats, gridLoopSeconds } from '@/lib/play-sense/grid'
-import { APPROACH_SECONDS, FAR_Z, HIT_Z, RUNWAY_WIDTH, changedJudgments, createStageModel, firstVisibleNote, type StageFrame, type StageLane, type StageNote } from './model'
+import { APPROACH_SECONDS, FAR_Z, HIT_Z, RUNWAY_WIDTH, changedJudgments, createLaneLayout, createStageModel, firstVisibleNote, type StageFrame, type StageLane, type StageNote } from './model'
 import { STAGE_THEMES, type StageThemeId } from './themes'
 import { box, buildDrum, buildEnvironment, buildPad, disposeObject, glowTexture, labelSprite, lightMaterial, material } from './objects'
 import { block, contactShadow, cylinder, metal, rod, textured } from './craft'
@@ -177,6 +180,7 @@ export class StageRenderer {
   private tails: THREE.InstancedMesh
   private noteCapacity: number
   private dummy = new THREE.Object3D()
+  private approach: Float32Array
   private colors: THREE.Color[]
   private tint = new THREE.Color()
   private miami: ReturnType<typeof buildMiami> | null = null
@@ -197,6 +201,7 @@ export class StageRenderer {
   private sparkMesh: THREE.InstancedMesh
   private sparks: Spark[] = Array.from({ length: 256 }, () => ({ x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, life: 0, lane: 0 }))
   private sparkCursor = 0
+  private targets?: THREE.InstancedMesh
   private beatLines: THREE.Mesh[] = []
   private points: THREE.Points
   private slowFrames = 0
@@ -231,18 +236,21 @@ export class StageRenderer {
     // The set is static; bake its shadow once instead of re-rendering every bolt per frame.
     this.renderer.shadowMap.autoUpdate = false
     this.renderer.shadowMap.needsUpdate = true
-    this.renderer.domElement.setAttribute('aria-label', `${exercise.title}: Three.js 3D note runway`)
+    this.renderer.domElement.setAttribute('aria-label', `${exercise.title} · ${options.locale === 'es' ? 'Pista de ritmo' : 'Rhythm highway'}`)
     this.renderer.domElement.setAttribute('role', 'img')
     this.renderer.domElement.addEventListener('webglcontextlost', this.onContextLost)
     container.appendChild(this.renderer.domElement)
     this.scene.background = new THREE.Color(theme.background)
     this.scene.fog = new THREE.FogExp2(theme.background, studio ? 0.017 : 0.022)
-    const visibleCount = createStageModel(exercise, options.laneOrder, options.locale, RUNWAY_WIDTH, options.hiddenInstruments).lanes.length
+    const catalog = createLaneLayout(exercise, [], options.locale).lanes
+    const colors = laneColors(catalog, theme)
+    const visibleCount = catalog.filter(lane => !options.hiddenInstruments?.includes(lane.id)).length
     this.runwayWidth = exercise.instrument === 'timbale' ? Math.max(10, Math.min(20, visibleCount * 2.15)) : RUNWAY_WIDTH
     const model = createStageModel(exercise, options.laneOrder, options.locale, this.runwayWidth, options.hiddenInstruments)
     this.lanes = model.lanes; this.notes = model.notes
     this.notesByIndex = new Map(this.notes.map(note => [note.index, note]))
-    this.colors = this.lanes.map((lane, index) => new THREE.Color(theme.colors[exercise.instrument === 'piano' ? (lane.black ? 1 : 0) : index % theme.colors.length]))
+    this.colors = this.lanes.map(lane => new THREE.Color(colors.get(lane.id)))
+    this.approach = new Float32Array(this.lanes.length)
     this.glowMap = glowTexture()
 
     if (studio) {
@@ -275,30 +283,39 @@ export class StageRenderer {
     const runwayLength = HIT_Z - this.farZ + 1
     const runwayCenter = (HIT_Z + this.farZ - 1) / 2
     if (studio) {
-      // The pier deck belongs to the set; add brass lane inlays, lane light and the strike line.
-      const inlay = new THREE.MeshStandardMaterial({ color: 0xc8924c, metalness: 1, roughness: .3, emissive: 0x6b4420, emissiveIntensity: .35 })
-      if (exercise.instrument !== 'piano') for (let i = 1; i < this.lanes.length; i++) {
-        box(this.scene, .035, .01, runwayLength + .4, inlay, (this.lanes[i - 1].x + this.lanes[i].x) / 2, DECK_TOP + .004, runwayCenter)
-      }
-      // Readability tunnel: the far lane darkens so incoming notes never sit on the sun's glare.
-      const tunnel = new THREE.Mesh(new THREE.PlaneGeometry(this.runwayWidth + .3, runwayLength).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x0c0610, alphaMap: tunnelTexture(), transparent: true, opacity: .85, depthWrite: false }))
-      tunnel.position.set(0, DECK_TOP + .002, runwayCenter); tunnel.renderOrder = -1
+      // A smoked playing surface cuts the sky reflection without obscuring the pier.
+      const tunnel = new THREE.Mesh(new THREE.PlaneGeometry(this.runwayWidth + .24, runwayLength).rotateX(-Math.PI / 2),
+        new THREE.MeshBasicMaterial({ color: 0x0b1123, alphaMap: tunnelTexture(), transparent: true, opacity: .96, depthWrite: false, fog: false }))
+      tunnel.position.set(0, DECK_TOP + .002, runwayCenter)
+      tunnel.renderOrder = -2
       decal(tunnel.material)
       this.scene.add(tunnel)
+      const inlay = new THREE.MeshBasicMaterial({ color: 0xd3ddff, transparent: true, opacity: .23, depthWrite: false })
+      const whiteLanes = this.lanes.filter(lane => !lane.black)
+      for (let i = 1; i < whiteLanes.length; i++) {
+        box(this.scene, .032, .008, runwayLength, inlay, (whiteLanes[i - 1].x + whiteLanes[i].x) / 2, DECK_TOP + .009, runwayCenter)
+      }
+      for (const side of [-1, 1]) {
+        box(this.scene, .062, .02, runwayLength, new THREE.MeshBasicMaterial({ color: 0xffb052 }), side * (this.runwayWidth / 2 + .06), DECK_TOP + .02, runwayCenter)
+      }
+      if (exercise.instrument !== 'piano') {
+        this.targets = strikeStrip(this.lanes, DECK_TOP + .05)
+        this.scene.add(this.targets)
+      }
       const laneLight = laneLightTexture()
       this.lanes.forEach((lane, index) => {
         if (exercise.instrument === 'piano' && lane.black) return
-        const strip = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: laneLight, color: this.colors[index], transparent: true, opacity: exercise.instrument === 'piano' ? .1 : .2, depthWrite: false, blending: THREE.AdditiveBlending }))
-        strip.scale.set(lane.width * (exercise.instrument === 'piano' ? 1 : 1.25), 1, 14)
-        strip.position.set(lane.x, DECK_TOP + .003, HIT_Z - 6.7)
+        const strip = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: laneLight, color: this.colors[index], transparent: true, opacity: exercise.instrument === 'piano' ? .095 : .235, depthWrite: false, blending: THREE.AdditiveBlending }))
+        strip.scale.set(lane.width * (exercise.instrument === 'piano' ? 1 : 1.4), 1, runwayLength)
+        strip.position.set(lane.x, DECK_TOP + .003, runwayCenter)
         decal(strip.material)
         this.scene.add(strip)
       })
       for (let i = 0; i < 18; i++) {
-        this.beatLines.push(box(this.scene, this.runwayWidth, .006, .035, new THREE.MeshBasicMaterial({ color: 0xffd9a8, transparent: true, opacity: .07, depthWrite: false, blending: THREE.AdditiveBlending }), 0, DECK_TOP + .005))
+        this.beatLines.push(box(this.scene, this.runwayWidth, .006, .075, new THREE.MeshBasicMaterial({ color: 0xcfe3ff, transparent: true, opacity: .07, depthWrite: false, blending: THREE.AdditiveBlending }), 0, DECK_TOP + .005))
       }
-      box(this.scene, this.runwayWidth + .5, .03, .06, new THREE.MeshBasicMaterial({ color: new THREE.Color(2.6, 2, 1.35) }), 0, DECK_TOP + .02, HIT_Z)
-      const halo = new THREE.Mesh(new THREE.PlaneGeometry(this.runwayWidth + .6, 1.1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: laneLightTexture(true), color: 0xffc98a, transparent: true, opacity: .55, depthWrite: false, blending: THREE.AdditiveBlending }))
+      box(this.scene, this.runwayWidth + .7, .025, .085, new THREE.MeshBasicMaterial({ color: new THREE.Color(1.55, 1.36, 1.08) }), 0, DECK_TOP + .02, HIT_Z)
+      const halo = new THREE.Mesh(new THREE.PlaneGeometry(this.runwayWidth + .6, 1.1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: laneLightTexture(true), color: 0xffc98a, transparent: true, opacity: .32, depthWrite: false, blending: THREE.AdditiveBlending }))
       halo.position.set(0, DECK_TOP + .008, HIT_Z)
       decal(halo.material)
       for (const line of this.beatLines) decal(line.material as THREE.Material)
@@ -355,10 +372,10 @@ export class StageRenderer {
         object = exercise.instrument === 'timbale' ? buildSonPiece(lane.id,color,theme) : drum ? buildDrum(color, theme, exercise.instrument !== 'conga') : buildPad(color, theme, lane.surface ?? lane.id)
         const scale = Math.min(lane.width / 1.4 * (studio ? 1.2 : 1.13), exercise.instrument === 'timbale' ? 1.32 : studio ? 1.99 : 1.55)
         object.scale.setScalar(scale)
-        object.position.set(lane.x, -0.03, HIT_Z + (drum ? 1.05 : .9))
+        object.position.set(lane.x, -.12, HIT_Z + (drum ? 1.85 : 1.45))
         this.scene.add(object)
         if (studio) {
-          contactShadow(this.scene, lane.x, HIT_Z + 1.05, scale * 1.9, scale * 1.9)
+          contactShadow(this.scene, lane.x, object.position.z, scale * 1.9, scale * 1.9)
           if (exercise.instrument !== 'conga' && exercise.instrument !== 'timbale') {
             const support = metal(theme.metal, .3), z = object.position.z
             rod(this.scene, [lane.x,-3.17,z], [lane.x,-.5*scale,z], .036, support)
@@ -369,9 +386,11 @@ export class StageRenderer {
             }
           }
         }
-        const label = labelSprite(lane.label, '#' + this.colors[index].getHexString())
-        label.position.set(lane.x, drum ? -.86 : -1.3, HIT_Z + (drum ? 2.4 : 2.15)); this.scene.add(label)
-        this.labels.push({ sprite: label, aspect: label.scale.x / label.scale.y, maxWidth: lane.width * .96, pixels: label.userData.labelLines > 1 ? 44 : 28 })
+        if (!studio || options.explore) {
+          const label = labelSprite(lane.label, '#' + this.colors[index].getHexString())
+          label.position.set(lane.x, drum ? -.86 : -1.3, HIT_Z + (drum ? 2.4 : 2.15)); this.scene.add(label)
+          this.labels.push({ sprite: label, aspect: label.scale.x / label.scale.y, maxWidth: lane.width * .96, pixels: label.userData.labelLines > 1 ? 44 : 28 })
+        }
       }
       const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.glowMap, color, blending: THREE.AdditiveBlending, transparent: true, opacity: 0, depthWrite: false }))
       glow.position.set(lane.x, 0.25, HIT_Z)
@@ -551,26 +570,17 @@ export class StageRenderer {
     this.renderer.setSize(width, height, false)
     this.composer?.setSize(width, height)
     this.camera.aspect = width / height
-    // Keep the entire hit zone visible on portrait screens as well as lesson embeds.
-    const fitAspect = this.camera.aspect * stagePageZoom()
-    const studio = this.options.theme === 'studio'
     const piano = this.exercise.instrument === 'piano'
-    const distance = studio ? Math.max(16, (piano ? 14.6 : this.runwayWidth * 1.1) / fitAspect) : Math.max(18, (piano ? 15.6 : this.runwayWidth * 1.1) / fitAspect)
-    this.camera.fov = studio ? 52 : 47
-    if (!this.controls) {
-      // The bayfront camera sits lower so the skyline, sky and archway stay in frame.
-      if (studio) {
-        // Frame both the instrument bodies below the hit line and the skyline crowns.
-        // Horizontal fit includes all ten slots, even in a narrow split panel.
-        const stageDistance = this.exercise.instrument === 'timbale'
-          ? Math.max(16.5, 5 + (this.runwayWidth + 2) / (2 * Math.tan(THREE.MathUtils.degToRad(26)) * fitAspect))
-          : distance
-        this.camera.position.set(0, this.exercise.instrument === 'timbale' ? 5.8 : Math.max(5.8, distance * .36), stageDistance)
-        this.camera.lookAt(0, this.exercise.instrument === 'timbale' ? -.5 : 2.2, -8)
-      } else {
-        this.camera.position.set(0, Math.max(10, distance * .45), distance)
-        this.camera.lookAt(0, 0, -4)
-      }
+    if (this.options.theme === 'studio' && !this.options.explore) {
+      const { laneSpan, gateY } = frameRunway(this.camera, width, height, this.runwayWidth, DECK_TOP, this.farZ, piano)
+      this.container.style.setProperty('--ps-lane-span', String(laneSpan * 100) + '%')
+      this.container.style.setProperty('--ps-gate', String(gateY * 100) + '%')
+    } else if (!this.controls) {
+      const fitAspect = this.camera.aspect * stagePageZoom()
+      const distance = Math.max(18, (piano ? 15.6 : this.runwayWidth * 1.1) / fitAspect)
+      this.camera.fov = this.options.explore ? 52 : 47
+      this.camera.position.set(0, Math.max(10, distance * .45), distance)
+      this.camera.lookAt(0, 0, -4)
     }
     if (this.grade) this.grade.uniforms.psAspect.value = this.camera.aspect
     this.camera.updateProjectionMatrix()
@@ -660,15 +670,24 @@ export class StageRenderer {
       this.setPixelScale(Math.min(this.maxPixelRatio, this.pixelRatio + .1))
     }
     const frame = this.options.readFrame()
-    if (frame.attempt !== this.attempt) {
+    // A seek empties the scoring history without necessarily changing the attempt.
+    // Discard old impacts so a rewound note can travel to the line again.
+    const initialFrame = this.attempt === -1
+    if (frame.attempt !== this.attempt || (!frame.results.length && this.judgments.size > 0)) {
+      this.previousNoteTime = Number.NaN
       this.attempt = frame.attempt; this.judgments.clear(); this.lastResults = null; this.stageEnergy = 0
       for (const burst of this.bursts) { burst.active = false; burst.mesh.visible = false }
       for (const receptor of this.receptors) receptor.energy = 0
       for (const spark of this.sparks) spark.life = 0
-      this.miami?.fireworks.reset(); this.fx?.reset(); this.shatter?.reset(); this.lastCombo = 0
+      this.miami?.fireworks.reset(); this.fx?.reset(); this.shatter?.reset(); this.lastCombo = frame.combo
     }
     if (frame.results !== this.lastResults) {
-      for (const result of changedJudgments(frame.results, this.judgments)) this.impact(result.eventIndex, result.grade)
+      const changes = changedJudgments(frame.results, this.judgments)
+      // Resizing does not recreate the stage, but changing city or layout can.
+      // Hydrate historical grades without replaying a whole take's effects.
+      if (!initialFrame && frame.playing) {
+        for (const result of changes) this.impact(result.eventIndex, result.grade)
+      }
       this.lastResults = frame.results
     }
     // Contact animation is not a judgment: previews have no scorer. Never synthesize a grade.
@@ -687,7 +706,8 @@ export class StageRenderer {
     }
     this.previousNoteTime = frame.elapsed
     const speed = (HIT_Z - this.farZ) / APPROACH_SECONDS
-    for(const sprite of this.strokeSymbols) sprite.visible=false
+    this.approach.fill(0)
+    for (const sprite of this.strokeSymbols) sprite.visible = false
     let count = 0, tailCount = 0
     if (frame.showNotes) {
       const first = firstVisibleNote(this.notes, frame.elapsed - 1)
@@ -700,7 +720,10 @@ export class StageRenderer {
         const lane = this.lanes[note.lane]
         const z = HIT_Z - delta * speed
         if (z > HIT_Z + 1.25) continue
-        const width = Math.min(lane.width * .82, 2.65)
+        if (delta >= 0 && delta < .38 && !this.options.reducedMotion) {
+          this.approach[note.lane] = Math.max(this.approach[note.lane], 1 - delta / .38)
+        }
+        const width = Math.min(lane.width * .92, 2.82)
         const piano = this.exercise.instrument === 'piano'
         const accent = note.accent ? 1.2 : 1
         const reveal = this.miami && !this.options.reducedMotion ? Math.min(1, Math.max(0, (APPROACH_SECONDS - delta) / .35)) : 1
@@ -708,21 +731,22 @@ export class StageRenderer {
         // Place the note itself on the strike line at its timestamp.
         // The surrounding glow is decorative; it does not define hit timing.
         const noteZ = z
-        const symbol=this.strokeSymbols[count]
-        if(symbol) {
-          symbol.material.map=this.strokeTextures.get(note.notehead ?? 'normal')!
-          symbol.material.color.setHSL(((note.strokeId ?? '').split('').reduce((n,c)=>n+c.charCodeAt(0),0)*.071)%1,.65,.8)
-          symbol.position.set(lane.x,this.miami?NOTE_LAYOUT.head+.6:.65,z)
-          symbol.scale.setScalar(Math.max(.8,width*1.3));symbol.visible=true
+        const symbol = this.strokeSymbols[count]
+        if (symbol) {
+          symbol.material.map = this.strokeTextures.get(note.notehead ?? 'normal')!
+          symbol.material.opacity = reveal
+          symbol.position.set(lane.x, this.miami ? NOTE_LAYOUT.head + .6 : .65, z)
+          symbol.scale.setScalar(Math.min(1.65, width * 1.18))
+          symbol.visible = reveal > 0
         }
         this.dummy.rotation.set(0, 0, 0)
         if (this.miami) {
           // Notes rise out of the gate's light, then ride the deck on a pool of their own glow.
           const rise = (1 - reveal) * .9
           this.dummy.position.set(lane.x, NOTE_LAYOUT.head - rise, noteZ)
-          this.dummy.scale.set(width * entryScale, accent, entryScale * (note.accent ? 1.15 : 1))
+          this.dummy.scale.set(width * entryScale, accent, entryScale * (note.accent ? 1.4 : 1.2))
           this.dummy.updateMatrix(); this.heads.setMatrixAt(count, this.dummy.matrix)
-          this.heads.setColorAt(count, this.tint.copy(this.colors[note.lane]).multiplyScalar(.12).addScalar(.05))
+          this.heads.setColorAt(count, this.tint.copy(this.colors[note.lane]).multiplyScalar(.18).addScalar(.015))
           this.dummy.position.y = NOTE_LAYOUT.head - rise + (NOTE_LAYOUT.core - NOTE_LAYOUT.head) * accent
           this.dummy.updateMatrix(); this.cores.setMatrixAt(count, this.dummy.matrix)
           this.cores.setColorAt(count, this.tint.copy(this.colors[note.lane]).multiplyScalar(note.accent ? 1.35 : 1))
@@ -771,7 +795,7 @@ export class StageRenderer {
         const delta = p.seconds - frame.elapsed
         mesh.position.z = HIT_Z - delta * speed
         mesh.visible = true
-        ;(mesh.material as THREE.MeshBasicMaterial).opacity = this.miami ? (p.downbeat ? .16 : .06) : p.downbeat ? 0.18 : 0.06
+        ;(mesh.material as THREE.MeshBasicMaterial).opacity = this.miami ? (p.downbeat ? .34 : .13) : p.downbeat ? 0.18 : 0.06
       }
     } else {
       const firstBeat = Math.floor(frame.elapsed / beatSec)
@@ -779,11 +803,17 @@ export class StageRenderer {
         const delta = (firstBeat + i) * beatSec - frame.elapsed
         this.beatLines[i].position.z = HIT_Z - delta * speed
         this.beatLines[i].visible = delta >= 0 && delta <= APPROACH_SECONDS
-        if (this.miami) (this.beatLines[i].material as THREE.MeshBasicMaterial).opacity = (firstBeat + i) % 4 === 0 ? .16 : .06
+        if (this.miami) (this.beatLines[i].material as THREE.MeshBasicMaterial).opacity = (firstBeat + i) % this.exercise.timeSignature[0] === 0 ? .34 : .13
       }
     }
-    for (const receptor of this.receptors) {
+    for (let i = 0; i < this.receptors.length; i++) {
+      const receptor = this.receptors[i]
       receptor.energy = Math.max(0, receptor.energy - dt * 2.7)
+      if (this.targets) {
+        const energy = receptor.energy
+        this.tint.copy(this.colors[i]).lerp(receptor.glow.material.color, Math.min(1, energy * 5))
+        this.targets.setColorAt(i, this.tint.multiplyScalar(.7 + this.approach[i] * 1.25 + energy * 2))
+      }
       receptor.glow.material.opacity = receptor.energy * (this.fx ? .3 : 1.15)
       receptor.aura.visible = !this.fx && !this.options.reducedMotion && receptor.energy > .01
       receptor.aura.material.uniforms.energy.value = receptor.energy
@@ -796,6 +826,7 @@ export class StageRenderer {
         receptor.object.material.emissive.copy(receptor.glow.material.color).multiplyScalar(receptor.energy * .55)
       }
     }
+    if (this.targets?.instanceColor) this.targets.instanceColor.needsUpdate = true
     for (const burst of this.bursts) {
       if (!burst.active) continue
       burst.age += dt
@@ -826,7 +857,7 @@ export class StageRenderer {
       // A long combo slowly warms the whole stage; milestones light up the bay.
       const comboGlow = Math.min(1, frame.combo / 40)
       if (frame.combo < this.lastCombo) this.lastCombo = 0
-      if (frame.playing && Math.floor(frame.combo / 16) > Math.floor(this.lastCombo / 16)) {
+      if (!this.options.reducedMotion && frame.playing && Math.floor(frame.combo / 16) > Math.floor(this.lastCombo / 16)) {
         this.miami.fireworks.launch(frame.combo >= 48 ? 3 : frame.combo >= 32 ? 2 : 1)
       }
       this.lastCombo = frame.combo

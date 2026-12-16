@@ -1,4 +1,6 @@
 'use client'
+import {WatchOpening} from '@/components/class-viewer/lesson-viewer/exercise-opening'
+import {useLessonFrame as usePlayerFrame} from '@/components/class-viewer/lesson-viewer/lesson-mode/lesson-frame'
 import { TransportBar } from '@/components/playsense-studio/player/transport/transport-bar'
 import { ExerciseVideoGuidance } from '@/components/playsense-studio/shared/exercise-video-guidance'
 import { exerciseVideoGuidance } from '@/lib/playsense-studio/exercise-video-guidance'
@@ -114,6 +116,7 @@ export function LessonVideoPlayer({
   const tracks = subtitles ?? []
   const { activeLang, setActiveLang } = useSubtitleTracks(videoRef, tracks, defaultSubtitleLang)
 
+  const exerciseOpening=usePlayerFrame()?.activity?.item_type==='EXERCISE'
   const [hasPlayed, setHasPlayed] = useState(false)
   const [volume, setVolume] = useState(1)
   const [muted, setMuted] = useState(false)
@@ -350,7 +353,8 @@ export function LessonVideoPlayer({
       </video>{audioSourceItemId && <ExerciseVideoGuidance key={src} watch itemId={audioSourceItemId} videoRef={videoRef} />}<VideoWatermark controlsClearance={presentation ? 12 : 80} sizeScale={0.85} /><LessonPresentationOverlay src={src} />
 
       {/* First-play overlay (also handles the mobile user-gesture requirement) */}
-      {!hasPlayed && !presentation && !exerciseVideoGuidance[audioSourceItemId ?? ''] && (
+      {!hasPlayed && exerciseOpening && !exerciseVideoGuidance[audioSourceItemId ?? ''] && <WatchOpening start={firstPlay}/>}
+      {!hasPlayed && !exerciseOpening && !presentation && !exerciseVideoGuidance[audioSourceItemId ?? ''] && (
         <button
           type="button"
           onClick={firstPlay}

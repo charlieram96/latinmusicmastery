@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslation } from '@/components/language-provider'
 import { useEffect, useState, useTransition } from 'react'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
@@ -23,6 +24,7 @@ function isEmptyDoc(doc: BioDoc | null): boolean {
 }
 
 export default function TeacherProfilePage() {
+  const { t } = useTranslation()
   const [isPending, startTransition] = useTransition()
   const [profile, setProfile] = useState<{
     name?: string | null
@@ -32,6 +34,7 @@ export default function TeacherProfilePage() {
     bio?: unknown
     bio_es?: unknown
   } | null>(null)
+  const [failed, setFailed] = useState(false)
   const [loading, setLoading] = useState(true)
   const [bio, setBio] = useState<BioDoc | null>(null)
   const [bioEs, setBioEs] = useState<BioDoc | null>(null)
@@ -59,7 +62,7 @@ export default function TeacherProfilePage() {
       }
       setLoading(false)
     }
-    loadProfile()
+    void loadProfile().catch(() => setLoading(false))
   }, [])
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -67,6 +70,7 @@ export default function TeacherProfilePage() {
     setSuccess(false)
 
     startTransition(async () => {
+      setFailed(false)
       try {
         await updateTeacherProfile({
           bio: isEmptyDoc(bio) ? null : bio,
@@ -80,6 +84,7 @@ export default function TeacherProfilePage() {
           setProfile(data)
         }
       } catch (error) {
+        setFailed(true)
         console.error('Failed to update profile:', error)
       }
     })
@@ -87,7 +92,7 @@ export default function TeacherProfilePage() {
 
   if (loading) {
     return (
-      <div className="container mx-auto px-6 py-8">
+      <div className="container mx-auto px-4 py-6 sm:px-6 sm:py-8">
         <div className="flex items-center justify-center py-12">
           <Loader2 className="w-8 h-8 animate-spin" />
         </div>
@@ -97,9 +102,9 @@ export default function TeacherProfilePage() {
 
   if (!profile) {
     return (
-      <div className="container mx-auto px-6 py-8">
+      <div className="container mx-auto px-4 py-6 sm:px-6 sm:py-8">
         <div className="text-center py-12">
-          <p className="text-muted-foreground">Teacher profile not found</p>
+          <p className="text-muted-foreground">{t('teacherPortal.profileMissing')}</p>
         </div>
       </div>
     )
@@ -108,20 +113,20 @@ export default function TeacherProfilePage() {
   const bioPreview = tiptapToPlainText(bio)
 
   return (
-    <div className="container mx-auto px-6 py-8">
+    <div className="container mx-auto px-4 py-6 sm:px-6 sm:py-8">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold mb-2">My Profile</h1>
+        <h1 className="text-3xl font-bold mb-2">{t('teacherPortal.profile')}</h1>
         <p className="text-muted-foreground">
-          Update your teacher profile information
+          {t('teacherPortal.profileHint')}
         </p>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         {/* Profile Preview */}
         <Card>
           <CardHeader>
-            <CardTitle>Profile Preview</CardTitle>
-            <CardDescription>How students see your profile</CardDescription>
+            <CardTitle>{t('teacherPortal.preview')}</CardTitle>
+            <CardDescription>{t('teacherPortal.studentView')}</CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col items-center text-center">
             <Avatar className="w-24 h-24 mb-4">
@@ -161,32 +166,32 @@ export default function TeacherProfilePage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <User className="w-5 h-5" />
-              Edit Profile
+              {t('teacherPortal.edit')}
             </CardTitle>
             <CardDescription>
-              Update your bio, profile image, and specialties
+              {t('teacherPortal.editHint')}
             </CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-6">
               <div>
-                <Label className="text-muted-foreground">Name</Label>
+                <Label className="text-muted-foreground">{t('teacherPortal.name')}</Label>
                 <p className="font-medium">{profile.name}</p>
                 <p className="text-xs text-muted-foreground mt-1">
-                  Contact an admin to change your name
+                  {t('teacherPortal.nameHint')}
                 </p>
               </div>
 
               <div>
-                <Label className="text-muted-foreground">Instrument</Label>
+                <Label className="text-muted-foreground">{t('teacherPortal.instrument')}</Label>
                 <p className="font-medium">{profile.instrument}</p>
                 <p className="text-xs text-muted-foreground mt-1">
-                  Contact an admin to change your instrument
+                  {t('teacherPortal.instrumentHint')}
                 </p>
               </div>
 
               <div>
-                <Label htmlFor="image_url">Profile Image URL</Label>
+                <Label htmlFor="image_url">{t('teacherPortal.photo')}</Label>
                 <Input
                   id="image_url"
                   type="url"
@@ -196,26 +201,26 @@ export default function TeacherProfilePage() {
                   className="mt-1"
                 />
                 <p className="text-xs text-muted-foreground mt-1">
-                  Enter a URL to your profile photo
+                  {t('teacherPortal.photoHint')}
                 </p>
               </div>
 
               <div>
-                <Label htmlFor="specialties">Specialties</Label>
+                <Label htmlFor="specialties">{t('teacherPortal.specialties')}</Label>
                 <Input
                   id="specialties"
                   value={specialties}
                   onChange={(e) => setSpecialties(e.target.value)}
-                  placeholder="e.g., Salsa, Son Cubano, Timba"
+                  placeholder={t('teacherPortal.specialtiesExample')}
                   className="mt-1"
                 />
                 <p className="text-xs text-muted-foreground mt-1">
-                  Comma-separated list of your musical specialties
+                  {t('teacherPortal.specialtiesHint')}
                 </p>
               </div>
 
               <div>
-                <Label htmlFor="bio">Bio</Label>
+                <Label htmlFor="bio">{t('teacherPortal.bio')}</Label>
                 <div className="mt-1">
                   <TiptapEditor
                     content={bio}
@@ -223,12 +228,12 @@ export default function TeacherProfilePage() {
                   />
                 </div>
                 <p className="text-xs text-muted-foreground mt-1">
-                  Supports rich formatting — headings, lists, links, images, and video.
+                  {t('teacherPortal.formatHint')}
                 </p>
               </div>
 
               <div>
-                <Label htmlFor="bio_es">Bio (Español)</Label>
+                <Label htmlFor="bio_es">{t('teacherPortal.bioEs')}</Label>
                 <div className="mt-1">
                   <TiptapEditor
                     content={bioEs}
@@ -236,13 +241,14 @@ export default function TeacherProfilePage() {
                   />
                 </div>
                 <p className="text-xs text-muted-foreground mt-1">
-                  Shown to students who use the site in Spanish. Leave empty to show the English bio.
+                  {t('teacherPortal.languageHint')}
                 </p>
               </div>
 
+              {failed && <p role="alert" className="text-destructive">{t('teacherPortal.failed')}</p>}
               {success && (
                 <div className="p-3 bg-green-500/10 text-green-600 rounded-lg text-sm">
-                  Profile updated successfully!
+                  {t('teacherPortal.updated')}
                 </div>
               )}
 
@@ -252,7 +258,7 @@ export default function TeacherProfilePage() {
                 ) : (
                   <Save className="w-4 h-4 mr-2" />
                 )}
-                Save Changes
+                {t('teacherPortal.save')}
               </Button>
             </form>
           </CardContent>

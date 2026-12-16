@@ -1,0 +1,84 @@
+.cf-steps {
+  flex:none; display:flex; align-items:center; flex-wrap:wrap; gap:5px 10px; justify-content:space-between;
+  padding:8px 12px; border-bottom:1px solid var(--course-line2); color:var(--course-ink2);
+  font:600 13px/1.35 var(--course-body); background:var(--course-surface); margin:0;
+  & :is(ol,li,p) { display:flex; gap:7px; align-items:center; }
+  & p { color:var(--course-ink3); font-size:12px; }
+  & li { padding:5px 8px; position:relative; }
+  & b { background:var(--course-sunken); display:grid; place-items:center; width:22px; height:22px; border-radius:100%; }
+  & [aria-current] { color:var(--course-ink); background:var(--course-tint); border-radius:30px; font-weight:800; }
+  & [aria-current] b { background:var(--course-primary); color:var(--course-on-primary); box-shadow:0 2px 6px var(--course-glow); }
+  & [data-past=true] b { color:var(--course-success); background:var(--course-success-tint); }
+}
+[data-course-layout] [data-exercise-watch] > .cf-steps { margin-bottom:0 !important; }
+[data-course-layout] .ps-lesson-ready, [data-course-layout] .ps-lesson-results {
+  color:var(--course-ink); font-family:var(--course-body);
+  & .lx-ready { padding-top:14px; gap:12px; }
+  & .lx-rhead { grid-template-columns:auto 1fr; column-gap:20px; align-items:baseline; }
+  & .lx-rhead > :is(button,span) { grid-column:1/-1; }
+  & .lx-rhead h2 { font:800 26px/1.1 var(--course-head); letter-spacing:-.03em; }
+  & .lx-rcard { grid-template-rows:auto 1fr; min-width:0; border-radius:var(--course-r3); background:var(--course-sunken); border:1px solid var(--course-line2); }
+  & .lx-rcard[data-check=running] { border-color:var(--course-primary); }
+  & .lx-rart { background:radial-gradient(ellipse,var(--course-tint2),transparent 74%); color:var(--course-primary-text); min-height:100px; }
+  & .lx-rart > svg { width:42px; height:42px; }
+  & .lx-rbody { padding:8px 12px 14px; min-width:0; gap:7px; grid-template-columns:minmax(0,1fr); }
+  & .lx-rbody > b { font:750 16px var(--course-head); }
+  & .lx-rbody .text-sm { font-size:13px; line-height:1.4; }
+  & .lx-rbody button { white-space:normal; height:auto; min-height:32px; overflow-wrap:anywhere; }
+  & .lx-seg { flex-wrap:wrap; }
+  & .lx-seg button[aria-checked=true] { background:var(--course-tint); color:var(--course-primary-text); }
+  & .lx-part-done { min-height:0; padding:24px 6px; }
+  & .lx-pd-title { font:800 clamp(22px,3cqw,32px)/1.15 var(--course-head); }
+  & .lx-stat3 [data-stat], & .lx-bar { background:var(--course-sunken); border-radius:var(--course-r2); }
+  & .lx-barrow { grid-template-columns:repeat(auto-fit,minmax(70px,1fr)); }
+  & p[role=status] { width:fit-content; background:var(--course-success-tint); color:var(--course-success); padding:4px 10px; border-radius:22px; font-size:13px; font-weight:700; }
+  & p[role=status].text-danger { color:var(--course-danger); background:var(--course-danger-tint); }
+}
+@container lx-stage (min-width:800px) {
+  [data-course-layout] .ps-lesson-ready .lx-rgrid-acoustic { grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; grid-auto-flow:row; overflow:visible; }
+  [data-course-layout] .ps-lesson-results .lx-pd-hero { grid-template-columns:minmax(130px,19%) minmax(0,1fr) 30%; gap:22px; }
+  [data-course-layout] .ps-lesson-results .lx-pd-hero > .grid { display:contents; }
+  [data-course-layout] .ps-lesson-results .lx-pd-hero { grid-auto-rows:auto; row-gap:6px; }
+  [data-course-layout] .ps-lesson-results .lx-pd-hero > .grid > * { grid-column:2; }
+  [data-course-layout] .ps-lesson-results .lx-pd-hero .lx-bigring { grid-row:1/12; width:100%; }
+  [data-course-layout] .ps-lesson-results .lx-pd-hero > .grid .lx-stat3 { grid-column:3; grid-row:1/12; grid-template-columns:1fr; }
+}
+@container lx-stage (max-width:810px) {
+  .cf-steps { padding:6px; justify-content:center; font-size:12px; }
+  .cf-steps li { padding:3px; }
+  .cf-steps ol { gap:3px; }
+}
+@container lx-stage (max-width:490px) {
+  .cf-steps li:not([aria-current]) span { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; }
+  [data-course-layout] .ps-lesson-ready .lx-rhead { grid-template-columns:1fr; }
+}
+.cf-jam {
+  display:grid; align-items:center; gap:clamp(16px,4cqw,48px); padding:clamp(12px,3cqw,42px);
+  min-height:calc(100cqh - 42px); color:var(--course-ink); font:500 16px/1.6 var(--course-body);
+  & h2 { font:800 clamp(28px,4cqw,46px)/1.06 var(--course-head); letter-spacing:-.04em; margin:18px 0; overflow-wrap:anywhere; }
+  & header { min-width:0; }
+  & .lx-eyebrow { display:flex; align-items:center; gap:8px; }
+  & .cf-jam-track { min-height:clamp(210px,65cqh,560px); border-radius:var(--course-r4); background:radial-gradient(ellipse at 90% 0,var(--course-tint2),transparent 80%),var(--course-sunken); display:grid; place-items:center; align-content:center; gap:12px; padding:26px; text-align:center; }
+  & .cf-jam-track :is(strong,svg) { color:var(--course-primary-text); }
+  & .cf-jam-track audio { margin-top:18px; }
+}
+@container lx-stage (min-width:680px) {
+  .cf-jam[data-scored=false]:has(.cf-jam-track) { grid-template-columns:minmax(0,4fr) minmax(0,5fr); }
+}
+/* The live setup assistant adds the fourth card only after selecting input. */
+@container lx-stage (min-width:800px) {
+  [data-course-layout] .ps-lesson-ready .lx-rgrid-acoustic {
+    &:not(:has([data-ready-panel=instrument])) { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    & .lx-guide-slot:empty { display:none; }
+    & .lx-guide-slot:has(.lx-setup-guide) { grid-column:1/-1 !important; grid-row:3 !important; }
+    & .lx-setup-guide { display:flex; flex-wrap:wrap; align-items:center; gap:10px; border:none; background:var(--course-tint); box-shadow:none; }
+    & .lx-setup-guide::before { display:none; }
+    & .lx-guide-content { flex:1 1 300px; margin:0; }
+    & .lx-rbody .lx-seg { display:flex; align-items:stretch; }
+    & .lx-rbody .lx-seg button { flex:1; flex-direction:column; padding:6px 3px; gap:4px; font-size:11px; }
+  }
+}
+[data-course-layout] .ps-lesson-ready .lx-rgrid-acoustic .lx-rbody .lx-seg {
+  width:100%; max-width:100%;
+  & button { min-width:max-content; white-space:nowrap; }
+}

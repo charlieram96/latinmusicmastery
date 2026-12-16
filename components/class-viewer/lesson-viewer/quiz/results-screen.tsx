@@ -169,7 +169,9 @@ export function ResultsScreen({
   graded,
   onRestart,
   nextHref = null,
+  courseBook,
 }: {
+  courseBook?: boolean
   kind: string
   questions: QuizQuestion[]
   answers: Record<string, unknown>
@@ -243,8 +245,17 @@ export function ResultsScreen({
     </>
   )
 
-  return (
-    <div ref={ref}>
+  if (courseBook || claiming) return (
+    <div className="cf-results" ref={ref}>
+      <div className="cf-summary">{summary(wide ? 132 : 118)}</div>
+      <div className="cf-review">
+        <div className="cf-filters">
+          <span>{t('dashboard.classViewer.quiz.review.title')}</span>
+          <FilterChips filter={filter} setFilter={setFilter} missed={missed}/>
+        </div>
+        <ReviewList questions={questions} answers={answers} graded={graded} filter={filter} openAll={wide}/>
+      </div>
+      {claiming && actions(false)}
       {claiming && frame && (
         <LessonAction tone={pct >= 70 ? 'success' : 'neutral'}>
           <ActionMessage live icon={<Trophy className="h-5 w-5" />} title={headline}
@@ -253,6 +264,15 @@ export function ResultsScreen({
           <Button variant="chunky" data-primary="" onClick={frame.advance}>{t('dashboard.classViewer.quiz.results.continueNext')} <ArrowRight className="h-4 w-4" /></Button>
         </LessonAction>
       )}
+      {!claiming && <div data-book-controls className="cf-results-bar">
+        <div><strong>{headline}</strong><p>{scoreLabel} / {questions.length} {t('dashboard.classViewer.quiz.results.correct')}</p></div>
+        {actions(false)}
+      </div>}
+    </div>
+  )
+
+  return (
+    <div ref={ref}>
       {wide ? (
         <div className="grid grid-cols-[340px_minmax(0,1fr)] items-start gap-[18px]">
           <div className="sticky top-5 grid gap-3.5">

@@ -27,7 +27,7 @@ export const STAGE_THEMES: Record<StageThemeId, StageTheme> = {
   studio: {
     id: 'studio', name: 'PlaySense', subtitle: 'Miami bayfront at dusk', accent: '#ffc46b', secondary: '#6fe3d6',
     background: 0x120d22, deck: 0x231913, metal: 0xc9a066,
-    colors: [0xffb04a, 0x3fe3cf, 0xff6f91, 0xa98bff, 0x96e66e, 0xffe27a], bloom: 0.5,
+    colors: [0xff982f, 0x20e4ce, 0xff4775, 0xb382ff, 0xa4e544, 0xffcd38, 0x3aabff, 0xff83d4, 0x54ff94, 0xff6a38], bloom: 0.5,
   },
 
 }

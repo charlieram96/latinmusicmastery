@@ -2,6 +2,7 @@ import type { Locale } from './index'
 
 /** Shared UI labels for administrative pages and controls. */
 export const ADMIN_LABELS: Record<string, string> = {
+  "Period ends": "Fin del período",
   "Total Users": "Usuarios totales",
   "Active Subscribers": "Suscriptores activos",
   "Search...": "Buscar...",
@@ -197,6 +198,11 @@ export const ADMIN_LABELS: Record<string, string> = {
   "Edit User": "Editar usuario",
   "View User": "Ver usuario",
   "Update user settings and permissions": "Actualizar configuración y permisos del usuario",
+  "Edit Teacher": "Editar profesor",
+  "Create a new instructor profile": "Crea un perfil de profesor",
+  "Update teacher profile information": "Actualiza el perfil del profesor",
+  "Create Teacher": "Crear profesor",
+  "Link": "Vincular",
   "Admin Access": "Acceso de administrador",
   "Grant full administrative privileges": "Otorgar todos los permisos de administración",
   "Teacher Access": "Acceso de profesor",

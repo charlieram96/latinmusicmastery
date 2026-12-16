@@ -1,5 +1,7 @@
 'use client'
 
+import { ExerciseSteps } from './exercise-steps'
+
 import { ExerciseWatchScope } from '@/components/playsense-studio/shared/watch-demonstration-banner'
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -197,6 +199,7 @@ export function ExerciseView({
 
     return (
       <ExerciseWatchScope.Provider value={true}><div className="space-y-4" data-exercise-watch>
+        <ExerciseSteps current="watch" demo />
         {watched ? <PlaysenseStudioPlayer
           classItemId={classItemId}
           videoUrl={demoUrl}

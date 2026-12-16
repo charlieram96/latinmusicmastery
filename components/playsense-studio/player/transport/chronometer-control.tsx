@@ -205,7 +205,7 @@ export function ChronometerControl({
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
-    <div ref={ref} className="relative">
+    <div ref={ref} className="relative" data-tempo-control>
       <PopoverTrigger asChild><button
         type="button"
         className="st-iconbtn"
@@ -228,6 +228,7 @@ export function ChronometerControl({
           <span className="font-mono text-[12px] font-semibold tabular-nums leading-none">
             {effectiveBpm}
           </span>
+          <span className="cf-rate" hidden>BPM · {playbackRate}×</span>
         </span>
       </button></PopoverTrigger>
       {panel}

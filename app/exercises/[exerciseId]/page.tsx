@@ -1,5 +1,6 @@
 import { notFound, redirect } from 'next/navigation'
 import Link from 'next/link'
+import { getServerTranslator } from '@/lib/i18n/server'
 import { createClient } from '@/lib/supabase/server'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
@@ -14,6 +15,7 @@ interface PageProps {
 
 export default async function ExercisePage({ params }: PageProps) {
   const { exerciseId } = await params
+  const { t, locale } = await getServerTranslator()
   const supabase = await createClient()
 
   // Get user
@@ -27,21 +29,21 @@ export default async function ExercisePage({ params }: PageProps) {
   const { data: exercise } = await supabase
     .from('exercises')
     .select(`
-      *,
+      id, title, title_es, description, description_es, question, question_es, question_type, options, explanation, explanation_es,
       lesson:lessons(
         id,
-        title,
+        title, title_es,
         course_id,
         course:courses(
           id,
-          title
+          title, title_es
         )
       )
     `)
     .eq('id', exerciseId)
     .single()
 
-  if (!exercise) {
+  if (!exercise?.lesson?.course) {
     notFound()
   }
 
@@ -55,6 +57,10 @@ export default async function ExercisePage({ params }: PageProps) {
 
   const lesson = exercise.lesson
   const course = lesson.course
+  const localized = (original: string | null, translated: string | null) =>
+    locale === 'es' && translated?.trim() ? translated : original
+  const title = localized(exercise.title, exercise.title_es)
+  const description = localized(exercise.description, exercise.description_es)
 
   // Calculate success rate
   const totalAttempts = attempts?.length || 0
@@ -70,15 +76,15 @@ export default async function ExercisePage({ params }: PageProps) {
             <Button asChild variant="ghost" size="sm">
               <Link href={`/lessons/${lesson.id}`}>
                 <ArrowLeft className="w-4 h-4 mr-1" />
-                Back to Lesson
+                {t('legacyQuiz.back')}
               </Link>
             </Button>
             <div className="flex-1 min-w-0">
               <div className="text-sm text-muted-foreground truncate">
-                {course.title} • {lesson.title}
+                {localized(course.title, course.title_es)} • {localized(lesson.title, lesson.title_es)}
               </div>
               <div className="font-medium truncate">
-                {exercise.title}
+                {title}
               </div>
             </div>
           </div>
@@ -90,17 +96,17 @@ export default async function ExercisePage({ params }: PageProps) {
           {/* Exercise Header */}
           <Card>
             <CardHeader>
-              <CardTitle>{exercise.title}</CardTitle>
-              {exercise.description && (
-                <CardDescription>{exercise.description}</CardDescription>
+              <CardTitle>{title}</CardTitle>
+              {description && (
+                <CardDescription>{description}</CardDescription>
               )}
             </CardHeader>
             {totalAttempts > 0 && (
               <CardContent>
-                <div className="flex items-center gap-4 text-sm text-muted-foreground">
-                  <span>Attempts: {totalAttempts}</span>
+                <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+                  <span>{t('legacyQuiz.attempts')} {totalAttempts}</span>
                   <span>•</span>
-                  <span>Success Rate: {successRate}%</span>
+                  <span>{t('legacyQuiz.accuracy')} {successRate}%</span>
                 </div>
               </CardContent>
             )}
@@ -110,40 +116,38 @@ export default async function ExercisePage({ params }: PageProps) {
           <ExerciseQuiz
             exercise={{
               id: exercise.id,
-              question: exercise.question,
+              question: localized(exercise.question, exercise.question_es) ?? exercise.question,
               question_type: exercise.question_type as 'multiple_choice' | 'text' | 'audio',
               options: exercise.options as string[] | null,
-              correct_answer: exercise.correct_answer,
-              explanation: exercise.explanation,
+              explanation: localized(exercise.explanation, exercise.explanation_es),
             }}
-            userId={user.id}
           />
 
           {/* Previous Attempts */}
           {attempts && attempts.length > 0 && (
             <Card>
               <CardHeader>
-                <CardTitle>Your Attempts</CardTitle>
+                <CardTitle>{t('legacyQuiz.history')}</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="space-y-2">
                   {attempts.slice(0, 5).map((attempt, index) => (
                     <div
                       key={attempt.id}
-                      className={`flex items-center justify-between p-3 rounded-lg border ${
-                        attempt.is_correct ? 'bg-green-50 border-green-200' : 'bg-red-50 border-red-200'
+                      className={`flex flex-wrap items-center gap-2 justify-between p-3 [overflow-wrap:anywhere] rounded-lg border ${
+                        attempt.is_correct ? 'bg-green-500/10 border-green-500/30' : 'bg-red-500/10 border-red-500/30'
                       }`}
                     >
                       <div className="flex-1">
                         <div className="text-sm font-medium">
-                          {attempt.is_correct ? '✓ Correct' : '✗ Incorrect'}
+                          {attempt.is_correct ? t('legacyQuiz.right') : t('legacyQuiz.wrong')}
                         </div>
                         <div className="text-xs text-muted-foreground">
-                          {attempt.created_at ? new Date(attempt.created_at).toLocaleDateString() : 'N/A'}
+                          {attempt.created_at ? new Date(attempt.created_at).toLocaleDateString(locale) : 'N/A'}
                         </div>
                       </div>
                       <div className="text-sm text-muted-foreground">
-                        Your answer: {attempt.user_answer}
+                        {t('legacyQuiz.yours')} · {attempt.user_answer}
                       </div>
                     </div>
                   ))}

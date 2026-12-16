@@ -13,24 +13,27 @@ export function noteHead() {
   }
 }
 
-/** The light insert. Emission follows the instance colour and burns white along its spine. */
+/** The light insert. Emission follows the instance colour and marks the leading edge. */
 export function noteCore() {
   const material = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: 0xffffff, emissiveIntensity: 1, roughness: .3 })
   material.onBeforeCompile = shader => {
     shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', '#include <common>\nvarying vec3 psLocal;')
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\npsLocal = position;')
+      .replace('#include <common>', '#include <common>\nvarying vec3 psLocal; varying float psAccent;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\npsLocal = position; psAccent = step(1.1, length(instanceMatrix[1].xyz));')
     shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', '#include <common>\nvarying vec3 psLocal;')
+      .replace('#include <common>', '#include <common>\nvarying vec3 psLocal; varying float psAccent;')
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
         #ifdef USE_COLOR
-          float psSpine = pow(max(0., 1. - abs(psLocal.z) / .24), 3.) * pow(max(0., 1. - abs(psLocal.x) / .45), .5);
-          // Bevelled rim: the insert's outline burns brighter, like cut glass catching light.
-          float psEdge = max(smoothstep(.36, .45, abs(psLocal.x)), smoothstep(.17, .24, abs(psLocal.z)));
-          totalEmissiveRadiance = vColor.rgb * (.95 + psEdge * .9) + mix(vColor.rgb, vec3(1., .97, .9), .45) * psSpine * 1.9;
+          // Keep the face saturated, with a white leading lip and an accent chevron.
+          float rim = max(smoothstep(.39, .45, abs(psLocal.x)), smoothstep(.19, .24, abs(psLocal.z)));
+          float lip = smoothstep(.15, .21, psLocal.z);
+          float stripe = 1. - smoothstep(.025, .052, abs(psLocal.z + abs(psLocal.x)*.65 - .065));
+          stripe *= 1. - smoothstep(.17, .21, abs(psLocal.x));
+          totalEmissiveRadiance = vColor.rgb * (.86 + rim * .7) + vec3(.62) * lip;
+          totalEmissiveRadiance *= 1. - stripe * .9 * psAccent;
         #endif`)
   }
-  material.customProgramCacheKey = () => 'playsense-miami-core-v2'
+  material.customProgramCacheKey = () => 'playsense-miami-core-v3'
   return { geometry: new RoundedBoxGeometry(.9, .07, .48, 3, .03), material }
 }
 
@@ -72,12 +75,12 @@ export function laneLightTexture(symmetric = false) {
   return new THREE.CanvasTexture(canvas)
 }
 
-/** Alpha ramp for the lane's darkening tunnel: strong at the archway, clear at the strike line. */
+/** Alpha ramp for the lane's darkening tunnel: strong at the archway, slightly translucent at the strike line. */
 export function tunnelTexture() {
   const canvas = document.createElement('canvas'); canvas.width = 4; canvas.height = 256
   const ctx = canvas.getContext('2d')!
   const ramp = ctx.createLinearGradient(0, 0, 0, 256)
-  ramp.addColorStop(0, '#fff'); ramp.addColorStop(.45, '#9a9a9a'); ramp.addColorStop(.85, '#1a1a1a'); ramp.addColorStop(1, '#000')
+  ramp.addColorStop(0, '#fff'); ramp.addColorStop(.6, '#eee'); ramp.addColorStop(1, '#ddd')
   ctx.fillStyle = ramp; ctx.fillRect(0, 0, 4, 256)
   return new THREE.CanvasTexture(canvas)
 }

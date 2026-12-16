@@ -6,13 +6,16 @@ import {CourseSequenceHeaderProvider} from '@/components/solfeo/course-sequence-
 // arrives as slots (body, comments). Parts reach the action bar through the
 // LessonFrame context (see lesson-frame.tsx).
 
+import { createPortal } from 'react-dom'
+import type { LessonPanel } from './lesson-frame'
 import { useLearningMode } from '@/components/learning-mode/store'
-import { TimbalitoContext, TimbalitoGuide } from '@/components/learning-mode/timbalito'
-import { timbalScene } from '@/components/learning-mode/theater/timbal-scenes'
-import { TimbalTheater, TheaterClassContext } from '@/components/learning-mode/theater/timbal-theater'
+import { TimbalitoContext } from '@/components/learning-mode/timbalito'
+import { TimbalTheater } from '@/components/learning-mode/theater/timbal-theater'
 import { LessonNarration } from '@/components/lesson-narration/lesson-narration'
 import { useCallback, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react'
-import { ChevronDown, ChevronUp } from 'lucide-react'
+import { CourseNavigation } from '@/components/course/course-navigation'
+import { ControlToggle } from '@/components/course/control-toggle'
+import { partLabels } from '@/lib/courses/lesson-parts'
 import { useRouter } from 'next/navigation'
 import type { markClassItemComplete } from '@/app/actions/progress'
 import { useTranslation } from '@/components/language-provider'
@@ -31,7 +34,9 @@ import { LessonRail, LessonRailList } from './lesson-rail'
 import { LessonTopBar, type TopBarPart } from './lesson-top-bar'
 import { LessonDrawer, type LessonMeta } from './lesson-drawer'
 import { LessonDone, type NextLessonCard } from './lesson-done'
-import { LessonSidebar, type LessonSidebarSection } from '../lesson-sidebar'
+import { LearningReport } from '@/components/learning-progress/report'
+import { LearningSession } from '@/components/learning-progress/session'
+import type { LessonSidebarSection } from '../lesson-sidebar'
 import './lesson-mode.css'
 
 export interface LessonModeShellProps {
@@ -54,8 +59,10 @@ export interface LessonModeShellProps {
   teacherName: string | null
   nextLesson: NextLessonCard | null
   theaterEmpty?: boolean
+  notes?: ReactNode
   body: ReactNode
   /** Local previews pass a no-op so nothing writes student progress. */
+  preview?: boolean
   saveCompletion?: typeof markClassItemComplete
 }
 
@@ -67,7 +74,7 @@ export function LessonModeShell(props: LessonModeShellProps) {
 }
 
 function LessonModeFrame({ course, module, lesson, rail, parts, activeIndex, progress, practice, about, comments, commentCount,
-  teacherName, nextLesson, body, sections, theaterEmpty = false, hasAccess = false }: LessonModeShellProps) {
+  preview, saveCompletion, teacherName, nextLesson, body, notes, sections, theaterEmpty = false, hasAccess = false }: LessonModeShellProps) {
   const { t, locale } = useTranslation()
   const learningMode = useLearningMode()
   const router = useRouter()
@@ -88,6 +95,11 @@ function LessonModeFrame({ course, module, lesson, rail, parts, activeIndex, pro
   const [celebrating, setCelebrating] = useState(false)
 
   // Opening another part (a tab, browser Back) leaves the celebration.
+  const stage = useRef<HTMLElement>(null)
+  useLayoutEffect(() => {
+    if (stage.current) stage.current.scrollTop = 0
+  }, [lesson.id, activeIndex, celebrating])
+
   const [celebratedPart, setCelebratedPart] = useState(activeIndex)
   if (celebrating && celebratedPart !== activeIndex) setCelebrating(false)
   if (!celebrating && celebratedPart !== activeIndex) setCelebratedPart(activeIndex)
@@ -126,72 +138,98 @@ function LessonModeFrame({ course, module, lesson, rail, parts, activeIndex, pro
     setCelebrating(true)
   }
 
-  const frame = useMemo(() => ({ registerTransport: setTransportHost, actionHost, clipsHost, topClaim: claims.top, claim: claims.claim, advance, teacherName }),
-    [actionHost, clipsHost, claims.top, claims.claim, advance, teacherName])
+  const [panelHost,setPanelHost] = useState<HTMLDivElement | null>(null)
+  const [selection,setSelection] = useState<{id?:string; panel:LessonPanel}>({panel:'score'})
+  const partId = parts[activeIndex]?.id
+  const activePanel = selection.id === partId ? selection.panel : 'score'
+  const panels = useMemo(() => ({
+    active:activePanel, select:(panel:LessonPanel)=>setSelection({id:partId,panel}),
+    host:setPanelHost, notes:!!notes, discussion:comments!=null,
+  }),[activePanel,partId,notes,comments])
+  const frame = useMemo(() => ({ panels, activity:parts[activeIndex], description:about.description, registerTransport: setTransportHost, actionHost, clipsHost, topClaim: claims.top, claim: claims.claim, advance, teacherName }),
+    [panels, parts, activeIndex, about.description, actionHost, clipsHost, claims.top, claims.claim, advance, teacherName])
 
   const narrationTarget = useRef<HTMLDivElement|null>(null)
   const isNarratedLesson = parts[activeIndex]?.item_type === 'VIDEO'
   const sequence = activitySequence({ courseId: course.id, classId: lesson.id,
     classes: sections?.flatMap(section => section.classes) ?? rail, parts, activeIndex, t })
   if (!sections && !sequence.next && nextLesson) sequence.next = { ...nextLesson, classId: '' }
-  return <CourseSequenceHeaderProvider><CourseSequenceContext.Provider value={sequence}><LessonFrameProvider value={frame}>
+  const position = !preview && !saveCompletion && !theaterEmpty && progress && parts[activeIndex] ? {
+    course: course.id, lesson: lesson.id, title: lesson.title, items: parts.map(part => part.id),
+    current: parts[activeIndex].id, types: parts.map(part => part.item_type), confirmed: completedItemIds,
+  } : null
+  const discussion = comments != null && <section key={lesson.id} ref={discussionRef} data-lesson-community tabIndex={-1}
+    aria-label={t('dashboard.classViewer.lessonMode.drawer.comments')}
+    className="mx-auto mt-8 w-full max-w-[1200px] border-t border-border pt-6 pb-4 outline-none">
+    {comments}
+  </section>
+  return <LearningSession position={position}><CourseSequenceHeaderProvider><CourseSequenceContext.Provider value={sequence}><LessonFrameProvider value={frame}>
     <WorkspaceToolsSlotProvider host={toolsHost}>
-      <div data-lesson-shell data-kids-world={learningMode === 'kids'} data-lesson-mode className="lx" data-course-navigation={!!sections} data-navigation-collapsed={sidebarCollapsed}
+      <div data-course-frame data-lesson-shell data-course-layout="instrument" data-controls-hidden={hideFooter} data-kids-world={learningMode === 'kids'} data-lesson-mode className="lx" data-course-navigation={!!sections} data-navigation-collapsed={sidebarCollapsed}
         style={{ '--lesson-footer-space': `${hideFooter ? footerSpace : 0}px` } as CSSProperties}>
-        {sections ? <LessonSidebar courseId={course.id} currentClassId={lesson.id} sections={sections.map(section => ({ ...section,
-          completedItems: section.completedItems + (section.classes.some(item => item.id === lesson.id) ? added : 0),
-          classes: section.classes.map(item => item.id === lesson.id ? { ...item, completedItems: Math.min(item.totalItems, item.completedItems + added) } : item),
-        }))} courseTitle={course.title} teacherName={teacherName} hasAccess={hasAccess}
-          collapsed={sidebarCollapsed} onToggle={() => setSidebarCollapsed(value => !value)} />
-          : <LessonRail courseHref={courseHref} courseTitle={course.title} moduleTitle={module.title} moduleIndex={module.index}
+        <CourseNavigation menu={sections ? {
+          courseId:course.id, currentClassId:lesson.id, courseTitle:course.title, teacherName, hasAccess,
+          teacherImageUrl:about.meta.teacher?.imageUrl, collapsed:sidebarCollapsed, onToggle:() => setSidebarCollapsed(value => !value),
+          sections:sections.map(section => ({ ...section,
+            completedItems: section.completedItems + (section.classes.some(item => item.id === lesson.id) ? added : 0),
+            classes: section.classes.map(item => item.id === lesson.id ? { ...item, completedItems: Math.min(item.totalItems, item.completedItems + added) } : item),
+          })),
+        } : undefined} trail={{index:activeIndex, label:partLabels(parts,t)[activeIndex], done:parts.map(p => completedItemIds.includes(p.id))}}>
+        {!sections && <LessonRail courseHref={courseHref} courseTitle={course.title} moduleTitle={module.title} moduleIndex={module.index}
           lessons={rail} currentDone={!!summary?.lessonDone} />}
         <div className="lx-main">
           <LessonTopBar courseTitle={course.title} courseHref={courseHref} moduleTitle={module.title}
             moduleHref={moduleOverviewHref(course.id, module.id)} title={lesson.title} parts={parts} activeIndex={activeIndex}
             completedItemIds={completedItemIds} activeStatus={progress?.activeItemId ? live?.items[progress.activeItemId]?.status : undefined}
-            courseId={course.id} classId={lesson.id} streak={stats?.streak.after ?? 0} onOpenDrawer={() => setDrawerOpen(true)} />
-          <main data-dashboard-main data-lesson-stage className="lx-stage">
-            <div className="lx-fill" hidden={celebrating} inert={celebrating}>
-              {learningMode === 'kids' && /timbal/i.test(course.title) && !['VIDEO','QUIZ'].includes(parts[activeIndex]?.item_type) && <div data-shell-timbalito className="flex justify-end"><TimbalitoGuide compact/></div>}
-              <div data-lesson-content-frame>{!theaterEmpty && !!timbalScene(lesson.id) ? <TheaterClassContext.Provider value={lesson.id}><div ref={narrationTarget}>{body}</div></TheaterClassContext.Provider> : <TimbalTheater classId={lesson.id} empty={theaterEmpty && progress !== null}><div ref={narrationTarget}>{body}</div></TimbalTheater>}</div>
-              {comments != null && <section key={lesson.id} ref={discussionRef} data-lesson-community tabIndex={-1}
-                aria-label={t('dashboard.classViewer.lessonMode.drawer.comments')}
-                className="mx-auto mt-8 w-full max-w-[1200px] border-t border-border pt-6 pb-4 outline-none">
-                {comments}
-              </section>}
+            courseId={course.id} classId={lesson.id} commentCount={commentCount} streak={stats?.streak.after ?? 0} onOpenDrawer={() => setDrawerOpen(true)} />
+          <main ref={stage} data-dashboard-main data-lesson-stage className="lx-stage">
+            <div ref={narrationTarget} className="lx-fill" hidden={celebrating} inert={celebrating}>
+              <div data-lesson-content-frame>
+                {learningMode === 'kids' && progress !== null ?
+                  <TimbalTheater classId={lesson.id} empty={theaterEmpty} lesson={{title:lesson.title, course:course.title, module:module.index+1}}>
+                    {body}
+                  </TimbalTheater> : body}
+              </div>
+              {panelHost ? createPortal(<div className="cf-phone-resources">
+                {notes && <div data-course-notes hidden={activePanel!=='notes'}>{notes}</div>}
+                <div hidden={activePanel!=='discussion'}>{discussion}</div>
+              </div>,panelHost) : notes ? <div className="cf-below">
+                <div data-course-notes>{notes}</div>
+                {discussion}
+              </div> : discussion}
             </div>
             {celebrating && stats && <LessonDone stats={stats} lessonTitle={lesson.title} partCount={progress?.totalItems ?? 0}
               nextLesson={nextLesson} courseHref={courseHref} />}
           </main>
           <div className="lx-bottom" data-collapsed={hideFooter}>
-            <button type="button" className="lx-bottom-toggle"
-              aria-expanded={!hideFooter} aria-controls={footerId}
-              aria-label={locale === 'es' ? (hideFooter ? 'Mostrar controles y navegación' : 'Recoger controles y navegación') : (hideFooter ? 'Show controls and navigation' : 'Collapse controls and navigation')}
-              title={locale === 'es' ? (hideFooter ? 'Mostrar controles y navegación' : 'Recoger controles y navegación') : (hideFooter ? 'Show controls and navigation' : 'Collapse controls and navigation')}
-              onClick={() => {
-                if (!hideFooter) setFooterSpace(Math.max(0, (footerContent.current?.getBoundingClientRect().height ?? 0) - 12))
-                setFooterCollapsed(value => !value)
-              }}>{hideFooter ? <ChevronUp size={18}/> : <ChevronDown size={18}/>}</button>
             <div id={footerId} ref={footerContent} hidden={hideFooter}>
             <LessonActionBar transportHost={celebrating ? null : transportHost} narration={!transportHost && isNarratedLesson && !celebrating ? <LessonNarration target={narrationTarget} resetKey={`${lesson.id}:${activeIndex}`}/> : null} progress={progress} claimed={claims.claimed} tone={claims.tone} onActionHost={setActionHost}
             onClipsHost={learningMode === 'kids' ? setClipsHost : undefined} onToolsHost={setToolsHost} onPrimary={onPrimary} primaryLabel={celebrate ? t('dashboard.classViewer.lessonMode.finishLesson') : null} />
-          <LessonSequence course={course} lesson={lesson} sections={sections} rail={rail} parts={parts} activeIndex={activeIndex} nextLesson={nextLesson} />
+            </div>
+            <div className="cf-footer">
+              <LessonSequence course={course} lesson={lesson} sections={sections} rail={rail} parts={parts} activeIndex={activeIndex} nextLesson={nextLesson} />
+              <ControlToggle hidden={hideFooter} controls={footerId} onClick={() => {
+                if (!hideFooter) setFooterSpace(footerContent.current?.getBoundingClientRect().height ?? 0)
+                setFooterCollapsed(value => !value)
+              }}/>
             </div>
           </div>
         </div>
+        </CourseNavigation>
         <LessonDrawer open={drawerOpen} onOpenChange={setDrawerOpen} title={lesson.title} description={about.description}
           meta={about.meta} comments={comments == null ? null : <button type="button"
             className="rounded-lg border border-primary/40 bg-primary/15 px-4 py-2 text-sm font-semibold text-primary hover:bg-primary/25"
             onClick={() => {
               setDrawerOpen(false)
+              if (panelHost) panels.select('discussion')
               setCelebrating(false)
               requestAnimationFrame(() => {
                 discussionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
                 discussionRef.current?.focus({ preventScroll: true })
               })
             }}>{locale === 'es' ? 'Ver conversación debajo de la lección' : 'View discussion below the lesson'}</button>} commentCount={commentCount}
-          lessons={<LessonRailList lessons={rail} open />} />
+          lessons={<>{position && <LearningReport courseId={course.id} sections={sections}/>}<LessonRailList lessons={rail} open /></>} />
       </div>
     </WorkspaceToolsSlotProvider>
-  </LessonFrameProvider></CourseSequenceContext.Provider></CourseSequenceHeaderProvider>
+  </LessonFrameProvider></CourseSequenceContext.Provider></CourseSequenceHeaderProvider></LearningSession>
 }

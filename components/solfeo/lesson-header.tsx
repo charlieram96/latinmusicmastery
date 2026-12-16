@@ -1,6 +1,10 @@
 'use client'
 import {CourseSequenceHeader} from './course-sequence-navigation'
 import {bookText} from '@/lib/solfeo/book-translation'
+import { FrameHeader } from '@/components/course/frame-header'
+import { useCourseNavigation } from '@/components/course/course-navigation'
+import { createPortal } from 'react-dom'
+import { SOLFEO_ROUTE } from '@/lib/solfeo/hybrid'
 import type { ReactNode } from 'react'
 import { LearningModeToggle } from '@/components/learning-mode-toggle'
 import { ThemeToggle } from '@/components/theme-toggle'
@@ -12,6 +16,11 @@ export interface LessonHeaderContext { title: string; module: string; courseTitl
 /** Shared compact heading for local student lessons and authoring previews. */
 export function LessonHeader({title,context,tabs,settings}:{title:string;context?:LessonHeaderContext;tabs:ReactNode;settings?:ReactNode}) {
  const {locale}=useTranslation(),es=locale==='es'
+ const frame=useCourseNavigation()
+ if(frame) return frame.header ? createPortal(
+   <FrameHeader book title={bookText(context?.title??title,locale)} courseTitle={frame.title}
+    courseHref={SOLFEO_ROUTE} moduleTitle={bookText(context?.module??'',locale)} moduleHref={frame.moduleHref}
+    editorLinks={context?.editorLinks} settings={settings} tabs={tabs}/>, frame.header) : null
  return <header data-course-lesson-header className="flex flex-wrap items-center gap-x-5 gap-y-2 border-b bg-background px-4 py-3" aria-label={es?'Cabecera de la clase':'Lesson header'}>
   <div className="min-w-0 flex-1 basis-60">
    <p className="text-xs text-muted-foreground">{context?.courseTitle??(es?'Solfeo Aplicado':'Applied Solfege')}{context?.module ? ` › ${bookText(context.module,locale)}` : ''}</p>

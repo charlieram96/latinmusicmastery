@@ -1,7 +1,7 @@
 'use client'
 
 import { AdminText } from '@/components/admin/admin-text'
-
+import { useTranslation } from '@/components/language-provider'
 
 import { useMemo, useState } from 'react'
 import { useRouter } from 'next/navigation'
@@ -43,6 +43,7 @@ interface TeacherEditFormProps {
 }
 
 export function TeacherEditForm({ teacher }: TeacherEditFormProps) {
+  const { t, locale } = useTranslation()
   const router = useRouter()
   const isNew = teacher === null
 
@@ -124,10 +125,10 @@ export function TeacherEditForm({ teacher }: TeacherEditFormProps) {
         >
           <ArrowLeft className="w-4 h-4 mr-2" /> <AdminText text={"Back to Teachers"} /> </Link>
         <h1 className="text-3xl font-bold">
-          {isNew ? <AdminText text={"Add Teacher"} /> : 'Edit Teacher'}
+          {isNew ? <AdminText text={"Add Teacher"} /> : <AdminText text="Edit Teacher" />}
         </h1>
         <p className="text-muted-foreground mt-2">
-          {isNew ? 'Create a new instructor profile' : 'Update teacher profile information'}
+          <AdminText text={isNew ? "Create a new instructor profile" : "Update teacher profile information"} />
         </p>
       </div>
 
@@ -143,7 +144,7 @@ export function TeacherEditForm({ teacher }: TeacherEditFormProps) {
               <TeacherImageUpload
                 teacherId={draftId}
                 currentImageUrl={teacher?.image_url ?? null}
-                teacherName={nameValue || 'New Teacher'}
+                teacherName={nameValue || (locale === 'es' ? 'Nuevo profesor' : 'New Teacher')}
                 onImageUploaded={setImageUrl}
               />
             </CardContent>
@@ -213,7 +214,7 @@ export function TeacherEditForm({ teacher }: TeacherEditFormProps) {
                   onChange={(next) => setBioEsDoc(next)}
                 />
                 <p className="text-xs text-muted-foreground">
-                  Shown to students who use the site in Spanish. Falls back to the English bio when empty.
+                  {t('teacherPortal.languageHint')}
                 </p>
               </div>
 
@@ -237,13 +238,13 @@ export function TeacherEditForm({ teacher }: TeacherEditFormProps) {
           )}
 
           {/* Actions */}
-          <div className="flex gap-4">
+          <div className="flex flex-col gap-3 sm:flex-row">
             <Button type="submit" className="flex-1" disabled={saving}>
               {saving ? (
                 <>
                   <Loader2 className="w-4 h-4 mr-2 animate-spin" /> <AdminText text={"Saving..."} /> </>
               ) : (
-                isNew ? 'Create Teacher' : 'Save Changes'
+                <AdminText text={isNew ? "Create Teacher" : "Save Changes"} />
               )}
             </Button>
             <Button type="button" variant="outline" asChild>

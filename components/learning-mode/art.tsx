@@ -1,6 +1,7 @@
 'use client'
 
 import { BookOpen, LibraryBig, GraduationCap, Trophy, Tv, Presentation, Sun, Moon, Trees, Mountain, TrainFront, Castle, FlaskConical, Route, Flower2, Hammer, Ear, Theater, History, Pencil, Clock3, Hand, KeyRound, Pause, ListMusic, Settings, Languages, Users, Heart, TrendingUp, Compass, Mail, ChartNoAxesCombined, CircleDollarSign, Tags, Globe, Guitar, type LucideIcon } from 'lucide-react'
+import { createContext, useContext } from 'react'
 import { lessonSubject, worldSubject } from './subjects'
 export { worldName } from './subjects'
 import { useLearningMode } from './store'
@@ -45,13 +46,19 @@ export function KidCharacter({ name='music', index, className='' }: {name?:strin
     <path d="M28 46 Q32 50 36 46" fill="none" stroke="#293a59" strokeWidth="2" strokeLinecap="round"/></>}
   </svg>
 }
+// Only the rail inside a course uses the round icons. The catalogue retains its own artwork.
+export const CourseRail = createContext(false)
+
 export function LearningIcon({name, icon: Icon, className='h-5 w-5 shrink-0'}:{name:string;icon:LucideIcon;className?:string}) {
   const kids = useLearningMode() === 'kids'
+  const courseRail = useContext(CourseRail)
+  if (courseRail && kids) return <span aria-hidden className="cf-rail-icon" data-tool={name}><Icon size={19}/></span>
   return kids ? <KidCharacter name={name} className="h-9 w-9 shrink-0"/> : <Icon className={className}/>
 }
 export function LearningBrand({children}:{children:React.ReactNode}) {
   const kids = useLearningMode() === 'kids'
-  return kids ? <span className="kid-brand" aria-label="Latin Music Mastery"><KidCharacter name="music"/><span>LMM</span></span> : children
+  const courseRail = useContext(CourseRail)
+  return kids && !courseRail ? <span className="kid-brand" aria-label="Latin Music Mastery"><KidCharacter name="music"/><span>LMM</span></span> : children
 }
 export function LessonArt({title,index,kind='lesson'}:{title:string;index:number;kind?:'lesson'|'world'}) {
   const kids = useLearningMode() === 'kids'

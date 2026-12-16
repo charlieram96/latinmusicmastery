@@ -191,29 +191,33 @@ export async function updateModuleProgress(
   return { success: true }
 }
 
-export async function submitExerciseAttempt(
-  exerciseId: string,
-  userId: string,
-  userAnswer: string,
-  isCorrect: boolean
-) {
-  const supabase = await createClient()
-
-  const { error } = await supabase
-    .from('exercise_attempts')
-    .insert({
-      user_id: userId,
-      exercise_id: exerciseId,
-      user_answer: userAnswer,
-      is_correct: isCorrect,
-    })
-
-  if (error) {
-    return { error: error.message }
+export async function submitExerciseAttempt(exerciseId: string, answer: string) {
+  if (typeof exerciseId !== 'string' || !exerciseId || typeof answer !== 'string' || !answer.trim() || answer.length > 4000) {
+    return { error: 'invalid-answer' } as const
   }
+  const supabase = await createClient()
+  const { data: { user } } = await supabase.auth.getUser()
+  if (!user) return { error: 'unauthenticated' } as const
+
+  const { data: exercise, error: lookupError } = await supabase
+    .from('exercises')
+    .select('correct_answer')
+    .eq('id', exerciseId)
+    .single()
+  if (lookupError || !exercise?.correct_answer) return { error: 'unavailable' } as const
+
+  const normalize = (value: string) => value.normalize('NFC').trim().toLowerCase()
+  const correct = normalize(answer) === normalize(exercise.correct_answer)
+  const { error } = await supabase.from('exercise_attempts').insert({
+    user_id: user.id,
+    exercise_id: exerciseId,
+    user_answer: answer.trim(),
+    is_correct: correct,
+  })
+  if (error) return { error: 'save-failed' } as const
 
   revalidatePath(`/exercises/${exerciseId}`)
-  return { success: true }
+  return { correct, correctAnswer: exercise.correct_answer } as const
 }
 
 // ============================================

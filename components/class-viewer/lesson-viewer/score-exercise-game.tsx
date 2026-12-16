@@ -1,4 +1,6 @@
 'use client'
+
+import { EXERCISE_PASS_PERCENT } from './exercise-pass'
 import {useAudioSource,useSelectedAudio} from '@/components/playsense-studio/shared/use-audio-source';
 
 import {finalBarClickStops} from '@/lib/playsense-studio/final-bar-click-stops'
@@ -35,15 +37,19 @@ import { CalibrationWizard } from '@/components/play-sense/calibration-wizard'
 import { AudioModePrompt } from '@/components/play-sense/audio-mode-prompt'
 import { PlaysenseTestPanel } from '@/components/play-sense/playsense-test-panel'
 import { getBestAttemptAccuracy, saveAttempt } from '@/app/actions/play-sense'
-import { buildBarResults, reachedResults, takeBaseline } from '@/lib/play-sense/bar-results'
-import { computeStats } from '@/lib/play-sense/scoring'
+import { buildBarResults, takeBaseline } from '@/lib/play-sense/bar-results'
+import { useCompletedTake } from '@/components/learning-progress/practice-log'
+import { practicePlan } from '@/lib/play-sense/practice'
+import { buildTimingReview, reviewTake } from '@/lib/play-sense/timing-review'
 import { audioErrorKey } from '@/lib/play-sense/audio-errors'
 import { barPracticeClip } from '@/lib/play-sense/bar-practice'
+import { ExerciseSteps } from './exercise-steps'
 import { PartDone } from './part-done'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Badge } from '@/components/ui/badge'
-import { Settings2, Power, RotateCcw, Play, Pause, Square, ArrowLeft, ChevronDown, SlidersHorizontal, Volume2, VolumeX } from 'lucide-react'
+import { useIsMobile } from '@/hooks/use-mobile'
+import { Maximize2, Minimize2, Settings2, Power, RotateCcw, Play, Pause, Square, ArrowLeft, ChevronDown, SlidersHorizontal, Volume2, VolumeX } from 'lucide-react'
 import { DEFAULT_MIX_ENTRY, readStoredBackingMix, writeStoredBackingMix, type BackingMix } from '@/lib/play-sense/backing-mix'
 import { useTranslation } from '@/components/language-provider'
 import { ExerciseModeFrame } from './exercise-mode-frame'
@@ -59,6 +65,7 @@ import { LessonTransport } from './lesson-transport'
 import { LessonAction, useLessonFrame } from './lesson-mode/lesson-frame'
 import { StaffRenderer } from '@/components/playsense-studio/player/notation/renderers/staff-renderer'
 import { usePlaysense } from '@/contexts/playsense-context'
+import { useRecorder } from '@/components/learning-progress/session'
 import { finishedExercise } from '@/lib/courses/lesson-completion'
 
 type PitchPreservingMedia = HTMLMediaElement & {
@@ -199,7 +206,9 @@ function ScoreExerciseSession({
   // video floating bottom right (24 % wide); the student can re-lay it out.
   // Remembered per staff layout, like watch (lmm-workspace:play:stacked / :horizontal).
   const [arrangementHost, setArrangementHost] = useState<HTMLDivElement | null>(null)
-  const [visibleScreens, setVisibleScreens] = useState({ video: true, score: true, highway: true })
+  const mobile = useIsMobile()
+  const [screens, setScreens] = useState({ video: true, score: true, highway: true })
+  const [focusChoice, setFocusChoice] = useState<boolean | null>(null)
   const [staffLayout, setStaffLayout] = useStaffLayoutPreference()
   const workspace = useWorkspaceLayout(`${referenceSeconds===undefined?'play':'play-reference'}:${staffLayout}`, referenceSeconds===undefined?STUDENT_WORKSPACE:{...STUDENT_WORKSPACE,layout:'stack',split:60,musicSplit:60}, { layouts: STUDENT_LAYOUTS, allowSideOnNarrow: true })
   // The same arrangement applies with or without a teacher video.
@@ -460,9 +469,19 @@ function ScoreExerciseSession({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stableExercise])
 
+  useCompletedTake(session,preview)
+  const record = useRecorder()
+  const recordedRun = useRef(false)
+  useEffect(() => {
+    if (session.sessionState !== 'results') recordedRun.current = false
+    if (recordedRun.current || !session.attemptStats || !finishedExercise(session.sessionState, session.playheadProgress, preview)) return
+    recordedRun.current = true
+    record?.({ type: 'score', kind: 'performance', score: session.attemptStats.accuracy })
+  }, [record, session.sessionState, session.playheadProgress, session.attemptStats, preview])
+
   // Persist the attempt when results are ready.
   useEffect(() => {
-    if (finishedExercise(session.sessionState, session.playheadProgress, preview) && session.attemptStats && session.attemptStats.accuracy >= 75) completePerformance()
+    if (finishedExercise(session.sessionState, session.playheadProgress, preview) && session.attemptStats && session.attemptStats.accuracy >= EXERCISE_PASS_PERCENT) completePerformance()
   }, [session.sessionState, session.playheadProgress, session.attemptStats, preview, completePerformance])
 
   useEffect(() => {
@@ -511,19 +530,12 @@ function ScoreExerciseSession({
     if (session.sessionState === 'countdown') setVisitBaseline(visitBest)
   }, [session.sessionState, visitBest])
   useEffect(() => {
-    if (session.sessionState === 'results' && session.attemptStats) setVisitBest(best => maxOrNull(best, session.attemptStats!.accuracy))
-  }, [session.sessionState, session.attemptStats])
+    if (session.attemptStats && finishedExercise(session.sessionState, session.playheadProgress, preview)) setVisitBest(best => maxOrNull(best, session.attemptStats!.accuracy))
+  }, [session.sessionState, session.attemptStats, session.playheadProgress, preview])
 
-  // Finish take mid-pass: remember how far the take got, so the notes it never
-  // reached are "not played" on Part done instead of missed.
-  const [stoppedAt, setStoppedAt] = useState<number | null>(null)
-  useEffect(() => {
-    if (session.sessionState === 'countdown') setStoppedAt(null)
-  }, [session.sessionState])
   const finishTake = () => {
     // Nothing has been played yet (still counting in): cancel back to the start, not a 0% Part done.
     if (session.sessionState === 'countdown') { session.retry(); return }
-    setStoppedAt(Math.min(1, Math.max(0, session.playheadProgress)))
     session.stopExercise()
   }
   const playAgain = () => {
@@ -542,6 +554,16 @@ function ScoreExerciseSession({
     session.sessionState === 'paused' || (preview && session.sessionState === 'results')
 
   const showCanvas = !!session.exercise && isActive
+  // Keep the intro visible until count-in. Only the grid changes, so the video,
+  // staff and WebGL renderer stay mounted across expand/restore.
+  const game = useRef<HTMLDivElement>(null)
+  const canFocus = !!exerciseVideo || !!score
+  const focused = canFocus && (focusChoice ?? (mobile && session.sessionState !== 'selecting'))
+  useEffect(() => {
+    if (!focused || !showCanvas || !inLesson) return
+    game.current?.scrollIntoView?.({ block: 'nearest', inline: 'nearest', behavior: 'instant' })
+  }, [focused, showCanvas, inLesson])
+
 
   const showAudioModePrompt =
     !preview && session.sessionState === 'selecting' && session.audioMode === null
@@ -616,6 +638,7 @@ function ScoreExerciseSession({
     const ex = session.exercise
     return (
       <div className="ps-lesson-ready">
+        {!preview && <ExerciseSteps current="ready" demo={!!onWatchDemo} />}
         <ReadyCheck
           key={calibrationAttempt}
           forceFresh={calibrationAttempt > 0}
@@ -668,6 +691,7 @@ function ScoreExerciseSession({
   if (session.sessionState === 'calibrating') {
     return (
       <div className="ps-lesson-calibration rounded-xl border border-border bg-card p-4">
+        {!preview && <ExerciseSteps current="ready" demo={!!onWatchDemo} />}
         <Button
           variant="ghost"
           size="sm"
@@ -695,16 +719,24 @@ function ScoreExerciseSession({
 
   // Part done — the take's accuracy and a bar-by-bar strip
   if (!preview && session.sessionState === 'results' && session.attemptStats && session.exercise) {
-    const reached = stoppedAt != null && stoppedAt < 1 ? stoppedAt : null
-    // The ring shows what was played; the saved attempt keeps the engine's numbers.
-    const shown = reached == null ? session.attemptStats
-      : { ...computeStats(reachedResults(session.exercise, session.eventResults, reached), session.attemptStats.extraHits, session.attemptStats.durationSeconds) }
+    // Results retain the final playhead, even when stopping mid-repeat.
+    const reached = finishedExercise(session.sessionState, session.playheadProgress, preview)
+      ? null : Math.max(0, session.playheadProgress)
+    const shown = reviewTake(session.exercise, session.eventResults, session.attemptStats, reached)
+    const timingReview = buildTimingReview(session.exercise, shown.results)
+    const plan = practicePlan(session.exercise,shown.stats,timingReview)
+    const rate = Math.max(.5, Math.round(tempoRate * (plan?.scale ?? 1) * 100) / 100)
     return (
       <div className="ps-lesson-results">
+        {!preview && <ExerciseSteps current="results" demo={!!onWatchDemo} />}
         <PartDone
           onRecalibrate={preview ? undefined : recalibrate}
           practice={exerciseVideo && bar1 !== null ? { score: score ?? undefined, videoUrl: exerciseVideo.url, clipForBar: bar => barPracticeClip(authoredExercise, bar, bar1, exerciseVideo.startSeconds, exerciseVideo.trimOutSeconds, exerciseVideo.metronomeAnchorSeconds) } : undefined}
-          stats={shown}
+          stats={shown.stats}
+          partial={reached != null}
+          timingReview={timingReview}
+          plan={plan && {...plan, bpm:Math.round(plan.bpm * rate / (tempoRate * plan.scale)),scale:rate}}
+          onApplyTempo={() => { setTempoRate(rate); session.retry() }}
           bars={buildBarResults(session.exercise, session.eventResults, { reached })}
           previousBest={takeBaseline(savedBest, visitBaseline)}
           onAgain={playAgain}
@@ -807,6 +839,12 @@ function ScoreExerciseSession({
       }} onDurationKnown={setStaffDurationMs} staffLayout={staffLayout} onStaffLayoutChange={setStaffLayout}/></div>
   ) : null
 
+  const visibleScreens = focused ? { video: false, score: false, highway: true } : screens
+  const focusLabel = focused
+    ? (locale === 'es' ? 'Restaurar vista' : 'Restore layout')
+    : (locale === 'es' ? 'Ampliar PlaySense' : 'Expand PlaySense')
+  const FocusIcon = focused ? Minimize2 : Maximize2
+
   const stageEl = (
     <div className="ps-lesson-stage relative h-full min-h-0 flex-1 bg-black">
       {showCanvas && session.exercise ? (
@@ -825,6 +863,7 @@ function ScoreExerciseSession({
             eventResults={session.eventResults}
             dimAlpha={showAudioModePrompt || showPlaysenseTest ? 0.55 : 0}
             showThemePicker={!exerciseVideo}
+            showHud={!preview}
             fill
           />
 
@@ -836,7 +875,7 @@ function ScoreExerciseSession({
           </div>}
 
           {(session.sessionState === 'playing' || session.sessionState === 'paused') && (
-            <div className="ps-lesson-stage-title absolute left-5 top-[104px] z-20 flex flex-col gap-0.5 pointer-events-none">
+            <div className="ps-lesson-stage-title absolute left-5 top-[90px] z-20 flex flex-col gap-0.5 pointer-events-none">
               <span className="text-xs font-semibold text-white/60 tracking-wide drop-shadow-sm">
                 {session.exercise.title}
               </span>
@@ -937,14 +976,15 @@ function ScoreExerciseSession({
       )
 
   return (
-    <div className="ps-lesson-game rounded-xl border border-border bg-card overflow-hidden flex flex-col">
+    <div ref={game} data-highway-focus={focused} className="ps-lesson-game rounded-xl border border-border bg-card overflow-hidden flex flex-col">
+      {!preview && <ExerciseSteps current="play" demo={!!onWatchDemo} />}
       {(audioSource.error||replacementAudioError)&&<p role="alert" className="text-destructive">{audioSource.error||replacementAudioError}</p>}
       {hardwareTestOpen && <LoopbackLatency getLiveAudioInput={session.getLiveAudioInput} deviceLabel={session.micDeviceLabel ?? ''} onClose={()=>setHardwareTestOpen(false)} />}
       {isActive && inLesson && exerciseVideo && <WorkspaceToolsPortal><WorkspaceLayoutSwitcher controller={workspace} hideMusicOption /></WorkspaceToolsPortal>}
       {isActive && !inLesson && (
         <div className="ps-lesson-game-heading flex items-center justify-between gap-3 border-b border-border bg-primary/5 px-4 py-2.5" data-has-tools={!!backingTracks?.length || !!exerciseVideo}>
           <div className="min-w-0">
-            <p className="text-sm font-semibold text-foreground">{preview ? 'Exercise preview' : t('dashboard.classViewer.exercise.yourTurn')}</p>
+            <p className="text-sm font-semibold text-foreground">{preview ? (locale === 'es' ? 'Vista previa del ejercicio' : 'Exercise preview') : t('dashboard.classViewer.exercise.yourTurn')}</p>
             <p className="truncate text-xs text-muted-foreground">
               {preview ? st('Audio, video and score · results are not saved') : t('dashboard.classViewer.exercise.yourTurnHint')}
             </p>
@@ -957,19 +997,27 @@ function ScoreExerciseSession({
         </div>
       )}
 
-      {isActive && <div role="group" aria-label="Visible screens" className="relative z-10 flex shrink-0 flex-wrap items-center gap-2 border-b border-border px-4 py-2">
-        {([{ key: 'video', label: 'Video', available: !!exerciseVideo }, { key: 'score', label: 'Score', available: hasStaff }, { key: 'highway', label: 'PlaySense', available: true }] as const).filter(item => item.available).map(item => {
+      {isActive && <div role="group" aria-label={locale === 'es' ? 'Pantallas visibles' : 'Visible screens'} className="ps-screen-tools relative z-10 flex shrink-0 flex-wrap items-center gap-2 border-b border-border px-4 py-2">
+        {!focused && ([{ key: 'video', label: 'Video', available: !!exerciseVideo }, { key: 'score', label: 'Score', available: hasStaff }, { key: 'highway', label: 'PlaySense', available: true }] as const).filter(item => item.available).map(item => {
           const active = visibleScreens[item.key]
           const count = Number(!!exerciseVideo && visibleScreens.video) + Number(hasStaff && visibleScreens.score) + Number(visibleScreens.highway)
           return <Button key={item.key} size="sm" variant="outline" aria-pressed={active} disabled={active && count === 1} className="aria-pressed:bg-primary/15 aria-pressed:border-primary/40" onClick={() => {
             if (item.key === 'video' && !active && workspace.layout === 'music') workspace.setLayout('side')
-            setVisibleScreens(current => ({ ...current, [item.key]: !active }))
+            setFocusChoice(false)
+            setScreens(current => ({ ...current, [item.key]: !active }))
           }}>{active ? '✓ ' : ''}{st(item.label)}</Button>
         })}
-        {exerciseVideo && hasStaff && <select aria-label={locale === 'es' ? 'Mostrar video y partitura' : 'Show video and score'}
+        {canFocus && <Button type="button" className="ps-focus-toggle" size="sm" variant={focused ? 'default' : 'outline'} title={focusLabel}
+          aria-label={focusLabel} aria-pressed={focused} onClick={() => setFocusChoice(!focused)}>
+          <FocusIcon size={15} /><span>{focusLabel}</span>
+        </Button>}
+        {!focused && exerciseVideo && hasStaff && <select aria-label={locale === 'es' ? 'Mostrar video y partitura' : 'Show video and score'}
           className="max-w-[160px] rounded-lg border border-border bg-card px-2 py-1 text-xs"
           value={visibleScreens.highway ? 'custom' : visibleScreens.video && visibleScreens.score ? 'both' : visibleScreens.video ? 'video' : 'music'}
-          onChange={event => { if (event.target.value !== 'custom') setVisibleScreens({video:event.target.value !== 'music',score:event.target.value !== 'video',highway:false}) }}>
+          onChange={event => { if (event.target.value !== 'custom') {
+            setFocusChoice(false)
+            setScreens({video:event.target.value !== 'music',score:event.target.value !== 'video',highway:false})
+          } }}>
           {visibleScreens.highway && <option value="custom">{locale === 'es' ? 'Vista con PlaySense' : 'View with PlaySense'}</option>}
           <option value="both">{locale === 'es' ? 'Video y partitura' : 'Video and score'}</option>
           <option value="video">{locale === 'es' ? 'Solo video' : 'Video only'}</option>
@@ -1017,7 +1065,7 @@ function ScoreExerciseSession({
         <output className="w-10 text-xs tabular-nums">{Math.round(videoVolume*100)}%</output>
       </div>}
 
-      {isActive && <input type="range" aria-label="Playback position" min={0} max={Math.max(.001, exerciseDurationSec)} step={.01}
+      {isActive && <input type="range" aria-label={locale === 'es' ? 'Posición de reproducción' : 'Playback position'} min={0} max={Math.max(.001, exerciseDurationSec)} step={.01}
         value={Math.max(0, Math.min(exerciseDurationSec, session.playheadProgress * exerciseDurationSec))}
         className="mx-4 my-2 h-2 shrink-0 accent-primary" onChange={event => {
           const seconds = Number(event.target.value)

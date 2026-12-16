@@ -68,6 +68,7 @@ export function DashboardSidebar({
 
   return (
     <nav
+      data-dashboard-rail
       aria-label={t('dashboard.nav.label')}
       className={cn(
         'group/rail fixed inset-y-0 left-0 z-50 hidden w-16 flex-col overflow-hidden border-r border-sidebar-border bg-sidebar px-3 py-3 text-sidebar-foreground md:flex',

@@ -6,16 +6,17 @@ import { Button } from '@/components/ui/button'
 import { useTranslation } from '@/components/language-provider'
 import { ActionMessage, LessonAction, useLessonFrame } from '@/components/class-viewer/lesson-viewer/lesson-mode/lesson-frame'
 
-export function ClassViewerLocked({ courseId }: { courseId: string }) {
+export function ClassViewerLocked({ courseId, number }: { courseId: string; number?: string }) {
   const { t } = useTranslation()
   // In the lesson frame the way forward lives in the action bar, like every other part.
   const inLesson = !!useLessonFrame()
 
   return (
-    <div className="mx-auto flex max-w-md flex-col items-center justify-center rounded-2xl border border-border bg-raised px-6 py-16 text-center shadow-warm">
+    <div className="cf-course-state mx-auto flex max-w-md flex-col items-center justify-center rounded-2xl border border-border bg-raised px-6 py-16 text-center shadow-warm">
       <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 ring-8 ring-primary/5">
         <Lock className="h-7 w-7 text-primary" />
       </div>
+      {number && <span className="lx-eyebrow">{t('dashboard.classViewer.states.locked',{number})}</span>}
       <h2 className="text-2xl font-bold mb-2">
         {t('dashboard.pages.course.class.locked.title')}
       </h2>

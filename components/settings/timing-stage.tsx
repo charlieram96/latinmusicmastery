@@ -78,7 +78,7 @@ export function TimingStage({ onClose, setup }: { onClose: (confirmed?: boolean)
         <StageHighway exercise={TIMING_EXERCISE} sessionState={setup.calibrating ? (measuring?'playing':'countdown') : 'selecting'}
           getElapsedSeconds={setup.getTimingElapsed} playheadProgress={0} currentScore={0} currentCombo={0} currentAccuracy={0}
           metronomeBeat={setup.calibrationBeat} eventResultsLength={results.length} eventResults={results}
-          showHud={false} hideCountdown showThemePicker={false} fill onStatus={status=>setReady(status==='ready')} />
+          showHud={false} hideCountdown showThemePicker={false} showStageControls={false} fill onStatus={status=>setReady(status==='ready')} />
         {setup.calibrating && !measuring && <div className="absolute inset-0 grid place-content-center text-center text-white pointer-events-none"><span>{es?'Prepárate · solo escucha':'Get ready · listen only'}</span><strong className="text-6xl">{setup.calibrationVisual?.countInBeat || '…'}</strong></div>}
         {finished && <div ref={resultPanel} tabIndex={-1} role="status" aria-label={es ? 'Resultado de precisión' : 'Accuracy result'} className="absolute inset-0 flex flex-col items-center justify-center gap-3 overflow-y-auto bg-background p-5 text-center text-foreground outline-none">
           <h3 className="text-lg font-semibold">{es ? 'Precisión de la prueba' : 'Test accuracy'}</h3>

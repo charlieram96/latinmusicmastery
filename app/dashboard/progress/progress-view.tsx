@@ -1,5 +1,6 @@
 'use client'
 
+import { PracticeInsights, type SavedAttempt } from './practice-insights'
 import Link from 'next/link'
 import { Award, BarChart3, BookOpen, CheckCircle2, Circle, Clock, Flame, History, Target } from 'lucide-react'
 import { PageHeader } from '@/components/dashboard/page-header'
@@ -13,7 +14,7 @@ import { Button } from '@/components/ui/button'
 import { useTranslation } from '@/components/language-provider'
 import { splitMinutes, type ProgressData } from '@/lib/dashboard/progress'
 
-export function ProgressView({ data }: { data: ProgressData }) {
+export function ProgressView({ data,saved=[] }: { data: ProgressData; saved?:SavedAttempt[] | null }) {
   const { t, locale } = useTranslation()
   const base = 'dashboard.pages.progress'
 
@@ -76,6 +77,8 @@ export function ProgressView({ data }: { data: ProgressData }) {
           }
         />
       </div>
+
+      <PracticeInsights saved={saved} />
 
       <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-8">
         <div className="min-w-0 space-y-8">

@@ -2,6 +2,7 @@
 
 import { useMemo, useState, useTransition } from 'react'
 import Image from 'next/image'
+import { LearningReport } from '@/components/learning-progress/report'
 import Link from 'next/link'
 import {
   Award,
@@ -413,6 +414,7 @@ export function CourseDetailView({
                 </Button>
               ) : null}
               {primaryCta('lg')}
+              {isStudent && !locked && <div className="lg:hidden"><LearningReport courseId={localOnly ? course.id : courseId} sections={sections}/></div>}
             </div>
           </header>
           {addError ? (
@@ -621,6 +623,7 @@ export function CourseDetailView({
                 ))}
               </div>
               {primaryCta('lg', 'w-full')}
+              {isStudent && !locked && <LearningReport courseId={localOnly ? course.id : courseId} sections={sections}/>}
               {isStudent && !locked ? (
                 <p className="flex items-center gap-2 rounded-lg bg-success/10 px-3 py-2.5 text-xs font-semibold text-success">
                   <BadgeCheck className="h-4 w-4" aria-hidden />

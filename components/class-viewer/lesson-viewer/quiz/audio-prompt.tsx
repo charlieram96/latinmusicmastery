@@ -46,7 +46,7 @@ export function AudioPrompt({ src, metronome = {} }: { src: string; metronome?: 
   const active=playing||sound.loading
   const toggle=()=>{if(active)sound.pause();else void sound.play()}
   return (
-    <div className="grid grid-cols-[auto_1fr_auto] items-center gap-3.5 rounded-[14px] border border-border bg-sunken px-3.5 py-3">
+    <div data-quiz-clip className="grid grid-cols-[auto_1fr_auto] items-center gap-3.5 rounded-[14px] border border-border bg-sunken px-3.5 py-3">
       <button
         type="button"
         onClick={toggle}

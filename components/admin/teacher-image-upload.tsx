@@ -1,7 +1,7 @@
 'use client'
 
 import { AdminText } from '@/components/admin/admin-text'
-
+import { useTranslation } from '@/components/language-provider'
 
 import { useState, useRef } from 'react'
 import { createClient } from '@/lib/supabase/client'
@@ -32,6 +32,7 @@ export function TeacherImageUpload({
   teacherName,
   onImageUploaded,
 }: TeacherImageUploadProps) {
+  const es = useTranslation().locale === 'es'
   const [uploading, setUploading] = useState(false)
   const [previewUrl, setPreviewUrl] = useState<string | null>(currentImageUrl)
   const [error, setError] = useState<string | null>(null)
@@ -44,13 +45,13 @@ export function TeacherImageUpload({
     // Validate file type
     const allowedTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif']
     if (!allowedTypes.includes(file.type)) {
-      setError('Please select a valid image file (JPEG, PNG, WebP, or GIF)')
+      setError(es ? 'Elige un archivo JPEG, PNG, WebP o GIF.' : 'Please select a valid image file (JPEG, PNG, WebP, or GIF)')
       return
     }
 
     // Validate file size (5MB max)
     if (file.size > 5 * 1024 * 1024) {
-      setError('Image must be less than 5MB')
+      setError(es ? 'La imagen debe pesar menos de 5 MB.' : 'Image must be less than 5MB')
       return
     }
 
@@ -101,7 +102,7 @@ export function TeacherImageUpload({
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center gap-6">
+      <div className="flex flex-col items-center gap-4 sm:flex-row sm:gap-6">
         <Avatar className="w-40 h-40">
           {previewUrl && <AvatarImage src={previewUrl} alt={teacherName} className="object-cover" />}
           <AvatarFallback className="bg-primary/10 text-primary text-4xl font-semibold">
@@ -120,7 +121,7 @@ export function TeacherImageUpload({
             id="teacher-image-input"
           />
 
-          <div className="flex gap-2">
+          <div className="flex flex-wrap justify-center gap-2 sm:justify-start">
             <Button
               type="button"
               variant="outline"
@@ -149,8 +150,8 @@ export function TeacherImageUpload({
             )}
           </div>
 
-          <p className="text-xs text-muted-foreground">
-            JPEG, PNG, WebP, or GIF. Max 5MB.
+          <p className="text-center text-xs text-muted-foreground sm:text-left">
+            {es ? 'JPEG, PNG, WebP o GIF. Máximo 5 MB.' : 'JPEG, PNG, WebP, or GIF. Max 5 MB.'}
           </p>
         </div>
       </div>

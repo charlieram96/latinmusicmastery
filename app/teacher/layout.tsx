@@ -1,3 +1,4 @@
+import { getServerTranslator } from '@/lib/i18n/server'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
@@ -8,6 +9,7 @@ export default async function TeacherLayout({
 }: {
   children: React.ReactNode
 }) {
+  const { t } = await getServerTranslator()
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
 
@@ -27,28 +29,28 @@ export default async function TeacherLayout({
   }
 
   const navItems = [
-    { href: '/teacher', label: 'Dashboard', icon: Home },
-    { href: '/teacher/feedback', label: 'Feedback Requests', icon: MessageSquare },
-    { href: '/teacher/profile', label: 'My Profile', icon: User },
+    { href: '/teacher', label: t('teacherPortal.dashboard'), icon: Home },
+    { href: '/teacher/feedback', label: t('teacherPortal.requests'), icon: MessageSquare },
+    { href: '/teacher/profile', label: t('teacherPortal.profile'), icon: User },
   ]
 
   return (
-    <div className="flex min-h-screen bg-background">
+    <div className="flex min-h-screen flex-col bg-background md:flex-row">
       {/* Sidebar */}
-      <aside className="w-64 border-r bg-card">
-        <div className="sticky top-0 flex flex-col h-screen">
-          <div className="p-6 border-b">
-            <h2 className="text-lg font-bold">Teacher Portal</h2>
-            <p className="text-sm text-muted-foreground mt-1">{teacher.name}</p>
+      <aside className="border-b bg-card md:w-64 md:shrink-0 md:border-b-0 md:border-r">
+        <div className="flex flex-col md:sticky md:top-0 md:h-screen">
+          <div className="px-4 py-3 md:p-6 md:border-b">
+            <h2 className="text-lg font-bold">{t('teacherPortal.portal')}</h2>
+            <p className="break-words text-sm text-muted-foreground mt-1">{teacher.name}</p>
           </div>
-          <nav className="flex-1 p-4 space-y-1 overflow-y-auto">
+          <nav className="flex flex-wrap gap-1 px-2 pb-2 md:block md:flex-1 md:space-y-1 md:overflow-y-auto md:p-4">
             {navItems.map((item) => {
               const Icon = item.icon
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium hover:bg-muted transition-colors"
+                  className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium bg-muted/50 md:bg-transparent hover:bg-muted transition-colors"
                 >
                   <Icon className="w-4 h-4" />
                   {item.label}
@@ -56,20 +58,20 @@ export default async function TeacherLayout({
               )
             })}
           </nav>
-          <div className="p-4 border-t">
+          <div className="px-2 pb-2 md:p-4 md:border-t">
             <Link
               href="/dashboard"
               className="flex items-center gap-2 px-3 py-2 text-sm text-muted-foreground hover:text-foreground"
             >
               <ArrowLeft className="w-4 h-4" />
-              Back to Dashboard
+              {t('teacherPortal.back')}
             </Link>
           </div>
         </div>
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 overflow-y-auto">
+      <main className="min-w-0 flex-1 [overflow-wrap:anywhere]">
         {children}
       </main>
     </div>

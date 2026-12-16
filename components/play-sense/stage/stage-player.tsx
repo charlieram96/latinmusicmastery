@@ -2,7 +2,8 @@
 
 import { useSpacePlayback } from '@/hooks/use-space-playback'
 import './stage.css'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useRef, useMemo, useState } from 'react'
+import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
@@ -27,13 +28,11 @@ import {
   Target,
   Volume2,
 } from 'lucide-react'
-import type { ExerciseDefinition, HitGrade } from '@/lib/play-sense/types'
-import { GRADE_COLORS } from '@/lib/play-sense/types'
+import type { ExerciseDefinition } from '@/lib/play-sense/types'
 import { useStageTheme } from '../stage-highway/use-stage-theme'
 import { useExerciseSession } from '@/hooks/use-exercise-session'
 import { useStageDemoSession } from '@/hooks/use-stage-demo-session'
 import { getExerciseDuration, getInstrumentLabel } from '@/lib/play-sense/exercise-utils'
-import { GRADE_LABELS } from '@/lib/play-sense/animations'
 import { nextInputMode } from '@/lib/play-sense/input-modes'
 import { saveAttempt } from '@/app/actions/play-sense'
 import { cn } from '@/lib/utils'
@@ -42,13 +41,17 @@ import { StageHighway as GlassHighway } from '../stage-highway/StageHighway'
 import { AudioModePrompt } from '../audio-mode-prompt'
 import { PlaysenseTestPanel } from '../playsense-test-panel'
 import { CalibrationWizard } from '../calibration-wizard'
+import { useTranslation } from '@/components/language-provider'
+import { practicePlan, practiceExcerpt } from '@/lib/play-sense/practice'
+import { useCompletedTake } from '@/components/learning-progress/practice-log'
+import { buildTimingReview, reviewTake } from '@/lib/play-sense/timing-review'
 import { PerformanceResultsDialog } from '../performance-results'
-import { PerformanceHud } from '../performance-hud'
 import { formatTime } from './stage-ui'
 import { sessionShortcut } from '@/lib/play-sense/session-shortcuts'
 
 interface StagePlayerProps {
   exercises: ExerciseDefinition[]
+  initialId?: string
   preview?: boolean
 }
 
@@ -67,14 +70,24 @@ const DEFAULT_SETTINGS: StageSettings = {
   dimChrome: true,
   callouts: true,
   comboFlare: true,
-  laneGuide: false,
+  laneGuide: true,
 }
 
-export function StagePlayer({ exercises, preview = false }: StagePlayerProps) {
+export function StagePlayer({ exercises, initialId, preview = false }: StagePlayerProps) {
   const router = useRouter()
+  const es = useTranslation().locale === 'es'
   const [stageTheme] = useStageTheme()
   const allExercises = useMemo(() => exercises, [exercises])
   const liveSession = useExerciseSession()
+  const opened = useRef(false)
+  const {selectExercise} = liveSession
+  useEffect(() => {
+    if (opened.current || !initialId || preview) return
+    const item = exercises.find(e => e.id === initialId)
+    if (!item) return
+    opened.current = true
+    selectExercise(item)
+  }, [initialId, exercises, selectExercise, preview])
   const demoSession = useStageDemoSession(exercises, preview)
   const session = preview ? { ...liveSession, ...demoSession.overrides } : liveSession
   const [settings, setSettings] = useState<StageSettings>(DEFAULT_SETTINGS)
@@ -86,11 +99,6 @@ export function StagePlayer({ exercises, preview = false }: StagePlayerProps) {
   const [railHover, setRailHover] = useState(false)
   const mode = settings.sidebar === 'Hidden' ? 'hidden' : settings.sidebar === 'Stays open' ? 'off' : 'rail'
 
-  // ── floating call-outs ──
-  const [callouts, setCallouts] = useState<Array<{ id: number; grade: string; x: number }>>([])
-  const calloutId = useRef(0)
-  const prevEventCount = useRef(0)
-
   const isPlaying = session.sessionState === 'playing'
   const isPaused = session.sessionState === 'paused'
   const isActive =
@@ -100,11 +108,13 @@ export function StagePlayer({ exercises, preview = false }: StagePlayerProps) {
     session.sessionState === 'paused'
 
   const exercise = session.exercise
+  const original = exercise?.id.startsWith('practice:') ? allExercises.find(e => 'practice:' + e.id === exercise.id) : undefined
+  useCompletedTake(session,preview || !!original)
   const activeIndex = exercise ? allExercises.findIndex((e) => e.id === exercise.id) : -1
 
   // Persist the attempt when results are ready
   useEffect(() => {
-    if (preview) return
+    if (preview || original) return
     if (session.sessionState === 'results' && session.attemptStats && session.exercise) {
       saveAttempt({
         exerciseId: session.exercise.id,
@@ -129,19 +139,7 @@ export function StagePlayer({ exercises, preview = false }: StagePlayerProps) {
         })),
       }).catch(console.error)
     }
-  }, [preview, session.sessionState, session.attemptStats, session.exercise, session.eventResults])
-
-  // Spawn a call-out on each newly graded event
-  useEffect(() => {
-    const count = session.eventResults.length
-    if (settings.callouts && count > prevEventCount.current && session.lastHitGrade && isPlaying) {
-      const id = ++calloutId.current
-      const x = Math.round(Math.random() * 220 - 110)
-      setCallouts((cs) => [...cs.slice(-5), { id, grade: session.lastHitGrade!, x }])
-      setTimeout(() => setCallouts((cs) => cs.filter((c) => c.id !== id)), 720)
-    }
-    prevEventCount.current = count
-  }, [session.eventResults.length, session.lastHitGrade, isPlaying, settings.callouts])
+  }, [preview, original, session.sessionState, session.attemptStats, session.exercise, session.eventResults])
 
   // ── derived UI state ──
   const showCanvas = !!exercise && (isActive || session.sessionState === 'results')
@@ -151,7 +149,7 @@ export function StagePlayer({ exercises, preview = false }: StagePlayerProps) {
 
   // panel visual state
   let pstate: 'open' | 'rail' | 'hidden' = 'open'
-  if (isPlaying && mode !== 'off' && !pinned) {
+  if ((isPlaying || isPaused || session.sessionState === 'countdown') && mode !== 'off' && !pinned) {
     if (mode === 'rail') pstate = railHover ? 'open' : 'rail'
     else pstate = 'hidden'
   }
@@ -204,7 +202,24 @@ export function StagePlayer({ exercises, preview = false }: StagePlayerProps) {
 
   const totalDuration = exercise ? getExerciseDuration(exercise) : 0
   const elapsed = session.playheadProgress * totalDuration
+  const partial = session.playheadProgress < 1
+  // The showcase has only judged events. Live results include future misses after Stop.
+  const review = exercise && session.attemptStats && session.sessionState === 'results'
+    ? reviewTake(exercise, session.eventResults, session.attemptStats, partial && !preview ? session.playheadProgress : null)
+    : null
 
+  const timing = review && exercise ? buildTimingReview(exercise,review.results) : undefined
+  const plan = exercise && timing && review && !preview && !original ? practicePlan(exercise,review.stats,timing) : null
+  if (!allExercises.length) {
+    return <section className="relative isolate flex min-h-[26rem] items-end overflow-hidden rounded-2xl border border-border bg-[#0c1022] text-white">
+      <div aria-hidden className="absolute inset-0 -z-10 bg-cover bg-center" style={{backgroundImage:"linear-gradient(transparent 15%, #090d1c 84%),url('/playsense/environments/miami-night.png')"}}/>
+      <div className="max-w-lg p-6 sm:p-10">
+        <h1 className="text-3xl font-bold">PlaySense</h1>
+        <p className="my-4 text-sm leading-relaxed text-white/90">{es ? 'Aún no hay temas publicados. Prueba una frase de piano, congas o timbal en Miami. La demostración no afecta tus calificaciones.' : 'No tracks are published yet. Try a piano, conga or timbale phrase in Miami. Demo results stay separate from your grades.'}</p>
+        <Button asChild><Link href="/playsense-preview"><Play size={16}/>{es ? 'Probar PlaySense' : 'Try PlaySense'}</Link></Button>
+      </div>
+    </section>
+  }
   return (
     <div className="stage-host">
       <div className={rootCls} data-stage-theme={stageTheme}>
@@ -226,7 +241,9 @@ export function StagePlayer({ exercises, preview = false }: StagePlayerProps) {
               eventResultsLength={session.eventResults.length}
               eventResults={session.eventResults}
               dimAlpha={showAudioModePrompt || showPlaysenseTest ? 0.55 : 0}
-              showHud={false}
+              showHud={session.sessionState !== 'results'}
+              showFeedback={settings.callouts}
+              showLaneGuide={settings.laneGuide}
               hideCountdown
               fill
             />
@@ -254,8 +271,9 @@ export function StagePlayer({ exercises, preview = false }: StagePlayerProps) {
             </div>
           </div>
           <div className="stage-top-actions">
-            {preview && <><span className="stage-demo-label">Demo · simulated performance</span>
-              <Button size="sm" className="stage-review-demo" onClick={demoSession.review}>View results</Button></>}
+            {original && <Button size="sm" variant="outline" onClick={() => session.selectExercise(original)}>{es ? 'Volver al tema' : 'Full track'}</Button>}
+            {preview && <><span className="stage-demo-label">{es ? 'Demostración · golpes simulados' : 'Demo · simulated performance'}</span>
+              <Button size="sm" className="stage-review-demo" onClick={demoSession.review}>{es ? 'Ver resultados' : 'View results'}</Button></>}
             {exercise && !preview && (
               <span className="stage-device-dim">
                 <DevicePill audioMode={session.audioMode} isListening={session.isListening} />
@@ -267,7 +285,7 @@ export function StagePlayer({ exercises, preview = false }: StagePlayerProps) {
               </button>
             )}
             <SettingsMenu settings={settings} setSetting={setSetting} />
-            <button className="stage-exit" title="Exit performance mode" onClick={() => router.push('/dashboard')}>
+            <button className="stage-exit" title={es ? 'Salir del escenario' : 'Exit performance mode'} onClick={() => router.push('/dashboard')}>
               <ArrowLeft size={18} />
             </button>
           </div>
@@ -276,18 +294,18 @@ export function StagePlayer({ exercises, preview = false }: StagePlayerProps) {
         {/* ── exercises panel ── */}
         <div
           className={cn('stage-ex glass', `state-${pstate}`)}
-          onMouseEnter={() => mode === 'rail' && setRailHover(true)}
+          onPointerEnter={event => event.pointerType === 'mouse' && mode === 'rail' && setRailHover(true)}
           onMouseLeave={() => setRailHover(false)}
         >
-          <div className="stage-ex-full">
+          <div className="stage-ex-full" inert={pstate !== 'open'}>
             <div className="hd">
-              <span className="l">Exercises</span>
+              <span className="l">{es ? 'Ejercicios' : 'Exercises'}</span>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 <span className="c">{allExercises.length}</span>
-                {isPlaying && mode !== 'off' && (
+                {(isPlaying || isPaused || session.sessionState === 'countdown') && mode !== 'off' && (
                   <button
                     className={cn('stage-pin', pinned && 'on')}
-                    onClick={() => setPinned((p) => !p)}
+                    onClick={() => { setRailHover(false); setPinned(p => !p) }}
                     title={pinned ? 'Auto-collapse' : 'Keep open'}
                   >
                     <Pin size={15} />
@@ -300,11 +318,11 @@ export function StagePlayer({ exercises, preview = false }: StagePlayerProps) {
                 exercises={allExercises}
                 activeIndex={activeIndex}
                 isPlaying={isPlaying}
-                onPick={(e) => session.selectExercise(e)}
+                onPick={(e) => { setPinned(false); setRailHover(false); session.selectExercise(e) }}
               />
             </div>
           </div>
-          <div className="stage-ex-mini">
+          <div className="stage-ex-mini" inert={pstate !== 'rail'}>
             <button className="stage-mini-exp" onClick={() => setPinned(true)} title="Expand exercises">
               <ChevronRight size={16} />
             </button>
@@ -336,39 +354,16 @@ export function StagePlayer({ exercises, preview = false }: StagePlayerProps) {
         {/* floating reopen (hidden mode) */}
         <button
           className={cn('stage-reopen glass', pstate === 'hidden' && 'show')}
+          inert={pstate !== 'hidden'}
           onClick={() => setPinned(true)}
         >
-          <Target size={15} /> Exercises <span className="n">{allExercises.length}</span>
+          <Target size={15} /> {es ? 'Ejercicios' : 'Exercises'} <span className="n">{allExercises.length}</span>
         </button>
-
-        {/* Live performance is intentionally compact so the band stays visible. */}
-        {session.sessionState !== 'results' && <div className="stage-hud">
-          <PerformanceHud score={session.currentScore} combo={session.currentCombo} accuracy={session.currentAccuracy}
-            hasResults={session.eventResults.length > 0} playing={isPlaying} />
-        </div>}
-
-        {/* lane guide */}
-        {settings.laneGuide && exercise && (
-          <LaneGuide exercise={exercise} />
-        )}
-
-        {/* hit call-outs */}
-        <div className="stage-callouts">
-          {callouts.map((c) => (
-            <span
-              key={c.id}
-              className="stage-callout"
-              style={{ color: GRADE_COLORS[c.grade as HitGrade] || '#fff', marginLeft: c.x }}
-            >
-              {GRADE_LABELS[c.grade] || c.grade}
-            </span>
-          ))}
-        </div>
 
         {/* count-in */}
         {session.sessionState === 'countdown' && (
           <div className="stage-countin">
-            <div className="lbl">Get ready</div>
+            <div className="lbl">{es ? 'Prepárate' : 'Get ready'}</div>
             <div key={String(session.countdownBeat)} className="n">
               {session.countdownBeat || '…'}
             </div>
@@ -407,7 +402,7 @@ export function StagePlayer({ exercises, preview = false }: StagePlayerProps) {
                 </button>
               )}
               {(isPlaying || isPaused) && (
-                <button className="stage-nav" onClick={session.stopExercise} aria-label="Stop and see results" title="Stop and see results">
+                <button className="stage-nav" onClick={session.stopExercise} aria-label={es ? 'Terminar y ver resultados' : 'Stop and see results'} title={es ? 'Terminar y ver resultados' : 'Stop and see results'}>
                   <Square size={13} fill="currentColor" />
                 </button>
               )}
@@ -482,10 +477,12 @@ export function StagePlayer({ exercises, preview = false }: StagePlayerProps) {
           )}
         </AnimatePresence>
 
-        {session.attemptStats && exercise && <PerformanceResultsDialog
+        {review && exercise && <PerformanceResultsDialog
           open={session.sessionState === 'results'} onClose={session.goToSelect}
-          stats={session.attemptStats} exerciseTitle={exercise.title} demo={preview}
-          onRetry={session.retry} onNext={session.goToSelect} nextLabel="Choose exercise"
+          stats={review.stats} exerciseTitle={exercise.title} demo={preview} partial={partial}
+          timingReview={timing} plan={plan} local={!!original}
+          onDrill={() => { if (plan) session.selectExercise({ ...practiceExcerpt(exercise,plan), title:exercise.title + (es ? ' · Práctica' : ' · Drill') }) }}
+          onRetry={session.retry} onNext={original ? () => session.selectExercise(original) : session.goToSelect} nextLabel={original ? (es ? 'Volver al tema' : 'Full track') : es ? 'Elegir ejercicio' : 'Choose exercise'}
         />}
 
         {/* error toast */}
@@ -502,11 +499,12 @@ export function StagePlayer({ exercises, preview = false }: StagePlayerProps) {
 // ───────────────────────── sub-components ─────────────────────────
 
 function IdlePrompt() {
+  const es = useTranslation().locale === 'es'
   return (
     <div className="absolute inset-0 z-[3] flex items-center justify-center">
       <div className="text-center text-[#9a8f83]">
         <Music2 className="mx-auto mb-4 h-16 w-16 opacity-50" />
-        <p className="text-sm">Choose an exercise to start practicing</p>
+        <p className="text-sm">{es ? 'Elige un ejercicio para empezar' : 'Choose an exercise to start practicing'}</p>
       </div>
     </div>
   )
@@ -671,24 +669,6 @@ function AudioControls({
           <span className={cn('sv-sw', audioMetronome && 'on')} />
         </button>
       )}
-    </div>
-  )
-}
-
-function LaneGuide({ exercise }: { exercise: ExerciseDefinition }) {
-  const swatches = ['#F2A12C', '#E0A43B', '#E8771C', '#D54E3F', '#CB3145', '#B5683B']
-  const surfaces = Array.from(
-    new Set(exercise.events.map((e) => e.surface || e.technique).filter(Boolean)),
-  ).slice(0, 6) as string[]
-  if (surfaces.length === 0) return null
-  return (
-    <div className="stage-legend">
-      {surfaces.map((s, i) => (
-        <span key={s} className="lg">
-          <span className="sw" style={{ background: swatches[i % swatches.length] }} />
-          <span style={{ textTransform: 'capitalize' }}>{s}</span>
-        </span>
-      ))}
     </div>
   )
 }

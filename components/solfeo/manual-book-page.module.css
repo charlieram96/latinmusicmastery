@@ -422,3 +422,42 @@
   font: 700 1.25rem/1.3 Georgia, serif;
 }
 .courseNote p { margin: 0; padding: .75rem 1rem; line-height: 1.6; }
+/* Keep authored scores full width. The staff map has a different layout because it
+   describes the five lines and spaces, with interactive examples below the diagram. */
+:global(html:not([data-learning-mode=kids]) [data-reader-content]) .sheet {
+  background:var(--course-surface); color:var(--course-ink); padding:clamp(18px,3.4cqw,44px);
+  & .heading > span { color:var(--course-primary-text); font:700 11px/1.45 var(--course-body); }
+  & .heading h2 { color:var(--course-ink); font-size:clamp(25px,3.8cqw,38px); line-height:1.08; letter-spacing:-.035em; }
+  & .bookProse { font:400 17px/1.62 var(--course-body); }
+  & .listeningText mark { background:none; font-weight:700; }
+}
+@container book-page (min-width:740px) {
+  :global(html:not([data-learning-mode=kids]) [data-reader-content]) .sheet.staffPage:has(> .listeningLayout) {
+    display:grid; grid-template-columns:minmax(0,41%) minmax(0,1fr); padding:14px 14px 20px 5cqw;
+    grid-template-rows:minmax(min-content,32cqh) minmax(min-content,35cqh) auto auto; column-gap:3cqw;
+    & .heading { text-align:left; align-self:end; margin:0 0 18px; }
+    & .heading span { display:flex; align-items:center; gap:10px; }
+    & .heading span::before { content:''; width:22px; height:2px; background:currentColor; }
+    & .heading h2 { text-align:left; margin:15px 0 0; text-wrap:balance; }
+    & .heading i { display:none; }
+    & > .listeningLayout, & .listeningText, & .listeningText .bookProse { display:contents; }
+    & .listeningText .bookProse > div {
+      padding:0; grid-column:1; margin:0; border:0; background:none;
+      color:var(--course-ink); font:400 17px/1.62 var(--course-body);
+    }
+    & .listeningText .bookProse > div + div {
+      grid-column:2; grid-row:3; padding:16px 20px 10px; font-size:14px; color:var(--course-ink2);
+      border:1px solid var(--course-line2); border-bottom:none; border-radius:0;
+    }
+    & .listeningText > label {
+      grid-column:2; grid-row:4; padding:4px 20px 16px; color:var(--course-ink3); font-size:13px;
+      border:1px solid var(--course-line2); border-top:none; border-radius:0 0 16px 16px;
+    }
+    & .diagram {
+      display:grid; align-content:center; grid-column:2; grid-row:1 / 3; box-sizing:border-box;
+      padding:20px; align-self:stretch; background:var(--course-sunken); border:1px solid var(--course-line2);
+      border-radius:16px 16px 0 0;
+    }
+    & > :last-child { grid-column:1 / -1; margin-top:26px; }
+  }
+}

@@ -99,7 +99,7 @@ export function LoopbackLatency({ getLiveAudioInput, deviceLabel, onClose }: {ge
       <div className="relative h-[min(42vh,360px)] min-h-56 overflow-hidden rounded-xl bg-black">
         <StageHighway exercise={SYNC_EXERCISE} sessionState={busy?'playing':'selecting'} getElapsedSeconds={getElapsed}
           playheadProgress={0} currentScore={0} currentCombo={0} currentAccuracy={0} metronomeBeat={visualBeat<0?0:visualBeat%4+1}
-          eventResultsLength={0} eventResults={[]} showHud={false} hideCountdown showThemePicker={false} fill onStatus={status=>setStageReady(status==='ready')} />
+          eventResultsLength={0} eventResults={[]} showHud={false} hideCountdown showThemePicker={false} showStageControls={false} fill onStatus={status=>setStageReady(status==='ready')} />
         {busy && <div className="absolute top-3 left-1/2 -translate-x-1/2 rounded-lg bg-black/70 px-4 py-2 text-center text-white pointer-events-none">
           <span className="text-xs">{visualBeat<0?(es?'Preparación':'Count-in'):(es?'Compás':'Bar')+' '+Math.min(PROBE_COUNT,Math.floor(visualBeat/4)+1)}</span>
           <strong className="block text-3xl text-primary">{visualBeat < -4?'…':((visualBeat%4+4)%4)+1}</strong>

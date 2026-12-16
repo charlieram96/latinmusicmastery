@@ -1,0 +1,58 @@
+@font-face { font-family:CourseBravura; src:url('/fonts/notation/bravura.woff2') format('woff2'); font-display:swap; }
+.page { display:grid; grid-template-columns:46.5% minmax(0,1fr); min-height:100%; background:var(--course-surface); color:var(--course-ink); }
+.copy { display:flex; flex-direction:column; justify-content:center; padding:4cqh 4cqw 4cqh 5.1cqw; }
+.eyebrow { display:flex; align-items:center; gap:10px; color:var(--course-primary-text); font-size:11px; font-weight:750; text-transform:uppercase; letter-spacing:.13em; }
+.eyebrow::before { content:''; width:22px; height:2px; background:var(--course-primary); }
+.copy h2 { font:800 clamp(29px,min(5.18cqw,8.2cqh),58px)/1.02 var(--course-head); letter-spacing:-.035em; text-wrap:balance; margin:2.7cqh 0 0; overflow-wrap:anywhere; }
+.copy h2[data-long] { font-size:clamp(25px,min(3.65cqw,6cqh),42px); }
+.copy p { font-size:clamp(15px,1.74cqw,18px); line-height:1.55; color:var(--course-ink2); margin:3cqh 0 0; max-width:40ch; }
+.pills,.pills span,.actions,.teacher,.actions button,.facts { display:flex; align-items:center; }
+.pills { gap:8px; margin-top:3.4cqh; flex-wrap:wrap; }
+.pills span { font-weight:600; font-size:13px; color:var(--course-ink2); gap:6px; background:var(--course-sunken); border:1px solid var(--course-line2); padding:5px 11px; border-radius:99px; }
+.pills svg { height:14px; width:14px; }
+.actions { margin-top:5cqh; gap:min(2cqw,22px); flex-wrap:wrap; }
+.actions button {
+  background:linear-gradient(var(--course-primary-hi),var(--course-primary)); color:var(--course-on-primary);
+  border-radius:var(--course-r2); min-height:clamp(44px,7.8cqh,52px); padding:0 clamp(14px,2.85cqw,30px);
+  font:750 clamp(14px,1.56cqw,16px) var(--course-head); cursor:pointer; gap:10px;
+  box-shadow:0 4px var(--course-primary-deep),0 10px 22px -6px var(--course-glow),inset 0 1px 1px #ffffff70;
+}
+.actions button:hover { filter:brightness(1.06); }
+.actions button:active { box-shadow:0 1px var(--course-primary-deep); transform:translateY(3px); }
+.teacher { gap:9px; font-size:12px; line-height:1.45; color:var(--course-ink2); }
+.teacher span { display:grid; place-items:center; width:36px; height:36px; border-radius:50%; background:var(--course-sunken); border:1px solid var(--course-line); font-size:11px; font-weight:700; }
+.teacher strong { display:block; color:var(--course-ink); font-size:13px; }
+.facts { margin-top:5.8cqh; border-top:1px solid var(--course-line2); padding-top:3.7cqh; }
+.facts div { display:flex; flex-direction:column-reverse; gap:5px; }
+.facts div+div { padding-left:2.5cqw; margin-left:2.5cqw; border-left:1px solid var(--course-line); }
+.facts dd { font:800 26px/1 var(--course-head); }
+.facts dt { font-size:13px; color:var(--course-ink2); }
+.art {
+  display:flex; flex-direction:column; justify-content:center; gap:min(3.2cqh,22px); position:relative;
+  overflow:hidden; border:1px solid var(--course-line2); border-radius:18px; margin:14px 14px 14px 0;
+  background:radial-gradient(70% 55% at 86% 0,var(--course-art-glow),transparent),linear-gradient(160deg,var(--course-art-a),var(--course-art-b));
+}
+.art::before {
+  content:''; position:absolute; pointer-events:none; top:-170px; right:-150px; width:440px; height:440px;
+  background:repeating-radial-gradient(circle,var(--course-art-ink) 0 1px, transparent 2px 48px); mask-image:radial-gradient(circle,#000,transparent 75%);
+}
+.art .octave[role=img] { position:relative; width:100%; max-height:calc(100cqh - 120px); max-width:none; }
+.glyph { font-family:CourseBravura; font-size:68px; }
+.art figcaption { font-size:14px; line-height:1.55; text-align:center; text-wrap:balance; align-self:center; color:var(--course-ink2); max-width:32ch; }
+@container book-page (max-width:920px) {
+  .copy { padding-inline:4cqw 2.8cqw; }
+  .pills span { padding-inline:8px; font-size:12px; }
+  .actions button { padding-inline:16px; }
+}
+@container book-page (max-width:740px) {
+  .page { grid-template-columns:minmax(0,1fr); }
+  .copy { padding:24px 20px 16px; }
+  .copy h2 { font-size:clamp(28px,7.8cqw,40px); margin-top:12px; }
+  .copy p,.pills { margin-top:14px; }
+  .actions { margin-top:18px; gap:16px; }
+  .facts { margin-top:20px; padding-top:16px; }
+  .facts div+div { padding-left:20px; margin-left:20px; }
+  .facts dd { font-size:21px; }
+  .art { margin:0 12px 12px; padding:12px 0; }
+  .art .octave[role=img] { max-height:235px; }
+}

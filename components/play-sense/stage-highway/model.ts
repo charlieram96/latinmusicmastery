@@ -1,4 +1,4 @@
-import type { ExerciseDefinition, ExerciseEvent, HitGrade } from '@/lib/play-sense/types'
+import type { ExerciseDefinition, ExerciseEvent, HitGrade, EventResult } from '@/lib/play-sense/types'
 import { getInstrumentCategory } from '@/lib/play-sense/types'
 import { generateExpectedTimestamps } from '@/lib/play-sense/exercise-utils'
 import { percussionLanes, percussionLaneId } from '@/lib/play-sense/percussion-lanes'
@@ -11,7 +11,8 @@ export const APPROACH_SECONDS = 3.5
 
 export interface StageLane { id: string; label: string; x: number; width: number; black: boolean; midi?: number; surface?: string }
 export interface StageNote { index: number; time: number; duration: number; lane: number; accent: boolean; strokeId?: string; notehead?: ExerciseEvent['notehead'] }
-export interface VisualResult { eventIndex: number; grade: HitGrade }
+export type VisualResult = Pick<EventResult, 'eventIndex' | 'grade'> &
+  Partial<Pick<EventResult, 'offsetMs' | 'timing'>>
 export interface StageFrame {
   elapsed: number
   showNotes: boolean
@@ -25,7 +26,9 @@ export interface StageFrame {
 const NAMES = ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B']
 const pitch = (e: ExerciseEvent) => e.expectedPitch ?? (e.expectedNoteName ? noteNameToMidi(e.expectedNoteName) : null)
 
-export function createStageModel(exercise: ExerciseDefinition, order: readonly string[] = [], locale: 'en'|'es' = 'en', runwayWidth = exercise.instrument === 'timbale' ? 20 : RUNWAY_WIDTH, hidden: readonly string[] = []): { lanes: StageLane[]; notes: StageNote[] } {
+// Layout controls and labels only need the lanes. Avoid allocating all looped
+// note timestamps when a panel reads the instrument catalog.
+export function createLaneLayout(exercise: ExerciseDefinition, order: readonly string[] = [], locale: 'en'|'es' = 'en', runwayWidth = exercise.instrument === 'timbale' ? 20 : RUNWAY_WIDTH, hidden: readonly string[] = []) {
   let lanes: StageLane[]
   let laneForEvent: (e: ExerciseEvent) => number
   if (exercise.instrument === 'piano') {
@@ -59,6 +62,11 @@ export function createStageModel(exercise: ExerciseDefinition, order: readonly s
     }))
     laneForEvent = e => ids.indexOf(id(e))
   }
+  return { lanes, laneForEvent }
+}
+
+export function createStageModel(exercise: ExerciseDefinition, order: readonly string[] = [], locale: 'en'|'es' = 'en', runwayWidth = exercise.instrument === 'timbale' ? 20 : RUNWAY_WIDTH, hidden: readonly string[] = []): { lanes: StageLane[]; notes: StageNote[] } {
+  const { lanes, laneForEvent } = createLaneLayout(exercise, order, locale, runwayWidth, hidden)
   const notes = generateExpectedTimestamps(exercise).map(expected => {
     const source = exercise.events[expected.eventIndex % exercise.events.length]
     return { index: expected.eventIndex, time: expected.timestamp, duration: expected.expectedDurationSec ?? 0,

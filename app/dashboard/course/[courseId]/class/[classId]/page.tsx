@@ -9,6 +9,7 @@ import { getServerTranslator } from '@/lib/i18n/server'
 import { localizeRow, localizeRows, CLASS_FIELDS, SECTION_FIELDS, COURSE_FIELDS, STYLE_FIELDS, ITEM_FIELDS } from '@/lib/i18n/localize'
 import { getCourseStructureForStudent } from '@/app/actions/course-student'
 import { getComments } from '@/app/actions/comments'
+import { LessonWrittenContent } from '@/components/class-viewer/lesson-written-content'
 import { ClassItemRenderer } from '@/components/class-viewer/class-item-renderer'
 import { CommentsSection } from '@/components/comments/comments-section'
 import { LessonModeShell, type LessonModeShellProps } from '@/components/class-viewer/lesson-viewer/lesson-mode/lesson-mode-shell'
@@ -166,11 +167,12 @@ export default async function ClassViewerPage({ params, searchParams }: PageProp
     (classData.description as string | null) ||
     null
 
+  const classNumber = rail.find(node => node.id === classId)?.number
   const shared: Omit<LessonModeShellProps, 'parts' | 'activeIndex' | 'progress' | 'body' | 'comments' | 'commentCount' | 'about'> = {
     course: { id: courseId, title: course.title },
     module: { id: displaySection?.id ?? section.id, title: moduleTitle, index: Math.max(0, moduleIndex) },
     lesson: { id: classId, title: classData.title },
-    theaterEmpty: items.length === 0 || (items.length === 1 && items[0].item_type === 'VIDEO' && !items[0].video_url && !items[0].soundslice_embed_url && !items[0].rich_content),
+    theaterEmpty: items.length === 0 || (items.length === 1 && items[0].item_type === 'VIDEO' && !items[0].video_url && !items[0].soundslice_embed_url && !items[0].rich_content && !items[0].description && !lessonDescription),
     rail,
     sections: toSidebarSections(structureSections),
     hasAccess: isStudent,
@@ -193,7 +195,7 @@ export default async function ClassViewerPage({ params, searchParams }: PageProp
         about={{ description: lessonDescription, meta: { level: levelLabel, teacher: teacherMeta } }}
         comments={null}
         commentCount={0}
-        body={<ClassViewerLocked courseId={courseId} />}
+        body={<ClassViewerLocked courseId={courseId} number={classNumber ? String(moduleIndex+1) + "." + classNumber : undefined} />}
       />
     )
   }
@@ -235,6 +237,14 @@ export default async function ClassViewerPage({ params, searchParams }: PageProp
 
   const durationLabel = formatDuration(activeItem?.video_duration_seconds ?? null)
 
+  const mediaLesson = activeItem?.item_type === 'VIDEO' && !!(activeItem.video_url || activeItem.soundslice_embed_url)
+  const summary = activeItem && activeIndex===0 && lessonDescription && lessonDescription!==activeItem.description && <section data-lesson-summary className="mx-auto mb-6 w-full max-w-[1200px] rounded-xl border border-border bg-card px-5 py-4"><h2 className="mb-2 font-heading text-base font-semibold">{t('dashboard.pages.modules.aboutLesson')}</h2><p className="whitespace-pre-wrap text-sm leading-relaxed text-muted-foreground">{lessonDescription}</p></section>
+  const notes = mediaLesson && (summary || activeItem.description || activeItem.rich_content) ? <>
+    <LessonWrittenContent description={activeItem.description} richContent={activeItem.rich_content} locale={locale}/>
+    {summary}
+  </> : null
+  const nextWithContent = currentNode < 0 ? undefined : pathNodes.slice(currentNode + 1)
+    .find(node => node.kind === 'lesson' && node.types.length > 0)
   const body = activeItem ? (
     <div key={activeItem.id} data-lesson-item={activeItem.id}>
       <Suspense key={activeItem.id} fallback={
@@ -243,12 +253,12 @@ export default async function ClassViewerPage({ params, searchParams }: PageProp
           <p>{locale === 'es' ? 'Abriendo' : 'Opening'} {activeItem.title}…</p>
         </div>
       }>
-        <ClassItemRenderer initialExercisePart={part === 'exercise' ? 'exercise' : 'watch'} key={`${activeItem.id}:${part ?? 'watch'}`} item={activeItem} userId={user.id} playerLayout="split" teacherName={teacherName} previewExercise={process.env.NODE_ENV === 'development' && preview === 'exercise'} previewLesson={process.env.NODE_ENV === 'development' && preview === 'lesson'} nextHref={activeIndex < items.length - 1 ? `/dashboard/course/${courseId}/class/${classId}?itemId=${encodeURIComponent(items[activeIndex + 1].id)}` : nextClassId ? `/dashboard/course/${courseId}/class/${nextClassId}` : null} />
+        <ClassItemRenderer separateNotes={mediaLesson} fallbackText={activeIndex===0 ? lessonDescription : null} initialExercisePart={part === 'exercise' ? 'exercise' : 'watch'} key={`${activeItem.id}:${part ?? 'watch'}`} item={activeItem} userId={user.id} playerLayout="split" teacherName={teacherName} previewExercise={process.env.NODE_ENV === 'development' && preview === 'exercise'} previewLesson={process.env.NODE_ENV === 'development' && preview === 'lesson'} nextHref={activeIndex < items.length - 1 ? `/dashboard/course/${courseId}/class/${classId}?itemId=${encodeURIComponent(items[activeIndex + 1].id)}` : nextClassId ? `/dashboard/course/${courseId}/class/${nextClassId}` : null} />
       </Suspense>
-      {activeIndex===0 && lessonDescription && lessonDescription!==activeItem.description && <section data-lesson-summary className="mx-auto mb-6 w-full max-w-[1200px] rounded-xl border border-border bg-card px-5 py-4"><h2 className="mb-2 font-heading text-base font-semibold">{t('dashboard.pages.modules.aboutLesson')}</h2><p className="whitespace-pre-wrap text-sm leading-relaxed text-muted-foreground">{lessonDescription}</p></section>}
+      {!mediaLesson && summary}
     </div>
   ) : (
-    <ClassViewerEmpty />
+    <ClassViewerEmpty next={nextWithContent?.kind === 'lesson' ? {title: nextWithContent.title, href:nextWithContent.href} : null} />
   )
 
   return (
@@ -256,6 +266,7 @@ export default async function ClassViewerPage({ params, searchParams }: PageProp
       {...shared}
       parts={items.map((it: { id: string; title: string; item_type: string }) => ({ id: it.id, title: it.title, item_type: it.item_type }))}
       activeIndex={activeIndex}
+      preview={process.env.NODE_ENV === 'development' && (preview === 'exercise' || preview === 'lesson')}
       progress={{
         courseId,
         classId,
@@ -272,6 +283,7 @@ export default async function ClassViewerPage({ params, searchParams }: PageProp
       about={{ description: lessonDescription, meta: { duration: durationLabel, level: levelLabel, teacher: teacherMeta } }}
       comments={<CommentsSection classId={classId} initialComments={comments} userId={user.id} />}
       commentCount={comments.length}
+      notes={notes}
       body={body}
     />
   )

@@ -9,3 +9,14 @@
 @media(max-width:700px){.hero{grid-template-columns:1fr;gap:0}.art{min-height:170px;max-width:360px;width:100%;margin:0 auto}.orbit{width:160px;height:160px}.orbitSmall{width:125px;height:125px}.emblem{width:78px;height:78px}.emblem svg{width:46px;height:46px}.artNumber{font-size:80px;top:0}.lessons{grid-template-columns:1fr}.copy h2{max-width:none}.syllabusHeader{align-items:baseline}.journey{margin-bottom:18px}}
 
 .copy .welcome p{max-width:65ch;font-size:1rem;line-height:1.5;margin-bottom:12px}
+:global([data-course-layout]) .chapter {
+  background:var(--course-surface); border:1px solid var(--course-line); box-shadow:var(--course-shadow);
+  & .hero { background:radial-gradient(70% 75% at 88% 4%,var(--course-art-glow),transparent),linear-gradient(150deg,var(--course-art-a),var(--course-art-b)); }
+  & .copy h2 { font-size:clamp(28px,4.4cqw,52px); letter-spacing:-.035em; line-height:1.06; }
+  & .copy p { color:var(--course-ink2); }
+  & .eyebrow { color:var(--course-primary-text); }
+  & .art { color:var(--course-primary-text); }
+  & .emblem { background:var(--course-surface); border-color:var(--course-tint2); color:var(--course-primary); }
+  & .start { background:linear-gradient(var(--course-primary-hi),var(--course-primary)); color:var(--course-on-primary); box-shadow:0 4px var(--course-primary-deep); }
+  & .lessonNumber { color:var(--course-primary-text); background:var(--course-tint); }
+}

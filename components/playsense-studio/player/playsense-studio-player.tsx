@@ -30,8 +30,9 @@ import {readClickAnchors, sectionClickAnchors, anchoredClickGrid} from '@/lib/pl
 // from M7's authoring tools.
 
 import { useContext } from 'react';
-import { TheaterClassContext, TimbalTheater } from '@/components/learning-mode/theater/timbal-theater';
-import { timbalScene } from '@/components/learning-mode/theater/timbal-scenes';
+import { PanelsTopLeft } from 'lucide-react';
+import { PhoneViewSheet, usePhoneView } from './phone-view';
+import { TheaterClassContext } from '@/components/learning-mode/theater/timbal-theater';
 import { useLearningMode } from '@/components/learning-mode/store';
 import { useManualLessonMedia } from '@/components/playsense-studio/shared/manual-lesson-navigation';
 import { useSpacePlayback } from '@/hooks/use-space-playback'
@@ -57,6 +58,8 @@ import { SplitWorkspace, WorkspaceLayoutSwitcher } from './split-workspace';
 import { useWorkspaceLayout } from './use-workspace-layout';
 import { WATCH_WORKSPACE } from '@/lib/playsense-studio/workspace-layout';
 import { DownloadMenu } from '@/components/playsense-studio/export/download-menu';
+import { useLessonFrame } from '@/components/class-viewer/lesson-viewer/lesson-mode/lesson-frame';
+import { ScorePosition } from './transport/score-position';
 import { TransportBar } from './transport/transport-bar';
 import { VideoFullscreenButton } from '@/components/playsense-studio/shared/video-fullscreen-button';
 import { VideoStage } from './video/video-stage';
@@ -212,12 +215,14 @@ export function PlaysenseStudioPlayer({
   trimInSeconds,
   trimOutSeconds,
 }: PlaysenseStudioPlayerProps) {
-  const {locale}=useTranslation();
+  const {locale,t}=useTranslation();
   const classroomId = useContext(TheaterClassContext);
+  const lessonFrame=useLessonFrame();
+  const coursePlayer=!!lessonFrame?.activity;
   const learningMode = useLearningMode();
   // This player always owns a score. Compact sizing must not follow the
   // active section: intros and gaps still use the same score workspace.
-  const kidsClassroom = learningMode === 'kids' && !!timbalScene(classroomId);
+  const kidsClassroom = learningMode === 'kids' && !!classroomId;
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const audioSource=useAudioSource(classItemId,"watch",videoUrl);
   const manual=useManualLessonMedia(videoRef);
@@ -625,7 +630,14 @@ export function PlaysenseStudioPlayer({
 
   // The lesson workspace (video | staff): layout, split and PiP are remembered
   // per staff layout. Watch opens side by side with the video at 44 %.
-  const workspace = useWorkspaceLayout(`watch:${notationLayout}`, WATCH_WORKSPACE);
+  const phoneViewport = usePhoneView()
+  const isPhone = coursePlayer && phoneViewport
+  const [viewOpen, setViewOpen] = useState(false)
+  const [kidsView, setKidsView] = useState<'video'|'music'>('video')
+  const savedWorkspace = useWorkspaceLayout(`watch:${notationLayout}`, WATCH_WORKSPACE);
+  const workspace: typeof savedWorkspace = isPhone && kidsClassroom ? {
+    ...savedWorkspace, layout:kidsView, setLayout:next=>setKidsView(next==='music'?'music':'video')
+  } : savedWorkspace
 
   // Notation zoom (split layout) — pinch or slider scales the staff. 1 = default.
   const [zoom, setZoom] = useState(0.5);
@@ -633,7 +645,7 @@ export function PlaysenseStudioPlayer({
   // ---- Shared building blocks (reused by both layouts) ----
   const fullscreenSurface = useCallback(() => {
     const video = videoRef.current;
-    return video?.closest<HTMLElement>('.ws-media, [data-video-fullscreen-frame]') ?? video?.parentElement ?? null;
+    return video?.closest<HTMLElement>('.cf-player') ?? video?.closest<HTMLElement>('.ws-media, [data-video-fullscreen-frame]') ?? video?.parentElement ?? null;
   }, []);
   const videoEl = (
     <>{(audioSource.error||replacementAudioError)&&<p role="alert" className="absolute z-50 bg-background p-2 text-destructive">{audioSource.error||replacementAudioError}</p>}<VideoStage
@@ -679,8 +691,11 @@ export function PlaysenseStudioPlayer({
 
   useSpacePlayback(true, toggleCountedPlayback);
 
-  const transportEl = (
+  const transport = (clips: ReactNode) => (
     <TransportBar
+      clipControl={coursePlayer?clips:null}
+      positionCounter={coursePlayer?<ScorePosition score={score} track={activeTrackIndex} cursorMs={cursorMs}
+        visible={hasNotation&&!inLeadingGap&&!inTrailingGap} es={locale==='es'}/>:null}
       fullscreenControl={<VideoFullscreenButton inline getSurface={fullscreenSurface} />}
       currentSeconds={manual?.position ?? clock.currentSeconds}
       durationSeconds={clock.durationSeconds}
@@ -800,7 +815,7 @@ export function PlaysenseStudioPlayer({
 
   const clipsEl =
     !readOnly ? (
-      <ClipsPanel
+      <ClipsPanel inTransport={coursePlayer}
         classItemId={classItemId}
         loopA={clock.loopA}
         loopB={clock.loopB}
@@ -818,6 +833,8 @@ export function PlaysenseStudioPlayer({
       />
     ) : null;
 
+  const transportEl=transport(clipsEl);
+
   // ---- Split layout: resizable video | notation panes ----
   if (layout === 'split') {
     const unmetered=score.tracks[activeTrackIndex]?.measures[0]?.senzaMisura;
@@ -830,22 +847,64 @@ export function PlaysenseStudioPlayer({
       .filter(Boolean)
       .join('  ·  ');
 
+    const courseDock = coursePlayer && workspace.layout !== 'stack'
+    const notationSwitch = <StaffLayoutSwitch value={notationLayout} onChange={setNotationLayout} />
+    const download = hasNotation && (
+      <DownloadMenu
+        score={score}
+        classItemTitle={classItemTitle ?? score.title}
+        sectionIndex={Math.max(0, normalizedSections.indexOf(displaySection))}
+        sectionCount={normalizedSections.length}
+        classItemId={classItemId}
+        readOnly={readOnly}
+      />
+    )
+    const panels = lessonFrame?.panels
+    const auxiliary = isPhone && !kidsClassroom && panels && panels.active!=='score'
+    const mobileTabs = <div className="cf-phone-tabs">
+      {kidsClassroom ? <>
+        <button type="button" aria-pressed={kidsView==='video'} onClick={()=>setKidsView('video')}>{t('dashboard.classViewer.states.videoTab')}</button>
+        <button type="button" aria-pressed={kidsView==='music'} onClick={()=>setKidsView('music')}>{t('dashboard.classViewer.states.score')}</button>
+      </> : panels && (['score','notes','discussion'] as const).map(name=>
+        (name==='score'||panels[name]) && <button type="button" key={name} aria-pressed={panels.active===name && workspace.layout!=='video'}
+          onClick={()=>{ panels.select(name); if(workspace.layout==='video') workspace.setLayout('stack') }}>
+          {t('dashboard.classViewer.states.'+name)}
+        </button>)}
+      <button type="button" onClick={()=>setViewOpen(true)} aria-label={t('dashboard.classViewer.phone.view')} aria-haspopup="dialog"><PanelsTopLeft size={19}/></button>
+      {kidsClassroom && download}
+    </div>
     const content = (
       <div className="space-y-4" data-kids-score-workspace={learningMode === 'kids' ? '' : undefined}>
         {/* Break out of the lesson page's px-4/md:px-8 padding for an
             edge-to-edge, viewport-filling workspace. */}
         <div className={kidsClassroom ? "relative flex h-[clamp(300px,calc(42dvh+73px+var(--lesson-footer-space,0px)),calc(633px+var(--lesson-footer-space,0px)))] flex-col" : "relative"}>
           <SplitWorkspace
+            footer={isPhone && (kidsClassroom || workspace.layout==='video') ? mobileTabs : undefined}
+            dockBelow={coursePlayer}
+            className={coursePlayer?'cf-player':undefined}
             controller={workspace}
             frame={kidsClassroom ? "fill" : "bleed"}
             media={
-              <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden">
-                {videoEl}
-              </div>
+              <>
+                <div className="cf-picture flex min-h-0 flex-1 items-center justify-center overflow-hidden">
+                  {videoEl}
+                </div>
+                {coursePlayer && workspace.layout==='side' &&
+                  <div className="cf-movie-info">
+                    <small>{lessonFrame.activity?.item_type==='EXERCISE' ? (locale==='es'?'Demostración':'Demonstration') : (locale==='es'?'Lección':'Lesson')}
+                      {clock.durationSeconds>0&&` · ${fmtClock(clock.durationSeconds)}`}
+                    </small>
+                    <h2>{lessonFrame.activity?.title||classItemTitle}</h2>
+                    {lessonFrame.teacherName&&<strong>{lessonFrame.teacherName} · {locale==='es'?'Instructor':'Teacher'}</strong>}
+                    {lessonFrame.description&&<p>{lessonFrame.description}</p>}
+                  </div>}
+              </>
             }
             music={
               <>
-                <div className="ws-score-tools">
+                {isPhone && !kidsClassroom && workspace.layout!=='video' && mobileTabs}
+                {isPhone && !kidsClassroom && panels && <div ref={panels.host} className="cf-panel-slot" hidden={!auxiliary}/>}
+                <div className="ws-score-tools" hidden={isPhone}>
                 <div className="ws-score-header flex flex-shrink-0 flex-wrap items-center justify-between gap-2 border-b border-border bg-secondary px-3 py-2">
                   <div className="ws-score-summary min-w-0">
                     <div className="flex items-center gap-1.5 text-[9.5px] font-bold uppercase leading-none tracking-[0.14em] text-primary">
@@ -861,23 +920,15 @@ export function PlaysenseStudioPlayer({
                   </div>
                   <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
                     {/* Keep screen and notation layout together beside the score title. */}
-                    <div className="flex flex-wrap items-center gap-2" role="group" aria-label="View and score layout"><WorkspaceLayoutSwitcher controller={workspace} /><StaffLayoutSwitch value={notationLayout} onChange={setNotationLayout} /></div>
+                    <div className="flex flex-wrap items-center gap-2" role="group" aria-label={locale === "es" ? "Vista y disposición de la partitura" : "View and score layout"}><WorkspaceLayoutSwitcher controller={workspace} />{!courseDock && notationSwitch}</div>
                     {staffNeedsRefollow(staffLayout, isFollowing) && <StaffRefollowButton onFollow={handleFollow} />}
-                    {hasNotation && (
-                      <DownloadMenu
-                        score={score}
-                        classItemTitle={classItemTitle ?? score.title}
-                        sectionIndex={Math.max(0, normalizedSections.indexOf(displaySection))}
-                        sectionCount={normalizedSections.length}
-                        classItemId={classItemId}
-                        readOnly={readOnly}
-                      />
-                    )}
+                    {download}
                   </div>
                 </div>
                 {workspace.layout === 'stack' && <NotationZoomControl zoom={zoom} onZoom={setZoom} docked />}
                 </div>
-                <div className="ws-score-content relative min-h-0 flex-1">
+                {isPhone && !auxiliary && staffNeedsRefollow(staffLayout,isFollowing) && <StaffRefollowButton onFollow={handleFollow}/>}
+                <div className="ws-score-content relative min-h-0 flex-1" hidden={auxiliary}>
                   {/* See staffPaneClass for how each staff layout uses the pane. */}
                   <NotationZoomLayer
                     zoom={zoom}
@@ -888,21 +939,27 @@ export function PlaysenseStudioPlayer({
                     {staffEl}
                     {scrubEl}
                   </NotationZoomLayer>
-                  {workspace.layout !== 'stack' && <NotationZoomControl zoom={zoom} onZoom={setZoom} />}
+                  {!coursePlayer && workspace.layout !== 'stack' && <NotationZoomControl zoom={zoom} onZoom={setZoom} />}
                 </div>
+                {!isPhone && courseDock && <div className="cf-score-dock">
+                  {notationSwitch}
+                  <NotationZoomControl zoom={zoom} onZoom={setZoom} docked/>
+                </div>}
               </>
             }
             overlay={overlayEl}
-            // One transport instance: under the video in side / stack, below
-            // the stage in PiP and music only (moved, never remounted).
+            // The course keeps one dock across all view changes.
             dock={transportEl}
           />
         </div>
 
-        {!kidsClassroom && clipsEl}
+        {isPhone && <PhoneViewSheet open={viewOpen} onChange={setViewOpen} controller={workspace} kids={kidsClassroom}
+          onSelectLayout={() => { if (!kidsClassroom) panels?.select('score') }}
+          staff={notationSwitch} size={<NotationZoomControl zoom={zoom} onZoom={setZoom} docked/>} download={download}/>}
+        {!coursePlayer && !kidsClassroom && clipsEl}
       </div>
     );
-    return kidsClassroom ? <div className="space-y-4"><TimbalTheater classId={classroomId}><div data-lesson-video data-kids-watch-workspace>{content}</div></TimbalTheater>{clipsEl}</div> : content;
+    return kidsClassroom ? <div className="space-y-4"><div data-lesson-video data-kids-watch-workspace>{content}</div>{!coursePlayer&&clipsEl}</div> : content;
   }
 
   const content = (
@@ -919,10 +976,10 @@ export function PlaysenseStudioPlayer({
         {staffEl}
         {scrubEl}
       </div>
-      {clipsEl}
+      {!coursePlayer&&clipsEl}
     </div>
   );
-  return kidsClassroom ? <TimbalTheater classId={classroomId}><div data-lesson-video data-kids-watch-workspace>{content}</div></TimbalTheater> : content;
+  return kidsClassroom ? <div data-lesson-video data-kids-watch-workspace>{content}</div> : content;
 }
 
 function fmtClock(seconds: number): string {

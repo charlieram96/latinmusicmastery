@@ -1,4 +1,5 @@
 'use client'
+import { useContainerWidth } from '@/hooks/use-container-width'
 import { QuestionImage } from './question-image'
 import { useAchievementReturnState } from '@/hooks/use-achievement-return-state'
 
@@ -36,7 +37,9 @@ export function FocusStage({
   title,
   onFinish,
   reviewBeforeResults = false,
+  courseBook,
 }: {
+  courseBook?: boolean
   questions: QuizQuestion[]
   engine: QuizEngine
   kindLabel: string
@@ -149,9 +152,10 @@ export function FocusStage({
     const FeedbackIcon = outcome === 'ok' ? Check : outcome === 'part' ? Minus : X
     const correct = outcome === 'bad' ? bannerCorrect(q) : null
     return (
+      <div className="cf-instrument-quiz" data-input={q.question_type} data-wide={wideInput}>
       <div className={cn(styles.lessonFocus, wideInput && styles.lessonFocusWide)}>
         {reviewMap}
-        {!reviewing && <div className={styles.lessonMap}><QuestionMap questions={questions} graded={state.graded} current={index} onJump={setIndex} /></div>}
+        {!reviewing && <div data-question-strip className={styles.lessonMap}><QuestionMap compact questions={questions} graded={state.graded} current={index} onJump={setIndex} /></div>}
         <div data-quiz-question key={`q-${q.id}`} className={cn(styles.lessonQ, styles.rise)}>
           <div className="flex flex-wrap items-center gap-2.5">
             <span className="font-heading text-[11px] font-bold uppercase tracking-[0.14em] text-primary">
@@ -202,10 +206,75 @@ export function FocusStage({
           ))}
         </LessonAction>
       </div>
+      </div>
     )
   }
 
   const continueVariant = !isGraded ? 'default' : outcomeOf(score) === 'ok' ? 'success' : outcomeOf(score) === 'part' ? 'default' : 'terracotta'
+
+  const tools = <>
+    <StreakChip count={state.streak} pop={pop} />
+    <button
+      type="button"
+      aria-pressed={prefs.sound}
+      aria-label={t(prefs.sound ? 'dashboard.classViewer.quiz.sound.on' : 'dashboard.classViewer.quiz.sound.off')}
+      onClick={() => setPrefs({ sound: !prefs.sound })}
+      className="grid h-8 w-8 place-items-center rounded-lg border border-border bg-raised text-muted-foreground transition-colors hover:text-foreground"
+    >
+      {prefs.sound ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
+    </button>
+  </>
+  const actions = (
+    <div className="relative mt-6 flex items-center justify-between gap-3">
+      {reviewing ? reviewControls : <>
+      {!reviewBeforeResults && <Button variant="ghost" disabled={index === 0} onClick={() => setIndex(index - 1)} className="rounded-xl">
+        <ArrowLeft className="h-4 w-4" /> {t('dashboard.pages.modules.previous')}
+      </Button>}
+      <span className={cn(styles.hint, 'items-center gap-1.5 text-xs text-muted-foreground')}>
+        {(q.question_type === 'multiple_choice' || q.question_type === 'audio_choice') && !isGraded && (
+          <>
+            <kbd className="rounded-[5px] border border-b-2 border-foreground/20 px-1.5 text-[10.5px] font-semibold">1</kbd>–
+            <kbd className="rounded-[5px] border border-b-2 border-foreground/20 px-1.5 text-[10.5px] font-semibold">{((q.options ?? {}) as { choices?: unknown[] }).choices?.length ?? 4}</kbd>
+            {t('dashboard.classViewer.quiz.hints.select')} ·
+          </>
+        )}
+        <kbd className="rounded-[5px] border border-b-2 border-foreground/20 px-1.5 text-[10.5px] font-semibold">↵</kbd>
+        {t(isGraded ? 'dashboard.classViewer.quiz.hints.continue' : 'dashboard.classViewer.quiz.hints.check')}
+      </span>
+      {!isGraded ? (
+        <Button size="lg" disabled={!canCheck} onClick={check} className="rounded-xl px-7">
+          <Check className="h-4 w-4" /> {t('dashboard.classViewer.quiz.checkAnswer')}
+        </Button>
+      ) : (
+        <Button size="lg" variant={continueVariant} onClick={next} className="rounded-xl px-7">
+          {isLast && !reviewBeforeResults ? t('dashboard.classViewer.quiz.seeResults') : t('dashboard.classViewer.quiz.continue')} <ArrowRight className="h-4 w-4" />
+        </Button>
+      )}
+      </>}
+    </div>
+  )
+
+  if (courseBook) {
+    const wide = WIDE_INPUTS.has(q.question_type)
+    return <div className="cf-question" data-tone={continueVariant} data-full={wide || reviewing || undefined}>
+      <div className="cf-exam-body" key={q.id}>
+        {reviewMap}
+        <div className="cf-question-meta">
+          <strong>{kindLabel} · {t('dashboard.classViewer.quiz.questionOf', { n:index+1, total:questions.length })}</strong>
+          <TypeChip type={q.question_type} drawing={Boolean((q.options as {presentation?:string})?.presentation?.includes('drawing'))}/>
+          <div className="cf-question-progress"><ProgressSegments questions={questions} graded={state.graded} current={index}/></div>
+          {tools}
+        </div>
+        {title && <span className="sr-only">{title}</span>}
+        <h2>{q.question}</h2>
+        {q.image_url && q.question_type !== 'piece_placement' && <QuestionImage src={q.image_url} alt={q.question} className="mx-auto max-h-44 w-auto max-w-full rounded-xl"/>}
+        <QuestionInput question={q} answer={answer} isGraded={isGraded} onChange={v=>engine.setAnswer(q.id,v)}/>
+        {isGraded && <FeedbackBanner score={score} explanation={q.explanation} correctAnswer={bannerCorrect(q)}/>}
+      </div>
+      {!reviewing && <BookMap questions={questions} graded={state.graded} current={index} onJump={setIndex} wide={wide}/>}
+      <div data-book-controls className="cf-check">{actions}</div>
+    </div>
+  }
 
   return (
     <div className={styles.focus}>
@@ -216,16 +285,7 @@ export function FocusStage({
           {title && <h3 className="font-heading text-[15px] font-bold">{title}</h3>}
         </div>
         <div className="flex items-center gap-2.5">
-          <StreakChip count={state.streak} pop={pop} />
-          <button
-            type="button"
-            aria-pressed={prefs.sound}
-            aria-label={t(prefs.sound ? 'dashboard.classViewer.quiz.sound.on' : 'dashboard.classViewer.quiz.sound.off')}
-            onClick={() => setPrefs({ sound: !prefs.sound })}
-            className="grid h-8 w-8 place-items-center rounded-lg border border-border bg-raised text-muted-foreground transition-colors hover:text-foreground"
-          >
-            {prefs.sound ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
-          </button>
+          {tools}
         </div>
         <div className="basis-full sm:basis-[260px]">
           <ProgressSegments questions={questions} graded={state.graded} current={index} />
@@ -248,33 +308,7 @@ export function FocusStage({
             {isGraded && <FeedbackBanner score={score} explanation={q.explanation} correctAnswer={bannerCorrect(q)} />}
           </div>
 
-          <div className="relative mt-6 flex items-center justify-between gap-3">
-            {reviewing ? reviewControls : <>
-            {!reviewBeforeResults && <Button variant="ghost" disabled={index === 0} onClick={() => setIndex(index - 1)} className="rounded-xl">
-              <ArrowLeft className="h-4 w-4" /> {t('dashboard.pages.modules.previous')}
-            </Button>}
-            <span className={cn(styles.hint, 'items-center gap-1.5 text-xs text-muted-foreground')}>
-              {(q.question_type === 'multiple_choice' || q.question_type === 'audio_choice') && !isGraded && (
-                <>
-                  <kbd className="rounded-[5px] border border-b-2 border-foreground/20 px-1.5 text-[10.5px] font-semibold">1</kbd>–
-                  <kbd className="rounded-[5px] border border-b-2 border-foreground/20 px-1.5 text-[10.5px] font-semibold">{((q.options ?? {}) as { choices?: unknown[] }).choices?.length ?? 4}</kbd>
-                  {t('dashboard.classViewer.quiz.hints.select')} ·
-                </>
-              )}
-              <kbd className="rounded-[5px] border border-b-2 border-foreground/20 px-1.5 text-[10.5px] font-semibold">↵</kbd>
-              {t(isGraded ? 'dashboard.classViewer.quiz.hints.continue' : 'dashboard.classViewer.quiz.hints.check')}
-            </span>
-            {!isGraded ? (
-              <Button size="lg" disabled={!canCheck} onClick={check} className="rounded-xl px-7">
-                <Check className="h-4 w-4" /> {t('dashboard.classViewer.quiz.checkAnswer')}
-              </Button>
-            ) : (
-              <Button size="lg" variant={continueVariant} onClick={next} className="rounded-xl px-7">
-                {isLast && !reviewBeforeResults ? t('dashboard.classViewer.quiz.seeResults') : t('dashboard.classViewer.quiz.continue')} <ArrowRight className="h-4 w-4" />
-              </Button>
-            )}
-            </>}
-          </div>
+          {actions}
         </div>
       </div>
 
@@ -283,4 +317,12 @@ export function FocusStage({
       </aside>}
     </div>
   )
+}
+
+
+function BookMap({wide, ...props}: React.ComponentProps<typeof QuestionMap> & {wide:boolean}) {
+  const [ref, width] = useContainerWidth<HTMLDivElement>()
+  return <div ref={ref} className="cf-question-map">
+    <QuestionMap {...props} expanded={!wide && width>=215 && width<=330}/>
+  </div>
 }

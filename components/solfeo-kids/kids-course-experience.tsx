@@ -1,9 +1,11 @@
 'use client'
 
 import {AurielleProvider} from '@/components/solfeo/aurielle-provider'
+import { LearningSession } from '@/components/learning-progress/session'
+import { SOLFEO_ID } from '@/lib/solfeo/hybrid'
 import {AuthoredPractice} from '@/components/solfeo/authored-practice'
 import type {PracticeActivity} from '@/lib/solfeo/activity-catalog'
-import {KnowledgeChestIcon} from './knowledge-chest-icon'
+import {Chest} from '@/components/course/art/garden'
 import { createContext, useContext, useMemo } from 'react'
 import { useTranslation } from '@/components/language-provider'
 import { useLearningMode } from '@/components/learning-mode/store'
@@ -37,7 +39,7 @@ const LessonContext=createContext<Pick<CourseBookLesson,'module'|'number'|'title
 function LessonContentChest({page,settings}:{page:ManualPage;settings:DemonstrationSettings&{volume?:number}}) {
  const {es}=useBookTranslation()
  return <details className={chestStyles.chest}>
-  <summary><span className={chestStyles.icon} aria-hidden="true"><KnowledgeChestIcon/></span><span><strong>{es?'El cofre del conocimiento':'The knowledge chest'}</strong><small>{es?'Abre para explorar la explicación completa, imágenes y ejemplos de esta página.':'Open to explore this page’s full explanation, images and examples.'}</small></span><span className={chestStyles.plus} aria-hidden="true">＋</span></summary>
+  <summary><span className={chestStyles.icon} aria-hidden="true"><Chest width={40}/></span><span><strong>{es?'El cofre del conocimiento':'The knowledge chest'}</strong><small>{es?'Abre para explorar la explicación completa, imágenes y ejemplos de esta página.':'Open to explore this page’s full explanation, images and examples.'}</small></span><span className={chestStyles.plus} aria-hidden="true">＋</span></summary>
   <div className={chestStyles.contents}><ManualBookPage page={page} settings={settings}/></div>
  </details>
 }
@@ -59,6 +61,7 @@ function SharedLessonPage({page,settings}:{page:ManualPage;settings:Demonstratio
  let scene
  if(book.module===1&&book.number===1){
   const kind=step===1?'history':step===2?'notes':step===3?'letters':step===4?'sounds':undefined
+  if(kind==='notes')return <GardenPage page={{...page,blocks:[{type:'garden-notes'}]}} settings={settings} chest={<LessonContentChest page={page} settings={settings}/>}/>
   if(kind)scene=<GardenPage page={{...page,blocks:[{type:'garden-'+kind}]}} settings={settings}/>
   else if(page.blocks.some(b=>b.kind==='neumes'))return <OriginStory page={page}/>
  }else if(book.module===1&&book.number===2){
@@ -68,7 +71,7 @@ function SharedLessonPage({page,settings}:{page:ManualPage;settings:Demonstratio
  return <div>{scene}<LessonContentChest page={page} settings={settings}/></div>
 }
 
-export function KidsCourseExperience({book,quiz,exercise,headerContext,welcome,activities,pulseScore}:{pulseScore?:ScoreDocument|null;activities?:PracticeActivity[];welcome?:{startHref:string;lessons:string[]};book:CourseBookLesson;quiz:QuizQuestion[];exercise:QuizQuestion[];headerContext:LessonHeaderContext}) {
+export function KidsCourseExperience({resume,book,quiz,exercise,headerContext,welcome,activities,pulseScore}:{resume?:{activity:string;page:number};pulseScore?:ScoreDocument|null;activities?:PracticeActivity[];welcome?:{startHref:string;lessons:string[]};book:CourseBookLesson;quiz:QuizQuestion[];exercise:QuizQuestion[];headerContext:LessonHeaderContext}) {
  const {locale}=useTranslation(),es=locale==='es'
  const kids=useLearningMode()==='kids'
  const authored=useMemo(()=>activities?.map(activity=>function Practice(props:{onComplete:()=>void}){return <AuthoredPractice activity={activity} {...props}/>}),[activities])
@@ -78,8 +81,10 @@ export function KidsCourseExperience({book,quiz,exercise,headerContext,welcome,a
  // tempo and practice progress belong to the lesson, not to its decoration.
  return <AurielleProvider id={book.id}><PulseScoreContext.Provider value={pulseScore}><LessonContext.Provider value={book}><AdventureThemeContext.Provider value={theme}><div className={kids?styles.course:undefined} data-kids-course={kids||undefined}>
  {welcome?(kids?<ModuleWelcome moduleNumber={book.module} {...welcome} headerContext={context}/>:<ClassicModuleWelcome moduleNumber={book.module} {...welcome} headerContext={context}/>):book.exam?
-  book.module===1?<ModuleOneExperience questions={quiz} number={8} nextHref={book.nextHref} headerContext={context}/>:
-  book.module===2?<ModuleTwoExam book={book} headerContext={context}/>:<CourseBookExam book={book} headerContext={context}/>:
-  <FirstSolfeoDocumentLesson book={book} lessonNumber={book.number} questions={quiz} authoredActivities={activities!==undefined||(book.module===3&&(book.number===2||book.number===3))} exerciseQuestions={(book.module===1||book.module===2)&&book.number===1?[]:exercise} childFriendly={kids} headerContext={context} renderPage={SharedLessonPage} renderCover={kids?KidsLessonCover:undefined} practiceRenderers={authored??(book.module===2&&book.number===1?pulsePractices:book.module===1&&book.number===1?noteNamesPractices:undefined)}/>}
+  <LearningSession position={{course:SOLFEO_ID,lesson:book.id,title:headerContext.title,items:['exam'],current:'exam'}}>
+  {book.module===1?<ModuleOneExperience questions={quiz} number={8} nextHref={book.nextHref} headerContext={context}/>:
+  book.module===2?<ModuleTwoExam book={book} headerContext={context}/>:<CourseBookExam book={book} headerContext={context}/>}
+  </LearningSession>:
+  <FirstSolfeoDocumentLesson resume={resume} book={book} lessonNumber={book.number} questions={quiz} authoredActivities={activities!==undefined||(book.module===3&&(book.number===2||book.number===3))} exerciseQuestions={(book.module===1||book.module===2)&&book.number===1?[]:exercise} childFriendly={kids} headerContext={context} renderPage={SharedLessonPage} renderCover={kids?KidsLessonCover:undefined} practiceRenderers={authored??(book.module===2&&book.number===1?pulsePractices:book.module===1&&book.number===1?noteNamesPractices:undefined)}/>}
  </div></AdventureThemeContext.Provider></LessonContext.Provider></PulseScoreContext.Provider></AurielleProvider>
 }

@@ -5,6 +5,6 @@ export function backingPercussion(instrument: Instrument): 'conga' | 'timbale' {
   return instrument === 'timbale' ? 'conga' : 'timbale'
 }
 
-export function backingBandLabel(instrument: Instrument): string {
-  return `Bass · Keys · ${backingPercussion(instrument) === 'conga' ? 'Congas' : 'Timbales'}`
+export function backingBandLabel(instrument: Instrument, locale: 'en' | 'es' = 'en'): string {
+  return `${locale === 'es' ? 'Bajo · Teclado' : 'Bass · Keys'} · ${backingPercussion(instrument) === 'conga' ? 'Congas' : 'Timbales'}`
 }

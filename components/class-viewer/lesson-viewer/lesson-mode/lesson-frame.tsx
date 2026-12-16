@@ -12,7 +12,16 @@ import { cn } from '@/lib/utils'
 
 export type ActionTone = 'neutral' | 'success' | 'danger'
 
+export type LessonPanel = 'score' | 'notes' | 'discussion'
+
 export interface LessonFrameValue {
+  panels?: {
+    active: LessonPanel
+    select: (panel:LessonPanel)=>void
+    host: (element:HTMLDivElement | null)=>void
+    notes: boolean
+    discussion: boolean
+  }
   registerTransport?: (host: HTMLElement | null) => void
   clipsHost?: HTMLElement | null
   actionHost: HTMLElement | null
@@ -20,6 +29,8 @@ export interface LessonFrameValue {
   topClaim: string | null
   claim: (id: string, claim: { tone: ActionTone } | null) => void
   advance: () => void
+  activity?: {title:string; item_type:string}
+  description?: string | null
   teacherName: string | null
   /** Inside a lesson but must not take over the action bar (see OutsideLessonFrame). */
   noClaim?: boolean

@@ -228,3 +228,92 @@
 .soundWave{height:100px;gap:7px}.soundWave>span{display:grid;place-items:center;width:12px;flex-shrink:0;opacity:1;filter:blur(0);transform:translateY(0);transition:transform .45s ease,opacity .55s ease,filter .55s ease}.soundWave i{display:block;transition:height .15s ease}.soundWave[data-sound=low]>span{transform:translateY(var(--arc))}.soundWave[data-sound=high]>span{transform:translateY(calc(-1 * var(--arc)))}.soundWave[data-playing=true][data-sound=low] i,.soundWave[data-playing=true][data-sound=high] i{animation:pitchDot .35s ease-in-out infinite alternate;animation-delay:var(--delay)}.soundWave[data-playing=true][data-sound=short]>span:nth-child(-n+5) i,.soundWave[data-playing=true][data-sound=long] i{animation:durationDot .25s ease-in-out infinite alternate;animation-delay:var(--delay)}.soundWave[data-sound=rest]>span{opacity:0;filter:blur(5px);transform:scale(.4);transition-delay:var(--delay)}@keyframes pitchDot{to{transform:scale(1.35);filter:brightness(1.15)}}@keyframes durationDot{to{height:40px;filter:brightness(1.15)}}@media(prefers-reduced-motion:reduce){.soundWave>span,.soundWave i{transition:none!important;animation:none!important}.soundWave[data-playing=true][data-sound=short]>span:nth-child(-n+5) i,.soundWave[data-playing=true][data-sound=long] i{height:28px}}
 /* Keep the entire sun/moon attached inside the scene, including its rays. */
 .scene .cornerSun{left:4px;top:4px;width:105px;height:105px}.scene .landscape{border-radius:inherit}.scene{width:100%;box-sizing:border-box}@media(max-width:600px){.scene .cornerSun{left:3px;top:3px;width:62px;height:62px}}
+
+/* Shared classroom paper and garden. History's thought bubbles retain their own grid. */
+.scene[data-first-garden] {
+ --garden-card:var(--course-surface,#fffdf7); --garden-line:var(--course-line,#dce8e7);
+ --garden-ink:var(--course-ink,#253653); --garden-accent:var(--course-violet,#7251b1);
+ border:0; border-radius:0; font:700 16px/1.42 var(--course-body); color:var(--garden-ink);
+}
+.scene[data-first-garden]:not(.historyScene) {
+ display:flex; flex-direction:column; padding:0; min-height:max(390px,100cqh);
+}
+.scene:not(.historyScene) > .sceneContent {
+ display:flex; flex-direction:column; align-items:center; flex:1; padding:clamp(16px,2.4cqw,28px) 3.5cqw;
+ margin:0 auto; width:100%; max-width:none;
+}
+.scene:not(.historyScene) .sceneContent > h2 {
+ font:600 clamp(28px,4.45cqw,48px)/1.06 var(--course-head); margin:10px 0 8px; max-width:78%;
+ letter-spacing:-.02em;
+}
+.scene:not(.historyScene) .instruction { max-width:80%; font-size:clamp(15px,1.85cqw,19px); line-height:1.35; margin:0 auto 12px; }
+.scene:not(.historyScene) .eyebrow {
+ width:fit-content; letter-spacing:1.45px; color:var(--course-violet); font:900 12px/1.2 var(--course-body);
+ border-radius:30px; padding:6px 14px; background:var(--garden-card); border:2px solid var(--garden-line);
+}
+.scene .motion { display:flex; position:relative; inset:auto; transform:none; align-items:center; justify-content:space-between;
+ flex-wrap:wrap; gap:10px; padding:10px 16px 14px; border-radius:0; background:var(--garden-card); }
+.scene .mascot p { box-shadow:var(--course-shadow-sm); font-weight:800; }
+.scene .mascot small { display:block; font-size:.94em; font-weight:700; margin-top:5px; }
+.scene .mascot button { cursor:pointer; }
+.scene[data-scene=opening] .sceneContent { display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-rows:auto auto auto auto auto 1fr; align-items:start; }
+.scene[data-scene=opening] .sceneContent > * { grid-column:1/-1; justify-self:center; }
+.scene[data-scene=opening] .friends { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); width:88%; margin:16px 0 24px; padding:20px 0 0; gap:1.4cqw; background:none; }
+.scene .friends .friend {
+ --edge:color-mix(in srgb,currentColor 30%,var(--tile)); width:100%; min-width:0; min-height:0;
+ display:grid; justify-items:center; align-content:center; height:clamp(85px,10.8cqw,118px); padding:6px;
+ border:3px solid var(--edge); box-shadow:0 6px var(--edge); border-radius:clamp(16px,2.7cqw,29px); cursor:pointer;
+}
+.scene .friends .friend:nth-child(even) { top:-6px; }
+.scene .friends .friend:nth-child(3n+2) { top:-11px; }
+.scene .friends .friend strong { margin:3px 0; font:600 clamp(20px,4.5cqw,46px)/1 var(--course-head); }
+.scene .friends .friend[aria-pressed=true] { transform:translateY(-9px); outline:4px solid var(--course-primary); outline-offset:3px; }
+.speaker { position:absolute; top:-36px; padding:4px; background:var(--garden-card); color:var(--course-primary-text); border:2px solid; border-radius:50%; }
+.scene .trail span,.scene[data-scene=opening] .feedback {
+ display:inline-flex; align-items:center; gap:8px; border-radius:26px; border:2px solid var(--garden-line); padding:7px 15px;
+ font:800 15px/1.35 var(--course-body); color:var(--garden-ink); background:var(--garden-card);
+}
+.trail svg { color:var(--course-violet); }
+.scene[data-scene=opening] .sceneContent > .feedback { grid-area:6/2; align-self:end; margin:12px 0 6cqw; max-width:184px; }
+.scene[data-scene=opening] .sceneContent > .mascot { grid-area:6/1; align-self:end; justify-self:start; margin:16px 12px -2cqw 0; align-items:end; width:min(97%,600px); }
+.scene[data-scene=opening] .mascot :is(button,svg) { width:13cqw; height:auto; }
+.scene[data-scene=opening] .mascot p { font-size:clamp(15px,1.65cqw,18px); margin-bottom:3.4cqw; }
+.scene[data-scene=notes] .sceneContent { align-items:start; text-align:left; padding-bottom:0; }
+.scene[data-scene=notes] .instruction { margin:0 0 12px; }
+.scene[data-scene=notes] .feedback { order:1; background:none; margin:0; padding:6px 0; min-height:0; font-size:14px; }
+.scene[data-scene=notes] .mascot { order:2; flex-direction:row-reverse; margin:auto 0 -14px 2%; width:min(34%,315px); align-items:end; z-index:1; }
+.scene[data-scene=notes] .mascot p { font-size:15px; line-height:1.3; margin-bottom:10px; border-radius:20px 20px 4px 20px; }
+.scene[data-scene=notes] .mascot :is(svg,button) { width:7.5cqw; height:auto; }
+@container (max-width:650px) {
+ .scene[data-scene=opening] .friends { grid-template-columns:repeat(4,1fr); row-gap:24px; column-gap:10px; margin:6px 0 22px; width:100%; }
+ .scene[data-scene=opening] .friends .friend { height:75px; top:0; }
+ .scene .trail { gap:4px; }
+ .scene .trail span { font-size:13px; padding:6px; gap:4px; }
+ .scene[data-scene=opening] .sceneContent > .feedback { grid-area:7/1/8/-1; margin:5px auto; max-width:none; min-height:0; font-size:12px; }
+ .scene[data-scene=opening] .sceneContent > .mascot { grid-column:1/-1; }
+ .scene[data-scene=notes] .mascot { width:auto; margin:10px 0; }
+ .scene[data-scene=notes] .mascot :is(svg,button) { width:64px; }
+ .scene:not(.historyScene) .sceneContent > h2,.scene:not(.historyScene) .instruction { max-width:100%; }
+ .scene:not(.historyScene) .eyebrow { font-size:10px; letter-spacing:.9px; max-width:72%; }
+}
+
+.scene[data-scene=routine] .sceneContent { display:grid; align-items:start; gap:10px 2cqw; padding:2.5cqw; grid-template-columns:31% minmax(0,1fr); grid-template-rows:auto auto auto auto 1fr; text-align:left; }
+.scene[data-scene=routine] .sceneContent > h2 { max-width:none; margin:0; font-size:clamp(21px,2.9cqw,32px); }
+.scene[data-scene=routine] .instruction { margin:0; font-size:16px; max-width:none; }
+.scene[data-scene=routine] .mascot { flex-direction:column-reverse; gap:6px; align-items:flex-start; align-self:end; margin:0; }
+.scene[data-scene=routine] .mascot :is(button,svg) { height:clamp(60px,8cqw,90px); }
+@container (max-width:730px) {
+ .scene[data-scene=routine] .sceneContent { display:flex; align-items:stretch; }
+ .scene[data-scene=routine] .mascot { flex-direction:row; }
+}
+@container (min-width:651px) {
+ .scene[data-scene=notes] .sceneContent > .mascot { width:min(47%,390px); margin-bottom:-8cqw; }
+ .scene[data-scene=notes] .sceneContent > .mascot p { font:800 15px/1.25 var(--course-body); padding:10px 14px; margin-bottom:28px; }
+ .scene[data-scene=notes] .sceneContent > .feedback { font:700 13px/1.25 var(--course-body); padding:8px 0; }
+ .scene[data-scene=opening] .sceneContent > .feedback { font:800 14px/1.3 var(--course-body); }
+}
+@container book-page (max-height:580px) and (min-width:651px) {
+ .scene[data-scene=notes] .sceneContent { padding-top:12px; }
+ .scene[data-scene=notes] .sceneContent > h2 { margin-block:5px; }
+ .scene[data-scene=notes] .sceneContent > .instruction { margin-bottom:5px; }
+}

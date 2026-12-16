@@ -1,0 +1,100 @@
+/* Kids course mode. The sheet is portalled, so use the frame and the path as roots. */
+html[data-learning-mode=kids] [data-course-frame] {
+  & [data-dashboard-rail] {
+    border:0; background:var(--course-rail);
+    & button:has(> .cf-rail-icon) { padding-left:0; }
+    & a[data-active] { padding-left:0; color:var(--course-ink); background:transparent; box-shadow:none; }
+    & a[data-active] > span.absolute { display:none; }
+    & .cf-rail-icon {
+      display:grid; place-items:center; width:40px; height:40px; border-radius:50%; flex:none; color:#24314e;
+      background:#a9cdf8; box-shadow:inset 0 -3px #28385230;
+    }
+    & a[data-active=true] .cf-rail-icon { outline:3px solid var(--course-primary); outline-offset:-1px; }
+    & .cf-rail-icon[data-tool=language] { background:#bce79c; }
+    & .cf-rail-icon[data-tool=learning] { background:#ffcf8f; }
+    & .cf-rail-icon:is([data-tool=sun],[data-tool=moon]) { background:#c8b2ec; }
+    & a[data-active]:hover .cf-rail-icon { transform:translateY(-1px); }
+    & a:nth-of-type(2) .cf-rail-icon { background:#8cddd5; }
+    & a:nth-of-type(3) .cf-rail-icon { background:#bce79c; }
+    & a:nth-of-type(4) .cf-rail-icon { background:#ffa3b0; }
+    & a:nth-of-type(5) .cf-rail-icon { background:#c8b2ec; }
+    & a:nth-of-type(6) .cf-rail-icon { background:#ffe887; }
+  }
+  & .cp-menu { background:transparent; border:0; }
+  & .cp-group a[title] { display:grid; place-items:center; min-width:38px; min-height:32px; }
+  & .cp-group .cp-row[data-state=active] .cp-node { box-shadow:0 3px var(--course-primary-deep); animation:none; }
+  & .cf-world, & .cf-world button, & .cf-number { border-radius:30px; }
+  & .cf-world button, & .cf-crumb, & .cf-tab-sub { font-weight:700; }
+  & .cf-number { font-size:14px; }
+  & .cf-tabs > .cf-strip { border-width:2px; }
+  & .cf-strip > :is(a,button) { font-weight:750; }
+  & .cf-tab-indicator { height:4px; }
+  & .cf-strip > [aria-current] .cf-tab-name { font-weight:900; }
+  & :is(.lx-stage,[data-course-scroll]) { border-inline-width:2px; box-shadow:var(--course-shadow-lg); }
+  & [data-course-scroll] { border-bottom-width:2px; }
+  & .lx-bottom > [id] { border-width:2px; box-shadow:var(--course-shadow-lg); }
+  & .cf-footer { min-height:64px; padding-top:10px; }
+  & .cf-footer .lmm-course-footer > nav > * { font-weight:800; }
+  & .cf-footer .lmm-course-footer > nav > :last-child { border-radius:var(--course-r2); }
+}
+html[data-learning-mode=kids] [data-course-layout][data-navigation-collapsed] { background:var(--course-bg); }
+.cp-menu[data-trail] {
+  & .cp-section { border-width:2px; border-radius:var(--course-r3); }
+  & .cp-section[data-open=true] { margin-bottom:8px; }
+  & .cp-section .cp-module a { align-items:center; }
+  & .cp-module strong { font-size:17px; }
+  & .cp-section[data-open=false] strong { font:800 14px/1.3 var(--course-body); }
+  & .cp-medal, & .cp-guide { flex:none; }
+  & .cp-kicker { font-weight:900; }
+  & .cp-module .cp-kicker { color:#7251b1; }
+  & .cp-progress { font-weight:800; }
+  & .cp-progress span { height:9px; }
+  & .cp-rows { border-top:2px solid var(--course-line2); }
+  & .cp-rows .cp-row {
+    display:grid; grid-template-columns:42px minmax(0,1fr) auto; gap:12px; align-items:center;
+    min-height:60px; padding:8px 10px 10px 8px;
+  }
+  & .cp-row:not(:last-child)::before {
+    top:calc(50% + 23px); bottom:-4px; left:25px; width:6px;
+    background:radial-gradient(circle at 3px 3px,var(--course-line) 2.6px,transparent 3px) 0 2px/6px 10px repeat-y;
+  }
+  & .cp-title { font:800 14px/19px var(--course-body); }
+  & .cp-meta { font-size:12px; font-weight:700; line-height:16px; }
+  & .cp-meta b { font-weight:900; }
+  & .cp-activity { font-weight:800; gap:6px; margin-top:3px; }
+  & .cp-segments { max-width:76px; min-width:48px; flex:1; }
+  & .cp-segments i { height:7px; }
+  & .cp-node::after { display:none; }
+  & .cp-node[data-tone] {
+    height:40px; width:40px; margin:0; z-index:1; color:#24314e;
+    border:2.5px solid var(--edge); background:var(--medal); box-shadow:0 3px var(--edge);
+    font:700 18px var(--course-head); animation:none;
+  }
+  & [data-tone="0"] { --medal:#ffa3b0; --edge:#c9566a; }
+  & [data-tone="1"] { --medal:#ffcf8f; --edge:#c98432; }
+  & [data-tone="2"] { --medal:#ffe887; --edge:#b8982a; }
+  & [data-tone="3"] { --medal:#bce79c; --edge:#5e9a3b; }
+  & [data-tone="4"] { --medal:#8cddd5; --edge:#2f8f86; }
+  & [data-tone="5"] { --medal:#a9cdf8; --edge:#4377b8; }
+  & [data-tone="6"] { --medal:#c8b2ec; --edge:#7251b1; }
+  & [data-exam=true] .cp-node { --medal:#ffe08a; --edge:#c99a1e; }
+  & [data-state=active] .cp-node { box-shadow:0 0 0 3px var(--course-tint),0 0 0 6px var(--course-primary); }
+  & [data-state=available] .cp-node { opacity:.82; }
+  & .cp-star, & .cp-lock { position:absolute; right:-8px; bottom:-7px; }
+  & .cp-lock {
+    display:grid; place-items:center; width:20px; height:20px; border-radius:50%;
+    background:var(--course-surface); border:2px solid var(--course-line); color:var(--course-ink);
+  }
+}
+html.dark .cp-menu[data-trail] .cp-module .cp-kicker { color:#c8b2ec; }
+html[data-learning-mode=kids] [data-course-frame] {
+  & [data-kids-course] article[data-book-page]:has([data-first-garden]) { padding:0; }
+  & [data-book-page] [data-reader-content]:has([data-first-garden]) { scrollbar-gutter:auto; }
+  & .cf-book-bar { min-height:70px; }
+  & .cf-book-bar button[data-slot],& .cf-pages a { font-weight:800; }
+  & .cf-pages [data-advance] { color:var(--course-on-primary); background:linear-gradient(var(--course-primary-hi),var(--course-primary)); box-shadow:0 4px var(--course-primary-deep); }
+  & :is([data-book-page],[data-first-garden],[data-quiz-root] section)[data-paused=true] * { animation-play-state:paused!important; }
+}
+@container book-bar (min-width:951px) {
+  html[data-learning-mode=kids] .cf-book-tools button[data-slot] { padding-inline:6px; gap:5px; }
+}

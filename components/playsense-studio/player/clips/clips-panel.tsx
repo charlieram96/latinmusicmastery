@@ -23,6 +23,7 @@ import {
 } from '@/app/actions/playsense-studio';
 
 interface ClipsPanelProps {
+  inTransport?: boolean;
   classItemId: string;
   loopA: number | null;
   loopB: number | null;
@@ -31,6 +32,7 @@ interface ClipsPanelProps {
 }
 
 export function ClipsPanel({
+  inTransport,
   classItemId,
   loopA,
   loopB,
@@ -188,6 +190,12 @@ export function ClipsPanel({
       )}
     </section>
   );
+  if (inTransport) return <Popover>
+    <PopoverTrigger asChild><button type="button" className="st-iconbtn cf-clips" aria-label={st('Saved clips')} title={st('Saved clips')}>
+      <Bookmark size={17}/>{clips.length>0&&<small>{clips.length}</small>}
+    </button></PopoverTrigger>
+    <PopoverContent side="top" align="end" className="w-[min(420px,calc(100vw-24px))] max-h-[min(440px,70dvh)] overflow-y-auto">{panel}</PopoverContent>
+  </Popover>;
   if (mode === 'kids' && frame && !frame.noClaim) {
     return frame.clipsHost ? createPortal(<Popover>
       <PopoverTrigger asChild><button type="button" className="inline-flex items-center gap-1.5 rounded-lg border border-primary/40 px-2 py-1.5 text-xs font-medium hover:bg-primary/10">

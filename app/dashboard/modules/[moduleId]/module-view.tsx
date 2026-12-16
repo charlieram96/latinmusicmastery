@@ -59,10 +59,10 @@ export function ModuleView({
   return (
     <>
       {/* Top Navigation */}
-      <div className="border-b border-border bg-background sticky top-0 z-10 -mx-6 -mt-6 mb-6">
+      <div className="border-b border-border bg-background sticky top-0 z-10 mb-6">
         <div className="px-4 py-3">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-4 flex-1 min-w-0">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-center gap-2 sm:gap-4 flex-1 min-w-0">
               <Button asChild variant="ghost" size="sm">
                 <Link href={`/dashboard/course/${course.id}`}>
                   <ArrowLeft className="w-4 h-4 mr-1" />

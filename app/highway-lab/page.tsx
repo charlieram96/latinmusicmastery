@@ -320,9 +320,9 @@ export default function HighwayLabPage() {
   }
 
   return (
-    <div className="h-screen w-screen flex flex-col bg-[#0a0808] text-[#f1ece6]" style={{ fontFamily: 'Inter, system-ui, sans-serif' }}>
+    <div className="h-dvh w-full flex flex-col bg-[#0a0808] text-[#f1ece6]" style={{ fontFamily: 'Inter, system-ui, sans-serif' }}>
       {/* Top bar */}
-      <header className="flex items-center gap-4 px-4 h-12 border-b border-white/[0.07] flex-shrink-0">
+      <header className="flex flex-wrap items-center gap-2 px-3 py-2 md:gap-4 md:px-4 md:min-h-12 border-b border-white/[0.07] flex-shrink-0">
         <h1 className="text-[13px] font-semibold tracking-[0.18em] uppercase" style={{ fontFamily: 'Montserrat, Inter, sans-serif' }}>
           Highway Lab <span className="text-[#ed8a2c]">· Obsidian Glass</span>
         </h1>
@@ -346,7 +346,7 @@ export default function HighwayLabPage() {
           ))}
         </div>
 
-        <div className="flex items-center gap-1 ml-auto">
+        <div className="flex flex-wrap items-center gap-1 sm:ml-auto">
           {WIDTH_PRESETS.map((p) => (
             <button
               key={p.label}
@@ -367,7 +367,7 @@ export default function HighwayLabPage() {
         </div>
       </header>
 
-      <div className="flex-1 min-h-0 flex">
+      <div className="relative flex-1 min-h-0 flex">
         {/* Stage */}
         <div className="flex-1 min-w-0 flex items-stretch justify-center bg-[#060505]">
           <div
@@ -379,9 +379,9 @@ export default function HighwayLabPage() {
         </div>
 
         {/* Panel */}
-        <div className={`flex-shrink-0 transition-all duration-200 ${panelOpen ? 'w-72' : 'w-7'} bg-[#121010] border-l border-white/[0.07] flex flex-col relative`}>
+        <div className={`flex-shrink-0 transition-all duration-200 max-sm:absolute max-sm:inset-y-0 max-sm:right-0 max-sm:z-10 max-sm:max-w-[85%] ${panelOpen ? 'w-72' : 'w-7'} bg-[#121010] border-l border-white/[0.07] flex flex-col relative`}>
           <button
-            onClick={() => setPanelOpen(!panelOpen)}
+            aria-label="Adjust highway" aria-expanded={panelOpen} onClick={() => setPanelOpen(!panelOpen)}
             className="absolute -left-6 top-3 w-6 h-12 bg-[#191614] rounded-l flex items-center justify-center text-[#9a8f83] hover:text-[#f1ece6] text-xs z-20"
           >
             {panelOpen ? '›' : '‹'}

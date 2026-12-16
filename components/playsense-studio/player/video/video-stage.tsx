@@ -10,6 +10,8 @@
 // We render a tap-to-play overlay before the first interaction; once the
 // user taps, we hand control back to the transport bar.
 
+import {WatchOpening} from '@/components/class-viewer/lesson-viewer/exercise-opening'
+import {useLessonFrame as usePlayerFrame} from '@/components/class-viewer/lesson-viewer/lesson-mode/lesson-frame'
 import { VideoWatermark } from '@/components/playsense-studio/shared/video-watermark';
 import { LessonPresentationOverlay } from '@/components/playsense-studio/shared/lesson-presentation';
 import { lessonPresentationFor } from '@/lib/playsense-studio/lesson-presentation';
@@ -38,7 +40,8 @@ interface VideoStageProps {
 
 export const VideoStage = forwardRef<HTMLVideoElement, VideoStageProps>(
   function VideoStage({ src, poster, className, tracks, onFirstPlay, startLabel, classItemId }, ref) {
-    const [hasPlayed, setHasPlayed] = useState(false);
+    const exerciseOpening=usePlayerFrame()?.activity?.item_type==='EXERCISE'
+  const [hasPlayed, setHasPlayed] = useState(false);
     const videoRef = useRef<HTMLVideoElement | null>(null);
 
     // Merge our local ref with the forwarded ref so the parent still drives
@@ -86,7 +89,8 @@ export const VideoStage = forwardRef<HTMLVideoElement, VideoStageProps>(
             <track key={t.src} kind="subtitles" src={t.src} srcLang={t.lang} label={t.label} />
           ))}
         </video>{classItemId && <ExerciseVideoGuidance watch itemId={classItemId} videoRef={videoRef} />}<VideoWatermark /><LessonPresentationOverlay src={src} />
-        {!hasPlayed && !lessonPresentationFor(src) && !exerciseVideoGuidance[classItemId ?? ''] && (
+        {!hasPlayed && exerciseOpening && !exerciseVideoGuidance[classItemId ?? ''] && <WatchOpening start={handleOverlayClick}/>}
+      {!hasPlayed && !exerciseOpening && !lessonPresentationFor(src) && !exerciseVideoGuidance[classItemId ?? ''] && (
           <button
             type="button"
             onClick={handleOverlayClick}

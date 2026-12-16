@@ -16,6 +16,7 @@ const screen={
 const fireEvent=Object.fromEntries(['click','play','pause','seeking','ended','pointerDown','mouseover'].map(name=>[name,(el:Element)=>act(()=>{el.dispatchEvent(new Event(name.toLowerCase(),{bubbles:true}))})]))
 import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { ClassroomControls } from '../classroom-controls'
 import { TimbalTheater } from '../timbal-theater'
 import { timbalScenes } from '../timbal-scenes'
 const state = vi.hoisted(() => ({mode:'kids',theme:'dark',setTheme:vi.fn()}))
@@ -24,6 +25,22 @@ vi.mock('@/components/theme-provider',()=>({useTheme:()=>state}))
 vi.mock('@/components/language-provider',()=>({useTranslation:()=>({locale:'es'})}))
 afterEach(()=>{cleanup();state.mode='kids';state.theme='dark'})
 describe('Timbal module theater',()=>{
+ it('keeps a new instrument lesson and its quiz inside one board with actions below the pupils',()=>{
+  const {container}=render(<TimbalTheater classId="new" lesson={{module:4,title:'Golpes abiertos',course:'Conga'}}>
+   <section data-quiz-root><h2>Pregunta</h2><ClassroomControls><button>Contestar</button></ClassroomControls></section>
+  </TimbalTheater>)
+  expect(container.querySelectorAll('[data-timbal-classroom]')).toHaveLength(1)
+  expect(container.querySelector('header')?.textContent).toContain('MÓDULO 4')
+  expect(container.querySelector('header h2')?.textContent).toBe('Golpes abiertos')
+  expect(container.querySelector('[data-kids-score-workspace] [data-quiz-root]')?.textContent).toBe('Pregunta')
+  expect(container.querySelector('[data-classroom-dock] button')?.textContent).toBe('Contestar')
+  expect(container.querySelectorAll('[data-object]')).toHaveLength(7)
+ })
+ it('leaves the new instrument lesson unchanged in Classic',()=>{
+  state.mode='classic'
+  const html=renderToStaticMarkup(<TimbalTheater classId="new" lesson={{module:4,title:'Golpes abiertos',course:'Conga'}}><p>Contenido</p></TimbalTheater>)
+  expect(html).toBe('<p>Contenido</p>')
+ })
  it('prepares all fourteen distinct classes, preserving authored video URLs',()=>{
   expect(new Set(timbalScenes.map(s=>s[0])).size).toBe(14)
   for(const scene of timbalScenes){const html=renderToStaticMarkup(<TimbalTheater classId={scene[0]}><video src="/authored.mp4"/></TimbalTheater>);expect(html).toContain(scene[1]);expect(html).toContain('src="/authored.mp4"')}
