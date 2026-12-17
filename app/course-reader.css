@@ -1,9 +1,17 @@
+/* The welcome illustration and tracing board fill the space left by the live narration controls. */
+[data-course-scroll]:has([data-scene=welcome], [data-staff-workshop], [data-lesson-first-frame] > [data-lesson-start]) {
+  /* Leave the narration row above the target when the reader scrolls to a new part. */
+  overflow-anchor:none; scroll-padding-block-start:min(140px,30%);
+  display:grid; grid-template-rows:auto minmax(0,1fr); grid-template-columns:minmax(0,1fr);
+  & > [data-reading-area] { grid-row:2; container:reading / size; }
+}
+
 /* A single fixed-height reading area. Only its current document scrolls. */
 .cf-reader.ws-frame {
   display:grid; padding:0; gap:0; grid-template-rows:minmax(0,1fr) auto; min-width:0;
   height:clamp(460px,75dvh,880px); border:0; background:var(--course-surface); border-radius:0;
 }
-[data-course-layout=book] .cf-reader.ws-frame { height:max(330px,100cqh); }
+[data-course-layout=book] .cf-reader.ws-frame { height:max(330px,100cqh); margin-top:0; }
 .cf-reader.ws-frame > .ws { min-height:0; grid-template-rows:minmax(0,1fr); }
 .cf-reader.ws-frame .ws-music { border-radius:0; background:var(--course-surface); border:none; box-shadow:none; overflow:hidden; }
 .cf-reader.ws-frame .ws-music > .ws-staff { height:100%; min-height:0; }
@@ -38,7 +46,7 @@
 .cf-pages > [data-advance]:active { transform:translateY(2px); }
 .cf-pages > button:disabled { cursor:default; opacity:.5; }
 .cf-book-tools:has([data-narration-state]:not([data-narration-state=idle])) .cf-tool-name { display:none; }
-@container book-bar (max-width:950px) {
+@container book-bar (max-width:900px) {
   .cf-book-tools .cf-tool-name { display:none; }
   .cf-pages > :is(a,button) { padding-inline:10px; font-size:13px; }
 }
@@ -88,10 +96,31 @@
 .cf-page-tip > div p:last-child { font-size:14px; color:var(--course-ink2); }
 @container book-page (max-width:760px) {
   .cf-pairs { grid-template-columns:1fr; }
-  .cf-page-text { padding:20px; gap:14px; }
-  .cf-listen { margin:0 12px 12px; padding:20px 12px; gap:16px; }
+  .cf-page-text { display:contents; }
+  .cf-pairs { padding:20px 16px; gap:14px; grid-template-rows:auto auto auto 1fr auto; }
+  .cf-pairs .cf-page-text aside { grid-row:5; }
+  .cf-listen { margin:0; padding:16px 12px; gap:14px; }
   .cf-listen [data-note-pairs] { gap:7px; }
+  .cf-listen > div:first-child { flex-wrap:wrap; }
+  .cf-listen [data-note-pairs] button { min-width:0; padding:4px; height:clamp(70px,13cqh,92px); }
   .cf-page-text aside { padding:12px; }
+}
+
+/* Keep the page controls reachable at the bottom of short and narrow frames. */
+@container book-bar (max-width:580px) {
+  .cf-book-bar { justify-content:space-between; padding-inline:6px; gap:4px; }
+  .cf-book-bar .cf-book-tools { gap:0; }
+  .cf-book-bar .cf-book-tools button,
+  .cf-book-bar .cf-pages > :is(a,button) { min-width:44px; min-height:44px; padding:0 5px; gap:2px; }
+  .cf-book-bar .cf-pages > [data-advance] { font-size:0; }
+  .cf-pages [data-advance] svg { width:18px; height:18px; margin:0; }
+  .cf-pages .cf-page-prefix { display:none; }
+  .cf-book-bar:has([data-narration-state]:not([data-narration-state=idle])) { justify-content:center; }
+}
+@container book-bar (max-width:398px) {
+  .cf-book-bar { padding-inline:3px; gap:2px; justify-content:space-evenly; }
+  .cf-book-bar .cf-pages > :is(a,button) { padding-inline:2px; }
+  .cf-pages { gap:0; }
 }
 
 /* Solfeo quiz and review. Keep grading and keyboard navigation in QuizRunner. */
@@ -118,7 +147,12 @@
 .cf-question-map button:hover { background:var(--course-tint); }
 .cf-question-map button[aria-current] { color:var(--course-ink); font-weight:650; background:var(--course-raised); border-color:var(--course-line); box-shadow:var(--course-shadow-sm); }
 .cf-question [data-answer-state] { min-height:60px; background:var(--course-raised); border-color:var(--course-line); color:var(--course-ink); box-shadow:var(--course-shadow-sm); font-size:16px; padding:11px 14px; }
-.cf-question [data-answer-state=idle]:hover { border-color:var(--course-primary); }
+/* Letter tiles share a neutral well in both runners. Only the player's
+   existing selection and grading states add a colour. */
+:is(.cf-question,.cf-instrument-quiz) [data-answer-state]:is([data-state=idle],[data-state=dim]) > span:first-child {
+  border-color:var(--course-line2); background:var(--course-well); color:var(--course-ink2);
+}
+:is(.cf-question,.cf-instrument-quiz) [data-answer-state=idle]:hover { border-color:var(--course-primary); }
 .cf-question [data-answer-state=selected] { background:var(--course-tint); border-color:var(--course-primary); box-shadow:0 0 0 2px var(--course-glow),0 6px 20px -8px var(--course-glow); }
 .cf-question [data-answer-state=selected] > span:first-child { background:var(--course-primary); color:var(--course-on-primary); }
 .cf-question [data-answer-state=correct] { background:var(--course-success-tint); border-color:var(--course-success); }
@@ -128,12 +162,35 @@
   grid-column:1/-1; min-width:0; padding:12px 16px; background:var(--course-surface); border-top:1px solid var(--course-line2);
 }
 .cf-check > div,.cf-results-bar,.cf-results-bar > div:last-child { margin:0; display:flex; flex-flow:row wrap; align-items:center; gap:12px; justify-content:space-between; }
-.cf-check > div > button:last-child,.cf-results-bar > div > a {
+.cf-check > div > button:last-child { margin-left:auto; }
+.cf-results-bar > div > a {
   margin-left:auto; min-height:46px; border-radius:12px; background:linear-gradient(var(--course-primary-hi),var(--course-primary));
   color:var(--course-on-primary); font:750 15px var(--course-head); box-shadow:0 3px var(--course-primary-deep),0 6px 18px -6px var(--course-glow);
 }
-.cf-question[data-tone=success] .cf-check > div > button:last-child { background:linear-gradient(var(--course-ok-a),var(--course-ok-b)); color:var(--course-on-ok); box-shadow:0 3px var(--course-ok-deep); }
-.cf-question[data-tone=terracotta] .cf-check > div > button:last-child { background:linear-gradient(var(--course-bad-a),var(--course-bad-b)); color:var(--course-on-bad); box-shadow:0 3px var(--course-bad-deep); }
+/* Keep the response colour on the action strip as well as the selected tile. */
+.cf-question[data-tone=success] .cf-check,
+[data-course-layout] .lx-bottom .lx-action[data-tone=success] {
+  --action-top:var(--course-ok-a); --action-base:var(--course-ok-b);
+  --action-edge:var(--course-ok-deep); --action-label:var(--course-on-ok);
+  background:var(--course-success-tint); border-color:color-mix(in srgb,var(--course-success) 30%,transparent);
+}
+.cf-question[data-tone=terracotta] .cf-check,
+[data-course-layout] .lx-bottom .lx-action[data-tone=danger] {
+  --action-top:var(--course-bad-a); --action-base:var(--course-bad-b);
+  --action-edge:var(--course-bad-deep); --action-label:var(--course-on-bad);
+  background:var(--course-danger-tint); border-color:color-mix(in srgb,var(--course-danger) 30%,transparent);
+}
+.cf-question .cf-check > div > button:last-child,
+[data-course-layout] .lx-bottom .lx-action :is(.lx-primary,[data-primary],[data-lesson-next]) {
+  background:linear-gradient(var(--action-top,var(--course-primary-hi)),var(--action-base,var(--course-primary)));
+  border:0; border-radius:var(--course-r2); color:var(--action-label,var(--course-on-primary));
+  box-shadow:0 4px var(--action-edge,var(--course-primary-deep));
+  font:750 15px/1.25 var(--course-body); text-transform:none; letter-spacing:0;
+  min-height:44px; height:auto; padding:10px 20px; white-space:normal;
+  &:disabled { opacity:.55; box-shadow:none; }
+  &:enabled:hover { filter:brightness(1.06); }
+  &:active:not(:disabled) { transform:translateY(2px); box-shadow:0 2px var(--action-edge,var(--course-primary-deep)); }
+}
 .cf-results { grid-template-columns:clamp(270px,30cqw,340px) minmax(0,1fr); }
 .cf-summary,.cf-review { overflow:auto; padding:24px; min-width:0; }
 .cf-summary {
@@ -177,10 +234,13 @@
   & [data-quiz-question] { min-width:0; padding-left:2cqw; }
   & h2 { font:800 clamp(24px,3.35cqw,38px)/1.12 var(--course-head); letter-spacing:-.034em; overflow-wrap:anywhere; }
   & [data-quiz-answers] { padding-right:2cqw; }
-  & [data-quiz-clip] { background:var(--course-sunken); border-color:var(--course-line2); }
+  &[data-wide=false] [data-quiz-question] { align-self:center; }
+  & [data-quiz-question] button[aria-pressed] { min-width:40px; min-height:40px; }
+  & [data-quiz-clip] { border-radius:var(--course-r3); background:var(--course-sunken); border-color:var(--course-line2); }
   & [data-quiz-clip] > button { color:var(--course-on-primary); background:linear-gradient(var(--course-primary-hi),var(--course-primary)); box-shadow:0 3px var(--course-primary-deep),0 5px 15px var(--course-glow); }
-  & [data-quiz-clip] > div { align-items:center; }
-  & [data-quiz-clip] > div > i { background:var(--course-primary); }
+  & [data-quiz-clip] > div[aria-hidden] { align-items:center; justify-items:center; gap:1px; }
+  & [data-quiz-clip] > div > i { background:var(--course-gold); width:4px; max-width:100%; }
+  & [data-quiz-clip] label input { accent-color:var(--course-primary); }
   & [data-answer-state] { min-height:56px; padding:14px; font:600 15px/1.45 var(--course-body); border-radius:var(--course-r3); border:1.5px solid var(--course-line); background:var(--course-sunken); color:var(--course-ink); }
   & [data-answer-state=selected] { background:var(--course-tint); border-color:var(--course-primary); box-shadow:0 0 0 3px var(--course-glow); }
   & [data-answer-state=selected] > span:first-of-type { border-color:var(--course-primary); background:var(--course-primary); color:var(--course-on-primary); }
@@ -226,7 +286,7 @@
   & i:nth-child(2)::after { width:90%; }
   & svg { position:absolute; top:-8px; right:-5px; color:var(--course-primary-text); }
 }
-@container quiz (max-width:769px) {
+@container quiz (max-width:819px) {
   .cf-instrument-quiz > div { grid-template-rows:auto auto 1fr; gap:14px; align-content:start; }
   .cf-instrument-quiz[data-wide=true] [data-quiz-question] { grid-template-columns:minmax(0,1fr); }
   .cf-instrument-quiz[data-wide=true] [data-quiz-question] > div:last-child { grid-area:auto; }

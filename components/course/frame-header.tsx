@@ -27,11 +27,11 @@ export function FrameHeader({ title, courseTitle, courseHref, moduleTitle, modul
   useEffect(() => {
     if (!open) return
     const key = (e:KeyboardEvent) => {
-      if (e.key === 'Escape') { setOpen(false); more.current?.focus() }
+      if (e.key === 'Escape' && !e.defaultPrevented && !(e.target as Element).closest?.('[data-course-tool]')) { setOpen(false); more.current?.focus() }
     }
     const outside = (e:PointerEvent) => {
       const target = e.target as Element
-      if (!controls.current?.contains(target) && !more.current?.contains(target) && !target.closest('[role=menu]')) setOpen(false)
+      if (!controls.current?.contains(target) && !more.current?.contains(target) && !target.closest('[role=menu], [data-course-tool]')) setOpen(false)
     }
     document.addEventListener('keydown', key)
     document.addEventListener('pointerdown', outside)
@@ -59,6 +59,7 @@ export function FrameHeader({ title, courseTitle, courseHref, moduleTitle, modul
           <button type="button" aria-pressed={mode === 'kids'} onClick={() => setLearningMode('kids')}><Rainbow size={15}/>{t('courseFrame.kids')}</button>
         </div>
         {(current || book) && <div className="cf-prefs"><LanguageToggle/><ThemeToggle/></div>}
+        {current?.tools}
         {children}
         <StudentFullscreenSlot/>
         {settings}

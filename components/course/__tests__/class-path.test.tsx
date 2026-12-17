@@ -70,3 +70,21 @@ it('keeps the selected underline separate from verified checks and preserves all
   expect(host.querySelector('.cf-strip [aria-current] .cf-tab-indicator')).toBeTruthy()
   expect(host.querySelector('.cf-strip [data-part-state=done] [data-completed=true]')).toBeTruthy()
 })
+
+it('keeps the title and target of every numbered quiz in the activity strip', () => {
+  const parts = [
+    {id:'watch',title:'Video',item_type:'VIDEO'},
+    {id:'listen',title:'Sounds',item_type:'QUIZ'},
+    {id:'place',title:'Parts',item_type:'QUIZ'},
+  ]
+  act(() => root.render(<LessonTopBar title="Timbal" courseTitle="Son" courseId="son" classId="one"
+    courseHref="/dashboard/course/son" moduleTitle="Basics" moduleHref="/module" activeIndex={2}
+    parts={parts} completedItemIds={['listen']} onOpenDrawer={vi.fn()} streak={0}/>))
+  const tabs = host.querySelectorAll('.cf-strip a')
+  expect(tabs[0].querySelector('.cf-tab-sub')).toBeNull()
+  expect(tabs[1].querySelector('.cf-tab-sub')?.textContent).toBe('Sounds')
+  expect(tabs[2].querySelector('.cf-tab-sub')?.textContent).toBe('Parts')
+  expect(tabs[2].querySelector('.cf-tab-name')?.textContent).toContain('Quiz 2')
+  expect(tabs[2].getAttribute('href')).toBe('/dashboard/course/son/class/one?itemId=place')
+  expect(tabs[2].getAttribute('aria-current')).toBe('step')
+})

@@ -34,9 +34,10 @@ import { LessonNarration } from '@/components/lesson-narration/lesson-narration'
 import styles from './first-document-lesson.module.css'
 import {Pendulum} from '@/components/playsense-studio/player/transport/chronometer-control'
 import { useContext, useEffect, useLayoutEffect, useRef, useState, type ComponentType } from 'react'
-import { useBookTrail } from '@/components/course/course-navigation'
+import { CourseTool } from '@/components/course/course-tool'
+import { useBookTrail, useCourseNavigation } from '@/components/course/course-navigation'
 import { ActivityStrip, KindIcon } from '@/components/course/activity-strip'
-import { ChevronLeft, ChevronRight, SlidersHorizontal } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Piano, SlidersHorizontal } from 'lucide-react'
 import { useTranslation } from '@/components/language-provider'
 import { Button } from '@/components/ui/button'
 import { useMetronome } from '@/hooks/use-metronome'
@@ -60,7 +61,8 @@ export type CourseBookLesson={courseFarewell?:boolean;noQuiz?:boolean;replaceLeg
 
 /** Class 1 experiment: actual interactive pages, without any video transport. */
 export function FirstSolfeoDocumentLesson({resume,nextHref:nextHrefOverride,exercise=false,headerContext,lessonNumber=1,questions,book,initialTab,childFriendly=false,renderPage:PageRenderer,renderCover:CoverRenderer,renderPractice:PracticeRenderer,practiceRenderers,renderQuiz:QuizRenderer,exerciseQuestions=[],authoredActivities=false}:{resume?:{activity:string;page:number};authoredActivities?:boolean;nextHref?:string;practiceRenderers?:ComponentType<{onComplete:()=>void}>[];renderCover?:ComponentType<{complete:boolean}>;renderPractice?:ComponentType<{onComplete:()=>void}>;renderQuiz?:ComponentType<{questions:QuizQuestion[];classId:string;nextHref:string}>;childFriendly?:boolean;renderPage?:ComponentType<{page:ManualPage;settings:import('./use-note-demonstration').DemonstrationSettings&{volume?:number}}>;exerciseQuestions?:QuizQuestion[];exercise?:boolean;headerContext?:LessonHeaderContext;lessonNumber?:number;questions?:QuizQuestion[];book?:CourseBookLesson;initialTab?:number}) {
- const {locale}=useTranslation(),es=locale==='es'
+ const frame=useCourseNavigation()
+ const {locale,t}=useTranslation(),es=locale==='es'
  const courseSequence=useContext(CourseSequenceContext)
  const resolvedPractices=practiceRenderers??(((book?.module??1)===1&&(book?.number??lessonNumber)===3)?clefPractices:((book?.module??1)===1&&(book?.number??lessonNumber)===4)?ledgerPractices:((book?.module??1)===1&&(book?.number??lessonNumber)===5)?rhythmPractices:((book?.module??1)===1&&(book?.number??lessonNumber)===6)?durationPractices:undefined)
  const practiceCount=book?.practicePerTab?book.practice.length:resolvedPractices?resolvedPractices.length+(book?.includeManualPractice?1:0):1
@@ -160,9 +162,19 @@ export function FirstSolfeoDocumentLesson({resume,nextHref:nextHrefOverride,exer
  const previousDestination=courseSequence.previous??(book?.previousLesson&&{...book.previousLesson,title:bookText(book.previousLesson.title,locale)})??(book?{title:es?'Inicio del módulo':'Module welcome',href:`${nextHref.split('?')[0]}?module=${book.id.replace(/-c\d+$/, '')}`}:undefined)
  const go=(next:number)=>{request.current++;stop();setPage(Math.max(0,Math.min(last,next)))}
  const [paused,setPaused]=useState(false)
+ // The staircase has its own recording selector. Keep the same controls
+ // mounted in the standalone reader and group them with tools in the course.
+ const showChoices=tab<2&&!(tab===0&&currentPage?.blocks.some(b=>b.type==='interactive'&&b.step===2))
+ const showNames=book?.sharedPlaybackControls&&(tab===1||(tab===0&&page!==introPage&&page!==completionPage))
+ const soundControls=(showChoices||showNames)&&<div className="flex flex-wrap items-center gap-3">
+   {showChoices&&<LessonSoundChoice/>}
+   {showNames&&<label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={showPlaybackNames} onChange={e=>setShowPlaybackNames(e.target.checked)}/>{es?'Mostrar nombres al sonar':'Show names during playback'}</label>}
+ </div>
  return <Recorder.Provider value={record}><PlaybackNamesContext.Provider value={{showNames:showPlaybackNames,setShowNames:setShowPlaybackNames,centralized:book?.sharedPlaybackControls,controlId:book?.sharedPlaybackControls?undefined:pages[contentIndex]?.blocks.find(b=>b.vector)?.vector}}><ManualVectorContext.Provider value={book?.vectors??moduleOneVectors}><div data-course-frame ref={lessonTop} className="scroll-mt-3 space-y-5">
  <div data-lesson-first-frame className="space-y-5 [&>header~*]:mx-3 [&>header~*]:max-w-[calc(100%-24px)] md:[&>header~*]:mx-6 md:[&>header~*]:max-w-[calc(100%-48px)]">
-  <LessonHeader title={page===introPage?title:readingTitle} context={headerContext&&repertoire&&page!==introPage?{...headerContext,title:readingTitle}:headerContext} tabs={<ActivityStrip count={sections.length} active={sectionIndex} label={es?'Elementos de la clase':'Class elements'}>
+  <LessonHeader settings={frame&&soundControls?<CourseTool label={t('courseFrame.noteSound')} icon={<Piano size={18}/>}>
+    {soundControls}
+  </CourseTool>:undefined} title={page===introPage?title:readingTitle} context={headerContext&&repertoire&&page!==introPage?{...headerContext,title:readingTitle}:headerContext} tabs={<ActivityStrip count={sections.length} active={sectionIndex} label={es?'Elementos de la clase':'Class elements'}>
     {sections.map((item,i)=>{
       const done=journal?.completed.includes(keys[i])
       return <button key={i} type="button" aria-current={sectionIndex===i?'page':undefined} onClick={()=>selectSection(i)}>
@@ -172,10 +184,7 @@ export function FirstSolfeoDocumentLesson({resume,nextHref:nextHrefOverride,exer
       </button>
     })}
   </ActivityStrip>}/>
-  {tab<2&&<div className="flex flex-wrap items-center gap-3">
-   {!(tab===0&&currentPage?.blocks.some(b=>b.type==='interactive'&&b.step===2))&&<LessonSoundChoice/>}
-   {book?.sharedPlaybackControls&&(tab===1||(page!==introPage&&page!==completionPage))&&<label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={showPlaybackNames} onChange={e=>setShowPlaybackNames(e.target.checked)}/>{es?'Mostrar nombres al sonar':'Show names during playback'}</label>}
-  </div>}
+  {!frame&&soundControls}
   <LessonSoundInHeader.Provider value={tab<2}>
   {tab===0?<SplitWorkspace className="cf-reader" controller={workspace} initialHeight={680} sizing="content" music={
    <article data-paused={childFriendly && paused || undefined} data-book-page data-opening={page===introPage || undefined} data-flow-page={pages[contentIndex]?.blocks.some(b=>b.kind==='pyramid')||(hasRhythmHistory&&(page===1||page===2||page===3))||(hasHistory&&page===1)||octavePage||clefLocationPage||(page===completionPage&&!CoverRenderer&&(book?.module??1)===1&&(book?.number??lessonNumber)===1)||(book&&book.module>=3&&page!==introPage&&page!==completionPage)||undefined} ref={narrationTarget} lang={locale} aria-label={es?'Lección por páginas':'Paged lesson'} className={`${styles.page} ${pages[contentIndex]?.blocks[0]?.type==='manual-cover'?styles.greenPage:''}`} aria-live="polite">

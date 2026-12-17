@@ -3,7 +3,8 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { useId, useLayoutEffect, useRef, useState, type MouseEvent } from 'react'
-import { Award, Check, ChevronDown, ChevronsLeft, ChevronsRight, Clock3, Drum, LockKeyhole, Music2, Play, Trophy, X } from 'lucide-react'
+import { TREBLE_CLEF_PATH } from '@/components/solfeo/treble-clef-path'
+import { Award, Check, ChevronDown, ChevronsLeft, ChevronsRight, Clock3, Drum, LockKeyhole, Play, Trophy, X } from 'lucide-react'
 import type { LessonSidebarProps } from '@/components/class-viewer/lesson-viewer/lesson-sidebar'
 import { useTranslation } from '@/components/language-provider'
 import { LearningReport } from '@/components/learning-progress/report'
@@ -42,7 +43,6 @@ export function ClassPath({ courseId, currentClassId, currentSectionId, sections
   const label = (key: string, params?: Record<string, number | string>) => t('courseFrame.' + key, params)
   const toggle = sheet ? label('closeMenu') : t('dashboard.classViewer.sidebar.' + (collapsed ? 'expandMenu' : 'collapseMenu'))
   const Fold = sheet ? X : collapsed ? ChevronsRight : ChevronsLeft
-  const Tile = solfeo ? Music2 : Drum
   const Guide = solfeo ? Corcheita : Timbalito
   const course = solfeo ? 'solfeo' : courseId.toLowerCase() === 'son-timbal' ? 'son' : 'percussion'
   const trailMode = kids && !collapsed
@@ -84,7 +84,11 @@ export function ClassPath({ courseId, currentClassId, currentSectionId, sections
 
   return <aside data-learning-sidebar data-path={frame} data-trail={trailMode || undefined} data-folded={collapsed} className="cp-menu">
     <div className="cp-head">
-      <Link className="cp-tile" href={solfeo ? SOLFEO_ROUTE : '/dashboard/course/' + courseId} aria-label={courseTitle} onClick={closeSheet}><Tile size={24}/></Link>
+      <Link className="cp-tile" href={solfeo ? SOLFEO_ROUTE : '/dashboard/course/' + courseId} aria-label={courseTitle} onClick={closeSheet}>{solfeo ?
+        <svg aria-hidden="true" width="10" height="30" viewBox="227 99 74 226" fill="none" stroke="currentColor" strokeWidth="15" strokeLinecap="round" strokeLinejoin="round">
+          <path d={TREBLE_CLEF_PATH}/>
+        </svg> : <Drum size={24} aria-hidden/>}
+      </Link>
       {!collapsed && <div className="cp-copy">
         <strong>{courseTitle}</strong>
         <span className="cp-meta">{label(kids ? 'journey' : 'route')} · {label(sections.length === 1 ? 'oneModule' : 'modules', { n: sections.length })}</span>

@@ -29,7 +29,15 @@
  .details > div { padding:9px 14px; }
  .illustration { min-height:145px; }
  .mascot { width:20%; }
- .begin { flex-wrap:wrap; gap:6px; }
+ .begin { flex:1 1 auto; flex-wrap:wrap; gap:6px; }
  .begin button { font-size:17px; padding:10px 16px; }
 }
 @media(prefers-reduced-motion:reduce) { .mascot { animation:none; } }
+@container reading (max-height:620px) {
+ .illustration { min-height:clamp(84px,18cqw,165px); }
+ .cover [data-first-garden][data-scene=welcome] h2 { margin-block:8px; }
+ .edition { margin-top:0; padding-block:6px; }
+ .details > div { padding-block:7px; }
+ .details p,.begin p { font-size:15px; }
+ .begin button { padding-block:11px; min-height:44px; }
+}

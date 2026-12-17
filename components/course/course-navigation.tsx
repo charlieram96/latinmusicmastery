@@ -19,6 +19,7 @@ interface Navigation {
   trail?: Trail
   publish: (path?: Trail) => void
   open: () => void
+  tools?: ReactNode
   header?: HTMLElement | null
 }
 const NavigationContext = createContext<Navigation | null>(null)
@@ -40,9 +41,10 @@ function selectedKey(menu: LessonSidebarProps) {
   return menu.currentClassId ?? menu.currentSectionId ?? menu.courseId
 }
 
-export function CourseNavigation({ menu, trail, header, children }: {
+export function CourseNavigation({ menu, trail, header, tools, children }: {
   menu?: LessonSidebarProps
   trail?: Trail
+  tools?: ReactNode
   header?: HTMLElement | null
   children: ReactNode
 }) {
@@ -56,7 +58,7 @@ export function CourseNavigation({ menu, trail, header, children }: {
   const number = index < 0 ? undefined : (moduleIndex + 1) + '.' + (index + 1)
   const active = trail ?? book
   const value: Navigation = {
-    number, title: menu.courseTitle, moduleNumber: moduleIndex + 1, trail: active, publish, header,
+    number, title: menu.courseTitle, moduleNumber: moduleIndex + 1, trail: active, publish, header, tools,
     moduleHref: section && (section.href ?? moduleOverviewHref(menu.courseId, section.id)),
     open: () => setOpen(true),
   }

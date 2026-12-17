@@ -291,7 +291,14 @@
  .scene .trail span { font-size:13px; padding:6px; gap:4px; }
  .scene[data-scene=opening] .sceneContent > .feedback { grid-area:7/1/8/-1; margin:5px auto; max-width:none; min-height:0; font-size:12px; }
  .scene[data-scene=opening] .sceneContent > .mascot { grid-column:1/-1; }
- .scene[data-scene=notes] .mascot { width:auto; margin:10px 0; }
+ .scene[data-scene=notes] .mascot { width:auto; margin:4px 0 0; }
+ .scene[data-scene=notes] .mascot p { padding:9px 12px; font-size:14px; margin:0; }
+ .scene[data-scene=notes] .instruction { margin-bottom:6px; }
+ .scene[data-scene=notes] .sceneContent > .feedback { font-size:13px; order:2; }
+ .scene[data-scene=opening] .sceneContent > .mascot { width:100%; margin:10px 0 0; }
+ .scene[data-scene=opening] .mascot p { font-size:14px; line-height:1.3; padding:10px 12px; margin:0; }
+ .scene[data-scene=opening] .mascot :is(button,svg) { width:17cqw; }
+ .scene[data-scene=welcome] .motion { justify-content:center; padding:8px 6px 12px; gap:4px; }
  .scene[data-scene=notes] .mascot :is(svg,button) { width:64px; }
  .scene:not(.historyScene) .sceneContent > h2,.scene:not(.historyScene) .instruction { max-width:100%; }
  .scene:not(.historyScene) .eyebrow { font-size:10px; letter-spacing:.9px; max-width:72%; }
@@ -307,7 +314,7 @@
  .scene[data-scene=routine] .mascot { flex-direction:row; }
 }
 @container (min-width:651px) {
- .scene[data-scene=notes] .sceneContent > .mascot { width:min(47%,390px); margin-bottom:-8cqw; }
+ .scene[data-scene=notes] .sceneContent > .mascot { width:min(44%,390px); margin-bottom:max(-9cqw,-84px); }
  .scene[data-scene=notes] .sceneContent > .mascot p { font:800 15px/1.25 var(--course-body); padding:10px 14px; margin-bottom:28px; }
  .scene[data-scene=notes] .sceneContent > .feedback { font:700 13px/1.25 var(--course-body); padding:8px 0; }
  .scene[data-scene=opening] .sceneContent > .feedback { font:800 14px/1.3 var(--course-body); }
@@ -316,4 +323,28 @@
  .scene[data-scene=notes] .sceneContent { padding-top:12px; }
  .scene[data-scene=notes] .sceneContent > h2 { margin-block:5px; }
  .scene[data-scene=notes] .sceneContent > .instruction { margin-bottom:5px; }
+ .scene[data-scene=notes] .sceneContent > h2 { font-size:clamp(26px,6.5cqh,36px); }
+ .scene[data-scene=notes] .sceneContent > .mascot { margin-bottom:-74px; }
+ .scene[data-scene=notes] .sceneContent > .mascot p { margin-bottom:8px; font-size:14px; padding-block:7px; }
+ .scene[data-scene=notes] .sceneContent > .feedback { padding:2px 0; }
+ .scene[data-scene=notes] .mascot :is(button,svg) { width:clamp(48px,12cqh,70px); }
+ .scene[data-scene=opening] .sceneContent { padding-block:12px; }
+ .scene[data-scene=opening] .sceneContent > h2 { font-size:clamp(26px,7cqh,38px); }
+ .scene[data-scene=opening] .friends { margin-block:4px 16px; }
+ .scene[data-scene=opening] .friends .friend { height:clamp(76px,17cqh,96px); }
+ .scene[data-scene=opening] .sceneContent > .mascot { margin-block:8px 0; }
+ .scene[data-scene=opening] .mascot :is(button,svg) { width:clamp(70px,17cqh,104px); }
+ .scene[data-scene=opening] .mascot p { font-size:14px; margin-bottom:0; padding:10px; }
+}
+
+@container book-page (max-height:500px) and (min-width:820px) {
+ .scene[data-scene=notes] .sceneContent > .mascot { order:4; margin:12px 0; }
+ .scene[data-scene=notes] .sceneContent > .feedback { padding-top:5px; }
+}
+@container stage (min-width:761px) and (max-height:620px) {
+ .scene[data-scene=routine] .sceneContent { padding:10px 2cqw; gap:6px 1.5cqw; }
+ .scene[data-scene=routine] .mascot { flex-direction:row; align-items:center; }
+ .scene[data-scene=routine] .mascot p { padding:8px; font-size:13px; line-height:1.3; }
+ .scene[data-scene=routine] .mascot :is(button,svg) { width:54px; height:auto; }
+ .scene[data-scene=routine] .motion { padding-block:6px 10px; }
 }

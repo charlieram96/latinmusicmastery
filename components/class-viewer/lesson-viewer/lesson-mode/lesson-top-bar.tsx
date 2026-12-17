@@ -38,6 +38,7 @@ export function LessonTopBar({ courseTitle, courseHref, moduleTitle, moduleHref,
 }) {
   const { t } = useTranslation()
   const labels = partLabels(parts, t)
+  const multipleQuizzes = parts.filter(part => part.item_type === 'QUIZ').length > 1
   const multipleVideos = parts.filter(part => part.item_type === 'VIDEO').length > 1
   const tabs = parts.length ? <ActivityStrip label={t('dashboard.classViewer.lessonMode.partsLabel')} count={parts.length} active={parts[activeIndex]?.id ?? activeIndex}>
     {parts.map((part, i) => {
@@ -46,6 +47,7 @@ export function LessonTopBar({ courseTitle, courseHref, moduleTitle, moduleHref,
       const state = done ? 'done' : active ? 'active' : 'todo'
       const pct = partProgress(state, active ? activeStatus : undefined)
       const subtitle = part.item_type === 'EXERCISE' || (multipleVideos && part.item_type === 'VIDEO')
+        || (multipleQuizzes && part.item_type === 'QUIZ')
       return <Link key={part.id} aria-current={active ? 'step' : undefined} data-part-state={state} title={part.title}
         href={`/dashboard/course/${courseId}/class/${classId}?itemId=${encodeURIComponent(part.id)}`}>
         <span className="cf-tab-name">

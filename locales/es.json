@@ -94,6 +94,7 @@
     "totalRequests": "Total de solicitudes"
   },
   "courseFrame": {
+    "noteSound": "Sonido de las notas",
     "description": "Descripción del módulo",
     "world": "Modo de aprendizaje",
     "classic": "Clásico",

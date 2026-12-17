@@ -92,7 +92,7 @@
 [data-course-layout] .exercise-guidance-toggle { margin:0; }
 [data-course-layout] .exercise-guidance-tip .lmm-coaching-card { background:#fff9ef; color:#261e17; border:2px solid #f4bd81; border-radius:14px; box-shadow:0 4px 12px #20120a32; }
 [data-course-layout] .exercise-guidance-tip .lmm-coaching-title { color:#261e17; }
-[data-course-layout] [data-lesson-start]:not([data-interactive]) {
+[data-course-layout] [data-lesson-start]:not([data-interactive], [data-book-cover]) {
   background:radial-gradient(ellipse 65% 65% at 50% 38%,var(--course-art-b),var(--course-surface));
   color:var(--course-ink); z-index:26; overflow:auto; padding:clamp(14px,3cqw,42px); align-items:safe center;
   & > div { width:100%; max-width:850px; text-align:center; color:inherit; }
@@ -108,15 +108,23 @@
 [data-course-layout] [data-lesson-video]:not([data-fullscreen=true]) > video { border-radius:var(--course-r2); }
 [data-course-layout] [data-lesson-video] > .exercise-video-guidance { bottom:95px; }
 [data-course-layout] [data-lesson-video] > [data-lesson-start] { bottom:95px; }
+/* Watch cards share the picture with the transport. Allow room for both rows
+   of controls even on a phone in landscape, without stretching the video. */
+@media (max-width:760px) {
+ [data-course-layout] [data-lesson-video][data-shared-exercise-transport=true]:not([data-fullscreen=true]):has(> [data-lesson-start]) > video {
+   min-height:clamp(264px,61vw,312px); object-fit:contain;
+ }
+}
 @container video (max-width:720px) {
  [data-course-layout] [data-lesson-video] > :is(.exercise-video-guidance,[data-lesson-start]) { bottom:145px; }
 }
-@container movie (max-width:550px) {
- [data-course-layout] .cf-picture [data-lesson-start]:not([data-interactive]) {
+@container (max-width:550px) {
+ [data-course-layout] :is(.cf-picture,[data-lesson-video]) [data-lesson-start]:not([data-interactive]) {
    padding:5px 8px;
    & h2 { font-size:clamp(16px,4.5cqw,24px); margin:3px 0; overflow-wrap:anywhere; }
    & > div > p { font-size:12px; margin-block:2px; line-height:1.2; }
    & > div > p:first-child, & > div > p:nth-child(3) { font-size:10px; letter-spacing:.12em; }
+   & > div > div { margin-block:8px; }
    & > div > button { font-size:14px; min-height:44px; margin:4px 0; padding:6px 17px; }
  }
 }
@@ -145,7 +153,12 @@
   & [data-kids-score-workspace] [data-kids-watch-workspace] > div > .relative { height:100cqh; }
   & [data-kids-score-workspace] [data-kids-watch-workspace] .cf-player:not(:fullscreen) { background:transparent; padding:0; height:100%; gap:0; }
   & .cf-player:not(:fullscreen) .ws-footer:has(.ws-dock:empty), & [data-video-transport]:empty { display:none; }
-  & .cf-player .ws[data-layout=side] .ws-media:has(.cf-movie-info) { background:var(--course-surface); border-radius:var(--course-r2); }
+  & .cf-player:not(:fullscreen) .ws[data-layout=side] .ws-media:has(.cf-movie-info) {
+    background:transparent; border-radius:var(--course-r2);
+    & .cf-movie-info { color:#fff7dc; }
+    & .cf-movie-info > small { color:#ffda90; }
+    & .cf-movie-info p { color:inherit; }
+  }
   & .cf-player .ws-score-header { flex-wrap:wrap; gap:3px; padding:5px; }
   & .cf-player .ws-score-summary { display:none; }
   & .cf-player .ws-score-header > div:last-child { flex:auto; }

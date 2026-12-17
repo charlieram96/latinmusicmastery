@@ -1,13 +1,15 @@
 'use client'
 
 import Link from 'next/link'
+import { Search } from 'lucide-react'
+import { CourseTool } from '@/components/course/course-tool'
 import { useState } from 'react'
 import type { LessonSidebarSection } from '@/lib/courses/structure'
 import index from '@/lib/solfeo/course-search-index.json'
 
 const pagesByLesson: Record<string, {es:string[];en:string[]}[]> = index
 
-export function CourseSearch({sections,es}:{sections:LessonSidebarSection[];es:boolean}) {
+export function CourseSearch({sections,es,asTool}:{sections:LessonSidebarSection[];es:boolean;asTool?:boolean}) {
   const [query,setQuery] = useState('')
   const [open,setOpen] = useState(false)
   const phrase = query.trim().normalize('NFC')
@@ -36,7 +38,7 @@ export function CourseSearch({sections,es}:{sections:LessonSidebarSection[];es:b
     return entries
   }).sort((a,b)=>a.rank-b.rank) : []
   const label = es?'Buscar un tema en Solfeo':'Search for a topic in Solfege'
-  return <div role="search" className="relative z-40 shrink-0 border-b bg-background px-3 py-2"
+  const field = <div role="search" className="relative z-40 shrink-0 border-b bg-background px-3 py-2"
     onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget))setOpen(false)}}
     onKeyDown={event=>{if(event.key==='Escape'){setOpen(false);event.currentTarget.querySelector('input')?.focus()}}}>
     <input type="search" aria-label={label} placeholder={label} value={query} className="w-full rounded-md border border-orange-500 bg-background px-3 py-2 text-sm"
@@ -49,4 +51,6 @@ export function CourseSearch({sections,es}:{sections:LessonSidebarSection[];es:b
       </Link>)}
     </div>}
   </div>
+  // Keep the query in the reader when the tool closes and its field unmounts.
+  return asTool ? <CourseTool label={label} icon={<Search size={17}/>}>{field}</CourseTool> : field
 }

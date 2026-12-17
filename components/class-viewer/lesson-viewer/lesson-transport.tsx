@@ -81,7 +81,11 @@ export function LessonTransport({ state, bpm, countdownBeat, click, mix, metrono
       </span>
     </div>
     {inTake
-      ? <Button type="button" variant="chunky-ghost" data-finish-take="" onClick={onFinish} disabled={state === 'countdown'} aria-label={t(`${BASE}.finish`)} title={t(`${BASE}.finish`)}><Check aria-hidden className="h-5 w-5" /></Button>
-      : !kids && <Button type="button" variant="chunky-success" data-primary="" data-transport-start="" disabled={loading} onClick={onStart} aria-label={t(`${BASE}.start`)} title={t(`${BASE}.start`)}><Play aria-hidden className="h-5 w-5" /></Button>}
+      ? <Button type="button" variant="chunky-ghost" data-finish-take="" onClick={onFinish} disabled={state === 'countdown'} aria-label={t(`${BASE}.finish`)} title={t(`${BASE}.finish`)}>
+          <Check aria-hidden className="h-5 w-5" />{t(`${BASE}.finish`)}
+        </Button>
+      : !kids && <Button type="button" variant="chunky-success" data-primary="" data-transport-start="" disabled={loading} onClick={onStart} aria-label={t(`${BASE}.start`)} title={t(`${BASE}.start`)}>
+          <Play aria-hidden className="h-5 w-5" />{t(`${BASE}.start`)}
+        </Button>}
   </>
 }

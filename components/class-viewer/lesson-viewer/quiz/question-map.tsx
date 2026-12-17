@@ -1,6 +1,6 @@
 'use client'
 
-import { Check, Minus, X } from 'lucide-react'
+import { Check, ListChecks, Minus, X } from 'lucide-react'
 import { useTranslation } from '@/components/language-provider'
 import { cn } from '@/lib/utils'
 import { outcomeOf } from '@/lib/quiz/engine'
@@ -44,7 +44,7 @@ export function QuestionMap({
         <span>{t('dashboard.classViewer.quiz.map.checked')} <b>{checked} / {questions.length}</b></span>
       </div>}
       <details open={expanded}>
-      <summary className="cursor-pointer rounded-lg font-heading text-[11.5px] font-bold uppercase tracking-[0.14em] text-primary focus-visible:outline focus-visible:outline-2">{t('dashboard.classViewer.quiz.map.title')} · {questions.length}</summary>
+      <summary className="cursor-pointer rounded-lg font-heading text-[11.5px] font-bold uppercase tracking-[0.14em] text-primary focus-visible:outline focus-visible:outline-2">{compact && <ListChecks className="cf-map-icon" size={16} aria-hidden/>}<span>{t('dashboard.classViewer.quiz.map.title')} · </span>{questions.length}</summary>
       <p className="mt-1 text-xs text-muted-foreground">{es ? 'Elige una pregunta para ir directamente a ella.' : 'Choose a question to jump directly to it.'}</p>
       <ol className="mt-2.5 grid gap-1">
         {questions.map((q, i) => {

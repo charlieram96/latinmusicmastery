@@ -77,3 +77,25 @@
 :global([data-scene=routine]) .trace::before { content:''; position:absolute; inset:20px 0 0; border-top:3px solid var(--course-primary); }
 :global([data-scene=routine]) .trace::after { content:'→'; position:absolute; right:-18px; top:1px; color:var(--course-primary); font-size:26px; }
 :global([data-scene=routine]) .number { color:var(--course-ink); background:var(--course-surface); }
+
+/* Fit both the tracing task and its navigation on a short desktop. */
+@container stage (min-width:761px) and (max-height:620px) {
+ :global([data-course-layout]) .frame {
+   & .practice { padding:12px 2.4cqw; gap:8px; grid-template-rows:auto auto minmax(176px,1fr) auto; }
+   & .practice p { font-size:14px; line-height:1.4; }
+   & header { padding:14px 2.2cqw; }
+   & header h2 { margin-block:10px; font-size:26px; }
+   & .steps { margin:10px 0; }
+   & .steps button { padding:8px; }
+   & .board { min-height:176px; }
+   & footer { padding-block:6px; }
+ }
+ :global([data-scene=routine]) {
+   & .practice { padding:12px; gap:8px; }
+   & .practice p { font-size:14px; }
+   & .board { min-height:170px; }
+   & .steps { gap:8px; margin:2px 0; }
+   & .steps button { padding-block:5px; }
+   & .steps button span { width:28px; height:28px; }
+ }
+}

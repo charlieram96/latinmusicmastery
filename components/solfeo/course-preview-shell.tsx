@@ -52,15 +52,13 @@ export function CoursePreviewShell({sections:source,classId,sectionId,children,c
  const controlsId=useId()
  return <CourseSequenceHeaderProvider><div data-course-frame data-course-layout="book" data-navigation-collapsed={collapsed} data-controls-hidden={hideBar}
   ref={shell} onClickCapture={restartDestination}>
-  <CourseNavigation header={header} menu={{courseId,currentClassId:classId,currentSectionId:sectionId,sections,
+  <CourseNavigation header={header} tools={(courseId===SOLFEO_ID||courseId==='solfeo-infantil-aplicado')&&
+    <CourseSearch es={es} sections={sections} asTool/>} menu={{courseId,currentClassId:classId,currentSectionId:sectionId,sections,
     courseTitle:courseTitle??(es?'Solfeo Aplicado':'Applied Solfege'),courseImageUrl,teacherName:'Raffy Pérez',
     hasAccess:true,collapsed,onToggle:()=>setCollapsed(!collapsed)}}>
     <CourseNavigationDock.Provider value={dock}>
       <div className="cf-book">
-        <div className="cf-book-header">
-          {(courseId===SOLFEO_ID||courseId==='solfeo-infantil-aplicado')&&<CourseSearch es={es} sections={sections}/>}
-          <div ref={setHeader}/>
-        </div>
+        <div className="cf-book-header" ref={setHeader}/>
         <div data-course-scroll id={controlsId} className="group/reading">
           <div className="mx-4 my-2 group-has-[[data-reading-area]_[data-narration-state]]/reading:hidden">
             <LessonNarration target={readingArea} resetKey={JSON.stringify([sectionId,classId,introVisit,kids])} language={locale}/>

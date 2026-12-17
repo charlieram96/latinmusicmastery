@@ -124,6 +124,23 @@
 @keyframes answerJump{0%,100%{transform:translateY(0) rotate(0)}45%{transform:translateY(-15px) rotate(-8deg)}70%{transform:translateY(-7px) rotate(8deg)}}
 @media(prefers-reduced-motion:reduce){.answerFireworks{display:none}[data-kids-reaction=correct] .corcheita{animation:none}}
 
+/* Keep the retry/check controls in reach while reading a long question. */
+:global([data-course-layout=book]) .game {
+ overflow:clip;
+ & > .actions { position:sticky; bottom:0; z-index:2; border-top:1px solid var(--edge); }
+}
+
+/* A hint should leave the retry action and the answer visible together. */
+@container stage (min-width:731px) {
+ .game[data-kids-reaction=wrong] {
+   gap:10px 1.6cqw;
+   & .coach { flex-direction:row; gap:6px; align-items:end; }
+   & .coach .corcheita { width:clamp(56px,7cqw,78px); }
+   & .coach > div { padding:10px 40px 10px 10px; font-size:14px; }
+   & .coach .listen { top:4px; right:3px; width:34px; }
+   & .owlHelp { font-size:14px; }
+ }
+}
 @container stage (max-height:620px) and (min-width:731px) {
  .game { gap:9px 1.5cqw; padding-top:12px; }
  .path { padding-block:3px; }

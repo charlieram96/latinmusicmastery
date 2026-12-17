@@ -65,7 +65,7 @@ interface CoverProps {
 }
 
 export function BookCover({ es, title, moduleNumber, number, octave, pages, exercises, quiz, onStart }: CoverProps) {
-  return <section className={s.page} data-lesson-start>
+  return <section className={s.page} data-lesson-start data-book-cover>
     <div className={s.copy}>
       <div className={s.eyebrow}>{es?'Clase':'Class'} {number} · {es?'Lección':'Lesson'}</div>
       <h2 data-long={title.length>45 ? 'true' : undefined}>{title}</h2>

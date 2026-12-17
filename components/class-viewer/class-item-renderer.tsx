@@ -8,7 +8,7 @@ import { SOBAO_EFFECTS_ITEM_ID, SOBAO_EFFECTS_TITLE } from '@/lib/playsense-stud
 import { Card, CardContent } from '@/components/ui/card'
 import { VideoWatermark } from '@/components/playsense-studio/shared/video-watermark';
 import { Badge } from '@/components/ui/badge'
-import { VideoOff, Music, Drum } from 'lucide-react'
+import { VideoOff, Music, Hourglass, CirclePlay, AudioLines } from 'lucide-react'
 import { LessonWrittenContent } from './lesson-written-content'
 import { PlaysenseStudioPlayer } from '@/components/playsense-studio/player/playsense-studio-player'
 import {
@@ -82,6 +82,14 @@ interface ClassItemRendererProps {
   previewLesson?: boolean
   /** The course teacher, named in the exercise's Watch message. */
   teacherName?: string | null
+}
+
+/** Non-interactive poster for an empty part. The following heading describes its state. */
+function PendingMedia({ exercise = false }: { exercise?: boolean }) {
+  return <div aria-hidden="true" className="cf-pending-media">
+    {exercise ? <AudioLines size={44} strokeWidth={1.25}/> : <CirclePlay size={42} strokeWidth={1.25}/>}
+    <Hourglass size={30}/>
+  </div>
 }
 
 export async function ClassItemRenderer({ item, separateNotes, fallbackText, playerLayout = 'stack', nextHref = null, previewExercise = false, previewLesson = false, initialExercisePart = 'watch', teacherName = null }: ClassItemRendererProps) {
@@ -272,6 +280,7 @@ export async function ClassItemRenderer({ item, separateNotes, fallbackText, pla
           ) : textLesson ? (
             <article className="cf-text-lesson">
               <div>
+                <span className="lx-eyebrow" data-narration-ignore>{t('dashboard.classViewer.itemTypes.lesson')}</span>
                 <h2>{item.title}</h2>
                 {teacherName && <small data-narration-ignore>{teacherName}</small>}
                 {written}
@@ -284,7 +293,7 @@ export async function ClassItemRenderer({ item, separateNotes, fallbackText, pla
             </article>
           ) : (
             <div className="cf-course-state" data-narration-ignore>
-              <VideoOff aria-hidden size={32}/>
+              <PendingMedia/>
               <h2>{t('dashboard.classViewer.states.lesson')}</h2>
               <p>{t('dashboard.classViewer.states.lessonHint')}</p>
             </div>
@@ -415,7 +424,7 @@ export async function ClassItemRenderer({ item, separateNotes, fallbackText, pla
             /></TheaterVideoSlot>
           ) : quizQuestions.length ? null : (
             <div className="cf-course-state">
-              <Drum size={36} aria-hidden/>
+              <PendingMedia exercise/>
               <h2>{t('dashboard.classViewer.states.exercise')}</h2>
               <p>{t('dashboard.classViewer.states.exerciseHint')}</p>
             </div>
