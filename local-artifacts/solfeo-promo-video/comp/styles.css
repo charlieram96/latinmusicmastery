@@ -1,0 +1,61 @@
+/* Solfeo Aplicado promo · 1080 x 1920 · brand tokens follow the marketing site */
+:root {
+  --ink: #0c0907;
+  --ink-2: #15100c;
+  --ink-3: #1f1812;
+  --cream: #f6eee3;
+  --cream-2: rgba(246, 238, 227, .68);
+  --cream-3: rgba(246, 238, 227, .38);
+  --amber: #ffa524;
+  --orange: #f58a1f;
+  --crimson: #ff324d;
+  --grad: linear-gradient(98deg, #ffa524 0%, #ff7a2f 48%, #ff324d 100%);
+  --accent: #f58a1f;            /* notation accent, as --notation-accent on the platform */
+  --f-display: 'Big Shoulders', 'Oswald', 'Arial Narrow', sans-serif;
+  --f-serif: 'Instrument Serif', Georgia, serif;
+  --f-body: 'Hanken Grotesk', system-ui, sans-serif;
+  --f-mono: 'DM Mono', ui-monospace, monospace;
+  --f-music: 'Bravura';
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+body { -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; font-family: var(--f-body); color: var(--cream); }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--ink); }
+#bg, #world, #grain, #vignette, #flash { position: absolute; inset: 0; }
+#world { transform-origin: 50% 50%; }
+#grain { opacity: .075; mix-blend-mode: overlay; pointer-events: none; background-size: 256px 256px; }
+#vignette { pointer-events: none; background: radial-gradient(120% 85% at 50% 46%, rgba(0,0,0,0) 52%, rgba(0,0,0,.52) 100%); }
+#flash { opacity: 0; pointer-events: none; mix-blend-mode: screen; }
+.scene { position: absolute; inset: 0; overflow: hidden; }
+.abs { position: absolute; }
+.center-x { left: 0; right: 0; text-align: center; }
+
+/* type */
+.display { font-family: var(--f-display); font-weight: 900; text-transform: uppercase; letter-spacing: -.012em; line-height: .84; color: var(--cream); }
+.serif { font-family: var(--f-serif); font-weight: 400; letter-spacing: -.01em; line-height: 1.02; }
+.serif-i { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-spacing: -.012em; line-height: 1.04; }
+.mono { font-family: var(--f-mono); font-weight: 500; text-transform: uppercase; letter-spacing: .2em; font-size: 26px; color: var(--cream-2); }
+.grad-text { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+.ln-mask { overflow: hidden; padding: .08em .06em .14em; margin: -.08em -.06em -.14em; }
+.ln, .wd, .ch { display: inline-block; will-change: transform; }
+.ln { display: block; }
+.dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--crimson); vertical-align: middle; }
+
+/* notation */
+.staff { position: absolute; overflow: visible; }
+.staff text { font-family: var(--f-music); }
+.staff .ink { fill: var(--cream); }
+.staff .line { stroke: var(--cream); }
+
+/* phone */
+.phone { position: absolute; transform-style: preserve-3d; }
+.phone .body { position: absolute; inset: 0; border-radius: 86px; background: linear-gradient(145deg, #3a332d 0%, #17130f 38%, #0b0907 70%, #2a241f 100%); box-shadow: 0 0 0 2px rgba(255,255,255,.10) inset, 0 0 0 1px rgba(0,0,0,.9), 0 90px 140px -40px rgba(0,0,0,.85), 0 30px 60px -20px rgba(0,0,0,.6); }
+.phone .screen { position: absolute; inset: 15px; border-radius: 72px; overflow: hidden; background: #000; }
+.phone .screen .layer { position: absolute; inset: 0; background-size: 100% auto; background-repeat: no-repeat; }
+.phone .island { position: absolute; top: 34px; left: 50%; width: 168px; height: 46px; margin-left: -84px; border-radius: 30px; background: #000; z-index: 5; }
+.phone .glare { position: absolute; inset: 15px; border-radius: 72px; pointer-events: none; z-index: 6; background: linear-gradient(118deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,.04) 22%, rgba(255,255,255,0) 40%); mix-blend-mode: screen; }
+.phone .glowline { position: absolute; inset: -2px; border-radius: 88px; pointer-events: none; box-shadow: 0 0 80px 8px rgba(255, 140, 40, .0); }
+
+/* chips */
+.chip { position: absolute; display: flex; align-items: center; gap: 16px; padding: 18px 30px; border-radius: 999px; font-family: var(--f-body); font-weight: 600; font-size: 34px; color: var(--cream); background: rgba(22, 16, 12, .78); border: 1.5px solid rgba(246, 238, 227, .16); box-shadow: 0 24px 50px -18px rgba(0,0,0,.7); white-space: nowrap; }
+.chip.on { background: var(--grad); color: #1c0e04; border-color: transparent; }

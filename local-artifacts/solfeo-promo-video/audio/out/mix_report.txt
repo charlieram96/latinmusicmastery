@@ -1,0 +1,14 @@
+integrated -14.00 LUFS, true peak -1.60 dBTP, duration 60.000 s
+01_hook1       0.40-  1.96  voice  -20.0 dB  score -240.0 dB
+02_hook2       3.05-  4.00  voice  -21.7 dB  score -240.0 dB
+03_title      10.30- 14.57  voice  -20.0 dB  score  -27.3 dB
+04_f1         15.45- 18.39  voice  -19.5 dB  score  -28.7 dB
+05_f2         20.55- 22.27  voice  -19.9 dB  score  -26.9 dB
+06_f3         25.60- 27.86  voice  -19.7 dB  score  -27.3 dB
+07_f4         30.65- 32.96  voice  -19.7 dB  score  -26.4 dB
+08_path       35.55- 39.46  voice  -20.0 dB  score  -28.4 dB
+09_kids       40.65- 44.53  voice  -20.1 dB  score  -30.0 dB
+10a_payoff    45.55- 47.75  voice  -20.2 dB  score  -33.9 dB
+10b_payoff    50.62- 51.88  voice  -19.4 dB  score  -26.7 dB
+11_cta1       53.20- 56.23  voice  -20.2 dB  score  -25.6 dB
+12_cta2       58.05- 59.27  voice  -20.2 dB  score  -29.4 dB

@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Standalone motion-graphics project (plain browser scripts, not part of the app):
+    "local-artifacts/solfeo-promo-video/**",
   ]),
 ]);
 

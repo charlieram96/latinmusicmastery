@@ -1,0 +1,4 @@
+# rendered frames and intermediate audio are reproducible (see README)
+frames/
+audio/out/*.wav
+ffmpeg2pass*
