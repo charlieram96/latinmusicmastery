@@ -1,6 +1,6 @@
 'use client'
 
-import { createContext, useContext, useLayoutEffect, useState, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
 import { LessonSidebar, type LessonSidebarProps } from '@/components/class-viewer/lesson-viewer/lesson-sidebar'
 import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet'
 import { moduleOverviewHref } from '@/lib/courses/structure'
@@ -30,7 +30,7 @@ export const useCourseNavigation = () => useContext(NavigationContext)
 export function useBookTrail(index: number, label: string, done: boolean[]) {
   const publish = useCourseNavigation()?.publish
   const marks = done.map(value => value ? '1' : '0').join('')
-  useLayoutEffect(() => {
+  useEffect(() => {
     if (!publish) return
     publish({ index, label, done: [...marks].map(value => value === '1') })
     return () => publish(undefined)
