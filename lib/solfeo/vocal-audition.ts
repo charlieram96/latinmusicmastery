@@ -1,7 +1,7 @@
 import type {BookAudio} from '@/components/solfeo/use-book-audio'
 import {sungEvents} from './aurielle'
 import {lessonNote} from './notes'
-import {loadPerformance,performanceUrl,vocalUrl,type Singer} from './vocal-playback'
+import {followTempo,loadPerformance,performanceUrl,vocalUrl,type Singer} from './vocal-playback'
 import recordings from './aurielle-recordings.json'
 
 type Note = BookAudio['events'][number]
@@ -51,6 +51,7 @@ export function auditionCue(note:Note,neutral=false,original?:Audition,singer?:S
 export type VocalPassage = {note:Note;buffer:AudioBuffer;cue:Cue;level:number}
 export async function loadPassages(ctx:AudioContext,score:BookAudio,neutral=false,original?:Audition,singer?:Singer){
   const buffers=new Map<string,Promise<AudioBuffer>>()
+  const sustained=new Map<string,AudioBuffer>()
   const notes=sungEvents(score)
   const voices=new Map<number,number>()
   for(const note of notes)voices.set(note.start,(voices.get(note.start)??0)+1)
@@ -62,7 +63,24 @@ export async function loadPassages(ctx:AudioContext,score:BookAudio,neutral=fals
       buffers.set(cue.url,pending)
     }
     const level=original?1:Math.min(1.25,note.gain/.17)/(voices.get(note.start)??1)
-    return {cue,note,buffer:await pending,level}
+    const buffer=await pending
+    // A slow whole note can outlast the recorded “la”. Stretch only its
+    // isolated vowel, never the next syllable or the playback pitch.
+    const available=cue.to-cue.from-.24
+    const required=note.duration*cue.rate
+    if(neutral && available>0 && required>available){
+      const key=cue.url+':'+cue.from+':'+required
+      let held=sustained.get(key)
+      if(!held){
+        const rate=buffer.sampleRate
+        const clip=ctx.createBuffer(1,Math.floor(available*rate),rate)
+        buffer.copyFromChannel(clip.getChannelData(0),0,Math.round(cue.from*rate))
+        held=followTempo(ctx,clip,required/available)
+        sustained.set(key,held)
+      }
+      return {cue:{...cue,from:0,to:held.duration,seconds:held.duration},note,buffer:held,level}
+    }
+    return {cue,note,buffer,level}
   }))
 }
 

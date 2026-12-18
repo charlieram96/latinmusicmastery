@@ -7,3 +7,10 @@ export function solfeoPresentation(kids:boolean,es:boolean){return {
  title:kids?(es?'Solfeo Infantil Aplicado':'Applied Solfege for Kids'):(es?'Solfeo Aplicado':'Applied Solfege'),
  thumbnailUrl:kids?'/local-course-assets/solfeo-infantil-cover.svg':'/local-course-assets/solfeo-aplicado-cover.png',
 }}
+
+// The shared module 10 already uses m11 internally. Never reuse a retired id.
+export const favoritesId='local-solfeo-kids-m13'
+export const isFavorite=(id?:string|null)=>id===favoritesId || !!id?.startsWith(favoritesId+'-c')
+export function visibleSolfeoSections<T extends {id:string}>(sections:T[],kids:boolean) {
+ return kids?sections:sections.filter(s=>!isFavorite(s.id))
+}

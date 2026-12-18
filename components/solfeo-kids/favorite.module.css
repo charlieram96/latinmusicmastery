@@ -1,0 +1,18 @@
+@font-face {
+  font-family: Bravura;
+  src: url('/fonts/notation/bravura.woff2') format('woff2');
+  font-display: swap;
+}
+.page {max-width: 72rem; margin: auto; padding: clamp(.5rem,2vw,1.5rem);}
+.page h2 {font-size:clamp(1.3rem,2.2vw,1.85rem);line-height:1.2;font-weight:800;text-align:center;}
+.heading {display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;margin-block:1rem;font-size:.9rem;}
+.paper {border-width:1px;border-radius:16px;padding:6px 8px;overflow:auto;}
+.paper svg {display:block;width:100%;height:auto;overflow:visible;}
+.paper [data-favorite-note] {cursor:pointer; touch-action:manipulation;}
+.paper [data-favorite-note]:focus-visible,.paper [data-highlight=selected] {outline:2px solid var(--notation-accent);outline-offset:2px;}
+.paper [data-highlight=playing] :global(.vf-notehead) text {fill:var(--notation-accent)!important;}
+.bar {display:flex;align-items:center;gap:.5rem;justify-content:center;flex-wrap:wrap;margin:.8rem 0;}
+.edit {border:1px solid var(--notation-accent);border-radius:14px;padding:10px;}
+.edit label {display:inline-flex;gap:6px;align-items:center;}
+.edit select,.edit input {background:var(--background);border:1px solid var(--notation-accent);padding:6px;border-radius:8px;max-width:100%;}
+.edit input {width:min(26rem,100%);}

@@ -1,0 +1,117 @@
+import {describe, expect, it} from 'vitest'
+import {gradeQuestionScore,hasAnswer} from '@/lib/quiz/grading'
+import {userAnswerLabel} from '@/lib/quiz/labels'
+import {vocalUrl} from '../vocal-playback'
+import {auditionCue} from '../vocal-audition'
+import {demonstrationScore} from '../aurielle'
+import {lessonNote} from '../notes'
+import recordings from '../aurielle-recordings.json'
+import catalog from '../dictation-excerpts.json'
+import {capacity,lessonDictations, makeDictation, scales} from '../dictation-course'
+import {audioSteps, beatsUsed, completeDictation, dictationLabel, measures, withExamDictation, withPitchDictation} from '../pitch-dictation'
+
+describe('Progressive dictations in the displayed course order',()=>{
+  it('introduces durations after 1.5, then the two sharp keys after the corresponding lessons',()=>{
+    expect(lessonDictations(1,2)).toBeNull()
+    for(const lesson of [3,4,5]){
+      for(const {plan,notes} of lessonDictations(1,lesson)!){
+        expect(plan.rhythm).toBe(false)
+        expect(notes).toHaveLength(2)
+      }
+    }
+    expect(makeDictation(1,6,0).plan.rhythm).toBe(true)
+    expect([1,2,3].map(n=>makeDictation(4,n,0).plan.key)).toEqual(['C','G','D'])
+    expect(lessonDictations(10,61)).toBeNull()
+    expect([1,21,41,60].map(n=>makeDictation(10,n,2).plan.bars)).toEqual([4,6,6,6])
+    expect(audioSteps(['F#4/8','R/16','C#5/16'])).toEqual([
+      {index:0,pitch:'F#4',beats:.5,frequency:expect.closeTo(369.994,2)},
+      {index:1,beats:.25},
+      {index:2,pitch:'C#5',beats:.25,frequency:expect.closeTo(554.365,2)},
+    ])
+  })
+
+  it('checks all three training rounds and the independent assessment in every teaching lesson',()=>{
+    let total=0
+    for(const [m,count] of [6,6,11,16,8,2,6,4,3,60].entries()) {
+      for(let n=1;n<=count;n++){
+        const rounds=lessonDictations(m+1,n)
+        if(!rounds) continue
+        total++
+        const id=(m+1)+'.'+n
+        expect(new Set(rounds.map(r=>r.notes.join(' '))).size,id).toBe(4)
+        for (const {plan,notes} of rounds){
+          const bars=measures(notes)
+          expect(bars,id).toHaveLength(plan.bars)
+          expect(plan.bars).toBeLessThanOrEqual(6)
+          expect(bars.map(beatsUsed),id).toEqual(bars.map(()=>capacity(plan)))
+          expect(completeDictation({pitches:notes,listens:1},plan),id).toBe(true)
+          const audio=audioSteps(notes,plan)
+          expect(audio.reduce((a,b)=>a+b.beats,0)).toBeCloseTo(plan.bars*plan.beats)
+          expect(audio.every(step=>!step.pitch||scales[plan.key].includes(step.pitch))).toBe(true)
+          if (m<3) expect(plan.key).toBe('C')
+        }
+        const {plan,notes}=rounds[3]
+        const [q]=withPitchDictation([],id,true,rounds[3])
+        const answer={pitches:notes,listens:2}
+        expect(gradeQuestionScore(q,answer),id).toBe(1)
+        expect(userAnswerLabel(q,answer)).toBe(dictationLabel(notes,true))
+        expect(hasAnswer(q,{...answer,pitches:notes.slice(0,-1)})).toBe(false)
+        expect(hasAnswer(q,{...answer,listens:0})).toBe(false)
+        if (plan.rhythm) expect(gradeQuestionScore(q,{...answer,pitches:notes.map(t=>t.replace(/^[^/]+\//,'R/'))})).toBe(0)
+      }
+    }
+    expect(total).toBe(120)
+  })
+
+  it('only uses available lesson recordings, with complete excerpts inside the recording',()=>{
+    const meters=new Set<string>()
+    for(const [dest,rounds] of Object.entries(catalog)){
+      const [m,l]=dest.split('.')
+      for(const row of rounds){
+        const [a,b]=row.source.split('.')
+        expect(+a<+m || (+a===+m && (l==='exam'||+b<=+l)),dest).toBe(true)
+        expect(row.offset).toBeGreaterThanOrEqual(0)
+        const length=(row.meter==='6/8'?2:+row.meter[0])*60/row.bpm*row.music.split('|').length
+        expect(row.offset+length).toBeLessThanOrEqual(row.seconds+.001)
+        for(const singer of ['aurielle','liam'] as const)expect(vocalUrl(row.take,singer)).toBeTruthy()
+        meters.add(row.meter)
+      }
+    }
+    expect(meters).toEqual(new Set(['2/4','3/4','4/4','6/8']))
+  })
+
+  it('keeps all nine exam dictations gradable and rejects invalid lengths and off-key notes',()=>{
+    for(let m=1;m<=9;m++){
+      const [q]=withExamDictation([],'exam-'+m,false,m)
+      const pitches=q.correct_answer!.split(' ')
+      expect(gradeQuestionScore(q,{listens:3,pitches})).toBe(1)
+      for (const token of ['R/32','C#3/2','G9/8','R/0','R/1/2','C4']) {
+        expect(hasAnswer(q,{listens:1,pitches:[token,...pitches.slice(1)]})).toBe(false)
+      }
+    }
+  })
+
+  it('has a matching neutral syllable in both voices for every pitch in the course',()=>{
+    const checked=new Set<string>()
+    for(const [id,rounds] of Object.entries(catalog)){
+      const [m,n]=id.split('.')
+      for(const version of rounds.keys()){
+        const {notes,plan}=makeDictation(+m,+n,version,n==='exam')
+        const score=demonstrationScore(audioSteps(notes,plan),plan.bpm)
+        expect(score.duration,id).toBeCloseTo(plan.bars*plan.beats*60/plan.bpm)
+        for(const event of score.events){
+          if(checked.has(event.pitch))continue
+          checked.add(event.pitch)
+          const key='la/'+lessonNote(event.pitch).midi
+          const [take]=recordings.cues[key as keyof typeof recordings.cues]
+          for(const singer of ['aurielle','liam'] as const){
+            const cue=auditionCue(event,true,undefined,singer)
+            expect(cue.url).toBe(vocalUrl(String(take),singer))
+            expect(cue.rate).toBe(1)
+          }
+        }
+      }
+    }
+    expect([...checked]).toEqual(expect.arrayContaining(['F#4','C#5','C4']))
+  })
+})

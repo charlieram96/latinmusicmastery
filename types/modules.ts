@@ -169,6 +169,7 @@ export interface PiecePlacementOptions {
 }
 
 export type QuestionOptions =
+  | {presentation:'pitch-dictation';plan:import('@/lib/solfeo/dictation-course').DictationPlan}
   | import('@/components/class-viewer/lesson-viewer/quiz/staff-note-input').StaffNoteOptions
   | import('@/lib/solfeo/meter-workshop').MeterDrawingOptions
   | {presentation:'staff-drawing';answerLabel:string}

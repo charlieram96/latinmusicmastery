@@ -25,7 +25,8 @@ export function QuestionInput(props: QuestionInputProps) {
   if((q.options as {presentation?:string})?.presentation==='rhythm-drawing')return <RhythmDrawingInput key={q.id} {...props}/>
   if((q.options as {presentation?:string})?.presentation==='staff-drawing')return <StaffDrawingInput key={q.id} {...props}/>
   if((q.options as {presentation?:string})?.presentation==='meter-drawing')return <MeterDrawingInput key={q.id} {...props}/>
-  if((q.options as {presentation?:string})?.presentation==='staff-note-drawing')return <StaffNoteInput key={q.id} {...props}/>
+  const presentation=(q.options as {presentation?:string})?.presentation
+  if(presentation==='staff-note-drawing'||presentation==='pitch-dictation')return <StaffNoteInput key={q.id} {...props}/>
   if((q.options as {presentation?:string})?.presentation==='accidental-placement')return <AccidentalPlacementInput key={q.id} {...props}/>
   if((q.options as {presentation?:string})?.presentation==='symbol-trace')return <SymbolTraceInput key={q.id} {...props}/>
   switch (q.question_type) {

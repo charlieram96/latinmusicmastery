@@ -3,10 +3,11 @@ import {useSolfeoResume} from './local-course-resume'
 import {CourseDetailView,type CourseDetailViewProps} from '@/app/dashboard/course/[courseId]/course-detail-view'
 import {useLearningMode} from '@/components/learning-mode/store'
 import {useTranslation} from '@/components/language-provider'
-import {solfeoPresentation} from '@/lib/solfeo/hybrid'
+import {solfeoPresentation,visibleSolfeoSections} from '@/lib/solfeo/hybrid'
 
 export function SolfeoCourseDetails({sections,description,descriptionKids}: {sections:CourseDetailViewProps['sections'];description:string;descriptionKids:string}){
  const kids=useLearningMode()==='kids',es=useTranslation().locale==='es'
+ sections=visibleSolfeoSections(sections,kids)
  const presentation=solfeoPresentation(kids,es)
  const {syllabus,overview,remaining}=useSolfeoResume(sections)
  const items=sections.flatMap(s=>s.classes.flatMap(c=>c.items))

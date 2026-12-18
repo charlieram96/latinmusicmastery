@@ -1,13 +1,19 @@
 'use client'
+import {C_MAJOR_OCTAVE} from '@/lib/solfeo/notes'
+import {DictationQuizInput} from '@/components/solfeo/pitch-dictation'
 import {useState} from 'react'
 import {useTranslation} from '@/components/language-provider'
 import {Button} from '@/components/ui/button'
 import type {QuestionInputProps} from './input-props'
 export type StaffNoteOptions={presentation:'staff-note-drawing';meter:string;answerLabel:string;withArticulation?:boolean}
-const pitches=['C4','D4','E4','F4','G4','A4','B4','C5','D5','E5','F5']
+const pitches=[...C_MAJOR_OCTAVE.map(note=>note.name),'D5','E5','F5']
 const values=[{dur:1,glyph:'\uE1D2',es:'Redonda',en:'Whole'},{dur:2,glyph:'\uE1D3',es:'Blanca',en:'Half'},{dur:4,glyph:'\uE1D5',es:'Negra',en:'Quarter'},{dur:8,glyph:'\uE1D7',es:'Corchea',en:'Eighth'}]
 /** Shared mouse, touch and keyboard note entry: no answer-dependent hints. */
-export function StaffNoteInput({question,answer,isGraded,onChange}:QuestionInputProps){
+export function StaffNoteInput(props:QuestionInputProps){
+ if((props.question.options as {presentation?:string})?.presentation==='pitch-dictation')return <DictationQuizInput {...props}/>
+ return <SingleStaffNote {...props}/>
+}
+function SingleStaffNote({question,answer,isGraded,onChange}:QuestionInputProps){
  const {locale}=useTranslation(),es=locale==='es'
  let initial:{pitch?:string;dur?:number;mark?:string}={};try{initial=JSON.parse(typeof answer==='string'?answer:'{}')}catch{}
  const [pitch,setPitch]=useState<string|null>(initial.pitch??null),[dur,setDur]=useState<number|null>(initial.dur??null)

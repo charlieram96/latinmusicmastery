@@ -1,0 +1,19 @@
+.choice {
+  cursor: pointer;
+  touch-action: manipulation;
+  outline: none;
+}
+.choice ellipse, .choice path {opacity: .16;}
+.choice[aria-pressed=true], .choice:focus-visible {color: var(--notation-accent);}
+.choice[aria-pressed=true] ellipse, .choice[aria-pressed=true] path,
+.choice:focus-visible ellipse, .choice:focus-visible path {opacity: 1;}
+.choice:focus-visible rect {
+  stroke: var(--notation-accent);
+  stroke-width: 1.5;
+}
+@media (hover: hover) {
+  .choice[aria-pressed=false]:hover ellipse, .choice[aria-pressed=false]:hover path {opacity: .65;}
+}
+@media (prefers-contrast: more) {
+  .choice ellipse, .choice path {opacity: .55;}
+}

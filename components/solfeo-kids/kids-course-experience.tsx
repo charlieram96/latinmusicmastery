@@ -1,4 +1,5 @@
 'use client'
+import {FavoriteMusicPage} from './favorite-music-page'
 
 import {AurielleProvider} from '@/components/solfeo/aurielle-provider'
 import { LearningSession } from '@/components/learning-progress/session'
@@ -34,7 +35,7 @@ import {OriginStory} from './origin-story'
 import { useBookTranslation } from '@/components/solfeo/use-book-translation'
 import styles from './kids.module.css'
 
-const LessonContext=createContext<Pick<CourseBookLesson,'module'|'number'|'title'|'vectors'|'courseFarewell'>>({module:1,number:1,title:'',vectors:{}})
+const LessonContext=createContext<Pick<CourseBookLesson,'module'|'number'|'title'|'vectors'|'courseFarewell'|'favorite'> & {editor?:boolean}>({module:1,number:1,title:'',vectors:{}})
 
 function LessonContentChest({page,settings}:{page:ManualPage;settings:DemonstrationSettings&{volume?:number}}) {
  const {es}=useBookTranslation()
@@ -56,6 +57,7 @@ function KidsLessonCover({complete}:{complete:boolean}) {
 function SharedLessonPage({page,settings}:{page:ManualPage;settings:DemonstrationSettings&{volume?:number}}) {
  const kids=useLearningMode()==='kids'
  const book=useContext(LessonContext)
+ if(book.favorite)return <FavoriteMusicPage number={book.number} settings={settings} editor={!!book.editor}/>
  if(!kids||book.courseFarewell||page.blocks.some(b=>b.vector&&(book.vectors[b.vector]?.repertoire||b.vector==='10bc05760e6b9d68')))return <ManualBookPage page={page} settings={settings}/>
  const step=page.blocks.find(b=>b.type==='interactive')?.step
  let scene
@@ -71,7 +73,7 @@ function SharedLessonPage({page,settings}:{page:ManualPage;settings:Demonstratio
  return <div>{scene}<LessonContentChest page={page} settings={settings}/></div>
 }
 
-export function KidsCourseExperience({resume,book,quiz,exercise,headerContext,welcome,activities,pulseScore}:{resume?:{activity:string;page:number};pulseScore?:ScoreDocument|null;activities?:PracticeActivity[];welcome?:{startHref:string;lessons:string[]};book:CourseBookLesson;quiz:QuizQuestion[];exercise:QuizQuestion[];headerContext:LessonHeaderContext}) {
+export function KidsCourseExperience({resume,book,quiz,exercise,headerContext,welcome,activities,pulseScore,editor=false}:{editor?:boolean;resume?:{activity:string;page:number};pulseScore?:ScoreDocument|null;activities?:PracticeActivity[];welcome?:{startHref:string;lessons:string[]};book:CourseBookLesson;quiz:QuizQuestion[];exercise:QuizQuestion[];headerContext:LessonHeaderContext}) {
  const {locale}=useTranslation(),es=locale==='es'
  const kids=useLearningMode()==='kids'
  const authored=useMemo(()=>activities?.map(activity=>function Practice(props:{onComplete:()=>void}){return <AuthoredPractice activity={activity} {...props}/>}),[activities])
@@ -79,8 +81,8 @@ export function KidsCourseExperience({resume,book,quiz,exercise,headerContext,we
  const context={...headerContext,courseTitle:es?`Solfeo Aplicado · Mundo ${kids?'infantil':'clásico'}`:`Applied Solfege · ${kids?'Kids':'Classic'} world`}
  // Keep the reader at the same React position across mode changes: page, activity,
  // tempo and practice progress belong to the lesson, not to its decoration.
- return <AurielleProvider id={book.id}><PulseScoreContext.Provider value={pulseScore}><LessonContext.Provider value={book}><AdventureThemeContext.Provider value={theme}><div className={kids?styles.course:undefined} data-kids-course={kids||undefined}>
- {welcome?(kids?<ModuleWelcome moduleNumber={book.module} {...welcome} headerContext={context}/>:<ClassicModuleWelcome moduleNumber={book.module} {...welcome} headerContext={context}/>):book.exam?
+ return <AurielleProvider id={book.id}><PulseScoreContext.Provider value={pulseScore}><LessonContext.Provider value={book.favorite?{...book,editor}:book}><AdventureThemeContext.Provider value={theme}><div className={kids?styles.course:undefined} data-kids-course={kids||undefined}>
+ {welcome?(kids?<ModuleWelcome moduleNumber={book.module} favorites={!!book.favorite} {...welcome} headerContext={context}/>:<ClassicModuleWelcome moduleNumber={book.module} {...welcome} headerContext={context}/>):book.exam?
   <LearningSession position={{course:SOLFEO_ID,lesson:book.id,title:headerContext.title,items:['exam'],current:'exam'}}>
   {book.module===1?<ModuleOneExperience questions={quiz} number={8} nextHref={book.nextHref} headerContext={context}/>:
   book.module===2?<ModuleTwoExam book={book} headerContext={context}/>:<CourseBookExam book={book} headerContext={context}/>}

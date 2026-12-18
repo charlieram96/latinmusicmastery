@@ -1,0 +1,95 @@
+@font-face {
+  font-family: Bravura;
+  src: url('/fonts/notation/bravura.woff2') format('woff2');
+  font-display: swap;
+}
+.board {
+  container-type: inline-size;
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  text-align: center;
+}
+.layout, .input {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.instructions {
+  margin: 0 auto;
+  max-width: 54rem;
+  text-wrap: balance;
+  line-height: 1.55;
+}
+.score {
+  width: 100%;
+  margin-inline: auto;
+  border: 1px solid var(--notation-border);
+  border-radius: 14px;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+.score[data-count="1"] {max-width: 37rem;}
+.score[data-count="2"] {max-width: 56rem;}
+@media (pointer: coarse) {
+  .score:not([data-count="1"]) > svg[role="group"] {--touch-scale: 1.4;}
+  .score:is([data-count="4"],[data-count="5"],[data-count="6"]) > svg[role="group"] {--touch-scale: 2;}
+}
+.score > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+}
+.event {
+  cursor: pointer;
+  touch-action: manipulation;
+  outline: none;
+}
+.event:focus-visible rect:first-child {
+  stroke: var(--notation-accent);
+  stroke-width: 1.5;
+}
+.marker {fill: transparent;}
+.score .caption {font-size: 12px; font-weight: 600; fill: var(--notation-muted);}
+.score [data-editing=true] .marker {fill: var(--notation-accent); fill-opacity: .14;}
+.score [data-editing=true] .caption {fill: var(--notation-accent);}
+.score [data-playing=true] .marker {fill: var(--notation-accent); fill-opacity: 1;}
+.score [data-playing=true] .caption {fill: var(--notation-paper);}
+.tools {
+  display: grid;
+  gap: 6px;
+  max-width: 27rem;
+  margin-inline: auto;
+}
+.values {
+  display: grid;
+  grid-template-columns: 4.5rem repeat(5,minmax(0,1fr));
+  align-items: center;
+  gap: 5px;
+  text-align: left;
+  font-size: .82rem;
+}
+.board .values button {
+  min-width: 0;
+  height: 46px;
+  padding: 0 !important;
+  color: var(--notation-ink);
+  border-color: var(--notation-accent);
+}
+.board .values button svg[data-rhythm-value] {
+  width: 100% !important;
+  height: 42px !important;
+  color: var(--notation-ink);
+}
+@container (max-width: 22rem) {
+  .values {grid-template-columns: repeat(5,minmax(0,1fr));}
+  .values strong {grid-column: 1 / -1;}
+}

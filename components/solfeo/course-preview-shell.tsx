@@ -5,16 +5,21 @@ import { useJournal } from '@/components/learning-progress/session'
 import { CourseNavigation } from '@/components/course/course-navigation'
 import { ControlToggle } from '@/components/course/control-toggle'
 import { projectSolfeo } from '@/lib/courses/learning-progress'
-import { SOLFEO_ID, solfeoPresentation } from '@/lib/solfeo/hybrid'
+import Link from 'next/link'
+import { Button } from '@/components/ui/button'
+import { isFavorite, visibleSolfeoSections, SOLFEO_ID, solfeoPresentation } from '@/lib/solfeo/hybrid'
 import { CourseSequenceHeaderProvider, CourseNavigationDock, CourseSequenceContext } from './course-sequence-navigation'
-import { useLearningMode } from '@/components/learning-mode/store'
+import { setLearningMode, useLearningMode } from '@/components/learning-mode/store'
 import { useId, useState, useRef, useLayoutEffect, type ReactNode, type MouseEvent } from 'react'
 import type { LessonSidebarSection } from '@/components/class-viewer/lesson-viewer/lesson-sidebar'
 import { useTranslation } from '@/components/language-provider'
 
 export function CoursePreviewShell({sections:source,classId,sectionId,children,courseId='12468ffa-f23f-4e89-b2a2-ac28ffec3540',courseTitle,courseImageUrl='/local-course-assets/solfeo-aplicado-cover.png'}:{courseId?:string;courseTitle?:string;courseImageUrl?:string;sections:LessonSidebarSection[];classId:string|null;sectionId:string;children:ReactNode}) {
  const {records,enabled}=useJournal()
- const sections=enabled&&courseId===SOLFEO_ID?projectSolfeo(source,records):source
+ const kids=useLearningMode()==='kids'
+ const blocked=!kids&&isFavorite(sectionId)
+ const visible=visibleSolfeoSections(source,kids)
+ const sections=enabled&&courseId===SOLFEO_ID?projectSolfeo(visible,records):visible
  const readingArea=useRef<HTMLDivElement>(null)
  const shell=useRef<HTMLDivElement>(null)
  useLayoutEffect(()=>{
@@ -23,11 +28,10 @@ export function CoursePreviewShell({sections:source,classId,sectionId,children,c
   fit();window.addEventListener('resize',fit)
   const observer=new ResizeObserver(fit);if(element.parentElement)observer.observe(element.parentElement)
   return()=>{window.removeEventListener('resize',fit);observer.disconnect()}
- },[])
+ },[blocked])
  const ordered=sections.flatMap(section=>section.classes)
  const currentIndex=ordered.findIndex(item=>item.id===classId)
  const sequence=currentIndex<0?{}:{previous:ordered[currentIndex-1],current:ordered[currentIndex],next:ordered[currentIndex+1]}
- const kids = useLearningMode() === 'kids'
 
  const [introVisit,setIntroVisit]=useState(0)
  const restartDestination=(event:MouseEvent<HTMLDivElement>)=>{
@@ -50,6 +54,11 @@ export function CoursePreviewShell({sections:source,classId,sectionId,children,c
  const [header,setHeader]=useState<HTMLDivElement|null>(null)
  const [hideBar,setHideBar]=useState(false)
  const controlsId=useId()
+ if(blocked)return <div className="space-y-4 p-6 text-center">
+  <p>{es?'Esta colección pertenece al Mundo Infantil.':'This collection belongs to Kids World.'}</p>
+  <Button onClick={()=>setLearningMode('kids')}>{es?'Entrar al Mundo Infantil':'Open Kids World'}</Button>
+  <Button asChild variant="outline"><Link href={sections.at(-1)?.href??'/dashboard/courses'}>{es?'Volver al curso':'Back to course'}</Link></Button>
+ </div>
  return <CourseSequenceHeaderProvider><div data-course-frame data-course-layout="book" data-navigation-collapsed={collapsed} data-controls-hidden={hideBar}
   ref={shell} onClickCapture={restartDestination}>
   <CourseNavigation header={header} tools={(courseId===SOLFEO_ID||courseId==='solfeo-infantil-aplicado')&&

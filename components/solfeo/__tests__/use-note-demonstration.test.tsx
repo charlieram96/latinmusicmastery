@@ -16,7 +16,9 @@ it('schedules count-in, whole notes and clicks on the same audio clock and cance
  }
  vi.stubGlobal('AudioContext',FakeAudio)
  const {result}=renderHook(()=>useNoteDemonstration({bpm:100,countInBars:1}))
- await act(async()=>result.current.play([{frequency:261.6256,beats:4,index:0},{frequency:293.6648,beats:4,index:1}]))
+ const onFirstNote=vi.fn()
+ const score=[{frequency:261.6256,beats:4,index:0},{frequency:293.6648,beats:4,index:1}]
+ await act(async()=>result.current.play(score,{onFirstNote}))
  const notes=scheduled.filter(o=>o.frequency.value<500),clicks=scheduled.filter(o=>o.frequency.value>=1000)
  expect(notes[0].start.mock.calls[0][0]).toBeCloseTo(12.43)
  expect(notes[1].start.mock.calls[0][0]-notes[0].start.mock.calls[0][0]).toBeCloseTo(2.4)
@@ -24,6 +26,21 @@ it('schedules count-in, whole notes and clicks on the same audio clock and cance
  expect(clicks[4].start.mock.calls[0][0]).toBe(notes[0].start.mock.calls[0][0])
  act(()=>result.current.stop());expect(result.current.playing).toBe(false)
  for(const voice of scheduled)expect(voice.stop).toHaveBeenCalledTimes(2)
+ act(()=>vi.advanceTimersByTime(3000))
+ expect(onFirstNote).not.toHaveBeenCalled()
+ await act(async()=>result.current.play(score,{onFirstNote}))
+ act(()=>vi.advanceTimersByTime(2400))
+ expect(onFirstNote).not.toHaveBeenCalled()
+ act(()=>vi.advanceTimersByTime(6000))
+ expect(onFirstNote).toHaveBeenCalledOnce()
+ act(()=>result.current.stop())
+ scheduled.length=0
+ await act(async()=>result.current.play([{...score[0],beats:.5},score[1]],{pickupBeats:.5}))
+ const accents=scheduled.filter(o=>o.frequency.value===1400)
+ expect(accents[1].start.mock.calls[0][0]).toBeCloseTo(13.03)
+ const pickup=scheduled.find(o=>o.frequency.value<500)!
+ expect(pickup.start.mock.calls[0][0]).toBeCloseTo(12.73)
+ act(()=>result.current.stop())
 })
 it('recreates a closed audio context so notes remain playable after an audio reset',async()=>{
  vi.useFakeTimers()
@@ -119,4 +136,41 @@ it.each([[2,2],[3,2],[4,2],[2,3],[3,3],[4,3]])('uses one full preparation measur
  act(()=>vi.advanceTimersByTime(40));expect(result.current.count).toBe(beats);expect(result.current.active).toBeNull()
  act(()=>vi.advanceTimersByTime(beats*750));expect(result.current.count).toBe(0);expect(result.current.active).toBe(0);expect(result.current.beatNumber).toBe(1)
  act(()=>result.current.stop())
+})
+
+it.each([2,3,4])('keeps the %i-beat pickup on every replay with the ongoing click off',async beats=>{
+ vi.useFakeTimers()
+ const starts:{hz:number;time:number}[]=[]
+ class FakeAudio {
+  currentTime=0;destination={};resume=vi.fn().mockResolvedValue(undefined);close=vi.fn()
+  createOscillator(){
+   const frequency={value:0}
+   return {frequency,connect:vi.fn(),disconnect:vi.fn(),stop:vi.fn(),start:(time:number)=>starts.push({hz:frequency.value,time})}
+  }
+  createGain(){return {gain:{setValueAtTime:vi.fn(),linearRampToValueAtTime:vi.fn()},connect:vi.fn(),disconnect:vi.fn()}}
+ }
+ vi.stubGlobal('AudioContext',FakeAudio)
+ const {result}=renderHook(()=>useNoteDemonstration({metronome:false,bpm:75,countInBars:1,beatsPerBar:beats}))
+ const onFirstNote=vi.fn()
+ for(const cancel of [true,false,false]){
+  starts.length=0
+  onFirstNote.mockClear()
+  await act(async()=>result.current.play([{frequency:392,beats,index:0}],{neutral:true,onFirstNote}))
+  const clicks=starts.filter(v=>v.hz>=1000)
+  expect(clicks).toHaveLength(beats)
+  expect(starts.find(v=>v.hz===392)?.time).toBeCloseTo(.03+beats*.8)
+  act(()=>vi.advanceTimersByTime(35))
+  for(let i=0;i<beats;i++){
+   if(i)act(()=>vi.advanceTimersByTime(800))
+   expect(clicks[i].time).toBeCloseTo(.03+i*.8)
+   expect(result.current.count).toBe(beats-i)
+   expect(result.current.active).toBeNull()
+   expect(onFirstNote).not.toHaveBeenCalled()
+  }
+  if(cancel)act(()=>result.current.stop())
+  act(()=>vi.advanceTimersByTime(800))
+  expect(result.current.count).toBe(0)
+  expect(onFirstNote).toHaveBeenCalledTimes(cancel?0:1)
+  act(()=>result.current.stop())
+ }
 })

@@ -1,14 +1,15 @@
 import type { BookAudio } from '@/components/solfeo/use-book-audio'
 import {performanceKey} from './aurielle'
+import favoriteTakes from '../solfeo-kids/favorite-takes.json'
 import recordings from './aurielle-recordings.json'
 
 export type Singer = 'aurielle' | 'liam'
 export type CourseSound = 'piano' | Singer
 
-const recorded = new Set<string>(recordings.keys)
+const recorded = new Set<string>([...recordings.keys,...favoriteTakes])
 const lessons = new Set<string>(recordings.lessons)
 const clips: Record<string,string> = recordings.quiz
-export const hasVocalLesson = (id='') => lessons.has(id.replace('local-solfeo-kids-', 'local-solfeo-'))
+export const hasVocalLesson = (id='') => /^local-solfeo-kids-m13-c(0[1-9]|[1-4][0-9]|50)$/.test(id) || lessons.has(id.replace('local-solfeo-kids-', 'local-solfeo-'))
 export function vocalUrl(key:string,singer:Singer='aurielle') {
   if (!recorded.has(key)) return null
   const version = singer === 'liam' ? '?v=grave1' : ''
@@ -78,7 +79,8 @@ export async function loadPerformance(ctx:AudioContext,url:string,seconds:number
   }
 }
 
-export function startPerformance(ctx:AudioContext,buffer:AudioBuffer,at:number,volume:number){
+export type VoiceExcerpt={take:string;seconds:number;offset:number;length:number}
+export function startPerformance(ctx:AudioContext,buffer:AudioBuffer,at:number,volume:number,clip?:VoiceExcerpt){
   const node=ctx.createBufferSource(),gain=ctx.createGain()
   node.buffer=buffer
   gain.gain.value=volume
@@ -86,6 +88,13 @@ export function startPerformance(ctx:AudioContext,buffer:AudioBuffer,at:number,v
   gain.connect(ctx.destination)
   node.onended=()=>{node.disconnect();gain.disconnect()}
   const when=Math.max(ctx.currentTime,at)
-  node.start(when,when-at)
+  if(clip){
+    const length=Math.max(0,clip.length-(when-at))
+    gain.gain.setValueAtTime(0,when)
+    gain.gain.linearRampToValueAtTime(volume,when+Math.min(.008,length/4))
+    gain.gain.setValueAtTime(volume,when+length-Math.min(.04,length/3))
+    gain.gain.linearRampToValueAtTime(0,when+length)
+    node.start(when,clip.offset+(when-at),length)
+  }else node.start(when,when-at)
   return node
 }

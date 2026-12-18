@@ -67,6 +67,7 @@
 .focus { display: grid; gap: 18px; }
 .stageHead { min-width: 0; max-width: 820px; }
 .stageCol { min-width: 0; width: 100%; max-width: 820px; }
+.stageCol:has([data-pitch-dictation]) { max-width: none; }
 .map { display: block; min-width: 0; grid-row: 2; }
 .stageCol { grid-row: 3; }
 .lessonMap { grid-column: 1 / -1; min-width: 0; }
@@ -84,6 +85,12 @@
   .stageCol { grid-column: 1; grid-row: 2; }
   .map { display: block; position: sticky; top: 20px; grid-column: 2; grid-row: 2; }
 }
+/* Use the map above the staff when a second column would squeeze the score. */
+@container quiz (1000px <= width < 1230px) {
+  .focus:has([data-pitch-dictation]) { grid-template-columns: minmax(0, 1fr); }
+  .focus:has([data-pitch-dictation]) .map { position: static; grid-column: 1; grid-row: 2; }
+  .stageCol:has([data-pitch-dictation]) { grid-row: 3; }
+}
 .tilesWide { display: grid; }
 @container quiz (min-width: 760px) { .tilesWide { grid-template-columns: 1fr 1fr; } }
 
@@ -99,6 +106,7 @@
 }
 @container quiz (min-width: 900px) {
   .sheetGrid { grid-template-columns: 1fr 1fr; }
+  .sheetGrid > section:has([data-pitch-dictation]) { grid-column: 1 / -1; min-width: 0; }
   .span { grid-column: 1 / -1; }
 }
 

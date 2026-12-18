@@ -27,6 +27,9 @@ const authorize = cache(async (write: boolean, outline: boolean, targetCourse: s
   const { data: course } = await client.from('courses').select('id,instrument,is_fundamentals').eq('id', targetCourse).single()
   if (!course || !await canAccessCourse(client, user.id, course, false)) throw new Error('Course access required')
 })
+export async function requireSolfeoLessonAccess() {
+  await authorize(false, false, courseId)
+}
 function entry(file: string) {
   // Newly imported audio settings have a content-derived identity, never a caller-supplied path.
   const value = files[file] ?? ((/^local-artifacts\/studio-preview\/audio-sources\/[a-f0-9]{64}\.json$/.test(file) || /^local-artifacts\/studio-preview\/backups\/[a-f0-9-]+(?:-before-clear)?-\d+\.json$/.test(file)) ? {bucket, key:`releases/${manifest.release}/${file}.zip`} : undefined)

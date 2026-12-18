@@ -1,3 +1,4 @@
+import {completeDictation,readDictation,dictationLabel,questionPlan} from '@/lib/solfeo/pitch-dictation'
 import {isConductingAnswer} from '@/lib/solfeo/conducting-assessment'
 import type { QuizQuestion } from '@/types/modules'
 import { timbalSoundKind } from './timbal-sounds'
@@ -71,6 +72,7 @@ export function gradeQuestionScore(q: QuizQuestion, answer: unknown): number {
 /** Grade a boolean-scored question against the student's answer. */
 export function gradeQuestion(q: QuizQuestion, answer: unknown): boolean {
   const opts = (q.options ?? {}) as Record<string, unknown>
+  if (opts.presentation === 'pitch-dictation') return completeDictation(answer,questionPlan(q)) && readDictation(answer,questionPlan(q)).pitches.join(' ') === q.correct_answer
   if(opts.presentation==='meter-drawing' && opts.mode==='conduct') return isConductingAnswer(answer,q.correct_answer??'')
   switch (q.question_type) {
     case 'multiple_choice':
@@ -105,6 +107,7 @@ export function gradeQuestion(q: QuizQuestion, answer: unknown): boolean {
 
 /** Whether the student has provided enough of an answer to allow grading. */
 export function hasAnswer(q: QuizQuestion, answer: unknown): boolean {
+  if ((q.options as {presentation?:string})?.presentation === 'pitch-dictation') return completeDictation(answer,questionPlan(q))
   if (
     q.question_type === 'fill_in_blank' ||
     q.question_type === 'matching_pairs' ||
@@ -122,6 +125,7 @@ export function hasAnswer(q: QuizQuestion, answer: unknown): boolean {
 /** Friendly label for the correct answer, used on the results review. */
 export function correctAnswerLabel(q: QuizQuestion): string {
   const opts = (q.options ?? {}) as Record<string, unknown>
+  if (opts.presentation === 'pitch-dictation') return dictationLabel((q.correct_answer ?? '').split(' '), q.question === q.question_es)
   if(String(opts.presentation).startsWith('rhythm-drawing')||opts.presentation==='staff-drawing'||opts.presentation==='meter-drawing')return String(opts.answerLabel??'')
   if (q.question_type === 'multiple_choice') {
     const choices = (opts.choices as Choice[]) ?? []

@@ -16,21 +16,25 @@ import { AdventureThemeContext, adventureThemes } from './adventure-theme'
 import s from './module-welcome.module.css'
 import {bookText} from '@/lib/solfeo/book-translation'
 
-export function ModuleWelcome({moduleNumber,startHref,lessons,headerContext}:{moduleNumber:number;startHref:string;lessons:string[];headerContext:LessonHeaderContext}) {
+export function ModuleWelcome({moduleNumber,startHref,lessons,headerContext,favorites=false}:{favorites?:boolean;moduleNumber:number;startHref:string;lessons:string[];headerContext:LessonHeaderContext}) {
  const {locale}=useTranslation(),es=locale==='es'
  const router=useRouter()
  const welcomeTop=useRef<HTMLDivElement>(null)
  const [started,setStarted]=useState(false)
- useEffect(()=>{if(started)welcomeTop.current?.scrollIntoView({block:'start',behavior:'instant'})},[started])
  useEffect(()=>setStarted(false),[moduleNumber])
+ useEffect(()=>{if(started)welcomeTop.current?.scrollIntoView({block:'start',behavior:'instant'})},[started])
  const [discovery,setDiscovery]=useState(0)
  const music=useNoteDemonstration({bpm:140,metronome:false,countInBars:0,volume:.3})
  const playEntrance=()=>{void music.play([523.25,659.25,783.99,659.25,698.46,880,783.99,1046.5].map((frequency,index)=>({frequency,index,beats:index===7?1.5:.5})),{preview:true}).catch(()=>{})}
  const narration=useRef<HTMLDivElement>(null)
  const theme=adventureThemes[moduleNumber-1]??adventureThemes[0]
- const name=es?theme.es:theme.en
+ const name=favorites?(es?'Escucha, lee y canta':'Listen, read and sing'):(es?theme.es:theme.en)
  const officialTitle=bookText(headerContext.module,locale)
- const discoveries=moduleNumber===1?[
+ const discoveries=favorites?[
+  {icon:'🎵',title:es?'Tus lecciones favoritas':'Your favorite songs',text:es?'Elige una de las 50 partituras. Toca una nota para descubrir cómo suena.':'Pick one of the 50 scores. Tap a note to hear it.'},
+  {icon:'🎤',title:es?'Canta conmigo':'Sing along',text:es?'Escucha la voz femenina o masculina y canta los nombres de las notas.':'Listen to the female or male voice and sing the note names.'},
+  {icon:'🎹',title:es?'Ahora con el piano':'Now with piano',text:es?'Vuelve al piano. ¿Puedes cantar la melodía sin ayuda de la voz?':'Switch to piano. Can you sing the melody without the voice?'},
+ ]:moduleNumber===1?[
   {icon:'🌱',title:es?'Las notas tienen nombre':'Notes have names',text:es?'Conoceremos a Do, Re, Mi, Fa, Sol, La y Si. Escucharemos sus sonidos y haremos crecer flores musicales.':'Meet Do, Re, Mi, Fa, Sol, La and Si. We will hear their sounds and grow musical flowers.'},
   {icon:'🏡',title:es?'Una casita para las notas':'A home for notes',text:es?'Construiremos cinco líneas y descubriremos cuatro espacios. Esa casita se llama pentagrama.':'We will build five lines and discover four spaces. This home is called the staff.'},
   {icon:'🗝️',title:es?'Signos que nos cuentan música':'Symbols that tell us music',text:es?'La clave nos ayudará a leer las notas. Después conoceremos figuras y silencios: cuándo suena la música y cuándo descansa.':'The clef will help us read notes. Then we will meet note values and rests: when music sounds and when it rests.'}
@@ -50,7 +54,7 @@ export function ModuleWelcome({moduleNumber,startHref,lessons,headerContext}:{mo
     <p className={s.promise}>{es?'Toca una sorpresa para conocer lo que aprenderemos. Toca a Corcheíta para seguir descubriendo.':'Tap a surprise to discover what we will learn. Tap Corcheita to keep exploring.'}</p>
     <div className={s.path} role="group" aria-label={es?'Descubre el módulo':'Discover the module'}>{discoveries.map((item,i)=><button key={item.title} onClick={()=>setDiscovery(i)} aria-pressed={discovery===i} className={s.stop}><span aria-hidden="true">{item.icon}</span><strong>{item.title}</strong></button>)}</div>
     <p className={s.promise} aria-live="polite">{selected?.text}</p></>}
-    <p className={s.promise}>{es?'Primero te enseñamos. Después practicamos. Y al final, ¡jugamos a descubrir!':'First we teach you. Then we practise. Finally, we play and discover!'}</p>
+    {!favorites&&<p className={s.promise}>{es?'Primero te enseñamos. Después practicamos. Y al final, ¡jugamos a descubrir!':'First we teach you. Then we practise. Finally, we play and discover!'}</p>}
     <div className={s.actions}><button className={s.explore} onClick={()=>setDiscovery(discovery<0?0:-1)}>{discovery<0?(es?'🌱 Descubrir el módulo':'🌱 Discover the module'):(es?'Volver a la bienvenida':'Back to welcome')}</button><Link className={s.start} href={startHref}>{es?'Empezar':'Start'} <span aria-hidden="true">→</span><small>{lessons[0]}</small></Link></div>
    </GardenFrame><VideoWatermark staticStage/>
   </div>

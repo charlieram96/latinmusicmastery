@@ -1,10 +1,13 @@
+import {favoriteSection} from './favorite-section'
+import {isFavorite} from '../solfeo/hybrid'
+import {favorites} from './favorites'
 import {readLocalSolfeo} from '@/lib/courses/local-solfeo-draft'
 import {localQuestions} from '@/lib/courses/local-solfeo-questions'
 import {localActivities} from '@/lib/courses/local-solfeo-activities'
 import {localizeRow} from '@/lib/i18n/localize'
 import { mergePracticeQuestions } from '@/lib/solfeo/practice-policy'
 import { publishedContentEnabled } from '@/lib/release/content'
-import { readReleaseDocument } from '@/lib/release/documents'
+import { readReleaseDocument, requireSolfeoLessonAccess } from '@/lib/release/documents'
 /** Independent file-backed course. No remote mutation or fallback is allowed. */
 import { headers } from 'next/headers'
 import { readFile } from 'node:fs/promises'
@@ -33,7 +36,9 @@ type KidsOutline = {courseId:string;title:string;title_es:string;description:str
 export async function readKidsOutline() {
  const [outline, classic] = await Promise.all([read<KidsOutline>('structure.json'), readLocalSolfeo()])
  const activeSections = new Set(classic.sections.map(section => section.id))
- return {...outline, sections: outline.sections.filter(section => activeSections.has(section.id.replace('local-solfeo-kids-', 'local-solfeo-')))}
+ const sections=outline.sections.filter(section => activeSections.has(section.id.replace('local-solfeo-kids-', 'local-solfeo-')))
+ if(!sections.some(section=>isFavorite(section.id)))sections.push(favoriteSection())
+ return {...outline,sections}
 }
 export function rekeyQuestions(questions:QuizQuestion[],classId:string,kind='quiz') {
  return questions.map((q,i)=>({...q,id:`${classId}-${kind}-q${i+1}`,class_item_id:`${classId}-${kind}`}))
@@ -44,7 +49,15 @@ export async function readKidsLesson(id:string,locale:string) {
  if(index<0)return null
  const moduleNumber=Number(id.match(/-m(\d+)/)![1]),number=Number(id.slice(-2))
  let book:CourseBookLesson
- if(moduleNumber===1){
+ if(isFavorite(id)){
+  if(publishedContentEnabled())await requireSolfeoLessonAccess()
+  const song=favorites[number-1]
+  if(!song)return null
+  const title=locale==='es'?song.title:song.en
+  book={id,module:11,number,displayModule:11,displayNumber:number,title,lessonOnly:true,
+    favorite:{bpm:song.bpm,beats:song.meter[0]===6?2:song.meter[0]},
+    pages:[{title,blocks:[]}],practice:[],vectors:{},nextHref:''}
+ }else if(moduleNumber===1){
   const teaching=moduleOneTeachingLessons[number-1]
   book={id,module:moduleNumber,number,title:teaching?.title??classes[index].title_es??classes[index].title,pages:teaching?.pages??[],practice:teaching?.practice??[],vectors:moduleOneSource.vectors as CourseBookLesson['vectors'],nextHref:'',exam:number===8}
  }else {
@@ -53,7 +66,7 @@ export async function readKidsLesson(id:string,locale:string) {
   const source=JSON.parse(publishedContentEnabled()?await readReleaseDocument(file):await readFile(path.join(process.cwd(),file),'utf8')) as CourseBookLesson
   book={...source,id}
  }
- book.nextHref=classes[index+1]?`${KIDS_ROUTE}?class=${classes[index+1].id}`:'/dashboard/courses'
+ book.nextHref=classes[index+1]&&(!isFavorite(classes[index+1].id)||isFavorite(id))?`${KIDS_ROUTE}?class=${classes[index+1].id}`:'/dashboard/courses'
  if(book.lessonOnly)return {book,quiz:[],exercise:[]}
  if((moduleNumber===2&&(number===5||number===7))||(moduleNumber===3&&(number===1||number===2||number===3))){const canonical=id.replace('local-solfeo-kids-','local-solfeo-');const quiz=(await localQuestions(canonical+'-quiz')).map(q=>localizeRow({...q},locale==='es'?'es':'en',['question','explanation','options'])!);return {book,quiz,exercise:[]}}
  if(moduleNumber===1||(moduleNumber===2&&(number===2||number===3||number===4||number===6))){
