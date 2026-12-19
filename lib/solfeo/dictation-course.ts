@@ -1,4 +1,5 @@
 import {C_MAJOR_OCTAVE} from './notes'
+import {moduleOneSequence} from './module-one-assessment'
 import excerpts from './dictation-excerpts.json'
 
 export const dictationPitches = C_MAJOR_OCTAVE.map(note => note.name)
@@ -8,7 +9,7 @@ export const scales = {
   D: ['D4','E4','F#4','G4','A4','B4','C#5','D5','E5'],
 }
 export type Excerpt = {
-  source:string; page:number; example:number; first:number
+  source:string; page:number; exercise?:number; example:number; first:number
   take:string; seconds:number; offset:number
 }
 export type DictationPlan = {
@@ -35,14 +36,11 @@ export function makeDictation(module:number,lesson:number,version:number,exam=fa
   const entry=catalog[module+'.'+(exam?'exam':lesson)]?.[exam?0:version]
   if(!entry)throw Error('Unknown dictation '+[module,lesson,version,exam].join('/'))
   const {music,meter,key,bpm,...excerpt}=entry
-  // 1.5 in the original files is now the first dictation (displayed as 1.2).
-  // Hold two familiar scale pitches individually before moving to pairs.
-  if(module===1 && lesson===5 && !exam && version<2){
-    return {notes:[dictationPitches[version*4]+'/1'],
-      plan:{key:'C',beats:4,bars:1,bpm:80,rhythm:true,introductory:true}}
-  }
-  const introductory=!music.includes('/')
-  const notes=music.split(' ').map(token=>introductory?token+'/4':token)
+  const [sourceModule,sourceLesson]=excerpt.source.split('.').map(Number)
+  if(sourceModule===1) excerpt.source='1.'+(moduleOneSequence.indexOf(sourceLesson)+1)
+  const bare=!music.includes('/')
+  const introductory=bare || (module===1 && lesson===5 && !exam && version<2)
+  const notes=music.split(' ').map(token=>bare?token+'/4':token)
   const compound=meter==='6/8'
   return {notes,plan:{key:key as DictationPlan['key'],beats:compound?2:Number(meter[0]) as 2|3|4,
     compound,bars:music.split('|').length,bpm,rhythm:true,introductory,excerpt,advanced:module>=5}}

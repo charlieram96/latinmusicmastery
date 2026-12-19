@@ -13,6 +13,7 @@ import {EnharmonicKeyboardMap} from './enharmonic-keyboard-map'
 import {AccidentalPianoReference,type AccidentalPianoKind} from './accidental-piano-reference'
 import {manualStaffLayout,staffSize} from '@/lib/solfeo/staff-display'
 import {withFinalBarlines} from '@/lib/solfeo/final-barline'
+import {groupSubdivisionLabels} from '@/lib/solfeo/metric-subdivision'
 import {notationInk} from '@/lib/solfeo/notation-ink'
 import {TupletEquivalence} from './tuplet-equivalence'
 import {MeterEquivalent} from './meter-equivalent'
@@ -121,7 +122,10 @@ function Diagram({id,settings,prose,conductingSource,controlsAside,compactCompar
  const sharedNames=useContext(PlaybackNamesContext)
  const showNames=sharedNames?.showNames??localShowNames,setShowNames=sharedNames?.setShowNames??setLocalShowNames
  const raw:Vector=ledgerMap?{...vectors[id],noteNameRows:[{first:0,last:4,x:300,y:96,top:10,bottom:90},{first:5,last:9,x:300,y:190,top:100,bottom:176}]}:vectors[id]
- const v=useMemo(()=>raw.audio?{...raw,audio:withReadingTempo(raw.audio,raw.notes)}:raw,[raw])
+ const v=useMemo(()=>({
+  ...raw,svg:groupSubdivisionLabels(raw,es),
+  audio:raw.audio?withReadingTempo(raw.audio,raw.notes):raw.audio,
+ }),[raw,es])
  const staff=useMemo(()=>v.kind==='score'?manualStaffLayout(v):null,[v])
  const demo=useNoteDemonstration({...settings,bpm:v.audio?.bpm??readingTempo(v.notes)}),performance=useBookAudio(settings.volume,()=>{demo.stop();settings.onDemoStart?.()},settings.bpm,!!v.staffAudioControls)
  const scoreTempo=performance.tempoFor(v.repertoire?settings.bpm??v.audio?.bpm??60:v.audio?.bpm??readingTempo(v.notes),id)

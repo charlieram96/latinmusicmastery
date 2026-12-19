@@ -20,7 +20,7 @@ describe('Progressive dictations in the displayed course order',()=>{
         expect(notes).toHaveLength(plan.beats===4?1:2)
       }
     }
-    expect(lessonDictations(1,5)!.map(r=>r.notes)).toEqual([['C4/1'],['G4/1'],['A4/4','B4/4'],['A4/4','C5/4']])
+    expect(lessonDictations(1,5)!.map(r=>r.notes)).toEqual([['C4/1'],['G4/1'],['A4/4','B4/4'],['B4/4','A4/4']])
     expect(makeDictation(1,6,0).plan.rhythm).toBe(true)
     expect([1,2,3].map(n=>makeDictation(4,n,0).plan.key)).toEqual(['C','G','D'])
     expect(lessonDictations(10,61)).toBeNull()
@@ -30,6 +30,33 @@ describe('Progressive dictations in the displayed course order',()=>{
       {index:1,beats:.25},
       {index:2,pitch:'C#5',beats:.25,frequency:expect.closeTo(554.365,2)},
     ])
+  })
+
+  it('never repeats a melody and gives at least 80% of dictations their own rhythm',()=>{
+    const melodies=new Set<string>()
+    const patterns=new Map<string,number>()
+    for(const [dest,rows] of Object.entries(catalog)){
+      const [m,l]=dest.split('.')
+      for(const [i,row] of rows.entries()){
+        const {notes,plan}=makeDictation(+m,+l,i,l==='exam')
+        expect(plan.excerpt?.take).toBe(row.take)
+        const steps=audioSteps(notes,plan)
+        // Count attacks, not tied continuations. Ignore tempo and spelling.
+        const melody=steps.flatMap(step=>step.pitch?[lessonNote(step.pitch).midi]:[]).join(',')
+        expect(melodies.has(melody),dest+' #'+i+' '+melody).toBe(false)
+        melodies.add(melody)
+        const pattern:number[]=[]
+        for(const step of steps){
+          const units=Math.round(step.beats*(plan.compound?6:4))
+          if(!step.pitch && (pattern.at(-1)??0)<0) pattern[pattern.length-1]-=units
+          else pattern.push(step.pitch?units:-units)
+        }
+        const key=pattern.join(',')
+        patterns.set(key,(patterns.get(key)??0)+1)
+      }
+    }
+    expect(melodies.size).toBe(489)
+    expect([...patterns.values()].filter(n=>n===1).length).toBeGreaterThanOrEqual(Math.ceil(melodies.size*.8))
   })
 
   it('checks all three training rounds and the independent assessment in every teaching lesson',()=>{

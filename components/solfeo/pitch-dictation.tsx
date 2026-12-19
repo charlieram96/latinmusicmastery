@@ -147,7 +147,7 @@ function DictationBoard({dictation,answer,update,quiz,graded=false,onNext,last,h
     {show && <div className="mt-3 space-y-2 rounded-xl border border-primary/40 p-3">
       <p className="font-semibold">{es?'Modelo':'Model'}{!rhythm && ' · '+dictationLabel(target,es)}</p>
       <DictationScore model beamed={beamed} plan={plan} pitches={target} active={hearing?sound.active:null}/>
-      {plan.excerpt && <p className="text-sm">{es?'Clase':'Lesson'} {plan.excerpt.source} · {es?'Página':'Page'} {plan.excerpt.page}</p>}
+      {plan.excerpt && <p className="text-sm">{es?'Clase':'Lesson'} {plan.excerpt.source} · {plan.excerpt.exercise ? (es?'Ejercicio':'Exercise')+' '+plan.excerpt.exercise : (es?'Página':'Page')+' '+plan.excerpt.page}</p>}
       {!rhythm && <p>{es?'Tu escritura':'Your notes'} · {dictationLabel(pitches,es)}</p>}
     </div>}
     {!graded && <DictationToolbar target={instructions} beats={beats} bpm={Number(bpm.toFixed(2))}
