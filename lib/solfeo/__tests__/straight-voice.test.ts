@@ -30,13 +30,19 @@ it('covers the full released bank, including children’s songs and neutral take
     if(name.startsWith('la/'))expect(map.phrases[key as keyof typeof map.phrases]).not.toMatch(/,[13]( |$)/)
   }
 })
-it.each(['aurielle','liam'])('centers the 7.1 onset and release in %s without changing duration',voice=>{
+it.each(['aurielle','liam'])('softens the 7.1 scoop and falling ending while preserving the original vibrato in %s',voice=>{
   const f=lessonNote('B4').frequency/(voice==='liam'?2:1)
   const data=singing(f)
   expect(frequency(data,240)).toBeLessThan(.9*f)
+  const before=data.slice()
   const original=buffer(data)
   expect(prepareVoice(original,url(voice,String(takes.cues['la/71'][0])))).toBe(original)
-  for(const from of [240,24000,69000])expect(Math.abs(1200*Math.log2(frequency(data,from)/f))).toBeLessThan(12)
+  for(const from of [240,69000]){
+    const cents=(x:Float32Array)=>Math.abs(1200*Math.log2(frequency(x,from)/f))
+    expect(cents(data)).toBeLessThan(cents(before)*.72)
+    expect(cents(data)).toBeGreaterThan(8)
+  }
+  expect(data.subarray(7200,67000).every((v,i)=>v===before[i+7200])).toBe(true)
 })
 it.each(['aurielle','liam'])('restores the s only on sung Sol, never the hidden G in %s',voice=>{
   const f=lessonNote('G4').frequency/(voice==='liam'?2:1)

@@ -40,13 +40,39 @@ function localPeriod(x:Float32Array,center:number,p:number,rate:number,begin:num
   return curvature>0?lag+Math.max(-.5,Math.min(.5,(right-left)/(2*curvature))):lag
 }
 
-// Pitch synchronous overlap-add. Follow cycles in the recording and place
-// the nearest ones on the score's grid. The clock, formants and rests stay put.
+// Only soften pronounced scoops and sustained flat releases. Leave the
+// body of every note byte-for-byte intact, including the singer's vibrato.
 function tune(x:Float32Array,y:Float32Array,start:number,end:number,p:number,rate:number){
-  if(end-start<Math.max(.07*rate,p*7))return
+  const length=end-start
+  if(length<Math.max(.09*rate,p*8))return
+  const attack=Math.round(Math.min(.29*rate,length*.38))
+  const release=Math.round(Math.min(.18*rate,length*.2))
+  softenEdge(x,y,start,start+attack,p,rate,true)
+  if(release>=rate*.07)softenEdge(x,y,end-release,end,p,rate,false)
+}
+
+// Pitch synchronous overlap-add. Use the measured period as the baseline
+// and ease towards the written pitch only when a deviation persists.
+function softenEdge(x:Float32Array,y:Float32Array,start:number,end:number,p:number,rate:number,attack:boolean){
+  if(end-start<Math.max(p*6,rate*.032))return
   const hop=Math.round(rate*.008)
   const periods:number[]=[]
   for(let t=start;t<end;t+=hop)periods.push(localPeriod(x,t,p,rate,start,end))
+  const targets=periods.map((period,i)=>{
+    if(!period)return 0
+    const radius=attack?2:5
+    const window=periods.slice(Math.max(0,i-radius),i+radius+1).filter(Boolean)
+    const drift=window.reduce((sum,n)=>sum+1200*Math.log2(n/p),0)/window.length
+    // Positive drift is flat. Never suppress a natural upward release.
+    const excess=attack?Math.abs(drift)-34:drift-52
+    if(excess<=0||window.length<3)return period
+    const progress=i/Math.max(1,periods.length-1)
+    const weight=attack?Math.min(1,(1-progress)*4):Math.min(1,progress*2.5)
+    const amount=weight*(attack?.8:.6)*Math.min(1,excess/80)
+    // Correct the local trend, retaining variations around it.
+    return period*2**(-drift*amount/1200)
+  })
+  if(targets.every((t,i)=>t===periods[i]))return
   const sample=(t:number)=>{
     const i=Math.floor(t)
     return x[i]+(t-i)*(x[i+1]-x[i])
@@ -56,24 +82,27 @@ function tune(x:Float32Array,y:Float32Array,start:number,end:number,p:number,rat
     const first=k
     while(k<periods.length&&periods[k])k++
     const a=start+first*hop,b=Math.min(end,start+k*hop)
-    if(b-a<3*p)continue
+    if(b-a<3*p||targets.slice(first,k).every((t,i)=>t===periods[first+i]))continue
     let current=a,next=a+periods[first],prev=a
     const fade=Math.min(rate*.005,(b-a)/4)
-    for(let t=a;t<b;t+=p){
-      const limit=Math.min(b,Math.ceil(t+p))
-      while((current+next)/2<t+p){
+    for(let t=a;t<b;){
+      const at=Math.min(k-1,(t-start)/hop),index=Math.floor(at)
+      const step=targets[index]+(at-index)*(targets[Math.min(index+1,k-1)]-targets[index])
+      const limit=Math.min(b,Math.ceil(t+step))
+      while((current+next)/2<t+step){
         current=next
         const pos=Math.min(k-1,(current-start+p/2)/hop),i=Math.floor(pos)
         next+=periods[i]+(pos-i)*(periods[Math.min(i+1,k-1)]-periods[i])
       }
       for(let j=Math.ceil(t);j<limit;j++){
-        const u=prev+j-t,v=current+j-t-p
+        const u=prev+j-t,v=current+j-t-step
         if(u<start||v<start||u>=end-1||v>=end-1)continue
-        const f=(j-t)/p,w=f*f*(3-2*f)
+        const f=(j-t)/step,w=f*f*(3-2*f)
         const value=sample(u)*(1-w)+sample(v)*w
         y[j]=x[j]+(value-x[j])*Math.min(1,(j-a)/fade,(b-1-j)/fade)
       }
       prev=current
+      t+=step
     }
   }
 }
@@ -107,7 +136,7 @@ function articulate(data:Float32Array,start:number,end:number,rate:number,voice:
     noise+=(data[i+1]-data[i])**2
   }
   if(lead>.6*n&&noise>.19*pre&&pre>lead*.000001){
-    const lift=Math.min(2.2,Math.max(1,.6*rms/Math.sqrt(pre/lead)))
+    const lift=Math.min(1.25,Math.max(1,.38*rms/Math.sqrt(pre/lead)))
     for(let i=0;i<lead;i++){
       const idx=start-lead+i
       data[idx]=Math.max(-.98,Math.min(.98,data[idx]*(1+(lift-1)*Math.min(1,6*i/lead,6*(lead-i)/lead))))
@@ -115,12 +144,12 @@ function articulate(data:Float32Array,start:number,end:number,rate:number,voice:
     return
   }
   const s=consonant(voice)
-  const gain=Math.min(3,rms*.52/(voice==='liam'?.04:.029))
+  const gain=Math.min(2.3,rms*.38/(voice==='liam'?.04:.029))
   for(let i=0;i<n;i++){
     const t=i*24000/rate,j=Math.floor(t)
     const sound=s[j]+(t-j)*(s[j+1]-s[j])
     const blend=Math.min(1,10*i/n,3*(n-i)/n)
-    data[start+i]=data[start+i]*(1-.91*blend)+gain*sound*blend
+    data[start+i]=data[start+i]*(1-.83*blend)+gain*sound*blend
   }
 }
 
