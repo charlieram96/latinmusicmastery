@@ -65,6 +65,6 @@ export function TremoloExample({kind,settings}:{kind:string;settings:Demonstrati
  </g>}
  </svg></div>
  {alternating&&<TremoloPracticePiano es={es} settings={settings} demoIndex={player.active}/>}
- <ListenExampleCard title={roll?(es?'Escuchar redoble':'Listen to the roll'):undefined} playing={player.playing} detail={player.count?String(player.count):'♩ = 72 · 2/4'} onClick={()=>player.playing?player.stop():void player.play(events)}/>
+ <ListenExampleCard bpm={player.tempo} title={roll?(es?'Escuchar redoble':'Listen to the roll'):undefined} playing={player.playing} detail={player.count?String(player.count):'♩ = 72 · 2/4'} onClick={()=>player.playing?player.stop():void player.play(events)}/>
  </figure>
 }

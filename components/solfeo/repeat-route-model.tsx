@@ -27,7 +27,7 @@ export function RepeatRouteModel({kind='dcfine',onComplete}:{kind?:RepeatRoute;o
    <text x="145" y="42" fontSize="18">{es?'Segunda pasada: al terminar el 4, sigue aquí con los compases 5, 6, 7 y 8.':'Second pass: after bar 4, continue here with bars 5, 6, 7 and 8.'}</text>
    <path d="M145 52v42m-5-7 5 7 5-7" fill="none" stroke="currentColor" strokeWidth="2"/>
  </g>}
- {firstBar===0&&<text x="45" y="87" fill="currentColor" fontSize="14">♩ = 75</text>}
+ {firstBar===0&&<text x="45" y="87" fill="currentColor" fontSize="14">♩ = {audio.tempoFor(75,'route-'+kind)}</text>}
  {[112,124,136,148,160].map(y=><path key={y} d={`M25 ${y}H${repeated&&firstBar===0?970:975}`} stroke="currentColor" strokeWidth=".8"/>)}
  <g fill="currentColor" fontFamily="Bravura" fontSize="48"><text x="35" y="148">{'\uE050'}</text></g>{firstBar===0&&<><text x="78" y="134" fill="currentColor" fontSize="25">4</text><text x="78" y="158" fill="currentColor" fontSize="25">4</text></>}
  {[0,1,2,3].map(column=>{const bar=firstBar+column,x=115+column*215,center=x+100,label=route.labels[bar]??'',on=route.order[active]===bar;return <g key={bar}>
@@ -55,7 +55,7 @@ export function RepeatRouteModel({kind='dcfine',onComplete}:{kind?:RepeatRoute;o
  </g>})}{(!repeated||firstBar===4)&&<path d="M975 112V160" stroke="currentColor" strokeWidth="4"/>}
  </svg>)}</div>
  <div className="flex flex-wrap justify-center gap-2" aria-label={es?'Orden de los compases':'Measure order'}>{route.order.map((bar,i)=><button key={i} type="button" className="rounded border border-orange-500 px-3 py-2" aria-current={active===i?'step':undefined} style={{background:active===i?'var(--notation-accent)':undefined,color:active===i?'#14100c':undefined}} onClick={()=>{audio.stop();setStep(i)}}>{bar+1}{i<silentBars?' · tacet':''}</button>)}</div>
- <div className="flex flex-wrap items-center justify-end gap-3"><button className="rounded-lg border border-orange-500 px-4 py-2" aria-label={es?'Escuchar recorrido':'Listen to route'} onClick={()=>audio.playing?audio.stop():void audio.play(repeatRouteAudio(kind),`route-${kind}`)}>{audio.playing?'■':'▶'}</button><span>75 BPM</span><label className="flex items-center gap-2"><input type="checkbox" checked={click} onChange={e=>setClick(e.target.checked)} style={{accentColor:'#60a5fa'}}/>{es?'Clic':'Click'}</label><span role="status">{audio.count?`${es?'Preparación':'Count-in'}: ${audio.count}`:''}</span></div>
+ <div className="flex flex-wrap items-center justify-end gap-3"><button className="rounded-lg border border-orange-500 px-4 py-2" aria-label={es?'Escuchar recorrido':'Listen to route'} onClick={()=>audio.playing?audio.stop():void audio.play(repeatRouteAudio(kind),`route-${kind}`)}>{audio.playing?'■':'▶'}</button><span>{audio.tempoFor(75,'route-'+kind)} BPM</span>{!audio.centralized&&<label className="flex items-center gap-2"><input type="checkbox" checked={click} onChange={e=>setClick(e.target.checked)} style={{accentColor:'#60a5fa'}}/>{es?'Clic':'Click'}</label>}<span role="status">{audio.count?`${es?'Preparación':'Count-in'}: ${audio.count}`:''}</span></div>
  {onComplete&&<PracticeCompletionButton onClick={onComplete}>{es?'Ya practiqué el recorrido':'I practised the route'}</PracticeCompletionButton>}
  </section>
 }

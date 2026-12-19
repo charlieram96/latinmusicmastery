@@ -44,6 +44,6 @@ export function MeterEquivalent({cut,settings}:{cut:boolean;settings:Demonstrati
     {[1,2,3,4].map((n,i)=><text key={n} x={186+i*184} y="124" textAnchor="middle" fill="currentColor" opacity=".7" fontSize="11">{n}</text>)}
    </svg></div>
   </figure>)}
-  <ListenExampleCard playing={player.playing} onClick={()=>player.playing?player.stop():play()} detail={player.count?String(player.count):cut?(es?'Blanca = 60':'Half note = 60'):(es?'Negra = 120':'Quarter note = 120')}/>
+  <ListenExampleCard bpm={player.tempo} playing={player.playing} onClick={()=>player.playing?player.stop():play()} detail={player.count?String(player.count):cut?(es?'Blanca = 60':'Half note = 60'):(es?'Negra = 120':'Quarter note = 120')}/>
  </section>
 }

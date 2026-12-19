@@ -7,7 +7,7 @@ vi.mock('@/components/learning-mode/store',()=>({useLearningMode:()=> 'kids'}))
 vi.mock('../use-book-translation',()=>({useBookTranslation:()=>({es:true,t:(s:string)=>s,svg:(s:string)=>s})}))
 vi.mock('../use-note-demonstration',()=>({useNoteDemonstration:()=>({active:null,playing:false,play:vi.fn(),stop:vi.fn()})}))
 const playSection=vi.fn()
-vi.mock('../use-book-audio',()=>({useBookAudio:()=>({active:[],continuations:[],playing:false,stop:vi.fn(),play:playSection})}))
+vi.mock('../use-book-audio',()=>({useBookAudio:()=>({active:[],continuations:[],playing:false,stop:vi.fn(),tempoFor:(bpm:number)=>bpm,play:playSection})}))
 import {ManualBookPage} from '../manual-book-page'
 it('shows the octave on pointer exploration and highlights only the required ledger lines',async()=>{
  Object.assign(globalThis,{React,IS_REACT_ACT_ENVIRONMENT:true})

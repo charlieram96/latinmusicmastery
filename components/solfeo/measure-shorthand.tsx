@@ -74,6 +74,6 @@ function Example({model:m,settings}:{model:typeof models[number];settings:Demons
  <path d={`M${200+i*112} 40v48`} stroke="currentColor"/>
  <text x={142+i*112} y="113" textAnchor="middle" fill="currentColor">{i+5}</text></g>)}
  </svg></div></figure>}
- <ListenExampleCard playing={player.playing} detail={player.count?String(player.count):active!==null?`${es?'Compás':'Bar'} ${active+1} · ${player.beatNumber}/4`:'♩ = 96'} onClick={()=>player.playing?player.stop():void player.play(notes.map((n,index)=>({index,beats:4,frequency:n<0?undefined:lessonNote(['E4','F4','G4','A4'][n]).frequency})))}/>
+ <ListenExampleCard bpm={player.tempo} playing={player.playing} detail={player.count?String(player.count):active!==null?`${es?'Compás':'Bar'} ${active+1} · ${player.beatNumber}/4`:'♩ = 96'} onClick={()=>player.playing?player.stop():void player.play(notes.map((n,index)=>({index,beats:4,frequency:n<0?undefined:lessonNote(['E4','F4','G4','A4'][n]).frequency})))}/>
  </section>
 }

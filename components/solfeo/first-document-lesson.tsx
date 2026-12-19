@@ -30,7 +30,9 @@ import {StaffHistoryIntro} from './staff-history-intro'
 import {SolfegeVoiceSample} from './solfege-voice-sample'
 import {PracticeSkipContext} from './practice-completion-button'
 import { CourseSequenceNavigation, CourseSequenceContext } from './course-sequence-navigation'
-import {LessonSoundSettings} from './use-live-sound'
+import {LessonSoundSettings,useLessonTempo} from './use-live-sound'
+import {useExampleClick} from '@/lib/solfeo/example-click'
+import {markedTempo,readingTempo} from '@/lib/solfeo/reading-tempo'
 import { LessonSoundButtons } from './lesson-sound-buttons'
 
 import {BOOK_PLAYBACK_STATE,BOOK_SOUND_STOP,type BookPlaybackState} from '@/lib/solfeo/book-playback'
@@ -124,9 +126,12 @@ export function FirstSolfeoDocumentLesson({resume,nextHref:nextHrefOverride,exer
  const stop=metro.stopMetronome
  useEffect(()=>()=>{request.current++;stop();void audio.current?.close()},[stop])
  useEffect(()=>{const update=(e:Event)=>{const state=(e as CustomEvent<BookPlaybackState>).detail;if(state.playing){request.current++;stop()}setLinked(state)};window.addEventListener(BOOK_PLAYBACK_STATE,update);return()=>window.removeEventListener(BOOK_PLAYBACK_STATE,update)},[stop])
+ const [click,setClick]=useExampleClick()
+ const metronomeOn=linked.playing?click:metro.isPlaying
  const toggleMetronome=async()=>{
+  if(linked.playing){setClick(!click);return}
   window.dispatchEvent(new Event('lmm-book-sound-start'))
-  if(metro.isPlaying||linked.playing){request.current++;stop();return}
+  if(metro.isPlaying){request.current++;stop();return}
   const id=++request.current
   try{const ctx=audio.current??new AudioContext();audio.current=ctx;await ctx.resume();if(id!==request.current)return;metro.startMetronome(ctx);setError(false)}catch{setError(true)}
  }
@@ -150,19 +155,24 @@ export function FirstSolfeoDocumentLesson({resume,nextHref:nextHrefOverride,exer
   : (book?.displayModule??book?.module??1)+'.'+(book?.displayNumber??book?.number??lessonNumber)
  const readingTitle=repertoire?`${es?'Lección':'Lesson'} ${book?.displayNumber}`:title
  const currentPage=pages[contentIndex]&&repertoire?{...pages[contentIndex],title:readingTitle}:pages[contentIndex]
- const pageTempo=book?.favorite?.bpm??book?.vectors[pages[contentIndex]?.blocks.find(b=>b.vector)?.vector??'']?.audio?.bpm
+ const firstId=pages[contentIndex]?.blocks.find(b=>b.vector)?.vector??''
+ const firstVector=book?.vectors[firstId]
+ const firstAudio=firstVector?.audio
+ const pageTempo=book?.favorite?.bpm??markedTempo(firstVector?.examples?.[0]?.title)??(
+  firstAudio&&!firstAudio.preserveTempo&&!repertoire
+   ?readingTempo(firstAudio.readingDurations?.map(dur=>({dur}))??firstVector.notes)
+   :firstAudio?.bpm)
  useEffect(()=>{
   if(!pageTempo)return
   const saved=repertoire?Number(sessionStorage.getItem('solfeo-repertoire-bpm')):0
   setBpm(saved>=40&&saved<=200?saved:pageTempo)
  },[pageTempo,page,repertoire])
- const [editedPage,setEditedPage]=useState<string>()
  const [editedVolume,setEditedVolume]=useState(false)
  const pageKey=classId+'-'+page
+ const lesson=useLessonTempo(pageKey,firstId,setBpm)
  const changeTempo=(next:number)=>{
-  setEditedPage(pageKey)
   if(repertoire)sessionStorage.setItem('solfeo-repertoire-bpm',String(next))
-  setBpm(next)
+  lesson.edit(next)
  }
  const settings={bpm,onBpmChange:changeTempo,metronome:true,countInBars:1 as const,volume,onDemoStart:()=>{request.current++;stop();window.dispatchEvent(new Event('lmm-book-sound-start'))}}
  const nextHref=book?.courseFarewell?(childFriendly?courseSequence.next?.href??'/dashboard/courses':'/dashboard/courses'):nextHrefOverride??book?.nextHref??`/solfeo-preview?class=local-solfeo-m01-c${String(moduleOneSequence[firstModuleIndex+1]??8).padStart(2,'0')}`
@@ -203,7 +213,7 @@ export function FirstSolfeoDocumentLesson({resume,nextHref:nextHrefOverride,exer
   <LessonSoundInHeader.Provider value={tab<2}>
   <SoundPickerForPlayers enabled={!!frame && tab===1}>
   {tab===0?<SplitWorkspace className="cf-reader" controller={workspace} initialHeight={680} sizing="content" music={
-   <LessonSoundSettings.Provider value={{bpm:editedPage===pageKey?bpm:undefined,volume:editedVolume?volume:undefined}}>
+   <LessonSoundSettings.Provider value={{bpm,lesson,volume:editedVolume?volume:undefined}}>
    <article data-paused={childFriendly && paused || undefined} data-book-page data-opening={page===introPage || undefined} data-flow-page={pages[contentIndex]?.blocks.some(b=>b.kind==='pyramid')||(hasRhythmHistory&&(page===1||page===2||page===3))||(hasHistory&&page===1)||octavePage||clefLocationPage||(page===completionPage&&!CoverRenderer&&(book?.module??1)===1&&(book?.number??lessonNumber)===1)||(book&&book.module>=3&&page!==introPage&&page!==completionPage)||undefined} ref={narrationTarget} lang={locale} aria-label={es?'Lección por páginas':'Paged lesson'} className={`${styles.page} ${pages[contentIndex]?.blocks[0]?.type==='manual-cover'?styles.greenPage:''}`} aria-live="polite">
     <div key={`${page}:${locale}`} tabIndex={0} role="region" data-reader-content aria-label={es?'Contenido de la página':'Page content'} className={styles.content}><ReaderMotion.Provider value={childFriendly ? paused : null}><ReaderPosition.Provider value={{page:page+1,pages:last+1}}>
      <SoundPickerForPlayers enabled={!!frame && !inlineSound}>
@@ -237,7 +247,7 @@ export function FirstSolfeoDocumentLesson({resume,nextHref:nextHrefOverride,exer
    </LessonSoundSettings.Provider>
   } footer={<div data-book-controls className="cf-book-bar">
    <div className="cf-book-tools">
-    <LessonSoundButtons playing={metro.isPlaying||linked.playing} toggleMetronome={toggleMetronome}
+    <LessonSoundButtons playing={metronomeOn} toggleMetronome={toggleMetronome}
       bpm={bpm} changeTempo={changeTempo} volume={volume} setVolume={value=>{setEditedVolume(true);setVolume(value)}}/>
     <LessonNarration showToolNames target={narrationTarget} resetKey={`${classId}:${page}:${tab}`} language={locale} onStart={()=>{request.current++;stop();window.dispatchEvent(new Event(BOOK_SOUND_STOP))}}/>
     {childFriendly&&<MotionToggle compact paused={paused} toggle={()=>setPaused(v=>!v)}/>}

@@ -5,7 +5,7 @@ import {afterEach,expect,it,vi} from 'vitest'
 import {useMetronome} from '@/hooks/use-metronome'
 import {useNoteDemonstration} from '../use-note-demonstration'
 import {useBookAudio} from '../use-book-audio'
-import {LessonSoundSettings} from '../use-live-sound'
+import {LessonSoundSettings,useLessonTempo} from '../use-live-sound'
 import {lessonNote} from '@/lib/solfeo/notes'
 
 Object.assign(globalThis,{React,IS_REACT_ACT_ENVIRONMENT:true})
@@ -121,5 +121,42 @@ it('counts a dictation listen once when the tempo changes during the two-beat co
  expect(end).not.toHaveBeenCalled()
  act(()=>vi.advanceTimersByTime(1000))
  expect(end).toHaveBeenCalledOnce()
+ act(()=>root.unmount())
+})
+
+it('uses the last selected tempo for the toolbar, live audio and replay without changing its neighbors',async()=>{
+ const {ctx,starts,root}=device()
+ let player!:ReturnType<typeof useBookAudio>,toolbar!:ReturnType<typeof useLessonTempo>,display=0
+ function Probe(){player=useBookAudio(.5,undefined,display);return null}
+ function Page({page}:{page:string}){
+  const [bpm,setBpm]=React.useState(60)
+  display=bpm
+  toolbar=useLessonTempo(page,'pulse',setBpm)
+  return <LessonSoundSettings.Provider value={{bpm,lesson:toolbar}}><Probe/></LessonSoundSettings.Provider>
+ }
+ const note=lessonNote('C4')
+ const play=(key:string,bpm:number)=>act(async()=>{
+  starts.length=0
+  await player.play({duration:4,bpm:60,events:[{pitch:note.name,frequency:note.frequency,gain:.17,start:0,duration:1,visualIndex:0}]},'shared-score',undefined,{key,bpm})
+ })
+ const onset=()=>starts.find(n=>n.hz===note.frequency)!.at
+ act(()=>root.render(<Page page="A"/>))
+ await play('rhythm',60)
+ expect(display).toBe(60)
+ expect(onset()).toBeCloseTo(4.04)
+ ctx.currentTime=1.04
+ starts.length=0
+ act(()=>toolbar.edit(83))
+ expect(display).toBe(83)
+ expect(onset()).toBeCloseTo(1.04+3*60/83)
+ expect(player.tempoFor(60,'pulse')).toBe(60)
+ await play('tempo',120)
+ expect(display).toBe(120)
+ expect(onset()).toBeCloseTo(3.08)
+ await play('rhythm',60)
+ expect(display).toBe(83)
+ expect(onset()).toBeCloseTo(1.08+4*60/83)
+ act(()=>root.render(<Page page="B"/>))
+ expect(player.tempoFor(60,'rhythm')).toBe(60)
  act(()=>root.unmount())
 })

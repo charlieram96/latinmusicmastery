@@ -1,10 +1,29 @@
 'use client'
 
-import {createContext,useContext,useLayoutEffect,useRef} from 'react'
+import {createContext,useContext,useLayoutEffect,useRef,useState,useId} from 'react'
 
-// Only the open document owns these controls. Keep the written tempo of
-// specialized examples until the reader explicitly changes it on this page.
-export const LessonSoundSettings=createContext<{bpm?:number;volume?:number}>({})
+// The toolbar follows one example. Edits stay with that example until the page changes.
+export function useLessonTempo(page:string,first:string,setBpm:(value:number)=>void){
+  const [state,setState]=useState<{page:string;key:string;edits:Record<string,number>}>({page,key:first,edits:{}})
+  const current=state.page===page?state:{page,key:first,edits:{}}
+  if(state.page!==page)setState(current)
+  const tempoFor=(key:string,base:number)=>current.edits[key]??base
+  function select(key:string,base:number){
+    // A page made entirely of interactive demos can have no initial score ID.
+    const { '':beforeFirstPlay,...edits }=current.edits
+    const tempo=beforeFirstPlay??tempoFor(key,base)
+    setState({page,key,edits:beforeFirstPlay===undefined?edits:{...edits,[key]:tempo}})
+    setBpm(tempo)
+    return tempo
+  }
+  function edit(tempo:number){
+    setState({...current,edits:{...current.edits,[current.key]:tempo}})
+    setBpm(tempo)
+  }
+  return {tempoFor,select,edit,key:current.key}
+}
+
+export const LessonSoundSettings=createContext<{bpm?:number;volume?:number;lesson?:ReturnType<typeof useLessonTempo>}>({})
 
 // Both note demonstrations and full scores use this hook, including nested examples.
 export const RegisterLessonPlayer=createContext<(() => () => void) | null>(null)
@@ -13,7 +32,18 @@ export function useLiveSound(bpm:number|undefined,volume:number){
   const register=useContext(RegisterLessonPlayer)
   useLayoutEffect(()=>register?.(),[register])
   const settings=useContext(LessonSoundSettings)
+  const player=useId()
+  const lesson=settings.lesson
+  const centralized=!!lesson
   const tempo=settings.bpm??bpm
+  const pending=useRef<number|undefined>(undefined)
+  const tempoFor=(base:number,key=player)=>lesson?.tempoFor(key,base)??settings.bpm??base
+  // Capture the new tempo immediately, even before React commits the toolbar update.
+  // A further edit while piano/voice samples load supersedes this initial value.
+  function selectTempo(base:number,key=player){
+    pending.current=lesson?.select(key,base)
+    return pending.current??settings.bpm??base
+  }
   const level=settings.volume??volume
   const current=useRef({tempo,level})
   const bus=useRef<{ctx:AudioContext;node:GainNode}|null>(null)
@@ -27,8 +57,11 @@ export function useLiveSound(bpm:number|undefined,volume:number){
       // Smooth slider movement without rewriting the envelope of each note.
       gain.node.gain.setTargetAtTime(level,gain.ctx.currentTime,.005)
     }
-    if(tempo && tempo!==previous.tempo)retime.current?.(tempo)
-  },[tempo,level])
+    if(tempo && tempo!==previous.tempo){
+      if(centralized)pending.current=tempo
+      retime.current?.(tempo)
+    }
+  },[tempo,level,centralized])
   useLayoutEffect(()=>()=>{
     retime.current=null
     bus.current?.node.disconnect()
@@ -44,7 +77,7 @@ export function useLiveSound(bpm:number|undefined,volume:number){
     }
     return bus.current.node
   }
-  return {output,retime,current,override:settings.bpm}
+  return {output,retime,current,override:settings.bpm,tempoFor,selectTempo,pending,centralized}
 }
 
 // One origin for all notes, beat markers, highlights and callbacks. Keep the

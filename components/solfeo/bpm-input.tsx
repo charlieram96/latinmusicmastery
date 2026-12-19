@@ -12,6 +12,7 @@ export function BpmInput({ value, onChange, className, live = false }: {
   const [draft, setDraft] = useState(String(value))
   useEffect(() => setDraft(String(value)), [value])
   const commit = () => {
+    if (draft === String(value)) return
     const parsed = Number(draft)
     const next = draft.trim() && Number.isFinite(parsed)
       ? Math.max(40, Math.min(200, Math.round(parsed))) : value

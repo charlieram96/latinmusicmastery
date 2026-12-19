@@ -163,6 +163,6 @@ export function AppliedClefs({kind,settings}:{kind:string;settings:Demonstration
  </svg></div>)}
  {labels.length>0&&<div className="flex flex-wrap justify-center gap-2">{[es?'Conjunto':'Together',...labels].map((label,i)=><button key={label} className="rounded border border-orange-500 px-3 py-1 aria-pressed:font-bold" aria-pressed={part===i-1} onClick={()=>{player.stop();setPart(i-1)}}>{label}</button>)}</div>}
  <Keyboard es={es} detailsRef={piano} active={sounding} onKey={p=>auditionPitch(p,null)}/>
- <ListenExampleCard playing={player.playing} detail={player.count?String(player.count):dance?'♩. = 96 · 6/8':'♩ = 96 · 4/4'} onClick={()=>player.playing?player.stop():void player.play(events)}/>
+ <ListenExampleCard bpm={player.tempo} playing={player.playing} detail={player.count?String(player.count):dance?'♩. = 96 · 6/8':'♩ = 96 · 4/4'} onClick={()=>player.playing?player.stop():void player.play(events)}/>
  </section>
 }

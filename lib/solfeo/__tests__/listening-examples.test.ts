@@ -14,7 +14,7 @@ it('ends each five-measure example on C4 with matching audio',()=>{
  const book=JSON.parse(readFileSync(path,'utf8')),v=book.vectors.dfda5ecabaca1e4c
  expect(v.notes).toHaveLength(15);expect(v.showPlaybackNames).toBe(true)
  const sections=listeningExamples(v,'dfda5ecabaca1e4c');expect(sections).toHaveLength(3)
- sections.forEach(s=>{expect(s.audio.events).toHaveLength(5);expect(s.audio.events.at(-1)?.pitch).toBe('C4');expect(s.audio.duration).toBeCloseTo(12)})
+ sections.forEach(s=>{expect(s.audio.events).toHaveLength(5);expect(s.audio.events.at(-1)?.pitch).toBe('C4');expect(s.audio.duration).toBeCloseTo(5*4*60/s.audio.bpm)})
  }
 })
 it('isolates workshop staves and closes every practice example on C4',()=>{

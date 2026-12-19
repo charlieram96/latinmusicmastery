@@ -13,8 +13,9 @@ export function TempoSampleTable({html}:{html:string}){
  const content=html.replace('</tr></thead>',`<th scope="col">${es?'Escucha el tempo':'Hear the tempo'}</th></tr></thead>`).replace(/<tr><th scope="row">([\s\S]*?)<\/tr>/g,(match)=>{
   const range=match.match(/data-tempo-bpm="true">♩ = (\d+)(?:–(\d+))?/)
   if(!range)return match
-  const bpm=range[2]?Math.round((Number(range[1])+Number(range[2]))/2):Number(range[1])
-  const index=row++;samples.push(bpm)
+  const base=range[2]?Math.round((Number(range[1])+Number(range[2]))/2):Number(range[1])
+  const index=row++;samples.push(base)
+  const bpm=audio.tempoFor(base,'tempo-sample-'+index)
   const active=audio.playing&&selected===index
   return match.replace('</tr>',`<td><button type="button" data-tempo-sample="${index}" aria-pressed="${active}" aria-label="${active?(es?'Detener':'Stop'):(es?'Escuchar':'Listen at')} ${bpm} BPM">${active?'■':'▶'} ${bpm} BPM</button></td></tr>`)
  })

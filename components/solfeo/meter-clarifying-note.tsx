@@ -16,12 +16,14 @@ const tempi = [
  ['Presto','Muy rápido','Very fast','168–200'],
  ['Prestissimo','Extremadamente rápido','Extremely fast','200–208'],
 ]
-function TempoComparison({bpm}:{bpm:number}){
- const {es}=useBookTranslation(),audio=useNoteDemonstration({bpm})
+function TempoComparison({bpm:base}:{bpm:number}){
+ const {es}=useBookTranslation(),audio=useNoteDemonstration({bpm:base})
+ const bpm=audio.tempo
+ const seconds=Number((60/bpm).toFixed(3)).toLocaleString(es?'es-ES':'en-US')
  return <section className="rounded-xl border bg-background/70 p-4 space-y-3">
   <h3>{es?'Negra':'Quarter note'} = {bpm} BPM</h3>
-  <p>{es?`${bpm} negras por minuto · ${bpm===100?'0,6':'0,5'} segundos por negra.`:`${bpm} quarter notes per minute · ${bpm===100?'0.6':'0.5'} seconds per quarter note.`}</p>
-  <p>{bpm===100?(es?'Como orientación: Andante en esta tabla.':'As a guide: Andante in this table.'):(es?'Como orientación: límite entre Moderato y Allegro en esta tabla.':'As a guide: the boundary between Moderato and Allegro in this table.')}</p>
+  <p>{es?`${bpm} negras por minuto · ${seconds} segundos por negra.`:`${bpm} quarter notes per minute · ${seconds} seconds per quarter note.`}</p>
+  {bpm===base&&<p>{bpm===100?(es?'Como orientación: Andante en esta tabla.':'As a guide: Andante in this table.'):(es?'Como orientación: límite entre Moderato y Allegro en esta tabla.':'As a guide: the boundary between Moderato and Allegro in this table.')}</p>}
   <div className="flex flex-wrap items-center gap-3"><button type="button" className="rounded-lg bg-primary px-4 py-2 text-primary-foreground focus-visible:outline focus-visible:outline-2" onClick={()=>audio.playing?audio.stop():void audio.play(Array.from({length:4},(_,index)=>({index,beats:1,frequency:lessonNote('G4').frequency})),{preview:true})}>{audio.playing?(es?'Detener':'Stop'):(es?'Escuchar':'Listen')}</button><div className="flex gap-2" aria-hidden="true">{[0,1,2,3].map(i=><span key={i} className={`flex h-8 w-8 items-center justify-center rounded-full border ${audio.active===i?'bg-primary text-primary-foreground':'bg-background'}`}>{i+1}</span>)}</div></div>
  </section>
 }

@@ -23,7 +23,7 @@ export function ManualValuesTable({svg,settings,prose}:{svg:string;prose?:ReactN
   return ink.slice(start,end).match(/<(?:path|line)\b[^>]*\/>/g)?.filter(tag=>!tag.includes('stroke="#d7ddd5"')).join('')??''
  })
  function play(index:number,rest=false){void demo.play([{frequency:rest?undefined:lessonNote('C4').frequency,beats:4/2**index,index:rest?index+9:index}],{preview:true})}
- const listen=<ListenExampleCard playing={demo.playing} title={t("Escuchar figuras")} detail={t("♩ = 60 · Compara la duración de cada figura.")} onClick={()=>demo.playing?demo.stop():void demo.play(figures.map((_,index)=>({frequency:lessonNote('C4').frequency,beats:4/2**index,index})))}/>
+ const listen=<ListenExampleCard bpm={demo.tempo} playing={demo.playing} title={t("Escuchar figuras")} detail={t("♩ = 60 · Compara la duración de cada figura.")} onClick={()=>demo.playing?demo.stop():void demo.play(figures.map((_,index)=>({frequency:lessonNote('C4').frequency,beats:4/2**index,index})))}/>
  if(kids)return <RhythmPicnic rows={rows} figures={figures} settings={settings}/>
  return <div className={prose?styles.layout:undefined}>
   {prose&&<div className={styles.prose}>{prose}{listen}</div>}

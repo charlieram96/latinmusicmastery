@@ -18,7 +18,7 @@ export function useBookAudio(volume=.7,onStart?:()=>void,targetBpm?:number,audit
  const context=useRef<AudioContext|null>(null),voices=useRef<(OscillatorNode|AudioBufferSourceNode)[]>([]),frame=useRef(0),generation=useRef(0),ownsPlayback=useRef(false),selection=useRef({source:null as BookAudio|null,vectorId:"",index:0})
  const muted=useRef(new Set<number>()),noteGates=useRef<{index:number;gate:GainNode}[]>([])
  const setMutedIndices=useCallback((indices:number[])=>{muted.current=new Set(indices);for(const {index,gate} of noteGates.current)gate.gain.setValueAtTime(muted.current.has(index)?0:1,context.current?.currentTime??0)},[])
- const {output,retime,current:settings,override}=useLiveSound(targetBpm,volume)
+ const {output,retime,current:settings,tempoFor,selectTempo,pending,centralized}=useLiveSound(targetBpm,volume)
  const clearSchedule=useCallback(()=>{
    cancelAnimationFrame(frame.current)
    for(const v of voices.current)try{v.stop()}catch{}
@@ -31,13 +31,15 @@ export function useBookAudio(volume=.7,onStart?:()=>void,targetBpm?:number,audit
  const [playing,setPlaying]=useState(false),[active,setActive]=useState<number[]>([]),[continuations,setContinuations]=useState<number[]>([]),[error,setError]=useState(false),[count,setCount]=useState(0),[section,setSection]=useState(0),[sectionCount,setSectionCount]=useState(1)
  const stop=useCallback(()=>{retime.current=null;motionClock.current=null;const pending=completion.current;completion.current=null;if(pending&&context.current&&context.current.currentTime>=pending.at)pending.advance();generation.current++;clearSchedule();setPlaying(false);setPulseIndex(null);setActive([]);setContinuations([]);setCount(0);if(ownsPlayback.current){ownsPlayback.current=false;publishBookPlayback({playing:false,beat:0,beatsPerBar:4,count:0})}},[clearSchedule,retime])
  useEffect(()=>{window.addEventListener(BOOK_SOUND_STOP,stop);return()=>{window.removeEventListener(BOOK_SOUND_STOP,stop);stop();const previous=context.current;context.current=null;if(previous&&previous.state!=='closed')void previous.close()?.catch(()=>{})}},[stop])
- async function play(source:BookAudio,vectorId:string,voiceSamples?:VoiceSamples){
+ async function play(source:BookAudio,vectorId:string,voiceSamples?:VoiceSamples,example?:{key:string;bpm:number}){
   if(!SOLFEO_HUMAN_VOICE_ENABLED)voiceSamples=undefined
   if(selection.current.source!==source||selection.current.vectorId!==vectorId)selection.current={source,vectorId,index:0}
   const sections=bookAudioSections(source,vectorId),index=selection.current.index%Math.max(1,sections.length)
   setSection(index);setSectionCount(sections.length)
   const phrase=sections[index]??source
-  const {score}=bookAudioTimeline(phrase,override??(source.authoredTempo?source.bpm:targetBpm))
+  const base=example?.bpm??(source.authoredTempo?source.bpm:targetBpm??source.bpm)
+  const requested=selectTempo(base,example?.key??vectorId)
+  const {score}=bookAudioTimeline(phrase,requested)
   stop();window.dispatchEvent(new Event(BOOK_SOUND_STOP));onStart?.();const id=generation.current
   try{const ctx=context.current??new AudioContext();context.current=ctx;await ctx.resume();if(id!==generation.current)return;setError(false)
    const url=course.voice&&!independentStaves&&!muted.current.size?performanceUrl(phrase,course.singer):null
@@ -64,7 +66,7 @@ export function useBookAudio(volume=.7,onStart?:()=>void,targetBpm?:number,audit
    const bank=course.voice||voiceSamples?undefined:await preparePiano(ctx,score.events.filter(e=>!e.pitch.startsWith('click')).map(e=>e.frequency))
    if(id!==generation.current)return
    const originalBpm=score.bpm
-   const initial=settings.current.tempo!==targetBpm?settings.current.tempo??originalBpm:originalBpm
+   const initial=centralized?(pending.current??originalBpm):settings.current.tempo!==targetBpm?settings.current.tempo??originalBpm:originalBpm
    const clock=tempoClock(ctx.currentTime+.04,initial)
    let revision=0
    const schedule=(tempo:number)=>{
@@ -121,5 +123,5 @@ export function useBookAudio(volume=.7,onStart?:()=>void,targetBpm?:number,audit
    schedule(initial)
   }catch{if(id===generation.current){stop();setError(true)}}
  }
- return {setMutedIndices,playing,active,continuations,play,stop,error,count,section,sectionCount,getElapsed,pulseIndex}
+ return {tempoFor,centralized,setMutedIndices,playing,active,continuations,play,stop,error,count,section,sectionCount,getElapsed,pulseIndex}
 }

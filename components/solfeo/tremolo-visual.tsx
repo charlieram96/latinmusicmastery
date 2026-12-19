@@ -48,7 +48,7 @@ export function TremoloVisual({kind,settings}:{kind:string;settings:Demonstratio
     <path fill="currentColor" d="M144 101q48 22 95 0q-47 16 -95 0z M361 51q48 -22 95 0q-48 -16 -95 0z"/>
    </g>}
   </svg></div>
-  <ListenExampleCard playing={player.playing} detail={player.count?String(player.count):'♩ = 72 · 4/4'}
+  <ListenExampleCard bpm={player.tempo} playing={player.playing} detail={player.count?String(player.count):'♩ = 72 · 4/4'}
    onClick={()=>player.playing?player.stop():void player.play(performance(single,whole))}/>
  </figure>
 }

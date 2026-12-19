@@ -33,6 +33,9 @@ export function AgogicSampleTable({html,mixed=false,articulation=false,ornaments
     const reference=references[sampleIndex];if(!reference)return null
     const gains=mixed?(samples[index] as ReturnType<typeof mixedExpressionSample>).gains:undefined
     const active=audio.playing&&selected===index,pulse=active&&audio.count===0?audio.pulseIndex:null
+    const sample=samples[sampleIndex]
+    const ratio=audio.tempoFor(sample.score.bpm,'agogic-'+index)/sample.score.bpm
+    const pulseTempo=Math.round((sample.tempos[pulse??0]??sample.score.bpm)*ratio)
     return <tr key={index}>
      <th scope="row" dangerouslySetInnerHTML={{__html:row[1].replaceAll('𝄐','<span data-agogic-symbol="fermata">𝄐</span>')}}/>
      {ornaments&&<td><OrnamentRepresentation index={index} es={es}/></td>}
@@ -42,12 +45,12 @@ export function AgogicSampleTable({html,mixed=false,articulation=false,ornaments
       <button type="button" aria-pressed={active} aria-label={`${active?(es?'Detener':'Stop'):(es?'Escuchar':'Listen')} · ${row[1].replace(/<[^>]*>/g,' ').trim()}`} onClick={()=>{
        if(active){audio.stop();return}setSelected(index);void audio.play(samples[sampleIndex].score,`agogic-${index}`)
       }}>{active?'■':'▶'}</button>
-      <span>{Math.round(samples[sampleIndex].tempos[pulse??0]??100)} BPM</span>
-      {(articulation||ornaments)&&<label className="articulationClick"><input type="checkbox" checked={click} onChange={e=>setClick(e.target.checked)}/>{es?`Clic: ${click?'activado':'desactivado'}`:`Click: ${click?'on':'off'}`}</label>}
+      <span>{pulseTempo} BPM</span>
+      {!audio.centralized&&(articulation||ornaments)&&<label className="articulationClick"><input type="checkbox" checked={click} onChange={e=>setClick(e.target.checked)}/>{es?`Clic: ${click?'activado':'desactivado'}`:`Click: ${click?'on':'off'}`}</label>}
       </div>
       <div className="agogicBeats" aria-hidden="true">{Array.from({length:4},(_,bar)=><span key={bar}>{Array.from({length:4},(_,beat)=><i key={beat} data-active={pulse===bar*4+beat}>{beat+1}</i>)}</span>)}</div>
       {mixed&&<div className="mixedIntensity" aria-label={es?'Intensidad relativa del sonido':'Relative sound intensity'}><span>{es?'Intensidad':'Intensity'}</span><meter min={0} max={.4} value={gains?.[pulse??0]??0}/></div>}
-      <div className="agogicProgress">{active?(audio.count?(es?`Preparación · ${audio.count}`:`Count-in · ${audio.count}`):pulse!==null?`${es?'Compás':'Measure'} ${Math.floor(pulse/4)+1} · ♩ ≈ ${Math.round(samples[sampleIndex].tempos[pulse]??100)}`:''):'4/4 · 4 '+(es?'compases':'measures')}</div>
+      <div className="agogicProgress">{active?(audio.count?(es?`Preparación · ${audio.count}`:`Count-in · ${audio.count}`):pulse!==null?`${es?'Compás':'Measure'} ${Math.floor(pulse/4)+1} · ♩ ≈ ${pulseTempo}`:''):'4/4 · 4 '+(es?'compases':'measures')}</div>
      </td>
     </tr>
    })}</tbody>

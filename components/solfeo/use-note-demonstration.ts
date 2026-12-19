@@ -13,7 +13,7 @@ export interface DemonstrationSettings {onBpmChange?:(tempo:number)=>void;bpm?:n
 /** Notes and clicks are scheduled on one AudioContext clock, never separate intervals. */
 export function useNoteDemonstration({bpm=100,metronome=true,countInBars=1,onDemoStart,volume=.7,beatsPerBar=4}:DemonstrationSettings&{volume?:number}){
  const course=useCourseVoice()
- const {output,retime,current:settings}=useLiveSound(bpm,volume)
+ const {output,retime,current:settings,selectTempo,tempoFor,pending,centralized}=useLiveSound(bpm,volume)
  const audio=useRef<AudioContext|null>(null),voices=useRef<AudioScheduledSourceNode[]>([]),timers=useRef<ReturnType<typeof setTimeout>[]>([]),generation=useRef(0),ownsPlayback=useRef(false)
  const motionClock=useRef<null|{context:AudioContext;start:number}>(null)
  const getElapsed=useCallback(()=>motionClock.current?motionClock.current.context.currentTime-motionClock.current.start:null,[])
@@ -26,6 +26,8 @@ export function useNoteDemonstration({bpm=100,metronome=true,countInBars=1,onDem
  useEffect(()=>{stop();return stop},[metronome,countInBars,beatsPerBar,stop])
  useEffect(()=>{window.addEventListener(BOOK_SOUND_STOP,stop);return()=>{window.removeEventListener(BOOK_SOUND_STOP,stop);const previous=audio.current;audio.current=null;void previous?.close()}},[stop])
  async function play(notes:DemoStep[],options:{pickupBeats?:number;excerpt?:VoiceExcerpt;recordedBpm?:number;preview?:boolean;original?:Audition;neutral?:boolean;minimumBpm?:number;minimumBeats?:number;onFirstNote?:()=>void;onComplete?:()=>void}={}){
+  const example=centralized&&(!options.preview||notes.length>1)
+  if(example)selectTempo(bpm)
   stop();window.dispatchEvent(new Event(BOOK_SOUND_STOP));onDemoStart?.();const id=generation.current,ctx=audio.current&&audio.current.state!=='closed'?audio.current:new AudioContext();audio.current=ctx;await ctx.resume();if(id!==generation.current)return
   let recording:AudioBuffer|null=null
   let passages:VocalPassage[]=[]
@@ -66,7 +68,7 @@ export function useNoteDemonstration({bpm=100,metronome=true,countInBars=1,onDem
   const precount=options.preview?0:beatsPerBar
   const pickup=options.pickupBeats??0
   const phase=pickup?beatsPerBar-Math.ceil(pickup):0
-  const initial=settings.current.tempo??bpm
+  const initial=example?(pending.current??bpm):settings.current.tempo??bpm
   const clock=tempoClock(ctx.currentTime+.03,initial)
   let notified=false
   function schedule(tempo:number){
@@ -128,5 +130,5 @@ export function useNoteDemonstration({bpm=100,metronome=true,countInBars=1,onDem
   retime.current=schedule
   schedule(initial)
  }
- return {active,playing,count,beatNumber,measure,play,stop,getElapsed}
+ return {tempo:tempoFor(bpm),active,playing,count,beatNumber,measure,play,stop,getElapsed}
 }
