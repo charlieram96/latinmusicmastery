@@ -98,7 +98,7 @@ function WrittenNotes({bar,plan,start,width,active,editor,index,beamed,previousX
         {token.includes('.') && <circle cx={x+13} cy={rest?66:y-((115-y)%14===0?7:0)} r="2.3" fill={color}/>}
         {token.endsWith('~') && previous!==undefined && <path data-tie={i===0?'cross-bar':'within-bar'}
           d={`M${previous+5} ${y+tieSide*9} Q${(previous+x)/2} ${y+tieSide*23} ${x-5} ${y+tieSide*9}`}
-          fill="none" stroke="currentColor" strokeWidth="1.6" pointerEvents="none"/>}
+          fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" pointerEvents="none"/>}
         {!rest && [115,129,31,17].filter(line=>line>=115?line<=y:line>=y).map(line=>
           <path key={line} d={'M'+(x-16)+' '+line+'h32'} stroke="currentColor" strokeWidth="1.3"/>)}
         {mark && <text data-accidental={mark} x={x-17} y={y} textAnchor="end" fontFamily="Bravura"

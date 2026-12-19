@@ -28,6 +28,24 @@
   text-wrap: balance;
   line-height: 1.55;
 }
+.guide {
+  width: 100%;
+  max-width: 46rem;
+  margin-inline: auto;
+  text-align: start;
+  font-size: .875rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.guide summary {
+  padding-block: .5rem;
+  cursor: pointer;
+  text-align: center;
+  font-weight: 600;
+  color: var(--course-primary-text, hsl(var(--primary)));
+}
+.guide ol {list-style: decimal; padding-inline-start: 1.5rem;}
+.guide li, .guide p {margin-block: .45rem;}
 .score {
   width: 100%;
   margin-inline: auto;
@@ -102,6 +120,16 @@
 .modifiers button {
   min-height: 40px;
   border-color: var(--notation-accent);
+}
+.modifiers .tieButton:disabled {
+  opacity: 1;
+  color: var(--notation-muted);
+  border-color: var(--notation-border);
+}
+.modifiers .tieButton svg {
+  color: var(--notation-ink);
+  width: 26px !important;
+  height: 16px !important;
 }
 .board .values button[aria-pressed=true],
 .modifiers [aria-pressed=true] {

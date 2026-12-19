@@ -1,5 +1,6 @@
 'use client'
 
+import {useId} from 'react'
 import {PitchControls,pitchKeys} from './dictation-pitch-controls'
 import {retuneNote,soundingName} from '@/lib/solfeo/dictation-pitch'
 import {useTranslation} from '@/components/language-provider'
@@ -36,6 +37,7 @@ function splitBars(pitches:readonly string[],count:number){
 
 export function DictationPhrase({plan,pitches,barIndex:current,changeBar,edit,stop,playingBar,active,draft,setDraft,beamed,setBeamed}:Props) {
   const es=useTranslation().locale==='es'
+  const tieHelpId=useId()
   const bars=splitBars(pitches,plan.bars)
   const bar=bars[current]
   const {slot,pitch,dotted}=draft
@@ -87,10 +89,25 @@ export function DictationPhrase({plan,pitches,barIndex:current,changeBar,edit,st
   }
   const previous=precedingPitch(bars,current,slot??bar.length,plan)
   const canTie=!!previous && !full && (pitch?soundingName(pitch)===soundingName(previous):slot===undefined)
+  const editingTie=slot!==undefined && pitch===written && written!=='R'
+  const tieText=slot===undefined?(es?'Ligadura de prolongación':'Tie')
+    :draft.tied && editingTie?(es?'Quitar ligadura':'Remove tie'):(es?'Ligar a la anterior':'Tie to previous')
+  function tieHint(){
+    if(draft.tied && editingTie)return es?'El arco une las dos notas. Pulsa «Quitar ligadura» para separarlas.':'The arc joins both notes. Tap “Remove tie” to separate them.'
+    if(draft.tied)return es?'Elige la duración de la segunda nota en «Figuras». El arco aparecerá al colocarla.':'Choose the second note’s duration under Notes. The tie will appear when you place it.'
+    if(slot!==undefined){
+      if(!pitch || !previous)return es?'Selecciona la segunda de dos notas consecutivas de la misma altura. No puede haber un silencio entre ellas.':'Select the second of two consecutive notes of the same pitch. There must be no rest between them.'
+      if(!canTie)return es?'La nota anterior es '+pitchLabel(previous,true)+'. Para ligarlas, las dos deben tener la misma altura y octava.':'The previous note is '+pitchLabel(previous,false)+'. Both notes must match in pitch and octave.'
+      if(editingTie)return es?'Pulsa «Ligar a la anterior». Aparecerá un arco y las dos notas sonarán como un solo sonido sostenido.':'Tap “Tie to previous”. An arc will join the two notes into one continuous sound.'
+    }
+    if(!full && (!pitch || canTie) && previous)return es?'Para prolongar '+pitchLabel(previous,true)+', pulsa «Ligadura de prolongación» y elige la duración de la segunda nota en «Figuras».':'To extend '+pitchLabel(previous,false)+', tap “Tie” and choose the second duration under Notes.'
+    return es?'Escribe dos notas seguidas de la misma altura y octava. Toca la segunda en el pentagrama y pulsa «Ligar a la anterior». El arco indica que el sonido continúa sin repetir el ataque.':'Write two consecutive notes of the same pitch and octave. Select the second on the staff and tap “Tie to previous”. The arc means the sound continues without a new attack.'
+  }
   function toggleTie(){
     if(!canTie)return
-    if(slot!==undefined && pitch===written && written!=='R'){
+    if(editingTie){
       save(bar.map((v,i)=>i!==slot?v:v.endsWith('~')?v.slice(0,-1):v+'~'))
+      setDraft({...draft,tied:!draft.tied})
     }else{
       setDraft({...draft,pitch:previous,tied:!draft.tied})
     }
@@ -133,18 +150,24 @@ export function DictationPhrase({plan,pitches,barIndex:current,changeBar,edit,st
           <Button type="button" size="sm" variant="outline" aria-pressed={!!dotted} disabled={!dotted&&available<.75}
             onClick={()=>setDraft({...draft,dotted:!dotted})}>{es?'Puntillo':'Dot'} •</Button>
           <Button type="button" size="sm" variant="outline" aria-pressed={!!draft.tied} disabled={!canTie}
-            aria-label={es?'Ligadura de prolongación':'Tie'} onClick={toggleTie}>
-            <svg aria-hidden="true" viewBox="0 0 20 12"><path d="M1 3 Q10 13 19 3 Q10 10 1 3" fill="currentColor"/></svg>
-            {slot===undefined?(es?'Ligadura de prolongación':'Tie'):(es?'Ligar a la anterior':'Tie to previous')}
+            className={styles.tieButton} aria-label={tieText} aria-describedby={tieHelpId} onClick={toggleTie}>
+            <svg aria-hidden="true" viewBox="0 0 28 16">
+              <path d="M1 3 Q14 14 27 3 Q14 21 1 3Z" fill="currentColor" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round"/>
+            </svg>
+            {tieText}
           </Button>
           <Button type="button" size="sm" variant="outline" aria-pressed={beamed} onClick={()=>setBeamed(!beamed)}>
             <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="M.5 16a3.5 2.5 0 1 0 7 0a3.5 2.5 0 1 0-7 0M11.5 16a3.5 2.5 0 1 0 7 0a3.5 2.5 0 1 0-7 0"/><path d="M6 16V2H18V16H16.5V6H7.5V16Z"/></svg>
             {es?'Barras de unión':'Beams'}
           </Button>
         </div>
-        <p className="text-xs text-muted-foreground">{es?
-          'Para prolongar una nota, pulsa Ligadura y elige otra figura de la misma altura. Las barras unen las corcheas y semicorcheas de un mismo pulso.':
-          'To hold a note, tap Tie and choose a value for the same pitch. Beams group eighth and sixteenth notes within a beat.'}</p>
+        {dotted&&<p className="text-sm font-medium" role="status">{es?'Puntillo activo. Elige ahora la figura o el silencio para confirmar.':'Dot is on. Choose a note value or rest to confirm.'}</p>}
+        <p className="text-sm leading-snug" id={tieHelpId} aria-live="polite">
+          <strong>{es?'Ligadura de prolongación. ':'Tie. '}</strong>{tieHint()}
+        </p>
+        <p className="text-xs text-muted-foreground">{beamed
+          ?(es?'Barras activas. Las corcheas y semicorcheas se unen por pulso, sin usar Shift.':'Beams are on. Eighth and sixteenth notes group by beat without Shift.')
+          :(es?'Activa «Barras de unión» para agrupar las notas de cada pulso.':'Turn on Beams to group notes within each beat.')}</p>
       </div>
   </div>
 }

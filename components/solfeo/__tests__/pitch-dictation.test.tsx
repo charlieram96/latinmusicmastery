@@ -337,11 +337,57 @@ it.each([false,true])('preserves both tied heads in the shared quiz and exam inp
   }
   try{
     act(()=>root.render(<Probe/>))
+    expect(host.querySelectorAll('details ol li')).toHaveLength(7)
+    expect(host.textContent).toContain('No necesitas pulsar Shift')
     click('Re4',1);click('corchea');click('Ligadura de prolongación');click('corchea')
     click('2 · Re4 corchea ligada',1);click('Bemol')
     expect(host.querySelector('[aria-label="Compás 1 · Re♭4 corchea · Re♭4 corchea ligada"]')).toBeTruthy()
     expect(host.querySelectorAll('[data-accidental=b]')).toHaveLength(1)
     click('Deshacer')
     expect(host.querySelector('[aria-label="Compás 1 · Re4 corchea · Re4 corchea ligada"]')).toBeTruthy()
+  }finally{act(()=>root.unmount())}
+})
+
+it('explains tying before and after writing, then lets the student detach the selected note',()=>{
+  const {host,root,click}=setup()
+  try{
+    act(()=>root.render(<PitchDictationPractice onComplete={()=>{}}/>))
+    click('Comenzar')
+    expect(host.textContent).toContain('Toca la segunda en el pentagrama')
+    click('Do4');click('negra')
+    expect(host.textContent).toContain('Para prolongar Do4')
+    click('Ligadura de prolongación')
+    expect(host.textContent).toContain('Elige la duración de la segunda nota')
+    click('negra')
+    click('2 · Do4 negra ligada')
+    click('Quitar ligadura')
+    expect(host.querySelector('[data-tie]')).toBeNull()
+    expect(host.textContent).toContain('Pulsa «Ligar a la anterior»')
+    click('Subir un semitono')
+    expect(host.textContent).toContain('La nota anterior es Do4')
+    click('Bajar un semitono')
+    click('Ligar a la anterior')
+    expect(host.querySelector('[data-tie]')).toBeTruthy()
+    expect(host.textContent).toContain('El arco une las dos notas')
+    click('Escuchar mis notas')
+    expect(play.mock.lastCall![0]).toMatchObject([{pitch:'C4',beats:2,tiedHeads:[{index:1,offset:1}]}])
+  }finally{act(()=>root.unmount())}
+})
+
+it('follows the shared guide for dots, rests and four beamed sixteenths without Shift',()=>{
+  const {host,root,click}=setup()
+  try{
+    act(()=>root.render(<PitchDictationPractice onComplete={()=>{}}/>))
+    click('Comenzar')
+    expect(host.querySelectorAll('details ol li')).toHaveLength(7)
+    click('Do4');click('Puntillo')
+    expect(host.textContent).toContain('Puntillo activo')
+    click('corchea');click('Compás 1');click('Silencio de semicorchea')
+    for(const pitch of ['Do4','Re4','Mi4','Fa4']){click(pitch);click('semicorchea')}
+    expect(host.querySelectorAll('[data-note-beam]')).toHaveLength(3)
+    click('Barras de unión')
+    expect(host.querySelectorAll('[data-note-beam]')).toHaveLength(0)
+    expect(host.querySelector('[aria-label="1 · Do4 corchea con puntillo"]')).toBeTruthy()
+    expect(host.querySelector('[aria-label="2 · Silencio de semicorchea"]')).toBeTruthy()
   }finally{act(()=>root.unmount())}
 })

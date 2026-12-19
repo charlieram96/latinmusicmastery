@@ -21,6 +21,7 @@ import {PracticeCompletionButton,PracticeSkipContext,usePracticeRounds} from './
 import {LessonSoundChoice} from './human-voice-placeholder'
 import {ListenExampleCard} from './listen-example-card'
 import {useNoteDemonstration} from './use-note-demonstration'
+import {DictationGuide} from './dictation-guide'
 import {DictationPhrase,DictationScore,type DictationDraft} from './dictation-phrase'
 
 type BoardProps = {
@@ -104,6 +105,7 @@ function DictationBoard({dictation,answer,update,quiz,graded=false,onNext,last,h
           <p className="font-semibold">{instruction}</p>
           <p>{es?`Primero oirás un compás de preparación de ${beats} pulsos.`:`First, listen for one count-in measure of ${beats} beats.`}</p>
           <p className="text-sm">{hint}</p>
+          <DictationGuide/>
         </div>
         {quiz && <div className="flex justify-center"><LessonSoundChoice/></div>}
         {(!exhausted || hearing) && <ListenExampleCard showClick={false} playing={hearing}
