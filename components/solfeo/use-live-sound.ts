@@ -6,7 +6,12 @@ import {createContext,useContext,useLayoutEffect,useRef} from 'react'
 // specialized examples until the reader explicitly changes it on this page.
 export const LessonSoundSettings=createContext<{bpm?:number;volume?:number}>({})
 
+// Both note demonstrations and full scores use this hook, including nested examples.
+export const RegisterLessonPlayer=createContext<(() => () => void) | null>(null)
+
 export function useLiveSound(bpm:number|undefined,volume:number){
+  const register=useContext(RegisterLessonPlayer)
+  useLayoutEffect(()=>register?.(),[register])
   const settings=useContext(LessonSoundSettings)
   const tempo=settings.bpm??bpm
   const level=settings.volume??volume

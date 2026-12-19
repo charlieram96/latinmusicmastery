@@ -1,8 +1,9 @@
 'use client'
-import {createContext, useContext, useId} from 'react'
+import {createContext, useContext, useId, useCallback, useState, type ReactNode} from 'react'
 import {useTranslation} from '@/components/language-provider'
 import type { CourseSound } from '@/lib/solfeo/vocal-playback'
 import {useCourseVoice} from './aurielle-provider'
+import {RegisterLessonPlayer} from './use-live-sound'
 import {Mic2, Piano} from 'lucide-react'
 
 export const LessonSoundInHeader = createContext(false)
@@ -43,4 +44,20 @@ export function LessonSoundChoice({sound:override, onChange:change, maleAvailabl
 /** Standalone exercises also have a sound choice, without duplicating the lesson toolbar. */
 export function HumanVoicePlaceholder(){
  return useContext(LessonSoundInHeader)?null:<LessonSoundChoice/>
+}
+
+// In the course frame the header picker lives behind a popover. Offer one
+// visible choice for the current page, even when it has several players.
+export function SoundPickerForPlayers({enabled,children}:{enabled:boolean;children:ReactNode}){
+ const {choose}=useCourseVoice()
+ const [players,setPlayers]=useState(0)
+ const register=useCallback(()=>{
+   setPlayers(count=>count+1)
+   return ()=>setPlayers(count=>count-1)
+ },[])
+ const active=enabled && !!choose
+ return <RegisterLessonPlayer.Provider value={active?register:null}>
+   {active && players>0 && <div className="flex justify-center py-2"><LessonSoundChoice/></div>}
+   {children}
+ </RegisterLessonPlayer.Provider>
 }

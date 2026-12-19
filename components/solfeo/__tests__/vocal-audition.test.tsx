@@ -8,7 +8,8 @@ import {lessonNote} from '@/lib/solfeo/notes'
 import {demonstrationScore} from '@/lib/solfeo/aurielle'
 import {auditionCue} from '@/lib/solfeo/vocal-audition'
 import {performanceUrl} from '@/lib/solfeo/vocal-playback'
-import {LessonSoundChoice} from '../human-voice-placeholder'
+import {SolfegeVoiceSample} from '../solfege-voice-sample'
+import {LessonSoundChoice,LessonSoundInHeader,SoundPickerForPlayers} from '../human-voice-placeholder'
 import {AurielleProvider} from '../aurielle-provider'
 import {StaircaseRecordingProvider} from '../staircase-voice'
 import {NoteNameStaircase} from '../note-name-staircase'
@@ -270,4 +271,43 @@ it('never switches singer after a failed request or a late response',async()=>{
   expect(host.textContent).toContain('No se pudo cargar la voz')
   expect(vocals).toHaveLength(0)
   expect(piano).toHaveLength(0)
+})
+
+it('offers all three sounds in the closing scale even with the reader toolbar present',async()=>{
+  act(()=>root.render(<AurielleProvider id="local-solfeo-kids-m01-c01">
+    <LessonSoundInHeader.Provider value={true}><SolfegeVoiceSample/></LessonSoundInHeader.Provider>
+  </AurielleProvider>))
+  expect(host.querySelectorAll('input[type=radio]:enabled')).toHaveLength(3)
+  const play=[...host.querySelectorAll('button')].find(b=>b.textContent?.includes('Escuchar la escala'))!
+  for(const singer of ['aurielle','liam'] as const){
+    act(()=>option(singer==='liam'?'Voz masculina humana':'Voz femenina humana').click())
+    const expected=auditionCue(demonstrationScore([step('C4')],100).events[0],false,undefined,singer)
+    vi.stubGlobal('fetch',vi.fn(async()=>response(expected.seconds)))
+    await hit('[aria-label="Do C4"]')
+    expect(fetch).toHaveBeenCalledWith(expected.url)
+    expect(vocals.at(-1)?.start).toHaveBeenCalledOnce()
+    await act(async()=>host.querySelectorAll('button')[1].click())
+    const scale=['C4','D4','E4','F4','G4','A4','B4','C5'].map((pitch,index)=>({...step(pitch,index),beats:1}))
+    const score=demonstrationScore(scale,100)
+    const url=performanceUrl(score,singer)
+    vi.stubGlobal('fetch',vi.fn(async()=>response(score.duration)))
+    await act(async()=>play.click())
+    expect(fetch).toHaveBeenCalledWith(url)
+    expect(vocals.at(-1)?.start).toHaveBeenCalledOnce()
+    act(()=>option('Piano').click())
+    expect(vocals.at(-1)?.stop).toHaveBeenCalledOnce()
+  }
+  await hit('[aria-label="Do C5"]')
+  expect(piano.at(-1)?.frequency.value).toBe(lessonNote('C5').frequency)
+})
+
+it('shows one visible picker for multiple lesson examples and removes it on text pages',()=>{
+  function Example(){useNoteDemonstration({});return null}
+  const render=(count:number)=>act(()=>root.render(<AurielleProvider id="local-solfeo-m01-c03">
+    <SoundPickerForPlayers enabled>{Array.from({length:count},(_,i)=><Example key={i}/>)}</SoundPickerForPlayers>
+  </AurielleProvider>))
+  for(const count of [0,2,1,0]) {
+    render(count)
+    expect(host.querySelectorAll('input[type=radio]:enabled')).toHaveLength(count?3:0)
+  }
 })

@@ -9,7 +9,7 @@ import { SOLFEO_ID } from '@/lib/solfeo/hybrid'
 import {courseQuestions} from '@/lib/solfeo/course-assessment'
 
 import Link from 'next/link'
-import {LessonSoundChoice,LessonSoundInHeader} from './human-voice-placeholder'
+import {LessonSoundChoice,LessonSoundInHeader,SoundPickerForPlayers} from './human-voice-placeholder'
 import { ReaderPosition } from './reader-position'
 import { BookCover } from './book-cover'
 import {LessonPageMenu} from './lesson-page-menu'
@@ -177,9 +177,10 @@ export function FirstSolfeoDocumentLesson({resume,nextHref:nextHrefOverride,exer
  const previousDestination=courseSequence.previous??(book?.previousLesson&&{...book.previousLesson,title:bookText(book.previousLesson.title,locale)})??(book?{title:es?'Inicio del módulo':'Module welcome',href:`${nextHref.split('?')[0]}?module=${book.id.replace(/-c\d+$/, '')}`}:undefined)
  const go=(next:number)=>{request.current++;stop();setPage(Math.max(0,Math.min(last,next)))}
  const [paused,setPaused]=useState(false)
- // The staircase has its own recording selector. Keep the same controls
- // mounted in the standalone reader and group them with tools in the course.
- const showChoices=tab<2&&!(tab===0&&currentPage?.blocks.some(b=>b.type==='interactive'&&b.step===2))
+ // The note staircase and closing scale have their own controls beside Play.
+ const inlineSound=tab===0&&(book?.module??1)===1&&(book?.number??lessonNumber)===1&&
+   (page===completionPage||currentPage?.blocks.some(b=>b.type==='interactive'&&b.step===2))
+ const showChoices=tab<2&&!inlineSound
  const showNames=book?.sharedPlaybackControls&&((tab===1&&!isDictation(practiceIndex))||(tab===0&&page!==introPage&&page!==completionPage))
  const soundControls=(showChoices||showNames)&&<div className="flex flex-wrap items-center gap-3">
    {showChoices&&<LessonSoundChoice/>}
@@ -202,10 +203,12 @@ export function FirstSolfeoDocumentLesson({resume,nextHref:nextHrefOverride,exer
   {!frame&&soundControls}
   <PracticeSkipContext.Provider value={tab===1?skipPractice:undefined}>
   <LessonSoundInHeader.Provider value={tab<2}>
+  <SoundPickerForPlayers enabled={!!frame && tab===1}>
   {tab===0?<SplitWorkspace className="cf-reader" controller={workspace} initialHeight={680} sizing="content" music={
    <LessonSoundSettings.Provider value={{bpm:editedPage===pageKey?bpm:undefined,volume:editedVolume?volume:undefined}}>
    <article data-paused={childFriendly && paused || undefined} data-book-page data-opening={page===introPage || undefined} data-flow-page={pages[contentIndex]?.blocks.some(b=>b.kind==='pyramid')||(hasRhythmHistory&&(page===1||page===2||page===3))||(hasHistory&&page===1)||octavePage||clefLocationPage||(page===completionPage&&!CoverRenderer&&(book?.module??1)===1&&(book?.number??lessonNumber)===1)||(book&&book.module>=3&&page!==introPage&&page!==completionPage)||undefined} ref={narrationTarget} lang={locale} aria-label={es?'Lección por páginas':'Paged lesson'} className={`${styles.page} ${pages[contentIndex]?.blocks[0]?.type==='manual-cover'?styles.greenPage:''}`} aria-live="polite">
     <div key={`${page}:${locale}`} tabIndex={0} role="region" data-reader-content aria-label={es?'Contenido de la página':'Page content'} className={styles.content}><ReaderMotion.Provider value={childFriendly ? paused : null}><ReaderPosition.Provider value={{page:page+1,pages:last+1}}>
+     <SoundPickerForPlayers enabled={!!frame && !inlineSound}>
      {page===introPage && book?.displayModule===8 && book.displayNumber===4 && <aside className="mx-auto mb-3 max-w-4xl rounded-xl border-2 border-orange-500 p-4">
       <strong className="text-lg">{es?'Cómo practicar el trémolo en esta clase':'How to practice tremolo in this lesson'}</strong>
       <p>{es?'Como el trémolo puede ser difícil de ejecutar con la voz, practica de estas dos maneras.':'Tremolo can be difficult to sing. Try these two ways to practice.'}</p>
@@ -230,7 +233,7 @@ export function FirstSolfeoDocumentLesson({resume,nextHref:nextHrefOverride,exer
          octave={(book?.module??1)===1&&(book?.number??lessonNumber)===1} pages={last+1}
          exercises={sections.filter(section=>section.tab===1).length} quiz={sections.some(section=>section.tab===2)}
          onStart={()=>go(page+1)}/>:page===introPage||page===completionPage?<LessonStartCard inFlow showAction title={page===introPage?title:(es?['¡Bien hecho!','¡Sigues progresando!','¡Un paso más!'][(lessonNumber-1)%3]:'Well done!')} label={page===introPage?`${childFriendly?(es?"SOLFEO INFANTIL · CLASE":"SOLFEGE FOR KIDS · LESSON"):(es?"SOLFEO APLICADO · CLASE":"APPLIED SOLFEGE · LESSON")} ${coverCode}`:(es?'LECCIÓN COMPLETADA':'LESSON COMPLETE')} instructor={page===introPage?'Raffy Pérez':undefined} detail={page===introPage?(es?'Lee, escucha y comprende. Avanza una página a la vez, a tu ritmo.':'Read, listen and understand. Turn one page at a time, at your own pace.'):book?.courseFarewell?(es?'Has completado las cuarenta lecturas de este repertorio.':'You have completed all forty songs in this repertoire.'):(book?.lessonOnly?(es?'Terminaste la lección. Puedes repasar sus páginas o continuar a la siguiente clase.':'You have completed the lesson. Review its pages or continue to the next class.'):(es?'Terminaste la explicación. Continúa al ejercicio para aplicar lo aprendido.':'You have completed the lesson. Continue to the exercise to apply what you have learned.'))} pills={page===completionPage&&!CoverRenderer&&(book?.module??1)===1&&(book?.number??lessonNumber)===1?[]:es?['Escucha','Lectura','Precisión']:['Listen','Read','Precision']} action={page===completionPage?(book?.courseFarewell?(es?'Finalizar curso':'Finish course'):book?.lessonOnly?(es?'Siguiente clase':'Next lesson'):(es?'Ir al ejercicio':'Go to exercise')):(es?'Empezar lección':'Start lesson')} onStart={()=>page===completionPage?(book?.lessonOnly?window.location.assign(nextHref):selectSection(1)):go(page+1)}>{page===completionPage&&(book?.module??1)===1&&(book?.number??lessonNumber)===1&&<SolfegeVoiceSample settings={settings}/>}</LessonStartCard>:PageRenderer?<PageRenderer page={currentPage} settings={settings}/>:<ManualBookPage key={page} page={currentPage} settings={settings}/>}
-    {clefLocationPage&&<PianoReferences compact/>}</div></ReaderPosition.Provider></ReaderMotion.Provider></div>
+    {clefLocationPage&&<PianoReferences compact/>}</div></SoundPickerForPlayers></ReaderPosition.Provider></ReaderMotion.Provider></div>
     <div className="pointer-events-none absolute inset-x-0 top-0 bottom-0"><VideoWatermark staticStage/></div>
    </article>
    </LessonSoundSettings.Provider>
@@ -257,6 +260,7 @@ export function FirstSolfeoDocumentLesson({resume,nextHref:nextHrefOverride,exer
 </div>
   </div>}/>:tab===1&&practiceComplete&&noQuiz?<div className="rounded-xl border p-8 text-center"><p>{es?"Práctica completada.":"Practice complete."}</p><Button className="mt-4" onClick={()=>selectSection(1)}>{es?"Repetir práctica":"Repeat practice"}</Button><Button asChild variant="outline" className="ml-3 mt-4"><a href={nextHref}>{es?"Siguiente clase":"Next class"}</a></Button></div>:tab===1&&dictations&&isDictation(practiceIndex)?<PitchDictationPractice key={`${classId}:dictation:${sectionVisit}`} rounds={dictations.slice(0,3)} hasQuiz={!noQuiz} onComplete={finishPractice}/>:tab===1&&book?.practicePerTab?<ScoreReadingPractice key={`${classId}:${practiceIndex}:${sectionVisit}`} page={book.practice[practiceIndex]} onComplete={finishPractice}/>:tab===1&&ActivePractice?<ActivePractice key={`${classId}:${practiceIndex}:${sectionVisit}`} onComplete={finishPractice}/>:tab===1?<>{manual.practice.length>0&&!practiceComplete?<ManualPractice key={sectionVisit} manual={{...manual,practice:routinePages(manual.practice,book?.module??1,book?.number??lessonNumber,locale)}} number={lessonNumber} settings={settings} onComplete={finishPractice}/>:<div className="rounded-xl border p-8"><p>{es?"Práctica completada.":"Practice complete."}</p><Button onClick={()=>quizQuestions.length?setTab(2):setTab(0)}>{quizQuestions.length?(es?'Continuar al quiz':'Continue to quiz'):(es?'Volver a la lección':'Return to lesson')}</Button><Button variant="outline" onClick={()=>setPracticeComplete(false)}>{es?"Repetir práctica":"Repeat practice"}</Button></div>}</>:tab===2&&QuizRenderer?<QuizRenderer key={sectionVisit} questions={quizQuestions} classId={classId} nextHref={nextHref}/>:tab===2&&quizQuestions.length>0?<>{book?.module===12&&book.number===8&&<details className="rounded-xl border p-4"><summary className="cursor-pointer font-semibold">{es?'Preguntas de integración del manual':'Manual integration questions'}</summary>{manual.practice.map((p,i)=><ManualBookPage key={i} page={p} settings={settings}/>)}</details>}<QuizRunner courseBook key={classId+'-quiz-'+locale+'-'+sectionVisit} classItemId={classId+'-quiz'} kind="Quiz" title={`Quiz · ${title}`} questions={quizQuestions} nextHref={nextHref}/></>:<div className="rounded-xl border p-8 text-center"><p>{tab===2?(es?'Los quizzes se incorporarán más adelante.':'Quizzes will be added later.'):(es?'Esta clase no tiene una Jam Session independiente.':'This class has no separate Jam Session.')}</p><Button variant="outline" className="mt-4" onClick={()=>setTab(0)}>{es?'Volver a la lección':'Return to lesson'}</Button></div>}
 
+  </SoundPickerForPlayers>
   </LessonSoundInHeader.Provider>
   </PracticeSkipContext.Provider>
  </div>

@@ -5,7 +5,7 @@ import {useTranslation} from '@/components/language-provider'
 import {Button} from '@/components/ui/button'
 import {lessonNote} from '@/lib/solfeo/notes'
 import {useNoteDemonstration,type DemonstrationSettings} from './use-note-demonstration'
-import {HumanVoicePlaceholder} from './human-voice-placeholder'
+import {LessonSoundChoice} from './human-voice-placeholder'
 import s from './solfege-voice-sample.module.css'
 const pitches=['C4','D4','E4','F4','G4','A4','B4','C5']
 const names=['Do','Re','Mi','Fa','Sol','La','Si','Do']
@@ -22,7 +22,7 @@ export function SolfegeVoiceSample({settings={},renderNotes}:{settings?:Demonstr
  }
  return <section className={s.root} aria-label={es?'Escuchar la escala de Do mayor':'Listen to the C major scale'}>
   <div className={s.controls} role="group" aria-label={es?'Sonido de las notas':'Note sound'}>
-   <HumanVoicePlaceholder/>
+   <LessonSoundChoice/>
    <Button disabled={keyboard.playing} onClick={()=>void scale()}><Music2 size={17}/>{es?'Escuchar la escala':'Listen to the scale'}</Button>
    {!!keyboard.count&&<span role="status">{es?'Preparación':'Count-in'} {keyboard.count}</span>}
    <Button variant="ghost" disabled={!keyboard.playing} onClick={()=>keyboard.stop()}><Square size={15}/>{es?'Detener':'Stop'}</Button>
