@@ -1,0 +1,6 @@
+Salamander Grand Piano V3 — Yamaha C5
+Recorded by Alexander Holm. Creative Commons Attribution 3.0 Unported.
+https://creativecommons.org/licenses/by/3.0/
+Instrument information: https://freepats.zenvoid.org/Piano/acoustic-grand-piano.html
+MP3 samples distributed by Tone.js: https://tonejs.github.io/audio/salamander/
+Files copied unchanged. Playback adjusts tuning, gain and release to the written music.

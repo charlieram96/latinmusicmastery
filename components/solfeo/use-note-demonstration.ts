@@ -1,4 +1,5 @@
 'use client'
+import {preparePiano,pianoKey} from '@/lib/solfeo/acoustic-piano'
 import {useCourseVoice} from './aurielle-provider'
 import {demonstrationScore,type DemoStep} from '@/lib/solfeo/aurielle'
 import {loadPerformance,performanceUrl,startPerformance,vocalUrl,type VoiceExcerpt} from '@/lib/solfeo/vocal-playback'
@@ -51,6 +52,11 @@ export function useNoteDemonstration({bpm=100,metronome=true,countInBars=1,onDem
     if(id!==generation.current)return
    }
   }
+  const pitchesForPiano=course.voice?[]:notes.flatMap(n=>{
+    return [...(n.frequencies??(n.frequency?[n.frequency]:[])),...(n.tones??[]).map(t=>t.frequency)]
+  })
+  const bank=pitchesForPiano.length?await preparePiano(ctx,pitchesForPiano):undefined
+  if(id!==generation.current)return
   const beat=60/bpm,start=ctx.currentTime+.03,precount=options.preview?0:beatsPerBar
   // Keep one full count-in. A partial pickup begins on the last beat(s)
   // before the first downbeat, including a fractional rest when necessary.
@@ -58,7 +64,12 @@ export function useNoteDemonstration({bpm=100,metronome=true,countInBars=1,onDem
   const phase=pickup?beatsPerBar-Math.ceil(pickup):0
   let cursor=(precount+Math.ceil(pickup)-pickup)*beat
   motionClock.current={context:ctx,start:start+cursor}
-  const tone=(frequency:number,at:number,length:number,gainValue:number,type:OscillatorType,clickGate=false)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=frequency;g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(gainValue*volume,at+Math.min(METRONOME_CLICK.attack,length/4));g.gain.setValueAtTime(gainValue*volume,at+length*.8);g.gain.linearRampToValueAtTime(0,at+length);o.connect(g);const disconnect=clickGate?connectExampleClick(ctx,g):()=>{};if(!clickGate)g.connect(ctx.destination);o.start(at);o.stop(at+length);voices.current.push(o);o.onended=()=>{o.disconnect();g.disconnect();disconnect()}}
+  const tone=(frequency:number,at:number,length:number,gainValue:number,type:OscillatorType,clickGate=false)=>{
+    const key=type==='triangle'?pianoKey(ctx,bank,frequency,at,length):null
+    const o=key?.node??ctx.createOscillator(),g=ctx.createGain()
+    if('frequency' in o){o.type=type;o.frequency.value=frequency}
+    const level=gainValue*volume*(key?.level??1)
+    g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(level,at+Math.min(METRONOME_CLICK.attack,length/4));g.gain.setValueAtTime(level,at+length-Math.min(length*.2,.12));g.gain.linearRampToValueAtTime(0,at+length);o.connect(g);const disconnect=clickGate?connectExampleClick(ctx,g):()=>{};if(!clickGate)g.connect(ctx.destination);o.start(at);o.stop(at+length);voices.current.push(o);o.onended=()=>{o.disconnect();g.disconnect();disconnect()}}
   const later=(fn:()=>void,seconds:number)=>timers.current.push(setTimeout(fn,Math.max(0,seconds*1000)))
   setPlaying(true);ownsPlayback.current=!options.preview
   if(ownsPlayback.current)publishBookPlayback({playing:true,beat:1,beatsPerBar,count:precount})

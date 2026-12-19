@@ -1,4 +1,5 @@
 'use client'
+import {preparePiano,pianoKey} from '@/lib/solfeo/acoustic-piano'
 
 import {Star} from 'lucide-react'
 import {useCallback,useEffect,useRef,useState,type PointerEvent} from 'react'
@@ -41,7 +42,7 @@ export function ReferencePitch(){
  }
  const [slot,setSlot]=useState<Element|null>(null)
  const [target,setTarget]=useState<Element|null>(null),[playing,setPlaying]=useState(false),[error,setError]=useState(false)
- const context=useRef<AudioContext|null>(null),voice=useRef<OscillatorNode|null>(null),version=useRef(0)
+ const context=useRef<AudioContext|null>(null),voice=useRef<AudioScheduledSourceNode|null>(null),version=useRef(0)
  const stop=useCallback(()=>{version.current++;const old=voice.current;voice.current=null;if(old){try{old.stop()}catch{}old.disconnect()}setPlaying(false)},[])
  useEffect(()=>{const sync=()=>setTarget(document.fullscreenElement??document.body);sync();document.addEventListener('fullscreenchange',sync);return()=>document.removeEventListener('fullscreenchange',sync)},[])
  useEffect(()=>{
@@ -91,9 +92,15 @@ export function ReferencePitch(){
   stop();setError(false);const request=version.current
   try{
    const ctx=context.current??new AudioContext();context.current=ctx;await ctx.resume();if(request!==version.current)return
-   const oscillator=ctx.createOscillator(),gain=ctx.createGain(),start=ctx.currentTime+.02,end=start+1.6
-   oscillator.type='triangle';oscillator.frequency.setValueAtTime(lessonNote('C4').frequency,start)
-   gain.gain.setValueAtTime(0,start);gain.gain.linearRampToValueAtTime(.12,start+.025);gain.gain.setValueAtTime(.12,end-.25);gain.gain.linearRampToValueAtTime(0,end)
+   const frequency=lessonNote('C4').frequency
+   const bank=pathname?.includes('solfeo')?await preparePiano(ctx,[frequency]):undefined
+   if(request!==version.current)return
+   const gain=ctx.createGain(),start=ctx.currentTime+.02,end=start+1.6
+   const key=pianoKey(ctx,bank,frequency,start,end-start)
+   const oscillator=key?.node??ctx.createOscillator()
+   if('frequency' in oscillator){oscillator.type='triangle';oscillator.frequency.setValueAtTime(frequency,start)}
+   const level=.12*(key?.level??1)
+   gain.gain.setValueAtTime(0,start);gain.gain.linearRampToValueAtTime(level,start+(key ? .005 : .025));gain.gain.setValueAtTime(level,end-.25);gain.gain.linearRampToValueAtTime(0,end)
    oscillator.connect(gain);gain.connect(ctx.destination);voice.current=oscillator;setPlaying(true)
    oscillator.onended=()=>{oscillator.disconnect();gain.disconnect();if(voice.current===oscillator){voice.current=null;setPlaying(false)}}
    oscillator.start(start);oscillator.stop(end)

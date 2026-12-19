@@ -1,4 +1,5 @@
 'use client'
+import {preparePiano,pianoKey} from '@/lib/solfeo/acoustic-piano'
 import {useCourseVoice} from './aurielle-provider'
 import {loadPerformance,performanceUrl,startPerformance} from '@/lib/solfeo/vocal-playback'
 import {loadPassages,startPassage,type VocalPassage} from '@/lib/solfeo/vocal-audition'
@@ -58,6 +59,8 @@ export function useBookAudio(volume=.7,onStart?:()=>void,targetBpm?:number,audit
     samples.set(url,await ctx.decodeAudioData(await response.arrayBuffer()))
    }))
    if(id!==generation.current)return
+   const bank=course.voice||voiceSamples?undefined:await preparePiano(ctx,score.events.filter(e=>!e.pitch.startsWith('click')).map(e=>e.frequency))
+   if(id!==generation.current)return
    const now=ctx.currentTime
    const offset=resume?precount+resume.elapsedBeats*60/score.bpm:0
    const start=resume?now-offset:now+.04
@@ -69,7 +72,18 @@ export function useBookAudio(volume=.7,onStart?:()=>void,targetBpm?:number,audit
    }
    motionClock.current={context:ctx,start:start+precount}
    const gainCeiling=source.dynamicGainCeiling===.6?.6:.3
-   const tone=(frequency:number,at:number,length:number,gain:number,type:OscillatorType,clickGate=false,visualIndex?:number,gainAfterAttack?:number,connected=false,endFrequency?:number)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=frequency;if(endFrequency!==undefined&&endFrequency>0){o.frequency.setValueAtTime(frequency,at);o.frequency.exponentialRampToValueAtTime(endFrequency,at+length);}g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(Math.min(gainCeiling,gain)*volume,at+Math.min(.008,length/4));if(gainAfterAttack!==undefined)g.gain.linearRampToValueAtTime(Math.min(gainCeiling,gainAfterAttack)*volume,at+Math.min(.08,length*.3));g.gain.setValueAtTime(Math.min(gainCeiling,gainAfterAttack??gain)*volume,at+(connected?Math.max(0,length-.008):length*.8));g.gain.linearRampToValueAtTime(0,at+length);o.connect(g);let disconnect=()=>{};if(clickGate)disconnect=connectExampleClick(ctx,g);else if(visualIndex!==undefined){const gate=ctx.createGain();gate.gain.setValueAtTime(muted.current.has(visualIndex)?0:1,ctx.currentTime);g.connect(gate);gate.connect(ctx.destination);noteGates.current.push({index:visualIndex,gate});disconnect=()=>gate.disconnect()}else g.connect(ctx.destination);o.start(at);o.stop(at+length);voices.current.push(o);o.onended=()=>{o.disconnect();g.disconnect();disconnect()}}
+   const tone=(frequency:number,at:number,length:number,gain:number,type:OscillatorType,clickGate=false,visualIndex?:number,gainAfterAttack?:number,connected=false,endFrequency?:number)=>{
+    const key=type==='triangle'?pianoKey(ctx,bank,frequency,at,length,endFrequency):null
+    const o=key?.node??ctx.createOscillator(),g=ctx.createGain()
+    if('frequency' in o){
+      o.type=type;o.frequency.value=frequency
+      if(endFrequency!==undefined&&endFrequency>0){
+        o.frequency.setValueAtTime(frequency,at)
+        o.frequency.exponentialRampToValueAtTime(endFrequency,at+length)
+      }
+    }
+    const level=volume*(key?.level??1)
+    g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(Math.min(gainCeiling,gain)*level,at+Math.min(.008,length/4));if(gainAfterAttack!==undefined)g.gain.linearRampToValueAtTime(Math.min(gainCeiling,gainAfterAttack)*level,at+Math.min(.08,length*.3));g.gain.setValueAtTime(Math.min(gainCeiling,gainAfterAttack??gain)*level,at+(connected?Math.max(0,length-.008):length-Math.min(length*.2,.12)));g.gain.linearRampToValueAtTime(0,at+length);o.connect(g);let disconnect=()=>{};if(clickGate)disconnect=connectExampleClick(ctx,g);else if(visualIndex!==undefined){const gate=ctx.createGain();gate.gain.setValueAtTime(muted.current.has(visualIndex)?0:1,ctx.currentTime);g.connect(gate);gate.connect(ctx.destination);noteGates.current.push({index:visualIndex,gate});disconnect=()=>gate.disconnect()}else g.connect(ctx.destination);o.start(at);o.stop(at+length);voices.current.push(o);o.onended=()=>{o.disconnect();g.disconnect();disconnect()}}
    if(recording)voices.current.push(startPerformance(ctx,recording,start+precount-origin,volume))
    for(const passage of passages){
     const {visualIndex,start:position}=passage.note
