@@ -1,5 +1,5 @@
 'use client'
-import {PracticeCompletionButton,usePracticeSegments} from './practice-completion-button'
+import {PracticeCompletionButton,usePracticeRounds,usePracticeSegments} from './practice-completion-button'
 import {SpiderTraceLayer} from '@/components/solfeo-kids/spider-trace-layer'
 import {useEffect,useRef,useState,type PointerEvent} from 'react'
 import {useTranslation} from '@/components/language-provider'
@@ -12,7 +12,8 @@ import {lessonNote} from '@/lib/solfeo/notes'
 import {useNoteDemonstration} from './use-note-demonstration'
 import s from './clef-practice.module.css'
 
-function ClefRoutine({routine,onComplete}:{routine:number;onComplete:()=>void}){
+const traceRounds=3
+function ClefRoutine({routine,onComplete,round=1,onSkip}:{routine:number;onComplete:()=>void;round?:number;onSkip?:()=>void}){
  const {locale}=useTranslation(),es=locale==='es',kids=useLearningMode()==='kids'
  const path=useRef<SVGPathElement>(null),samples=useRef<TracePoint[]>([]),progress=useRef(0),drag=useRef(false)
  const [drawn,setDrawn]=useState(0),[dots,setDots]=useState(0),[count,setCount]=useState(0),[hint,setHint]=useState('')
@@ -27,7 +28,9 @@ function ClefRoutine({routine,onComplete}:{routine:number;onComplete:()=>void}){
   setCount(to)
   setHint('')
  },onComplete)
- const reminder=routine!==2?undefined:nextGroup===5
+ const reminder=routine===0&&round<traceRounds
+  ?(es?'Si pasas por alto este trazo, seguirás con el siguiente.':'If you skip this tracing, you will continue with the next one.')
+  :routine!==2?undefined:nextGroup===5
   ?(es?'Si pasas por alto las líneas, seguirás con los espacios.':'Skip the lines to practise the spaces next.')
   :nextGroup===9
    ?(es?'Si pasas por alto los espacios, seguirás con la escala de Do4 a Do5.':'Skip the spaces to practise the scale from C4 to C5 next.')
@@ -49,6 +52,7 @@ function ClefRoutine({routine,onComplete}:{routine:number;onComplete:()=>void}){
  const offset=count<5?0:count<9?5:9
  const play=(name:string)=>void sound.play([{pitch:name,frequency:lessonNote(name).frequency,beats:1,index:0}],{preview:true})
  const board=<div className={s.body}>
+  {routine===0&&<strong aria-live="polite">{es?`Trazo ${round} de ${traceRounds}`:`Tracing ${round} of ${traceRounds}`}</strong>}
   <p>{routine===0?(es?'Empieza en el punto naranja y sigue el trazo sin salir de la guía. Al terminar, toca los dos puntos de referencia.':'Start at the orange dot and follow the path within the guide. Then tap the two reference dots.'):routine===1?(es?'Señala la segunda línea; coloca los dos puntos de referencia y luego la nota Sol4 en esa línea. Sigue las zonas naranjas.':'Mark the second line, place its two reference dots, then place G4 on that line. Follow the orange areas.'):(es?'Toca y nombra las notas de izquierda a derecha: primero las líneas, después los espacios y finalmente de Do4 a Do5. La siguiente nota está señalada.':'Tap and name notes from left to right: lines, spaces, then C4 to C5. The next note is highlighted.')}</p>
   <svg role="group" className={s.board} viewBox="100 80 700 270" aria-label={titles[routine]} onPointerDown={e=>pointer(e,true)} onPointerMove={e=>pointer(e)} onPointerUp={()=>{drag.current=false}} onPointerCancel={()=>{drag.current=false}}><SpiderTraceLayer background width={800} height={350}/>
    {[150,180,210,240,270].map(y=><line key={y} x1="120" x2="780" y1={y} y2={y} stroke={routine===1&&y===240&&count>0?'#f58213':'currentColor'} strokeWidth="1.5"/>)}
@@ -60,17 +64,22 @@ function ClefRoutine({routine,onComplete}:{routine:number;onComplete:()=>void}){
   <SpiderTraceLayer/></svg>
   <p role="status">{hint||(routine===2&&route.omitted.size>0
    ?`${done?(es?'Fin del recorrido':'End of sequence'):count<9?(es?'Espacios':'Spaces'):(es?'Escala':'Scale')} · ${route.performed} / 17 ${es?'notas practicadas':'notes practised'}`
+   :done&&routine===0&&round<traceRounds?(es?'Trazo completado. Pulsa Continuar para practicar otra vez.':'Tracing complete. Press Continue to practise again.')
    :done?(es?'Rutina completada. Puedes repetirla a tu ritmo.':'Routine complete. Repeat at your own pace.'):(routine===0?`${Math.round(drawn/Math.max(1,samples.current.length-1)*100)}%`:routine===2?`${count} / 17`:''))}</p>
   {routine<2&&<p className={s.caption}>{es?'Los dos puntos son guías de la segunda línea; no forman parte de la clave de Sol convencional.':'The two dots guide you to the second line; they are not part of the conventional treble clef.'}</p>}
   <div className={s.actions}>
    {routine===0&&!traceDone&&<Button variant="outline" onClick={()=>{const n=Math.min(samples.current.length-1,progress.current+20);progress.current=n;setDrawn(n)}}>{es?'Avanzar trazo con teclado':'Advance trace with keyboard'}</Button>}
    {routine===1&&count<3&&<Button onClick={()=>{setCount(n=>n+1);if(count===2)play('G4')}}>{(es?['Señalar segunda línea','Colocar los dos puntos','Colocar y escuchar Sol4']:['Mark second line','Place the two dots','Place and hear G4'])[count]}</Button>}
-   <Button variant="outline" onClick={reset}>{es?'Limpiar y repetir':'Clear and repeat'}</Button><PracticeCompletionButton disabled={!done} onClick={route.finish} onSkip={route.skip} reminder={reminder}>{es?'Continuar':'Continue'} →</PracticeCompletionButton>
+   <Button variant="outline" onClick={reset}>{es?'Limpiar y repetir':'Clear and repeat'}</Button><PracticeCompletionButton disabled={!done} onClick={route.finish} onSkip={onSkip??route.skip} reminder={reminder}>{es?'Continuar':'Continue'} →</PracticeCompletionButton>
   </div>
  </div>
  return kids?<GardenFrame reaction={reaction} title={titles[routine]} detail={es?'El taller de la clave de Sol':'Treble clef workshop'} mascotMessage={es?'Sigue la guía paso a paso. ¡Practiquemos juntos!':'Follow the guide step by step. Let’s practice together!'}>{board}</GardenFrame>:<section className={s.frame}><h2>{titles[routine]}</h2>{board}</section>
 }
-function Trace(props:{onComplete:()=>void}){return <ClefRoutine routine={0} {...props}/>}
+function Trace({onComplete}:{onComplete:()=>void}){
+ const [round,setRound]=useState(1)
+ const {advance,skip}=usePracticeRounds(round<traceRounds?()=>setRound(round+1):undefined,onComplete)
+ return <ClefRoutine key={round} routine={0} round={round} onComplete={advance} onSkip={skip}/>
+}
 function References(props:{onComplete:()=>void}){return <ClefRoutine routine={1} {...props}/>}
 function Notes(props:{onComplete:()=>void}){return <ClefRoutine routine={2} {...props}/>}
 export const clefPractices=[Trace,References,Notes]

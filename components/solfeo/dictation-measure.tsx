@@ -26,12 +26,13 @@ type Props = {
   bars:string[][]
   label:string
   active:number|null
+  beamed:boolean
   playingBar?:number
   editor?:Editor
 }
 
 // Group adjacent eighths and sixteenths only within the same pulse.
-function positions(bar:string[],plan:DictationPlan,start:number,spacing:number) {
+function positions(bar:string[],plan:DictationPlan,start:number,spacing:number,beamed:boolean) {
   let elapsed=0
   const notes=bar.map((token,i)=>{
     const [pitch,denominator='4']=token.split('/')
@@ -43,7 +44,7 @@ function positions(bar:string[],plan:DictationPlan,start:number,spacing:number) 
   return notes.map((note,i)=>{
     const joins=(j:number)=>notes[j]?.beat===note.beat && !notes[j].rest && notes[j].value>=8
     let first=i,last=i
-    if(joins(i)) {
+    if(beamed && joins(i)) {
       while(joins(first-1))first--
       while(joins(last+1))last++
     }
@@ -71,18 +72,20 @@ function activate(action:()=>void) {
   }
 }
 
-function WrittenNotes({bar,plan,start,width,active,editor,index}:{
-  bar:string[];plan:DictationPlan;start:number;width:number;active:number|null;editor?:Editor;index:number
+function WrittenNotes({bar,plan,start,width,active,editor,index,beamed,previousX}:{
+  bar:string[];plan:DictationPlan;start:number;width:number;active:number|null;editor?:Editor;index:number;beamed:boolean;previousX?:number
 }) {
   const es=useTranslation().locale==='es'
   if(!bar.length)return null
   const spacing=width/bar.length
-  const items=positions(bar,plan,start,spacing)
+  const items=positions(bar,plan,start,spacing,beamed)
   return <g>
     {items.map(({x,y,value,rest,token,down,beam,grouped,connect,secondary},i)=>{
       const glyph=Math.log2(value)
       const stemX=x+(down?-7.5:7.5)
       const color=active===i&&!rest?'var(--notation-accent)':'currentColor'
+      const previous=i===0?previousX:items[i-1].x
+      const tieSide=down?-1:1
       const selected=editor?.current===index && editor.slot===i
       return <g key={i} {...(editor?activate(()=>editor.select(index,i)):{})}
         aria-label={editor?(i+1)+' · '+dictationLabel([token],es):undefined}
@@ -90,13 +93,15 @@ function WrittenNotes({bar,plan,start,width,active,editor,index}:{
         {editor && <rect x={x-spacing/2} width={spacing} y="29" height="110" rx="5"
           fill={selected?'var(--notation-accent)':'transparent'} fillOpacity=".16"/>}
         {token.includes('.') && <circle cx={x+13} cy={rest?66:y-((115-y)%14===0?7:0)} r="2.3" fill={color}/>}
-        {token.endsWith('~') && <path d={`M${x-spacing+5} ${y+(down?-10:10)}q${(spacing-10)/2} ${down?-14:14} ${spacing-10} 0`} fill="none" stroke="currentColor" strokeWidth="1.6"/>}
+        {token.endsWith('~') && previous!==undefined && <path data-tie={i===0?'cross-bar':'within-bar'}
+          d={`M${previous+5} ${y+tieSide*9} Q${(previous+x)/2} ${y+tieSide*23} ${x-5} ${y+tieSide*9}`}
+          fill="none" stroke="currentColor" strokeWidth="1.6" pointerEvents="none"/>}
         {y===115 && !rest && <path d={`M${x-16} 115h32`} stroke="currentColor" strokeWidth="1.3"/>}
         {rest ? <RhythmGlyph rest index={glyph} size={56} x={x-catalog.rests[glyph].bounds[2]*.028} y={glyph===0?59:73}/> :
           grouped ? <>
             <path d={catalog.filledHead.path} transform={`translate(${x-8.26} ${y}) scale(.056 -.056)`} fill={color}/>
             <path d={`M${stemX} ${y}V${beam}`} stroke="currentColor" strokeWidth="1.6"/>
-            {connect && <path d={`M${stemX-.7} ${beam}h${spacing+1.4}`} stroke="currentColor" strokeWidth="5"/>}
+            {connect && <path data-note-beam="" d={`M${stemX-.7} ${beam}h${spacing+1.4}`} stroke="currentColor" strokeWidth="5"/>}
             {!!secondary && <path d={`M${stemX} ${beam+(down?-8:8)}h${secondary}`} stroke="currentColor" strokeWidth="5"/>}
           </> : <g color={color} transform={down&&glyph>0?`rotate(180 ${x} ${y})`:undefined}>
             <RhythmGlyph index={glyph} centerHead x={x} y={y} size={56}/>
@@ -108,7 +113,7 @@ function WrittenNotes({bar,plan,start,width,active,editor,index}:{
 
 // One uninterrupted system. Space depends only on the student's notation,
 // never on the number, rhythm or register of the notes in the answer key.
-export function DictationStaff({plan,bars,label,active,playingBar,editor}:Props) {
+export function DictationStaff({plan,bars,label,active,playingBar,editor,beamed}:Props) {
   const es=useTranslation().locale==='es'
   const viewport=useRef<HTMLDivElement>(null)
   const keyCount={C:0,G:1,D:2}[plan.key]
@@ -118,7 +123,7 @@ export function DictationStaff({plan,bars,label,active,playingBar,editor}:Props)
   const max=capacity(plan)
   const parts=bars.map((bar,i)=>{
     const guides=editor && (beatsUsed(bar)<max || (editor.current===i && editor.slot!==undefined))
-    const minNotes=bar.length*24
+    const minNotes=bar.length*(beamed?32:40)
     const minGuides=guides?count*14:0
     const minWidth=Math.max(98,16+minNotes+minGuides)
     return {bar,minWidth,minNotes,minGuides}
@@ -130,6 +135,15 @@ export function DictationStaff({plan,bars,label,active,playingBar,editor}:Props)
   const even=parts.every(p=>p.minWidth<=room/bars.length)
   const extra=(room-minimum)/bars.length
   const sizes=parts.map(p=>even?room/bars.length:p.minWidth+extra)
+  const layouts=parts.map(({bar,minNotes,minGuides},i)=>{
+    const size=sizes[i]
+    const guideWidth=minGuides?minGuides+(size-16-minGuides-minNotes)*count/(count+bar.length):0
+    const writtenWidth=size-16-guideWidth
+    // Use the real note positions on either side of the barline. The bars
+    // need not have the same width, number of notes or pitch guides.
+    const lastX=5+writtenWidth*(1-.5/Math.max(1,bar.length))
+    return {bar,size,guideWidth,writtenWidth,endOffset:lastX-size}
+  })
   const width=start+room+12
   const focusBar=playingBar??editor?.current
   useEffect(()=>{
@@ -147,14 +161,11 @@ export function DictationStaff({plan,bars,label,active,playingBar,editor}:Props)
       <text x="10" y="87" fontFamily="Bravura" fontSize="56" fill="currentColor">{'\uE050'}</text>
       {[45,66].slice(0,keyCount).map((y,i)=><text key={y} x={prefix.keyX-6+i*prefix.keyStep} y={y} fontFamily="Bravura" fontSize="56" fill="currentColor">{'\uE262'}</text>)}
       {[59,87].map(y=><text x={prefix.meterX} key={y} y={y} dy=".34em" fontWeight="bold" fontSize="25" textAnchor="middle" fill="currentColor">{plan.compound?(y===59?6:8):(y===59?plan.beats:4)}</text>)}
-      {parts.map(({bar,minNotes,minGuides},i)=>{
+      {layouts.map(({bar,size,guideWidth,writtenWidth},i)=>{
         const offset=bars.slice(0,i).flat().length
         const left=start+sizes.slice(0,i).reduce((sum,w)=>sum+w,0)
-        const size=sizes[i]
         const current=editor?.current===i
         const name=(es?'Compás ':'Measure ')+(i+1)
-        const guideWidth=minGuides?minGuides+(size-16-minGuides-minNotes)*count/(count+bar.length):0
-        const writtenWidth=size-16-guideWidth
         const last=i===bars.length-1
         return <g key={i} transform={`translate(${left} 0)`} data-dictation-measure={i+1}
           role="group" aria-label={name+(bar.length?' · '+dictationLabel(bar,es):'')}
@@ -166,7 +177,7 @@ export function DictationStaff({plan,bars,label,active,playingBar,editor}:Props)
             <rect className={styles.marker} x={size/2-46} y="4" width="92" height="23" rx="11"/>
             <text className={styles.caption} x={size/2} y="20" textAnchor="middle">{name}{editor&&beatsUsed(bar)===max?' ✓':''}</text>
           </g>
-          <WrittenNotes plan={plan} bar={bar} start={5} width={writtenWidth} index={i} editor={editor}
+          <WrittenNotes beamed={beamed} previousX={layouts[i-1]?.endOffset} plan={plan} bar={bar} start={5} width={writtenWidth} index={i} editor={editor}
             active={active===null?null:active-offset}/>
           {editor&&guideWidth>0&&<PitchGuides plan={plan} start={6+writtenWidth} width={guideWidth}
             selected={current?editor.pitch:undefined} onPick={pitch=>editor.pick(i,pitch)}/>}

@@ -96,3 +96,30 @@ it('retimes a running standalone metronome in the middle of a beat',()=>{
  expect(metro.isPlaying).toBe(true)
  act(()=>{metro.stopMetronome();root.unmount()})
 })
+
+it('counts a dictation listen once when the tempo changes during the two-beat count-in and a tied note',async()=>{
+ const {ctx,root}=device()
+ let sound!:ReturnType<typeof useNoteDemonstration>
+ function Probe({bpm}:{bpm:number}){sound=useNoteDemonstration({bpm,beatsPerBar:2});return null}
+ const render=(bpm:number)=>act(()=>root.render(<Probe bpm={bpm}/>))
+ const first=vi.fn(),end=vi.fn()
+ render(60)
+ await act(async()=>sound.play([{...lessonNote('C4'),index:0,beats:2,tiedHeads:[{index:1,offset:1}]}],{neutral:true,onFirstNote:first,onComplete:end}))
+ ctx.currentTime=.53
+ act(()=>vi.advanceTimersByTime(530))
+ render(120)
+ expect(first).not.toHaveBeenCalled()
+ ctx.currentTime=1.53
+ act(()=>vi.advanceTimersByTime(1000))
+ expect(first).toHaveBeenCalledOnce()
+ expect(sound.active).toBe(0)
+ render(60)
+ ctx.currentTime=2.13
+ act(()=>vi.advanceTimersByTime(600))
+ expect(sound.active).toBe(1)
+ expect(first).toHaveBeenCalledOnce()
+ expect(end).not.toHaveBeenCalled()
+ act(()=>vi.advanceTimersByTime(1000))
+ expect(end).toHaveBeenCalledOnce()
+ act(()=>root.unmount())
+})

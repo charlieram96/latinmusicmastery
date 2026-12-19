@@ -31,9 +31,9 @@ describe('Treble clef dictation', () => {
     const reversed = {pitches:['B4','G4'], listens:2}
     expect(hasAnswer(question,reversed)).toBe(true)
     expect(gradeQuestionScore(question,reversed)).toBe(0)
-    expect(userAnswerLabel(question,reversed)).toBe('Si4 · Sol4')
-    expect(fullCorrectLabel(question)).toBe('Sol4 · Si4')
-    expect(fullCorrectLabel(withPitchDictation(base,classId,false).at(-1)!)).toBe('G4 · B4')
+    expect(userAnswerLabel(question,reversed)).toBe('Si4 negra · Sol4 negra')
+    expect(fullCorrectLabel(question)).toBe('Sol4 negra · Si4 negra')
+    expect(fullCorrectLabel(withPitchDictation(base,classId,false).at(-1)!)).toBe('G4 Quarter note · B4 Quarter note')
     expect(gradeQuestionScore(question,{...correct,listens:3})).toBe(1)
   })
 
@@ -45,4 +45,13 @@ describe('Treble clef dictation', () => {
     expect(percentScore(questions,graded.graded)).toBe(Math.round(100/questions.length))
     expect(reduce(graded,{type:'reset'}).answers[id]).toBeUndefined()
   })
+})
+
+it('distinguishes sustained notes from reattacks and accepts an equivalent tied spelling',()=>{
+  const [q]=withPitchDictation([],'rhythm',true,{plan:{bars:2,beats:2,bpm:72,rhythm:true,key:'C'},notes:['C4/2','|','C4/2~']})
+  const written={pitches:['C4/4','C4/4~','|','C4/2~'],listens:1}
+  expect(gradeQuestionScore(q,written)).toBe(1)
+  expect(gradeQuestionScore(q,{...written,pitches:['C4/2','|','C4/2']})).toBe(0)
+  expect(hasAnswer(q,{...written,pitches:['D4/2','|','C4/2~']})).toBe(false)
+  expect(hasAnswer(q,{...written,pitches:['R/2','|','R/2~']})).toBe(false)
 })

@@ -3,7 +3,7 @@
   touch-action: manipulation;
   outline: none;
 }
-.choice ellipse, .choice path {opacity: .16;}
+.choice ellipse, .choice path {opacity: .065;}
 .choice[aria-pressed=true], .choice:focus-visible {color: var(--notation-accent);}
 .choice[aria-pressed=true] ellipse, .choice[aria-pressed=true] path,
 .choice:focus-visible ellipse, .choice:focus-visible path {opacity: 1;}

@@ -33,7 +33,7 @@ it('requires tracing before dots and resets trace and dots together',async()=>{
  expect(host.querySelector('[aria-label="Colocar punto 1"]')).toBeNull()
  for(let i=0;i<5;i++)await act(async()=>[...host.querySelectorAll('button')].find(b=>b.textContent==='Avanzar trazo con teclado')!.click())
  for(const i of [2,1,2])await act(async()=>host.querySelector(`[aria-label="Colocar punto ${i}"]`)!.dispatchEvent(new MouseEvent('click',{bubbles:true})))
- expect(host.textContent).toContain('Rutina completada')
+ expect(host.textContent).toContain('Trazo completado')
  await act(async()=>[...host.querySelectorAll('button')].find(b=>b.textContent==='Limpiar y repetir')!.click())
  expect(host.querySelector('[aria-label="Colocar punto 1"]')).toBeNull();expect(host.textContent).toContain('0%')
  await act(async()=>root.unmount())
@@ -104,4 +104,38 @@ it('skips only the visible staff group, with no credit for skipped notes, and re
   await act(async()=>root.unmount())
   host.remove()
  }
+})
+
+it.each([false,true])('steps through three independent treble traces, skip first = %s',async skipFirst=>{
+ Object.assign(globalThis,{React,IS_REACT_ACT_ENVIRONMENT:true})
+ Object.assign(SVGElement.prototype,{getTotalLength:()=>20,getPointAtLength:(x:number)=>({x,y:0})})
+ const host=document.createElement('div'),root=createRoot(host),Trace=clefPractices[0]
+ const complete=vi.fn(),skip=vi.fn()
+ document.body.append(host)
+ const click=async(text:string)=>act(async()=>[...document.querySelectorAll('button')].find(b=>b.textContent===text)!.click())
+ try{
+  await act(async()=>root.render(<PracticeSkipContext.Provider value={skip}><Trace onComplete={complete}/></PracticeSkipContext.Provider>))
+  for(let i=1;i<=3;i++){
+   expect(host.textContent).toContain(`Trazo ${i} de 3`)
+   expect(host.textContent).toContain('0%')
+   expect(host.querySelector('[aria-label="Colocar punto 1"]')).toBeNull()
+   expect(complete).not.toHaveBeenCalled()
+   expect(skip).not.toHaveBeenCalled()
+   if(i===1&&skipFirst){
+    await click('Continuar →')
+    await click('Pasar por alto')
+    continue
+   }
+   await click('Avanzar trazo con teclado')
+   if(i===2){
+    await click('Limpiar y repetir')
+    expect(host.textContent).toContain('Trazo 2 de 3')
+    await click('Avanzar trazo con teclado')
+   }
+   for(const dot of [1,2])await act(async()=>{host.querySelector(`[aria-label="Colocar punto ${dot}"]`)!.dispatchEvent(new MouseEvent('click',{bubbles:true}))})
+   await click('Continuar →')
+  }
+  expect(complete).toHaveBeenCalledTimes(skipFirst?0:1)
+  expect(skip).toHaveBeenCalledTimes(skipFirst?1:0)
+ }finally{await act(async()=>root.unmount());host.remove()}
 })

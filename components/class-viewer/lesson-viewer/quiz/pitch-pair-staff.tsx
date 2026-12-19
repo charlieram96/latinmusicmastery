@@ -6,7 +6,7 @@ import {scales,type DictationPlan} from '@/lib/solfeo/dictation-course'
 import styles from './pitch-pair-staff.module.css'
 
 export function availablePitches(plan:DictationPlan) {
-  return plan.rhythm ? scales[plan.key] : dictationPitches
+  return plan.rhythm && !plan.introductory ? scales[plan.key] : dictationPitches
 }
 
 // E4 is the bottom line. Accidentals change the sound, not the staff position.

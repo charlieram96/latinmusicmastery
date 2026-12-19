@@ -33,7 +33,7 @@ export function ClefNoteJourneys({settings,explanation=[]}:{settings:Demonstrati
    const playing=demo.playing&&demo.active!==null&&Math.floor(demo.active/10)===row
    const active=demo.active===null?undefined:journey.notes[demo.active-row*10]
    return <section key={row} className={s.card} aria-label={es?journey.es:journey.en}>
-    <header><h3><span>{row+1}</span>{es?journey.es:journey.en}</h3><Button variant="outline" onClick={()=>playing?demo.stop():play(row)} aria-label={`${playing?(es?'Detener':'Stop'):(es?'Escuchar':'Listen to')} ${es?journey.es:journey.en}`}>{playing?<Square size={16}/>:<Volume2 size={16}/>} {playing?(es?'Detener':'Stop'):(es?'Escuchar recorrido':'Listen to journey')}</Button></header>
+    <header><h3><span>{row+1}</span>{es?journey.es:journey.en}</h3></header>
     <div className={s.scroll} tabIndex={0} role="region" aria-label={es?'Pentagrama interactivo; desliza horizontalmente si es necesario':'Interactive staff; scroll horizontally if needed'}>
      <svg viewBox="0 20 800 165" role="group" aria-label={es?journey.es:journey.en}>
       {[60,76,92,108,124].map(y=><line key={y} x1="20" x2="780" y1={y} y2={y} stroke="currentColor" strokeOpacity=".4" strokeWidth="1.2"/>)}
@@ -52,6 +52,7 @@ export function ClefNoteJourneys({settings,explanation=[]}:{settings:Demonstrati
      </svg>
     </div>
     <div className={s.caption}><span>{row===0?(es?'↑ Ascendemos hacia sonidos más agudos.':'↑ Ascend toward higher sounds.'):row===1?(es?'↓ Descendemos hasta Do4, el Do central.':'↓ Descend to C4, middle C.'):(es?'Do4 → Do5: una octava completa.':'C4 → C5: one complete octave.')}</span><strong aria-live="polite">{active?(es?active[1]:active[0]):' '}</strong></div>
+    <div className="mt-2 flex justify-center"><Button variant="outline" onClick={()=>playing?demo.stop():play(row)} aria-label={`${playing?(es?'Detener':'Stop'):(es?'Escuchar':'Listen to')} ${es?journey.es:journey.en}`}>{playing?<Square size={16}/>:<Volume2 size={16}/>} {playing?(es?'Detener':'Stop'):(es?'Escuchar recorrido':'Listen to journey')}</Button></div>
    </section>
   })}
   <p className={s.instruction}>{es?'Sol4 aparece en naranja como referencia. Las redondas muestran posiciones de altura; aquí no representan un ritmo medido.':'G4 is orange as a reference. The whole-note heads show pitch positions; they do not represent a measured rhythm here.'}</p>

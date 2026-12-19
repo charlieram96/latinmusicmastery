@@ -11,14 +11,16 @@ import {capacity,lessonDictations, makeDictation, scales} from '../dictation-cou
 import {audioSteps, beatsUsed, completeDictation, dictationLabel, measures, withExamDictation, withPitchDictation} from '../pitch-dictation'
 
 describe('Progressive dictations in the displayed course order',()=>{
-  it('introduces durations after 1.5, then the two sharp keys after the corresponding lessons',()=>{
+  it('uses the rhythm editor from the first whole note, then adds pitches and keys',()=>{
     expect(lessonDictations(1,2)).toBeNull()
     for(const lesson of [3,4,5]){
       for(const {plan,notes} of lessonDictations(1,lesson)!){
-        expect(plan.rhythm).toBe(false)
-        expect(notes).toHaveLength(2)
+        expect(plan.rhythm).toBe(true)
+        expect(plan.bars).toBe(1)
+        expect(notes).toHaveLength(plan.beats===4?1:2)
       }
     }
+    expect(lessonDictations(1,5)!.map(r=>r.notes)).toEqual([['C4/1'],['G4/1'],['A4/4','B4/4'],['A4/4','C5/4']])
     expect(makeDictation(1,6,0).plan.rhythm).toBe(true)
     expect([1,2,3].map(n=>makeDictation(4,n,0).plan.key)).toEqual(['C','G','D'])
     expect(lessonDictations(10,61)).toBeNull()

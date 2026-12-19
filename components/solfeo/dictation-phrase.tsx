@@ -3,13 +3,13 @@
 import {useTranslation} from '@/components/language-provider'
 import {Button} from '@/components/ui/button'
 import {capacity,pulseSize,type DictationPlan} from '@/lib/solfeo/dictation-course'
-import {beatsUsed,dictationLabel,measures,noteBeats,pitchLabel,values,valueLabel} from '@/lib/solfeo/pitch-dictation'
+import {beatsUsed,dictationLabel,measures,noteBeats,pitchLabel,precedingPitch,repairTies,values,valueLabel} from '@/lib/solfeo/pitch-dictation'
 import {DictationStaff} from './dictation-measure'
 import catalog from '@/lib/solfeo/rhythm-symbols.json'
 import {RhythmGlyph} from './rhythm-value-symbol'
 import styles from './pitch-dictation.module.css'
 
-export type DictationDraft = {slot?:number; pitch?:string; dotted?:boolean}
+export type DictationDraft = {slot?:number; pitch?:string; dotted?:boolean; tied?:boolean}
 
 type Props = {
   plan: DictationPlan
@@ -21,6 +21,8 @@ type Props = {
   setDraft:(draft:DictationDraft)=>void
   stop: ()=>void
   playingBar?: number
+  beamed:boolean
+  setBeamed:(value:boolean)=>void
   active: number|null
 }
 
@@ -30,7 +32,7 @@ function splitBars(pitches:readonly string[],count:number){
   return bars
 }
 
-export function DictationPhrase({plan,pitches,barIndex:current,changeBar,edit,stop,playingBar,active,draft,setDraft}:Props) {
+export function DictationPhrase({plan,pitches,barIndex:current,changeBar,edit,stop,playingBar,active,draft,setDraft,beamed,setBeamed}:Props) {
   const es=useTranslation().locale==='es'
   const bars=splitBars(pitches,plan.bars)
   const bar=bars[current]
@@ -49,52 +51,41 @@ export function DictationPhrase({plan,pitches,barIndex:current,changeBar,edit,st
     chooseBar(index)
     if(index===current && n===slot)return
     const [name,value]=bars[index][n].split('/')
-    setDraft({slot:n,pitch:plan.rhythm&&name!=='R'?name:undefined,dotted:value?.includes('.')})
+    setDraft({slot:n,pitch:name!=='R'?name:undefined,dotted:value?.includes('.'),tied:value?.endsWith('~')})
   }
   function save(next:string[]) {
-    // Replacing a pitch can invalidate a tie at either end of that note.
-    for(let i=0;i<next.length;i++) {
-      if(next[i].endsWith('~') && next[i].split('/')[0]!==next[i-1]?.split('/')[0]){
-        next[i]=next[i].replace('~','')
-      }
-    }
-    const updated=bars.map((tokens,i)=>i===current?next:tokens)
+    const updated=repairTies(bars.map((tokens,i)=>i===current?next:tokens),plan)
     const nextOpen=updated.findIndex((part,i)=>i>current && beatsUsed(part)<max)
     const advance=slot===undefined && beatsUsed(next)===max && nextOpen!==-1
     edit(updated.flatMap((tokens,i)=>i?['|',...tokens]:tokens),advance?nextOpen:current)
   }
   function pick(index:number,name:string) {
     stop()
-    if(!plan.rhythm){
-      const next=[...bar]
-      next[slot??next.length]=name
-      save(next)
-      return
-    }
     // A pitch is just a preview until the student supplies its duration.
     if(index!==current)changeBar(index)
-    setDraft(index===current?{...draft,pitch:name}:{pitch:name})
+    setDraft(index===current?{...draft,pitch:name,tied:name===pitch&&draft.tied}:{pitch:name})
   }
   const fits=(value:number)=>dotted?value<16 && 6/value<=available:4/value<=available
   function place(name:string|undefined,value:number) {
     if(!name||!fits(value))return
     const next=[...bar]
-    const tie=slot!==undefined && bar[slot].endsWith('~') && bar[slot].startsWith(name+'/')
+    const tie=name!=='R' && draft.tied && previous===name
     next[slot??next.length]=name+'/'+value+(dotted?'.':'')+(tie?'~':'')
     save(next)
   }
-  const canTie=slot!==undefined && slot>0 && !bar[slot].startsWith('R') && bar[slot].split('/')[0]===bar[slot-1].split('/')[0]
+  const previous=precedingPitch(bars,current,slot??bar.length,plan)
+  const canTie=!!previous && !full && (slot===undefined ? (!pitch||pitch===previous) : pitch===previous)
+  function toggleTie(){
+    if(!canTie)return
+    if(slot!==undefined && bar[slot].startsWith(previous+'/')){
+      save(bar.map((v,i)=>i!==slot?v:v.endsWith('~')?v.slice(0,-1):v+'~'))
+    }else{
+      setDraft({...draft,pitch:previous,tied:!draft.tied})
+    }
+  }
   return <div className="min-w-0 space-y-2" data-dictation-writer="">
-    <DictationStaff plan={plan} bars={bars} active={active} playingBar={playingBar} label={es?'Mi dictado':'My dictation'}
+    <DictationStaff beamed={beamed} plan={plan} bars={bars} active={active} playingBar={playingBar} label={es?'Mi dictado':'My dictation'}
       editor={{current,slot,pitch,chooseBar,select,pick}}/>
-    {!plan.rhythm ? <div role="group" aria-label={es?'Mis dos notas':'My two notes'} className="flex flex-wrap justify-center gap-2">
-      {[0,1].map(i=><Button key={i} type="button" variant="outline"
-        className="min-h-11 border-primary/60 aria-pressed:bg-primary/15"
-        disabled={i>bar.length} aria-pressed={(slot??bar.length)===i}
-        onClick={()=>bar[i]?select(0,i):chooseBar(0)}>
-        {(es?'Nota ':'Note ')+(i+1)+' · '+(bar[i]?pitchLabel(bar[i],es):'…')}
-      </Button>)}
-    </div> : <>
       <p className="text-sm" role="status">
         <strong>{es?'Compás ':'Measure '}{current+1} / {plan.bars} · {progress} / {plan.beats} {es?'pulsos':'beats'}</strong>
         {' · '}{full?(es?'Toca una figura para corregirla.':'Tap a symbol to edit it.'):
@@ -103,10 +94,6 @@ export function DictationPhrase({plan,pitches,barIndex:current,changeBar,edit,st
       </p>
       {slot!==undefined && <div className="flex flex-wrap items-center justify-center gap-2 text-sm">
         {dictationLabel([bar[slot]],es)}
-        {canTie && <Button type="button" size="sm" variant="outline" aria-pressed={bar[slot].endsWith('~')}
-          onClick={()=>save(bar.map((v,i)=>i!==slot?v:v.endsWith('~')?v.slice(0,-1):v+'~'))}>
-          {es?'Ligar a la anterior':'Tie to previous'}
-        </Button>}
         <Button type="button" size="sm" variant="outline" onClick={()=>save(bar.filter((_,i)=>i!==slot))}>{es?'Eliminar':'Delete'}</Button>
         <Button type="button" size="sm" variant="outline" onClick={()=>setDraft({})}>{es?'Cancelar':'Cancel'}</Button>
       </div>}
@@ -129,16 +116,28 @@ export function DictationPhrase({plan,pitches,barIndex:current,changeBar,edit,st
             })}
           </div>
         })}
-        {plan.advanced && <Button type="button" size="sm" variant="outline" className="mx-auto border-primary/60 aria-pressed:bg-primary/20"
-          aria-pressed={!!dotted} disabled={available<.75}
-          onClick={()=>setDraft({...draft,dotted:!dotted})}>{es?'Puntillo':'Dot'} •</Button>}
+        <div className={styles.modifiers}>
+          <Button type="button" size="sm" variant="outline" aria-pressed={!!dotted} disabled={!dotted&&available<.75}
+            onClick={()=>setDraft({...draft,dotted:!dotted})}>{es?'Puntillo':'Dot'} •</Button>
+          <Button type="button" size="sm" variant="outline" aria-pressed={!!draft.tied} disabled={!canTie}
+            aria-label={es?'Ligadura de prolongación':'Tie'} onClick={toggleTie}>
+            <svg aria-hidden="true" viewBox="0 0 20 12"><path d="M1 3 Q10 13 19 3 Q10 10 1 3" fill="currentColor"/></svg>
+            {slot===undefined?(es?'Ligadura de prolongación':'Tie'):(es?'Ligar a la anterior':'Tie to previous')}
+          </Button>
+          <Button type="button" size="sm" variant="outline" aria-pressed={beamed} onClick={()=>setBeamed(!beamed)}>
+            <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="M.5 16a3.5 2.5 0 1 0 7 0a3.5 2.5 0 1 0-7 0M11.5 16a3.5 2.5 0 1 0 7 0a3.5 2.5 0 1 0-7 0"/><path d="M6 16V2H18V16H16.5V6H7.5V16Z"/></svg>
+            {es?'Barras de unión':'Beams'}
+          </Button>
+        </div>
+        <p className="text-xs text-muted-foreground">{es?
+          'Para prolongar una nota, pulsa Ligadura y elige otra figura de la misma altura. Las barras unen las corcheas y semicorcheas de un mismo pulso.':
+          'To hold a note, tap Tie and choose a value for the same pitch. Beams group eighth and sixteenth notes within a beat.'}</p>
       </div>
-    </>}
   </div>
 }
 
-export function DictationScore({plan,pitches,active,model=false}:{plan:DictationPlan;pitches:readonly string[];active:number|null;model?:boolean}) {
+export function DictationScore({plan,pitches,active,model=false,beamed=true,playingBar}:{plan:DictationPlan;pitches:readonly string[];active:number|null;model?:boolean;beamed?:boolean;playingBar?:number}) {
   const es=useTranslation().locale==='es'
   const label=model?(es?'Modelo del dictado':'Dictation model'):(es?'Mi dictado':'My dictation')
-  return <DictationStaff plan={plan} bars={splitBars(pitches,plan.bars)} label={label} active={active}/>
+  return <DictationStaff beamed={beamed} playingBar={playingBar} plan={plan} bars={splitBars(pitches,plan.bars)} label={label} active={active}/>
 }

@@ -31,18 +31,17 @@ import {SolfegeVoiceSample} from './solfege-voice-sample'
 import {PracticeSkipContext} from './practice-completion-button'
 import { CourseSequenceNavigation, CourseSequenceContext } from './course-sequence-navigation'
 import {LessonSoundSettings} from './use-live-sound'
-import { BpmInput } from './bpm-input'
+import { LessonSoundButtons } from './lesson-sound-buttons'
 
 import {BOOK_PLAYBACK_STATE,BOOK_SOUND_STOP,type BookPlaybackState} from '@/lib/solfeo/book-playback'
 import {bookText,bookQuestions} from '@/lib/solfeo/book-translation'
 import { LessonNarration } from '@/components/lesson-narration/lesson-narration'
 import styles from './first-document-lesson.module.css'
-import {Pendulum} from '@/components/playsense-studio/player/transport/chronometer-control'
 import { useContext, useEffect, useLayoutEffect, useRef, useState, type ComponentType } from 'react'
 import { CourseTool } from '@/components/course/course-tool'
 import { useBookTrail, useCourseNavigation } from '@/components/course/course-navigation'
 import { ActivityStrip, KindIcon } from '@/components/course/activity-strip'
-import { ChevronLeft, ChevronRight, Piano, SlidersHorizontal } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Piano } from 'lucide-react'
 import { useTranslation } from '@/components/language-provider'
 import { Button } from '@/components/ui/button'
 import { useMetronome } from '@/hooks/use-metronome'
@@ -50,7 +49,6 @@ import { SplitWorkspace } from '@/components/playsense-studio/player/split-works
 import { useWorkspaceLayout } from '@/components/playsense-studio/player/use-workspace-layout'
 import { WATCH_WORKSPACE } from '@/lib/playsense-studio/workspace-layout'
 import { VideoWatermark } from '@/components/playsense-studio/shared/video-watermark'
-import { Dialog, DialogTrigger, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog'
 import { LessonStartCard } from '@/components/playsense-studio/shared/lesson-start-card'
 import { QuizRunner } from '@/components/class-viewer/lesson-viewer/quiz-runner'
 import { moduleOneTeachingLessons, moduleOneQuiz, moduleOneSequence } from '@/lib/solfeo/module-one-assessment'
@@ -239,14 +237,8 @@ export function FirstSolfeoDocumentLesson({resume,nextHref:nextHrefOverride,exer
    </LessonSoundSettings.Provider>
   } footer={<div data-book-controls className="cf-book-bar">
    <div className="cf-book-tools">
-    <Button size="icon" variant="outline" className={metro.isPlaying||linked.playing?'border-primary bg-primary/10':undefined} onClick={()=>void toggleMetronome()} aria-pressed={metro.isPlaying||linked.playing} aria-label={metro.isPlaying||linked.playing?(es?'Detener metrónomo':'Stop metronome'):(es?'Iniciar metrónomo':'Start metronome')}><Pendulum size="sm" swingStyle={{}} active={metro.isPlaying||linked.playing}/><span className="cf-tool-name">{es?'Metrónomo':'Metronome'}</span></Button>
-    <Dialog><DialogTrigger asChild><Button variant="outline" size="icon" aria-label={es?'Ajustes del metrónomo':'Metronome settings'}><SlidersHorizontal size={17}/><span className="cf-tool-name">{es?'Sonido':'Sound'}</span></Button></DialogTrigger>
-     <DialogContent><DialogTitle>{es?'Metrónomo':'Metronome'}</DialogTitle><DialogDescription>{es?'Ajusta el pulso y el sonido sin cambiar de página.':'Adjust the pulse and sound without changing pages.'}</DialogDescription>
-      <label className="flex items-center gap-2 text-sm">BPM <BpmInput live value={bpm} onChange={changeTempo} className="w-20 rounded-md border bg-background px-2 py-1.5"/></label>
-      <p className="text-sm text-muted-foreground">{es?"Al escuchar una partitura: un compás de precuenta y metrónomo sincronizado.":"Score playback: one measure of count-in and synchronized metronome."}</p>
-      <label className="flex items-center gap-2 text-sm">{es?'Volumen':'Volume'}<input aria-label={es?'Volumen del metrónomo':'Metronome volume'} type="range" min="0" max="1" step=".05" value={volume} onChange={e=>{setEditedVolume(true);setVolume(Number(e.target.value))}} className="w-28 accent-primary"/></label>
-     </DialogContent>
-    </Dialog>
+    <LessonSoundButtons playing={metro.isPlaying||linked.playing} toggleMetronome={toggleMetronome}
+      bpm={bpm} changeTempo={changeTempo} volume={volume} setVolume={value=>{setEditedVolume(true);setVolume(value)}}/>
     <LessonNarration showToolNames target={narrationTarget} resetKey={`${classId}:${page}:${tab}`} language={locale} onStart={()=>{request.current++;stop();window.dispatchEvent(new Event(BOOK_SOUND_STOP))}}/>
     {childFriendly&&<MotionToggle compact paused={paused} toggle={()=>setPaused(v=>!v)}/>}
     {(metro.isPlaying||linked.playing)&&<span className="text-sm tabular-nums text-primary" aria-label={es?'Pulso actual':'Current beat'}>{linked.playing?linked.beat:metro.currentBeat} / {linked.playing?linked.beatsPerBar:pulseCount}{linked.count>0?` · ${es?"Precuenta":"Count-in"}`:""}</span>}

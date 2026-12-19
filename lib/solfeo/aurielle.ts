@@ -26,6 +26,7 @@ export type DemoStep = {
   beats:number
   index:number
   gain?:number
+  tiedHeads?: {index:number;offset:number}[]
 }
 
 // Preserve the written name for enharmonic notes. Never infer a sharp or flat

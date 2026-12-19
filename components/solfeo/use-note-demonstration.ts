@@ -25,7 +25,7 @@ export function useNoteDemonstration({bpm=100,metronome=true,countInBars=1,onDem
  const stop=useCallback(()=>{retime.current=null;motionClock.current=null;if(ownsPlayback.current){ownsPlayback.current=false;publishBookPlayback({playing:false,beat:0,beatsPerBar:4,count:0})}generation.current++;clearSchedule();setPlaying(false);setCount(0);setBeatNumber(0);setMeasure(0);setActive(null)},[clearSchedule,retime])
  useEffect(()=>{stop();return stop},[metronome,countInBars,beatsPerBar,stop])
  useEffect(()=>{window.addEventListener(BOOK_SOUND_STOP,stop);return()=>{window.removeEventListener(BOOK_SOUND_STOP,stop);const previous=audio.current;audio.current=null;void previous?.close()}},[stop])
- async function play(notes:DemoStep[],options:{pickupBeats?:number;excerpt?:VoiceExcerpt;recordedBpm?:number;preview?:boolean;original?:Audition;neutral?:boolean;minimumBeats?:number;onFirstNote?:()=>void;onComplete?:()=>void}={}){
+ async function play(notes:DemoStep[],options:{pickupBeats?:number;excerpt?:VoiceExcerpt;recordedBpm?:number;preview?:boolean;original?:Audition;neutral?:boolean;minimumBpm?:number;minimumBeats?:number;onFirstNote?:()=>void;onComplete?:()=>void}={}){
   stop();window.dispatchEvent(new Event(BOOK_SOUND_STOP));onDemoStart?.();const id=generation.current,ctx=audio.current&&audio.current.state!=='closed'?audio.current:new AudioContext();audio.current=ctx;await ctx.resume();if(id!==generation.current)return
   let recording:AudioBuffer|null=null
   let passages:VocalPassage[]=[]
@@ -50,7 +50,7 @@ export function useNoteDemonstration({bpm=100,metronome=true,countInBars=1,onDem
        break
       }
      }
-     if(!recording)passages=await loadPassages(ctx,score,options.neutral,options.original,course.singer)
+     if(!recording)passages=await loadPassages(ctx,score,options.neutral,options.original,course.singer,Math.max(1,bpm/(options.minimumBpm??bpm)))
     }catch{
      if(id===generation.current){stop();course.fallback?.()}
      return
@@ -107,7 +107,7 @@ export function useNoteDemonstration({bpm=100,metronome=true,countInBars=1,onDem
     if(start+offset<=now)sounding=index
     else later(()=>setActive(index),offset)
    }
-   for(const n of notes){if(!course.voice){const pitches=n.frequencies??(n.frequency?[n.frequency]:[]);for(const voice of n.tones??[])tone(voice.frequency,start+cursor,voice.beats*beat*.96,(n.gain??.17)/Math.max(1,n.tones!.length),'triangle');for(const frequency of pitches)tone(frequency,start+cursor,n.beats*beat*.92,(n.gain??.17)/Math.max(1,pitches.length),'triangle')}highlight(n.index,cursor);cursor+=n.beats*beat}
+   for(const n of notes){if(!course.voice){const pitches=n.frequencies??(n.frequency?[n.frequency]:[]);for(const voice of n.tones??[])tone(voice.frequency,start+cursor,voice.beats*beat*.96,(n.gain??.17)/Math.max(1,n.tones!.length),'triangle');for(const frequency of pitches)tone(frequency,start+cursor,n.beats*beat*.92,(n.gain??.17)/Math.max(1,pitches.length),'triangle')}highlight(n.index,cursor);for(const head of n.tiedHeads??[])highlight(head.index,cursor+head.offset*beat);cursor+=n.beats*beat}
    if(sounding!==null)setActive(sounding)
    cursor=Math.max(cursor,(precount+(options.minimumBeats??0))*beat)
    for(let i=0;i<cursor/beat-1e-8;i++){

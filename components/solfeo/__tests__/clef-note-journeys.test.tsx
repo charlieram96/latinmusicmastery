@@ -16,8 +16,12 @@ it('plays the descending route in order and permits keyboard audition of middle 
  await act(async()=>host.querySelector<HTMLButtonElement>('[aria-label="Escuchar Desde Sol4 hacia abajo"]')!.click())
  expect(audio.play.mock.calls[0][0].map((n:{frequency:number})=>n.frequency)).toEqual(['G4','F4','E4','D4','C4'].map(n=>lessonNote(n).frequency))
  await act(async()=>host.querySelector('[aria-label="Escuchar Do4"]')!.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true})))
- expect(audio.play.mock.calls[1][0]).toEqual([{frequency:lessonNote('C4').frequency,beats:1.5,index:14}])
+ expect(audio.play.mock.calls[1][0]).toEqual([{pitch:'C4',frequency:lessonNote('C4').frequency,beats:1.5,index:14}])
  expect(host.querySelectorAll('svg[role="group"]')).toHaveLength(3)
+ for(const staff of host.querySelectorAll('svg[role="group"]')){
+  const button=staff.closest('section')!.querySelector('button')!
+  expect(staff.compareDocumentPosition(button)&Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+ }
  expect(host.textContent).not.toContain('arañita')
  await act(async()=>root.unmount())
 })

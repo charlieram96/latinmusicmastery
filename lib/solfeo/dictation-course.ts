@@ -18,6 +18,7 @@ export type DictationPlan = {
   bars: number
   bpm: number
   rhythm: boolean
+  introductory?: boolean
   excerpt?: Excerpt
   advanced?: boolean
 }
@@ -34,10 +35,17 @@ export function makeDictation(module:number,lesson:number,version:number,exam=fa
   const entry=catalog[module+'.'+(exam?'exam':lesson)]?.[exam?0:version]
   if(!entry)throw Error('Unknown dictation '+[module,lesson,version,exam].join('/'))
   const {music,meter,key,bpm,...excerpt}=entry
-  const notes=music.split(' ')
+  // 1.5 in the original files is now the first dictation (displayed as 1.2).
+  // Hold two familiar scale pitches individually before moving to pairs.
+  if(module===1 && lesson===5 && !exam && version<2){
+    return {notes:[dictationPitches[version*4]+'/1'],
+      plan:{key:'C',beats:4,bars:1,bpm:80,rhythm:true,introductory:true}}
+  }
+  const introductory=!music.includes('/')
+  const notes=music.split(' ').map(token=>introductory?token+'/4':token)
   const compound=meter==='6/8'
   return {notes,plan:{key:key as DictationPlan['key'],beats:compound?2:Number(meter[0]) as 2|3|4,
-    compound,bars:music.split('|').length,bpm,rhythm:music.includes('/'),excerpt,advanced:module>=5}}
+    compound,bars:music.split('|').length,bpm,rhythm:true,introductory,excerpt,advanced:module>=5}}
 }
 export function lessonDictations(module:number,lesson:number) {
   if(!catalog[module+'.'+lesson])return null

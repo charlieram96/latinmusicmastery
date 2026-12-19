@@ -15,7 +15,26 @@ async function read():Promise<Store>{try{return JSON.parse(publishedContentEnabl
 export async function localQuestions(itemId:string):Promise<QuizQuestion[]>{
  if(!await usesLocalSolfeo(itemId))throw Error('Local exercise unavailable')
  localItem((await readLocalSolfeo()).sections,itemId)
- const store=await read();if(store[itemId])return store[itemId]
+ const store=await read()
+ if(store[itemId]){
+  // Older published snapshots predate the octave labels. Keep authored IDs,
+  // ordering and custom text intact when reading that original question.
+  if(itemId==='local-solfeo-m01-c03-quiz'){
+   const q=store[itemId].find(row=>row.id===itemId+'-q2')
+   if(q){
+    const original=['Fa','La','Do','Mi']
+    for(const field of ['options','options_es'] as const){
+     const data=q[field] as {presentation?:string;items?:{text:string;correctPosition:number}[]}|null
+     if(data?.presentation!=='staff-spaces'||!data.items)continue
+     const labels=field==='options_es'?['Fa4','La4','Do5','Mi5']:['F4','A4','C5','E5']
+     for(const item of data.items)if(original[item.correctPosition]===item.text)item.text=labels[item.correctPosition]
+    }
+    if(q.explanation_es==='Desde abajo: espacio 1, Fa; espacio 2, La; espacio 3, Do; espacio 4, Mi.')q.explanation_es='De abajo hacia arriba, los cuatro espacios en clave de Sol son Fa4, La4, Do5 y Mi5.'
+    if(q.explanation==='From the bottom: space 1, F; space 2, A; space 3, C; space 4, E.')q.explanation='From bottom to top, the four spaces in treble clef are F4, A4, C5 and E5.'
+   }
+  }
+  return store[itemId]
+ }
  const bookQuiz=itemId.match(/^local-solfeo-m01-c(0[1-8])-quiz$/)
  if(bookQuiz){
   const legacyFile=path.join(process.cwd(),'local-artifacts/solfeo-infantil-course/questions.json')

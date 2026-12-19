@@ -1,4 +1,4 @@
-import {completeDictation,readDictation,dictationLabel,questionPlan} from '@/lib/solfeo/pitch-dictation'
+import {completeDictation,matchesDictation,readDictation,dictationLabel,questionPlan} from '@/lib/solfeo/pitch-dictation'
 import {isConductingAnswer} from '@/lib/solfeo/conducting-assessment'
 import type { QuizQuestion } from '@/types/modules'
 import { timbalSoundKind } from './timbal-sounds'
@@ -72,7 +72,7 @@ export function gradeQuestionScore(q: QuizQuestion, answer: unknown): number {
 /** Grade a boolean-scored question against the student's answer. */
 export function gradeQuestion(q: QuizQuestion, answer: unknown): boolean {
   const opts = (q.options ?? {}) as Record<string, unknown>
-  if (opts.presentation === 'pitch-dictation') return completeDictation(answer,questionPlan(q)) && readDictation(answer,questionPlan(q)).pitches.join(' ') === q.correct_answer
+  if (opts.presentation === 'pitch-dictation') return completeDictation(answer,questionPlan(q)) && matchesDictation(readDictation(answer,questionPlan(q)).pitches,(q.correct_answer??'').split(' '))
   if(opts.presentation==='meter-drawing' && opts.mode==='conduct') return isConductingAnswer(answer,q.correct_answer??'')
   switch (q.question_type) {
     case 'multiple_choice':

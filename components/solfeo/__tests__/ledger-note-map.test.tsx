@@ -6,12 +6,24 @@ vi.mock('@/components/language-provider',()=>({useTranslation:()=>({locale:'es',
 vi.mock('@/components/learning-mode/store',()=>({useLearningMode:()=> 'kids'}))
 vi.mock('../use-book-translation',()=>({useBookTranslation:()=>({es:true,t:(s:string)=>s,svg:(s:string)=>s})}))
 vi.mock('../use-note-demonstration',()=>({useNoteDemonstration:()=>({active:null,playing:false,play:vi.fn(),stop:vi.fn()})}))
-vi.mock('../use-book-audio',()=>({useBookAudio:()=>({active:[],playing:false,stop:vi.fn()})}))
+const playSection=vi.fn()
+vi.mock('../use-book-audio',()=>({useBookAudio:()=>({active:[],continuations:[],playing:false,stop:vi.fn(),play:playSection})}))
 import {ManualBookPage} from '../manual-book-page'
 it('shows the octave on pointer exploration and highlights only the required ledger lines',async()=>{
  Object.assign(globalThis,{React,IS_REACT_ACT_ENVIRONMENT:true})
  const host=document.createElement('div'),root=createRoot(host)
  await act(async()=>root.render(<ManualBookPage page={{title:'Líneas adicionales y registros',blocks:[{type:'diagram',vector:'b66cddc8198c7b01'}]}} settings={{bpm:100}}/>))
+ const groups=host.querySelectorAll('section[aria-label^="Ejemplo "]')
+ expect(groups).toHaveLength(2)
+ for(const [i,section] of Array.from(groups).entries()){
+  const staff=section.querySelector('[data-standard-staff]')!
+  const play=section.querySelector<HTMLButtonElement>('[data-listen-example]')!
+  expect(staff.compareDocumentPosition(play)&Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  expect(staff.querySelectorAll('[role="button"]')).toHaveLength(5)
+  await act(async()=>play.click())
+  expect(playSection.mock.lastCall![0].events.map((e:{pitch:string})=>e.pitch)).toEqual(
+    i===0?['A3','B3','C4','D4','E4']:['F5','G5','A5','B5','C6'])
+ }
  const note=(name:string)=>host.querySelector(`[aria-label="Escuchar ${name}"]`)!
  for(const [name,ys] of [['La3',[77.6,70.8]],['Do4',[70.8]],['Re4',[]],['La5',[119]],['Do6',[119,112]]] as const){
   await act(async()=>note(name).dispatchEvent(new MouseEvent('pointerover',{bubbles:true})))

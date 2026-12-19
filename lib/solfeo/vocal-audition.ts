@@ -49,7 +49,7 @@ export function auditionCue(note:Note,neutral=false,original?:Audition,singer?:S
 }
 
 export type VocalPassage = {note:Note;buffer:AudioBuffer;cue:Cue;level:number}
-export async function loadPassages(ctx:AudioContext,score:BookAudio,neutral=false,original?:Audition,singer?:Singer){
+export async function loadPassages(ctx:AudioContext,score:BookAudio,neutral=false,original?:Audition,singer?:Singer,holdRatio=1){
   const buffers=new Map<string,Promise<AudioBuffer>>()
   const sustained=new Map<string,AudioBuffer>()
   const notes=sungEvents(score)
@@ -67,7 +67,8 @@ export async function loadPassages(ctx:AudioContext,score:BookAudio,neutral=fals
     // A slow whole note can outlast the recorded “la”. Stretch only its
     // isolated vowel, never the next syllable or the playback pitch.
     const available=cue.to-cue.from-.24
-    const required=note.duration*cue.rate
+    // Reserve enough vowel for live tempo decreases without reloading the sample.
+    const required=note.duration*cue.rate*holdRatio
     if(neutral && available>0 && required>available){
       const key=cue.url+':'+cue.from+':'+required
       let held=sustained.get(key)

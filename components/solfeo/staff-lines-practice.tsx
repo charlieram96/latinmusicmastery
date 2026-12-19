@@ -10,7 +10,7 @@ function SoundStaff({spaces,settings}:{spaces:boolean;settings:DemonstrationSett
  const notes=pitches.map((pitch,index)=>({pitch,frequency:lessonNote(pitch).frequency,beats:1,index}))
  const title=spaces?(es?'Espacios':'Spaces'):(es?'Líneas':'Lines')
  return <div className={styles.card} data-spaces={spaces}>
-  <div className={styles.heading}><h3>{title} <span>· {names.join(' · ')}</span></h3><button onClick={()=>demo.playing?demo.stop():void demo.play(notes)} aria-label={`${demo.playing?(es?'Detener':'Stop'):(es?'Escuchar':'Listen to')} ${title.toLowerCase()}`}>{demo.playing?<Square size={15}/>:<Play size={15}/>} {demo.playing?(es?'Detener':'Stop'):(es?'Escuchar':'Listen')}</button></div>
+  <div className={styles.heading}><h3>{title} <span>· {names.join(' · ')}</span></h3></div>
   <svg viewBox="0 0 500 120" role="group" aria-label={`${title}: ${names.join(', ')}`}>
    {[25,39,53,67,81].map((y,i)=><line key={y} x1="18" x2="480" y1={y} y2={y} stroke={demo.active!==null&&!spaces&&i===4-demo.active?'#f58215':'currentColor'} strokeOpacity={demo.active!==null&&!spaces&&i===4-demo.active?1:.35} strokeWidth={demo.active!==null&&!spaces&&i===4-demo.active?2:1}/>)}
    <text x="24" y="72" fill="currentColor" fontSize="66" fontFamily="Bravura,serif">&#xe050;</text>
@@ -21,6 +21,7 @@ function SoundStaff({spaces,settings}:{spaces:boolean;settings:DemonstrationSett
     <text x={x} y="105" textAnchor="middle" fontSize="13" fill={active?'#f58215':'currentColor'}>{i+1} · {names[i]}</text>
    </g>})}
   </svg>
+  <div className={styles.heading} style={{justifyContent:"center"}}><button onClick={()=>demo.playing?demo.stop():void demo.play(notes)} aria-label={`${demo.playing?(es?'Detener':'Stop'):(es?'Escuchar':'Listen to')} ${title.toLowerCase()}`}>{demo.playing?<Square size={15}/>:<Play size={15}/>} {demo.playing?(es?'Detener':'Stop'):(es?'Escuchar':'Listen')}</button></div>
  </div>
 }
 export function StaffLinesPractice({settings}:{settings:DemonstrationSettings&{volume?:number}}){return <div className={styles.grid}><SoundStaff spaces={false} settings={settings}/><SoundStaff spaces settings={settings}/></div>}
