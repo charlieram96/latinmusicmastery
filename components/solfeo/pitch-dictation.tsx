@@ -14,7 +14,7 @@ import {
   readDictation, type DictationAnswer,
 } from '@/lib/solfeo/pitch-dictation'
 import styles from './pitch-dictation.module.css'
-import {PracticeCompletionButton} from './practice-completion-button'
+import {PracticeCompletionButton,PracticeSkipContext,usePracticeRounds} from './practice-completion-button'
 import {LessonSoundChoice} from './human-voice-placeholder'
 import {ListenExampleCard} from './listen-example-card'
 import {useNoteDemonstration} from './use-note-demonstration'
@@ -167,6 +167,7 @@ const firstRounds = initialRounds
 export function PitchDictationPractice({onComplete,rounds=firstRounds,hasQuiz=true}:{onComplete:()=>void;rounds?:Dictation[];hasQuiz?:boolean}) {
   const es = useTranslation().locale==='es', kids = useLearningMode()==='kids'
   const [round,setRound] = useState(-1)
+  const {skip,advance}=usePracticeRounds(round<rounds.length-1?()=>setRound(round+1):undefined,onComplete)
   const stage=useRef<HTMLDivElement>(null)
   useEffect(()=>{
     if(round>0) stage.current?.scrollIntoView?.({block:'start'})
@@ -187,8 +188,8 @@ export function PitchDictationPractice({onComplete,rounds=firstRounds,hasQuiz=tr
     ? (es?`Escucha un compás de preparación (${beats} pulsos) y después ${count===1?'un compás':count+' compases'} de ${meter}.`:`Listen for one count-in measure (${beats} beats), then ${count===1?'one measure':count+' measures'} in ${meter}.`)
     : (es?'Tras un compás de preparación de dos pulsos, escucharás una nota por pulso. Puedes usar el Do4 de referencia.':'After one two-beat count-in measure, you’ll hear one note per beat. You can use C4 as a reference.')
   const last=round===rounds.length-1
-  const routine = <PracticeRound key={'dictation-'+round} dictation={rounds[round]} last={last} hasQuiz={hasQuiz}
-    onNext={()=>last?onComplete():setRound(round+1)}/>
+  const routine = <PracticeSkipContext.Provider value={skip}><PracticeRound key={'dictation-'+round} dictation={rounds[round]} last={last} hasQuiz={hasQuiz}
+    onNext={advance}/></PracticeSkipContext.Provider>
   return <div ref={stage} className="scroll-mt-56">{kids ? <GardenFrame title={heading} detail={instruction} mascotMessage={es?'Sigue el pulso y escucha cómo se mueve la melodía.':'Follow the beat and listen to how the melody moves.'}>{routine}</GardenFrame>
     : <section className="space-y-4 rounded-2xl border px-2 py-5 text-center sm:p-6">
         <h2 className="font-heading text-xl font-bold">{heading}</h2><p>{instruction}</p>{routine}

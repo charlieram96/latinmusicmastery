@@ -19,7 +19,9 @@ it('requires each named note in order and clears the whole routine',async()=>{
  expect(next.disabled).toBe(false)
  await act(async()=>next.click());expect(complete).toHaveBeenCalledOnce()
  await act(async()=>[...host.querySelectorAll('button')].find(b=>b.textContent==='Limpiar y repetir')!.click())
- expect(host.textContent).toContain('0 / 17');expect(next.disabled).toBe(true)
+ expect(host.textContent).toContain('0 / 17');await act(async()=>next.click())
+ expect(complete).toHaveBeenCalledOnce()
+ expect(document.body.textContent).toContain('Completa toda la rutina')
  await act(async()=>root.unmount())
 })
 it('requires tracing before dots and resets trace and dots together',async()=>{

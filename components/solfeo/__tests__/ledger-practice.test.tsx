@@ -27,20 +27,29 @@ it('maps ledger lines independently for low and high notes, including exterior s
 it('requires guided pointer drawing, supports touch, and clears every completed line',async()=>{
  Object.assign(globalThis,{React,IS_REACT_ACT_ENVIRONMENT:true,DOMPoint:class{constructor(public x:number,public y:number){}matrixTransform(){return this}}})
  const host=document.createElement('div'),root=createRoot(host)
- await act(async()=>root.render(<LedgerRoutine routine={0} onComplete={vi.fn()}/>))
+ const complete=vi.fn()
+ await act(async()=>root.render(<LedgerRoutine routine={0} onComplete={complete}/>))
  const svg=host.querySelector('svg[role="group"]')! as SVGSVGElement
  Object.assign(svg,{getScreenCTM:()=>({inverse:()=>({})}),setPointerCapture:vi.fn()})
  const event=(type:string,x:number,y:number)=>{const e=new MouseEvent(type,{clientX:x,clientY:y,bubbles:true});Object.assign(e,{pointerId:1,pointerType:'touch'});svg.dispatchEvent(e)}
  const next=()=>Array.from(host.querySelectorAll('button')).find(b=>b.textContent?.includes('Continuar'))!
- expect(next().disabled).toBe(true)
+ const expectIncomplete=async()=>{
+  const calls=complete.mock.calls.length
+  await act(async()=>next().click())
+  expect(complete).toHaveBeenCalledTimes(calls)
+  expect(document.body.textContent).toContain('Completa toda la rutina')
+  await act(async()=>Array.from(document.body.querySelectorAll('button')).find(b=>b.textContent==='Seguir practicando')!.click())
+ }
+ await expectIncomplete()
  await act(async()=>{event('pointerdown',314,240);event('pointermove',350,300)})
  expect(host.textContent).toContain('Retoma el punto naranja')
- expect(next().disabled).toBe(true)
+ await expectIncomplete()
  for(const y of [240,260])await act(async()=>{event('pointerdown',314,y);for(const p of lineTrace(y))event('pointermove',p.x,p.y);event('pointerup',386,y)})
- expect(next().disabled).toBe(false)
+ await act(async()=>next().click())
+ expect(complete).toHaveBeenCalledOnce()
  expect(svg.querySelectorAll('line[stroke="#f58213"]')).toHaveLength(2)
  await act(async()=>Array.from(host.querySelectorAll('button')).find(b=>b.textContent==='Limpiar dibujo')!.click())
- expect(next().disabled).toBe(true)
+ await expectIncomplete()
  expect(svg.querySelectorAll('line[stroke="#f58213"]')).toHaveLength(0)
  await act(async()=>root.render(<LedgerRoutine key="notes" routine={2} onComplete={vi.fn()}/>))
  const noteSvg=host.querySelector('svg[role="group"]')! as SVGSVGElement

@@ -9,7 +9,7 @@ import {advanceTrace} from '@/lib/solfeo/trace-guide'
 import type {WritingStroke} from '@/lib/solfeo/rhythm-writing'
 import {Button} from '@/components/ui/button'
 import {useBookTranslation} from './use-book-translation'
-export function MeterTraceBoard({strokes,children,onFinish,height=230,width=400,label,onReset,arrows=false,lineCap='round',autoFinish=false,completedColor='currentColor',renderProgress}:{strokes:WritingStroke[];children?:ReactNode;onFinish:()=>void;onReset?:()=>void;height?:number;width?:number;label:string;arrows?:boolean;lineCap?:'round'|'butt';autoFinish?:boolean;completedColor?:string;renderProgress?:(completedStrokes:number)=>ReactNode}){
+export function MeterTraceBoard({strokes,children,onFinish,onSkip,height=230,width=400,label,onReset,arrows=false,lineCap='round',autoFinish=false,completedColor='currentColor',renderProgress}:{strokes:WritingStroke[];children?:ReactNode;onFinish:()=>void;onSkip?:()=>void;onReset?:()=>void;height?:number;width?:number;label:string;arrows?:boolean;lineCap?:'round'|'butt';autoFinish?:boolean;completedColor?:string;renderProgress?:(completedStrokes:number)=>ReactNode}){
  const dragOffset=useRef({x:0,y:0})
  const kids=useLearningMode()==='kids'
  const {es}=useBookTranslation();const [stage,setStage]=useState(0),[at,setAt]=useState(0),[hint,setHint]=useState('');const progress=useRef(0),pointer=useRef<number|null>(null),pendingFinish=useRef(false)
@@ -37,5 +37,5 @@ export function MeterTraceBoard({strokes,children,onFinish,height=230,width=400,
  {renderProgress?.(stage)}
  </svg><style>{'.meter-trace{height:auto!important;max-height:none!important}'}</style>
  <p role="status">{hint||`${stage} / ${strokes.length} ${es?'trazos':'strokes'}`}</p>
- <div className={traceLayout.actions}><Button variant="outline" onClick={()=>{pointer.current=null;progress.current=0;setStage(0);setAt(0);setHint('');onReset?.()}}>{es?'Borrar y repetir':'Clear and repeat'}</Button><Button variant="outline" disabled={done} onClick={()=>advance(Math.min(current.points.length-1,progress.current+24))}>{es?'Avanzar trazo con teclado':'Advance trace with keyboard'}</Button>{!autoFinish&&<PracticeCompletionButton disabled={!done} onClick={onFinish}>{es?'Terminar':'Finish'}</PracticeCompletionButton>}</div></div>
+ <div className={traceLayout.actions}><Button variant="outline" onClick={()=>{pointer.current=null;progress.current=0;setStage(0);setAt(0);setHint('');onReset?.()}}>{es?'Borrar y repetir':'Clear and repeat'}</Button><Button variant="outline" disabled={done} onClick={()=>advance(Math.min(current.points.length-1,progress.current+24))}>{es?'Avanzar trazo con teclado':'Advance trace with keyboard'}</Button>{!autoFinish&&<PracticeCompletionButton onSkip={onSkip} disabled={!done} onClick={onFinish}>{es?'Terminar':'Finish'}</PracticeCompletionButton>}</div></div>
 }

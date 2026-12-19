@@ -1,5 +1,5 @@
 'use client'
-import {PracticeCompletionButton} from './practice-completion-button'
+import {PracticeCompletionButton,usePracticeRounds} from './practice-completion-button'
 import {SpiderTraceLayer} from '@/components/solfeo-kids/spider-trace-layer'
 import {useRef,useState,type PointerEvent} from 'react'
 import {useTranslation} from '@/components/language-provider'
@@ -31,6 +31,7 @@ export function LedgerRoutine({routine,onComplete}:{routine:number;onComplete:()
  const ordinals=es?['Primera','Segunda','Tercera','Cuarta']:['First','Second','Third','Fourth']
  const label=(i:number)=>es?`${ordinals[i]} línea adicional ${direction}`:`${ordinals[i]} ledger line ${direction}`
  const reset=()=>{progress.current=0;drag.current=null;setDrawn(0);setStage(0);setHint('');setReaction(undefined);sound.stop()}
+ const {skip,advance:nextNote}=usePracticeRounds(routine===2&&target<LEDGER_PRACTICE_NOTES.length-1?()=>{reset();setTarget(n=>n+1)}:undefined,onComplete)
  const finish=()=>{
   drag.current=null;progress.current=0;setDrawn(0);setStage(n=>n+1);setHint('');setReaction({result:'correct',id:++serial.current})
   if(drawingHead)void sound.play([{pitch:note.pitch,frequency:lessonNote(note.pitch).frequency,beats:1.5,index:0}],{preview:true})
@@ -66,7 +67,7 @@ export function LedgerRoutine({routine,onComplete}:{routine:number;onComplete:()
   <div className={s.actions}>
    {!done&&(!free||placed)&&<Button variant="outline" onClick={()=>advance(Math.min(points.length-1,progress.current+6))}>{es?'Avanzar trazo con teclado':'Advance trace with keyboard'}</Button>}
    <Button variant="outline" onClick={()=>{reset();if(free)setPlaced(false)}}>{es?'Limpiar dibujo':'Clear drawing'}</Button>
-   {free?<Button disabled={!placed||!done} onClick={()=>{reset();setPlaced(false)}}>{es?'Escribir otra nota':'Write another note'}</Button>:<PracticeCompletionButton disabled={!done} onClick={()=>{if(routine===2&&target<LEDGER_PRACTICE_NOTES.length-1){reset();setTarget(n=>n+1)}else onComplete()}}>{routine===2&&target<LEDGER_PRACTICE_NOTES.length-1?(es?'Siguiente nota':'Next note'):(es?'Continuar':'Continue')} →</PracticeCompletionButton>}
+   {free?<Button disabled={!placed||!done} onClick={()=>{reset();setPlaced(false)}}>{es?'Escribir otra nota':'Write another note'}</Button>:<PracticeCompletionButton disabled={!done} onClick={nextNote} onSkip={skip}>{routine===2&&target<LEDGER_PRACTICE_NOTES.length-1?(es?'Siguiente nota':'Next note'):(es?'Continuar':'Continue')} →</PracticeCompletionButton>}
   </div>
  </div>
  return kids?<GardenFrame title={titles[routine]} reaction={reaction} detail={es?'El taller de las líneas adicionales':'Ledger-line workshop'} mascotMessage={es?'Dibuja conmigo: líneas cortitas, un paso a la vez.':'Draw with me: short lines, one step at a time.'}>{board}</GardenFrame>:<section className={s.frame}><h2>{titles[routine]}</h2>{board}</section>
