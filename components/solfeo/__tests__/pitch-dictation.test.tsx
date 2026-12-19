@@ -30,7 +30,8 @@ function setup(){
   const listen=()=>{
     click('Escuchar dictado')
     const [notes,options]=play.mock.lastCall!
-    expect(options.neutral).toBe(true)
+    expect(options.timbre).toBe('piano')
+    expect(options.neutral).not.toBe(true)
     expect(options.excerpt).toBeUndefined()
     act(()=>options.onFirstNote())
     return notes.map((note:{pitch:string})=>note.pitch)
@@ -91,7 +92,16 @@ it('keeps the assessment hidden until grading and never restores a listen when e
     expect(host.querySelector('[aria-label="Compás 1 · Re4 negra · Fa4 negra"]')).toBeTruthy()
     act(()=>root.render(<Probe graded/>))
     expect(host.querySelector('[aria-label="Modelo del dictado"] [aria-label="Compás 1 · Sol4 negra · Si4 negra"]')).toBeTruthy()
-    expect(host.querySelector('button')).toBeNull()
+    expect(host.querySelector('[data-dictation-writer]')).toBeNull()
+    act(()=>host.querySelector<HTMLInputElement>('input[aria-label="Voz masculina humana"]')!.click())
+    click('Escuchar modelo')
+    expect(play.mock.lastCall![0].map((n:{pitch:string})=>n.pitch)).toEqual(['G4','B4'])
+    expect(play.mock.lastCall![1]).toMatchObject({timbre:'liam',holdNamed:true})
+    expect(play.mock.lastCall![1].onFirstNote).toBeUndefined()
+    click('Escuchar mis notas')
+    expect(play.mock.lastCall![0].map((n:{pitch:string})=>n.pitch)).toEqual(['D4','F4'])
+    expect(play.mock.lastCall![1].timbre).toBe('liam')
+    expect(play.mock.lastCall![1].neutral).not.toBe(true)
   } finally {act(()=>root.unmount())}
 })
 
@@ -166,7 +176,7 @@ it('writes a phrase in D with rests, preserves the other bars when correcting, a
     expect(button('Escuchar mis notas').disabled).toBe(false)
     click('Escuchar mis notas')
     expect(play.mock.lastCall![0].map((n:{pitch?:string;beats:number})=>[n.pitch,n.beats])).toEqual([['F#4',.25],[undefined,.25],['G4',.5],['A4',1],['D4',2],['D5',4]])
-    expect(play.mock.lastCall![1].neutral).toBe(true)
+    expect(play.mock.lastCall![1].timbre).toBe('piano')
     click('Rehacer')
     click('Escuchar mis notas')
     expect(play.mock.lastCall![0][0].pitch).toBe('E4')
@@ -210,13 +220,13 @@ it('opens all six bars at once, lets a student start in the last bar, and counts
   } finally {act(()=>root.unmount())}
 })
 
-it('plays the entire lesson excerpt and a single bar on la without exposing the answers',()=>{
+it('plays the entire lesson excerpt and a single bar on piano without exposing the answers',()=>{
   const {host,root,click,listen}=setup()
   const dictation=makeDictation(4,1,0)
   try {
     act(()=>root.render(<PitchDictationPractice rounds={[dictation]} onComplete={()=>{}}/>))
     click('Comenzar')
-    expect(host.textContent).toContain('sílaba «la»')
+    expect(host.textContent).toContain('Escucha el piano')
     expect(host.querySelectorAll('[data-dictation-staff]')).toHaveLength(1)
     expect(host.querySelectorAll('[data-dictation-measure]')).toHaveLength(3)
     expect(host.querySelectorAll('[aria-label="Notas disponibles"]')).toHaveLength(3)
@@ -225,7 +235,7 @@ it('plays the entire lesson excerpt and a single bar on la without exposing the 
     click('Compás 2')
     click('Escuchar compás 2')
     expect(play.mock.lastCall![0]).toMatchObject([{pitch:'A4',beats:4}])
-    expect(play.mock.lastCall![1].neutral).toBe(true)
+    expect(play.mock.lastCall![1].timbre).toBe('piano')
     expect(play.mock.lastCall![1].excerpt).toBeUndefined()
     click('Do4',3)
     click('redonda')
@@ -234,7 +244,7 @@ it('plays the entire lesson excerpt and a single bar on la without exposing the 
     click('Silencio de redonda')
     click('Escuchar mis notas')
     expect(play.mock.lastCall![0].map((n:{pitch?:string})=>n.pitch)).toEqual(['D4',undefined,'C4'])
-    expect(play.mock.lastCall![1].neutral).toBe(true)
+    expect(play.mock.lastCall![1].timbre).toBe('piano')
     click('Comparar con el modelo')
     expect(host.querySelectorAll('[aria-label="Modelo del dictado"] [data-dictation-measure]')).toHaveLength(3)
     expect(host.querySelectorAll('[aria-label="Notas disponibles"]')).toHaveLength(0)
@@ -390,5 +400,54 @@ it('follows the shared guide for dots, rests and four beamed sixteenths without 
     expect(host.querySelectorAll('[data-note-beam]')).toHaveLength(0)
     expect(host.querySelector('[aria-label="1 · Do4 corchea con puntillo"]')).toBeTruthy()
     expect(host.querySelector('[aria-label="2 · Silencio de semicorchea"]')).toBeTruthy()
+  }finally{act(()=>root.unmount())}
+})
+
+it('unlocks named voices only for a completed comparison, then locks on edit or hide',()=>{
+  const {host,root,click,listen}=setup()
+  const female=()=>host.querySelector<HTMLInputElement>('input[aria-label="Voz femenina humana"]')
+  try{
+    act(()=>root.render(<PitchDictationPractice onComplete={()=>{}}/>))
+    click('Comenzar')
+    listen()
+    expect(female()).toBeNull()
+    click('Do4');click('negra')
+    expect(female()).toBeNull()
+    click('Sol4');click('negra')
+    expect(female()).toBeNull()
+    click('Comparar con el modelo')
+    act(()=>female()!.click())
+    click('Escuchar modelo')
+    expect(play.mock.lastCall![1]).toMatchObject({timbre:'aurielle',holdNamed:true})
+    expect(play.mock.lastCall![1].neutral).not.toBe(true)
+    click('Escuchar mis notas')
+    expect(play.mock.lastCall![1].timbre).toBe('aurielle')
+    click('Ocultar modelo')
+    expect(female()).toBeNull()
+    listen()
+    click('Comparar con el modelo')
+    expect(host.querySelector<HTMLInputElement>('input[aria-label="Piano"]')!.checked).toBe(true)
+    act(()=>female()!.click())
+    click('Deshacer')
+    expect(female()).toBeNull()
+    listen()
+  }finally{act(()=>root.unmount())}
+})
+
+it('only grants vocal replay after a completed final exam answer is checked',()=>{
+  const {host,root,click}=setup()
+  const q=withExamDictation([],'exam-9',true,9)[0]
+  const answer={pitches:q.correct_answer!.split(' '),listens:3}
+  const change=vi.fn()
+  const render=(graded:boolean)=>act(()=>root.render(<StaffNoteInput question={q} isGraded={graded} answer={answer} onChange={change}/>))
+  try{
+    render(false)
+    expect(host.querySelector('input[aria-label="Voz masculina humana"]')).toBeNull()
+    render(true)
+    act(()=>host.querySelector<HTMLInputElement>('input[aria-label="Voz masculina humana"]')!.click())
+    click('Escuchar modelo')
+    expect(play.mock.lastCall![1]).toMatchObject({timbre:'liam',holdNamed:true})
+    expect(play.mock.lastCall![1].onFirstNote).toBeUndefined()
+    expect(change).not.toHaveBeenCalled()
   }finally{act(()=>root.unmount())}
 })

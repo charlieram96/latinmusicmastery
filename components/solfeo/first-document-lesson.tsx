@@ -192,7 +192,7 @@ export function FirstSolfeoDocumentLesson({resume,nextHref:nextHrefOverride,exer
  // The note staircase and closing scale have their own controls beside Play.
  const inlineSound=tab===0&&(book?.module??1)===1&&(book?.number??lessonNumber)===1&&
    (page===completionPage||currentPage?.blocks.some(b=>b.type==='interactive'&&b.step===2))
- const showChoices=tab<2&&!inlineSound
+ const showChoices=tab<2&&!inlineSound&&!(tab===1&&isDictation(practiceIndex))
  const showNames=book?.sharedPlaybackControls&&((tab===1&&!isDictation(practiceIndex))||(tab===0&&page!==introPage&&page!==completionPage))
  const soundControls=(showChoices||showNames)&&<div className="flex flex-wrap items-center gap-3">
    {showChoices&&<LessonSoundChoice/>}
@@ -215,7 +215,7 @@ export function FirstSolfeoDocumentLesson({resume,nextHref:nextHrefOverride,exer
   {!frame&&soundControls}
   <PracticeSkipContext.Provider value={tab===1?skipPractice:undefined}>
   <LessonSoundInHeader.Provider value={tab<2}>
-  <SoundPickerForPlayers enabled={!!frame && tab===1}>
+  <SoundPickerForPlayers enabled={!!frame && tab===1 && !isDictation(practiceIndex)}>
   {tab===0?<SplitWorkspace className="cf-reader" controller={workspace} initialHeight={680} sizing="content" music={
    <LessonSoundSettings.Provider value={{bpm,lesson,volume:editedVolume?volume:undefined}}>
    <article data-paused={childFriendly && paused || undefined} data-book-page data-opening={page===introPage || undefined} data-flow-page={pages[contentIndex]?.blocks.some(b=>b.kind==='pyramid')||(hasRhythmHistory&&(page===1||page===2||page===3))||(hasHistory&&page===1)||octavePage||clefLocationPage||(page===completionPage&&!CoverRenderer&&(book?.module??1)===1&&(book?.number??lessonNumber)===1)||(book&&book.module>=3&&page!==introPage&&page!==completionPage)||undefined} ref={narrationTarget} lang={locale} aria-label={es?'Lección por páginas':'Paged lesson'} className={`${styles.page} ${pages[contentIndex]?.blocks[0]?.type==='manual-cover'?styles.greenPage:''}`} aria-live="polite">
