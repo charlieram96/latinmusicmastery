@@ -2,3 +2,23 @@
 .frame[data-standard-staff-image] { padding-block: 8px; background: var(--notation-paper); color: var(--notation-ink); }
 .frame[data-standard-staff-image] > img { display: block; margin-inline: auto; border-radius: 0; background: transparent; filter: brightness(0); }
 :global(.dark) .frame[data-standard-staff-image] > img { filter: brightness(0) invert(1); }
+
+.engraving { margin-inline: auto; position: relative; }
+.engraving > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  margin: 0;
+  background: transparent;
+  filter: brightness(0);
+}
+:global(.dark) .engraving > img { filter: brightness(0) invert(1); }
+.engraving > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--notation-accent);
+  pointer-events: none;
+}

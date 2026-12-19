@@ -176,17 +176,17 @@ it('reports a failed vocal request, retries and never substitutes a piano',async
   expect(vocals).toHaveLength(1)
   expect(host.textContent).not.toContain('No se pudo cargar la voz')
 })
-it('respects enharmonic names and uses the neutral syllable in assessment hints',async()=>{
+it('respects enharmonic names and reserves the neutral syllable for dictation',async()=>{
   expect(cue('C#4')).not.toEqual(cue('Db4'))
   expect(cue('Gb4')).not.toEqual(cue('F#4'))
   expect(cue('B#3')).not.toEqual(cue('C4'))
   const neutral=cue('Db4',true)
   expect(neutral).toEqual(cue('C#4',true))
   expect(neutral).not.toEqual(cue('Db4'))
-  vi.stubGlobal('fetch',vi.fn(async()=>response(neutral.seconds)))
+  vi.stubGlobal('fetch',vi.fn(async()=>response(cue('Db4').seconds)))
   mount(true)
   await hit()
-  expect(fetch).toHaveBeenCalledWith(neutral.url)
+  expect(fetch).toHaveBeenCalledWith(cue('Db4').url)
   expect(vocals[0].playbackRate.value).toBe(1)
 })
 it('seeks the selected note in the matching performance and cuts before its neighbour',async()=>{
@@ -237,7 +237,7 @@ it('includes the consonant before the beat with room between the notes',()=>{
 })
 
 it.each([true,false])('uses the chosen singer on the staff and piano across lessons (assessment=%s)',async assessment=>{
-  const original=cue('Db4',assessment)
+  const original=cue('Db4')
   vi.stubGlobal('fetch',vi.fn(async()=>response(original.seconds)))
   mount(assessment)
   expect(host.textContent).not.toMatch(/Liam|Aurielle/i)

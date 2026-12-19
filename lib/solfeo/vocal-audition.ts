@@ -53,7 +53,7 @@ export function auditionCue(note:Note,neutral=false,original?:Audition,singer?:S
 }
 
 export type VocalPassage = {note:Note;buffer:AudioBuffer;cue:Cue;level:number}
-export async function loadPassages(ctx:AudioContext,score:BookAudio,neutral=false,original?:Audition,singer?:Singer,holdRatio=1,expressive=false){
+export async function loadPassages(ctx:AudioContext,score:BookAudio,neutral=false,original?:Audition,singer?:Singer,holdRatio=1,expressive=false,holdNamed=false){
   const buffers=new Map<string,Promise<AudioBuffer>>()
   const sustained=new Map<string,AudioBuffer>()
   const notes=sungEvents(score)
@@ -72,19 +72,28 @@ export async function loadPassages(ctx:AudioContext,score:BookAudio,neutral=fals
     const level=target!==undefined
       ? recordingLevel(buffer,cue.from,Math.min(cue.to-cue.from,note.duration),target)/(voices.get(note.start)??1)
       : original?1:Math.min(1.25,note.gain/.17)/(voices.get(note.start)??1)
-    // A slow whole note can outlast the recorded “la”. Stretch only its
+    // A slow whole note can outlast a sung cue. Stretch only its
     // isolated vowel, never the next syllable or the playback pitch.
     const available=cue.to-cue.from-.24
     // Reserve enough vowel for live tempo decreases without reloading the sample.
     const required=note.duration*cue.rate*holdRatio
-    if(neutral && available>0 && required>available){
+    if((neutral||holdNamed) && available>0 && required>available){
       const key=cue.url+':'+cue.from+':'+required
       let held=sustained.get(key)
       if(!held){
         const rate=buffer.sampleRate
         const clip=ctx.createBuffer(1,Math.floor(available*rate),rate)
         buffer.copyFromChannel(clip.getChannelData(0),0,Math.round(cue.from*rate))
-        held=followTempo(ctx,clip,required/available)
+        if(holdNamed){
+          // Keep the consonant and the onset at their original speed.
+          const prefix=Math.floor(Math.min(.14,available*.4)*rate)
+          const vowel=ctx.createBuffer(1,clip.length-prefix,rate)
+          vowel.copyToChannel(clip.getChannelData(0).subarray(prefix),0)
+          const stretch=followTempo(ctx,vowel,(Math.ceil(required*rate)-prefix)/vowel.length)
+          held=ctx.createBuffer(1,prefix+stretch.length,rate)
+          held.copyToChannel(clip.getChannelData(0).subarray(0,prefix),0)
+          held.copyToChannel(stretch.getChannelData(0),0,prefix)
+        }else held=followTempo(ctx,clip,required/available)
         sustained.set(key,held)
       }
       return {cue:{...cue,from:0,to:held.duration,seconds:held.duration},note,buffer:held,level}
@@ -95,7 +104,7 @@ export async function loadPassages(ctx:AudioContext,score:BookAudio,neutral=fals
 
 // Seek within the original performance. Bound the release before the next
 // syllable, even if a long note is requested or playback resumes mid-note.
-export function startPassage(ctx:AudioContext,{note,buffer,cue,level}:VocalPassage,at:number,volume:number,output:AudioNode=ctx.destination){
+export function startPassage(ctx:BaseAudioContext,{note,buffer,cue,level}:VocalPassage,at:number,volume:number,output:AudioNode=ctx.destination){
   const {from,to,seconds,rate}=cue
   const when=Math.max(ctx.currentTime,at)
   const offset=from+(when-at)*rate

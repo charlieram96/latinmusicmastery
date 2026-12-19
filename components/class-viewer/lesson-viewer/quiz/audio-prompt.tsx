@@ -1,7 +1,7 @@
 'use client'
 
 import { Pause, Play } from 'lucide-react'
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect } from 'react'
 import { useTranslation } from '@/components/language-provider'
 import { cn } from '@/lib/utils'
 import styles from './quiz.module.css'
@@ -14,7 +14,9 @@ import { IntervalExampleView } from '@/components/solfeo/interval-example'
 
 import {useCourseVoice} from '@/components/solfeo/aurielle-provider'
 import {LessonSoundChoice} from '@/components/solfeo/human-voice-placeholder'
-import {assessmentVoice} from '@/lib/solfeo/vocal-playback'
+import {assessmentClip} from '@/lib/solfeo/assessment-score'
+import {activeAssessmentNotes} from '@/lib/solfeo/assessment-heads'
+import {intervalLabel} from '@/lib/solfeo/interval-examples'
 
 const BARS = 16
 
@@ -26,13 +28,14 @@ function fmt(seconds: number): string {
 }
 
 /** Prompt clip player: round play button, level bars that move while playing, duration. */
-export function AudioPrompt({ src, metronome = {} }: { src: string; metronome?: QuizClickSettings }) {
+export function AudioPrompt({ src, metronome = {}, onHeads }: { onHeads?:(indices:string)=>void; src: string; metronome?: QuizClickSettings }) {
   const { t, locale } = useTranslation()
   const interval=useMemo(()=>intervalQuizAudio(src),[src])
   // These original dictation recordings open with one measured bar at quarter = 96.
   const dictation=/^\/local-course-assets\/solfeo\/exercise-audio\/local-solfeo-m12-c0([2-7])-tempo-v1\.m4a$/.exec(src)
   const course=useCourseVoice()
-  const sung=course.choose?assessmentVoice(src,course.singer):null
+  const sung=course.choose&&assessmentClip(src)
+  const [showNames,setShowNames]=useState(true)
   const measured=/\/(module-one-exam-meter|duration-subdivision-16)\.wav$/.test(src)
   const clipSettings:QuizClickSettings=measured?{...metronome,bpm:60,beatsPerBar:4,embeddedCountIn:true}:dictation?{...metronome,bpm:96,beatsPerBar:dictation[1]==='4'?3:2,embeddedCountIn:true}:interval?{bpm:interval.bpm,beatTimes:interval.beatTimes}:metronome
   const beatsPerBar=clipSettings.beatsPerBar??4
@@ -40,12 +43,21 @@ export function AudioPrompt({ src, metronome = {} }: { src: string; metronome?: 
   const [tempo, setTempo] = useState(clipSettings.bpm ?? 90)
   // Authored tempo is authoritative even when an open quiz receives updated metadata.
   const playbackTempo=clipSettings.bpm ?? tempo
-  const sound=useQuizAudio(course.voice&&sung?sung:src,clipSettings,playbackTempo,click)
+  const sound=useQuizAudio(src,clipSettings,playbackTempo,click,course.voice&&sung?course.singer:undefined)
+  const time=sound.playing&&!sound.count?sound.position+(clipSettings.embeddedCountIn?beatsPerBar*60/playbackTempo:0):-1
+  const notes=sung?activeAssessmentNotes(src,time):[]
+  const heads=notes.map(n=>n.head).join(',')
+  useEffect(()=>{onHeads?.(heads)},[heads,onHeads])
   const {playing,duration,error}=sound
   const preparation={count:sound.count}
   const active=playing||sound.loading
   const toggle=()=>{if(active)sound.pause();else void sound.play()}
-  return (
+  return (<>
+    {sung&&showNames&&<div className="flex min-h-8 items-center justify-center" role="status" aria-live="polite" data-sounding-note-row="quiz">
+      {notes.length>0&&<span className="rounded-full border border-primary px-3 text-base font-bold text-primary">
+        {notes.map(n=>intervalLabel(n.pitch,locale==='es')).join(' · ')}
+      </span>}
+    </div>}
     <div data-quiz-clip className="grid grid-cols-[auto_1fr_auto] items-center gap-3.5 rounded-[14px] border border-border bg-sunken px-3.5 py-3">
       <button
         type="button"
@@ -68,7 +80,7 @@ export function AudioPrompt({ src, metronome = {} }: { src: string; metronome?: 
       <div className="col-span-3 flex flex-wrap items-center gap-3 text-sm">
         {sung&&<LessonSoundChoice/>}
         {sung&&src.includes('/examen-modulo-8/')&&src.endsWith('.svg')&&<span className="text-xs">{locale==='es'?'Escucha los compases escritos en orden, sin repeticiones ni saltos.':'Listen in written order, without repeats or jumps.'}</span>}
-        {sung&&course.voice&&<span className="text-xs">{locale==='es'?'Escucha con la sílaba «la».':'Listen to the syllable “la”.'}</span>}
+        {sung&&<label className="flex items-center gap-2"><input type="checkbox" checked={showNames} onChange={e=>setShowNames(e.target.checked)}/>{locale==='es'?'Mostrar nombres al sonar':'Show names during playback'}</label>}
         <label className="flex items-center gap-2"><input type="checkbox" disabled={preparation.count>0} checked={click} onChange={e=>setClick(e.target.checked)}/>{locale==='es'?'Metrónomo':'Metronome'}</label>
         <label className="flex items-center gap-2">♩ BPM<input aria-label={locale==='es'?'Tempo del metrónomo':'Metronome tempo'} type="number" disabled={active || clipSettings.bpm !== undefined} min={20} max={300} value={playbackTempo} onChange={e=>{const n=Number(e.target.value);if(n>=20&&n<=300)setTempo(n)}} className="w-20 rounded border bg-background px-2 py-1"/></label>
       </div>
@@ -82,5 +94,5 @@ export function AudioPrompt({ src, metronome = {} }: { src: string; metronome?: 
       </details>}
       {error&&<p role="alert" className="col-span-3">{locale==='es'?'No se pudo iniciar el audio. Vuelve a intentarlo.':'Audio could not start. Try again.'}</p>}
     </div>
-  )
+  </>)
 }

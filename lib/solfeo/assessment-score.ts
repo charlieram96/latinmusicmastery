@@ -1,4 +1,4 @@
-import {balanceRecording,dynamics} from './expressive-playback'
+import {balanceRecording,dynamics,expressiveScore} from './expressive-playback'
 import {preparePiano,pianoKey} from './acoustic-piano'
 import prompts from './piano-prompts.json'
 import recordings from './aurielle-recordings.json'
@@ -34,10 +34,23 @@ export function imagePiano(ctx:AudioContext, src:string) {
 // offset. The quiz transport supplies its own click and supports seeking.
 type Prompt = [seconds:number,notes:WrittenScore[3]]
 const clips = prompts as unknown as Record<string,Prompt>
-// Use the same written interpretation for the piano, both neutral-syllable
-// recordings and the fallback WAV. The A/B prompt was normalized to .2 in
+export function assessmentClip(src:string):Prompt|undefined{
+  const score=assessmentScore(src)
+  return score ? [score[2],score[3]] : Object.hasOwn(clips,src)?clips[src]:undefined
+}
+
+// Use the same interpretation for both singers, the piano and fallback WAV. The A/B prompt was normalized to .2 in
 // both halves, losing the contrast between the two four-measure phrases.
 export function expressionPrompt(src:string){
+  const score=assessmentScore(src)
+  if(score&&/\/reading-expression\/expression-[12]-/.test(src)){
+    return expressiveScore({
+      bpm:score[0],duration:score[2],dynamicGainCeiling:.6,readingDurations:[],
+      events:score[3].map(([pitch,start,duration,gain],visualIndex)=>({
+        pitch,start,duration,gain,visualIndex,frequency:lessonNote(pitch).frequency
+      }))
+    }).events
+  }
   const clip=clips[src]
   if(!clip||!src.includes('/reading-expression/expression-'))return
   const [seconds,notes]=clip
@@ -60,8 +73,7 @@ export function balancePrompt(ctx:AudioContext,src:string,buffer:AudioBuffer){
 }
 
 export async function renderPianoPrompt(ctx:AudioContext,src:string) {
-  const score=assessmentScore(src)
-  const clip:Prompt|undefined=score ? [score[2],score[3]] : Object.hasOwn(clips,src)?clips[src]:undefined
+  const clip=assessmentClip(src)
   if (!clip) return null
   if (typeof OfflineAudioContext!=='undefined') {
     try {
