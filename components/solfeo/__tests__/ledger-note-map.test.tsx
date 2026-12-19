@@ -15,6 +15,13 @@ it('shows the octave on pointer exploration and highlights only the required led
  await act(async()=>root.render(<ManualBookPage page={{title:'Líneas adicionales y registros',blocks:[{type:'diagram',vector:'b66cddc8198c7b01'}]}} settings={{bpm:100}}/>))
  const groups=host.querySelectorAll('section[aria-label^="Ejemplo "]')
  expect(groups).toHaveLength(2)
+ expect(host.textContent).not.toContain('Tempo del ejemplo')
+ const toggles=Array.from(groups,group=>Array.from(group.querySelectorAll('label')).find(l=>l.textContent==='Activar metrónomo')!.querySelector('input')!)
+ expect(toggles.map(t=>t.checked)).toEqual([true,true])
+ act(()=>toggles[0].click())
+ expect(toggles.map(t=>t.checked)).toEqual([false,false])
+ act(()=>toggles[1].click())
+ expect(toggles.map(t=>t.checked)).toEqual([true,true])
  for(const [i,section] of Array.from(groups).entries()){
   const staff=section.querySelector('[data-standard-staff]')!
   const play=section.querySelector<HTMLButtonElement>('[data-listen-example]')!

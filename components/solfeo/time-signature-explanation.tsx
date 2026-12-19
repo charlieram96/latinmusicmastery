@@ -84,7 +84,7 @@ export function TimeSignatureExplanation({settings}:{settings:DemonstrationSetti
      </figure>
     })}
    </div>
-   <div className="mt-4"><ListenExampleCard playing={audio.playing} detail={audio.count?(es?`Preparación: ${audio.count}`:`Count-in: ${audio.count}`):(es?'Escucha los tres compases en orden con el clic de referencia.':'Listen to the three measures in order with the reference click.')} onClick={()=>{setReference(null);audio.playing?audio.stop():void audio.play(notes)}}/></div>
+   <div className="mt-4"><ListenExampleCard bpm={audio.tempo} playing={audio.playing} detail={audio.count?(es?`Preparación: ${audio.count}`:`Count-in: ${audio.count}`):(es?'Escucha los tres compases en orden con el clic de referencia.':'Listen to the three measures in order with the reference click.')} onClick={()=>{setReference(null);audio.playing?audio.stop():void audio.play(notes)}}/></div>
   </div>
  </section>
 }

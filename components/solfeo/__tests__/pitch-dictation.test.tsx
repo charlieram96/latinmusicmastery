@@ -303,6 +303,7 @@ it('retunes a written dotted note with keys and touch controls without losing se
     expect(host.textContent).toContain('en la pantalla o en el teclado')
     expect(host.querySelector('[data-listen-example]')?.textContent).toMatch(/Do mayor · 2\/4 · [\d.]+ BPM/)
     expect(host.querySelector('[data-listen-example]')?.parentElement?.querySelector('input[type=checkbox]')).toBeNull()
+    expect(host.querySelector('[data-listen-example]')?.parentElement?.nextElementSibling?.textContent).toBe('Activar metrónomo')
     expect(host.querySelector('[data-book-controls] [aria-label="Ajustes del metrónomo"]')).toBeTruthy()
     click('Si4');click('Puntillo');click('negra');click('Silencio de corchea')
     click('1 · Si4 negra con puntillo')

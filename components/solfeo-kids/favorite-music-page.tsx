@@ -103,7 +103,7 @@ function Song({number,editor,settings}:Props){
     <p className="text-center">{rhythm?(es?'Sigue el ritmo con la sílaba «ta» y da una palmada por cada sonido.':'Chant “ta” and clap once for each sound.'):
       (es?'Toca una nota para escucharla. Después, canta la melodía siguiendo las notas naranjas.':'Tap a note to hear it. Then sing along with the orange notes.')}</p>
     <div className={styles.bar}>
-      <ListenExampleCard playing={sound.playing} title={es?'Escuchar canción':'Listen to song'}
+      <ListenExampleCard bpm={sound.tempo} playing={sound.playing} title={es?'Escuchar canción':'Listen to song'}
         detail={sound.count?(es?'Preparación · ':'Count in · ')+sound.count:song.meter.join('/')+' · '+bpm+' BPM'}
         onClick={()=>sound.playing?sound.stop():void sound.play(steps,{recordedBpm:song.bpm,pickupBeats})}/>
       {editor&&!editing&&<Button type="button" variant="outline" onClick={()=>{sound.stop();setEditing(true)}}>{es?'Editar partitura':'Edit score'}</Button>}

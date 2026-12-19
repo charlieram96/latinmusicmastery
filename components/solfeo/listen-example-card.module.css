@@ -9,9 +9,8 @@
 .eyebrow{font-size:9px;font-weight:700;letter-spacing:.1em;color:hsl(var(--primary))}
 .copy strong{font-family:var(--font-heading),sans-serif;font-weight:700;font-size:15px;line-height:1.2}
 .detail{font-size:11px;line-height:1.3;color:hsl(var(--muted-foreground));overflow-wrap:anywhere}
-.click{display:flex;align-items:center;gap:6px;min-height:44px;margin:0;padding-left:12px;border-left:1px solid hsl(var(--primary)/.25);font-size:11px;cursor:pointer}
-.click input{accent-color:hsl(var(--primary));width:16px;height:16px;margin:0;flex-shrink:0}
-.click[data-enabled=true]{color:hsl(var(--primary));font-weight:600}
-.click[data-enabled=false]{color:hsl(var(--muted-foreground));font-weight:400}
-@media(max-width:420px){.card{gap:4px 8px;padding:7px 9px}.click{padding-left:8px}.copy strong{font-size:14px}}
+.group{display:grid;justify-items:center;gap:6px;width:fit-content;max-width:100%;margin:8px auto}
+.group>.card{margin:0}
+.group>label{margin:0;min-height:24px}
+@media(max-width:420px){.card{gap:4px 8px;padding:7px 9px}.copy strong{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}

@@ -1,7 +1,7 @@
 'use client'
 import {OrnamentRepresentation} from './ornament-representation'
 import {ornamentSample,ORNAMENT_REFERENCES} from '@/lib/solfeo/ornament-samples'
-import {useExampleClick} from '@/lib/solfeo/example-click'
+import {ExampleMetronome} from './example-metronome'
 import {articulationSample,ARTICULATION_REFERENCES} from '@/lib/solfeo/articulation-samples'
 import {useMemo,useState} from 'react'
 import {mixedExpressionSample,MIXED_REFERENCES} from '@/lib/solfeo/mixed-expression-samples'
@@ -15,8 +15,7 @@ function referenceSymbols(text:string){
 }
 
 export function AgogicSampleTable({html,mixed=false,articulation=false,ornaments=false}:{html:string;mixed?:boolean;articulation?:boolean;ornaments?:boolean}){
- const {es}=useBookTranslation(),audio=useBookAudio(.7,undefined,undefined,!(articulation||ornaments))
- const [click,setClick]=useExampleClick()
+ const {es}=useBookTranslation(),audio=useBookAudio()
  const [selected,setSelected]=useState<number|null>(null)
  const rows=useMemo(()=>Array.from(html.matchAll(/<tr><th scope="row">([\s\S]*?)<\/th><td>([\s\S]*?)<\/td><\/tr>/g)),[html])
  const references=ornaments?ORNAMENT_REFERENCES:articulation?ARTICULATION_REFERENCES:mixed?MIXED_REFERENCES:AGOGIC_REFERENCES
@@ -46,7 +45,7 @@ export function AgogicSampleTable({html,mixed=false,articulation=false,ornaments
        if(active){audio.stop();return}setSelected(index);void audio.play(samples[sampleIndex].score,`agogic-${index}`)
       }}>{active?'■':'▶'}</button>
       <span>{pulseTempo} BPM</span>
-      {!audio.centralized&&(articulation||ornaments)&&<label className="articulationClick"><input type="checkbox" checked={click} onChange={e=>setClick(e.target.checked)}/>{es?`Clic: ${click?'activado':'desactivado'}`:`Click: ${click?'on':'off'}`}</label>}
+      <ExampleMetronome/>
       </div>
       <div className="agogicBeats" aria-hidden="true">{Array.from({length:4},(_,bar)=><span key={bar}>{Array.from({length:4},(_,beat)=><i key={beat} data-active={pulse===bar*4+beat}>{beat+1}</i>)}</span>)}</div>
       {mixed&&<div className="mixedIntensity" aria-label={es?'Intensidad relativa del sonido':'Relative sound intensity'}><span>{es?'Intensidad':'Intensity'}</span><meter min={0} max={.4} value={gains?.[pulse??0]??0}/></div>}

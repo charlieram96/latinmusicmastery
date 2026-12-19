@@ -1,5 +1,5 @@
 'use client'
-import {useExampleClick} from '@/lib/solfeo/example-click'
+import {ExampleMetronome} from './example-metronome'
 import {AgogicSampleTable} from './agogic-sample-table'
 import {TempoSampleTable} from './tempo-sample-table'
 import {readingTempo,withReadingTempo,listeningTempo,tempoTitle,markedTempo} from '@/lib/solfeo/reading-tempo'
@@ -109,7 +109,6 @@ function StaffMapLabels(){
  </g>
 }
 function Diagram({id,settings,prose,conductingSource,controlsAside,compactComparison=false}:{compactComparison?:boolean;controlsAside?:ReactNode;conductingSource?:string;id:string;settings:DemonstrationSettings&{volume?:number};prose?:ReactNode}){
- const [click,setClick]=useExampleClick()
  const conductingBeat=useConductingPulse(conductingSource)
  const kids=useLearningMode()==='kids'
  const {t,svg:translateSvg,es}=useBookTranslation()
@@ -124,7 +123,7 @@ function Diagram({id,settings,prose,conductingSource,controlsAside,compactCompar
  const raw:Vector=ledgerMap?{...vectors[id],noteNameRows:[{first:0,last:4,x:300,y:96,top:10,bottom:90},{first:5,last:9,x:300,y:190,top:100,bottom:176}]}:vectors[id]
  const v=useMemo(()=>raw.audio?{...raw,audio:withReadingTempo(raw.audio,raw.notes)}:raw,[raw])
  const staff=useMemo(()=>v.kind==='score'?manualStaffLayout(v):null,[v])
- const demo=useNoteDemonstration({...settings,bpm:v.audio?.bpm??readingTempo(v.notes)}),performance=useBookAudio(settings.volume,()=>{demo.stop();settings.onDemoStart?.()},settings.bpm,false,!!v.staffAudioControls)
+ const demo=useNoteDemonstration({...settings,bpm:v.audio?.bpm??readingTempo(v.notes)}),performance=useBookAudio(settings.volume,()=>{demo.stop();settings.onDemoStart?.()},settings.bpm,!!v.staffAudioControls)
  const scoreTempo=performance.tempoFor(v.repertoire?settings.bpm??v.audio?.bpm??60:v.audio?.bpm??readingTempo(v.notes),id)
  const play=(i:number)=>{
   const note=v.notes[i]
@@ -195,7 +194,7 @@ function Diagram({id,settings,prose,conductingSource,controlsAside,compactCompar
   const top=v.svg.includes('data-phrase-guide')?Math.min(...v.notes.map(n=>n.y))-85:Math.min(...v.notes.map(n=>n.y))-44
   const bottom=Math.max(...v.notes.map(n=>n.y))+24
   const active=performance.playing
-  return <div className={styles.ligatureCompactScore}><div className={styles.ligatureCompactGraphic}>{drawGraphic(undefined,{top,bottom,svg:clean})}</div><div className={styles.ligatureCompactControls}><button type="button" aria-label={es?(active?'Detener ejemplo':'Escuchar ejemplo'):(active?'Stop example':'Play example')} aria-pressed={active} onClick={()=>{if(active)performance.stop();else if(v.audio)void performance.play(v.audio,id,undefined,{key:id,bpm:scoreTempo})}}>{active?'■':'▶'}</button>{!performance.centralized&&<label><input type="checkbox" checked={click} onChange={e=>setClick(e.target.checked)}/>{es?'Clic':'Click'}</label>}<span role="status">{performance.count?`${es?'Preparación':'Count-in'}: ${performance.count}`:`${scoreTempo} BPM`}</span></div>{performance.error&&<p role="alert">{t('No se pudo iniciar el sonido. Inténtalo de nuevo.')}</p>}</div>
+  return <div className={styles.ligatureCompactScore}><div className={styles.ligatureCompactGraphic}>{drawGraphic(undefined,{top,bottom,svg:clean})}</div><div className={styles.ligatureCompactControls}><button type="button" aria-label={es?(active?'Detener ejemplo':'Escuchar ejemplo'):(active?'Stop example':'Play example')} aria-pressed={active} onClick={()=>{if(active)performance.stop();else if(v.audio)void performance.play(v.audio,id,undefined,{key:id,bpm:scoreTempo})}}>{active?'■':'▶'}</button><ExampleMetronome/><span role="status">{performance.count?`${es?'Preparación':'Count-in'}: ${performance.count}`:`${scoreTempo} BPM`}</span></div>{performance.error&&<p role="alert">{t('No se pudo iniciar el sonido. Inténtalo de nuevo.')}</p>}</div>
  }
  const examples=v.continuousScale||v.repertoire?[]:listeningExamples({...v,showPlaybackNames:playbackNames},id)
  // Row maps carry their own cropping, note labels and hover targets. Pair
@@ -226,9 +225,9 @@ function Diagram({id,settings,prose,conductingSource,controlsAside,compactCompar
      {v.chordPiano&&<ScalePianoReference kind="arpeggio" notes={v.notes.slice(example.index*7,example.index*7+7)} active={sounding.filter(i=>i>=example.index*7&&i<example.index*7+7).map(i=>i-example.index*7)} onNote={i=>play(example.index*7+i)} onStop={()=>{demo.stop();performance.stop()}}/>}
      <div className={styles.exampleHeader}><div><h3>{title}</h3><p>{detail}</p></div>
       <div className={styles.examplePlayback}>
-       <ListenExampleCard bpm={effective} playing={playing} title={es?'Reproducir':'Play'} detail={playing&&performance.count?`${es?'Cuenta previa':'Count-in'}: ${performance.count}`:title} onClick={()=>{if(playing){performance.stop();return}setSelectedExample(example.index);void performance.play(exampleAudio,id,undefined,{key,bpm})}}/>
+       <ListenExampleCard bpm={effective} playing={playing} title={es?'Reproducir':'Play'} detail={playing&&performance.count?`${es?'Cuenta previa':'Count-in'}: ${performance.count}`:title} onClick={()=>{if(playing){performance.stop();return}setSelectedExample(example.index);void performance.play(exampleAudio,id,undefined,{key,bpm})}}>
        {example.index===0&&<>{!sharedNames?.centralized&&<HumanVoicePlaceholder/>}{nameToggle}</>}
-       <span className="text-sm text-muted-foreground">{es?'Tempo del ejemplo':'Example tempo'}: {effective} BPM</span>
+       </ListenExampleCard>
       </div>
      </div>
     </section>
@@ -237,7 +236,7 @@ function Diagram({id,settings,prose,conductingSource,controlsAside,compactCompar
   </div>
   return <div className={styles.listeningLayout}><div className={styles.bookProse}>{prose}</div><div className={`${styles.diagram} ${styles.expandedDiagram}`}>{independent}</div></div>
  }
- const controls=<>{!sharedNames?.centralized&&<HumanVoicePlaceholder/>}{nameToggle}<div className={controlsAside?styles.playbackReferenceRow:undefined} style={controlsAside?undefined:{display:'contents'}}>{v.notes.length>0&&<ListenExampleCard bpm={v.audio?scoreTempo:demo.tempo} playing={demo.playing||performance.playing} title={v.repertoire?(es?'Escuchar la lección':'Play lesson'):t('Escuchar ejemplo')} detail={(performance.sectionCount>1?`${es?"Pentagrama":"Staff"} ${performance.section+1}/${performance.sectionCount} · `:"")+((demo.count||performance.count)?`${es?"Cuenta previa":"Count-in"}: ${demo.count||performance.count}`:v.audio?.authoredTempo?`${es?"Tempo del ejemplo":"Example tempo"}: ${scoreTempo} BPM`:t("Toca también las notas para escucharlas."))} onClick={()=>v.audio?(performance.playing?performance.stop():void performance.play(v.audio,id,undefined,{key:id,bpm:scoreTempo})):demo.playing?demo.stop():void demo.play(v.notes.map((n,index)=>({pitch:n.pitch,frequency:n.pitch==="rest"?undefined:lessonNote(n.pitch).frequency,beats:n.beats??4/n.dur,index})))}/>}
+ const controls=<>{!sharedNames?.centralized&&<HumanVoicePlaceholder/>}{nameToggle}<div className={controlsAside?styles.playbackReferenceRow:undefined} style={controlsAside?undefined:{display:'contents'}}>{v.notes.length>0&&<ListenExampleCard bpm={v.audio?scoreTempo:demo.tempo} playing={demo.playing||performance.playing} title={v.repertoire?(es?'Escuchar la lección':'Play lesson'):t('Escuchar ejemplo')} detail={(performance.sectionCount>1?`${es?"Pentagrama":"Staff"} ${performance.section+1}/${performance.sectionCount} · `:"")+((demo.count||performance.count)?`${es?"Cuenta previa":"Count-in"}: ${demo.count||performance.count}`:v.audio?.authoredTempo?`${scoreTempo} BPM`:t("Toca también las notas para escucharlas."))} onClick={()=>v.audio?(performance.playing?performance.stop():void performance.play(v.audio,id,undefined,{key:id,bpm:scoreTempo})):demo.playing?demo.stop():void demo.play(v.notes.map((n,index)=>({pitch:n.pitch,frequency:n.pitch==="rest"?undefined:lessonNote(n.pitch).frequency,beats:n.beats??4/n.dur,index})))}/>}
 
  {controlsAside&&<div className={styles.playbackReference}>{controlsAside}</div>}</div>
  {performance.error&&<p role="alert">{t('No se pudo iniciar el sonido. Inténtalo de nuevo.')}</p>}</>

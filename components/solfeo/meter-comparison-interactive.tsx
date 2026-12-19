@@ -39,7 +39,7 @@ function MeterCard({graphic:g,settings}:{graphic:typeof graphics[number];setting
    </g>}
   </svg>
   <div className="mt-3 flex flex-col items-center gap-3 border-t border-orange-500/25 pt-3">
-   <ListenExampleCard playing={demo.playing} onClick={()=>demo.playing?demo.stop():play()} detail={demo.count?(es?`Preparación: ${demo.count}`:`Count-in: ${demo.count}`):(es?`Escucha ${g.compound?'TA-ta-ta':'TA-ta'} y sigue la marcación`:'Listen and follow the beat')}/>
+   <ListenExampleCard bpm={demo.tempo} playing={demo.playing} onClick={()=>demo.playing?demo.stop():play()} detail={demo.count?(es?`Preparación: ${demo.count}`:`Count-in: ${demo.count}`):(es?`Escucha ${g.compound?'TA-ta-ta':'TA-ta'} y sigue la marcación`:'Listen and follow the beat')}/>
    <span className="min-h-5 text-sm" role="status">{demo.playing?(demo.count?(es?`Cuenta previa: ${demo.count}`:`Count-in: ${demo.count}`):(es?`Tiempo ${beat===null?'':beat+1} de ${g.beats}`:`Beat ${beat===null?'':beat+1} of ${g.beats}`)):es?`${g.beats} tiempos de preparación · Pulso = 80`:`${g.beats}-beat count-in · Pulse = 80`}</span>
   </div>
  </section>

@@ -13,7 +13,7 @@ import {useEffect,useRef,useState,useCallback} from 'react'
 import {BOOK_SOUND_STOP,publishBookPlayback,type BookPulse} from '@/lib/solfeo/book-playback'
 export type BookAudio={dynamicGainCeiling?:number;preserveTempo?:boolean;readingDurations?:number[];authoredTempo?:boolean;duration:number;bpm:number;completeScore?:boolean;stops?:number[];pulses?:BookPulse[];events:{endFrequency?:number;frequency:number;start:number;duration:number;gain:number;gainAfterAttack?:number;connected?:boolean;visualIndex:number;continuations?:{offset:number;visualIndex:number}[];pitch:string;vectorId?:string}[]}
 export type VoiceSamples=Record<string,string>|((event:BookAudio['events'][number])=>string|undefined)
-export function useBookAudio(volume=.7,onStart?:()=>void,targetBpm?:number,auditionClick=false,independentStaves=false){
+export function useBookAudio(volume=.7,onStart?:()=>void,targetBpm?:number,independentStaves=false){
  const course=useCourseVoice()
  const context=useRef<AudioContext|null>(null),voices=useRef<(OscillatorNode|AudioBufferSourceNode)[]>([]),frame=useRef(0),generation=useRef(0),ownsPlayback=useRef(false),selection=useRef({source:null as BookAudio|null,vectorId:"",index:0})
  const muted=useRef(new Set<number>()),noteGates=useRef<{index:number;gate:GainNode}[]>([])
@@ -109,7 +109,7 @@ export function useBookAudio(volume=.7,onStart?:()=>void,targetBpm?:number,audit
      if(sample){e.duration=sample.duration;const node=ctx.createBufferSource(),gain=ctx.createGain();node.buffer=sample;gain.gain.value=1;node.connect(gain);gain.connect(output(ctx));const at=start+precount+e.start-origin;node.start(Math.max(now,at),Math.max(0,now-at));node.stop(at+sample.duration);voices.current.push(node);node.onended=()=>{node.disconnect();gain.disconnect()};continue}
      tone(click?(e.pitch==='click-accent'?METRONOME_CLICK.accentHz:METRONOME_CLICK.beatHz):e.frequency,Math.max(now,onset),click?METRONOME_CLICK.duration:e.duration-Math.max(0,now-onset),Number.isFinite(e.gain)?e.gain:.17,click?'sine':'triangle',click,click?undefined:e.visualIndex,e.gainAfterAttack,e.connected,e.endFrequency,Math.max(0,now-onset))}
 
-    for(const p of clicks)if(p.start>=offset)tone(p.beat===1?METRONOME_CLICK.accentHz:METRONOME_CLICK.beatHz,start+p.start,METRONOME_CLICK.duration,.08,'sine',p.count===0&&!auditionClick)
+    for(const p of clicks)if(p.start>=offset)tone(p.beat===1?METRONOME_CLICK.accentHz:METRONOME_CLICK.beatHz,start+p.start,METRONOME_CLICK.duration,.08,'sine',p.count===0)
     // Audio completion must not depend on animation frames (hidden tabs throttle them).
     const end=start+precount+score.duration-origin
     completion.current={at:end,advance:()=>{selection.current.index=(index+1)%Math.max(1,sections.length);setSection(selection.current.index)}}

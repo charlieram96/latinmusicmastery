@@ -108,7 +108,7 @@ function DictationBoard({dictation,answer,update,quiz,graded=false,onNext,last,h
           <DictationGuide/>
         </div>
         {quiz && <div className="flex justify-center"><LessonSoundChoice/></div>}
-        {(!exhausted || hearing) && <ListenExampleCard showClick={false} playing={hearing}
+        {(!exhausted || hearing) && <ListenExampleCard playing={hearing}
           title={es?'Escuchar dictado':'Listen to dictation'} detail={detail}
           onClick={()=>hearing?sound.stop():listen('prompt')}/>}
         <p className="text-sm font-semibold" role="status" aria-atomic="true">

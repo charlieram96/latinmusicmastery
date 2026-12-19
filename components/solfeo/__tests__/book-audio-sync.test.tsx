@@ -154,7 +154,7 @@ it('preserves expanded teaching attacks above the legacy ceiling and the soft su
  act(()=>root.unmount())
 })
 
-it('auditions eight tempo clicks after four preparation beats even with accompaniment muted',async()=>{
+it('keeps four preparation beats audible and gates all eight tempo clicks',async()=>{
  const {setExampleClickEnabled}=await import('@/lib/solfeo/example-click')
  setExampleClickEnabled(false)
  const voices:any[]=[]
@@ -165,10 +165,15 @@ it('auditions eight tempo clicks after four preparation beats even with accompan
  }
  vi.stubGlobal('AudioContext',FakeAudio)
  let playback!:ReturnType<typeof useBookAudio>
- function Probe(){playback=useBookAudio(.7,undefined,undefined,true);return null}
+ function Probe(){playback=useBookAudio();return null}
  const root=createRoot(document.createElement('div'));act(()=>root.render(<Probe/>))
  await act(async()=>playback.play({bpm:92,authoredTempo:true,duration:8*60/92,events:[]},'tempo'))
- expect(voices).toHaveLength(13) // twelve audible clicks and the silent completion marker
+ expect(voices).toHaveLength(13) // Twelve scheduled pulses plus the completion marker.
+ const destination=(i:number)=>voices[i].connect.mock.calls[0][0].connect.mock.calls[0][0]
+ for(let i=1;i<4;i++)expect(destination(i)).toBe(destination(0))
+ for(let i=4;i<12;i++)expect(destination(i).gain.setValueAtTime).toHaveBeenLastCalledWith(0,0)
+ setExampleClickEnabled(true)
+ for(let i=4;i<12;i++)expect(destination(i).gain.setValueAtTime).toHaveBeenLastCalledWith(1,0)
  expect(voices[1].start.mock.calls[0][0]-voices[0].start.mock.calls[0][0]).toBeCloseTo(60/92)
  expect(playback.playing).toBe(true)
  act(()=>root.unmount())

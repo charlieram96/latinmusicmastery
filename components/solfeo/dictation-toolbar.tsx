@@ -33,11 +33,13 @@ export function DictationToolbar({target,beats,bpm,volume,change,playing,beat,ch
       ctx.current=null
     }
   },[stop])
+  useEffect(()=>{if(!click&&metro.isPlaying){generation.current++;stop()}},[click,metro.isPlaying,stop])
   async function toggle(){
     // While listening, the melodic player already supplies a synchronized click.
     if(playing){setClick(!click);return}
     window.dispatchEvent(new Event(BOOK_SOUND_STOP))
     if(metro.isPlaying)return
+    setClick(true)
     const id=++generation.current
     try{
       setError(false)

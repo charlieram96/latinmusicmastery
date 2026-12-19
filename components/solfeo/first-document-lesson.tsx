@@ -132,9 +132,13 @@ export function FirstSolfeoDocumentLesson({resume,nextHref:nextHrefOverride,exer
   if(linked.playing){setClick(!click);return}
   window.dispatchEvent(new Event('lmm-book-sound-start'))
   if(metro.isPlaying){request.current++;stop();return}
+  setClick(true)
   const id=++request.current
   try{const ctx=audio.current??new AudioContext();audio.current=ctx;await ctx.resume();if(id!==request.current)return;metro.startMetronome(ctx);setError(false)}catch{setError(true)}
  }
+ // Keep the choice across the class, including page and activity changes.
+ useLayoutEffect(()=>{setClick(true)},[classId,setClick])
+ useEffect(()=>{if(!click&&metro.isPlaying){request.current++;stop()}},[click,metro.isPlaying,stop])
  useEffect(()=>{request.current++;stop();window.dispatchEvent(new Event(BOOK_SOUND_STOP))},[classId,page,world,tab,practiceIndex,sectionVisit,stop])
  // Pagination starts at the lesson heading, not at the previous footer position.
  useLayoutEffect(()=>{
