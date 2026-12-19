@@ -10,6 +10,8 @@ import { gridBeats, gridCountIn, gridLoopSeconds } from '@/lib/play-sense/grid'
 interface UseMetronomeOptions {
   durationSeconds?: number
   volume?: number
+  /** Standalone lesson click only, never a video, count-in or graded grid. */
+  liveTempo?: boolean
   /** Click phase relative to the score clock; does not move notes or media. */
   offsetSeconds?: number
   clickStopSeconds?: number[]
@@ -46,6 +48,8 @@ interface UseMetronomeResult {
  */
 export function useMetronome(options: UseMetronomeOptions): UseMetronomeResult {
   const { bpm, timeSignature, countInBeats = 4, silent: silentProp = true, grid, countInBars = 1 } = options
+  const tempoRef = useRef(bpm)
+  tempoRef.current = bpm
   const volumeRef = useRef(options.volume ?? 1)
   volumeRef.current = options.volume ?? 1
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null)
@@ -212,8 +216,8 @@ export function useMetronome(options: UseMetronomeOptions): UseMetronomeResult {
       }
 
       // Uniform path (no grid): unchanged.
-      const beatDuration = 60 / bpm
-      const exerciseStart = countInStart + (offsetSeconds == null ? (countInBars===0?0:countInBeats) * beatDuration : -offsetSeconds)
+      let beatDuration = 60 / bpm
+      let exerciseStart = countInStart + (offsetSeconds == null ? (countInBars===0?0:countInBeats) * beatDuration : -offsetSeconds)
       endTimeRef.current = exerciseStart + (options.durationSeconds ?? Infinity)
 
       // Schedule count-in clicks
@@ -230,6 +234,14 @@ export function useMetronome(options: UseMetronomeOptions): UseMetronomeResult {
       intervalRef.current = setInterval(() => {
         if (!audioCtxRef.current) return
 
+        if (options.liveTempo && !countInBeats && offsetSeconds == null && beatDuration !== 60 / tempoRef.current) {
+          const now = audioCtxRef.current.currentTime
+          const position = (now - exerciseStart) / beatDuration
+          beatDuration = 60 / tempoRef.current
+          exerciseStart = now - position * beatDuration
+          countInStartRef.current = exerciseStart
+          nextBeatTimeRef.current = exerciseStart + scheduledBeatsRef.current * beatDuration
+        }
         // Schedule audio clicks ahead
         while (nextBeatTimeRef.current < audioCtxRef.current.currentTime + lookahead) {
           const beatInMeasure = scheduledBeatsRef.current % beatsPerMeasure
@@ -261,7 +273,7 @@ export function useMetronome(options: UseMetronomeOptions): UseMetronomeResult {
 
       return exerciseStart
     },
-    [bpm, timeSignature, countInBeats, grid, countInBars, scheduleClick, options.offsetSeconds, options.durationSeconds, options.clickAnchors, options.clickStopSeconds, options.audibleUntilSeconds, options.audibleFromSeconds]
+    [bpm, options.liveTempo, timeSignature, countInBeats, grid, countInBars, scheduleClick, options.offsetSeconds, options.durationSeconds, options.clickAnchors, options.clickStopSeconds, options.audibleUntilSeconds, options.audibleFromSeconds]
   )
 
   const stopMetronome = useCallback(() => {

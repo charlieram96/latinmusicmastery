@@ -80,12 +80,12 @@ export async function loadPerformance(ctx:AudioContext,url:string,seconds:number
 }
 
 export type VoiceExcerpt={take:string;seconds:number;offset:number;length:number}
-export function startPerformance(ctx:AudioContext,buffer:AudioBuffer,at:number,volume:number,clip?:VoiceExcerpt){
+export function startPerformance(ctx:AudioContext,buffer:AudioBuffer,at:number,volume:number,clip?:VoiceExcerpt,output:AudioNode=ctx.destination){
   const node=ctx.createBufferSource(),gain=ctx.createGain()
   node.buffer=buffer
   gain.gain.value=volume
   node.connect(gain)
-  gain.connect(ctx.destination)
+  gain.connect(output)
   node.onended=()=>{node.disconnect();gain.disconnect()}
   const when=Math.max(ctx.currentTime,at)
   if(clip){

@@ -127,7 +127,10 @@ it('mutes each staff independently and toggles accompaniment clicks without muti
  act(()=>playback.setMutedIndices([0,1]))
  expect(gate(1).gain.setValueAtTime).toHaveBeenLastCalledWith(0,10)
  // Two prep clicks bypass the switch; two in-example clicks have a live gate.
- expect(gate(2).gain).toBeUndefined();expect(gate(3).gain).toBeUndefined()
+ const master=gate(0).connect.mock.calls[0][0]
+ expect(gate(2)).toBe(master);expect(gate(3)).toBe(master)
+ expect(gate(4).connect).toHaveBeenCalledWith(master)
+ expect(gate(5).connect).toHaveBeenCalledWith(master)
  setExampleClickEnabled(false)
  expect(gate(4).gain.setValueAtTime).toHaveBeenLastCalledWith(0,10)
  expect(gate(5).gain.setValueAtTime).toHaveBeenLastCalledWith(0,10)

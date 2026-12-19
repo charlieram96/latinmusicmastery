@@ -30,6 +30,7 @@ import {StaffHistoryIntro} from './staff-history-intro'
 import {SolfegeVoiceSample} from './solfege-voice-sample'
 import {PracticeSkipContext} from './practice-completion-button'
 import { CourseSequenceNavigation, CourseSequenceContext } from './course-sequence-navigation'
+import {LessonSoundSettings} from './use-live-sound'
 import { BpmInput } from './bpm-input'
 
 import {BOOK_PLAYBACK_STATE,BOOK_SOUND_STOP,type BookPlaybackState} from '@/lib/solfeo/book-playback'
@@ -121,7 +122,7 @@ export function FirstSolfeoDocumentLesson({resume,nextHref:nextHrefOverride,exer
  const narrationTarget=useRef<HTMLElement|null>(null)
  const audio=useRef<AudioContext|null>(null),request=useRef(0)
  const pulseCount=book?.favorite?.beats??repertoire?.audio?.pulses?.[0]?.beatsPerBar??4
- const metro=useMetronome({bpm,timeSignature:[pulseCount,4],countInBeats:0,silent:false,volume})
+ const metro=useMetronome({bpm,timeSignature:[pulseCount,4],countInBeats:0,silent:false,volume,liveTempo:true})
  const stop=metro.stopMetronome
  useEffect(()=>()=>{request.current++;stop();void audio.current?.close()},[stop])
  useEffect(()=>{const update=(e:Event)=>{const state=(e as CustomEvent<BookPlaybackState>).detail;if(state.playing){request.current++;stop()}setLinked(state)};window.addEventListener(BOOK_PLAYBACK_STATE,update);return()=>window.removeEventListener(BOOK_PLAYBACK_STATE,update)},[stop])
@@ -131,17 +132,7 @@ export function FirstSolfeoDocumentLesson({resume,nextHref:nextHrefOverride,exer
   const id=++request.current
   try{const ctx=audio.current??new AudioContext();audio.current=ctx;await ctx.resume();if(id!==request.current)return;metro.startMetronome(ctx);setError(false)}catch{setError(true)}
  }
- const previousBpm=useRef(bpm)
- useEffect(()=>{
-  const changed=previousBpm.current!==bpm
-  previousBpm.current=bpm
-  if(changed&&isRepertoire&&metro.isPlaying&&audio.current){
-   stop()
-   metro.startMetronome(audio.current)
-  }
- },[bpm,isRepertoire,metro.isPlaying,metro.startMetronome,stop])
- const stopOnTempo=isRepertoire?undefined:bpm
- useEffect(()=>{request.current++;stop();window.dispatchEvent(new Event(BOOK_SOUND_STOP))},[classId,page,world,tab,practiceIndex,sectionVisit,stopOnTempo,stop])
+ useEffect(()=>{request.current++;stop();window.dispatchEvent(new Event(BOOK_SOUND_STOP))},[classId,page,world,tab,practiceIndex,sectionVisit,stop])
  // Pagination starts at the lesson heading, not at the previous footer position.
  useLayoutEffect(()=>{
   if(childFriendly){
@@ -167,7 +158,11 @@ export function FirstSolfeoDocumentLesson({resume,nextHref:nextHrefOverride,exer
   const saved=repertoire?Number(sessionStorage.getItem('solfeo-repertoire-bpm')):0
   setBpm(saved>=40&&saved<=200?saved:pageTempo)
  },[pageTempo,page,repertoire])
+ const [editedPage,setEditedPage]=useState<string>()
+ const [editedVolume,setEditedVolume]=useState(false)
+ const pageKey=classId+'-'+page
  const changeTempo=(next:number)=>{
+  setEditedPage(pageKey)
   if(repertoire)sessionStorage.setItem('solfeo-repertoire-bpm',String(next))
   setBpm(next)
  }
@@ -208,6 +203,7 @@ export function FirstSolfeoDocumentLesson({resume,nextHref:nextHrefOverride,exer
   <PracticeSkipContext.Provider value={tab===1?skipPractice:undefined}>
   <LessonSoundInHeader.Provider value={tab<2}>
   {tab===0?<SplitWorkspace className="cf-reader" controller={workspace} initialHeight={680} sizing="content" music={
+   <LessonSoundSettings.Provider value={{bpm:editedPage===pageKey?bpm:undefined,volume:editedVolume?volume:undefined}}>
    <article data-paused={childFriendly && paused || undefined} data-book-page data-opening={page===introPage || undefined} data-flow-page={pages[contentIndex]?.blocks.some(b=>b.kind==='pyramid')||(hasRhythmHistory&&(page===1||page===2||page===3))||(hasHistory&&page===1)||octavePage||clefLocationPage||(page===completionPage&&!CoverRenderer&&(book?.module??1)===1&&(book?.number??lessonNumber)===1)||(book&&book.module>=3&&page!==introPage&&page!==completionPage)||undefined} ref={narrationTarget} lang={locale} aria-label={es?'Lección por páginas':'Paged lesson'} className={`${styles.page} ${pages[contentIndex]?.blocks[0]?.type==='manual-cover'?styles.greenPage:''}`} aria-live="polite">
     <div key={`${page}:${locale}`} tabIndex={0} role="region" data-reader-content aria-label={es?'Contenido de la página':'Page content'} className={styles.content}><ReaderMotion.Provider value={childFriendly ? paused : null}><ReaderPosition.Provider value={{page:page+1,pages:last+1}}>
      {page===introPage && book?.displayModule===8 && book.displayNumber===4 && <aside className="mx-auto mb-3 max-w-4xl rounded-xl border-2 border-orange-500 p-4">
@@ -237,14 +233,15 @@ export function FirstSolfeoDocumentLesson({resume,nextHref:nextHrefOverride,exer
     {clefLocationPage&&<PianoReferences compact/>}</div></ReaderPosition.Provider></ReaderMotion.Provider></div>
     <div className="pointer-events-none absolute inset-x-0 top-0 bottom-0"><VideoWatermark staticStage/></div>
    </article>
+   </LessonSoundSettings.Provider>
   } footer={<div data-book-controls className="cf-book-bar">
    <div className="cf-book-tools">
     <Button size="icon" variant="outline" className={metro.isPlaying||linked.playing?'border-primary bg-primary/10':undefined} onClick={()=>void toggleMetronome()} aria-pressed={metro.isPlaying||linked.playing} aria-label={metro.isPlaying||linked.playing?(es?'Detener metrónomo':'Stop metronome'):(es?'Iniciar metrónomo':'Start metronome')}><Pendulum size="sm" swingStyle={{}} active={metro.isPlaying||linked.playing}/><span className="cf-tool-name">{es?'Metrónomo':'Metronome'}</span></Button>
     <Dialog><DialogTrigger asChild><Button variant="outline" size="icon" aria-label={es?'Ajustes del metrónomo':'Metronome settings'}><SlidersHorizontal size={17}/><span className="cf-tool-name">{es?'Sonido':'Sound'}</span></Button></DialogTrigger>
      <DialogContent><DialogTitle>{es?'Metrónomo':'Metronome'}</DialogTitle><DialogDescription>{es?'Ajusta el pulso y el sonido sin cambiar de página.':'Adjust the pulse and sound without changing pages.'}</DialogDescription>
-      <label className="flex items-center gap-2 text-sm">BPM <BpmInput live={isRepertoire} value={bpm} onChange={changeTempo} className="w-20 rounded-md border bg-background px-2 py-1.5"/></label>
+      <label className="flex items-center gap-2 text-sm">BPM <BpmInput live value={bpm} onChange={changeTempo} className="w-20 rounded-md border bg-background px-2 py-1.5"/></label>
       <p className="text-sm text-muted-foreground">{es?"Al escuchar una partitura: un compás de precuenta y metrónomo sincronizado.":"Score playback: one measure of count-in and synchronized metronome."}</p>
-      <label className="flex items-center gap-2 text-sm">{es?'Volumen':'Volume'}<input aria-label={es?'Volumen del metrónomo':'Metronome volume'} type="range" min="0" max="1" step=".05" value={volume} onChange={e=>setVolume(Number(e.target.value))} className="w-28 accent-primary"/></label>
+      <label className="flex items-center gap-2 text-sm">{es?'Volumen':'Volume'}<input aria-label={es?'Volumen del metrónomo':'Metronome volume'} type="range" min="0" max="1" step=".05" value={volume} onChange={e=>{setEditedVolume(true);setVolume(Number(e.target.value))}} className="w-28 accent-primary"/></label>
      </DialogContent>
     </Dialog>
     <LessonNarration showToolNames target={narrationTarget} resetKey={`${classId}:${page}:${tab}`} language={locale} onStart={()=>{request.current++;stop();window.dispatchEvent(new Event(BOOK_SOUND_STOP))}}/>
