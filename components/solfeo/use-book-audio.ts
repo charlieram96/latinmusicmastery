@@ -4,6 +4,7 @@ import {preparePiano,pianoKey} from '@/lib/solfeo/acoustic-piano'
 import {useCourseVoice} from './aurielle-provider'
 import {followTempo,loadPerformance,performanceUrl,startPerformance} from '@/lib/solfeo/vocal-playback'
 import {loadPassages,startPassage,type VocalPassage} from '@/lib/solfeo/vocal-audition'
+import {balanceRecording,expressiveScore} from '@/lib/solfeo/expressive-playback'
 import {sungEvents} from '@/lib/solfeo/aurielle'
 import {connectExampleClick} from '@/lib/solfeo/example-click'
 import {SOLFEO_HUMAN_VOICE_ENABLED} from '@/lib/solfeo/voice-policy'
@@ -11,7 +12,7 @@ import {METRONOME_CLICK} from '@/lib/audio/metronome-click'
 import {bookAudioTimeline,bookAudioSections} from '@/lib/solfeo/book-audio-timeline'
 import {useEffect,useRef,useState,useCallback} from 'react'
 import {BOOK_SOUND_STOP,publishBookPlayback,type BookPulse} from '@/lib/solfeo/book-playback'
-export type BookAudio={dynamicGainCeiling?:number;preserveTempo?:boolean;readingDurations?:number[];authoredTempo?:boolean;duration:number;bpm:number;completeScore?:boolean;stops?:number[];pulses?:BookPulse[];events:{endFrequency?:number;frequency:number;start:number;duration:number;gain:number;gainAfterAttack?:number;connected?:boolean;visualIndex:number;continuations?:{offset:number;visualIndex:number}[];pitch:string;vectorId?:string}[]}
+export type BookAudio={repertoire?:boolean;dynamicGainCeiling?:number;preserveTempo?:boolean;readingDurations?:number[];authoredTempo?:boolean;duration:number;bpm:number;completeScore?:boolean;stops?:number[];pulses?:BookPulse[];events:{endFrequency?:number;frequency:number;start:number;duration:number;gain:number;gainAfterAttack?:number;connected?:boolean;visualIndex:number;continuations?:{offset:number;visualIndex:number}[];pitch:string;vectorId?:string}[]}
 export type VoiceSamples=Record<string,string>|((event:BookAudio['events'][number])=>string|undefined)
 export function useBookAudio(volume=.7,onStart?:()=>void,targetBpm?:number,independentStaves=false){
  const course=useCourseVoice()
@@ -39,7 +40,8 @@ export function useBookAudio(volume=.7,onStart?:()=>void,targetBpm?:number,indep
   const phrase=sections[index]??source
   const base=example?.bpm??(source.authoredTempo?source.bpm:targetBpm??source.bpm)
   const requested=selectTempo(base,example?.key??vectorId)
-  const {score}=bookAudioTimeline(phrase,requested)
+  const playback=expressiveScore(phrase)
+  const {score}=bookAudioTimeline(playback,requested)
   stop();window.dispatchEvent(new Event(BOOK_SOUND_STOP));onStart?.();const id=generation.current
   try{const ctx=context.current??new AudioContext();context.current=ctx;await ctx.resume();if(id!==generation.current)return;setError(false)
    const url=course.voice&&!independentStaves&&!muted.current.size?performanceUrl(phrase,course.singer):null
@@ -48,8 +50,11 @@ export function useBookAudio(volume=.7,onStart?:()=>void,targetBpm?:number,indep
    if(course.voice&&sungEvents(score).length){
     setPlaying(true)
     try{
-     if(url)recording=await loadPerformance(ctx,url,phrase.duration,phrase.bpm/score.bpm)
-     else passages=await loadPassages(ctx,score,false,undefined,course.singer)
+     if(url){
+       const take=await loadPerformance(ctx,url,phrase.duration,phrase.bpm/score.bpm)
+       recording=playback===phrase?take:balanceRecording(ctx,take,sungEvents(score))
+     }
+     else passages=await loadPassages(ctx,score,false,undefined,course.singer,1,playback!==phrase)
     }catch{
      if(id===generation.current){stop();setError(true);course.fallback?.()}
      return
@@ -71,13 +76,13 @@ export function useBookAudio(volume=.7,onStart?:()=>void,targetBpm?:number,indep
    let revision=0
    const schedule=(tempo:number)=>{
     const ticket=++revision
-    const {score,origin,precount,clicks}=bookAudioTimeline(phrase,tempo)
+    const {score,origin,precount,clicks}=bookAudioTimeline(playback,tempo)
     const ratio=originalBpm/tempo
     const take=recording?followTempo(ctx,recording,ratio):null
     clearSchedule()
     const now=ctx.currentTime,start=clock(now,tempo),offset=now-start
     motionClock.current={context:ctx,start:start+precount}
-    const gainCeiling=source.dynamicGainCeiling===.6?.6:.3
+    const gainCeiling=playback.dynamicGainCeiling===.6?.6:.3
     const tone=(frequency:number,at:number,length:number,gain:number,type:OscillatorType,clickGate=false,visualIndex?:number,gainAfterAttack?:number,connected=false,endFrequency?:number,elapsed=0)=>{
      const key=type==='triangle'?pianoKey(ctx,bank,frequency,at,length,endFrequency):null
      const o=key?.node??ctx.createOscillator(),g=ctx.createGain()

@@ -1,3 +1,4 @@
+import {balanceRecording,dynamics} from './expressive-playback'
 import {preparePiano,pianoKey} from './acoustic-piano'
 import prompts from './piano-prompts.json'
 import recordings from './aurielle-recordings.json'
@@ -33,6 +34,31 @@ export function imagePiano(ctx:AudioContext, src:string) {
 // offset. The quiz transport supplies its own click and supports seeking.
 type Prompt = [seconds:number,notes:WrittenScore[3]]
 const clips = prompts as unknown as Record<string,Prompt>
+// Use the same written interpretation for the piano, both neutral-syllable
+// recordings and the fallback WAV. The A/B prompt was normalized to .2 in
+// both halves, losing the contrast between the two four-measure phrases.
+export function expressionPrompt(src:string){
+  const clip=clips[src]
+  if(!clip||!src.includes('/reading-expression/expression-'))return
+  const [seconds,notes]=clip
+  const id=src.split('/').at(-1)
+  const {p,mf,f,ff}=dynamics
+  if(!['expression-1-2.wav','expression-1-5.wav','expression-2-2.wav','expression-2-5.wav','expression-2-8.wav'].includes(id!))return
+  return notes.map(([,start,duration,level],i)=>{
+    if(id==='expression-1-2.wav')return {start,duration,gain:start<seconds/2?mf:f}
+    if(id==='expression-1-5.wav')return {start,duration,gain:f*(p/f)**(i/(notes.length-1))}
+    if(id==='expression-2-8.wav' && i===0)return {start,duration,gain:ff,gainAfterAttack:mf}
+    return {start,duration,gain:level===.2?f:mf}
+  })
+}
+
+export function balancePrompt(ctx:AudioContext,src:string,buffer:AudioBuffer){
+  const take=src.match(/\/(?:aurielle|liam)\/([a-f0-9]+)\.mp3(?:\?|$)/)?.[1]
+  const name=take?Object.keys(recordings.quiz).find(key=>recordings.quiz[key as keyof typeof recordings.quiz]===take):src
+  const notes=name&&expressionPrompt(name)
+  return notes?balanceRecording(ctx,buffer,notes):buffer
+}
+
 export async function renderPianoPrompt(ctx:AudioContext,src:string) {
   const score=assessmentScore(src)
   const clip:Prompt|undefined=score ? [score[2],score[3]] : Object.hasOwn(clips,src)?clips[src]:undefined
@@ -40,6 +66,7 @@ export async function renderPianoPrompt(ctx:AudioContext,src:string) {
   if (typeof OfflineAudioContext!=='undefined') {
     try {
       const [seconds,notes]=clip
+      const expression=expressionPrompt(src)
       const pitches=notes.map(([pitch])=>lessonNote(pitch).frequency)
       const bank=await preparePiano(ctx,pitches)
       const mix=new OfflineAudioContext(2,Math.ceil(seconds*ctx.sampleRate),ctx.sampleRate)
@@ -47,8 +74,11 @@ export async function renderPianoPrompt(ctx:AudioContext,src:string) {
         const key=pianoKey(mix,bank,pitches[i],at,length)
         if (!key) throw new Error('Incomplete piano bank')
         const gain=mix.createGain()
-        gain.gain.setValueAtTime(volume*key.level,at)
-        gain.gain.setValueAtTime(volume*key.level,at+length-Math.min(.12,length*.2))
+        const attack=expression?.[i].gain??volume
+        const sustain=expression?.[i].gainAfterAttack??attack
+        gain.gain.setValueAtTime(attack*key.level,at)
+        if(sustain!==attack)gain.gain.linearRampToValueAtTime(sustain*key.level,at+Math.min(.08,length*.3))
+        gain.gain.setValueAtTime(sustain*key.level,at+length-Math.min(.12,length*.2))
         gain.gain.linearRampToValueAtTime(0,at+length)
         key.node.connect(gain)
         gain.connect(mix.destination)

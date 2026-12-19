@@ -1,4 +1,5 @@
 import type {BookAudio} from '@/components/solfeo/use-book-audio'
+import {dynamicMap,recordingLevel} from './expressive-playback'
 import {sungEvents} from './aurielle'
 import {lessonNote} from './notes'
 import {followTempo,loadPerformance,performanceUrl,vocalUrl,type Singer} from './vocal-playback'
@@ -49,7 +50,7 @@ export function auditionCue(note:Note,neutral=false,original?:Audition,singer?:S
 }
 
 export type VocalPassage = {note:Note;buffer:AudioBuffer;cue:Cue;level:number}
-export async function loadPassages(ctx:AudioContext,score:BookAudio,neutral=false,original?:Audition,singer?:Singer,holdRatio=1){
+export async function loadPassages(ctx:AudioContext,score:BookAudio,neutral=false,original?:Audition,singer?:Singer,holdRatio=1,expressive=false){
   const buffers=new Map<string,Promise<AudioBuffer>>()
   const sustained=new Map<string,AudioBuffer>()
   const notes=sungEvents(score)
@@ -62,8 +63,12 @@ export async function loadPassages(ctx:AudioContext,score:BookAudio,neutral=fals
       pending=loadPerformance(ctx,cue.url,cue.seconds,1)
       buffers.set(cue.url,pending)
     }
-    const level=original?1:Math.min(1.25,note.gain/.17)/(voices.get(note.start)??1)
     const buffer=await pending
+    const map=original&&dynamicMap(original.score)
+    const target=original&&map?map(original.event.gain):expressive?note.gain:undefined
+    const level=target!==undefined
+      ? recordingLevel(buffer,cue.from,Math.min(cue.to-cue.from,note.duration),target)/(voices.get(note.start)??1)
+      : original?1:Math.min(1.25,note.gain/.17)/(voices.get(note.start)??1)
     // A slow whole note can outlast the recorded “la”. Stretch only its
     // isolated vowel, never the next syllable or the playback pitch.
     const available=cue.to-cue.from-.24
@@ -99,7 +104,9 @@ export function startPassage(ctx:AudioContext,{note,buffer,cue,level}:VocalPassa
   source.playbackRate.value=rate
   gain.gain.setValueAtTime(0,when)
   gain.gain.linearRampToValueAtTime(volume*level,when+Math.min(.008,length*.2))
-  gain.gain.setValueAtTime(volume*level,when+length-Math.min(.07,length*.3))
+  const sustain=note.gainAfterAttack!==undefined&&note.gain>0?level*note.gainAfterAttack/note.gain:level
+  if(sustain!==level)gain.gain.linearRampToValueAtTime(volume*sustain,when+Math.min(.08,length*.3))
+  gain.gain.setValueAtTime(volume*sustain,when+length-Math.min(.07,length*.3))
   gain.gain.linearRampToValueAtTime(0,when+length)
   source.connect(gain)
   gain.connect(output)

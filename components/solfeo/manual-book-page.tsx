@@ -13,6 +13,7 @@ import {EnharmonicKeyboardMap} from './enharmonic-keyboard-map'
 import {AccidentalPianoReference,type AccidentalPianoKind} from './accidental-piano-reference'
 import {manualStaffLayout,staffSize} from '@/lib/solfeo/staff-display'
 import {withFinalBarlines} from '@/lib/solfeo/final-barline'
+import {dynamicMap} from '@/lib/solfeo/expressive-playback'
 import {groupSubdivisionLabels} from '@/lib/solfeo/metric-subdivision'
 import {notationInk} from '@/lib/solfeo/notation-ink'
 import {TupletEquivalence} from './tuplet-equivalence'
@@ -124,7 +125,7 @@ function Diagram({id,settings,prose,conductingSource,controlsAside,compactCompar
  const raw:Vector=ledgerMap?{...vectors[id],noteNameRows:[{first:0,last:4,x:300,y:96,top:10,bottom:90},{first:5,last:9,x:300,y:190,top:100,bottom:176}]}:vectors[id]
  const v=useMemo(()=>({
   ...raw,svg:groupSubdivisionLabels(raw,es),
-  audio:raw.audio?withReadingTempo(raw.audio,raw.notes):raw.audio,
+  audio:raw.audio?withReadingTempo({...raw.audio,repertoire:raw.repertoire},raw.notes):raw.audio,
  }),[raw,es])
  const staff=useMemo(()=>v.kind==='score'?manualStaffLayout(v):null,[v])
  const demo=useNoteDemonstration({...settings,bpm:v.audio?.bpm??readingTempo(v.notes)}),performance=useBookAudio(settings.volume,()=>{demo.stop();settings.onDemoStart?.()},settings.bpm,!!v.staffAudioControls)
@@ -137,7 +138,8 @@ function Diagram({id,settings,prose,conductingSource,controlsAside,compactCompar
   const event=v.audio?.events.find(e=>e.visualIndex===i&&(!e.vectorId||e.vectorId===id)&&e.pitch!=='rest'&&!e.pitch.startsWith('click'))
   const pitch=event?.pitch||note.pitch
   const beats=event&&v.audio?event.duration/.92*v.audio.bpm/60:note.beats??4/note.dur
-  void demo.play([{pitch,frequency:event?.frequency??lessonNote(pitch).frequency,beats,index:i}],{
+  const level=event&&v.audio?dynamicMap(v.audio):undefined
+ void demo.play([{pitch,frequency:event?.frequency??lessonNote(pitch).frequency,beats,index:i,gain:event&&level?level(event.gain):undefined}],{
    preview:true,original:event&&v.audio?{score:v.audio,event}:undefined
   })
  }
