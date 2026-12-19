@@ -1,3 +1,4 @@
+import {prepareRecording} from './prepare-recording'
 import type { BookAudio } from '@/components/solfeo/use-book-audio'
 import {performanceKey} from './aurielle'
 import favoriteTakes from '../solfeo-kids/favorite-takes.json'
@@ -61,7 +62,7 @@ export async function loadPerformance(ctx:AudioContext,url:string,seconds:number
       if(!response.ok)throw Error('Voice unavailable')
       const audio=await ctx.decodeAudioData(await response.arrayBuffer())
       if(Math.abs(audio.duration-seconds)>.12)throw Error('Wrong performance duration')
-      return audio
+      return prepareRecording(audio,url)
     })()
   }
   recent.delete(key)

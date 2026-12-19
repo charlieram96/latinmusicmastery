@@ -1,4 +1,5 @@
 'use client'
+import {prepareRecording} from '@/lib/solfeo/prepare-recording'
 import {useCallback,useEffect,useRef,useState} from 'react'
 import {configureMetronomeClick,METRONOME_CLICK} from '@/lib/audio/metronome-click'
 import {BOOK_SOUND_STOP} from '@/lib/solfeo/book-playback'
@@ -36,7 +37,7 @@ export function useQuizAudio(src:string,settings:QuizClickSettings,tempo:number,
    await ctx.resume()
    let buffer=bufferRef.current?.src===src?bufferRef.current.buffer:null
    if(!buffer)buffer=await renderPianoPrompt(ctx,src)
-   if(!buffer){const response=await fetch(src);if(!response.ok)throw new Error('audio fetch');buffer=balancePrompt(ctx,src,await ctx.decodeAudioData(await response.arrayBuffer()))}
+   if(!buffer){const response=await fetch(src);if(!response.ok)throw new Error('audio fetch');buffer=balancePrompt(ctx,src,await prepareRecording(await ctx.decodeAudioData(await response.arrayBuffer()),src))}
    if(token!==generation.current)return
    bufferRef.current={src,buffer};setLoading(false)
    const beat=60/(settings.bpm??tempo),embedded=settings.embeddedCountIn?beatsPerBar*beat:0

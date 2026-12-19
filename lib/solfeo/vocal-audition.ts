@@ -32,7 +32,10 @@ export function auditionCue(note:Note,neutral=false,original?:Audition,singer?:S
       // Use the available gap without including the preceding vowel.
       const previous=notes.reduce((t,e)=>e.start<event.start?Math.max(t,e.start+e.duration):t,0)
       const from=Math.max(previous,event.start-.14)
-      return {url,seconds:score.duration,from,to:Math.min(end,score.duration),rate:1}
+      // A legato cut at the beat would drop the anticipatory S. Use the
+      // isolated sung Sol below if there is no room for its consonant.
+      if(written.name[0]!=='G'||event.start===0||event.start-from>=.055)
+        return {url,seconds:score.duration,from,to:Math.min(end,score.duration),rate:1}
     }
   }
   // A diagram or one voice of a harmonic interval has no isolated passage
