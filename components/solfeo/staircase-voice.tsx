@@ -4,7 +4,6 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 import { Mic2, Square, FolderOpen } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useTranslation } from '@/components/language-provider'
-import { prepareScale } from '@/lib/solfeo/prepare-recording'
 import type { CourseSound, Singer } from '@/lib/solfeo/vocal-playback'
 import { BOOK_SOUND_STOP } from '@/lib/solfeo/book-playback'
 import type { DemonstrationSettings } from './use-note-demonstration'
@@ -45,24 +44,7 @@ export function StaircaseVoice({ settings, onNote, children }: {
   const input = useRef<HTMLInputElement>(null)
   const frame = useRef<number | null>(null)
   const previewing = preview?.singer===singer
-  const track = singer==='liam' ? maleSrc : src
-  const [prepared,setPrepared] = useState<{track:string;url:string} | null>(null)
-  const processTrack = !previewing && sound!=='piano' && track?.includes('/solfeo/lesson-1-1/') &&
-    typeof OfflineAudioContext!=='undefined' ? track : null
-  const source = previewing ? preview.url : processTrack ? (prepared?.track===processTrack ? prepared.url : null) : track
-  useEffect(()=>{
-    if(!processTrack)return
-    const controller=new AbortController()
-    let url:string|undefined
-    void prepareScale(processTrack,controller.signal).then(blob=>{
-      if(controller.signal.aborted)return
-      url=URL.createObjectURL(blob)
-      setPrepared({track:processTrack,url})
-    }).catch(()=>{
-      if(!controller.signal.aborted)setPrepared({track:processTrack,url:processTrack})
-    })
-    return ()=>{controller.abort();if(url)URL.revokeObjectURL(url);setPrepared(null)}
-  },[processTrack])
+  const source = previewing ? preview.url : singer==='liam' ? maleSrc : src
   const { bpm = sourceTempo, volume = .7, onDemoStart } = settings ?? {}
 
   const stop = useCallback(() => {
@@ -119,7 +101,7 @@ export function StaircaseVoice({ settings, onNote, children }: {
   }
 
   const playing = status === 'playing'
-  const available = !!(source || processTrack) && status !== 'invalid' && status !== 'error'
+  const available = !!source && status !== 'invalid' && status !== 'error'
   const canRetry = !!source && status === 'error'
   const selected = course.choose || available || canRetry ? sound : 'piano'
   const singing = available && selected !== 'piano'
@@ -127,11 +109,11 @@ export function StaircaseVoice({ settings, onNote, children }: {
     <LessonSoundChoice sound={selected} maleAvailable={!!maleSrc}
       onChange={available || course.choose || maleSrc || canRetry ? value => {
         if (!course.choose) window.dispatchEvent(new Event(BOOK_SOUND_STOP))
-        if (value!=='piano' && value!==sound && (value==='liam'||singer==='liam'||track?.includes('/solfeo/lesson-1-1/'))) setStatus('loading')
+        if ((value==='liam') !== (singer==='liam')) setStatus('loading')
         choose(value)
       } : undefined}/>
     {selected === 'piano' && children}
-    {selected !== 'piano' && !source && !processTrack && <span role="status">{es ? 'Grabación no disponible. Elige otro sonido.' : 'Recording unavailable. Choose another sound.'}</span>}
+    {selected !== 'piano' && !source && <span role="status">{es ? 'Grabación no disponible. Elige otro sonido.' : 'Recording unavailable. Choose another sound.'}</span>}
     {source && <>
       <audio key={source} ref={audio} src={source} preload="metadata" onEnded={stop}
         onLoadedMetadata={event => {

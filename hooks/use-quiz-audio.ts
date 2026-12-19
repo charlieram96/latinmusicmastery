@@ -1,5 +1,4 @@
 'use client'
-import {prepareRecording} from '@/lib/solfeo/prepare-recording'
 import {renderNamedPrompt} from '@/lib/solfeo/named-assessment'
 import type {Singer} from '@/lib/solfeo/vocal-playback'
 import {useCallback,useEffect,useRef,useState} from 'react'
@@ -40,7 +39,7 @@ export function useQuizAudio(src:string,settings:QuizClickSettings,tempo:number,
    const key=(singer??'piano')+':'+src
    let buffer=bufferRef.current?.src===key?bufferRef.current.buffer:null
    if(!buffer)buffer=singer?await renderNamedPrompt(ctx,src,singer):await renderPianoPrompt(ctx,src)
-   if(!buffer){const response=await fetch(src);if(!response.ok)throw new Error('audio fetch');buffer=balancePrompt(ctx,src,await prepareRecording(await ctx.decodeAudioData(await response.arrayBuffer()),src))}
+   if(!buffer){const response=await fetch(src);if(!response.ok)throw new Error('audio fetch');buffer=balancePrompt(ctx,src,await ctx.decodeAudioData(await response.arrayBuffer()))}
    if(token!==generation.current)return
    bufferRef.current={src:key,buffer};setLoading(false)
    const beat=60/(settings.bpm??tempo),embedded=settings.embeddedCountIn?beatsPerBar*beat:0
