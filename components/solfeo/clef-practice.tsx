@@ -1,5 +1,5 @@
 'use client'
-import {PracticeCompletionButton} from './practice-completion-button'
+import {PracticeCompletionButton,usePracticeSegments} from './practice-completion-button'
 import {SpiderTraceLayer} from '@/components/solfeo-kids/spider-trace-layer'
 import {useEffect,useRef,useState,type PointerEvent} from 'react'
 import {useTranslation} from '@/components/language-provider'
@@ -21,7 +21,18 @@ function ClefRoutine({routine,onComplete}:{routine:number;onComplete:()=>void}){
  const titles=es?['Traza la clave de Sol','Coloca las referencias de Sol','Recorre las notas del pentagrama']:['Trace the treble clef','Place the G references','Follow the notes on the staff']
  useEffect(()=>{const p=path.current;if(!p)return;const length=p.getTotalLength();samples.current=Array.from({length:Math.ceil(length)+1},(_,i)=>p.getPointAtLength(Math.min(i,length)))},[])
  const done=routine===0?drawn>=samples.current.length-1&&drawn>0&&dots===2:routine===1?count===3:count===17
- const reset=()=>{progress.current=0;drag.current=false;setDrawn(0);setDots(0);setCount(0);setHint('');setReaction(undefined);sound.stop()}
+ const nextGroup=routine!==2?undefined:count<5?5:count<9?9:undefined
+ const route=usePracticeSegments(count,nextGroup,to=>{
+  sound.stop()
+  setCount(to)
+  setHint('')
+ },onComplete)
+ const reminder=routine!==2?undefined:nextGroup===5
+  ?(es?'Si pasas por alto las líneas, seguirás con los espacios.':'Skip the lines to practise the spaces next.')
+  :nextGroup===9
+   ?(es?'Si pasas por alto los espacios, seguirás con la escala de Do4 a Do5.':'Skip the spaces to practise the scale from C4 to C5 next.')
+   :(es?'La escala es la última rutina de este ejercicio.':'The scale is the last routine in this exercise.')
+ const reset=()=>{route.reset();progress.current=0;drag.current=false;setDrawn(0);setDots(0);setCount(0);setHint('');setReaction(undefined);sound.stop()}
  const pointer=(e:PointerEvent<SVGSVGElement>,start=false)=>{
   if(routine!==0||dots>0||(!start&&!drag.current))return
   const matrix=e.currentTarget.getScreenCTM();if(!matrix)return
@@ -47,12 +58,14 @@ function ClefRoutine({routine,onComplete}:{routine:number;onComplete:()=>void}){
    {routine===1&&<><g role="button" tabIndex={0} aria-label={es?'Señalar segunda línea':'Mark second line'} onClick={()=>{if(count===0)setCount(1)}} onKeyDown={e=>{if(e.key==='Enter'&&count===0)setCount(1)}}><rect x="360" y="228" width="380" height="24" fill={count===0?'#ff9b2333':'transparent'} /></g>{count>=1&&<g role="button" tabIndex={0} aria-label={es?'Colocar puntos de referencia':'Place reference dots'} onClick={()=>{if(count===1)setCount(2)}} onKeyDown={e=>{if(e.key==='Enter'&&count===1)setCount(2)}}><rect x="305" y="208" width="40" height="65" fill="transparent"/>{[225,255].map(y=><circle key={y} cx="324" cy={y} r="7" fill={count>=2?'#f58213':'#d9cfbf'}/>)}</g>}{count>=2&&<g role="button" tabIndex={0} aria-label={es?'Colocar Sol4':'Place G4'} onClick={()=>{setCount(3);play('G4')}} onKeyDown={e=>{if(e.key==='Enter'){setCount(3);play('G4')}}}><circle cx="550" cy="240" r="22" fill="transparent"/><ellipse cx="550" cy="240" rx="15" ry="10" fill={count>=3?'#f58213':'#ff9b2333'} transform="rotate(-20 550 240)"/></g>}</>}
    {routine===2&&group.map(([pitch,label,y],i)=><g key={`${offset}-${pitch}`} role="button" tabIndex={0} aria-label={`${es?label:pitch}`} onClick={()=>{if(offset+i===count){play(pitch);setCount(n=>n+1)}}} onKeyDown={e=>{if((e.key==='Enter'||e.key===' ')&&offset+i===count){e.preventDefault();play(pitch);setCount(n=>n+1)}}}><rect x={363+i*48} y={y-20} width="40" height={355-y} fill="transparent"/>{y===300&&<line x1={365+i*48} x2={401+i*48} y1={300} y2={300} stroke="currentColor"/>}<circle cx={383+i*48} cy={y} r="19" fill={offset+i===count?'#ff9b2344':'transparent'}/><ellipse cx={383+i*48} cy={y} rx="10" ry="7" fill={offset+i<count?'#f58213':'currentColor'} transform={`rotate(-20 ${383+i*48} ${y})`}/><text x={383+i*48} y="333" textAnchor="middle" fontSize="12">{es?label:pitch}</text></g>)}
   <SpiderTraceLayer/></svg>
-  <p role="status">{hint||(done?(es?'Rutina completada. Puedes repetirla a tu ritmo.':'Routine complete. Repeat at your own pace.'):(routine===0?`${Math.round(drawn/Math.max(1,samples.current.length-1)*100)}%`:routine===2?`${count} / 17`:''))}</p>
+  <p role="status">{hint||(routine===2&&route.omitted.size>0
+   ?`${done?(es?'Fin del recorrido':'End of sequence'):count<9?(es?'Espacios':'Spaces'):(es?'Escala':'Scale')} · ${route.performed} / 17 ${es?'notas practicadas':'notes practised'}`
+   :done?(es?'Rutina completada. Puedes repetirla a tu ritmo.':'Routine complete. Repeat at your own pace.'):(routine===0?`${Math.round(drawn/Math.max(1,samples.current.length-1)*100)}%`:routine===2?`${count} / 17`:''))}</p>
   {routine<2&&<p className={s.caption}>{es?'Los dos puntos son guías de la segunda línea; no forman parte de la clave de Sol convencional.':'The two dots guide you to the second line; they are not part of the conventional treble clef.'}</p>}
   <div className={s.actions}>
    {routine===0&&!traceDone&&<Button variant="outline" onClick={()=>{const n=Math.min(samples.current.length-1,progress.current+20);progress.current=n;setDrawn(n)}}>{es?'Avanzar trazo con teclado':'Advance trace with keyboard'}</Button>}
    {routine===1&&count<3&&<Button onClick={()=>{setCount(n=>n+1);if(count===2)play('G4')}}>{(es?['Señalar segunda línea','Colocar los dos puntos','Colocar y escuchar Sol4']:['Mark second line','Place the two dots','Place and hear G4'])[count]}</Button>}
-   <Button variant="outline" onClick={reset}>{es?'Limpiar y repetir':'Clear and repeat'}</Button><PracticeCompletionButton disabled={!done} onClick={onComplete}>{es?'Continuar':'Continue'} →</PracticeCompletionButton>
+   <Button variant="outline" onClick={reset}>{es?'Limpiar y repetir':'Clear and repeat'}</Button><PracticeCompletionButton disabled={!done} onClick={route.finish} onSkip={route.skip} reminder={reminder}>{es?'Continuar':'Continue'} →</PracticeCompletionButton>
   </div>
  </div>
  return kids?<GardenFrame reaction={reaction} title={titles[routine]} detail={es?'El taller de la clave de Sol':'Treble clef workshop'} mascotMessage={es?'Sigue la guía paso a paso. ¡Practiquemos juntos!':'Follow the guide step by step. Let’s practice together!'}>{board}</GardenFrame>:<section className={s.frame}><h2>{titles[routine]}</h2>{board}</section>

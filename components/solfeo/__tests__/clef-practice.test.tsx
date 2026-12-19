@@ -5,6 +5,7 @@ import {expect,it,vi} from 'vitest'
 vi.mock('@/components/language-provider',()=>({useTranslation:()=>({locale:'es'})}))
 vi.mock('@/components/learning-mode/store',()=>({useLearningMode:()=> 'classic'}))
 vi.mock('../use-note-demonstration',()=>({useNoteDemonstration:()=>({play:vi.fn(),stop:vi.fn()})}))
+import {PracticeSkipContext} from '../practice-completion-button'
 import {clefPractices} from '../clef-practice'
 it('requires each named note in order and clears the whole routine',async()=>{
  Object.assign(globalThis,{React,IS_REACT_ACT_ENVIRONMENT:true})
@@ -53,4 +54,54 @@ it('pauses a mouse or touch stroke outside the corridor and resumes at its endpo
  await pointer('pointercancel',30,0);await pointer('pointermove',40,0)
  expect(host.textContent).toContain('30%')
  await act(async()=>root.unmount())
+})
+
+it('skips only the visible staff group, with no credit for skipped notes, and resets cleanly',async()=>{
+ Object.assign(globalThis,{React,IS_REACT_ACT_ENVIRONMENT:true})
+ Object.assign(SVGElement.prototype,{getTotalLength:()=>100,getPointAtLength:(x:number)=>({x,y:0})})
+ const host=document.createElement('div'),root=createRoot(host),Practice=clefPractices[2]
+ document.body.append(host)
+ const complete=vi.fn(),navigate=vi.fn()
+ const click=async(label:string)=>{await act(async()=>{
+  const button=[...document.querySelectorAll('button')].find(b=>b.textContent===label)
+  if(button)button.click()
+  else host.querySelector('[aria-label="'+label+'"]')!.dispatchEvent(new MouseEvent('click',{bubbles:true}))
+ })}
+ const skip=async()=>{await click('Continuar →');await click('Pasar por alto')}
+ const notes=()=>[...host.querySelectorAll('svg [role=button]')].map(el=>el.getAttribute('aria-label'))
+ const lines=['Mi4','Sol4','Si4','Re5','Fa5'],spaces=['Fa4','La4','Do5','Mi5'],scale=['Do4','Re4','Mi4','Fa4','Sol4','La4','Si4','Do5']
+ try{
+  await act(async()=>root.render(<PracticeSkipContext.Provider value={navigate}><Practice onComplete={complete}/></PracticeSkipContext.Provider>))
+  expect(notes()).toEqual(lines)
+  await skip()
+  expect(notes()).toEqual(spaces)
+  await skip()
+  expect(notes()).toEqual(scale)
+  expect(navigate).not.toHaveBeenCalled()
+  await skip()
+  expect(navigate).toHaveBeenCalledOnce()
+  expect(complete).not.toHaveBeenCalled()
+  await click('Limpiar y repetir')
+  await click('Mi4')
+  await click('Continuar →')
+  await click('Seguir practicando')
+  expect(notes()).toEqual(lines)
+  expect(host.textContent).toContain('1 / 17')
+  await skip()
+  expect(notes()).toEqual(spaces)
+  for(const pitch of spaces)await click(pitch)
+  expect(notes()).toEqual(scale)
+  expect(host.textContent).toContain('5 / 17')
+  for(const pitch of scale)await click(pitch)
+  await click('Continuar →')
+  expect(navigate).toHaveBeenCalledTimes(2)
+  expect(complete).not.toHaveBeenCalled()
+  await click('Limpiar y repetir')
+  for(const pitch of [...lines,...spaces,...scale])await click(pitch)
+  await click('Continuar →')
+  expect(complete).toHaveBeenCalledOnce()
+ }finally{
+  await act(async()=>root.unmount())
+  host.remove()
+ }
 })

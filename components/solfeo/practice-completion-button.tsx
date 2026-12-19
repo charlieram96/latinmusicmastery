@@ -29,6 +29,23 @@ export function usePracticeRounds(nextRound:(()=>void)|undefined,onComplete:()=>
  return {skip,advance}
 }
 
+// In a continuous sequence a skipped group moves the cursor, but its entries
+// are neither performed nor eligible for playback or completion credit.
+export function usePracticeSegments(position:number,next:number|undefined,move:(to:number)=>void,onComplete:()=>void){
+ const skipExercise=useContext(PracticeSkipContext)
+ const [omitted,setOmitted]=useState<ReadonlySet<number>>(()=>new Set())
+ const skip=next===undefined?undefined:()=>{
+   setOmitted(previous=>{
+     const missing=new Set(previous)
+     for(let i=position;i<next;i++)missing.add(i)
+     return missing
+   })
+   move(next)
+ }
+ const finish=()=>{if(omitted.size)skipExercise?.();else onComplete()}
+ return {skip,finish,omitted,performed:position-omitted.size,reset:()=>setOmitted(new Set())}
+}
+
 export function PracticeCompletionReminder({open,onOpenChange,detail,onSkip}:{onSkip?:()=>void;open:boolean;onOpenChange:(open:boolean)=>void;detail?:string}){
  const {es}=useBookTranslation(),kids=useLearningMode()==='kids'
  return <Dialog open={open} onOpenChange={onOpenChange}><DialogContent>
