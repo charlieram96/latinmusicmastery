@@ -66,13 +66,3 @@ it('renders a decorative guide for each pose without duplicate screen reader lab
   expect(new Set(Array.from(host.querySelectorAll('svg')).map(svg=>svg.innerHTML)).size).toBe(7)
   act(()=>root.unmount())
 })
-it('keeps authored Solfeo numbers when rhythm lessons move before staff reading',()=>{
-  const root=createRoot(host)
-  const order=[1,5,6,2,3,4]
-  const classes=order.map(n=>({...sections[0].classes[0],id:'local-solfeo-kids-m01-c0'+n,title:'1.'+n+' · Test'}))
-  act(()=>root.render(<ClassPath {...menu} sections={[{...sections[0],classes}]}/>))
-  expect(Array.from(host.querySelectorAll('.cp-row .cp-meta'),el=>el.textContent?.split(' · ')[0])).toEqual(order.map(n=>'Clase 1.'+n))
-  act(()=>setLearningMode('kids'))
-  expect(Array.from(host.querySelectorAll('.cp-node'),el=>el.textContent)).toEqual(order.map(String))
-  act(()=>root.unmount())
-})

@@ -73,7 +73,7 @@ function SharedLessonPage({page,settings}:{page:ManualPage;settings:Demonstratio
  return <div>{scene}<LessonContentChest page={page} settings={settings}/></div>
 }
 
-export function KidsCourseExperience({resume,book,quiz,exercise,headerContext,welcome,activities,pulseScore,editor=false}:{editor?:boolean;resume?:{activity:string;page:number};pulseScore?:ScoreDocument|null;activities?:PracticeActivity[];welcome?:{startHref:string;lessons:string[]};book:CourseBookLesson;quiz:QuizQuestion[];exercise:QuizQuestion[];headerContext:LessonHeaderContext}) {
+export function KidsCourseExperience({resume,book,quiz,exercise,headerContext,welcome,activities,pulseScore,editor=false}:{editor?:boolean;resume?:{activity:string;page:number};pulseScore?:ScoreDocument|null;activities?:PracticeActivity[];welcome?:{startHref:string;lessons:string[];classicCount?:number};book:CourseBookLesson;quiz:QuizQuestion[];exercise:QuizQuestion[];headerContext:LessonHeaderContext}) {
  const {locale}=useTranslation(),es=locale==='es'
  const kids=useLearningMode()==='kids'
  const authored=useMemo(()=>activities?.map(activity=>function Practice(props:{onComplete:()=>void}){return <AuthoredPractice activity={activity} {...props}/>}),[activities])
@@ -82,7 +82,7 @@ export function KidsCourseExperience({resume,book,quiz,exercise,headerContext,we
  // Keep the reader at the same React position across mode changes: page, activity,
  // tempo and practice progress belong to the lesson, not to its decoration.
  return <AurielleProvider id={book.id}><PulseScoreContext.Provider value={pulseScore}><LessonContext.Provider value={book.favorite?{...book,editor}:book}><AdventureThemeContext.Provider value={theme}><div className={kids?styles.course:undefined} data-kids-course={kids||undefined}>
- {welcome?(kids?<ModuleWelcome moduleNumber={book.module} favorites={!!book.favorite} {...welcome} headerContext={context}/>:<ClassicModuleWelcome moduleNumber={book.module} {...welcome} headerContext={context}/>):book.exam?
+ {welcome?(kids?<ModuleWelcome displayModule={book.displayModule} moduleNumber={book.module} favorites={!!book.favorite} {...welcome} headerContext={context}/>:<ClassicModuleWelcome displayModule={book.displayModule} moduleNumber={book.module} {...welcome} headerContext={context}/>):book.exam?
   <LearningSession position={{course:SOLFEO_ID,lesson:book.id,title:headerContext.title,items:['exam'],current:'exam'}}>
   {book.module===1?<ModuleOneExperience questions={quiz} number={8} nextHref={book.nextHref} headerContext={context}/>:
   book.module===2?<ModuleTwoExam book={book} headerContext={context}/>:<CourseBookExam book={book} headerContext={context}/>}

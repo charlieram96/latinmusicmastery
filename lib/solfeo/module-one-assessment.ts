@@ -2,7 +2,10 @@ import type {QuizQuestion,MultipleChoiceOptions} from '@/types/modules'
 import {drawingAnswer} from './rhythm-drawing'
 import source from './module-one-book.json'
 
-// Note anatomy is shown inline in lesson 1.5, not as a duplicate class.
+// Stable manual IDs in teaching order, including the exam. Standalone previews lack the course outline.
+export const moduleOneSequence = [1, 5, 6, 2, 3, 4, 8]
+
+// Note anatomy is shown inline with note values and rests.
 export const moduleOneTeachingLessons: {number:number;title:string;pages:import('@/components/solfeo/manual-book-page').ManualPage[];practice:import('@/components/solfeo/manual-book-page').ManualPage[]}[] = source.lessons.slice(0,6).map((lesson,index)=>({
  ...lesson,
  pages:index===0?lesson.pages.slice(3):index===2?[...lesson.pages,{title:"Así se escribe la clave de Sol",blocks:[{type:"treble-writing",text:(lesson.pages[0].blocks as {type:string;text?:string}[]).find(b=>b.type==='p')?.text??''}]}]:lesson.pages,

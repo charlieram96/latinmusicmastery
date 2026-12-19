@@ -14,10 +14,3 @@ export const isFavorite=(id?:string|null)=>id===favoritesId || !!id?.startsWith(
 export function visibleSolfeoSections<T extends {id:string}>(sections:T[],kids:boolean) {
  return kids?sections:sections.filter(s=>!isFavorite(s.id))
 }
-
-// Module 1 teaches rhythm before staff reading. Keep its authored lesson numbers.
-export function lessonNumberInOrder(lesson: {id:string; title:string}, index:number) {
-  const authored = /^local-solfeo-(?:kids-)?m01-c/.test(lesson.id)
-    && lesson.title.match(/^1\.(\d+)\s*[:·–-]/)
-  return authored ? Number(authored[1]) : index + 1
-}

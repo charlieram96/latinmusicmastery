@@ -5,7 +5,7 @@ import { LessonStartCard } from '@/components/playsense-studio/shared/lesson-sta
 import { Button } from '@/components/ui/button'
 import { Play } from 'lucide-react'
 
-export function StaffLessonCover({ kids, onStart }: { kids: boolean; onStart: () => void }) {
+export function StaffLessonCover({ kids, code, onStart }: { kids: boolean; code: string; onStart: () => void }) {
   const { locale } = useTranslation()
   const es = locale === 'es'
   const title = es ? 'Pentagrama, líneas y espacios' : 'Staff, lines and spaces'
@@ -21,7 +21,7 @@ export function StaffLessonCover({ kids, onStart }: { kids: boolean; onStart: ()
       <Button onClick={onStart}><Play size={18} className="mr-2" />{action}</Button>
     </div>
   </GardenFrame>
-  return <LessonStartCard inFlow showAction title={title} label={es ? 'SOLFEO APLICADO · CLASE 1.2' : 'APPLIED SOLFEGE · LESSON 1.2'} instructor="Raffy Pérez"
+  return <LessonStartCard inFlow showAction title={title} label={(es ? 'SOLFEO APLICADO · CLASE ' : 'APPLIED SOLFEGE · LESSON ') + code} instructor="Raffy Pérez"
     detail={es ? 'Lee, escucha y comprende. Avanza una página a la vez, a tu ritmo.' : 'Read, listen and understand. Turn one page at a time, at your own pace.'}
     pills={es ? ['Escucha', 'Lectura', 'Precisión'] : ['Listen', 'Read', 'Precision']} action={action} onStart={onStart} />
 }

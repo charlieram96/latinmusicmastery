@@ -14,8 +14,8 @@ import { bookText } from '@/lib/solfeo/book-translation'
 import { VideoWatermark } from '@/components/playsense-studio/shared/video-watermark'
 
 /** A module landing page is distinct from its first teaching activity. */
-export function ClassicModuleWelcome({ moduleNumber, startHref, lessons, headerContext }: {
-  moduleNumber: number; startHref: string; lessons: string[]; headerContext: LessonHeaderContext
+export function ClassicModuleWelcome({ moduleNumber, displayModule=moduleNumber, classicCount=10, startHref, lessons, headerContext }: {
+  moduleNumber: number; displayModule?:number; classicCount?:number; startHref: string; lessons: string[]; headerContext: LessonHeaderContext
 }) {
   const { locale } = useTranslation(), es = locale === 'es'
   const title = bookText(headerContext.module, locale)
@@ -25,7 +25,7 @@ export function ClassicModuleWelcome({ moduleNumber, startHref, lessons, headerC
       <section className={s.chapter}>
         <div className={s.hero}>
           <div className={s.copy}>
-            <div className={s.eyebrow}>{es?'SOLFEO APLICADO · CAPÍTULO':'APPLIED SOLFEGE · CHAPTER'} {String(moduleNumber).padStart(2,'0')}</div>
+            <div className={s.eyebrow}>{es?'SOLFEO APLICADO · CAPÍTULO':'APPLIED SOLFEGE · CHAPTER'} {String(displayModule).padStart(2,'0')}</div>
             <h2>{title}</h2>
             <div className="mb-3"><LessonNarration resetKey={moduleNumber} language={locale}/></div>
             {moduleNumber === 1 ? <div className={s.welcome}>
@@ -33,7 +33,7 @@ export function ClassicModuleWelcome({ moduleNumber, startHref, lessons, headerC
               <p>{es ? 'Primero conocerás los nombres de las notas y su lugar en el pentagrama. Después marcarás el pulso, leerás ritmos y entonarás intervalos y escalas. Con estas herramientas podrás analizar cómo se construye una melodía y cantarla con mayor seguridad. Para empezar, descubre de dónde vienen los nombres de las notas.' : 'First, you’ll learn the note names and where to find them on the staff. Then you’ll keep the beat, read rhythms and sing intervals and scales. These skills will help you understand how a melody is built and sing it with confidence. To begin, discover where the note names come from.'}</p>
             </div> : <p>{es?moduleChapter(moduleNumber).es:moduleChapter(moduleNumber).en}</p>}
             <Button asChild className={s.start}><Link href={startHref}><span>{es?'Comenzar este módulo':'Begin this module'}<small>{bookText(lessons[0],locale)}</small></span><ArrowRight size={18} aria-hidden="true"/></Link></Button>
-            <div className={s.journey} aria-label={es?`Módulo ${moduleNumber} de 12`:`Module ${moduleNumber} of 12`}>{Array.from({length:12},(_,i)=><span key={i} data-current={i+1===moduleNumber}/>)}</div>
+            <div className={s.journey} aria-label={es?`Módulo ${displayModule} de ${classicCount}`:`Module ${displayModule} of ${classicCount}`}>{Array.from({length:classicCount},(_,i)=><span key={i} data-current={i+1===displayModule}/>)}</div>
           </div>
           <ModuleChapterArt number={moduleNumber}/>
         </div>

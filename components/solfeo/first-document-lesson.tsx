@@ -52,7 +52,7 @@ import { VideoWatermark } from '@/components/playsense-studio/shared/video-water
 import { Dialog, DialogTrigger, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog'
 import { LessonStartCard } from '@/components/playsense-studio/shared/lesson-start-card'
 import { QuizRunner } from '@/components/class-viewer/lesson-viewer/quiz-runner'
-import { moduleOneTeachingLessons, moduleOneQuiz } from '@/lib/solfeo/module-one-assessment'
+import { moduleOneTeachingLessons, moduleOneQuiz, moduleOneSequence } from '@/lib/solfeo/module-one-assessment'
 import { ManualBookPage, ManualPractice, ManualVectorContext, PlaybackNamesContext, type ManualPage, type Vector } from './manual-book-page'
 import {ScoreReadingPractice} from './score-reading-practice'
 import moduleOneBook from '@/lib/solfeo/module-one-book.json'
@@ -154,6 +154,11 @@ export function FirstSolfeoDocumentLesson({resume,nextHref:nextHrefOverride,exer
  const octavePage=pageOrder[page]?.kind==='octave'
  const clefLocationPage=hasClefHistory&&contentIndex===0
  const title=bookText(manual.title,locale)
+ // Keep the original lesson ID for audio, dictation, practice and saved progress.
+ const firstModuleIndex=moduleOneSequence.indexOf(book?.number??lessonNumber)
+ const coverCode=(book?.module??1)===1 && firstModuleIndex>=0
+  ? '1.'+(firstModuleIndex+1)
+  : (book?.displayModule??book?.module??1)+'.'+(book?.displayNumber??book?.number??lessonNumber)
  const readingTitle=repertoire?`${es?'Lección':'Lesson'} ${book?.displayNumber}`:title
  const currentPage=pages[contentIndex]&&repertoire?{...pages[contentIndex],title:readingTitle}:pages[contentIndex]
  const pageTempo=book?.favorite?.bpm??book?.vectors[pages[contentIndex]?.blocks.find(b=>b.vector)?.vector??'']?.audio?.bpm
@@ -167,7 +172,7 @@ export function FirstSolfeoDocumentLesson({resume,nextHref:nextHrefOverride,exer
   setBpm(next)
  }
  const settings={bpm,onBpmChange:changeTempo,metronome:true,countInBars:1 as const,volume,onDemoStart:()=>{request.current++;stop();window.dispatchEvent(new Event('lmm-book-sound-start'))}}
- const nextHref=book?.courseFarewell?(childFriendly?courseSequence.next?.href??'/dashboard/courses':'/dashboard/courses'):nextHrefOverride??book?.nextHref??(lessonNumber<7?`/solfeo-preview?class=local-solfeo-m01-c${String(lessonNumber+1).padStart(2,'0')}`:'/solfeo-preview?class=local-solfeo-m01-c08')
+ const nextHref=book?.courseFarewell?(childFriendly?courseSequence.next?.href??'/dashboard/courses':'/dashboard/courses'):nextHrefOverride??book?.nextHref??`/solfeo-preview?class=local-solfeo-m01-c${String(moduleOneSequence[firstModuleIndex+1]??8).padStart(2,'0')}`
  const skipPractice=()=>{
   if(sectionIndex+1<sections.length)return selectSection(sectionIndex+1)
   const next=courseSequence.next
@@ -212,7 +217,7 @@ export function FirstSolfeoDocumentLesson({resume,nextHref:nextHrefOverride,exer
       <p><b>{es?'Dos alturas. ':'Two pitches. '}</b>{es?'Practica en el piano digital del ejemplo. Alterna F para mi4 y J para sol4. En una pantalla táctil, toca directamente las dos teclas marcadas.':'Use the digital piano in the example. Alternate F for E4 and J for G4. On a touchscreen, tap the two marked piano keys.'}</p>
      </aside>}
      <div className={page===introPage||page===completionPage?styles.cover:undefined}>
-      {hasRhythmHistory&&(page===1||page===2)?<RhythmHistory key={page} kids={childFriendly} part={page-1}/>:hasStaffHistory&&page===introPage&&childFriendly?<StaffLessonCover kids={childFriendly} onStart={()=>go(1)}/>:hasStaffHistory&&page===1?<StaffHistoryIntro/>:hasClefHistory&&page===1?<ClefHistoryIntro kids={childFriendly}/>:octavePage?<OctaveReferencePage kids={childFriendly}/>:(page===introPage||page===completionPage)&&CoverRenderer?<CoverRenderer complete={page===completionPage}/>:page===completionPage&&(book?.module??1)===1&&(book?.number??lessonNumber)===1?<section className={styles.noteNamesConclusion}>
+      {hasRhythmHistory&&(page===1||page===2)?<RhythmHistory key={page} kids={childFriendly} part={page-1}/>:hasStaffHistory&&page===introPage&&childFriendly?<StaffLessonCover code={coverCode} kids={childFriendly} onStart={()=>go(1)}/>:hasStaffHistory&&page===1?<StaffHistoryIntro/>:hasClefHistory&&page===1?<ClefHistoryIntro kids={childFriendly}/>:octavePage?<OctaveReferencePage kids={childFriendly}/>:(page===introPage||page===completionPage)&&CoverRenderer?<CoverRenderer complete={page===completionPage}/>:page===completionPage&&(book?.module??1)===1&&(book?.number??lessonNumber)===1?<section className={styles.noteNamesConclusion}>
        <small>{es?'ORIGEN Y NOMBRES DE LAS NOTAS':'ORIGINS AND NOTE NAMES'}</small>
        <h2>{es?'¡Ya conoces los nombres de las notas!':'You know the names of the notes!'}</h2>
        <p>{es?'Conociste las notas, sus letras y su historia. Escucha sus sonidos una vez más y prepárate para practicar.':'You explored notes, their letters and their history. Listen to their sounds once more and get ready to practice.'}</p>
@@ -225,10 +230,10 @@ export function FirstSolfeoDocumentLesson({resume,nextHref:nextHrefOverride,exer
        <p className={styles.conclusionReminder}>{es?'Grave y agudo: cambia la altura. Corto y largo: cambia la duración. El silencio es tiempo sin sonido.':'Low and high: pitch changes. Short and long: duration changes. Silence is time without sound.'}</p>
        <p>{es?'Cuando estés listo, continúa a «Escucha y repite».':'When you are ready, continue to “Listen and repeat”.'}</p>
       </section>:page===introPage&&!childFriendly?<BookCover es={es} title={title}
-         moduleNumber={book?.module??1} number={(book?.displayModule??book?.module??1)+'.'+(book?.displayNumber??book?.number??lessonNumber)}
+         moduleNumber={book?.module??1} number={coverCode}
          octave={(book?.module??1)===1&&(book?.number??lessonNumber)===1} pages={last+1}
          exercises={sections.filter(section=>section.tab===1).length} quiz={sections.some(section=>section.tab===2)}
-         onStart={()=>go(page+1)}/>:page===introPage||page===completionPage?<LessonStartCard inFlow showAction title={page===introPage?title:(es?['¡Bien hecho!','¡Sigues progresando!','¡Un paso más!'][(lessonNumber-1)%3]:'Well done!')} label={page===introPage?`${childFriendly?(es?"SOLFEO INFANTIL · CLASE":"SOLFEGE FOR KIDS · LESSON"):(es?"SOLFEO APLICADO · CLASE":"APPLIED SOLFEGE · LESSON")} ${book?.displayModule??book?.module??1}.${book?.displayNumber??book?.number??lessonNumber}`:(es?'LECCIÓN COMPLETADA':'LESSON COMPLETE')} instructor={page===introPage?'Raffy Pérez':undefined} detail={page===introPage?(es?'Lee, escucha y comprende. Avanza una página a la vez, a tu ritmo.':'Read, listen and understand. Turn one page at a time, at your own pace.'):book?.courseFarewell?(es?'Has completado las cuarenta lecturas de este repertorio.':'You have completed all forty songs in this repertoire.'):(book?.lessonOnly?(es?'Terminaste la lección. Puedes repasar sus páginas o continuar a la siguiente clase.':'You have completed the lesson. Review its pages or continue to the next class.'):(es?'Terminaste la explicación. Continúa al ejercicio para aplicar lo aprendido.':'You have completed the lesson. Continue to the exercise to apply what you have learned.'))} pills={page===completionPage&&!CoverRenderer&&(book?.module??1)===1&&(book?.number??lessonNumber)===1?[]:es?['Escucha','Lectura','Precisión']:['Listen','Read','Precision']} action={page===completionPage?(book?.courseFarewell?(es?'Finalizar curso':'Finish course'):book?.lessonOnly?(es?'Siguiente clase':'Next lesson'):(es?'Ir al ejercicio':'Go to exercise')):(es?'Empezar lección':'Start lesson')} onStart={()=>page===completionPage?(book?.lessonOnly?window.location.assign(nextHref):selectSection(1)):go(page+1)}>{page===completionPage&&(book?.module??1)===1&&(book?.number??lessonNumber)===1&&<SolfegeVoiceSample settings={settings}/>}</LessonStartCard>:PageRenderer?<PageRenderer page={currentPage} settings={settings}/>:<ManualBookPage key={page} page={currentPage} settings={settings}/>}
+         onStart={()=>go(page+1)}/>:page===introPage||page===completionPage?<LessonStartCard inFlow showAction title={page===introPage?title:(es?['¡Bien hecho!','¡Sigues progresando!','¡Un paso más!'][(lessonNumber-1)%3]:'Well done!')} label={page===introPage?`${childFriendly?(es?"SOLFEO INFANTIL · CLASE":"SOLFEGE FOR KIDS · LESSON"):(es?"SOLFEO APLICADO · CLASE":"APPLIED SOLFEGE · LESSON")} ${coverCode}`:(es?'LECCIÓN COMPLETADA':'LESSON COMPLETE')} instructor={page===introPage?'Raffy Pérez':undefined} detail={page===introPage?(es?'Lee, escucha y comprende. Avanza una página a la vez, a tu ritmo.':'Read, listen and understand. Turn one page at a time, at your own pace.'):book?.courseFarewell?(es?'Has completado las cuarenta lecturas de este repertorio.':'You have completed all forty songs in this repertoire.'):(book?.lessonOnly?(es?'Terminaste la lección. Puedes repasar sus páginas o continuar a la siguiente clase.':'You have completed the lesson. Review its pages or continue to the next class.'):(es?'Terminaste la explicación. Continúa al ejercicio para aplicar lo aprendido.':'You have completed the lesson. Continue to the exercise to apply what you have learned.'))} pills={page===completionPage&&!CoverRenderer&&(book?.module??1)===1&&(book?.number??lessonNumber)===1?[]:es?['Escucha','Lectura','Precisión']:['Listen','Read','Precision']} action={page===completionPage?(book?.courseFarewell?(es?'Finalizar curso':'Finish course'):book?.lessonOnly?(es?'Siguiente clase':'Next lesson'):(es?'Ir al ejercicio':'Go to exercise')):(es?'Empezar lección':'Start lesson')} onStart={()=>page===completionPage?(book?.lessonOnly?window.location.assign(nextHref):selectSection(1)):go(page+1)}>{page===completionPage&&(book?.module??1)===1&&(book?.number??lessonNumber)===1&&<SolfegeVoiceSample settings={settings}/>}</LessonStartCard>:PageRenderer?<PageRenderer page={currentPage} settings={settings}/>:<ManualBookPage key={page} page={currentPage} settings={settings}/>}
     {clefLocationPage&&<PianoReferences compact/>}</div></ReaderPosition.Provider></ReaderMotion.Provider></div>
     <div className="pointer-events-none absolute inset-x-0 top-0 bottom-0"><VideoWatermark staticStage/></div>
    </article>

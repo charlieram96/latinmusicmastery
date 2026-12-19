@@ -3,7 +3,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
 import { LessonSidebar, type LessonSidebarProps } from '@/components/class-viewer/lesson-viewer/lesson-sidebar'
 import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet'
-import { lessonNumberInOrder } from '@/lib/solfeo/hybrid'
 import { moduleOverviewHref } from '@/lib/courses/structure'
 
 export interface Trail {
@@ -56,7 +55,7 @@ export function CourseNavigation({ menu, trail, header, tools, children }: {
     section.classes.some(c => c.id === menu.currentClassId))
   const section = menu.sections[moduleIndex]
   const index = section?.classes.findIndex(c => c.id === menu.currentClassId) ?? -1
-  const number = index < 0 ? undefined : (moduleIndex + 1) + '.' + lessonNumberInOrder(section.classes[index], index)
+  const number = index < 0 ? undefined : (moduleIndex + 1) + '.' + (index + 1)
   const active = trail ?? book
   const value: Navigation = {
     number, title: menu.courseTitle, moduleNumber: moduleIndex + 1, trail: active, publish, header, tools,

@@ -33,7 +33,7 @@ export async function KidsLocalCoursePage({searchParams,editor=false}:{searchPar
  const title=es?outline.title_es:outline.title
  return <CoursePreviewShell sections={sections} classId={welcome?null:classId} sectionId={section.id} courseId={SOLFEO_ID} courseTitle={title} courseImageUrl={outline.thumbnail_url}>
   <StaircaseRecordingProvider src={staircase?await staircaseRecording():null} maleSrc={staircase?await staircaseRecording('Liam'):null} editor={staircase&&editor}>
-  <KidsCourseExperience editor={editor} pulseScore={pulseScore} resume={resume} key={classId+locale+welcome+(resume?.activity??'')+(resume?.page??'')} {...data} welcome={welcome?{startHref:lesson.href!,lessons:section.classes.map(item=>item.title)}:undefined} headerContext={{courseTitle:title,title:lesson.title,module:section.title,editorLinks:<>
+  <KidsCourseExperience editor={editor} pulseScore={pulseScore} resume={resume} key={classId+locale+welcome+(resume?.activity??'')+(resume?.page??'')} {...data} welcome={welcome?{startHref:lesson.href!,lessons:section.classes.map(item=>item.title),classicCount:sections.filter(s=>!isFavorite(s.id)).length}:undefined} headerContext={{courseTitle:title,title:lesson.title,module:section.title,editorLinks:<>
     <CourseCount es={es} sections={sections.map(s=>({id:s.id,count:s.classes.length}))}/>
     <Link href="/dashboard/courses">{getTranslation(locale,'courseFrame.browse')}</Link>
     {editor&&!isFavorite(classId)&&<><strong>{getTranslation(locale,'courseFrame.author')}</strong><Link href={`/admin/courses/${SOLFEO_ID}?class=${classId.replace('local-solfeo-kids-','local-solfeo-')}`}>{getTranslation(locale,'courseFrame.configure')}</Link></>}

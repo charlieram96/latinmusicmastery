@@ -16,7 +16,7 @@ import { AdventureThemeContext, adventureThemes } from './adventure-theme'
 import s from './module-welcome.module.css'
 import {bookText} from '@/lib/solfeo/book-translation'
 
-export function ModuleWelcome({moduleNumber,startHref,lessons,headerContext,favorites=false}:{favorites?:boolean;moduleNumber:number;startHref:string;lessons:string[];headerContext:LessonHeaderContext}) {
+export function ModuleWelcome({moduleNumber,displayModule=moduleNumber,startHref,lessons,headerContext,favorites=false}:{favorites?:boolean;moduleNumber:number;displayModule?:number;startHref:string;lessons:string[];headerContext:LessonHeaderContext}) {
  const {locale}=useTranslation(),es=locale==='es'
  const router=useRouter()
  const welcomeTop=useRef<HTMLDivElement>(null)
@@ -48,7 +48,7 @@ export function ModuleWelcome({moduleNumber,startHref,lessons,headerContext,favo
   <LessonHeader title={officialTitle} context={{...headerContext,title:officialTitle}} tabs={null}/>
   {moduleNumber===1&&!started?<WelcomeCover onStart={()=>setStarted(true)}/>:moduleNumber===1?<MascotEntrance onMusic={playEntrance} onEnter={()=>router.push(startHref)}/>:<>
   <div ref={narration} className={s.welcome}>
-   <GardenFrame label={es?`SOLFEO INFANTIL APLICADO · BIENVENIDA AL MÓDULO ${moduleNumber}`:`APPLIED SOLFEGE FOR KIDS · WELCOME TO MODULE ${moduleNumber}`} title={officialTitle} detail={name} mascotMessage={selected?.text??(es?theme.missionEs:theme.missionEn)} onDreamReplay={()=>setDiscovery(i=>(i+1)%discoveries.length)}>
+   <GardenFrame label={es?`SOLFEO INFANTIL APLICADO · BIENVENIDA AL MÓDULO ${displayModule}`:`APPLIED SOLFEGE FOR KIDS · WELCOME TO MODULE ${displayModule}`} title={officialTitle} detail={name} mascotMessage={selected?.text??(es?theme.missionEs:theme.missionEn)} onDreamReplay={()=>setDiscovery(i=>(i+1)%discoveries.length)}>
     {discovery<0&&<div className={s.publication}><p>{es?'MANUAL DE ESTUDIO':'STUDY MANUAL'}</p><p>{es?'Teoría · lectura · escritura · entonación':'Theory · reading · writing · singing'}</p><p>{es?'Dirección pedagógica: Raffy Pérez':'Pedagogical direction: Raffy Pérez'}</p><small>{es?'Edición de trabajo 0.3 · Octubre 2026':'Working edition 0.3 · October 2026'}</small></div>}
     {discovery>=0&&<>
     <p className={s.promise}>{es?'Toca una sorpresa para conocer lo que aprenderemos. Toca a Corcheíta para seguir descubriendo.':'Tap a surprise to discover what we will learn. Tap Corcheita to keep exploring.'}</p>

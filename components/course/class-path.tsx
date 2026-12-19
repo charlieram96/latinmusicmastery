@@ -14,7 +14,7 @@ import { worldName } from '@/components/learning-mode/subjects'
 import { Corcheita, Timbalito } from './illustrations/guides'
 import { GoldStar } from './illustrations/garden'
 import { WorldMedal } from './illustrations/world-medal'
-import { SOLFEO_ID, SOLFEO_ROUTE, lessonNumberInOrder } from '@/lib/solfeo/hybrid'
+import { SOLFEO_ID, SOLFEO_ROUTE } from '@/lib/solfeo/hybrid'
 
 export const moduleName = (title: string) => title.replace(/^(?:module|módulo)\s+\d+\s*[:·–-]\s*/i, '')
 export const classNameOnly = (title: string) => title.replace(/^\d+\.\d+\s*[:·–-]\s*/, '')
@@ -51,10 +51,9 @@ export function ClassPath({ courseId, currentClassId, currentSectionId, sections
     const state = classState(c, currentClassId, hasAccess)
     const active = state === 'active', locked = !hasAccess && !c.isFree
     const exam = /^(?:final exam|examen final)\b/i.test(c.title)
-    const lessonNumber = lessonNumberInOrder(c, lessonIndex)
-    const n = moduleIndex + 1 + '.' + lessonNumber
+    const n = moduleIndex + 1 + '.' + (lessonIndex + 1)
     const done = !locked && c.totalItems > 0 && c.totalItems === c.completedItems
-    const description = label(exam ? 'exam' : kids ? 'adventure' : 'class', { n: trailMode ? lessonNumber : n })
+    const description = label(exam ? 'exam' : kids ? 'adventure' : 'class', { n: trailMode ? lessonIndex + 1 : n })
     const status = locked ? label('locked') : active ? label(kids ? 'kidsHere' : 'here') : done ? label(kids ? 'kidsDone' : 'done') : ''
     return <Link key={c.id} data-learning-lesson data-state={state} data-exam={exam} data-finished={done}
       data-current-location={active ? 'lesson' : undefined} aria-current={active ? 'page' : undefined}
@@ -63,12 +62,12 @@ export function ClassPath({ courseId, currentClassId, currentSectionId, sections
       title={collapsed ? c.title : undefined} className="cp-row">
       <span className="cp-node" data-tone={trailMode ? lessonIndex % 7 : undefined} aria-hidden>
         {trailMode ? <>
-          {exam ? <Trophy size={18} strokeWidth={2.4}/> : lessonNumber}
+          {exam ? <Trophy size={18} strokeWidth={2.4}/> : lessonIndex + 1}
           {done && <GoldStar className="cp-star" width={21} height={21}/>}
           {locked && <span className="cp-lock"><LockKeyhole size={11}/></span>}
         </> : locked ? <LockKeyhole size={13}/> : active && !collapsed ? <Play size={11} fill="currentColor"/> :
           done && !active ? <Check size={14} strokeWidth={3}/> : exam ? <Award size={16}/> :
-          collapsed || kids ? String(lessonNumber).padStart(collapsed ? 2 : 1, '0') : null}
+          collapsed || kids ? String(lessonIndex + 1).padStart(collapsed ? 2 : 1, '0') : null}
       </span>
       {!collapsed && <span className="cp-copy">
         <span className="cp-title">{classNameOnly(c.title)}</span>
