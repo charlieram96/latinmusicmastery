@@ -292,3 +292,56 @@ it('ties identical notes across a barline, toggles beams silently and restores n
     expect(play.mock.lastCall![0]).toMatchObject([{beats:2.5,pitch:'C4',tiedHeads:[{offset:2,index:1}]},{beats:.25,pitch:'G4'},{beats:.25,pitch:'F4'},{beats:1}])
   }finally{act(()=>root.unmount())}
 })
+
+it('retunes a written dotted note with keys and touch controls without losing selection or changing a rest',()=>{
+  const {host,root,click}=setup()
+  const selected=()=>host.querySelector('[data-dictation-measure] [aria-pressed=true][aria-label^="1 · "]')!
+  const key=(key:string)=>act(()=>{selected().dispatchEvent(new KeyboardEvent('keydown',{key,bubbles:true}))})
+  try{
+    act(()=>root.render(<PitchDictationPractice onComplete={()=>{}}/>))
+    click('Comenzar')
+    expect(host.textContent).toContain('en la pantalla o en el teclado')
+    expect(host.querySelector('[data-listen-example]')?.textContent).toMatch(/Do mayor · 2\/4 · [\d.]+ BPM/)
+    expect(host.querySelector('[data-listen-example]')?.parentElement?.querySelector('input[type=checkbox]')).toBeNull()
+    expect(host.querySelector('[data-book-controls] [aria-label="Ajustes del metrónomo"]')).toBeTruthy()
+    click('Si4');click('Puntillo');click('negra');click('Silencio de corchea')
+    click('1 · Si4 negra con puntillo')
+    key('ArrowUp')
+    expect(selected().getAttribute('aria-label')).toContain('Do5 negra con puntillo')
+    key('ArrowDown')
+    click('Bajar un semitono')
+    expect(selected().querySelector('[data-accidental=b]')).toBeTruthy()
+    click('Subir un semitono')
+    click('Sostenido')
+    expect(selected().getAttribute('aria-label')).toContain('Si♯4')
+    click('Bemol');click('Becuadro')
+    expect(selected().getAttribute('aria-label')).toContain('Si♮4')
+    click('Deshacer')
+    expect(host.querySelector('[aria-label="1 · Si♭4 negra con puntillo"]')).toBeTruthy()
+    click('Rehacer')
+    expect(host.querySelector('[aria-label="1 · Si♮4 negra con puntillo"]')).toBeTruthy()
+    click('2 · Silencio de corchea')
+    expect(host.querySelector('button[aria-label="Subir un semitono"]:disabled')).toBeTruthy()
+    expect(play).not.toHaveBeenCalled()
+    click('Escuchar mis notas')
+    expect(play.mock.lastCall![0]).toMatchObject([{pitch:'B4',beats:1.5},{beats:.5}])
+  }finally{act(()=>root.unmount())}
+})
+
+it.each([false,true])('preserves both tied heads in the shared quiz and exam input, exam=%s',exam=>{
+  const {host,root,click}=setup()
+  const q=exam?withExamDictation([],'exam-9',true,9)[0]:withPitchDictation([],'lesson',true)[0]
+  function Probe(){
+    const [value,setValue]=useState<unknown>()
+    return <StaffNoteInput question={q} answer={value} isGraded={false} onChange={setValue}/>
+  }
+  try{
+    act(()=>root.render(<Probe/>))
+    click('Re4',1);click('corchea');click('Ligadura de prolongación');click('corchea')
+    click('2 · Re4 corchea ligada',1);click('Bemol')
+    expect(host.querySelector('[aria-label="Compás 1 · Re♭4 corchea · Re♭4 corchea ligada"]')).toBeTruthy()
+    expect(host.querySelectorAll('[data-accidental=b]')).toHaveLength(1)
+    click('Deshacer')
+    expect(host.querySelector('[aria-label="Compás 1 · Re4 corchea · Re4 corchea ligada"]')).toBeTruthy()
+  }finally{act(()=>root.unmount())}
+})

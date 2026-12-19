@@ -1,5 +1,7 @@
 'use client'
 
+import {PitchControls,pitchKeys} from './dictation-pitch-controls'
+import {retuneNote,soundingName} from '@/lib/solfeo/dictation-pitch'
 import {useTranslation} from '@/components/language-provider'
 import {Button} from '@/components/ui/button'
 import {capacity,pulseSize,type DictationPlan} from '@/lib/solfeo/dictation-course'
@@ -65,31 +67,41 @@ export function DictationPhrase({plan,pitches,barIndex:current,changeBar,edit,st
     if(index!==current)changeBar(index)
     setDraft(index===current?{...draft,pitch:name,tied:name===pitch&&draft.tied}:{pitch:name})
   }
+  const written=slot===undefined?undefined:bar[slot].split('/')[0]
+  function tune(next?:string) {
+    if(!next || next===pitch)return
+    if(slot===undefined || written==='R'){
+      setDraft({...draft,pitch:next,tied:false})
+      return
+    }
+    if(written!==next)edit(retuneNote(bars,current,slot,next),current)
+    setDraft({...draft,pitch:next,tied:bar[slot].endsWith('~')})
+  }
   const fits=(value:number)=>dotted?value<16 && 6/value<=available:4/value<=available
   function place(name:string|undefined,value:number) {
     if(!name||!fits(value))return
     const next=[...bar]
-    const tie=name!=='R' && draft.tied && previous===name
+    const tie=name!=='R' && draft.tied && previous && soundingName(previous)===soundingName(name)
     next[slot??next.length]=name+'/'+value+(dotted?'.':'')+(tie?'~':'')
     save(next)
   }
   const previous=precedingPitch(bars,current,slot??bar.length,plan)
-  const canTie=!!previous && !full && (slot===undefined ? (!pitch||pitch===previous) : pitch===previous)
+  const canTie=!!previous && !full && (pitch?soundingName(pitch)===soundingName(previous):slot===undefined)
   function toggleTie(){
     if(!canTie)return
-    if(slot!==undefined && bar[slot].startsWith(previous+'/')){
+    if(slot!==undefined && pitch===written && written!=='R'){
       save(bar.map((v,i)=>i!==slot?v:v.endsWith('~')?v.slice(0,-1):v+'~'))
     }else{
       setDraft({...draft,pitch:previous,tied:!draft.tied})
     }
   }
-  return <div className="min-w-0 space-y-2" data-dictation-writer="">
+  return <div className="min-w-0 space-y-2" data-dictation-writer="" onKeyDown={pitchKeys(pitch,tune,plan.key)}>
     <DictationStaff beamed={beamed} plan={plan} bars={bars} active={active} playingBar={playingBar} label={es?'Mi dictado':'My dictation'}
-      editor={{current,slot,pitch,chooseBar,select,pick}}/>
+      editor={{current,slot,pitch:written===pitch?undefined:pitch,chooseBar,select,pick}}/>
       <p className="text-sm" role="status">
         <strong>{es?'Compás ':'Measure '}{current+1} / {plan.bars} · {progress} / {plan.beats} {es?'pulsos':'beats'}</strong>
         {' · '}{full?(es?'Toca una figura para corregirla.':'Tap a symbol to edit it.'):
-          pitch?pitchLabel(pitch,es)+(es?' · Elige su figura.':' · Choose its value.'):
+          pitch?pitchLabel(pitch,es)+(written===pitch?(es?' · Usa ↑ o ↓ para cambiar la altura.':' · Use ↑ or ↓ to change pitch.'):(es?' · Elige su figura.':' · Choose its value.')):
           (es?'Toca una nota gris o elige un silencio.':'Tap a gray note or choose a rest.')}
       </p>
       {slot!==undefined && <div className="flex flex-wrap items-center justify-center gap-2 text-sm">
@@ -116,6 +128,7 @@ export function DictationPhrase({plan,pitches,barIndex:current,changeBar,edit,st
             })}
           </div>
         })}
+        <PitchControls pitch={pitch} tune={tune} keyName={plan.key}/>
         <div className={styles.modifiers}>
           <Button type="button" size="sm" variant="outline" aria-pressed={!!dotted} disabled={!dotted&&available<.75}
             onClick={()=>setDraft({...draft,dotted:!dotted})}>{es?'Puntillo':'Dot'} •</Button>

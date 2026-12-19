@@ -3,6 +3,7 @@
 import {useEffect,useRef} from 'react'
 import {useTranslation} from '@/components/language-provider'
 import {availablePitches,PitchGuides,pitchY} from '@/components/class-viewer/lesson-viewer/quiz/pitch-pair-staff'
+import {writtenAccidentals} from '@/lib/solfeo/dictation-pitch'
 import {staffPrefixLayout} from '@/lib/solfeo/staff-prefix-layout'
 import {staffDisplayWidth} from '@/lib/solfeo/staff-display'
 import {beatsUsed,dictationLabel,noteBeats} from '@/lib/solfeo/pitch-dictation'
@@ -62,7 +63,7 @@ function positions(bar:string[],plan:DictationPlan,start:number,spacing:number,b
 function activate(action:()=>void) {
   return {
     role:'button',tabIndex:0,
-    onClick:action,
+    onClick:(e:React.MouseEvent<SVGGElement>)=>{e.currentTarget.focus?.({preventScroll:true});action()},
     onKeyDown:(e:React.KeyboardEvent<SVGGElement>)=>{
       if(e.key==='Enter'||e.key===' '){
         e.preventDefault()
@@ -78,10 +79,12 @@ function WrittenNotes({bar,plan,start,width,active,editor,index,beamed,previousX
   const es=useTranslation().locale==='es'
   if(!bar.length)return null
   const spacing=width/bar.length
+  const marks=writtenAccidentals(bar,plan.key)
   const items=positions(bar,plan,start,spacing,beamed)
   return <g>
     {items.map(({x,y,value,rest,token,down,beam,grouped,connect,secondary},i)=>{
       const glyph=Math.log2(value)
+      const mark=marks[i]
       const stemX=x+(down?-7.5:7.5)
       const color=active===i&&!rest?'var(--notation-accent)':'currentColor'
       const previous=i===0?previousX:items[i-1].x
@@ -90,13 +93,16 @@ function WrittenNotes({bar,plan,start,width,active,editor,index,beamed,previousX
       return <g key={i} {...(editor?activate(()=>editor.select(index,i)):{})}
         aria-label={editor?(i+1)+' · '+dictationLabel([token],es):undefined}
         aria-pressed={editor?selected:undefined} className={editor?styles.event:undefined}>
-        {editor && <rect x={x-spacing/2} width={spacing} y="29" height="110" rx="5"
+        {editor && <rect x={x-spacing/2} width={spacing} y={Math.min(29,y-12)} height={Math.max(139,y+12)-Math.min(29,y-12)} rx="5"
           fill={selected?'var(--notation-accent)':'transparent'} fillOpacity=".16"/>}
         {token.includes('.') && <circle cx={x+13} cy={rest?66:y-((115-y)%14===0?7:0)} r="2.3" fill={color}/>}
         {token.endsWith('~') && previous!==undefined && <path data-tie={i===0?'cross-bar':'within-bar'}
           d={`M${previous+5} ${y+tieSide*9} Q${(previous+x)/2} ${y+tieSide*23} ${x-5} ${y+tieSide*9}`}
           fill="none" stroke="currentColor" strokeWidth="1.6" pointerEvents="none"/>}
-        {y===115 && !rest && <path d={`M${x-16} 115h32`} stroke="currentColor" strokeWidth="1.3"/>}
+        {!rest && [115,129,31,17].filter(line=>line>=115?line<=y:line>=y).map(line=>
+          <path key={line} d={'M'+(x-16)+' '+line+'h32'} stroke="currentColor" strokeWidth="1.3"/>)}
+        {mark && <text data-accidental={mark} x={x-17} y={y} textAnchor="end" fontFamily="Bravura"
+          fontSize="52" fill={color}>{mark==='#'?'\uE262':mark==='b'?'\uE260':'\uE261'}</text>}
         {rest ? <RhythmGlyph rest index={glyph} size={56} x={x-catalog.rests[glyph].bounds[2]*.028} y={glyph===0?59:73}/> :
           grouped ? <>
             <path d={catalog.filledHead.path} transform={`translate(${x-8.26} ${y}) scale(.056 -.056)`} fill={color}/>
@@ -121,9 +127,12 @@ export function DictationStaff({plan,bars,label,active,playingBar,editor,beamed}
   const start=prefix.meterX+18
   const count=availablePitches(plan).length
   const max=capacity(plan)
+  const heights=bars.flat().filter(t=>!t.startsWith('R/')).map(t=>pitchY(t.split('/')[0]))
+  const rise=Math.max(0,53-Math.min(53,...heights))
+  const bottom=Math.max(0,Math.max(115,...heights)-115)
   const parts=bars.map((bar,i)=>{
     const guides=editor && (beatsUsed(bar)<max || (editor.current===i && editor.slot!==undefined))
-    const minNotes=bar.length*(beamed?32:40)
+    const minNotes=bar.length*(writtenAccidentals(bar,plan.key).some(Boolean)?64:beamed?32:40)
     const minGuides=guides?count*14:0
     const minWidth=Math.max(98,16+minNotes+minGuides)
     return {bar,minWidth,minNotes,minGuides}
@@ -156,7 +165,7 @@ export function DictationStaff({plan,bars,label,active,playingBar,editor,beamed}
   },[focusBar,width])
   return <div ref={viewport} className={surface.surface+' '+styles.score} data-count={bars.length}>
     <svg data-dictation-staff="" role={editor?'group':'img'} aria-label={label}
-      viewBox={`0 0 ${width} 145`} style={{minWidth:`calc(${staffDisplayWidth(width,14)}px * var(--touch-scale, 1))`}}>
+      viewBox={`0 ${-rise} ${width} ${145+rise+bottom}`} style={{minWidth:`calc(${staffDisplayWidth(width,14)}px * var(--touch-scale, 1))`}}>
       {[45,59,73,87,101].map(y=><line key={y} x1="8" x2={width-12} y1={y} y2={y} stroke="currentColor" opacity=".63"/>)}
       <text x="10" y="87" fontFamily="Bravura" fontSize="56" fill="currentColor">{'\uE050'}</text>
       {[45,66].slice(0,keyCount).map((y,i)=><text key={y} x={prefix.keyX-6+i*prefix.keyStep} y={y} fontFamily="Bravura" fontSize="56" fill="currentColor">{'\uE262'}</text>)}
@@ -173,9 +182,9 @@ export function DictationStaff({plan,bars,label,active,playingBar,editor,beamed}
           <g {...(editor?activate(()=>editor.chooseBar(i)):{})}
             aria-label={editor?name:undefined} aria-pressed={editor?current:undefined}
             className={editor?styles.event:undefined}>
-            {editor&&<rect x="1" y="2" width={size-2} height="137" rx="7" fill="transparent"/>}
-            <rect className={styles.marker} x={size/2-46} y="4" width="92" height="23" rx="11"/>
-            <text className={styles.caption} x={size/2} y="20" textAnchor="middle">{name}{editor&&beatsUsed(bar)===max?' ✓':''}</text>
+            {editor&&<rect x="1" y={2-rise} width={size-2} height={137+rise+bottom} rx="7" fill="transparent"/>}
+            <rect className={styles.marker} x={size/2-46} y={4-rise} width="92" height="23" rx="11"/>
+            <text className={styles.caption} x={size/2} y={20-rise} textAnchor="middle">{name}{editor&&beatsUsed(bar)===max?' ✓':''}</text>
           </g>
           <WrittenNotes beamed={beamed} previousX={layouts[i-1]?.endOffset} plan={plan} bar={bar} start={5} width={writtenWidth} index={i} editor={editor}
             active={active===null?null:active-offset}/>

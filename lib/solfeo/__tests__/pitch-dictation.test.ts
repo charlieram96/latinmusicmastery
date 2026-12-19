@@ -1,3 +1,6 @@
+import {writtenAccidentals,retuneNote,semitone} from '../dictation-pitch'
+import {lessonNote} from '../notes'
+import {matchesDictation,readDictation,audioSteps} from '../pitch-dictation'
 import {describe, expect, it} from 'vitest'
 import {initQuizState, percentScore, quizReducer} from '@/lib/quiz/engine'
 import {gradeQuestionScore, hasAnswer} from '@/lib/quiz/grading'
@@ -54,4 +57,33 @@ it('distinguishes sustained notes from reattacks and accepts an equivalent tied 
   expect(gradeQuestionScore(q,{...written,pitches:['C4/2','|','C4/2']})).toBe(0)
   expect(hasAnswer(q,{...written,pitches:['D4/2','|','C4/2~']})).toBe(false)
   expect(hasAnswer(q,{...written,pitches:['R/2','|','R/2~']})).toBe(false)
+})
+
+it('moves exactly one semitone across registers, including chromatic spellings',()=>{
+  for(const key of ['C','G','D'] as const){
+    for(const direction of [1,-1] as const){
+      let pitch=direction===1?'Ab3':'C#6'
+      for(let step=0;step<29;step++){
+        const next=semitone(pitch,direction,key)!
+        expect(lessonNote(next).midi).toBe(lessonNote(pitch).midi+direction)
+        pitch=next
+      }
+    }
+  }
+  expect(semitone('G4',-1,'G')).toBe('F#4')
+  expect(semitone('D5',-1,'D')).toBe('C#5')
+  expect(semitone('C4',-1,'C')).toBe('B3')
+  expect(semitone('B4',1,'C')).toBe('C5')
+})
+
+it('cancels accidentals within one octave and measure, preserving explicit naturals',()=>{
+  expect(writtenAccidentals(['F#4/8','F4/8','F#5/8','F#4/8','Fn4/8','Fn4/8'],'G'))
+    .toEqual([undefined,'n',undefined,'#','n','n'])
+  expect(writtenAccidentals(['Bb4/8','B4/8','C#4/8','C4/8'],'C')).toEqual(['b','n','#','n'])
+  const answer={pitches:['Gn4/4','B4/4'],listens:1}
+  expect(readDictation(answer)).toEqual(answer)
+  expect(matchesDictation(answer.pitches,['G4/4','B4/4'])).toBe(true)
+  expect(audioSteps(['Bb4/4'])[0].frequency).toBeCloseTo(466.16,1)
+  expect(retuneNote([['C4/2.','A4/4'],['A4/8~','A4/8~','A4/4']],1,0,'Ab4'))
+    .toEqual(['C4/2.','Ab4/4','|','Ab4/8~','Ab4/8~','A4/4'])
 })

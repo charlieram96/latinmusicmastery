@@ -1,5 +1,6 @@
 import type {DemoStep} from './aurielle'
 import type {QuizQuestion} from '@/types/modules'
+import {isDictationPitch,soundingName} from './dictation-pitch'
 import {lessonNote} from './notes'
 import {dictationPitches,capacity,meterName,pulseSize,firstPlan, makeDictation, scales, type Dictation, type DictationPlan} from './dictation-course'
 
@@ -13,7 +14,7 @@ const spanish: Record<string,string> = {C:'Do', D:'Re', E:'Mi', F:'Fa', G:'Sol',
 
 export function pitchLabel(pitch: string, es: boolean) {
   const name = es ? spanish[pitch[0]]+pitch.slice(1) : pitch
-  return name.replace('#','♯')
+  return name.replace('#','♯').replace('b','♭').replace('n','♮')
 }
 
 export function keyLabel(key: DictationPlan['key'], es: boolean) {
@@ -54,7 +55,7 @@ export function beatsUsed(bar: readonly string[]) {
 export function audioSteps(tokens:readonly string[],plan:DictationPlan=firstPlan) {
   const steps:DemoStep[]=[]
   tokens.filter(token=>token!=='|').forEach((token,index)=>{
-    const pitch=token.split('/')[0], beats=noteBeats(token)/pulseSize(plan)
+    const pitch=soundingName(token.split('/')[0]), beats=noteBeats(token)/pulseSize(plan)
     const previous=steps.at(-1)
     if (token.endsWith('~') && previous?.pitch===pitch) {
       // One attack over the tie, with a visual change on each written figure.
@@ -77,12 +78,12 @@ export function precedingPitch(bars:string[][],bar:number,slot:number,plan:Dicta
 
 export function repairTies(bars:string[][],plan:DictationPlan) {
   return bars.map((bar,i)=>bar.map((token,j)=>
-    token.endsWith('~') && token.split('/')[0]!==precedingPitch(bars,i,j,plan)?token.slice(0,-1):token))
+    token.endsWith('~') && soundingName(token.split('/')[0])!==soundingName(precedingPitch(bars,i,j,plan)??'')?token.slice(0,-1):token))
 }
 
 function validTies(bars:string[][],plan:DictationPlan) {
   return bars.every((bar,i)=>bar.every((token,j)=>!token.endsWith('~') ||
-    token.split('/')[0]===precedingPitch(bars,i,j,plan)))
+    soundingName(token.split('/')[0])===soundingName(precedingPitch(bars,i,j,plan)??'')))
 }
 
 // A sustained note may have more than one correct spelling. Compare attack
@@ -92,7 +93,7 @@ export function matchesDictation(written:readonly string[],model:readonly string
     const events:{pitch:string;units:number}[]=[]
     for(const token of tokens){
       if(token==='|')continue
-      const pitch=token.split('/')[0],units=noteBeats(token)*4
+      const pitch=soundingName(token.split('/')[0]),units=noteBeats(token)*4
       const last=events.at(-1)
       if(last && token.endsWith('~') && last.pitch===pitch)last.units+=units
       else events.push({pitch,units})
@@ -120,7 +121,7 @@ export function readDictation(value: unknown, plan:DictationPlan=firstPlan): Dic
     if(raw==='|'){pitches.push(raw);continue}
     const token=(plan.introductory||!plan.rhythm)&&scale.includes(raw)?raw+'/4':raw
     const [pitch]=token.split('/')
-    if (!/^(?:[A-G]#?[45]|R)\/(?:(?:1|2|4|8)\.?|16)~?$/.test(token) || (pitch!=='R' && !scale.includes(pitch))) return empty
+    if (!/^[^/]+\/(?:(?:1|2|4|8)\.?|16)~?$/.test(token) || (pitch!=='R' && !isDictationPitch(pitch))) return empty
     pitches.push(token)
   }
   const bars=measures(pitches)

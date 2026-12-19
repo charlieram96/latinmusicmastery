@@ -27,7 +27,7 @@ export function PitchGuides({plan,start,width,selected,onPick}:{
       const x=start+step*(i+.5), y=pitchY(pitch)
       const place=()=>onPick(pitch)
       return <g key={pitch} role="button" tabIndex={0} aria-label={pitchLabel(pitch,es)}
-        className={styles.choice} aria-pressed={pitch===selected} onClick={place}
+        className={styles.choice} aria-pressed={!!selected && y===pitchY(selected)} onClick={e=>{e.currentTarget.focus?.({preventScroll:true});place()}}
         onKeyDown={event=>{
           if(event.key==='Enter'||event.key===' '){
             event.preventDefault()

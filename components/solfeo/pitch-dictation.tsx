@@ -60,7 +60,7 @@ function DictationBoard({dictation,answer,update,quiz,graded=false,onNext,last,h
   const instruction = es
     ? 'Las voces cantan solo la sílaba «la». Identifica las notas de oído.'
     : 'Both voices sing only “la”. Identify the pitches by ear.'
-  const hint = es?'Toca una nota gris y elige su figura. Para escribir un silencio, toca el compás y elige el silencio.':'Tap a gray note and choose its value. To enter a rest, tap the measure and choose the rest.'
+  const hint = es?'Toca una nota gris y elige su figura. Para escribir un silencio, toca el compás y elige el silencio. Para corregir una nota, selecciónala y usa ↑ y ↓ en la pantalla o en el teclado. Cada pulsación cambia un semitono.':'Tap a gray note and choose its value. To enter a rest, tap the measure and choose the rest. To change a note, select it and use ↑ and ↓ on screen or on your keyboard. Each press moves one semitone.'
   const show = graded || (!quiz && revealed)
   const exhausted = quiz && listens >= dictationLimit
   const hearing = sound.playing && source==='prompt'
@@ -94,9 +94,9 @@ function DictationBoard({dictation,answer,update,quiz,graded=false,onNext,last,h
   }
 
   const countIn = sound.count ? (es?'Cuenta previa':'Count-in')+' · '+(beats-sound.count+1)+' / '+beats : ''
-  const settings = [rhythm && keyLabel(plan.key,es),meterName(plan),Number(bpm.toFixed(2))+' BPM'].filter(Boolean).join(' · ')
+  const settings = [keyLabel(plan.key,es),meterName(plan),Number(bpm.toFixed(2))+' BPM'].filter(Boolean).join(' · ')
   const playingBar = singleBar ? bar : sound.measure
-  const detail = hearing && sound.beatNumber && bars>1 ? (es?'Compás ':'Measure ')+(playingBar+1)+' / '+bars : settings
+  const detail = settings+(hearing && sound.beatNumber && bars>1 ? (es?' · Compás ':' · Measure ')+(playingBar+1)+' / '+bars : '')
   return <section data-pitch-dictation={quiz?'quiz':'practice'} className={styles.board} data-rhythmic={rhythm}>
     <div className={styles.layout}>
       {!graded && <div className="space-y-2">
@@ -106,7 +106,7 @@ function DictationBoard({dictation,answer,update,quiz,graded=false,onNext,last,h
           <p className="text-sm">{hint}</p>
         </div>
         {quiz && <div className="flex justify-center"><LessonSoundChoice/></div>}
-        {(!exhausted || hearing) && <ListenExampleCard playing={hearing}
+        {(!exhausted || hearing) && <ListenExampleCard showClick={false} playing={hearing}
           title={es?'Escuchar dictado':'Listen to dictation'} detail={detail}
           onClick={()=>hearing?sound.stop():listen('prompt')}/>}
         <p className="text-sm font-semibold" role="status" aria-atomic="true">

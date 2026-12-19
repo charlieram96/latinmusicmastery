@@ -106,7 +106,7 @@ it('skips only the visible staff group, with no credit for skipped notes, and re
  }
 })
 
-it.each([false,true])('steps through three independent treble traces, skip first = %s',async skipFirst=>{
+it.each([false,true])('keeps three treble traces on one continuous staff, skip first = %s',async skipFirst=>{
  Object.assign(globalThis,{React,IS_REACT_ACT_ENVIRONMENT:true})
  Object.assign(SVGElement.prototype,{getTotalLength:()=>20,getPointAtLength:(x:number)=>({x,y:0})})
  const host=document.createElement('div'),root=createRoot(host),Trace=clefPractices[0]
@@ -117,7 +117,10 @@ it.each([false,true])('steps through three independent treble traces, skip first
   await act(async()=>root.render(<PracticeSkipContext.Provider value={skip}><Trace onComplete={complete}/></PracticeSkipContext.Provider>))
   for(let i=1;i<=3;i++){
    expect(host.textContent).toContain(`Trazo ${i} de 3`)
-   expect(host.textContent).toContain('0%')
+   expect(host.querySelectorAll('svg[role=group]')).toHaveLength(1)
+   expect(host.querySelectorAll('[data-clef-trace]')).toHaveLength(3)
+   expect(host.querySelector('[aria-current=step]')?.getAttribute('data-clef-trace')).toBe(String(i))
+   expect(host.querySelectorAll('[data-complete=true]')).toHaveLength(Math.max(0,i-1-Number(skipFirst)))
    expect(host.querySelector('[aria-label="Colocar punto 1"]')).toBeNull()
    expect(complete).not.toHaveBeenCalled()
    expect(skip).not.toHaveBeenCalled()
@@ -126,15 +129,26 @@ it.each([false,true])('steps through three independent treble traces, skip first
     await click('Pasar por alto')
     continue
    }
-   await click('Avanzar trazo con teclado')
    if(i===2){
+    // The second and third clefs share the original guide, translated by one or two cells.
+    Object.assign(globalThis,{DOMPoint:class{constructor(public x:number,public y:number){}matrixTransform(){return this}}})
+    Object.assign(SVGElement.prototype,{getScreenCTM:()=>({inverse:()=>({})}),setPointerCapture:()=>{}})
+    const svg=host.querySelector('svg[role=group]')!
+    for(const x of [220,240]){
+     const event=new Event(x===220?'pointerdown':'pointermove',{bubbles:true})
+     Object.assign(event,{clientX:x,clientY:0,pointerId:1,pointerType:'touch',isPrimary:true})
+     await act(async()=>{svg.dispatchEvent(event)})
+    }
+    expect(host.querySelector('[aria-label="Colocar punto 1"]')).toBeTruthy()
+
     await click('Limpiar y repetir')
     expect(host.textContent).toContain('Trazo 2 de 3')
-    await click('Avanzar trazo con teclado')
    }
+   await click('Avanzar trazo con teclado')
    for(const dot of [1,2])await act(async()=>{host.querySelector(`[aria-label="Colocar punto ${dot}"]`)!.dispatchEvent(new MouseEvent('click',{bubbles:true}))})
-   await click('Continuar →')
   }
+  expect(host.querySelectorAll('[data-complete=true]')).toHaveLength(skipFirst?2:3)
+  await click('Continuar →')
   expect(complete).toHaveBeenCalledTimes(skipFirst?0:1)
   expect(skip).toHaveBeenCalledTimes(skipFirst?1:0)
  }finally{await act(async()=>root.unmount());host.remove()}
