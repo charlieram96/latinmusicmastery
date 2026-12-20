@@ -146,7 +146,7 @@
 .listeningExample{min-width:0}
 .exampleHeader{text-align:left;margin-bottom:12px}
 .exampleHeader h3{color:var(--manual-green);font-size:clamp(17px,1.5vw,22px);font-weight:700;margin:0 0 8px}
-.exampleHeader p{font-size:15px;line-height:1.6;margin:0}
+.listeningExample .exampleHeader>p{font-size:15px;line-height:1.6;margin:0}
 .listeningExample>svg{display:block;width:100%;height:auto;max-height:none!important}
 
 /* Each independent example clips its source engraving to its own viewport. */
