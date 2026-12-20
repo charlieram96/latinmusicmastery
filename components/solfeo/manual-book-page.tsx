@@ -212,9 +212,9 @@ function Diagram({id,settings,prose,conductingSource,controlsAside,compactCompar
  const pairedRows=noteRows&&noteRows.length===examples.length&&!rows.includes(-1)&&new Set(rows).size===examples.length
  const cropExamples=!noteRows&&examples.every(e=>e.crop)
  if(examples.length>1){
-  const independent=<div className={styles.listeningExamples} data-shared-graphic={!pairedRows&&!cropExamples||undefined}>
-   {pairedRows||cropExamples?caption:readableGraphic}
-   {[...examples].sort((a,b)=>(a.authored?.order??a.index)-(b.authored?.order??b.index)).map(example=>{
+  const shared=!pairedRows&&!cropExamples
+  const instruction=es?'Escucha este ejemplo con la cuenta previa y el clic de referencia. Puedes repetirlo cuando quieras.':'Listen to this example with a count-in and reference click. Replay whenever you like.'
+  const items=[...examples].sort((a,b)=>(a.authored?.order??a.index)-(b.authored?.order??b.index)).map(example=>{
     const key=example.index===0?id:id+':'+example.index
     const {audio:exampleAudio,bpm}=listeningTempo(example.audio,v.notes.filter((_,i)=>example.audio.events.some(e=>e.visualIndex===i)),example.authored?.title)
     const effective=performance.tempoFor(bpm,key)
@@ -222,22 +222,38 @@ function Diagram({id,settings,prose,conductingSource,controlsAside,compactCompar
     const previous=examples[example.index-1]?.authored
     const previousKey=example.index===1?id:id+':'+(example.index-1)
     const changedRatio=example.authored?.detail?.includes('al doble de velocidad')&&effective!==2*performance.tempoFor(markedTempo(previous?.title)??bpm/2,previousKey)
-    const detail=changedRatio?(es?'Compara este tempo con el del ejemplo anterior. Se mantienen las proporciones del ritmo.':'Compare this tempo with the previous example. The rhythmic proportions stay the same.'):example.authored?.detail?t(example.authored.detail):(es?'Escucha este ejemplo con la cuenta previa y el clic de referencia. Puedes repetirlo cuando quieras.':'Listen to this example with a count-in and reference click. Replay whenever you like.')
+    const detail=changedRatio?(es?'Compara este tempo con el del ejemplo anterior. Se mantienen las proporciones del ritmo.':'Compare this tempo with the previous example. The rhythmic proportions stay the same.'):example.authored?.detail?t(example.authored.detail):instruction
     const playing=performance.playing&&selectedExample===example.index
-    return <section key={example.index} className={styles.listeningExample} aria-label={title}>
+    const heading=<div className={styles.exampleHeader}>
+     <h3>{title}</h3><p>{detail}</p>
      {v.exampleIntroductions?.[example.index]&&<div className={styles.bookProse} dangerouslySetInnerHTML={{__html:t(v.exampleIntroductions[example.index])}}/>}
-     {pairedRows&&noteMap(noteRows[rows[example.index]])}
-     {cropExamples&&example.crop&&drawGraphic(undefined,example.crop,example.index)}
+    </div>
+    const playback=<div className={styles.examplePlayback} key={key}>
      {v.chordPiano&&<ScalePianoReference kind="arpeggio" notes={v.notes.slice(example.index*7,example.index*7+7)} active={sounding.filter(i=>i>=example.index*7&&i<example.index*7+7).map(i=>i-example.index*7)} onNote={i=>play(example.index*7+i)} onStop={()=>{demo.stop();performance.stop()}}/>}
-     <div className={styles.exampleHeader}><div><h3>{title}</h3><p>{detail}</p></div>
-      <div className={styles.examplePlayback}>
        <ListenExampleCard bpm={effective} playing={playing} title={es?'Reproducir':'Play'} detail={playing&&performance.count?`${es?'Cuenta previa':'Count-in'}: ${performance.count}`:title} onClick={()=>{if(playing){performance.stop();return}setSelectedExample(example.index);void performance.play(exampleAudio,id,undefined,{key,bpm})}}>
        {example.index===0&&<>{!sharedNames?.centralized&&<HumanVoicePlaceholder/>}{nameToggle}</>}
        </ListenExampleCard>
-      </div>
-     </div>
-    </section>
-   })}
+    </div>
+    return {key,title,heading,playback,index:example.index,crop:example.crop}
+  })
+  // A shared engraving may contain simultaneous staves. Never slice or repeat it per clip.
+  const groupTitle=es?`Ejemplos 1 a ${items.length}`:`Examples 1–${items.length}`
+  const independent=<div className={styles.listeningExamples}>
+   {shared?<section className={styles.listeningExample} aria-label={groupTitle}>
+    {v.examples?.length||v.exampleIntroductions
+     ?items.map(item=><div key={item.key}>{item.heading}</div>)
+     :<div className={styles.exampleHeader}><h3>{groupTitle}</h3><p>{instruction}</p></div>}
+    {readableGraphic}
+    <div className={styles.sharedPlayback}>{items.map(item=>item.playback)}</div>
+   </section>:<>
+    {caption}
+    {items.map(example=><section key={example.key} className={styles.listeningExample} aria-label={example.title}>
+     {example.heading}
+     {pairedRows&&noteMap(noteRows[rows[example.index]])}
+     {cropExamples&&example.crop&&drawGraphic(undefined,example.crop,example.index)}
+     {example.playback}
+    </section>)}
+   </>}
    {performance.error&&<p role="alert">{t('No se pudo iniciar el sonido. Inténtalo de nuevo.')}</p>}
   </div>
   return <div className={styles.listeningLayout}><div className={styles.bookProse}>{prose}</div><div className={`${styles.diagram} ${styles.expandedDiagram}`}>{independent}</div></div>

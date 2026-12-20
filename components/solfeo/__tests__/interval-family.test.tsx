@@ -30,6 +30,8 @@ it('plays ascending, descending and simultaneous intervals and lights both endpo
  card.querySelectorAll('[data-interval-staff]').forEach(model=>{
    const graphics=model.querySelectorAll('svg')
    expect(graphics).toHaveLength(2)
+   expect(model.querySelector('h4')!.compareDocumentPosition(graphics[1])&Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+   expect(graphics[1].compareDocumentPosition(model.querySelector('button')!)&Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
    expect(graphics[0].getAttribute('aria-label')).toBe('Piano de Do4 a Do5')
    expect(graphics[1].querySelectorAll('ellipse')).toHaveLength(2)
    expect(graphics[1].querySelector('[data-time-signature="4/4"]')).not.toBeNull()

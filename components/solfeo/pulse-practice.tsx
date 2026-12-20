@@ -30,8 +30,6 @@ export function PulsePractice({routine,onComplete,score}:{routine:number;onCompl
  </div>
  const explanation=<div className={pulseStyles.explanation}>
   <p>{instructions[routine][lang]}</p>
-  <ListenExampleCard playing={playing} onClick={audio.toggle} detail={lang===0?'Escucha y practica. Puedes pausar, repetir o cambiar la velocidad.':'Listen and practise. Pause, repeat or change speed below.'}/>
-  <p className={styles.status} role="status" aria-live="polite">{status}</p>
  </div>
  const baseBpm=timeline.stages[Math.max(0,stage)]?.bpm??80
  const patterns:MeterNote[][]=[
@@ -43,6 +41,10 @@ export function PulsePractice({routine,onComplete,score}:{routine:number;onCompl
   {explanation}
   {score?<section className={pulseStyles.score} aria-label={lang===0?'Partitura del ejercicio':'Exercise score'}><ScoreHeading score={score}/><PulseStaff score={score} trackIndex={0} currentMs={Math.max(0,audio.position-timeline.countInSeconds)*1000} showCursor={audio.position>=timeline.countInSeconds&&(playing||audio.position>0)} autoFollow={false} zoom={1} onSeek={target=>audio.seek(timeline.countInSeconds+target.qn*60/(score.initialTempo??80))} layoutMode="wrapped" helpers={false}/></section>:
    <div className="space-y-4">{(routine===1?patterns:[patterns[0]]).map((bar,i)=><section key={i}><h3 className="font-semibold">{lang===0?'Modelo':'Model'} {i+1}</h3><MeterStaff meter={[4,4]} bars={[bar]}/></section>)}</div>}
+  <div className={pulseStyles.explanation}>
+  <ListenExampleCard playing={playing} onClick={audio.toggle} detail={lang===0?'Escucha y practica. Puedes pausar, repetir o cambiar la velocidad.':'Listen and practise. Pause, repeat or change speed below.'}/>
+  <p className={styles.status} role="status" aria-live="polite">{status}</p>
+  </div>
   <div className="flex flex-wrap items-center gap-4 rounded-xl border p-4">
    <Button variant="outline" onClick={()=>{audio.pause();audio.seek(0)}}>{lang===0?'Volver al inicio':'Restart'}</Button>
    <label className="flex items-center gap-2">{lang===0?'Velocidad':'Speed'}<select className="rounded border bg-background p-2" value={audio.rate} onChange={e=>audio.setRate(Number(e.target.value))}>{[.5,.75,1,1.25,1.5].map(rate=><option key={rate} value={rate}>{rate}×</option>)}</select></label>

@@ -59,6 +59,13 @@ export function AudioPrompt({ src, metronome = {}, onHeads }: { onHeads?:(indice
       </span>}
     </div>}
     <div data-quiz-clip className="grid grid-cols-[auto_1fr_auto] items-center gap-3.5 rounded-[14px] border border-border bg-sunken px-3.5 py-3">
+      {interval&&<details key={src} className="group col-span-3 min-w-0 rounded-xl border border-primary/80">
+        <summary className="min-h-11 cursor-pointer px-4 py-3 text-sm font-semibold text-primary focus-visible:outline-2 focus-visible:outline-primary">
+          <span className="group-open:hidden">{locale==='es'?'Pista: mostrar piano y pentagrama':'Hint: show piano and staff'}</span>
+          <span className="hidden group-open:inline">{locale==='es'?'Ocultar pista: piano y pentagrama':'Hide hint: piano and staff'}</span>
+        </summary>
+        <div className="p-2"><IntervalExampleView assessment assessmentMode={interval.mode} item={interval.item} settings={{bpm:interval.bpm}} playback={{playing:sound.playing,active:interval.active(sound.position),stop:sound.pause}}/></div>
+      </details>}
       <button
         type="button"
         onClick={toggle}
@@ -79,19 +86,11 @@ export function AudioPrompt({ src, metronome = {}, onHeads }: { onHeads?:(indice
       <span className="text-xs tabular-nums text-muted-foreground">{sound.loading ? (locale==='es'?'Cargando audio…':'Loading audio…') : preparation.count ? `${locale==='es'?'Preparación':'Count-in'}: ${preparation.count} / ${beatsPerBar}` : playing ? t('dashboard.classViewer.quiz.audio.playing') : fmt(duration)}</span>
       <div className="col-span-3 flex flex-wrap items-center gap-3 text-sm">
         {sung&&<LessonSoundChoice/>}
-        {sung&&src.includes('/examen-modulo-8/')&&src.endsWith('.svg')&&<span className="text-xs">{locale==='es'?'Escucha los compases escritos en orden, sin repeticiones ni saltos.':'Listen in written order, without repeats or jumps.'}</span>}
         {sung&&<label className="flex items-center gap-2"><input type="checkbox" checked={showNames} onChange={e=>setShowNames(e.target.checked)}/>{locale==='es'?'Mostrar nombres al sonar':'Show names during playback'}</label>}
         <label className="flex items-center gap-2"><input type="checkbox" disabled={preparation.count>0} checked={click} onChange={e=>setClick(e.target.checked)}/>{locale==='es'?'Metrónomo':'Metronome'}</label>
         <label className="flex items-center gap-2">♩ BPM<input aria-label={locale==='es'?'Tempo del metrónomo':'Metronome tempo'} type="number" disabled={active || clipSettings.bpm !== undefined} min={20} max={300} value={playbackTempo} onChange={e=>{const n=Number(e.target.value);if(n>=20&&n<=300)setTempo(n)}} className="w-20 rounded border bg-background px-2 py-1"/></label>
       </div>
       <p className="col-span-3 text-xs text-muted-foreground">{locale==='es'?`Cuenta previa: ${beatsPerBar} tiempos antes de escuchar.`:`Count-in: ${beatsPerBar} beats before listening.`}</p>
-      {interval&&<details key={src} className="group col-span-3 min-w-0 rounded-xl border border-primary/80">
-        <summary className="min-h-11 cursor-pointer px-4 py-3 text-sm font-semibold text-primary focus-visible:outline-2 focus-visible:outline-primary">
-          <span className="group-open:hidden">{locale==='es'?'Pista: mostrar piano y pentagrama':'Hint: show piano and staff'}</span>
-          <span className="hidden group-open:inline">{locale==='es'?'Ocultar pista: piano y pentagrama':'Hide hint: piano and staff'}</span>
-        </summary>
-        <div className="p-2"><IntervalExampleView assessment assessmentMode={interval.mode} item={interval.item} settings={{bpm:interval.bpm}} playback={{playing:sound.playing,active:interval.active(sound.position),stop:sound.pause}}/></div>
-      </details>}
       {error&&<p role="alert" className="col-span-3">{locale==='es'?'No se pudo iniciar el audio. Vuelve a intentarlo.':'Audio could not start. Try again.'}</p>}
     </div>
   </>)

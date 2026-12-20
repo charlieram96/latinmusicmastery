@@ -29,7 +29,7 @@ export function IntervalExampleView({item,settings,playback,standaloneFirst=fals
  const caption=es?(harmonic?'Intervalo armónico · las dos notas a la vez':staffMode==='up'?'Intervalo melódico ascendente':'Intervalo melódico descendente'):(harmonic?'Harmonic interval · both notes together':staffMode==='up'?'Ascending melodic interval':'Descending melodic interval');
  const lit=(i:number)=>endpoint(i);
  return <div key={staffMode} className={s.model} data-interval-staff={staffMode}>
- {!assessment&&<div className={s.modelHeading}><h4>{caption}</h4><Button variant="outline" onClick={()=>void play(staffMode)}>{es?`Escuchar ${harmonic?'intervalo armónico':staffMode==='up'?'melódico ascendente':'melódico descendente'}`:`Listen ${harmonic?'harmonic':staffMode==='up'?'melodic ascending':'melodic descending'}`}</Button></div>}
+ {!assessment&&<div className={s.modelHeading}><h4>{caption}</h4></div>}
  <div className={s.scroll} tabIndex={0} role="region" aria-label={`${title} · piano`}>
  <svg className={s.piano} viewBox={`0 0 ${pianoKeys.at(-1)!.x+130} 370`} role="group" aria-label={es?`Piano de ${intervalLabel(pianoKeys[0].pitch,true)} a ${intervalLabel(pianoKeys.at(-1)!.pitch,true)}`:`Piano from ${pianoKeys[0].pitch} to ${pianoKeys.at(-1)!.pitch}`}><g transform="translate(40 0)">
  {!assessment&&Array.from({length:item.semitones},(_,i)=>{const a=pianoKeys.find(k=>k.midi===firstKey.midi+i)!.x+5,b=pianoKeys.find(k=>k.midi===firstKey.midi+i+1)!.x-5;return <g key={i}><title>{intervalLabel(steps[i].from,es)}–{intervalLabel(steps[i].to,es)} · {es?(steps[i].chromatic?'semitono cromático':'semitono diatónico'):(steps[i].chromatic?'chromatic half step':'diatonic half step')}</title><path d={`M${a} 45 Q${(a+b)/2} 18 ${b} 45`} fill="none" stroke="var(--notation-guide)" strokeWidth="2.5"/><text x={(a+b)/2} y="18" textAnchor="middle" fontSize="15" fill="var(--notation-guide)">{steps[i].chromatic?'STc':'STd'}</text></g>})}
@@ -59,7 +59,9 @@ export function IntervalExampleView({item,settings,playback,standaloneFirst=fals
  <text x={harmonic&&item.id!=='P1'?410:x} y={harmonic&&item.id!=='P1'?205+position*26:205} textAnchor="middle" fontSize="20" fill="currentColor">{intervalLabel(p,es)}</text></g>})}
  {!assessment&&!harmonic&&<path d="M250 230 Q410 263 570 230" fill="none" stroke={item.semitones===1?'var(--notation-guide)':'var(--notation-accent)'} strokeWidth="2"/>}
  {!assessment&&<text x="410" y={harmonic?272:280} textAnchor="middle" fontSize="18" fill={item.semitones===1?'var(--notation-guide)':'var(--notation-accent)'}>{item.semitones===1?(es?'Un semitono':'One half step'):distance}</text>}
- </svg></div></div>})}
+ </svg></div>
+ {!assessment&&<div className={s.modelHeading}><Button variant="outline" onClick={()=>void play(staffMode)}>{es?`Escuchar ${harmonic?'intervalo armónico':staffMode==='up'?'melódico ascendente':'melódico descendente'}`:`Listen ${harmonic?'harmonic':staffMode==='up'?'melodic ascending':'melodic descending'}`}</Button></div>}
+ </div>})}
  {!assessment&&<><p className={s.legend}>{es?'Los arcos verdes muestran cada semitono. El corchete anaranjado abarca todo el intervalo e indica su distancia total: T = tono; ST = semitono. Cada tono reúne dos semitonos.':'Green arcs show each half step. The orange bracket spans the entire interval and gives its total distance: T = whole step; ST = half step. Each whole step contains two half steps.'}</p>
  <div className={s.actions}><Button variant="outline" disabled={!demo.playing&&!playback?.playing} onClick={()=>{demo.stop();playback?.stop()}}>{es?'Detener':'Stop'}</Button></div>
  <p className={s.legend}>{es?'Melódico: las notas suenan una después de la otra. Armónico: las dos notas suenan simultáneamente. Cada pentagrama tiene su piano de referencia.':'Melodic: notes sound one after the other. Harmonic: both notes sound simultaneously. Each staff has its own reference piano.'}</p>

@@ -142,12 +142,20 @@
 .bookProse th{font-weight:700}
 .bookProse h3{margin-top:24px;margin-bottom:10px;font-size:19px;font-weight:750}
 
-.listeningExamples{display:grid;gap:32px;width:100%;min-width:0}.listeningExample{min-width:0}.exampleHeader{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:12px}.exampleHeader>div{flex:1;min-width:0}.exampleHeader h3{color:var(--manual-green);font-size:clamp(17px,1.5vw,22px);font-weight:700;margin:0 0 8px}.exampleHeader p{font-size:15px;line-height:1.6;margin:0}.exampleHeader>button{flex:0 1 310px;min-width:220px}.listeningExample>svg{display:block;width:100%;height:auto;max-height:none!important}@media(max-width:700px){.exampleHeader{flex-direction:column;align-items:stretch;gap:12px}.exampleHeader>button{flex:auto;min-width:0;width:100%}}
+.listeningExamples{display:grid;gap:20px;width:100%;min-width:0}
+.listeningExample{min-width:0}
+.exampleHeader{text-align:left;margin-bottom:12px}
+.exampleHeader h3{color:var(--manual-green);font-size:clamp(17px,1.5vw,22px);font-weight:700;margin:0 0 8px}
+.exampleHeader p{font-size:15px;line-height:1.6;margin:0}
+.listeningExample>svg{display:block;width:100%;height:auto;max-height:none!important}
 
 /* Each independent example clips its source engraving to its own viewport. */
 .listeningExample svg[data-standard-staff]{overflow:hidden}
 
-.exampleHeader>.examplePlayback{flex:0 1 310px;min-width:220px;display:flex;flex-direction:column;gap:8px}.examplePlayback>button{width:100%}.examplePlayback label{line-height:1.4}@media(max-width:700px){.exampleHeader>.examplePlayback{flex:auto;min-width:0;width:100%}}
+.examplePlayback{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;margin-top:8px}
+.examplePlayback label{line-height:1.4}
+.sharedPlayback{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:center;align-items:flex-start}
+
 
 /* Score rows keep legible engraving at narrow widths instead of shrinking. */
 .diagram:has([data-staff-viewport]),.noteMaps{min-width:0;width:100%}
@@ -186,7 +194,7 @@
 .bookProse [data-accidental-symbol] { font-size:1.5em; line-height:0; vertical-align:-.04em; font-weight:400; }
 
 .diagramCaption{padding:0 40px;margin-bottom:8px}.diagramCaption>h3{color:var(--manual-green);font-size:20px;font-weight:700;margin-bottom:16px}.diagramCaption .bookProse h3{font-size:18px;margin-bottom:10px}.diagramCaption .bookProse{font-size:16px;line-height:1.65}@media(max-width:639px){.diagramCaption{padding-inline:12px}}
-.listeningExample>.bookProse{margin-bottom:28px;line-height:1.65;font-size:16px}
+.exampleHeader>.bookProse{margin-top:12px;line-height:1.65;font-size:16px}
 
 /* Compact key-signature references, shared by lesson and preview surfaces. */
 .bookProse>div:has(>[data-key-signature-reference]){padding:0;border:0;background:transparent;overflow:visible}
@@ -207,18 +215,8 @@
 .sheet summary{padding:8px 12px;cursor:pointer}
 
 /* The rule closes the staff and its own listening controls as one unit. */
-.listeningExamples{gap:20px}
 .listeningExample>.noteMaps{min-height:0;padding:0;gap:0}
-.listeningExample>.exampleHeader{margin:8px 0 0}
-.exampleHeader>.examplePlayback{flex-basis:360px;align-items:center;gap:4px}
 .examplePlayback>div:has(> [data-listen-example]){margin-block:0}
-@media(max-width:700px){
- .exampleHeader>.examplePlayback{flex-basis:auto}
- .exampleHeader>div:first-child{display:contents}
- .exampleHeader h3{margin-bottom:0}
- .exampleHeader p{order:1}
-}
-.listeningExamples[data-shared-graphic]>.listeningExample:not(:last-child){border-bottom:0;padding-bottom:0}
 .diagram:has(> div > [data-listen-example],> div > div > [data-listen-example]),
 .listeningExample,.ligatureCompactScore{
  padding-bottom:16px;

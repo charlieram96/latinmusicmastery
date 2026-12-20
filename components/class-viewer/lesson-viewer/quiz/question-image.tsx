@@ -7,6 +7,7 @@ import { engravedStaves, staffDisplayWidth, staffSize } from '@/lib/solfeo/staff
 import { useCourseVoice } from '@/components/solfeo/aurielle-provider'
 import { assessmentHeads } from '@/lib/solfeo/assessment-heads'
 import { assessmentScore } from '@/lib/solfeo/assessment-score'
+import { useTranslation } from '@/components/language-provider'
 import { AudioPrompt } from './audio-prompt'
 import styles from './question-image.module.css'
 
@@ -65,9 +66,12 @@ export function QuestionImage({ src, alt, className }: { src: string; alt: strin
     return () => { active = false }
   }, [src])
   const width = size?.src === src ? size.width : undefined
+  const {locale}=useTranslation()
   const course=useCourseVoice()
   const score=course.choose && assessmentScore(src)
-  return <><div className={styles.frame} data-staff-viewport={width ? true : undefined} tabIndex={width ? 0 : undefined} data-standard-staff-image={width ? '' : undefined}>
+  return <>
+    {score&&src.includes('/examen-modulo-8/')&&src.endsWith('.svg')&&<p className="text-xs">{locale==='es'?'Escucha los compases escritos en orden, sin repeticiones ni saltos.':'Listen in written order, without repeats or jumps.'}</p>}
+  <div className={styles.frame} data-staff-viewport={width ? true : undefined} tabIndex={width ? 0 : undefined} data-standard-staff-image={width ? '' : undefined}>
     {score&&size?.src===src&&size.heads.length>0?
       <div className={styles.engraving} style={staffSize(size.width)}>
         <img src={size.image} alt={alt} className={className}/>
