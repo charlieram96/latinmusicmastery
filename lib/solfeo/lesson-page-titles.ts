@@ -13,7 +13,7 @@ export function lessonPageOrder(titles:string[],module:number,lesson:number,es:b
   pages.push({kind:'history',title:es?'Historia de las claves':'History of clefs'})
   // The manual appends the tracing demonstration after the note positions.
   if(content[writingIndex])pages.push(...content.splice(writingIndex,1))
-  pages.push({kind:'octave',title:es?'Octavas y referencias del piano':'Octaves and piano references'})
+  pages.push({kind:'octave',title:es?'El nombre y la altura de las notas musicales':'Note names and pitch'})
  }
  if(module===1&&lesson===5)pages.push(
   {kind:'history',title:es?'Origen de las figuras musicales':'Origins of note values'},

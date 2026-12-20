@@ -88,16 +88,21 @@ it('uses one selector for staff and keyboard, cancels on change, and never displ
   await hit()
   expect(vocals).toHaveLength(3)
 })
-it.each([false,true])('plays the eight 1.3 octave buttons with either voice or piano (kids=%s)',async kids=>{
-  const pitches=['C4','D4','E4','F4','G4','A4','B4','C5']
+it.each([false,true])('plays all three G registers in lesson 1.5 with either voice or piano (kids=%s)',async kids=>{
+  const pitches=['G3','G4','G5']
   act(()=>root.render(<AurielleProvider id="local-solfeo-kids-m01-c03">
     <LessonSoundChoice/>
     <OctaveReferencePage kids={kids}/>
   </AurielleProvider>))
   const buttons=Array.from(host.querySelectorAll<HTMLButtonElement>('button[data-pitch]'))
   expect(buttons.map(b=>b.dataset.pitch)).toEqual(pitches)
-  expect(buttons.map(b=>b.textContent)).toEqual(['Do1','Re2','Mi3','Fa4','Sol5','La6','Si7','Do8'])
-  expect(new Set(buttons.map(b=>b.ariaLabel)).size).toBe(8)
+  expect(buttons.map(b=>b.querySelector('strong')?.textContent)).toEqual(['Sol3','Sol4','Sol5'])
+  expect(buttons.map(b=>b.ariaLabel)).toEqual(['Escuchar Sol3 · Más grave','Escuchar Sol4 · Nuestra referencia','Escuchar Sol5 · Más agudo'])
+  const intro=host.textContent!.split('Ver en el piano · toca una referencia')[0]
+  expect(intro).toContain('El nombre y la altura de las notas musicales')
+  expect(intro).toContain('← Más grave — Fa4 · SOL4 · La4 — Más agudo →')
+  expect(intro).not.toMatch(/octava|frecuencia|intervalo/i)
+  expect(host.textContent).toContain('Sol4: nuestro punto de partida')
   for(const singer of ['aurielle','liam'] as const){
     act(()=>option(singer==='liam'?'Voz masculina humana':'Voz femenina humana').click())
     for(const pitch of pitches){
@@ -108,7 +113,7 @@ it.each([false,true])('plays the eight 1.3 octave buttons with either voice or p
       expect(vocals.at(-1)?.start).toHaveBeenCalledWith(expect.any(Number),expected.from,expect.any(Number))
     }
   }
-  expect(vocals).toHaveLength(16)
+  expect(vocals).toHaveLength(6)
   expect(piano).toHaveLength(0)
   act(()=>option('Piano').click())
   expect(vocals.at(-1)?.stop).toHaveBeenCalledOnce()
@@ -120,7 +125,8 @@ it.each([false,true])('plays the eight 1.3 octave buttons with either voice or p
       expect(Array.from(host.querySelectorAll('button[data-sounding="true"]'))).toEqual([button])
     }
     expect(piano.map(n=>n.frequency.value)).toEqual(pitches.map(p=>lessonNote(p).frequency))
-    expect(piano[7].frequency.value).toBeCloseTo(2*piano[0].frequency.value)
+    expect(piano[1].frequency.value).toBeCloseTo(392,1)
+    expect(piano[2].frequency.value).toBeCloseTo(4*piano[0].frequency.value)
     act(()=>{vi.advanceTimersByTime(1000)})
     expect(host.querySelector('[data-sounding]')).toBeNull()
   }finally{vi.useRealTimers()}
