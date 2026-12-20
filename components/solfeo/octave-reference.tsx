@@ -1,6 +1,7 @@
 'use client'
-import {useEffect,useRef,useState} from 'react'
-import {Volume2} from 'lucide-react'
+import {useEffect,useId,useRef,useState} from 'react'
+import {Volume2,ZoomIn,ZoomOut} from 'lucide-react'
+import {BookKeyGradients,BookWhiteKey,BookBlackKey} from './book-piano'
 import {useTranslation} from '@/components/language-provider'
 import {Button} from '@/components/ui/button'
 import {Dialog,DialogContent,DialogTitle,DialogDescription} from '@/components/ui/dialog'
@@ -21,28 +22,16 @@ function label(note:string,es:boolean){return es?names[letters.indexOf(note[0])]
 const pianoWhite=Array.from({length:57},(_,i)=>letters[i%7]+Math.floor(i/7))
  .filter(n=>lessonNote(n).midi>=21&&lessonNote(n).midi<=108)
 const registers=pianoWhite.filter(n=>n[0]==='G').map(lessonNote)
-function FullPianoKeyboard({selected,es,enlarged=false,onPlay,sounding=false,onlyG=false}:{onlyG?:boolean;selected:string|null;es:boolean;enlarged?:boolean;onPlay:(note:string)=>void;sounding?:boolean}){
+function FullPianoKeyboard({selected,es,enlarged=false,onPlay,sounding=false}:{selected:string|null;es:boolean;enlarged?:boolean;onPlay:(note:string)=>void;sounding?:boolean}){
  const index=selected?pianoWhite.indexOf(selected):-1
  const position=(index+.5)/pianoWhite.length*100
  return <div className={`${s.fullPiano} ${enlarged?s.enlarged:''}`}>
- {!onlyG&&<div className={s.keyPointer}>{index>=0&&<span style={{left:`${position}%`,transform:index===0?'none':index===51?'translateX(-100%)':'translateX(-50%)'}}>{label(selected!,es)} ↓</span>}</div>}
+ <div className={s.keyPointer}>{index>=0&&<span style={{left:`${position}%`,transform:index===0?'none':index===51?'translateX(-100%)':'translateX(-50%)'}}>{label(selected!,es)} ↓</span>}</div>
  <svg viewBox="0 0 1560 160" preserveAspectRatio="none" role="group" aria-label={es?`Piano completo de 88 teclas, de La0 a Do8${index>=0?'; '+label(selected!,es)+' resaltado':''}`:`Complete 88-key piano, A0 to C8${index>=0?'; '+selected+' highlighted':''}`}>
- {pianoWhite.map((n,i)=>{
-  const playable=onlyG?n[0]==='G':n===selected
-  const lit=n===selected&&sounding
-  const fill=onlyG?(lit?'#f6a83d':playable?'#f6d49b':'#fffaf1'):playable?(lit?'#ffbb55':'#ff921c'):'#fffdf8'
-  return <rect key={n} data-piano-white={n} role={playable?'button':undefined} tabIndex={playable?0:undefined}
-    aria-label={playable?(es?`Escuchar ${label(n,es)} en el piano`:`Play ${n} on the piano`):undefined}
-    data-sounding={lit||undefined} style={{cursor:playable?'pointer':undefined}}
-    onClick={playable?()=>onPlay(n):undefined} onKeyDown={playable?e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onPlay(n)}}:undefined}
-    x={i*30+1} y="1" width="28" height="158" rx="2" fill={fill} stroke={onlyG?'#555963':'#555'}/>
- })}
- {pianoWhite.slice(0,-1).map((n,i)=>'CDFGA'.includes(n[0])?<rect key={n} data-piano-black={n[0]+'#'+n.slice(1)} x={i*30+20} y="1" width="18" height="98" rx="2" fill={onlyG?'#191c22':'#292632'}/>:null)}
+ {pianoWhite.map((n,i)=><rect key={n} data-piano-white={n} role={n===selected?'button':undefined} tabIndex={n===selected?0:undefined} aria-label={n===selected?`${es?'Escuchar':'Play'} ${label(n,es)} en el piano`:undefined} data-sounding={n===selected&&sounding||undefined} style={{cursor:n===selected?'pointer':undefined}} onClick={()=>{if(n===selected)onPlay(n)}} onKeyDown={e=>{if(n===selected&&(e.key==='Enter'||e.key===' ')){e.preventDefault();onPlay(n)}}} x={i*30+1} y="1" width="28" height="158" rx="2" fill={n===selected?(sounding?'#ffbb55':'#ff921c'):'#fffdf8'} stroke="#555"/>)}
+ {pianoWhite.slice(0,-1).map((n,i)=>'CDFGA'.includes(n[0])?<rect key={n} data-piano-black={n[0]+'#'+n.slice(1)} x={i*30+20} y="1" width="18" height="98" rx="2" fill="#292632"/>:null)}
  </svg>
- {onlyG?<div className={s.registerLabels}>{registers.map(({name})=>
-  <button type="button" key={name} style={{left:`${(pianoWhite.indexOf(name)+.5)/pianoWhite.length*100}%`}}
-   className={name===selected?s.litLabel:undefined} onClick={()=>onPlay(name)}>{label(name,es)}</button>
- )}</div>:<div className={s.octaveLabels}>{pianoWhite.map((n,i)=>n[0]==='C'?<span key={n} style={{left:`${(i+.5)/52*100}%`,transform:i===51?'translateX(-100%)':'translateX(-50%)'}}>{label(n,es)}</span>:null)}</div>}
+ <div className={s.octaveLabels}>{pianoWhite.map((n,i)=>n[0]==='C'?<span key={n} style={{left:`${(i+.5)/52*100}%`,transform:i===51?'translateX(-100%)':'translateX(-50%)'}}>{label(n,es)}</span>:null)}</div>
  </div>
 }
 /** Local vector keyboard: no remote media or embedded external page. */
@@ -72,6 +61,70 @@ export function PianoReferences({compact=false}:{compact?:boolean}){
  <p className={s.small}>{es?'Ilustración didáctica local · numeración científica de alturas.':'Local teaching illustration · scientific pitch notation.'}</p>
  </DialogContent></Dialog></div>
 }
+function RegisterPiano({es,current,selected,onPlay}:{es:boolean;current:string|null;selected:string;onPlay:(note:string)=>void}){
+ const id=useId()
+ const [overview,setOverview]=useState(false)
+ const lastNote=useRef(selected)
+ useEffect(()=>{lastNote.current=selected},[selected])
+ const scroll=useRef<HTMLDivElement>(null)
+ function centerKey(note:string){
+  const row=scroll.current
+  if(row&&row.clientWidth)row.scrollLeft=(pianoWhite.indexOf(note)+.5)/pianoWhite.length*row.scrollWidth-row.clientWidth/2
+ }
+ useEffect(()=>{
+  const row=scroll.current
+  if(!row||!current)return
+  const x=(pianoWhite.indexOf(current)+.5)/pianoWhite.length*row.scrollWidth-row.scrollLeft
+  const margin=row.clientWidth*.05+row.scrollWidth/pianoWhite.length/2
+  if(x<margin||x>row.clientWidth-margin)centerKey(current)
+ },[current])
+ useEffect(()=>{
+  const row=scroll.current
+  if(!row||typeof ResizeObserver==='undefined')return
+  const observer=new ResizeObserver(()=>centerKey(lastNote.current))
+  observer.observe(row)
+  return ()=>observer.disconnect()
+ },[overview])
+ const Zoom=overview?ZoomIn:ZoomOut
+ return <details className={piano.root} onToggle={e=>{if(e.currentTarget.open)centerKey(selected)}}>
+  <summary>{es?'Ver en el piano':'View on the piano'}</summary>
+  <div className={s.keyboardArt}>
+   <div className={s.registerScroll} ref={scroll} role="region" aria-label={es?'Los siete Sol del piano':'The seven Gs on the piano'}>
+    <div className={overview?s.overview:s.registerPiano}>
+     <svg viewBox={`0 0 ${pianoWhite.length*50} 164`} preserveAspectRatio="none" role="group"
+      aria-label={es?`Piano completo de 88 teclas, de La0 a Do8${current?'; '+label(current,es)+' resaltado':''}`:`Complete 88-key piano, A0 to C8${current?'; '+current+' highlighted':''}`}>
+      <defs><BookKeyGradients id={id}/></defs>
+      <path d="M0 27H2600" stroke="#f47a0b" strokeWidth="5"/>
+      {pianoWhite.map((note,i)=>{
+       const sol=note[0]==='G',ink=sol?'#f47a0b':'#6b6158'
+       const name=sol?label(note,es):label(note[0],es)
+       return <g key={note} transform={`translate(${i*50+25} 29)`} data-piano-white={note}
+        role={sol?'button':undefined} tabIndex={sol?0:undefined} data-sounding={current===note||undefined}
+        aria-label={sol?(es?`Escuchar ${name} en el piano`:`Play ${name} on the piano`):undefined}
+        onClick={sol?()=>onPlay(note):undefined}
+        onKeyDown={sol?e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onPlay(note)}}:undefined}>
+        <line y1="-29" y2="-12" stroke={ink} strokeOpacity={sol ? .8 : .45} strokeWidth="1.3" strokeDasharray="2 5"/>
+        <circle cy="-12" r="2.6" fill={ink}/>
+        <BookWhiteKey id={id} orange={sol} name={overview?'':name}/>
+       </g>
+      })}
+      {pianoWhite.slice(0,-1).map((note,i)=>'CDFGA'.includes(note[0])&&
+       <g key={note} data-piano-black={note[0]+'#'+note.slice(1)} transform={`translate(${(i+1)*50} 29)`}>
+        <BookBlackKey id={id}/>
+       </g>)}
+     </svg>
+     {overview&&<div className={s.registerLabels}>{registers.map(({name})=>
+      <button type="button" key={name} style={{left:`${(pianoWhite.indexOf(name)+.5)/pianoWhite.length*100}%`}}
+       className={name===current?s.litLabel:undefined} onClick={()=>onPlay(name)}>{label(name,es)}</button>
+     )}</div>}
+    </div>
+   </div>
+   <button type="button" className={s.zoom} onClick={()=>setOverview(value=>!value)}>
+    <Zoom size={16} aria-hidden="true"/>{overview?(es?'Ampliar teclado':'Enlarge keyboard'):(es?'Ver las 88 teclas':'Show all 88 keys')}
+   </button>
+  </div>
+ </details>
+}
 export function OctaveReferencePage({kids=false}:{kids?:boolean}){
  const {locale}=useTranslation(),es=locale==='es'
  const audio=useNoteDemonstration({metronome:false,countInBars:0})
@@ -80,16 +133,12 @@ export function OctaveReferencePage({kids=false}:{kids?:boolean}){
  <h3>{es?'¿Qué es una octava?':'What is an octave?'}</h3><p>{es?'La distancia musical entre dos notas se llama intervalo. Una octava justa separa una nota de la siguiente aparición del mismo nombre y alteración, hacia el agudo o hacia el grave. De un Do al siguiente Do contamos ocho nombres, incluyendo ambos extremos.':'The musical distance between two notes is an interval. A perfect octave separates a note from the next occurrence of the same name and accidental, higher or lower. From one C to the next C, we count eight note names, including both ends.'}</p></>
  const more=<><p>{es?'Al subir una octava, la frecuencia se duplica; al bajar, se reduce a la mitad. La frecuencia es el número de vibraciones por segundo.':'Going up an octave doubles the frequency; going down halves it. Frequency is the number of vibrations per second.'}</p><p>{es?'La notación científica añade un número para identificar cada octava. En este curso, Do4 es el Do central. El número cambia al llegar al siguiente Do: después de Si4 viene Do5. El número no indica una línea ni una duración.':'Scientific pitch notation adds a number to identify each octave. In this course, C4 is middle C. The number changes at the next C: B4 is followed by C5. It does not indicate a staff line or a duration.'}</p><p>{es?'Como referencia acústica, Do0 corresponde aproximadamente a 16,35 Hz, usando La4 = 440 Hz. Está cerca del extremo inferior de la audición humana, sin ser un límite exacto para todas las personas. El piano estándar de 88 teclas abarca desde La0 hasta Do8.':'As an acoustic reference, C0 is approximately 16.35 Hz with A4 = 440 Hz. It is near the lower end of human hearing, not an exact limit for everyone. A standard 88-key piano spans A0 to C8.'}</p></>
  const descriptions:Record<string,string>=es?{G1:'Más grave',G4:'Nuestra referencia',G7:'Más agudo'}:{G1:'Lowest',G4:'Our reference',G7:'Highest'}
- const scroll=useRef<HTMLDivElement>(null)
+ const [selected,setSelected]=useState('G4')
  const current=registers.find((_,i)=>i===audio.active)?.name??null
- function centerKey(note:string){
-  const row=scroll.current
-  if(row&&row.clientWidth)row.scrollLeft=(pianoWhite.indexOf(note)+.5)/pianoWhite.length*row.scrollWidth-row.clientWidth/2
- }
- useEffect(()=>{if(current)centerKey(current)},[current])
  function play(note:string){
   const index=registers.findIndex(n=>n.name===note)
   if(index<0)return
+  setSelected(note)
   const {name:pitch,frequency}=registers[index]
   void audio.play([{pitch,frequency,beats:1.5,index}],{preview:true})
  }
@@ -109,14 +158,7 @@ export function OctaveReferencePage({kids=false}:{kids?:boolean}){
    </button>
   })}
  </div>
- <details className={piano.root} onToggle={e=>{if(e.currentTarget.open)centerKey(current??'G4')}}>
-  <summary>{es?'Ver en el piano':'View on the piano'}</summary>
-  <div className={piano.scroll} ref={scroll} role="region" aria-label={es?'Los siete Sol del piano':'The seven Gs on the piano'}>
-   <div className={s.registerPiano}>
-    <FullPianoKeyboard es={es} selected={current} sounding={current!==null} onlyG onPlay={play}/>
-   </div>
-  </div>
- </details>
+ <RegisterPiano es={es} selected={selected} current={current} onPlay={play}/>
  <p><em>{es?'Escucha los siete sonidos y observa cómo cambia su altura, aunque conservan el mismo nombre.':'Listen to the seven notes and notice how their pitch changes even though their name stays the same.'}</em></p>
  <h3>{es?'¿Por qué utilizamos números?':'Why do we use numbers?'}</h3>
  <p>{es?'Para distinguir los sonidos que tienen el mismo nombre, utilizamos un sistema de identificación que consiste en añadir un número al nombre de cada nota musical. Este número indica el registro al que pertenece.':'To distinguish pitches that share a name, we add a number to each note name. This number identifies its register.'}</p>

@@ -1,3 +1,4 @@
+import {BookKeyGradients,BookWhiteKey,BookBlackKey} from './book-piano'
 import { useId } from 'react'
 import { BookOpen, Ear, Play, Target } from 'lucide-react'
 import { ModuleChapterArt } from './module-chapter-art'
@@ -19,9 +20,7 @@ function Octave({ es }: { es: boolean }) {
       </linearGradient>
       <mask id={id+'edges'}><rect width="600" height="400" fill={paint('fade')}/></mask>
       <radialGradient id={id+'glow'}><stop stopColor={hot} stopOpacity=".45"/><stop offset="1" stopColor={hot} stopOpacity="0"/></radialGradient>
-      {['white','hot','black'].map((key,i)=><linearGradient key={key} id={id+key} x1="0" y1="0" x2="0" y2="1">
-        <stop stopColor={['#fff','#ffd29a','#3b2f27'][i]}/><stop offset="1" stopColor={['#efe6da','#f59331','#120e0b'][i]}/>
-      </linearGradient>)}
+      <BookKeyGradients id={id}/>
     </defs>
     <g mask={paint('edges')}>
       <g stroke="var(--notation-staff)" strokeWidth="1.3">{[100,117,134,151,168].map(y=><line key={y} y1={y} y2={y} x2="600"/>)}</g>
@@ -42,12 +41,12 @@ function Octave({ es }: { es: boolean }) {
       })}
       <rect y="247" width="600" height="5" fill={hot}/>
       {names.map((name,i)=><g key={i} transform={'translate('+ i*50 +' 252)'} opacity={i<3 || i>10 ? .55 : 1}>
-        <path d="M-24 0H24V124Q24 132 16 132H-16Q-24 132 -24 124Z" fill={paint(i===3 || i===10 ? 'hot':'white')} stroke="#4a301648"/>
-        <text y="115" fontSize="14.5" fontWeight="800" fontFamily="var(--course-head)" fill="#392820" textAnchor="middle">{name}</text>
+        <BookWhiteKey id={id} orange={i===3 || i===10} name={name}/>
       </g>)}
       {names.slice(0,-1).map((name,i)=>name!=='Mi' && name!=='Si' &&
-        <path key={i} transform={'translate('+(i*50+25)+' 252)'} d="M-14 0H14V77Q14 82 9 82H-9Q-14 82 -14 77Z"
-          opacity={i<3 || i>=10 ? .6 : 1} fill={paint('black')}/>)}
+        <g key={i} transform={'translate('+(i*50+25)+' 252)'} opacity={i<3 || i>=10 ? .6 : 1}>
+          <BookBlackKey id={id}/>
+        </g>)}
     </g>
   </svg>
 }

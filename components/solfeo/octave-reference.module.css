@@ -13,11 +13,20 @@
 .fullPiano{width:100%;min-width:0}.fullPiano svg{display:block;width:100%;height:150px}.keyPointer{height:34px;position:relative;font-size:15px;font-weight:750;color:#b25400}.keyPointer span{position:absolute;white-space:nowrap;top:0}.octaveLabels{position:relative;height:25px;font-size:12px}.octaveLabels span{position:absolute;top:5px;white-space:nowrap}.pianoHeading{text-align:center;font-size:14px;font-weight:650;margin-top:10px}.pianoEndpoints{display:flex;justify-content:space-between;gap:16px;font-size:13px;color:hsl(var(--muted-foreground))}.pianoEndpoints span:last-child{text-align:right}.pianoActions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:12px 0}.outsidePiano{padding:12px;border:1px dashed #c88334;border-radius:12px;background:#fff4df;color:#694321}.enlarged{min-width:1400px}.keyboardScroll .fullPiano svg{height:170px}.keyboardScroll:focus-visible{outline:2px solid hsl(var(--primary));outline-offset:3px}@media(max-width:600px){.fullPiano svg{height:100px}.octaveLabels{font-size:10px}.pianoEndpoints{font-size:11px}.keyPointer{font-size:14px}.pianoActions button{min-height:44px}}
 
 .legend{text-align:center;text-wrap:balance}
-.registerPiano{min-width:728px;padding:6px 10px 0}
-.registerPiano svg{height:112px}
-.registerPiano rect[role=button]:is(:hover,:focus-visible){fill:#ffb552;stroke:#a94909;stroke-width:3px}
+.keyboardArt{background:linear-gradient(160deg,#fdf3e4,#fce9d3);color:#392820;padding:8px 0 10px}
+.registerScroll{overflow-x:auto;scrollbar-width:thin;scrollbar-color:#db9b5c transparent;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.registerScroll:has(.overview){mask-image:none}
+.registerPiano{width:clamp(2028px,300cqi,3224px)}
+.registerPiano svg,.overview svg{display:block;width:100%;height:auto}
+.overview svg{height:clamp(78px,13cqi,120px)}
+.keyboardArt [role=button]{cursor:pointer;touch-action:manipulation}
+.keyboardArt [role=button]:is(:hover,:focus-visible) path{stroke:#9c4a08;stroke-width:2}
+.keyboardArt [data-sounding=true] path{fill:#ff8616;stroke:#a34500;stroke-width:2.5}
+.keyboardArt [data-sounding=true] circle{r:5px}
+.zoom{display:flex;align-items:center;gap:6px;min-height:38px;margin:6px auto 0;padding:4px 12px;border:1px solid #e58e3c;border-radius:9px;font-size:14px;font-weight:650;cursor:pointer}
+.zoom:hover{background:#ffddb4}
 .registerLabels{position:relative;height:46px}
-.registerLabels button{position:absolute;transform:translateX(-50%);min-width:48px;min-height:44px;cursor:pointer;font-size:14px;font-weight:700;border-radius:8px}
+.registerLabels button{position:absolute;transform:translateX(-50%);width:min(12%,54px);min-height:44px;cursor:pointer;font-size:14px;font-weight:700;border-radius:8px}
 .registerLabels button:hover,.registerLabels .litLabel{color:#301b0d;background:#f6a83d}
 @container (max-width:610px){
  .sequence{grid-template-columns:repeat(3,minmax(0,1fr))}
