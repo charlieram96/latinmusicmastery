@@ -61,7 +61,12 @@ export function PianoReferences({compact=false}:{compact?:boolean}){
  <p className={s.small}>{es?'Ilustración didáctica local · numeración científica de alturas.':'Local teaching illustration · scientific pitch notation.'}</p>
  </DialogContent></Dialog></div>
 }
-function RegisterPiano({es,current,selected,onPlay}:{es:boolean;current:string|null;selected:string;onPlay:(note:string)=>void}){
+export function RegisterPiano({es,current,selected,onPlay,journey,panelRef}:{
+ es:boolean;current:string|null;selected:string;onPlay:(note:string)=>void
+ journey?:{title:string;pitches:readonly string[]}
+ panelRef?:(panel:HTMLDetailsElement|null)=>void
+}){
+ const targets=journey?.pitches??registers.map(n=>n.name)
  const id=useId()
  const [overview,setOverview]=useState(false)
  const lastNote=useRef(selected)
@@ -86,26 +91,28 @@ function RegisterPiano({es,current,selected,onPlay}:{es:boolean;current:string|n
   return ()=>observer.disconnect()
  },[overview])
  const Zoom=overview?ZoomIn:ZoomOut
- return <details className={piano.root} onToggle={e=>{if(e.currentTarget.open)centerKey(selected)}}>
+ return <details ref={panelRef} className={piano.root} onToggle={e=>{if(e.currentTarget.open)centerKey(selected)}}>
   <summary>{es?'Ver en el piano':'View on the piano'}</summary>
   <div className={s.keyboardArt}>
-   <div className={s.registerScroll} ref={scroll} role="region" aria-label={es?'Los siete Sol del piano':'The seven Gs on the piano'}>
+   <div className={s.registerScroll} ref={scroll} role="region" aria-label={journey?`Piano · ${journey.title}`:(es?'Los siete Sol del piano':'The seven Gs on the piano')}>
     <div className={overview?s.overview:s.registerPiano}>
      <svg viewBox={`0 0 ${pianoWhite.length*50} 164`} preserveAspectRatio="none" role="group"
       aria-label={es?`Piano completo de 88 teclas, de La0 a Do8${current?'; '+label(current,es)+' resaltado':''}`:`Complete 88-key piano, A0 to C8${current?'; '+current+' highlighted':''}`}>
       <defs><BookKeyGradients id={id}/></defs>
       <path d="M0 27H2600" stroke="#f47a0b" strokeWidth="5"/>
       {pianoWhite.map((note,i)=>{
-       const sol=note[0]==='G',ink=sol?'#f47a0b':'#6b6158'
-       const name=sol?label(note,es):label(note[0],es)
+       const playable=targets.includes(note)
+       const marked=journey?note==='G4':playable
+       const ink=marked?'#f47a0b':'#6b6158'
+       const name=playable?label(note,es):label(note[0],es)
        return <g key={note} transform={`translate(${i*50+25} 29)`} data-piano-white={note}
-        role={sol?'button':undefined} tabIndex={sol?0:undefined} data-sounding={current===note||undefined}
-        aria-label={sol?(es?`Escuchar ${name} en el piano`:`Play ${name} on the piano`):undefined}
-        onClick={sol?()=>onPlay(note):undefined}
-        onKeyDown={sol?e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onPlay(note)}}:undefined}>
-        <line y1="-29" y2="-12" stroke={ink} strokeOpacity={sol ? .8 : .45} strokeWidth="1.3" strokeDasharray="2 5"/>
+        role={playable?'button':undefined} tabIndex={playable?0:undefined} data-sounding={current===note||undefined}
+        aria-label={playable?(es?`Escuchar ${name} en el piano`:`Play ${name} on the piano`):undefined}
+        onClick={playable?()=>onPlay(note):undefined}
+        onKeyDown={playable?e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onPlay(note)}}:undefined}>
+        <line y1="-29" y2="-12" stroke={ink} strokeOpacity={marked ? .8 : .45} strokeWidth="1.3" strokeDasharray="2 5"/>
         <circle cy="-12" r="2.6" fill={ink}/>
-        <BookWhiteKey id={id} orange={sol} name={overview?'':name}/>
+        <BookWhiteKey id={id} orange={marked} name={overview?'':name}/>
        </g>
       })}
       {pianoWhite.slice(0,-1).map((note,i)=>'CDFGA'.includes(note[0])&&
@@ -113,8 +120,8 @@ function RegisterPiano({es,current,selected,onPlay}:{es:boolean;current:string|n
         <BookBlackKey id={id}/>
        </g>)}
      </svg>
-     {overview&&<div className={s.registerLabels}>{registers.map(({name})=>
-      <button type="button" key={name} style={{left:`${(pianoWhite.indexOf(name)+.5)/pianoWhite.length*100}%`}}
+     {overview&&<div className={journey?s.journeyLabels:s.registerLabels}>{targets.map(name=>
+      <button type="button" key={name} style={journey?undefined:{left:`${(pianoWhite.indexOf(name)+.5)/pianoWhite.length*100}%`}}
        className={name===current?s.litLabel:undefined} onClick={()=>onPlay(name)}>{label(name,es)}</button>
      )}</div>}
     </div>

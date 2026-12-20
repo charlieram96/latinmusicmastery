@@ -13,7 +13,7 @@
 .fullPiano{width:100%;min-width:0}.fullPiano svg{display:block;width:100%;height:150px}.keyPointer{height:34px;position:relative;font-size:15px;font-weight:750;color:#b25400}.keyPointer span{position:absolute;white-space:nowrap;top:0}.octaveLabels{position:relative;height:25px;font-size:12px}.octaveLabels span{position:absolute;top:5px;white-space:nowrap}.pianoHeading{text-align:center;font-size:14px;font-weight:650;margin-top:10px}.pianoEndpoints{display:flex;justify-content:space-between;gap:16px;font-size:13px;color:hsl(var(--muted-foreground))}.pianoEndpoints span:last-child{text-align:right}.pianoActions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:12px 0}.outsidePiano{padding:12px;border:1px dashed #c88334;border-radius:12px;background:#fff4df;color:#694321}.enlarged{min-width:1400px}.keyboardScroll .fullPiano svg{height:170px}.keyboardScroll:focus-visible{outline:2px solid hsl(var(--primary));outline-offset:3px}@media(max-width:600px){.fullPiano svg{height:100px}.octaveLabels{font-size:10px}.pianoEndpoints{font-size:11px}.keyPointer{font-size:14px}.pianoActions button{min-height:44px}}
 
 .legend{text-align:center;text-wrap:balance}
-.keyboardArt{background:linear-gradient(160deg,#fdf3e4,#fce9d3);color:#392820;padding:8px 0 10px}
+.keyboardArt{container-type:inline-size;background:linear-gradient(160deg,#fdf3e4,#fce9d3);color:#392820;padding:8px 0 10px}
 .registerScroll{overflow-x:auto;scrollbar-width:thin;scrollbar-color:#db9b5c transparent;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
 .registerScroll:has(.overview){mask-image:none}
 .registerPiano{width:clamp(2028px,300cqi,3224px)}
@@ -32,3 +32,7 @@
  .sequence{grid-template-columns:repeat(3,minmax(0,1fr))}
  .sequence button[data-pitch=G4]{grid-column:1/-1;justify-self:center;width:150px}
 }
+
+.journeyLabels{display:flex;justify-content:center;flex-wrap:wrap;gap:4px}
+.journeyLabels button{min-height:44px;min-width:44px;font-size:14px;font-weight:700;border-radius:8px;cursor:pointer}
+.journeyLabels button:hover,.journeyLabels .litLabel{background:#f6a83d}

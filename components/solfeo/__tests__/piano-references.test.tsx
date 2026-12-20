@@ -17,18 +17,18 @@ it('auditions only the selected key in both piano sizes and synchronizes the sta
  const render=()=>root.render(<><ClefNoteJourneys settings={{}}/><PianoReferences compact/></>)
  await act(async()=>render())
  await act(async()=>Array.from(host.querySelectorAll('button')).find(b=>b.textContent?.startsWith('Do4 '))!.click())
- const key=host.querySelector('[data-piano-white="C4"]')!
+ const key=host.querySelector('div > svg > rect[data-piano-white="C4"]')!
  expect(key.getAttribute('role')).toBe('button')
  await act(async()=>key.dispatchEvent(new MouseEvent('click',{bubbles:true})))
  expect(audio.play).toHaveBeenLastCalledWith([{pitch:'C4',frequency:lessonNote('C4').frequency,beats:1.5,index:0}],{preview:true})
  const calls=audio.play.mock.calls.length
- await act(async()=>host.querySelector('[data-piano-white="D4"]')!.dispatchEvent(new MouseEvent('click',{bubbles:true})))
+ await act(async()=>host.querySelector('div > svg > rect[data-piano-white="D4"]')!.dispatchEvent(new MouseEvent('click',{bubbles:true})))
  expect(audio.play).toHaveBeenCalledTimes(calls)
  audio.active=0
  await act(async()=>render())
  expect(host.querySelectorAll('[aria-label="Escuchar Do4"][data-sounding="true"]')).toHaveLength(2)
  await act(async()=>Array.from(host.querySelectorAll('button')).find(b=>b.textContent==='Ampliar teclado')!.click())
- const keys=host.querySelectorAll('[data-piano-white="C4"]')
+ const keys=host.querySelectorAll('rect[data-piano-white="C4"]')
  expect(keys).toHaveLength(2)
  await act(async()=>keys[1].dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true})))
  expect(audio.play).toHaveBeenCalledTimes(calls+1)

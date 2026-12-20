@@ -1,5 +1,5 @@
 'use client'
-import {useEffect,useState} from 'react'
+import {useEffect,useRef,useState} from 'react'
 import {REFERENCE_PITCH_EVENT} from '@/lib/solfeo/reference-pitch'
 import {useTranslation} from '@/components/language-provider'
 import {useLearningMode} from '@/components/learning-mode/store'
@@ -9,6 +9,7 @@ import {Button} from '@/components/ui/button'
 import {Volume2,Square} from 'lucide-react'
 import {lessonNote} from '@/lib/solfeo/notes'
 import {CLEF_NOTE_JOURNEYS} from '@/lib/solfeo/clef-note-journeys'
+import {RegisterPiano} from './octave-reference'
 import {TREBLE_CLEF_PATH} from './treble-clef-path'
 import {useNoteDemonstration,type DemonstrationSettings} from './use-note-demonstration'
 import {useBookTranslation} from './use-book-translation'
@@ -21,7 +22,10 @@ export function ClefNoteJourneys({settings,explanation=[]}:{settings:Demonstrati
  const [referencePitch,setReferencePitch]=useState<string|null>(null)
  useEffect(()=>{const receive=(event:Event)=>setReferencePitch((event as CustomEvent<string|null>).detail);window.addEventListener(REFERENCE_PITCH_EVENT,receive);return()=>window.removeEventListener(REFERENCE_PITCH_EVENT,receive)},[])
  const [audioError,setAudioError]=useState(false)
+ const panels=useRef<(HTMLDetailsElement|null)[]>([])
  const play=(row:number,only?:number)=>{
+  const panel=panels.current[row]
+  if(only!==undefined&&panel)panel.open=true
   const notes=CLEF_NOTE_JOURNEYS[row].notes.flatMap(([pitch],i)=>only===undefined||i===only?[{pitch,frequency:lessonNote(pitch).frequency,beats:1.5,index:row*10+i}]:[])
   setAudioError(false);void demo.play(notes,{preview:true}).catch(()=>{demo.stop();setAudioError(true)})
  }
@@ -32,6 +36,7 @@ export function ClefNoteJourneys({settings,explanation=[]}:{settings:Demonstrati
   {CLEF_NOTE_JOURNEYS.map((journey,row)=>{
    const playing=demo.playing&&demo.active!==null&&Math.floor(demo.active/10)===row
    const active=demo.active===null?undefined:journey.notes[demo.active-row*10]
+   const pitches=journey.notes.map(([pitch])=>pitch)
    return <section key={row} className={s.card} aria-label={es?journey.es:journey.en}>
     <header><h3><span>{row+1}</span>{es?journey.es:journey.en}</h3></header>
     <div className={s.scroll} tabIndex={0} role="region" aria-label={es?'Pentagrama interactivo; desliza horizontalmente si es necesario':'Interactive staff; scroll horizontally if needed'}>
@@ -53,6 +58,11 @@ export function ClefNoteJourneys({settings,explanation=[]}:{settings:Demonstrati
     </div>
     <div className={s.caption}><span>{row===0?(es?'↑ Ascendemos hacia sonidos más agudos.':'↑ Ascend toward higher sounds.'):row===1?(es?'↓ Descendemos hasta Do4, el Do central.':'↓ Descend to C4, middle C.'):(es?'Do4 → Do5: una octava completa.':'C4 → C5: one complete octave.')}</span><strong aria-live="polite">{active?(es?active[1]:active[0]):' '}</strong></div>
     <div className="mt-2 flex justify-center"><Button variant="outline" onClick={()=>playing?demo.stop():play(row)} aria-label={`${playing?(es?'Detener':'Stop'):(es?'Escuchar':'Listen to')} ${es?journey.es:journey.en}`}>{playing?<Square size={16}/>:<Volume2 size={16}/>} {playing?(es?'Detener':'Stop'):(es?'Escuchar recorrido':'Listen to journey')}</Button></div>
+    <RegisterPiano es={es} panelRef={panel=>{panels.current[row]=panel}}
+     journey={{title:es?journey.es:journey.en,pitches}}
+     selected={active?.[0]??pitches[Math.floor(pitches.length/2)]}
+     current={active?.[0]??(pitches.some(p=>p===referencePitch)?referencePitch:null)}
+     onPlay={note=>{const i=pitches.findIndex(p=>p===note);if(i>=0)play(row,i)}}/>
    </section>
   })}
   <p className={s.instruction}>{es?'Sol4 aparece en naranja como referencia. Las redondas muestran posiciones de altura; aquí no representan un ritmo medido.':'G4 is orange as a reference. The whole-note heads show pitch positions; they do not represent a measured rhythm here.'}</p>
