@@ -13,3 +13,18 @@
 .count,.precount{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0}.count>span,.precount>span{display:grid;place-items:center;min-width:27px;height:27px;border-radius:50%;background:hsl(var(--secondary));font-size:13px;font-weight:700}.count>span[data-current=true],.precount>span[data-current=true]{background:hsl(var(--primary));color:#292036}.precount{min-height:32px;font-size:14px}
 
 .count>span[data-sound=false]{border:1px dashed hsl(var(--muted-foreground));background:transparent}.count>span[data-current=true][data-sound=false]{background:hsl(var(--secondary));color:hsl(var(--foreground));outline:2px solid hsl(var(--primary))}
+
+/* Keep the chart's original cells and give fine flags a little more ink. */
+.picnic .sign svg[data-rhythm-value] {
+  scale: 1.17;
+  pointer-events: none;
+}
+.picnic .sign svg[data-rhythm-value] path {
+  vector-effect: non-scaling-stroke;
+  stroke: currentColor;
+  stroke-width: .28px;
+  stroke-linejoin: round;
+}
+.picnic .sign [data-rhythm-glyph]:is([data-rhythm-glyph$="-5"], [data-rhythm-glyph$="-6"], [data-rhythm-glyph$="-7"], [data-rhythm-glyph$="-8"]) path {
+  stroke-width: .52px;
+}

@@ -24,6 +24,21 @@
 .chart th:first-child{width:34%}.chart th:nth-child(2),.chart th:nth-child(3),.chart th:nth-child(4){width:22%}
 
 /* Keep complete glyphs comfortably inside their listening buttons. */
-.chart .symbol,.layout .chart .symbol{height:66px;padding:8px 4px;box-sizing:border-box}
-.chart .symbol svg,.layout .chart .symbol svg{display:block;height:46px;width:72px;max-width:100%;min-height:0;margin:0}
+.chart .symbol,.layout .chart .symbol{height:66px;padding:8px 4px;box-sizing:border-box;grid-template-columns:minmax(0,1fr);overflow:hidden}
+.chart .symbol svg,.layout .chart .symbol svg{display:block;height:46px;width:72px;max-width:none;min-height:0;margin:0}
 .chart td,.chart tbody th,.layout .chart td,.layout .chart tbody th{height:68px}
+
+/* Keep the chart's original cells and give fine flags a little more ink. */
+.chart .symbol svg[data-rhythm-value] {
+  scale: 1.17;
+  pointer-events: none;
+}
+.chart .symbol svg[data-rhythm-value] path {
+  vector-effect: non-scaling-stroke;
+  stroke: currentColor;
+  stroke-width: .28px;
+  stroke-linejoin: round;
+}
+.chart .symbol [data-rhythm-glyph]:is([data-rhythm-glyph$="-5"], [data-rhythm-glyph$="-6"], [data-rhythm-glyph$="-7"], [data-rhythm-glyph$="-8"]) path {
+  stroke-width: .52px;
+}
