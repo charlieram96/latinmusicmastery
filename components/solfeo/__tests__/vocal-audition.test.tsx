@@ -88,45 +88,58 @@ it('uses one selector for staff and keyboard, cancels on change, and never displ
   await hit()
   expect(vocals).toHaveLength(3)
 })
-it.each([false,true])('plays all three G registers in lesson 1.5 with either voice or piano (kids=%s)',async kids=>{
-  const pitches=['G3','G4','G5']
+it.each([false,true])('plays all seven G registers in lesson 1.5 with either voice or piano (kids=%s)',async kids=>{
+  const pitches=['G1','G2','G3','G4','G5','G6','G7']
   act(()=>root.render(<AurielleProvider id="local-solfeo-kids-m01-c03">
     <LessonSoundChoice/>
     <OctaveReferencePage kids={kids}/>
   </AurielleProvider>))
   const buttons=Array.from(host.querySelectorAll<HTMLButtonElement>('button[data-pitch]'))
   expect(buttons.map(b=>b.dataset.pitch)).toEqual(pitches)
-  expect(buttons.map(b=>b.querySelector('strong')?.textContent)).toEqual(['Sol3','Sol4','Sol5'])
-  expect(buttons.map(b=>b.ariaLabel)).toEqual(['Escuchar Sol3 · Más grave','Escuchar Sol4 · Nuestra referencia','Escuchar Sol5 · Más agudo'])
-  const intro=host.textContent!.split('Ver en el piano · toca una referencia')[0]
+  expect(buttons.map(b=>b.querySelector('strong')?.textContent)).toEqual(pitches.map(p=>p.replace('G','Sol')))
+  expect(buttons[3].ariaLabel).toBe('Escuchar Sol4 · Nuestra referencia')
+  expect(host.textContent).not.toMatch(/toca una referencia|Do3 → Do4|Fa4 · SOL4/)
+  const intro=host.textContent!.split('Nuestro punto de referencia')[0]
   expect(intro).toContain('El nombre y la altura de las notas musicales')
-  expect(intro).toContain('← Más grave — Fa4 · SOL4 · La4 — Más agudo →')
+  expect(intro).toContain('← Más grave — Sol1 · Sol2 · Sol3 · Sol4 · Sol5 · Sol6 · Sol7 — Más agudo →')
+  const panel=host.querySelector('details')!
+  expect(panel.open).toBe(false)
+  act(()=>panel.querySelector('summary')!.click())
+  expect(panel.open).toBe(true)
+  expect(panel.querySelectorAll('rect')).toHaveLength(88)
+  const keys=Array.from(panel.querySelectorAll('[data-piano-white][role="button"]'))
+  expect(keys.map(key=>key.getAttribute('data-piano-white'))).toEqual(pitches)
   expect(intro).not.toMatch(/octava|frecuencia|intervalo/i)
   expect(host.textContent).toContain('Sol4: nuestro punto de partida')
   for(const singer of ['aurielle','liam'] as const){
     act(()=>option(singer==='liam'?'Voz masculina humana':'Voz femenina humana').click())
+    const fetched=new Set<string>()
     for(const pitch of pitches){
       const expected=auditionCue(demonstrationScore([step(pitch)],100).events[0],false,undefined,singer)
       vi.stubGlobal('fetch',vi.fn(async()=>response(expected.seconds)))
       await hit(`button[data-pitch="${pitch}"]`)
-      expect(fetch).toHaveBeenCalledWith(expected.url)
+      if(!fetched.has(expected.url))expect(fetch).toHaveBeenCalledWith(expected.url)
+      fetched.add(expected.url)
+      expect(vocals.at(-1)?.playbackRate.value).toBeCloseTo(expected.rate)
       expect(vocals.at(-1)?.start).toHaveBeenCalledWith(expect.any(Number),expected.from,expect.any(Number))
     }
   }
-  expect(vocals).toHaveLength(6)
+  expect(vocals).toHaveLength(14)
   expect(piano).toHaveLength(0)
   act(()=>option('Piano').click())
   expect(vocals.at(-1)?.stop).toHaveBeenCalledOnce()
   vi.useFakeTimers()
   try{
-    for(const button of buttons){
-      await act(async()=>button.click())
+    for(const [i,button] of buttons.entries()){
+      if(i%2)await act(async()=>button.click())
+      else await hit(`[data-piano-white="${pitches[i]}"]`)
       act(()=>{vi.advanceTimersByTime(40)})
+      expect(keys[i].getAttribute('data-sounding')).toBe('true')
       expect(Array.from(host.querySelectorAll('button[data-sounding="true"]'))).toEqual([button])
     }
     expect(piano.map(n=>n.frequency.value)).toEqual(pitches.map(p=>lessonNote(p).frequency))
-    expect(piano[1].frequency.value).toBeCloseTo(392,1)
-    expect(piano[2].frequency.value).toBeCloseTo(4*piano[0].frequency.value)
+    expect(piano[3].frequency.value).toBeCloseTo(392,1)
+    expect(piano[6].frequency.value).toBeCloseTo(64*piano[0].frequency.value)
     act(()=>{vi.advanceTimersByTime(1000)})
     expect(host.querySelector('[data-sounding]')).toBeNull()
   }finally{vi.useRealTimers()}
