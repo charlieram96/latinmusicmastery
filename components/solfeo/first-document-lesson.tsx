@@ -1,4 +1,5 @@
 'use client'
+import {ActivitySound} from './aurielle-provider'
 import {lessonDictations} from '@/lib/solfeo/dictation-course'
 import {withPitchDictation} from '@/lib/solfeo/pitch-dictation'
 import {PitchDictationPractice} from './pitch-dictation'
@@ -194,11 +195,11 @@ export function FirstSolfeoDocumentLesson({resume,nextHref:nextHrefOverride,exer
    (page===completionPage||currentPage?.blocks.some(b=>b.type==='interactive'&&b.step===2))
  const showChoices=tab<2&&!inlineSound&&!(tab===1&&isDictation(practiceIndex))
  const showNames=book?.sharedPlaybackControls&&((tab===1&&!isDictation(practiceIndex))||(tab===0&&page!==introPage&&page!==completionPage))
+ const namesControl=showNames&&<label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={showPlaybackNames} onChange={e=>setShowPlaybackNames(e.target.checked)}/>{es?'Mostrar nombres al sonar':'Show names during playback'}</label>
  const soundControls=(showChoices||showNames)&&<div className="flex flex-wrap items-center gap-3">
-   {showChoices&&<LessonSoundChoice/>}
-   {showNames&&<label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={showPlaybackNames} onChange={e=>setShowPlaybackNames(e.target.checked)}/>{es?'Mostrar nombres al sonar':'Show names during playback'}</label>}
+   {showChoices?<LessonSoundChoice names={namesControl}/>:namesControl}
  </div>
- return <Recorder.Provider value={record}><PlaybackNamesContext.Provider value={{showNames:showPlaybackNames,setShowNames:setShowPlaybackNames,centralized:book?.sharedPlaybackControls,controlId:book?.sharedPlaybackControls?undefined:pages[contentIndex]?.blocks.find(b=>b.vector)?.vector}}><ManualVectorContext.Provider value={book?.vectors??moduleOneVectors}><div data-course-frame ref={lessonTop} className="scroll-mt-3 space-y-5">
+ return <Recorder.Provider value={record}><ActivitySound scope={tab===0?undefined:`${classId}:${sectionIndex}:${sectionVisit}`}><PlaybackNamesContext.Provider value={{showNames:showPlaybackNames,setShowNames:setShowPlaybackNames,centralized:book?.sharedPlaybackControls,controlId:book?.sharedPlaybackControls?undefined:pages[contentIndex]?.blocks.find(b=>b.vector)?.vector}}><ManualVectorContext.Provider value={book?.vectors??moduleOneVectors}><div data-course-frame ref={lessonTop} className="scroll-mt-3 space-y-5">
  <div data-lesson-first-frame className="space-y-5 [&>header~*]:mx-3 [&>header~*]:max-w-[calc(100%-24px)] md:[&>header~*]:mx-6 md:[&>header~*]:max-w-[calc(100%-48px)]">
   <LessonHeader settings={frame&&soundControls?<CourseTool label={t('courseFrame.noteSound')} icon={<Piano size={18}/>}>
     {soundControls}
@@ -274,5 +275,5 @@ export function FirstSolfeoDocumentLesson({resume,nextHref:nextHrefOverride,exer
    previousActivity={sectionIndex>0?{title:sections[sectionIndex-1].label,onClick:()=>selectSection(sectionIndex-1)}:previousDestination}
    nextActivity={sectionIndex<sections.length-1?{title:sections[sectionIndex+1].label,onClick:()=>selectSection(sectionIndex+1)}:isRepertoire&&!courseSequence.next?{title:book?.favorite?(es?'Finalizar curso':'Finish course'):bookText(book?.nextLessonTitle??(es?'Siguiente clase':'Next lesson'),locale),href:nextHref}:undefined}/>
   <div className="mx-3 md:mx-6"><LocalLessonCommunity classId={classId}/></div>
- </div></ManualVectorContext.Provider></PlaybackNamesContext.Provider></Recorder.Provider>
+ </div></ManualVectorContext.Provider></PlaybackNamesContext.Provider></ActivitySound></Recorder.Provider>
 }

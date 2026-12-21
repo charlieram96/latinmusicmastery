@@ -19,6 +19,11 @@ vi.mock('../use-note-demonstration',()=>({useNoteDemonstration:(options:unknown)
 Object.assign(globalThis,{React,IS_REACT_ACT_ENVIRONMENT:true})
 afterEach(()=>{vi.clearAllMocks()})
 
+function toggleVoices(host:HTMLElement){
+  const label=Array.from(host.querySelectorAll('label')).find(item=>item.textContent?.includes('Habilitar voz humana'))
+  act(()=>label!.querySelector('input')!.click())
+}
+
 function setup(){
   const host=document.createElement('div'),root=createRoot(host)
   const button=(text:string)=>Array.from(host.querySelectorAll('button')).find(b=>b.textContent?.includes(text))!
@@ -93,6 +98,7 @@ it('keeps the assessment hidden until grading and never restores a listen when e
     act(()=>root.render(<Probe graded/>))
     expect(host.querySelector('[aria-label="Modelo del dictado"] [aria-label="Compás 1 · Sol4 negra · Si4 negra"]')).toBeTruthy()
     expect(host.querySelector('[data-dictation-writer]')).toBeNull()
+    toggleVoices(host)
     act(()=>host.querySelector<HTMLInputElement>('input[aria-label="Voz masculina humana"]')!.click())
     click('Escuchar modelo')
     expect(play.mock.lastCall![0].map((n:{pitch:string})=>n.pitch)).toEqual(['G4','B4'])
@@ -403,38 +409,41 @@ it('follows the shared guide for dots, rests and four beamed sixteenths without 
   }finally{act(()=>root.unmount())}
 })
 
-it('unlocks named voices only for a completed comparison, then locks on edit or hide',()=>{
+it('starts on piano, uses a neutral vowel by opt-in and sings names only during review',()=>{
   const {host,root,click,listen}=setup()
   const female=()=>host.querySelector<HTMLInputElement>('input[aria-label="Voz femenina humana"]')
   try{
     act(()=>root.render(<PitchDictationPractice onComplete={()=>{}}/>))
     click('Comenzar')
     listen()
-    expect(female()).toBeNull()
+    expect(female()!.disabled).toBe(true)
     click('Do4');click('negra')
-    expect(female()).toBeNull()
+    expect(female()!.disabled).toBe(true)
     click('Sol4');click('negra')
-    expect(female()).toBeNull()
-    click('Comparar con el modelo')
+    expect(female()!.disabled).toBe(true)
+    toggleVoices(host)
     act(()=>female()!.click())
+    click('Escuchar dictado')
+    expect(play.mock.lastCall![1]).toMatchObject({timbre:'aurielle',neutral:true,holdNamed:false})
+    click('Comparar con el modelo')
     click('Escuchar modelo')
     expect(play.mock.lastCall![1]).toMatchObject({timbre:'aurielle',holdNamed:true})
     expect(play.mock.lastCall![1].neutral).not.toBe(true)
     click('Escuchar mis notas')
     expect(play.mock.lastCall![1].timbre).toBe('aurielle')
     click('Ocultar modelo')
-    expect(female()).toBeNull()
+    toggleVoices(host)
+    expect(female()!.disabled).toBe(true)
     listen()
     click('Comparar con el modelo')
     expect(host.querySelector<HTMLInputElement>('input[aria-label="Piano"]')!.checked).toBe(true)
-    act(()=>female()!.click())
     click('Deshacer')
-    expect(female()).toBeNull()
+    expect(female()!.disabled).toBe(true)
     listen()
   }finally{act(()=>root.unmount())}
 })
 
-it('only grants vocal replay after a completed final exam answer is checked',()=>{
+it('requires opt-in to play a final exam answer with a singer',()=>{
   const {host,root,click}=setup()
   const q=withExamDictation([],'exam-9',true,9)[0]
   const answer={pitches:q.correct_answer!.split(' '),listens:3}
@@ -442,8 +451,9 @@ it('only grants vocal replay after a completed final exam answer is checked',()=
   const render=(graded:boolean)=>act(()=>root.render(<StaffNoteInput question={q} isGraded={graded} answer={answer} onChange={change}/>))
   try{
     render(false)
-    expect(host.querySelector('input[aria-label="Voz masculina humana"]')).toBeNull()
+    expect(host.querySelector<HTMLInputElement>('input[aria-label="Voz masculina humana"]')!.disabled).toBe(true)
     render(true)
+    toggleVoices(host)
     act(()=>host.querySelector<HTMLInputElement>('input[aria-label="Voz masculina humana"]')!.click())
     click('Escuchar modelo')
     expect(play.mock.lastCall![1]).toMatchObject({timbre:'liam',holdNamed:true})

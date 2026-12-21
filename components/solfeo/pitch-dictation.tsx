@@ -18,7 +18,7 @@ import {
 } from '@/lib/solfeo/pitch-dictation'
 import styles from './pitch-dictation.module.css'
 import {PracticeCompletionButton,PracticeSkipContext,usePracticeRounds} from './practice-completion-button'
-import type {CourseSound} from '@/lib/solfeo/vocal-playback'
+import {ActivitySound,useCourseVoice} from './aurielle-provider'
 import {LessonSoundChoice} from './human-voice-placeholder'
 import {ListenExampleCard} from './listen-example-card'
 import {useNoteDemonstration} from './use-note-demonstration'
@@ -40,7 +40,11 @@ type BoardProps = {
 }
 type Snapshot = {pitches:string[]; bar:number}
 
-function DictationBoard({dictation,answer,update,quiz,graded=false,onNext,last,hasQuiz,mix,changeMix,navigation}: BoardProps) {
+function DictationBoard(props:BoardProps){
+  return <ActivitySound scope="dictation"><DictationPlayer {...props}/></ActivitySound>
+}
+
+function DictationPlayer({dictation,answer,update,quiz,graded=false,onNext,last,hasQuiz,mix,changeMix,navigation}: BoardProps) {
   const es = useTranslation().locale === 'es'
   const {notes:target,plan}=dictation
   const {beats,bars,rhythm}=plan
@@ -60,21 +64,18 @@ function DictationBoard({dictation,answer,update,quiz,graded=false,onNext,last,h
   useEffect(()=>{latest.current=answer},[answer])
   const filled = filledDictation(pitches,plan)
   const show = graded || (!quiz && revealed)
-  // Keep the learner's lesson sound independent from this one review.
   const review = show && filled
-  const [reviewSound,setReviewSound] = useState<CourseSound>('piano')
+  const {voice,singer}=useCourseVoice()
   const instruction = review
     ? (es?'Compara el modelo con tu escritura. Las voces cantan el nombre de cada nota.':'Compare the model with your notes. Both voices sing the note names.')
-    : quiz
-      ? (es?'Escucha el piano y completa todos los compases. Al comprobar tu respuesta podrás escuchar las notas cantadas.':'Listen to the piano and complete every measure. Check your answer to hear the note names sung.')
-      : (es?'Escucha el piano y completa todos los compases. Pulsa «Comparar con el modelo» para escuchar las notas cantadas.':'Listen to the piano and complete every measure. Select “Compare with model” to hear the note names sung.')
+    : (es?'Escucha el piano y completa todos los compases. Si eliges una voz, cantará «la» hasta que compruebes el resultado.':'Listen to the piano and complete every measure. If you choose a voice, it will sing “la” until you check your work.')
   const hint = es?'Toca una nota gris y elige su figura. Para escribir un silencio, toca el compás y elige el silencio. Para corregir una nota, selecciónala y usa ↑ y ↓ en la pantalla o en el teclado. Cada pulsación cambia un semitono.':'Tap a gray note and choose its value. To enter a rest, tap the measure and choose the rest. To change a note, select it and use ↑ and ↓ on screen or on your keyboard. Each press moves one semitone.'
   const exhausted = quiz && listens >= dictationLimit
   const hearing = sound.playing && source==='prompt'
   const writing = sound.playing && source==='written'
   const singleBar = sound.playing && source==='bar'
   const {stop} = sound
-  useEffect(()=>{stop();setReviewSound('piano')},[review,graded,stop])
+  useEffect(()=>{stop()},[review,graded,stop])
 
   function listen(which: typeof source) {
     if (!review && (graded || (which==='prompt' && exhausted))) return
@@ -82,10 +83,9 @@ function DictationBoard({dictation,answer,update,quiz,graded=false,onNext,last,h
     setSource(which)
     setError(false)
     const notes = which==='prompt' ? target : which==='bar' ? measures(target)[bar] : pitches
-    // Enforce the piano at playback, even if another lesson selected a singer.
-    const timbre=review ? reviewSound : 'piano'
+    const timbre=voice ? singer : 'piano'
     void sound.play(audioSteps(notes,plan), {
-      timbre,holdNamed:timbre!=='piano',minimumBpm:40,
+      timbre,neutral:!review&&timbre!=='piano',holdNamed:review&&timbre!=='piano',minimumBpm:40,
       onFirstNote: !review && (which==='prompt'||which==='bar') ? ()=>update({...latest.current,listens:listens+1}) : undefined,
     }).catch(()=>{sound.stop();setError(true)})
   }
@@ -112,11 +112,11 @@ function DictationBoard({dictation,answer,update,quiz,graded=false,onNext,last,h
           <p>{es?`Primero oirás un compás de preparación de ${beats} pulsos.`:`First, listen for one count-in measure of ${beats} beats.`}</p>
           {!graded && <><p className="text-sm">{hint}</p><DictationGuide/></>}
         </div>
-        {review && <div className="flex justify-center">
-          <LessonSoundChoice sound={reviewSound} onChange={value=>{stop();setReviewSound(value)}}/>
-        </div>}
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          <LessonSoundChoice/>
+        </div>
         {(review || !exhausted || hearing) && <ListenExampleCard playing={hearing}
-          title={review?(es?'Escuchar modelo':'Listen to model'):(es?'Escuchar dictado':'Listen to dictation')} detail={review?detail:'Piano · '+detail}
+          title={review?(es?'Escuchar modelo':'Listen to model'):(es?'Escuchar dictado':'Listen to dictation')} detail={review||voice?detail:'Piano · '+detail}
           onClick={()=>hearing?sound.stop():listen('prompt')}/>}
         <p className="text-sm font-semibold" role="status" aria-atomic="true">
           {countIn ? <span className="text-primary tabular-nums">{countIn}</span> :

@@ -1,7 +1,7 @@
 'use client'
 import {FavoriteMusicPage} from './favorite-music-page'
 
-import {AurielleProvider} from '@/components/solfeo/aurielle-provider'
+import {ActivitySound,AurielleProvider} from '@/components/solfeo/aurielle-provider'
 import { LearningSession } from '@/components/learning-progress/session'
 import { SOLFEO_ID } from '@/lib/solfeo/hybrid'
 import {AuthoredPractice} from '@/components/solfeo/authored-practice'
@@ -81,12 +81,12 @@ export function KidsCourseExperience({resume,book,quiz,exercise,headerContext,we
  const context={...headerContext,courseTitle:es?`Solfeo Aplicado · Mundo ${kids?'infantil':'clásico'}`:`Applied Solfege · ${kids?'Kids':'Classic'} world`}
  // Keep the reader at the same React position across mode changes: page, activity,
  // tempo and practice progress belong to the lesson, not to its decoration.
- return <AurielleProvider id={book.id}><PulseScoreContext.Provider value={pulseScore}><LessonContext.Provider value={book.favorite?{...book,editor}:book}><AdventureThemeContext.Provider value={theme}><div className={kids?styles.course:undefined} data-kids-course={kids||undefined}>
+ return <AurielleProvider id={book.id}><ActivitySound scope={book.exam?book.id:undefined}><PulseScoreContext.Provider value={pulseScore}><LessonContext.Provider value={book.favorite?{...book,editor}:book}><AdventureThemeContext.Provider value={theme}><div className={kids?styles.course:undefined} data-kids-course={kids||undefined}>
  {welcome?(kids?<ModuleWelcome displayModule={book.displayModule} moduleNumber={book.module} favorites={!!book.favorite} {...welcome} headerContext={context}/>:<ClassicModuleWelcome displayModule={book.displayModule} moduleNumber={book.module} {...welcome} headerContext={context}/>):book.exam?
   <LearningSession position={{course:SOLFEO_ID,lesson:book.id,title:headerContext.title,items:['exam'],current:'exam'}}>
   {book.module===1?<ModuleOneExperience questions={quiz} number={8} nextHref={book.nextHref} headerContext={context}/>:
   book.module===2?<ModuleTwoExam book={book} headerContext={context}/>:<CourseBookExam book={book} headerContext={context}/>}
   </LearningSession>:
   <FirstSolfeoDocumentLesson resume={resume} book={book} lessonNumber={book.number} questions={quiz} authoredActivities={activities!==undefined||(book.module===3&&(book.number===2||book.number===3))} exerciseQuestions={(book.module===1||book.module===2)&&book.number===1?[]:exercise} childFriendly={kids} headerContext={context} renderPage={SharedLessonPage} renderCover={kids?KidsLessonCover:undefined} practiceRenderers={authored??(book.module===2&&book.number===1?pulsePractices:book.module===1&&book.number===1?noteNamesPractices:undefined)}/>}
- </div></AdventureThemeContext.Provider></LessonContext.Provider></PulseScoreContext.Provider></AurielleProvider>
+ </div></AdventureThemeContext.Provider></LessonContext.Provider></PulseScoreContext.Provider></ActivitySound></AurielleProvider>
 }

@@ -5,6 +5,8 @@ import {BOOK_SOUND_STOP} from '@/lib/solfeo/book-playback'
 import {hasVocalLesson,type CourseSound,type Singer} from '@/lib/solfeo/vocal-playback'
 
 type Sound = {
+  voicesEnabled?:boolean
+  enableVoices?:(value:boolean)=>void
   voice:boolean
   singer:Singer
   choose?:(sound:CourseSound)=>void
@@ -37,5 +39,29 @@ export function AurielleProvider({id,children}:{id:string;children:ReactNode}){
   return <Context.Provider value={{
     voice:enabled&&sound!=='piano',singer:sound==='liam'?'liam':'aurielle',
     choose:enabled?choose:undefined,unavailable,fallback:()=>setUnavailable(true),
+  }}>{children}</Context.Provider>
+}
+
+// Each exercise or listening prompt owns a temporary choice. Never change the
+// lesson's stored sound or remount an activity when its checkbox is toggled.
+export function ActivitySound({scope,children}:{scope?:string;children:ReactNode}){
+  const lesson=useCourseVoice()
+  const [state,setState]=useState({scope,enabled:false,sound:'piano' as CourseSound})
+  if(state.scope!==scope)setState({scope,enabled:false,sound:'piano'})
+  const [unavailable,setUnavailable]=useState(false)
+  const choose=useCallback((sound:CourseSound)=>{
+    window.dispatchEvent(new Event(BOOK_SOUND_STOP))
+    setUnavailable(false)
+    setState(current=>sound==='piano'||current.enabled?{...current,sound}:current)
+  },[])
+  const enableVoices=useCallback((enabled:boolean)=>{
+    if(!enabled)choose('piano')
+    setState(current=>({...current,enabled}))
+  },[choose])
+  const sound=state.enabled?state.sound:'piano'
+  return <Context.Provider value={scope===undefined?lesson:{
+    voice:sound!=='piano',singer:sound==='liam'?'liam':'aurielle',
+    voicesEnabled:state.enabled,enableVoices,choose,
+    unavailable,fallback:()=>setUnavailable(true),
   }}>{children}</Context.Provider>
 }

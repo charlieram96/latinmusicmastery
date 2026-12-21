@@ -12,7 +12,7 @@ import { useQuizAudio } from '@/hooks/use-quiz-audio'
 import { intervalQuizAudio } from '@/lib/solfeo/interval-quiz-audio'
 import { IntervalExampleView } from '@/components/solfeo/interval-example'
 
-import {useCourseVoice} from '@/components/solfeo/aurielle-provider'
+import {ActivitySound,useCourseVoice} from '@/components/solfeo/aurielle-provider'
 import {LessonSoundChoice} from '@/components/solfeo/human-voice-placeholder'
 import {assessmentClip} from '@/lib/solfeo/assessment-score'
 import {activeAssessmentNotes} from '@/lib/solfeo/assessment-heads'
@@ -28,7 +28,14 @@ function fmt(seconds: number): string {
 }
 
 /** Prompt clip player: round play button, level bars that move while playing, duration. */
-export function AudioPrompt({ src, metronome = {}, onHeads }: { onHeads?:(indices:string)=>void; src: string; metronome?: QuizClickSettings }) {
+type AudioPromptProps = { onHeads?:(indices:string)=>void; src:string; metronome?:QuizClickSettings }
+export function AudioPrompt(props:AudioPromptProps) {
+  const course=useCourseVoice()
+  if(!course.choose || !assessmentClip(props.src))return <ClipPlayer {...props}/>
+  return <ActivitySound scope={props.src}><ClipPlayer {...props}/></ActivitySound>
+}
+
+function ClipPlayer({src,metronome={},onHeads}:AudioPromptProps) {
   const { t, locale } = useTranslation()
   const interval=useMemo(()=>intervalQuizAudio(src),[src])
   // These original dictation recordings open with one measured bar at quarter = 96.
@@ -85,8 +92,7 @@ export function AudioPrompt({ src, metronome = {}, onHeads }: { onHeads?:(indice
       </div>
       <span className="text-xs tabular-nums text-muted-foreground">{sound.loading ? (locale==='es'?'Cargando audio…':'Loading audio…') : preparation.count ? `${locale==='es'?'Preparación':'Count-in'}: ${preparation.count} / ${beatsPerBar}` : playing ? t('dashboard.classViewer.quiz.audio.playing') : fmt(duration)}</span>
       <div className="col-span-3 flex flex-wrap items-center gap-3 text-sm">
-        {sung&&<LessonSoundChoice/>}
-        {sung&&<label className="flex items-center gap-2"><input type="checkbox" checked={showNames} onChange={e=>setShowNames(e.target.checked)}/>{locale==='es'?'Mostrar nombres al sonar':'Show names during playback'}</label>}
+        {sung&&<LessonSoundChoice names={<label className="flex items-center gap-2"><input type="checkbox" checked={showNames} onChange={e=>setShowNames(e.target.checked)}/>{locale==='es'?'Mostrar nombres al sonar':'Show names during playback'}</label>}/>}
         <label className="flex items-center gap-2"><input type="checkbox" disabled={preparation.count>0} checked={click} onChange={e=>setClick(e.target.checked)}/>{locale==='es'?'Metrónomo':'Metronome'}</label>
         <label className="flex items-center gap-2">♩ BPM<input aria-label={locale==='es'?'Tempo del metrónomo':'Metronome tempo'} type="number" disabled={active || clipSettings.bpm !== undefined} min={20} max={300} value={playbackTempo} onChange={e=>{const n=Number(e.target.value);if(n>=20&&n<=300)setTempo(n)}} className="w-20 rounded border bg-background px-2 py-1"/></label>
       </div>
