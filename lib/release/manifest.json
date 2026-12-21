@@ -12416,10 +12416,10 @@
       "bytes": 360213
     },
     "local-artifacts/solfeo-course/questions.json": {
-      "sha": "ec5aa80050bc4e398b86eb0ff6899b2adefda77bb75b92154e38f286e9af200e",
+      "sha": "5abc42543810c4b11ae73456336b12d0cd8c13e3832e5e0345addd5bce275da1",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-12-11-solfeo/local-artifacts/solfeo-course/questions.json.zip",
-      "bytes": 275181
+      "key": "releases/solfeo-listening-5abc42543810c4/local-artifacts/solfeo-course/questions.json.zip",
+      "bytes": 275276
     },
     "local-artifacts/solfeo-course/studio.json": {
       "sha": "1504d52d396881672e17bf73ce3f436ba2b2053e25e183d41bb33195c9f87e94",
