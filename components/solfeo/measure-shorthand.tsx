@@ -33,7 +33,7 @@ function Example({model:m,settings}:{model:typeof models[number];settings:Demons
  const repeatStart=m.notes.length-m.size
  return <section className={`${surface.surface} space-y-3 rounded-xl border p-4`}>
  <h3>{title}</h3><p>{es?m.tip:m.english}</p>
- <div data-staff-viewport tabIndex={0} role="region" aria-label={title}><svg data-standard-staff viewBox={`0 -45 ${right+10} 184`} style={staffSize(right+10,right+140)} role="img" aria-label={title}>
+ <div data-staff-viewport tabIndex={0} role="region" aria-label={title}><svg data-standard-staff viewBox={`0 ${m.size===1?-68:-45} ${right+10} ${m.size===1?207:184}`} style={staffSize(right+10,right+140)} role="img" aria-label={title}>
  <style>{"@font-face{font-family:ShorthandBravura;src:url('/fonts/notation/bravura.woff2')}"}</style>
  {m.size===4&&<path d={`M${left+w*repeatStart+2} 4v-8h${w*m.size-4}v8`} fill="none" stroke="var(--notation-accent)" strokeWidth="2"/>}
  {[40,52,64,76,88].map(y=><path key={y} d={`M8 ${y}H${right}`} stroke="currentColor" opacity=".65"/>)}
@@ -45,9 +45,13 @@ function Example({model:m,settings}:{model:typeof models[number];settings:Demons
  const isSource=m.size>0&&i===repeatStart-m.size
  const isRepeat=m.size>0&&i===repeatStart
  const label=wait?(es?'Espera':'Rest'):isSource?(es?'Modelo':'Model'):isRepeat?(es?'Empieza aquí':'Start here'):i===cells-1?(es?'Continúa':'Continue'):!m.size?(es?'Toca':'Play'):''
- const arrow=isRepeat?x+8:c
+ // A single repeat points at its centered sign. Longer groups start at the barline.
+ const arrow=isRepeat&&m.size>1?x+8:c
+ const lines=isRepeat&&m.size===1?label.split(' '):[label]
  return <g key={i}>
- {label&&<g className={surface.annotation} stroke="currentColor"><text x={arrow} y="-25" textAnchor="middle" stroke="none" fontSize="14" fontWeight="bold">{label}</text><path d={`M${arrow} -19v26m-4-6 4 6 4-6`} fill="none" strokeWidth="1.6"/></g>}
+ {label&&<g className={surface.annotation} stroke="currentColor">
+ <text x={arrow} y="-26" textAnchor="middle" stroke="none" aria-label={label}>{lines.map((line,j)=><tspan key={j} x={arrow} y={-26-(lines.length-1-j)*22}>{line}</tspan>)}</text>
+ <path d={`M${arrow} -19v26m-4-6 4 6 4-6`} fill="none" strokeWidth="1.6"/></g>}
  {m.size>0&&i>=repeatStart&&i<m.notes.length&&<text x={c} y="135" textAnchor="middle" fontSize="16" fontWeight="600" fill="var(--notation-annotation)">{es?'Toca el':'Play bar'} {bar-m.size+1}</text>}
 
  {lit&&<rect x={x} y="37" width={w} height="55" fill="var(--notation-accent)" opacity=".16"/>}

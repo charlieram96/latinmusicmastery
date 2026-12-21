@@ -1,8 +1,21 @@
 import {describe,it,expect} from 'vitest'
+import {readFileSync} from 'node:fs'
 import {lessonPageOrder,lessonPageTitles} from '../lesson-page-titles'
 import {moduleOneTeachingLessons} from '../module-one-assessment'
 import en from '../book-en.json'
 describe('shared lesson page navigation',()=>{
+ it.each(['course/book-audit/local-solfeo-', 'infantil-course/books/local-solfeo-kids-'])('opens 8.1 with measure repeats and keeps the rests together in 2.6 (%s)',prefix=>{
+  const read=(id:string)=>JSON.parse(readFileSync('local-artifacts/solfeo-'+prefix+id+'.json','utf8'))
+  const durations=read('m02-c05'), repeats=read('m09-c01')
+  const titles=(book:typeof durations)=>lessonPageTitles(book.pages.map((p:{title:string})=>p.title),book.module,book.number,true)
+  const title='Signos de repetición de compás'
+  expect(titles(durations)).not.toContain(title)
+  expect(titles(durations)[4]).toBe('Silencio de varios compases')
+  expect(titles(repeats).slice(0,3)).toEqual(['Presentación',title,'¿Para qué sirven los signos de repetición?'])
+  expect(titles(repeats).filter(t=>t===title)).toHaveLength(1)
+  expect(repeats.pages[0].blocks).toContainEqual(expect.objectContaining({type:'measure-shorthand',kind:'repeat'}))
+  expect((en as Record<string,string>)[title]).toBe('Measure repeat signs')
+ })
  it('includes the cover, every authored page and conclusion without dropping duplicate titles',()=>{expect(lessonPageTitles(['A','B','B'],2,2,true)).toEqual(['Presentación','A','B','B','Cierre de la lección'])})
  it('matches special introductory page offsets in module one',()=>{expect(lessonPageTitles(['A'],1,2,true)[2]).toBe('A');expect(lessonPageTitles(['A'],1,3,true)[3]).toBe('A');expect(lessonPageTitles(['A'],1,5,true)[3]).toBe('A')})
  it('uses English labels with localized authored titles',()=>{expect(lessonPageTitles(['Notes'],3,1,false)).toEqual(['Introduction','Notes','Lesson conclusion'])})
