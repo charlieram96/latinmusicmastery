@@ -17,7 +17,7 @@ const destinations=[
  {id:'05',family:'thirds',name:'Tercera',pages:3},
  {id:'06',family:'fourths',name:'Cuarta',pages:5},
  {id:'07',family:'fifths',name:'Quinta',pages:5},
- {id:'08',family:'sixths',name:'Sexta',pages:8},
+ {id:'08',family:'sixths',name:'Sexta',pages:5},
 ]
 for(const base of ['solfeo-course/book-audit/local-solfeo','solfeo-infantil-course/books/local-solfeo-kids']){
 it.each(destinations)(`moves $family from 3.4 to the end of page two in ${base}`,async ({id,family,name,pages})=>{
@@ -40,6 +40,13 @@ it.each(destinations)(`moves $family from 3.4 to the end of page two in ${base}`
   'LECCIÓN 15 · Quintas con preparación',
   'LECCIÓN 16 · Quintas sin preparación · 1/2',
   'LECCIÓN 16 · Quintas sin preparación · 2/2',
+ ])
+ if(family==='sixths')expect(lesson.pages.map(p=>p.title)).toEqual([
+  '3.10 · Sextas',
+  'Preparación de la sexta mayor',
+  'LECCIÓN 17 · Sextas con preparación · 1/2',
+  'LECCIÓN 17 · Sextas con preparación · 2/2',
+  'LECCIÓN 18 · Sextas sin preparación',
  ])
  const host=document.createElement('div'),root=createRoot(host)
  await act(async()=>root.render(<ManualVectorContext.Provider value={lesson.vectors}>
