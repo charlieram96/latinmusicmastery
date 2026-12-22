@@ -12,24 +12,29 @@ import {ManualBookPage,ManualVectorContext,type Vector} from '../manual-book-pag
 import {readFileSync} from 'node:fs'
 import type {ManualPage} from '../manual-book-page'
 
-it.each(['solfeo-course/book-audit/local-solfeo','solfeo-infantil-course/books/local-solfeo-kids'])('moves seconds from 3.4 to the end of 3.6 page two in %s',async base=>{
+const destinations=[
+ {id:'04',family:'seconds',name:'Segunda',pages:4},
+ {id:'05',family:'thirds',name:'Tercera',pages:13},
+]
+for(const base of ['solfeo-course/book-audit/local-solfeo','solfeo-infantil-course/books/local-solfeo-kids']){
+it.each(destinations)(`moves $family from 3.4 to the end of page two in ${base}`,async ({id,family,name,pages})=>{
  Object.assign(globalThis,{React,IS_REACT_ACT_ENVIRONMENT:true})
  const read=(id:string)=>JSON.parse(readFileSync(`local-artifacts/${base}-m03-c${id}.json`,'utf8')) as {pages:ManualPage[];vectors:Record<string,Vector>}
- const overview=read('03'),seconds=read('04')
- expect(overview.pages.map(p=>p.blocks[0].kind)).not.toContain('seconds')
- expect(overview.pages[2].blocks[0].kind).toBe('thirds')
- expect(seconds.pages).toHaveLength(4)
+ const overview=read('03'),lesson=read(id)
+ expect(overview.pages.map(p=>p.blocks[0].kind)).not.toContain(family)
+ expect(overview.pages[2].blocks[0].kind).toBe('fourths')
+ expect(lesson.pages).toHaveLength(pages)
  const host=document.createElement('div'),root=createRoot(host)
- await act(async()=>root.render(<ManualVectorContext.Provider value={seconds.vectors}>
-  <ManualBookPage page={seconds.pages[0]} settings={{bpm:75}}/>
+ await act(async()=>root.render(<ManualVectorContext.Provider value={lesson.vectors}>
+  <ManualBookPage page={lesson.pages[0]} settings={{bpm:75}}/>
  </ManualVectorContext.Provider>))
  const controls=host.querySelectorAll('[data-listen-example]')
  expect(controls.length).toBeGreaterThan(0)
- const title=Array.from(host.querySelectorAll('h2')).find(x=>x.textContent==='Intervalos de segunda')!
+ const title=Array.from(host.querySelectorAll('h2')).find(x=>x.textContent==='Intervalos de '+name.toLowerCase())!
  expect(controls[controls.length-1].compareDocumentPosition(title)&Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
  expect(host.querySelector('[data-table-family="intervals"]')).toBeNull()
- const examples=host.querySelectorAll('section[aria-label^="Segunda "]')
- expect(Array.from(examples,n=>n.getAttribute('aria-label'))).toEqual(['Segunda menor','Segunda mayor'])
+ const examples=host.querySelectorAll(`section[aria-label^="${name} "]`)
+ expect(Array.from(examples,n=>n.getAttribute('aria-label'))).toEqual([name+' menor',name+' mayor'])
  for(const example of examples){
   expect(title.compareDocumentPosition(example)&Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   expect(example.querySelectorAll('[data-interval-staff]')).toHaveLength(3)
@@ -37,3 +42,4 @@ it.each(['solfeo-course/book-audit/local-solfeo','solfeo-infantil-course/books/l
  }
  await act(async()=>root.unmount())
 })
+}
