@@ -54,6 +54,14 @@ EN={11:'Thirds with preparation',12:'Thirds without preparation',13:'Fourths wit
 DEST={**{n:f'm03-c{5+(n-11)//2:02}'for n in range(11,21)},21:'m02-c08',22:'m08-c05',23:'m02-c08',24:'m02-c08',25:'m04-c02',26:'m04-c02',34:'m04-c02',36:'m03-c02',50:'m04-c02',53:'m11-c43'}
 for n,lesson in scores.items():
  b=book(DEST[n]);rows=rows_for(lesson);first=len(b['pages'])+2
+ # Keep the source transcription intact. Breath marks are introduced in 7.3.
+ if DEST[n].startswith(('m02-','m03-','m04-')):
+  for row in rows:
+   for bar in row['bars']:
+    for event in bar:
+     event.pop('breath',None)
+     event.pop('breathAtBarEnd',None)
+ if n in (13,15):rows=rows[:3]  # Only the first page of prepared fourths and fifths.
  for start in range(0,len(rows),3):
   title=f'LECCIÓN {n} · '+lesson['title'];eng=f'LESSON {n} · '+EN[n]
   if len(rows)>3:title+=f' · {start//3+1}/{(len(rows)+2)//3}';eng+=f' · {start//3+1}/{(len(rows)+2)//3}'

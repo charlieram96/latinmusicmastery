@@ -16,7 +16,8 @@ const destinations=[
  {id:'04',family:'seconds',name:'Segunda',pages:4},
  {id:'05',family:'thirds',name:'Tercera',pages:3},
  {id:'06',family:'fourths',name:'Cuarta',pages:5},
- {id:'07',family:'fifths',name:'Quinta',pages:7},
+ {id:'07',family:'fifths',name:'Quinta',pages:5},
+ {id:'08',family:'sixths',name:'Sexta',pages:8},
 ]
 for(const base of ['solfeo-course/book-audit/local-solfeo','solfeo-infantil-course/books/local-solfeo-kids']){
 it.each(destinations)(`moves $family from 3.4 to the end of page two in ${base}`,async ({id,family,name,pages})=>{
@@ -24,7 +25,7 @@ it.each(destinations)(`moves $family from 3.4 to the end of page two in ${base}`
  const read=(id:string)=>JSON.parse(readFileSync(`local-artifacts/${base}-m03-c${id}.json`,'utf8')) as {pages:ManualPage[];vectors:Record<string,Vector>}
  const overview=read('03'),lesson=read(id)
  expect(overview.pages.map(p=>p.blocks[0].kind)).not.toContain(family)
- expect(overview.pages[2].blocks[0].kind).toBe('sixths')
+ expect(overview.pages.slice(2).map(page=>page.blocks[0].kind)).toEqual(['sevenths','octaves'])
  expect(lesson.pages).toHaveLength(pages)
  if(family==='fourths')expect(lesson.pages.map(p=>p.title)).toEqual([
   '3.8 · Cuartas',
@@ -32,6 +33,13 @@ it.each(destinations)(`moves $family from 3.4 to the end of page two in ${base}`
   'LECCIÓN 13 · Cuartas con preparación',
   'LECCIÓN 14 · Cuartas sin preparación · 1/2',
   'LECCIÓN 14 · Cuartas sin preparación · 2/2',
+ ])
+ if(family==='fifths')expect(lesson.pages.map(p=>p.title)).toEqual([
+  '3.9 · Quintas',
+  'Preparación de la quinta justa',
+  'LECCIÓN 15 · Quintas con preparación',
+  'LECCIÓN 16 · Quintas sin preparación · 1/2',
+  'LECCIÓN 16 · Quintas sin preparación · 2/2',
  ])
  const host=document.createElement('div'),root=createRoot(host)
  await act(async()=>root.render(<ManualVectorContext.Provider value={lesson.vectors}>
