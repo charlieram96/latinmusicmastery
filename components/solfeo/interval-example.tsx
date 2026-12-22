@@ -8,7 +8,7 @@ import {TREBLE_CLEF_PATH} from './treble-clef-path'
 import {useBookTranslation} from './use-book-translation'
 import {useNoteDemonstration,type DemonstrationSettings} from './use-note-demonstration'
 import s from './interval-family.module.css'
-export function IntervalExampleView({item,settings,playback,standaloneFirst=false,assessment=false,assessmentMode='up'}:{standaloneFirst?:boolean;item:IntervalExample;settings:DemonstrationSettings&{volume?:number};playback?:{active:number|null;playing:boolean;stop:()=>void};assessment?:boolean;assessmentMode?:'up'|'down'|'together'}){
+export function IntervalExampleView({item,settings,playback,standaloneFirst=false,showSemitonePath=true,assessment=false,assessmentMode='up'}:{standaloneFirst?:boolean;showSemitonePath?:boolean;item:IntervalExample;settings:DemonstrationSettings&{volume?:number};playback?:{active:number|null;playing:boolean;stop:()=>void};assessment?:boolean;assessmentMode?:'up'|'down'|'together'}){
  const {es}=useBookTranslation(),demo=useNoteDemonstration(settings)
  const [audition,setAudition]=useState<string|null>(null),[error,setError]=useState(false)
  const steps=intervalSemitoneSteps(item)
@@ -41,7 +41,7 @@ export function IntervalExampleView({item,settings,playback,standaloneFirst=fals
  <text x={(firstKey.x+lastKey.x)/2} y="348" textAnchor="middle" fontSize="18" fill="var(--notation-accent)">{[Math.floor(item.semitones/2)>0?`${Math.floor(item.semitones/2)>1?Math.floor(item.semitones/2)+' ':''}T`:'',item.semitones%2?'ST':''].filter(Boolean).join(' + ')}</text>
  </g>}
  </g></svg></div>
- {!assessment&&item.semitones>0&&<details className={s.semitones}><summary>{es?'Recorridos del semitono · STd: diatónico · STc: cromático':'Half steps in this path · STd: diatonic · STc: chromatic'}</summary>
+ {!assessment&&showSemitonePath&&item.semitones>0&&<details className={s.semitones}><summary>{es?'Recorridos del semitono · STd: diatónico · STc: cromático':'Half steps in this path · STd: diatonic · STc: chromatic'}</summary>
  <p className={s.legend}>{es?'Diatónico: cambia el nombre básico. Cromático: conserva el nombre básico y cambia la alteración.':'Diatonic: the letter name changes. Chromatic: the letter name stays the same and the accidental changes.'}</p>
  <SemitonePath item={item} descending={staffMode==='down'} es={es}/></details>}
 

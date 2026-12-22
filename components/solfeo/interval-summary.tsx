@@ -50,7 +50,7 @@ export function IntervalSummary({family,settings}:{family:string;settings:Demons
         {selected===item.id&&<DialogContent showCloseButton={false} className="w-[calc(100%-1rem)] max-w-[960px] sm:max-w-[960px] max-h-[90dvh] overflow-y-auto p-3 sm:p-5" onCloseAutoFocus={event=>{event.preventDefault();document.getElementById(`interval-trigger-${family}-${item.id}`)?.focus()}}>
          <div className={s.popupHeading}><DialogTitle>{es?item.es:item.en}</DialogTitle><DialogClose className={s.popupClose}>{es?'Cerrar':'Close'} ×</DialogClose></div>
          <DialogDescription>{es?'Toca las teclas o pulsa Escuchar. Al cerrar esta ventana se detiene el audio.':'Tap the keys or press Listen. Closing this window stops playback.'}</DialogDescription>
-         <IntervalExampleView item={item} settings={settings}/>
+         <IntervalExampleView showSemitonePath={false} item={item} settings={settings}/>
         </DialogContent>}
         </Dialog>
         <small>{item.id==='P1'?(es?'Dos voces simultáneas, misma altura.':'Two simultaneous voices, same pitch.'):intervalChromaticPath(item).map(p=>intervalLabel(p,es)).join(' → ')}</small>

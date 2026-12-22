@@ -64,6 +64,8 @@ it('spans the full interval between key centers with one total-distance bracket 
  let index=0
  for(const [family,items] of Object.entries(INTERVAL_FAMILIES)){
   await act(async()=>root.render(<IntervalFamily family={family} settings={{}}/>))
+  expect(host.querySelector('[data-table-family="intervals"]')).not.toBeNull()
+  expect(host.querySelector('[data-interval-staff] details')).toBeNull()
   const cards=host.querySelectorAll('section')
   items.forEach((item,i)=>{
    const brackets=cards[i].querySelectorAll('[data-interval-bracket]')
@@ -123,6 +125,7 @@ it('opens only the clicked interval in a dismissible dialog and restores focus',
  const dialog=document.querySelector('[role=dialog]')!
  expect(dialog).not.toBeNull()
  expect(dialog.textContent).toContain('Tercera menor')
+ expect(dialog.querySelector('[data-interval-staff] details')).toBeNull()
  expect(dialog.querySelectorAll('[aria-label="Piano de Do4 a Do5"]')).toHaveLength(3)
  expect(dialog.textContent).not.toContain('Tercera mayor')
  await act(async()=>Array.from(dialog.querySelectorAll('button')).find(b=>b.textContent==='Cerrar ×')!.click())
@@ -164,6 +167,7 @@ it('keeps the standalone prime lesson on C–C sharp with all three listening mo
  expect(host.querySelectorAll('[data-interval-staff]')).toHaveLength(3)
  expect(host.textContent).not.toMatch(/segunda menor/i)
  expect(host.querySelector('table')).toBeNull()
+ expect(host.querySelectorAll('[data-interval-staff] details')).toHaveLength(3)
  expect(Array.from(host.querySelectorAll('[data-interval-staff="up"] ellipse')).map(n=>n.getAttribute('data-pitch'))).toEqual(['C4','C#4'])
  await act(async()=>root.unmount())
 })
