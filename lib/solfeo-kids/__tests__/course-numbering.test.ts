@@ -28,6 +28,9 @@ it('keeps the numbered lessons in sequence without changing practice or quiz IDs
       }
     }
     for (const outline of [kids, classic]) {
+      const last = outline.sections[2].classes.slice(-3)
+      expect(last.map(c=>c.title_es)).toEqual(['3.11 · Séptimas','3.12 · Octavas','Examen final · Módulo 3'])
+      expect(last.map(c=>c.id.slice(-3))).toEqual(['c09','c16','c10'])
       const first = outline.sections[2].classes.slice(0, 4)
       expect(first.map(c => c.id.slice(-3))).toEqual(['c14','c01','c02','c03'])
       expect(first.slice(0, 3).map(c => c.title_es)).toEqual([
@@ -35,6 +38,13 @@ it('keeps the numbered lessons in sequence without changing practice or quiz IDs
         '3.2 · Tono y semitono',
         '3.3 · Armadura de clave y alteraciones accidentales',
       ])
+    }
+    const end = kids.sections[2].classes.slice(-3)
+    for(const [i,lesson] of end.slice(0,2).entries()){
+      const {book}= (await readKidsLesson(lesson.id,'es'))!
+      expect(book.displayNumber).toBe(11+i)
+      expect(book.title).toBe(lesson.title_es)
+      expect(book.nextHref).toBe(KIDS_ROUTE+'?class='+end[i+1].id)
     }
     const start = kids.sections[2].classes.slice(0, 4)
     const route = [kids.sections[1].classes.at(-1)!, ...start]

@@ -22,7 +22,7 @@ describe('Independent local children’s course',()=>{
   expect(shared).toHaveLength(original.sections.length)
   expect(kids.sections).toHaveLength(shared.length+1)
   expect(kids.sections.at(-1)?.classes.map(c=>c.id)).toEqual(favorites.map((_,i)=>favoriteId(i)))
-  expect(shared.flatMap(s=>s.classes)).toHaveLength(132)
+  expect(shared.flatMap(s=>s.classes)).toHaveLength(133)
   for(const [i,s] of shared.entries()){
    expect(s.classes.map(c=>c.items.map(x=>x.item_type))).toEqual(original.sections[i].classes.map(c=>c.items.map(x=>x.item_type)))
    for(const c of s.classes){expect(c.id).toMatch(/^local-solfeo-kids-/);for(const item of c.items)expect(item.class_id).toBe(c.id)}

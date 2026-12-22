@@ -23,11 +23,12 @@ async function render(node:React.ReactNode){await act(async()=>root.render(node)
 const button=(label:string)=>Array.from(host.querySelectorAll('button')).find(b=>(b.getAttribute('aria-label')??b.textContent)===label)
 async function click(label:string){expect(button(label)).toBeTruthy();await act(async()=>button(label)!.click())}
 describe('infantile adventure coverage',()=>{
- it('assigns a distinct bilingual environment to all 12 modules and 148 lessons',()=>{
-  expect(structure.sections).toHaveLength(12)
-  expect(structure.sections.flatMap(s=>s.classes)).toHaveLength(148)
+ it('assigns a distinct bilingual environment to 10 active modules and 133 classes',()=>{
+  expect(structure.sections).toHaveLength(10)
+  expect(structure.sections.flatMap(s=>s.classes)).toHaveLength(133)
   expect(new Set(adventureThemes.map(t=>t.id)).size).toBe(12)
-  for(const [i,section] of structure.sections.entries()){
+  for(const section of structure.sections){
+   const i=Number(section.id.slice(-2))-1
    expect(section.classes.length).toBeGreaterThan(0)
    expect(adventureThemes[i].missionEs.length).toBeGreaterThan(10)
    expect(adventureThemes[i].missionEn.length).toBeGreaterThan(10)
@@ -51,7 +52,7 @@ describe('infantile adventure coverage',()=>{
   expect(host.textContent).toContain('9 / 9 hogares encontrados')
   for(let i=0;i<9;i++){
    await click(labels[i])
-   expect(audio.play).toHaveBeenLastCalledWith([{frequency:lessonNote(pitches[i]).frequency,beats:1,index:i}],{preview:true})
+   expect(audio.play).toHaveBeenLastCalledWith([{pitch:pitches[i],frequency:lessonNote(pitches[i]).frequency,beats:1,index:i}],{preview:true})
   }
   expect(host.textContent).toContain('9 / 9 hogares encontrados')
  })

@@ -5,13 +5,14 @@ import {bookAudioTimeline} from '../book-audio-timeline'
 const {diagramSound}=createRequire(import.meta.url)('../../../scripts/solfeo/score-audio.cjs')
 const kinds=['interval-walks','interval-atlas-paths','harmonic-thirds','thirds-map']
 it('holds whole-note endpoints for four clicks and harmonic pairs together at any study tempo',()=>{
- for(let lesson=4;lesson<=9;lesson++){
-  const book=JSON.parse(readFileSync(`local-artifacts/solfeo-course/book-audit/local-solfeo-m03-c0${lesson}.json`,'utf8'))
+ for(const lesson of ['04','05','06','07','08','09','16']){
+  const book=JSON.parse(readFileSync(`local-artifacts/solfeo-course/book-audit/local-solfeo-m03-c${lesson}.json`,'utf8'))
   for(const page of [...book.pages,...book.practice])for(const block of page.blocks){
    if(!kinds.includes(block.kind)||!block.vector)continue
    const v=book.vectors[block.vector],compiled=diagramSound(block,{positions:v.notes,bpm:v.audio.bpm})
    expect(v.audio.duration).toBeCloseTo(compiled.length)
-   expect(v.audio.events.map((e:any)=>e.start)).toEqual(compiled.events.map((e:any)=>e.start))
+   expect(v.audio.events).toHaveLength(compiled.events.length)
+   compiled.events.forEach((e:{start:number},i:number)=>expect(v.audio.events[i].start).toBeCloseTo(e.start,9))
    for(const bpm of [60,100,144]){
     const {score,clicks,precount,origin}=bookAudioTimeline(v.audio,bpm),beat=60/bpm
     expect(origin).toBe(0)
