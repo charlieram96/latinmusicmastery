@@ -6,7 +6,7 @@ const comma = 'M72 251 C50.0 250.33333333333334'
 for (const base of ['solfeo-course/book-audit/local-solfeo','solfeo-infantil-course/books/local-solfeo-kids']) {
   it(`omits early breath marks and preserves the demonstrations in ${base}`,()=>{
     const read = (id:string)=>JSON.parse(readFileSync(`local-artifacts/${base}-${id}.json`,'utf8'))
-    for (const id of ['m02-c08','m03-c06','m03-c07','m03-c08','m03-c09']) {
+    for (const id of ['m02-c08','m03-c06','m03-c07','m03-c08','m03-c09','m03-c16']) {
       const {pages,practice,vectors}=read(id)
       for (const page of [...pages,...practice]) {
         expect(JSON.stringify(page)).not.toMatch(/"breath(AtBarEnd)?":/)

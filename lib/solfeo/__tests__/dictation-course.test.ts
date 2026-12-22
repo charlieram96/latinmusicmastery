@@ -92,6 +92,12 @@ describe('Progressive dictations in the displayed course order',()=>{
     expect(total).toBe(120)
   })
 
+  it('points to the current pages of the original seventh and octave recordings',()=>{
+    expect(makeDictation(3,11,1).plan.excerpt).toMatchObject({source:'3.12',page:3,example:3})
+    expect(makeDictation(3,11,3).plan.excerpt).toMatchObject({source:'3.11',page:3,example:2})
+    expect(makeDictation(3,11,0).plan.excerpt).toMatchObject({source:'3.11',exercise:2})
+  })
+
   it('only uses available lesson recordings, with complete excerpts inside the recording',()=>{
     const meters=new Set<string>()
     for(const [dest,rounds] of Object.entries(catalog)){

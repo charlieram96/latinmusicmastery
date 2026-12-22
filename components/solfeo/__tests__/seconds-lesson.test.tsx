@@ -18,8 +18,8 @@ const destinations=[
  {id:'06',family:'fourths',name:'Cuarta',pages:5},
  {id:'07',family:'fifths',name:'Quinta',pages:5},
  {id:'08',family:'sixths',name:'Sexta',pages:5},
- {id:'09',family:'sevenths',name:'Séptima',pages:8},
- {id:'16',family:'octaves',name:'Octava',pages:1},
+ {id:'09',family:'sevenths',name:'Séptima',pages:2},
+ {id:'16',family:'octaves',name:'Octava',pages:6},
 ]
 for(const base of ['solfeo-course/book-audit/local-solfeo','solfeo-infantil-course/books/local-solfeo-kids']){
 it.each(destinations)(`moves $family from 3.4 to the end of page two in ${base}`,async ({id,family,name,pages})=>{
@@ -29,6 +29,26 @@ it.each(destinations)(`moves $family from 3.4 to the end of page two in ${base}`
  expect(overview.pages.map(p=>p.blocks[0].kind)).not.toContain(family)
  expect(overview.pages.map(page=>page.blocks[0].kind)).toEqual([undefined,'firsts'])
  expect(lesson.pages).toHaveLength(pages)
+ if(family==='sevenths')expect(lesson.pages.map(p=>p.title)).toEqual([
+  '3.11 · Séptimas',
+  'Preparación de la séptima mayor',
+ ])
+ if(family==='octaves'){
+  expect(lesson.pages.map(p=>p.title)).toEqual([
+   '3.12 · Octavas',
+   'Preparación de la octava justa',
+   'Octavas con preparación · 1/2',
+   'Octavas con preparación · 2/2',
+   'Octavas sin preparación · 1/2',
+   'Octavas sin preparación · 2/2',
+  ])
+  expect(JSON.stringify(lesson.pages)).not.toMatch(/lección +[0-9]/i)
+  for(const page of lesson.pages.slice(1)){
+   const key=page.blocks.find(b=>b.vector)!.vector!
+   expect(lesson.vectors[key].audio!.events.length).toBeGreaterThan(0)
+   expect(read('09').vectors[key]).toBeUndefined()
+  }
+ }
  if(family==='seconds')expect(lesson.pages.map(p=>p.title)).toEqual([
   '3.6 · Segundas',
   'Entonación de segundas mayores',

@@ -38,6 +38,14 @@ export function makeDictation(module:number,lesson:number,version:number,exam=fa
   const {music,meter,key,bpm,...excerpt}=entry
   const [sourceModule,sourceLesson]=excerpt.source.split('.').map(Number)
   if(sourceModule===1) excerpt.source='1.'+(moduleOneSequence.indexOf(sourceLesson)+1)
+  // The recording catalog predates the split of sevenths and octaves.
+  if(excerpt.source==='3.11'&&!excerpt.exercise){
+    if(excerpt.page===4) excerpt.page=3
+    else if(excerpt.page>=5&&excerpt.page<=9){
+      excerpt.source='3.12'
+      excerpt.page-=2
+    }
+  }
   const bare=!music.includes('/')
   const introductory=bare || (module===1 && lesson===5 && !exam && version<2)
   const notes=music.split(' ').map(token=>bare?token+'/4':token)
