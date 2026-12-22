@@ -64,7 +64,8 @@ for n,lesson in scores.items():
  if n in (13,15,18):rows=rows[:3]  # Only the first page of these studies.
  if n==17:rows=rows[:3]+rows[6:]  # Keep the first and third pages of prepared sixths.
  for start in range(0,len(rows),3):
-  title=f'LECCIÓN {n} · '+lesson['title'];eng=f'LESSON {n} · '+EN[n]
+  title,eng=lesson['title'],EN[n]
+  if not 11<=n<=18:title=f'LECCIÓN {n} · '+title;eng=f'LESSON {n} · '+eng
   if len(rows)>3:title+=f' · {start//3+1}/{(len(rows)+2)//3}';eng+=f' · {start//3+1}/{(len(rows)+2)//3}'
   en[title]=eng
   b['pages'].append({'title':title,'blocks':[diagram(rows[start:start+3])],'supplementId':TAG,'sourceLesson':n,'sourceReference':f'../references/eslava/usuario-{n}.png'})

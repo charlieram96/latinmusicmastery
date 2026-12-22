@@ -30,23 +30,23 @@ it.each(destinations)(`moves $family from 3.4 to the end of page two in ${base}`
  if(family==='fourths')expect(lesson.pages.map(p=>p.title)).toEqual([
   '3.8 · Cuartas',
   'Preparación de la cuarta justa',
-  'LECCIÓN 13 · Cuartas con preparación',
-  'LECCIÓN 14 · Cuartas sin preparación · 1/2',
-  'LECCIÓN 14 · Cuartas sin preparación · 2/2',
+  'Cuartas con preparación',
+  'Cuartas sin preparación · 1/2',
+  'Cuartas sin preparación · 2/2',
  ])
  if(family==='fifths')expect(lesson.pages.map(p=>p.title)).toEqual([
   '3.9 · Quintas',
   'Preparación de la quinta justa',
-  'LECCIÓN 15 · Quintas con preparación',
-  'LECCIÓN 16 · Quintas sin preparación · 1/2',
-  'LECCIÓN 16 · Quintas sin preparación · 2/2',
+  'Quintas con preparación',
+  'Quintas sin preparación · 1/2',
+  'Quintas sin preparación · 2/2',
  ])
  if(family==='sixths')expect(lesson.pages.map(p=>p.title)).toEqual([
   '3.10 · Sextas',
   'Preparación de la sexta mayor',
-  'LECCIÓN 17 · Sextas con preparación · 1/2',
-  'LECCIÓN 17 · Sextas con preparación · 2/2',
-  'LECCIÓN 18 · Sextas sin preparación',
+  'Sextas con preparación · 1/2',
+  'Sextas con preparación · 2/2',
+  'Sextas sin preparación',
  ])
  const host=document.createElement('div'),root=createRoot(host)
  await act(async()=>root.render(<ManualVectorContext.Provider value={lesson.vectors}>
@@ -96,5 +96,45 @@ it.each(['solfeo-course/book-audit/local-solfeo','solfeo-infantil-course/books/l
   expect(audio.pulses!.every((p,j)=>p.beatsPerBar===4&&p.beat===j%4+1)).toBe(true)
   expect(audio.events.every(e=>vector.notes[e.visualIndex].pitch===e.pitch)).toBe(true)
  })
+ await act(async()=>root.unmount())
+})
+
+it.each(['solfeo-course/book-audit/local-solfeo','solfeo-infantil-course/books/local-solfeo-kids'])('labels the intervals before each study staff in %s',async base=>{
+ Object.assign(globalThis,{React,IS_REACT_ACT_ENVIRONMENT:true})
+ const {bookText}=await import('@/lib/solfeo/book-translation')
+ const {bookAudioSections}=await import('@/lib/solfeo/book-audio-timeline')
+ const {lessonNote}=await import('@/lib/solfeo/notes')
+ const names:Record<string,string>={Do:'C',Re:'D',Mi:'E',Fa:'F',Sol:'G',La:'A',Si:'B'}
+ const pitch=(s:string)=>s.replace(/^[a-z]+/i,n=>names[n]).replace('♯','#').replace('♭','b')
+ const qualities=['Tercera menor','Tercera mayor','Cuarta justa','Cuarta aumentada','Quinta justa','Sexta menor','Sexta mayor']
+ const host=document.createElement('div'),root=createRoot(host)
+ for(const id of ['05','06','07','08']){
+  const book=JSON.parse(readFileSync(`local-artifacts/${base}-m03-c${id}.json`,'utf8')) as {pages:ManualPage[];vectors:Record<string,Vector>}
+  for(const [i,page] of book.pages.slice(1).entries()){
+   const key=page.blocks.find(b=>b.vector)!.vector!,vector=book.vectors[key]
+   const sections=bookAudioSections(vector.audio!,key)
+   await act(async()=>root.render(<ManualVectorContext.Provider value={book.vectors}>
+    <ManualBookPage key={key} page={page} settings={{bpm:75}}/>
+   </ManualVectorContext.Provider>))
+   const staves=host.querySelectorAll('[data-standard-staff]')
+   const labels=Array.from(host.querySelectorAll('h3')).filter(h=>h.textContent.includes('–'))
+   expect(labels,page.title).toHaveLength(sections.length)
+   expect(staves,page.title).toHaveLength(labels.length)
+   labels.forEach((label,j)=>{
+    expect(label.compareDocumentPosition(staves[j])&Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    if(j)expect(staves[j-1].compareDocumentPosition(label)&Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    const html=vector.exampleIntroductions?.[j]??vector.captionTitle!
+    expect(bookText(html,'en')).not.toBe(html)
+    const notes=sections[j].events.map(e=>e.pitch)
+    for(const pair of label.textContent.split(' · ')){
+     const [,quality,first,last]=pair.match(/^(.+) \((.+)–(.+)\)$/)!
+     const a=pitch(first),b=pitch(last)
+     expect(qualities[Math.abs(lessonNote(a).midi-lessonNote(b).midi)-3]).toBe(quality)
+     if(i===0&&j<2&&id!=='05')expect([notes[0],notes.at(-1)]).toEqual([a,b])
+     else expect(notes.some((note,index)=>note===a&&notes[index+1]===b)).toBe(true)
+    }
+   })
+  }
+ }
  await act(async()=>root.unmount())
 })
