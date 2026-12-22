@@ -5,7 +5,7 @@ import {lessonNote} from '../notes'
 import {gradeQuestion} from '@/lib/quiz/grading'
 const read=(p:string)=>JSON.parse(readFileSync(p,'utf8'))
 const root='local-artifacts/solfeo-course/'
-describe('3.2 progressive routines',()=>{
+describe('3.3 progressive routines',()=>{
  it('follows increasing sharp and flat counts and preserves diatonic spelling across octaves',()=>{
   const scales=['sharps-a','sharps-b','flats-a','flats-b'].flatMap(k=>keyRoutineGroups[k]);expect(scales).toHaveLength(16)
   expect(scales.map(s=>s.notes[0])).toEqual(['C4','G4','D4','A4','E4','B4','F#4','C#4','C4','F4','Bb4','Eb4','Ab4','Db4','Gb4','Cb4'])
@@ -27,7 +27,8 @@ describe('3.2 progressive routines',()=>{
  })
  it('moves content without losing source scores, media or translations',()=>{
   const a=read(root+'book-audit/local-solfeo-m03-c01.json'),b=read(root+'book-audit/local-solfeo-m03-c02.json'),old=read(root+'backups/m03-routines-20261122/c02.json')
-  expect(a.practice).toHaveLength(3);expect(b.practice).toHaveLength(8);expect(b.pages).toHaveLength(5);expect(b.practicePerTab).toBe(true)
+  expect(a.practice).toHaveLength(3);expect(b.practice).toHaveLength(10);expect(b.pages).toHaveLength(5);expect(b.practicePerTab).toBe(true)
+  expect(b.practice.slice(8).map((p:any)=>p.blocks[0].type)).toEqual(['symbol-trace','symbol-trace'])
   expect(b.practice[4].title).toBe('Semitonos cromáticos y diatónicos');expect(b.practice[4].blocks.filter((x:any)=>x.vector)).toHaveLength(4)
   const archived=read(root+'backups/m03-c02-exercises-09-10-20261123/classic.json')
   expect(archived.practice).toHaveLength(2)

@@ -27,6 +27,26 @@ it('keeps the numbered lessons in sequence without changing practice or quiz IDs
         }
       }
     }
+    for (const outline of [kids, classic]) {
+      const first = outline.sections[2].classes.slice(0, 4)
+      expect(first.map(c => c.id.slice(-3))).toEqual(['c14','c01','c02','c03'])
+      expect(first.slice(0, 3).map(c => c.title_es)).toEqual([
+        '3.1 · Escala cromática',
+        '3.2 · Tono y semitono',
+        '3.3 · Armadura de clave y alteraciones accidentales',
+      ])
+    }
+    const start = kids.sections[2].classes.slice(0, 4)
+    const route = [kids.sections[1].classes.at(-1)!, ...start]
+    for (const [i, lesson] of route.slice(0, -1).entries()) {
+      const {book} = (await readKidsLesson(lesson.id, 'es'))!
+      expect(book.nextHref).toBe(KIDS_ROUTE+'?class='+route[i+1].id)
+      if (i) {
+        expect(book.displayNumber).toBe(i)
+        expect(book.title).toBe(lesson.title_es)
+        expect(book.number).toBe(Number(lesson.id.slice(-2)))
+      }
+    }
     const classes = kids.sections.flatMap(s=>s.classes)
     expect(kids.sections[0].classes.map(c=>Number(c.id.slice(-2)))).toEqual(moduleOneSequence)
     for (const [i,num] of moduleOneSequence.entries()) {

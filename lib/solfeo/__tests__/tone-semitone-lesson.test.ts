@@ -2,7 +2,7 @@ import {describe,it,expect} from 'vitest'
 import {readFileSync} from 'node:fs'
 import {lessonNote} from '../notes'
 const book=JSON.parse(readFileSync('local-artifacts/solfeo-course/book-audit/local-solfeo-m03-c01.json','utf8'))
-describe('3.1 tone and semitone content',()=>{
+describe('3.2 tone and semitone content',()=>{
  it('keeps both C major directions with matching sound and diatonic markings',()=>{
   const ids=book.pages[0].blocks.map((b:any)=>b.vector)
   expect(ids).toContain('8eba3bb1a4ca3623');expect(ids).toContain('m03-c01-chromatic-descending')
