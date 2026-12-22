@@ -15,7 +15,7 @@ import type {ManualPage} from '../manual-book-page'
 const destinations=[
  {id:'04',family:'seconds',name:'Segunda',pages:4},
  {id:'05',family:'thirds',name:'Tercera',pages:3},
- {id:'06',family:'fourths',name:'Cuarta',pages:7},
+ {id:'06',family:'fourths',name:'Cuarta',pages:5},
 ]
 for(const base of ['solfeo-course/book-audit/local-solfeo','solfeo-infantil-course/books/local-solfeo-kids']){
 it.each(destinations)(`moves $family from 3.4 to the end of page two in ${base}`,async ({id,family,name,pages})=>{
@@ -25,6 +25,13 @@ it.each(destinations)(`moves $family from 3.4 to the end of page two in ${base}`
  expect(overview.pages.map(p=>p.blocks[0].kind)).not.toContain(family)
  expect(overview.pages[2].blocks[0].kind).toBe('fifths')
  expect(lesson.pages).toHaveLength(pages)
+ if(family==='fourths')expect(lesson.pages.map(p=>p.title)).toEqual([
+  '3.8 · Cuartas',
+  'Preparación de la cuarta justa',
+  'LECCIÓN 13 · Cuartas con preparación',
+  'LECCIÓN 14 · Cuartas sin preparación · 1/2',
+  'LECCIÓN 14 · Cuartas sin preparación · 2/2',
+ ])
  const host=document.createElement('div'),root=createRoot(host)
  await act(async()=>root.render(<ManualVectorContext.Provider value={lesson.vectors}>
   <ManualBookPage page={lesson.pages[0]} settings={{bpm:75}}/>
