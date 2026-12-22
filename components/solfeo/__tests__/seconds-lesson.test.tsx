@@ -14,7 +14,7 @@ import type {ManualPage} from '../manual-book-page'
 
 const destinations=[
  {id:'04',family:'seconds',name:'Segunda',pages:4},
- {id:'05',family:'thirds',name:'Tercera',pages:13},
+ {id:'05',family:'thirds',name:'Tercera',pages:3},
 ]
 for(const base of ['solfeo-course/book-audit/local-solfeo','solfeo-infantil-course/books/local-solfeo-kids']){
 it.each(destinations)(`moves $family from 3.4 to the end of page two in ${base}`,async ({id,family,name,pages})=>{
@@ -43,3 +43,31 @@ it.each(destinations)(`moves $family from 3.4 to the end of page two in ${base}`
  await act(async()=>root.unmount())
 })
 }
+
+it.each(['solfeo-course/book-audit/local-solfeo','solfeo-infantil-course/books/local-solfeo-kids'])('keeps six separate 4/4 prepared thirds in %s',async base=>{
+ Object.assign(globalThis,{React,IS_REACT_ACT_ENVIRONMENT:true})
+ const book=JSON.parse(readFileSync(`local-artifacts/${base}-m03-c05.json`,'utf8')) as {pages:ManualPage[];vectors:Record<string,Vector>}
+ const page=book.pages[2]
+ expect(page.title).toBe('Terceras con preparación')
+ expect(JSON.stringify(page)).not.toMatch(/breath|meterSymbol|hideMeter/)
+ const host=document.createElement('div'),root=createRoot(host)
+ await act(async()=>root.render(<ManualVectorContext.Provider value={book.vectors}>
+  <ManualBookPage page={page} settings={{bpm:75}}/>
+ </ManualVectorContext.Provider>))
+ const examples=Array.from(host.querySelectorAll('section[aria-label^="Ejemplo "]'))
+ expect(examples.map(el=>el.getAttribute('aria-label'))).toEqual(Array.from({length:6},(_,i)=>'Ejemplo '+(i+1)))
+ const vector=book.vectors[page.blocks[0].vector!]
+ expect(vector.svg.match(/>4<\/text>/g)).toHaveLength(12)
+ const {bookAudioSections,bookAudioTimeline}=await import('@/lib/solfeo/book-audio-timeline')
+ const sections=bookAudioSections(vector.audio!,page.blocks[0].vector!)
+ expect(sections).toHaveLength(6)
+ sections.forEach((audio,i)=>{
+  expect(examples[i].querySelectorAll('[data-standard-staff]')).toHaveLength(1)
+  expect(examples[i].querySelectorAll('[data-listen-example]')).toHaveLength(1)
+  expect(audio.pulses).toHaveLength(28)
+  expect(bookAudioTimeline(audio).clicks.slice(0,4).map(c=>c.count)).toEqual([4,3,2,1])
+  expect(audio.pulses!.every((p,j)=>p.beatsPerBar===4&&p.beat===j%4+1)).toBe(true)
+  expect(audio.events.every(e=>vector.notes[e.visualIndex].pitch===e.pitch)).toBe(true)
+ })
+ await act(async()=>root.unmount())
+})
