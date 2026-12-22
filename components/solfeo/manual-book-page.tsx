@@ -280,7 +280,11 @@ function inlineMeterTitle(text:string){
  return text.split(/(𝄵)/).map((part,i)=>part==='𝄵'?<span key={i} className={styles.cutTimeSign}>{part}</span>:part)
 }
 
-export function ManualBookPage({page,settings,practice=false}:{page:ManualPage;settings:DemonstrationSettings&{volume?:number};practice?:boolean}){
+export function ManualBookPage({page:source,settings,practice=false}:{page:ManualPage;settings:DemonstrationSettings&{volume?:number};practice?:boolean}){
+ // A titled interval family follows the entire diagram, including its playback controls.
+ const lastBlock=source.blocks.at(-1)
+ const continuation=lastBlock?.type==='interval-family'&&lastBlock.text&&lastBlock.kind?lastBlock:undefined
+ const page=continuation?{...source,blocks:source.blocks.slice(0,-1)}:source
  const classicDuration=useLearningMode()!=='kids'&&!practice&&page.blocks.some(b=>b.kind==='pyramid')
  const {t:translate,svg:translateSvg,es}=useBookTranslation()
  const t=(text:string)=>practice?durationLanguage(translate(text),es?'es':'en'):translate(text)
@@ -325,6 +329,10 @@ export function ManualBookPage({page,settings,practice=false}:{page:ManualPage;s
   </div>}
   {currentNotation&&<NotePartsDetail settings={settings}/>}
   {staffDemo&&<StaffLinesPractice settings={settings}/>}
+  {continuation?.text&&continuation.kind&&<div className="mt-6">
+   <div className={styles.heading}><h2>{t(continuation.text)}</h2><i/></div>
+   <div className={styles.blocks}><IntervalFamily family={continuation.kind} settings={settings} showSummary={false}/></div>
+  </div>}
  </section>
 }
 export function ManualPractice({number,settings,onComplete,manual}:{number:number;manual?:{id?:string;title:string;practice:ManualPage[]};settings:DemonstrationSettings&{volume?:number};onComplete:()=>void}){
