@@ -13,7 +13,7 @@ import {readFileSync} from 'node:fs'
 import type {ManualPage} from '../manual-book-page'
 
 const destinations=[
- {id:'04',family:'seconds',name:'Segunda',pages:4},
+ {id:'04',family:'seconds',name:'Segunda',pages:3},
  {id:'05',family:'thirds',name:'Tercera',pages:3},
  {id:'06',family:'fourths',name:'Cuarta',pages:5},
  {id:'07',family:'fifths',name:'Quinta',pages:5},
@@ -27,6 +27,11 @@ it.each(destinations)(`moves $family from 3.4 to the end of page two in ${base}`
  expect(overview.pages.map(p=>p.blocks[0].kind)).not.toContain(family)
  expect(overview.pages.slice(2).map(page=>page.blocks[0].kind)).toEqual(['sevenths','octaves'])
  expect(lesson.pages).toHaveLength(pages)
+ if(family==='seconds')expect(lesson.pages.map(p=>p.title)).toEqual([
+  '3.6 · Segundas',
+  'Entonación de segundas mayores',
+  'Entonación de segundas menores',
+ ])
  if(family==='fourths')expect(lesson.pages.map(p=>p.title)).toEqual([
   '3.8 · Cuartas',
   'Preparación de la cuarta justa',
