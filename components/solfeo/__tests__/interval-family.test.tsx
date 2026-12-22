@@ -60,14 +60,16 @@ it('plays ascending, descending and simultaneous intervals and lights both endpo
 it('spans the full interval between key centers with one total-distance bracket per piano',async()=>{
  Object.assign(globalThis,{React,IS_REACT_ACT_ENVIRONMENT:true})
  const host=document.createElement('div'),root=createRoot(host)
- const totals=['ST','ST','T','T + ST','2 T','2 T + ST','2 T','3 T','3 T + ST','3 T','4 T','4 T','4 T + ST','5 T','5 T + ST','6 T']
+ const totals=['ST','T','T + ST','2 T','2 T + ST','2 T','3 T','3 T + ST','3 T','4 T','4 T','4 T + ST','5 T','5 T + ST','6 T']
  let index=0
  for(const [family,items] of Object.entries(INTERVAL_FAMILIES)){
   await act(async()=>root.render(<IntervalFamily family={family} settings={{}}/>))
   expect(host.querySelector('[data-table-family="intervals"]')).not.toBeNull()
   expect(host.querySelector('[data-interval-staff] details')).toBeNull()
   const cards=host.querySelectorAll('section')
-  items.forEach((item,i)=>{
+  const visible=items.filter(item=>item.id!=='A1')
+  expect(cards).toHaveLength(visible.length)
+  visible.forEach((item,i)=>{
    const brackets=cards[i].querySelectorAll('[data-interval-bracket]')
    expect(brackets).toHaveLength(item.semitones===0?0:3)
    if(!item.semitones)return
@@ -133,10 +135,15 @@ it('opens only the clicked interval in a dismissible dialog and restores focus',
  await act(async()=>root.unmount());host.remove()
 })
 
-it('renders augmented prime in three modes with separate harmonic heads',async()=>{
+it('ends page 3 of lesson 3.4 with unison and keeps all three augmented prime models in 3.5',async()=>{
  Object.assign(globalThis,{React,IS_REACT_ACT_ENVIRONMENT:true})
  const host=document.createElement('div'),root=createRoot(host)
  await act(async()=>root.render(<IntervalFamily family="firsts" settings={{}}/>))
+ expect(host.querySelectorAll('section')).toHaveLength(1)
+ expect(host.querySelector('section[aria-label="Unísono · misma altura"]')).not.toBeNull()
+ expect(host.querySelectorAll('[data-interval-staff]')).toHaveLength(1)
+ expect(host.querySelector('table [aria-label="Abrir ejemplo: Primera aumentada"]')).not.toBeNull()
+ await act(async()=>root.render(<IntervalFamily family="first-only" settings={{}}/>))
  const example=host.querySelector('section[aria-label="Primera aumentada"]')!
  expect(example.querySelectorAll('[data-interval-staff]')).toHaveLength(3)
  const notes=example.querySelectorAll('[data-interval-staff="together"] ellipse')
