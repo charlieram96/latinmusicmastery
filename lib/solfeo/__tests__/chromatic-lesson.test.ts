@@ -6,10 +6,10 @@ const read=(p:string)=>JSON.parse(readFileSync(p,'utf8'))
 const book=read('local-artifacts/solfeo-course/book-audit/local-solfeo-m03-c14.json')
 const diagram=book.pages[0].blocks.find((b:{type:string})=>b.type==='diagram')
 const vector=book.vectors[diagram.vector]
-it('inserts the lesson between accidentals and intervals in both course outlines',()=>{
+it('opens module three with the chromatic scale in both course outlines',()=>{
  for(const root of ['solfeo-course','solfeo-infantil-course']){
   const module=read(`local-artifacts/${root}/structure.json`).sections.find((s:{id:string})=>s.id.endsWith('-m03'))
-  expect(module.classes.slice(1,4).map((c:{id:string})=>c.id.slice(-3))).toEqual(['c02','c14','c03'])
+  expect(module.classes.slice(0,4).map((c:{id:string})=>c.id.slice(-3))).toEqual(['c14','c01','c02','c03'])
   expect(module.classes.map((c:{order_index:number})=>c.order_index)).toEqual(module.classes.map((_:unknown,i:number)=>i))
  }
 })
@@ -42,5 +42,16 @@ it('plays each direction as thirteen complete 4/4 bars at any selected tempo',()
    expect(clicks.filter(c=>!c.count)).toHaveLength(52)
    score.events.forEach(e=>expect(e.duration).toBeCloseTo(4*60/bpm))
   }
+ }
+})
+
+it('explains the octave in text just before the chromatic staff in both worlds',()=>{
+ const kids=read('local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m03-c14.json')
+ for(const lesson of [book,kids]){
+  const blocks=lesson.pages[0].blocks
+  expect(blocks[3].text).toMatch(/se sostiene durante cuatro tiempos\.$/)
+  expect(blocks[4].type).toBe('p')
+  expect(blocks[4].text).toContain('de Do4 a Do5 hay una octava')
+  expect(blocks[5].type).toBe('diagram')
  }
 })
