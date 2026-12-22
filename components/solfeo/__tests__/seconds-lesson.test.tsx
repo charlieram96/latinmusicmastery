@@ -18,6 +18,8 @@ const destinations=[
  {id:'06',family:'fourths',name:'Cuarta',pages:5},
  {id:'07',family:'fifths',name:'Quinta',pages:5},
  {id:'08',family:'sixths',name:'Sexta',pages:5},
+ {id:'09',family:'sevenths',name:'Séptima',pages:8},
+ {id:'16',family:'octaves',name:'Octava',pages:1},
 ]
 for(const base of ['solfeo-course/book-audit/local-solfeo','solfeo-infantil-course/books/local-solfeo-kids']){
 it.each(destinations)(`moves $family from 3.4 to the end of page two in ${base}`,async ({id,family,name,pages})=>{
@@ -25,7 +27,7 @@ it.each(destinations)(`moves $family from 3.4 to the end of page two in ${base}`
  const read=(id:string)=>JSON.parse(readFileSync(`local-artifacts/${base}-m03-c${id}.json`,'utf8')) as {pages:ManualPage[];vectors:Record<string,Vector>}
  const overview=read('03'),lesson=read(id)
  expect(overview.pages.map(p=>p.blocks[0].kind)).not.toContain(family)
- expect(overview.pages.slice(2).map(page=>page.blocks[0].kind)).toEqual(['sevenths','octaves'])
+ expect(overview.pages.map(page=>page.blocks[0].kind)).toEqual([undefined,'firsts'])
  expect(lesson.pages).toHaveLength(pages)
  if(family==='seconds')expect(lesson.pages.map(p=>p.title)).toEqual([
   '3.6 · Segundas',
@@ -59,11 +61,12 @@ it.each(destinations)(`moves $family from 3.4 to the end of page two in ${base}`
  </ManualVectorContext.Provider>))
  const controls=host.querySelectorAll('[data-listen-example]')
  expect(controls.length).toBeGreaterThan(0)
- const title=Array.from(host.querySelectorAll('h2')).find(x=>x.textContent==='Intervalos de '+name.toLowerCase())!
+ const heading=family==='octaves'?'Octava justa':'Intervalos de '+name.toLowerCase()
+ const title=Array.from(host.querySelectorAll('h2')).find(x=>x.textContent===heading)!
  expect(controls[controls.length-1].compareDocumentPosition(title)&Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
  expect(host.querySelector('[data-table-family="intervals"]')).toBeNull()
  const examples=host.querySelectorAll(`section[aria-label^="${name} "]`)
- const qualities=family==='fourths'||family==='fifths'
+ const qualities=family==='octaves'?['justa']:family==='fourths'||family==='fifths'
   ? ['justa','disminuida',family==='fourths'?'aumentada (tritono)':'aumentada']
   : ['menor','mayor']
  expect(Array.from(examples,n=>n.getAttribute('aria-label'))).toEqual(qualities.map(quality=>name+' '+quality))
