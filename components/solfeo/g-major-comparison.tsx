@@ -19,23 +19,32 @@ export const gMajorScale='b59b3ad62a5b1a5c'
 export const eMinorPlate='99fe64c378b92ee0'
 export const eHarmonicMinorScale='f0570cf173e1b659'
 const eMinorDegrees='d6267c1b4fd2d07c'
+const eNaturalMinorScale='336deb049aec063e'
+
+function withScale(degrees:ManualPage,scale:ManualPage):ManualPage{
+ return {...degrees,layout:'full-width',blocks:[
+  ...degrees.blocks,{type:'h',text:scale.title},...scale.blocks,
+ ]}
+}
+
 // Keep the scale immediately below the degree player in both editions of 4.3.
 export function mergeGMajorScale(classId:string,pages:ManualPage[]):ManualPage[]{
  if(classId!=='local-solfeo-m05-c20'&&classId!=='local-solfeo-kids-m05-c20')return pages
  const [degrees,scale,...following]=pages
  if(degrees?.blocks.at(-1)?.vector!=='57dab105bd7038e7'||!scale?.blocks.some(b=>b.vector===gMajorScale))return pages
- // Move the minor chord plate to the relative minor introduction, preserving
- // all three dedicated scale lessons and any other authored pages.
+ // Keep harmonic and melodic minor on their own pages.
  const intro=following.findIndex(p=>p.blocks.at(-1)?.vector===eMinorDegrees)
+ const natural=following[intro+1]
+ if(intro>=0&&natural?.blocks.some(b=>b.vector===eNaturalMinorScale)){
+  following.splice(intro,2,withScale(following[intro],natural))
+ }
  const chords=following.findIndex(p=>p.blocks.length===1&&p.blocks[0].vector===eMinorPlate)
  if(intro>=0&&chords>intro){
   const page=following[intro]
   following[intro]={...page,layout:'full-width',blocks:[...page.blocks,...following[chords].blocks]}
   following.splice(chords,1)
  }
- return [{...degrees,layout:'full-width',blocks:[
-  ...degrees.blocks,{type:'h',text:scale.title},...scale.blocks,
- ]},...following]
+ return [withScale(degrees,scale),...following]
 }
 
 const chordLessons=[
@@ -71,7 +80,7 @@ function minorPage(page:ManualPage,{name,root,third,fifth}:ChordLesson,es:boolea
 }
 
 export function comparisonPage(page:ManualPage,es:boolean){
- if(page.blocks.at(-2)?.vector===eMinorDegrees&&page.blocks.at(-1)?.vector===eMinorPlate){
+ if(page.blocks.at(-1)?.vector===eMinorPlate&&page.blocks.some(b=>b.vector===eMinorDegrees)){
   const chords=minorPage({...page,blocks:page.blocks.slice(-1)},chordLesson(eMinorPlate,es)!,es)
   const title=es?'Mi menor · Relativa de Sol mayor':'E minor · Relative minor of G major'
   return {...page,title,blocks:[...page.blocks.slice(0,-1),{type:'h',text:chords.title},...chords.blocks]}

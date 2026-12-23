@@ -13,14 +13,17 @@ it.each(editions)('moves the entire G scale after the degrees and keeps one menu
  const pages=mergeGMajorScale(book.id,book.pages)
  expect(pages[0].blocks).toEqual([...degrees.blocks,{type:'h',text:scale.title},...scale.blocks])
  expect(pages[1]).toEqual(following[0])
- expect(pages[2].blocks).toEqual([...following[1].blocks,...following[5].blocks])
- expect(pages.slice(3)).toEqual(following.slice(2,5))
+ const [,minorDegrees,natural,harmonic,melodic,chords]=following
+ expect(pages[2].blocks).toEqual([...minorDegrees.blocks,{type:'h',text:natural.title},...natural.blocks,...chords.blocks])
+ expect(pages.slice(3)).toEqual([harmonic,melodic])
  expect(mergeGMajorScale(book.id,pages)).toBe(pages)
  expect(mergeGMajorScale('local-solfeo-m05-c01',book.pages)).toBe(book.pages)
  for(const es of [true,false]){
   const titles=lessonPageTitles(pages.map(page=>comparisonPage(page,es).title),book.module,book.number,es)
-  expect(titles).toHaveLength(8)
+  expect(titles).toHaveLength(7)
   expect(titles[3]).toContain(es?'Mi menor':'E minor')
+  expect(titles.slice(4,6)).toEqual([harmonic.title,melodic.title])
+  expect(titles).not.toContain(natural.title)
   expect(titles[1]).toBe(degrees.title)
   expect(titles).not.toContain(scale.title)
   expect(titles[2]).toContain(es?'Acordes y arpegios':'chords and arpeggios')
@@ -168,7 +171,13 @@ it.each(editions)('places E minor after G major with harmonic scale and correct 
  for(const es of [true,false]){
   const pages=merged.map(p=>comparisonPage(p,es))
   const minor=pages[2]
-  expect(minor.blocks.filter(b=>b.vector).map(b=>b.vector)).toEqual(['d6267c1b4fd2d07c',eMinorPlate])
+  const natural='336deb049aec063e'
+  expect(minor.blocks.filter(b=>b.vector).map(b=>b.vector)).toEqual(['d6267c1b4fd2d07c',natural,eMinorPlate])
+  expect(pages.flatMap(p=>p.blocks).filter(b=>b.vector===natural)).toHaveLength(1)
+  expect(book.vectors[natural].continuousScale).toBe(true)
+  const ascent=['E4','F#4','G4','A4','B4','C5','D5','E5']
+  expect(book.vectors[natural].audio.events.map((n:{pitch:string})=>n.pitch)).toEqual([...ascent,...ascent.slice().reverse()])
+  expect(minor.blocks.at(-5)?.text).toContain(es?'Acordes y arpegios':'chords and arpeggios')
   expect(pages.flatMap(p=>p.blocks).filter(b=>b.vector===eMinorPlate)).toHaveLength(1)
   expect(minor.blocks.at(-4)?.text).toContain(es?'Mi, Sol y Si':'E, G and B')
   expect(minor.blocks.at(-3)?.text).toContain(es?'tercera menor':'minor third')
