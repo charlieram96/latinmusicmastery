@@ -1,17 +1,35 @@
 'use client'
 
 import {connectExampleClick,useExampleClick} from '@/lib/solfeo/example-click'
-import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
+import {useCallback, useContext, useLayoutEffect, useEffect, useMemo, useRef, useState} from 'react'
 import {configureMetronomeClick, METRONOME_CLICK} from '@/lib/audio/metronome-click'
-import {BOOK_SOUND_STOP} from '@/lib/solfeo/book-playback'
+import {LessonSoundSettings} from './use-live-sound'
+import {BOOK_SOUND_STOP,publishBookPlayback} from '@/lib/solfeo/book-playback'
 import {pulseRoutine} from '@/lib/solfeo/pulse-routines'
 
 /** The audio context is the master clock; position is always in authored seconds. */
 export function useRoutinePlayback(routine: number) {
  const timeline = useMemo(() => pulseRoutine(routine), [routine])
  const [playing, setPlaying] = useState(false), [position, setPosition] = useState(0)
- const [rate, setRate] = useState(1), [revision, setRevision] = useState(0)
- const [volume, setVolume] = useState(.8)
+ const [localRate, setRate] = useState(1), [revision, setRevision] = useState(0)
+ const [localVolume, setVolume] = useState(.8)
+ const {bpm,volume=localVolume,lesson}=useContext(LessonSoundSettings)
+ const stage=timeline.stages.findIndex(s=>position>=s.time&&position<s.time+s.duration)
+ const current=timeline.stages[Math.max(0,stage)]
+ // In the three-tempo routine the source clock already includes the changes.
+ // Follow each section in the toolbar without restarting the schedule at a boundary.
+ const key='pulse-'+current.bpm
+ const target=lesson?.tempoFor(key,current.bpm)??bpm
+ const rate=target?target/current.bpm:localRate
+ useLayoutEffect(()=>{
+  if(lesson&&lesson.key!==key)lesson.select(key,current.bpm)
+ },[lesson,key,current.bpm])
+ const beat=1+Math.min(3,Math.floor(Math.max(0,position-current.time)*current.bpm/60))
+ const preparing=current.label[0].startsWith('Preparación')
+ useEffect(()=>{
+  if(playing)publishBookPlayback({playing:true,beat,beatsPerBar:4,count:preparing?beat:0})
+ },[playing,beat,preparing])
+ useEffect(()=>{if(playing)return ()=>publishBookPlayback({playing:false,beat:0,beatsPerBar:4,count:0})},[playing])
  const [click,setClick]=useExampleClick()
  const [loopA, setLoopA] = useState<number|null>(null), [loopB, setLoopB] = useState<number|null>(null)
  const [loopEnabled, setLoopEnabled] = useState(false), [error, setError] = useState(false)
@@ -89,7 +107,7 @@ export function useRoutinePlayback(routine: number) {
   setPlaying(true)
  }
  return {timeline, playing, position, rate, volume, click, loopA, loopB, loopEnabled, error,
-  stage: timeline.stages.findIndex(s => position >= s.time && position < s.time + s.duration),
+  stage,
   toggle, pause: () => setPlaying(false), seek, setRate, setVolume, setClick,
   setLoopA: (value: number) => {setLoopA(value); if(loopB !== null && loopB <= value) {setLoopB(null); setLoopEnabled(false)}},
   setLoopB: (value: number) => {if(loopA !== null && value > loopA) setLoopB(value)},

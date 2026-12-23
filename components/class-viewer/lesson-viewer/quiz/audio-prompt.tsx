@@ -1,7 +1,9 @@
 'use client'
 
 import { Pause, Play } from 'lucide-react'
-import { useState, useMemo, useEffect } from 'react'
+import { SOLFEO_DEFAULT_BPM } from '@/lib/solfeo/course-tempo'
+import { LessonSoundSettings } from '@/components/solfeo/use-live-sound'
+import { useState, useMemo, useEffect, useContext } from 'react'
 import { useTranslation } from '@/components/language-provider'
 import { cn } from '@/lib/utils'
 import styles from './quiz.module.css'
@@ -31,8 +33,8 @@ function fmt(seconds: number): string {
 type AudioPromptProps = { onHeads?:(indices:string)=>void; src:string; metronome?:QuizClickSettings }
 export function AudioPrompt(props:AudioPromptProps) {
   const course=useCourseVoice()
-  if(!course.choose || !assessmentClip(props.src))return <ClipPlayer {...props}/>
-  return <ActivitySound scope={props.src}><ClipPlayer {...props}/></ActivitySound>
+  if(!course.choose || !assessmentClip(props.src))return <ClipPlayer key={props.src} {...props}/>
+  return <ActivitySound scope={props.src}><ClipPlayer key={props.src} {...props}/></ActivitySound>
 }
 
 function ClipPlayer({src,metronome={},onHeads}:AudioPromptProps) {
@@ -47,11 +49,13 @@ function ClipPlayer({src,metronome={},onHeads}:AudioPromptProps) {
   const clipSettings:QuizClickSettings=measured?{...metronome,bpm:60,beatsPerBar:4,embeddedCountIn:true}:dictation?{...metronome,bpm:96,beatsPerBar:dictation[1]==='4'?3:2,embeddedCountIn:true}:interval?{bpm:interval.bpm,beatTimes:interval.beatTimes}:metronome
   const beatsPerBar=clipSettings.beatsPerBar??4
   const [click, setClick] = useState(true)
-  const [tempo, setTempo] = useState(clipSettings.bpm ?? 90)
-  // Authored tempo is authoritative even when an open quiz receives updated metadata.
-  const playbackTempo=clipSettings.bpm ?? tempo
-  const sound=useQuizAudio(src,clipSettings,playbackTempo,click,course.voice&&sung?course.singer:undefined)
-  const time=sound.playing&&!sound.count?sound.position+(clipSettings.embeddedCountIn?beatsPerBar*60/playbackTempo:0):-1
+  const shared=useContext(LessonSoundSettings)
+  const solfeo=shared.bpm!==undefined||!!course.choose||src.includes('/solfeo/')
+  const [tempo, setTempo] = useState(solfeo?SOLFEO_DEFAULT_BPM:clipSettings.bpm??90)
+  const playbackTempo=solfeo?tempo:clipSettings.bpm??tempo
+  const sourceTempo=clipSettings.bpm??(solfeo?90:tempo)
+  const sound=useQuizAudio(src,clipSettings,sourceTempo,click,course.voice&&sung?course.singer:undefined,playbackTempo)
+  const time=sound.playing&&!sound.count?sound.position+(clipSettings.embeddedCountIn?beatsPerBar*60/sourceTempo:0):-1
   const notes=sung?activeAssessmentNotes(src,time):[]
   const heads=notes.map(n=>n.head).join(',')
   useEffect(()=>{onHeads?.(heads)},[heads,onHeads])
@@ -71,7 +75,7 @@ function ClipPlayer({src,metronome={},onHeads}:AudioPromptProps) {
           <span className="group-open:hidden">{locale==='es'?'Pista: mostrar piano y pentagrama':'Hint: show piano and staff'}</span>
           <span className="hidden group-open:inline">{locale==='es'?'Ocultar pista: piano y pentagrama':'Hide hint: piano and staff'}</span>
         </summary>
-        <div className="p-2"><IntervalExampleView assessment assessmentMode={interval.mode} item={interval.item} settings={{bpm:interval.bpm}} playback={{playing:sound.playing,active:interval.active(sound.position),stop:sound.pause}}/></div>
+        <div className="p-2"><IntervalExampleView assessment assessmentMode={interval.mode} item={interval.item} settings={{bpm:playbackTempo}} playback={{playing:sound.playing,active:interval.active(sound.position),stop:sound.pause}}/></div>
       </details>}
       <button
         type="button"
@@ -94,7 +98,7 @@ function ClipPlayer({src,metronome={},onHeads}:AudioPromptProps) {
       <div className="col-span-3 flex flex-wrap items-center gap-3 text-sm">
         {sung&&<LessonSoundChoice names={<label className="flex items-center gap-2"><input type="checkbox" checked={showNames} onChange={e=>setShowNames(e.target.checked)}/>{locale==='es'?'Mostrar nombres al sonar':'Show names during playback'}</label>}/>}
         <label className="flex items-center gap-2"><input type="checkbox" disabled={preparation.count>0} checked={click} onChange={e=>setClick(e.target.checked)}/>{locale==='es'?'Metrónomo':'Metronome'}</label>
-        <label className="flex items-center gap-2">♩ BPM<input aria-label={locale==='es'?'Tempo del metrónomo':'Metronome tempo'} type="number" disabled={active || clipSettings.bpm !== undefined} min={20} max={300} value={playbackTempo} onChange={e=>{const n=Number(e.target.value);if(n>=20&&n<=300)setTempo(n)}} className="w-20 rounded border bg-background px-2 py-1"/></label>
+        <label className="flex items-center gap-2">♩ BPM<input aria-label={locale==='es'?'Tempo del metrónomo':'Metronome tempo'} type="number" disabled={active || (!solfeo && clipSettings.bpm !== undefined)} min={20} max={300} value={playbackTempo} onChange={e=>{const n=Number(e.target.value);if(n>=20&&n<=300)setTempo(n)}} className="w-20 rounded border bg-background px-2 py-1"/></label>
       </div>
       <p className="col-span-3 text-xs text-muted-foreground">{locale==='es'?`Cuenta previa: ${beatsPerBar} tiempos antes de escuchar.`:`Count-in: ${beatsPerBar} beats before listening.`}</p>
       {error&&<p role="alert" className="col-span-3">{locale==='es'?'No se pudo iniciar el audio. Vuelve a intentarlo.':'Audio could not start. Try again.'}</p>}

@@ -160,3 +160,37 @@ it('uses the last selected tempo for the toolbar, live audio and replay without 
  expect(player.tempoFor(60,'rhythm')).toBe(60)
  act(()=>root.unmount())
 })
+
+it('starts exercises at 100 despite a slower source and applies live edits to the click and notes',async()=>{
+ const {ctx,starts,root}=device()
+ let demo!:ReturnType<typeof useNoteDemonstration>
+ function Exercise(){demo=useNoteDemonstration({bpm:75});return null}
+ const render=(bpm:number)=>act(()=>root.render(<LessonSoundSettings.Provider value={{bpm}}><Exercise/></LessonSoundSettings.Provider>))
+ render(100)
+ expect(demo.tempo).toBe(100)
+ await act(async()=>demo.play([{...lessonNote('C4'),beats:1,index:0}]))
+ const freq=lessonNote('C4').frequency
+ expect(starts.find(e=>e.hz===freq)?.at).toBeCloseTo(.03+4*.6)
+ ctx.currentTime=.63
+ starts.length=0
+ render(60)
+ expect(demo.tempo).toBe(60)
+ expect(starts.find(e=>e.hz===freq)?.at).toBeCloseTo(.63+3)
+ act(()=>root.unmount())
+})
+
+it('uses the course default for different source markings and resets edits on a new page',()=>{
+ const {root}=device()
+ let toolbar!:ReturnType<typeof useLessonTempo>
+ const display=vi.fn()
+ function Page({id}:{id:string}){toolbar=useLessonTempo(id,'first',display,100);return null}
+ act(()=>root.render(<Page id="one"/>))
+ expect(toolbar.tempoFor('first',75)).toBe(100)
+ act(()=>toolbar.edit(87))
+ expect(toolbar.tempoFor('first',75)).toBe(87)
+ act(()=>{toolbar.select('second',120)})
+ expect(display).toHaveBeenLastCalledWith(100)
+ act(()=>root.render(<Page id="two"/>))
+ expect(toolbar.tempoFor('first',60)).toBe(100)
+ act(()=>root.unmount())
+})

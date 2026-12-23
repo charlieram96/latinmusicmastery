@@ -140,7 +140,7 @@ it('starts a 6/8 exam with one two-beat pickup and hides the model and pitches d
   try{
     act(()=>root.render(<StaffNoteInput question={question} isGraded={false} answer={undefined} onChange={()=>{}}/>))
     expect(host.textContent).toContain('un compás de preparación de 2 pulsos')
-    expect(settings).toHaveBeenLastCalledWith({countInBars:1,bpm:plan.bpm,beatsPerBar:2,volume:.7})
+    expect(settings).toHaveBeenLastCalledWith({countInBars:1,bpm:100,beatsPerBar:2,volume:.7})
     expect(host.querySelectorAll('[data-dictation-staff]')).toHaveLength(1)
     expect(host.querySelectorAll('[data-dictation-measure]')).toHaveLength(plan.bars)
     listen()
@@ -228,7 +228,8 @@ it('opens all six bars at once, lets a student start in the last bar, and counts
 
 it('plays the entire lesson excerpt and a single bar on piano without exposing the answers',()=>{
   const {host,root,click,listen}=setup()
-  const dictation=makeDictation(4,1,0)
+  // Use an explicit three-bar excerpt so moving lessons cannot change this writing test.
+  const dictation={plan:{key:'C' as const,beats:4 as const,bars:3,rhythm:true,bpm:75},notes:['G4/1','|','A4/1','|','B4/1']}
   try {
     act(()=>root.render(<PitchDictationPractice rounds={[dictation]} onComplete={()=>{}}/>))
     click('Comenzar')

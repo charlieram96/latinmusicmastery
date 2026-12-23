@@ -65,3 +65,42 @@ it('uses the authored 80 BPM for the module 4 arpeggio even with stale 90 BPM st
  for(let i=0;i<20;i++)expect(tones[i].start.mock.calls[0][0]).toBeCloseTo(10.06+i*.75)
  act(()=>root.unmount())
 })
+
+it('retimes a recorded quiz to 100 including the click, with one count-in and source-time highlights',async()=>{
+ vi.useFakeTimers()
+ let now=0
+ const clicks:number[]=[]
+ const buffer=(length:number)=>({duration:length/1000,sampleRate:1000,getChannelData:()=>new Float32Array(length)})
+ const start=vi.fn()
+ const node={connect:vi.fn(),disconnect:vi.fn(),stop:vi.fn()}
+ class Device {
+  get currentTime(){return now}
+  destination={};resume=vi.fn();close=vi.fn()
+  decodeAudioData=async()=>buffer(8000)
+  createBuffer=(_:number,n:number)=>buffer(n)
+  createOscillator(){return {...node,frequency:{value:0},start:(at:number)=>clicks.push(at)}}
+  createBufferSource(){return {...node,start}}
+  createGain(){return {...node,gain:{value:0,setValueAtTime:vi.fn(),linearRampToValueAtTime:vi.fn()}}}
+ }
+ vi.stubGlobal('AudioContext',Device)
+ vi.stubGlobal('fetch',vi.fn(async()=>({ok:true,arrayBuffer:async()=>new ArrayBuffer(8)})))
+ let audio!:ReturnType<typeof useQuizAudio>
+ function Probe(){audio=useQuizAudio('/test.wav',{bpm:60,embeddedCountIn:true},60,true,undefined,100);return null}
+ const root=createRoot(document.createElement('div'))
+ act(()=>root.render(<Probe/>))
+ await act(async()=>audio.play())
+ expect(audio.error).toBe(false)
+ expect(audio.duration).toBeCloseTo(2.4)
+ expect(start.mock.calls[0][0]).toBeCloseTo(2.46)
+ expect(start.mock.calls[0][1]).toBeCloseTo(2.4)
+ expect(clicks).toHaveLength(8)
+ clicks.forEach((t,i)=>expect(t).toBeCloseTo(.06+i*.6))
+ now=3.06
+ act(()=>vi.advanceTimersByTime(25))
+ expect(audio.position).toBeCloseTo(1)
+ act(()=>audio.pause())
+ await act(async()=>audio.play())
+ expect(start.mock.calls[1][1]).toBeCloseTo(3)
+ expect(audio.count).toBe(0)
+ act(()=>root.unmount())
+})

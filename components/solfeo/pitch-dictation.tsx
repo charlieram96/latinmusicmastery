@@ -1,6 +1,8 @@
 'use client'
+import {SOLFEO_DEFAULT_BPM} from '@/lib/solfeo/course-tempo'
 
 import {useEffect, useRef, useState} from 'react'
+import {LessonSoundSettings} from './use-live-sound'
 import {DictationToolbar,type DictationMix} from './dictation-toolbar'
 import {LessonPageMenu} from './lesson-page-menu'
 import {ChevronLeft,ChevronRight} from 'lucide-react'
@@ -41,14 +43,18 @@ type BoardProps = {
 type Snapshot = {pitches:string[]; bar:number}
 
 function DictationBoard(props:BoardProps){
-  return <ActivitySound scope="dictation"><DictationPlayer {...props}/></ActivitySound>
+  return <ActivitySound scope="dictation">
+    <LessonSoundSettings.Provider value={{bpm:props.mix.tempo??SOLFEO_DEFAULT_BPM,volume:props.mix.volume}}>
+      <DictationPlayer {...props}/>
+    </LessonSoundSettings.Provider>
+  </ActivitySound>
 }
 
 function DictationPlayer({dictation,answer,update,quiz,graded=false,onNext,last,hasQuiz,mix,changeMix,navigation}: BoardProps) {
   const es = useTranslation().locale === 'es'
   const {notes:target,plan}=dictation
   const {beats,bars,rhythm}=plan
-  const bpm=mix.tempo??plan.bpm
+  const bpm=mix.tempo??SOLFEO_DEFAULT_BPM
   const instructions=useRef<HTMLDivElement>(null)
   const [beamed,setBeamed]=useState(true)
   const [revealed,setRevealed] = useState(false)

@@ -3,11 +3,12 @@
 import {createContext,useContext,useLayoutEffect,useRef,useState,useId} from 'react'
 
 // The toolbar follows one example. Edits stay with that example until the page changes.
-export function useLessonTempo(page:string,first:string,setBpm:(value:number)=>void){
+export function useLessonTempo(page:string,first:string,setBpm:(value:number)=>void,defaultBpm?:number){
   const [state,setState]=useState<{page:string;key:string;edits:Record<string,number>}>({page,key:first,edits:{}})
   const current=state.page===page?state:{page,key:first,edits:{}}
   if(state.page!==page)setState(current)
-  const tempoFor=(key:string,base:number)=>current.edits[key]??base
+  const tempoFor=(key:string,base:number)=>current.edits[key]??current.edits['']??
+    (key.startsWith('tempo-sample-')?base:defaultBpm??base)
   function select(key:string,base:number){
     // A page made entirely of interactive demos can have no initial score ID.
     const { '':beforeFirstPlay,...edits }=current.edits
