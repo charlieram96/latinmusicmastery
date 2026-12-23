@@ -35,7 +35,9 @@ it.each(editions)('pairs the four-beat chords with the original arpeggios in %s'
  expect(sections).toHaveLength(2)
  sections.forEach((a,i)=>{
   const chord=blockChord(a,i===1)
-  const expected=i?['D4','F#4','A4','C5']:['G3','B3','D4']
+  const expected=i?['D4','F#4','A4','C5']:['G4','B4','D5']
+  if(!i)expect(a.events.slice(0,3).map(e=>e.pitch)).toEqual(['G3','B3','D4'])
+  chord.events.forEach((e,k)=>expect(e.frequency).toBeCloseTo(a.events[k].frequency*(i?1:2)))
   expect(chord.events.map(e=>e.pitch)).toEqual(expected)
   expect(a.events).toHaveLength(7)
   expect(a.events[1].start).toBeGreaterThan(0)

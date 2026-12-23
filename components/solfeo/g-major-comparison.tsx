@@ -1,5 +1,6 @@
 'use client'
 import {useRef,type ReactNode} from 'react'
+import {transpose} from '@tonaljs/note'
 import {lessonNote} from '@/lib/solfeo/notes'
 import {staffStep} from '@/lib/solfeo/key-signature-routines'
 import {staffDisplayWidth,staffSize} from '@/lib/solfeo/staff-display'
@@ -12,7 +13,7 @@ import {RhythmGlyph} from './rhythm-value-symbol'
 import {ScalePianoReference} from './scale-piano-reference'
 import styles from './manual-book-page.module.css'
 
-// The G major arpeggio plate on 4.3, page 4, shared by the two editions.
+// The G major arpeggio plate on 4.3, page 3, shared by the two editions.
 export const gMajorPlate='ad0387780e02c39b'
 // Keep the scale immediately below the degree player in both editions of 4.3.
 export function mergeGMajorScale(classId:string,pages:ManualPage[]):ManualPage[]{
@@ -36,9 +37,10 @@ export function comparisonPage(page:ManualPage,es:boolean){
 // Use the ascending notes already in the lesson, omitting the doubled tonic.
 export function blockChord(arpeggio:BookAudio,dominant:boolean):BookAudio{
  const duration=4*60/arpeggio.bpm
- const events=arpeggio.events.slice(0,dominant?4:3).map(({pitch,gain},visualIndex)=>({
-  pitch,frequency:lessonNote(pitch).frequency,visualIndex,start:0,duration,gain:gain/(dominant?2:Math.sqrt(3))
- }))
+ const events=arpeggio.events.slice(0,dominant?4:3).map(({pitch:source,gain},visualIndex)=>{
+  const pitch=dominant?source:transpose(source,'8P')
+  return {pitch,frequency:lessonNote(pitch).frequency,visualIndex,start:0,duration,gain:gain/(dominant?2:Math.sqrt(3))}
+ })
  return {bpm:arpeggio.bpm,duration,events,pulses:arpeggio.pulses?.slice(0,4),authoredTempo:true}
 }
 
