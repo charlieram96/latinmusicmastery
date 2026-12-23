@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs'
 import {it,expect} from 'vitest'
 import {lessonPageTitles} from '@/lib/solfeo/lesson-page-titles'
-import {gMajorPlate,comparisonPage,blockChord,mergeGMajorScale} from '../g-major-comparison'
+import {gMajorPlate,comparisonPage,blockChord,demonstrationChord,mergeGMajorScale} from '../g-major-comparison'
 import {bookAudioSections,bookAudioTimeline} from '@/lib/solfeo/book-audio-timeline'
 import {lessonNote} from '@/lib/solfeo/notes'
 import type {ManualPage} from '../manual-book-page'
@@ -52,4 +52,29 @@ it.each(editions)('pairs the four-beat chords with the original arpeggios in %s'
    }
   }
  })
+})
+
+it.each(editions)('keeps the introduction and three independent comparison triads on the G major page in %s',base=>{
+ const book=JSON.parse(readFileSync('local-artifacts/'+base+'-m05-c20.json','utf8'))
+ const original=book.pages[2]
+ for(const es of [true,false]){
+  const page=comparisonPage(original,es)
+  expect(page.blocks.slice(0,-1)).toHaveLength(6)
+  expect(page.blocks[0].text).toContain(es?'escala mayor o menor':'major or minor scale')
+  expect(page.blocks.at(-2)?.text).toContain(es?'demostración':'demonstration')
+  expect(page.blocks.at(-1)).toBe(original.blocks[1])
+ }
+ const major=blockChord(bookAudioSections(book.vectors[gMajorPlate].audio,gMajorPlate)[0],false)
+ const variants=[['G4','Bb4','D5'],['G4','Bb4','Db5'],['G4','B4','D#5']]
+ const intervals=[[0,3,7],[0,3,6],[0,4,8]]
+ variants.forEach((notes,i)=>{
+  const chord=demonstrationChord(major,i)
+  expect(chord.events.map(e=>e.pitch)).toEqual(notes)
+  chord.events.forEach((event,j)=>{
+   expect(event.frequency).toBeCloseTo(lessonNote('G4').frequency*2**(intervals[i][j]/12))
+   expect(event.start).toBe(0)
+   expect(event.duration).toBeCloseTo(240/chord.bpm)
+  })
+ })
+ expect(major.events.map(e=>e.pitch)).toEqual(['G4','B4','D5'])
 })
