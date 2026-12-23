@@ -17,8 +17,8 @@ module.exports = {
     },
     extend: {
       fontFamily: {
-        sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
-        heading: ['var(--font-montserrat)', 'system-ui', 'sans-serif'],
+        sans: ['"LMM Label Accidentals"', 'var(--font-inter)', 'system-ui', 'sans-serif'],
+        heading: ['"LMM Label Accidentals"', 'var(--font-montserrat)', 'system-ui', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",

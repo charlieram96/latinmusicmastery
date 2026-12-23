@@ -30,10 +30,10 @@ html.dark[data-learning-mode='kids'] {
   --terracotta: 266 80% 80%; color-scheme: dark;
 }
 html[data-learning-mode='kids'] body {
-  font-family: 'Trebuchet MS', var(--font-inter), sans-serif;
+  font-family: 'LMM Label Accidentals', 'Trebuchet MS', var(--font-inter), sans-serif;
   background: hsl(var(--background)); color: hsl(var(--foreground));
 }
-html[data-learning-mode='kids'] :is(h1,h2,h3,.font-heading) { font-family: 'Trebuchet MS',var(--font-montserrat),sans-serif; font-weight: 800; }
+html[data-learning-mode='kids'] :is(h1,h2,h3,.font-heading) { font-family: 'LMM Label Accidentals', 'Trebuchet MS',var(--font-montserrat),sans-serif; font-weight: 800; }
 html[data-learning-mode='kids'] [data-dashboard-shell],
 html[data-learning-mode='kids'] [data-course-scroll] {
   background: radial-gradient(ellipse at 0 0, #8edfd52b, transparent 55%), radial-gradient(ellipse at 100% 20%,#ffdf8740,transparent 55%),hsl(var(--background));

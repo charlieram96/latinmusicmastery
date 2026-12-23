@@ -52,8 +52,8 @@
   --course-r2: 12px;
   --course-r3: 16px;
   --course-r4: 22px;
-  --course-head: var(--font-montserrat), system-ui, sans-serif;
-  --course-body: var(--font-inter), system-ui, sans-serif;
+  --course-head: 'LMM Label Accidentals', var(--font-montserrat), system-ui, sans-serif;
+  --course-body: 'LMM Label Accidentals', var(--font-inter), system-ui, sans-serif;
   color-scheme: light;
   --course-head-weight: 800;
   --course-body-weight: 400;
@@ -165,8 +165,8 @@ html[data-learning-mode='kids'] [data-course-frame] {
   --course-r2: 18px;
   --course-r3: 24px;
   --course-r4: 30px;
-  --course-head: var(--course-fredoka), var(--course-nunito), system-ui, sans-serif;
-  --course-body: var(--course-nunito), system-ui, sans-serif;
+  --course-head: 'LMM Label Accidentals', var(--course-fredoka), var(--course-nunito), system-ui, sans-serif;
+  --course-body: 'LMM Label Accidentals', var(--course-nunito), system-ui, sans-serif;
   --course-head-weight: 600;
   --course-body-weight: 700;
 }
