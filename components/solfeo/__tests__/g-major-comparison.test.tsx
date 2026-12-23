@@ -136,7 +136,7 @@ it.each(editions)('reviews the existing G scale and rotates the bass without cha
  const book=JSON.parse(readFileSync('local-artifacts/'+base+'-m05-c20.json','utf8'))
  expect(book.vectors[gMajorScale].continuousScale).toBeTruthy()
  const [tonic,dominant]=bookAudioSections(book.vectors[gMajorPlate].audio,gMajorPlate)
- const triads=chordPositions(tonic,false),sevenths=chordPositions(dominant,true)
+ const triads=chordPositions(tonic,false,gMajorPlate),sevenths=chordPositions(dominant,true,gMajorPlate)
  expect(triads.map(chord=>chord.events.map(e=>e.pitch))).toEqual([
   ['G3','B3','D4','G4'],['B3','D4','G4','B4'],['D4','G4','B4','D5'],['G4','B4','D5','G5']
  ])
@@ -174,9 +174,9 @@ it.each(editions)('places E minor after G major with harmonic scale and correct 
   expect(minor.blocks.at(-3)?.text).toContain(es?'tercera menor':'minor third')
  }
  const [tonic,dominant]=bookAudioSections(book.vectors[eMinorPlate].audio,eMinorPlate)
- const triads=chordPositions(tonic,false),sevenths=chordPositions(dominant,true)
+ const triads=chordPositions(tonic,false,eMinorPlate),sevenths=chordPositions(dominant,true,eMinorPlate)
  expect(triads.map(chord=>chord.events.map(e=>e.pitch))).toEqual([
-  ['E3','G3','B3','E4'],['G3','B3','E4','G4'],['B3','E4','G4','B4'],['E4','G4','B4','E5']
+  ['E4','G4','B4','E5'],['G4','B4','E5','G5'],['B4','E5','G5','B5'],['E5','G5','B5','E6']
  ])
  expect(sevenths.map(chord=>chord.events.map(e=>e.pitch))).toEqual([
   ['B3','D#4','F#4','A4'],['D#4','F#4','A4','B4'],['F#4','A4','B4','D#5'],

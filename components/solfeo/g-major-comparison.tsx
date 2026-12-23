@@ -141,11 +141,11 @@ export function demonstrationChord(major:BookAudio,index:number):BookAudio{
 
 const y=(pitch:string)=>92-(staffStep(pitch)-staffStep('E4'))*8
 const bravura={fontFamily:'ChordBravura',fontSize:64}
-function ChordStaff({comparison,title,children,signature,positions=false,low=false}:{signature:0|1;comparison?:boolean;positions?:boolean;low?:boolean;title:string;children:ReactNode}){
+function ChordStaff({comparison,title,children,signature,positions=false,low=false,headroom=0}:{signature:0|1;comparison?:boolean;positions?:boolean;low?:boolean;headroom?:number;title:string;children:ReactNode}){
  const meterX=signature?83:57
  const width=positions?1000:comparison?786:410
  return <div data-staff-viewport tabIndex={0}>
-  <svg data-standard-staff viewBox={'0 0 '+width+(low?' 260':positions?' 240':' 162')} style={staffSize(staffDisplayWidth(width,16),width)} role="group" aria-label={title+' · 4/4'}>
+  <svg data-standard-staff viewBox={[0,-headroom,width,(low?260:positions?240:162)+headroom].join(' ')} style={staffSize(staffDisplayWidth(width,16),width)} role="group" aria-label={title+' · 4/4'}>
    <style>{"@font-face{font-family:ChordBravura;src:url('/fonts/notation/bravura.woff2')}"}</style>
    <g transform={positions?'translate(0 66)':comparison?'translate(0 18)':undefined}>
     {[28,44,60,76,92].map(line=><path key={line} d={'M6 '+line+'H'+(width-7)} stroke="currentColor" opacity=".65"/>)}
@@ -287,13 +287,15 @@ function ChordPanel({lesson,arpeggio,dominant,settings,showNames,children,compar
 }
 
 // Revoice the existing four-note examples. Each position is an isolated chord.
-export function chordPositions(arpeggio:BookAudio,dominant:boolean){
- const base=blockChord(arpeggio,dominant)
+export function chordPositions(arpeggio:BookAudio,dominant:boolean,plate:string){
+ const base=blockChord(arpeggio,dominant,plate)
  const size=dominant?4:3
  // Keep the complete four-voice drill in one register, including the final octave.
  const tones=arpeggio.events.slice(0,size)
  const highest=tones[dominant?3:0].pitch
- const lower=lessonNote(highest).midi+(dominant?12:24)>lessonNote('C6').midi
+ // 4.3 uses E4–E6 for the tonic inversions to keep the bass on the staff.
+ const keepTonicRegister=plate===eMinorPlate&&!dominant
+ const lower=!keepTonicRegister&&lessonNote(highest).midi+(dominant?12:24)>lessonNote('C6').midi
  return Array.from({length:size+1},(_,position)=>{
   const events=arpeggio.events.slice(0,4).map((_,visualIndex)=>{
    const offset=position+visualIndex
@@ -317,7 +319,7 @@ function Stack({score,active}:{score:BookAudio;active:number[]}){
  const adjacent=steps.findIndex((step,i)=>i>0&&steps[i-1]-step===8)
  const offsets=steps.map((_,i)=>adjacent<0?0:i===adjacent?14:-14)
  return <>
-  {[108,124,140,12,-4].map(line=>{
+  {[108,124,140,12,-4,-20].map(line=>{
    const onLine=steps.findIndex(step=>line>92?step>=line:step<=line)
    if(onLine<0)return null
    return <path key={line} stroke="currentColor" strokeWidth="1.6" d={'M'+(offsets[onLine]-22)+' '+line+'h44'}/>
@@ -333,9 +335,10 @@ type PositionsProps=Pick<ChordProps,'lesson'|'arpeggio'|'dominant'|'settings'|'s
 function Positions({lesson,arpeggio,dominant,settings,showNames}:PositionsProps){
  const {es}=useBookTranslation()
  const [selected,setSelected]=useState(0)
- const scores=chordPositions(arpeggio,dominant)
+ const scores=chordPositions(arpeggio,dominant,lesson.plate)
  const score=scores[selected]
  const low=y(scores[0].events[0].pitch)>132
+ const headroom=Math.max(0,y('C6')-y(scores.at(-1)!.events.at(-1)!.pitch))
  const title=dominant
   ?lesson.fifth+(es?'7 · Séptima de dominante (V7)':'7 · Dominant seventh (V7)')
   :lesson.name+(lesson.minor?(es?' · Tríada perfecta menor (i)':' · Minor triad (i)'):(es?' · Tríada perfecta mayor (I)':' · Major triad (I)'))
@@ -362,7 +365,7 @@ function Positions({lesson,arpeggio,dominant,settings,showNames}:PositionsProps)
      ?es?'Mi es la fundamental. Con Sol en el bajo escuchas la primera inversión y con Si, la segunda. En cada posición se duplica el bajo a la octava. Al volver a Mi se recupera el estado fundamental.':'E is the root. G in the bass gives first inversion and B gives second inversion. Each position doubles the bass an octave higher. E in the bass restores root position.'
      :es?'La tríada tiene dos inversiones. Aquí repetimos el bajo una octava más arriba para que suenen cuatro voces. Al volver a Sol en el bajo recuperamos el estado fundamental.':'The triad has two inversions. Doubling the bass an octave higher gives us four voices. When G returns to the bass, the chord is back in root position.'}</p>
   </div>
-  <ChordStaff signature={lesson.signature} title={title} positions low={low}>
+  <ChordStaff signature={lesson.signature} title={title} positions low={low} headroom={headroom}>
    {scores.map((chord,i)=>{
     const current=i===selected
     const pitches=chord.events.map(e=>pitchLabel(e.pitch,es))
@@ -372,8 +375,8 @@ function Positions({lesson,arpeggio,dominant,settings,showNames}:PositionsProps)
      <g tabIndex={0} role="button" aria-pressed={current} style={{cursor:'pointer'}}
       aria-label={(es?'Escuchar ':'Play ')+label(i)+' · '+pitches.join(' ')}
       onClick={()=>choose(i)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(i)}}}>
-      <rect x={1-span/2} y="-62" width={span-2} height={low?252:232} rx="10" fill="transparent"/>
-      <text textAnchor="middle" fontWeight="700" fontSize="17" y="-40" fill={ink}>{label(i)}</text>
+      <rect x={1-span/2} y={-62-headroom} width={span-2} height={(low?252:232)+headroom} rx="10" fill="transparent"/>
+      <text textAnchor="middle" fontWeight="700" fontSize="17" y={-40-headroom} fill={ink}>{label(i)}</text>
       <Stack score={chord} active={current?active:[]}/>
       {showNames&&<text textAnchor="middle" y={low?181:161} fontSize="16" fill="currentColor">
        {pitches.map((pitch,n)=><tspan key={pitch} fontWeight={n?400:700} fill={n?'currentColor':ink}>{(n?' · ':'')+pitch.replace(/\d+$/,'')}</tspan>)}
