@@ -46,6 +46,8 @@ export function makeDictation(module:number,lesson:number,version:number,exam=fa
       excerpt.page-=2
     }
   }
+  // Page 4 used to replay the same major scale as page 3.
+  if(sourceModule===4 && sourceLesson>=2 && sourceLesson<=16 && !excerpt.exercise && excerpt.page===4) excerpt.page=3
   const bare=!music.includes('/')
   const introductory=bare || (module===1 && lesson===5 && !exam && version<2)
   const notes=music.split(' ').map(token=>bare?token+'/4':token)

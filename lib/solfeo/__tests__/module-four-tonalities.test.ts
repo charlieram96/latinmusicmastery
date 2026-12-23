@@ -12,16 +12,41 @@ const steps=(ns:any[])=>ns.slice(1).map((n,i)=>lessonNote(n.pitch).midi-lessonNo
 const notes=(r:any)=>r.bars.map((b:any[])=>b[0])
 const diagram=(b:any,p:number)=>b.pages[p].blocks.find((x:any)=>x.vector)
 describe('Module 4 complete tonality curriculum',()=>{
+ it('finishes each mode before moving on and indexes both languages in page order',()=>{
+  const index=read('lib/solfeo/course-search-index.json')
+  for(const b of books.slice(0,15)){
+   const pages=b.pages, search=index[b.id.replace('local-solfeo-','local-solfeo-kids-')]
+   expect(pages).toHaveLength(8)
+   expect(search.map((r:any)=>r.es[0])).toEqual(pages.map((p:any)=>p.title))
+   expect(search.map((r:any)=>r.en[0])).toEqual(pages.map((p:any)=>translations[p.title]))
+   expect(pages[3].blocks[1].text).toMatch(/tercera menor.*sexta mayor/)
+   for(const [degrees,scale,chords,quality] of [[0,1,2,'mayor'],[3,4,7,'menor']] as const){
+    const row=diagram(b,degrees).rows[0]
+    expect(row.degreeNames[6]).toBe(degrees===0?'Sensible':'Subtónica')
+    expect(notes(row).map((n:any)=>n.pitch)).toEqual(notes(diagram(b,scale).rows[0]).map((n:any)=>n.pitch))
+    const pair=diagram(b,chords),v=b.vectors[pair.vector]
+    expect(pair.rows).toHaveLength(2)
+    expect(pair.rows[0].title).toContain('perfecta '+quality)
+    expect(pair.rows[1].title).toContain('V7')
+    expect(v.chordPiano).toBe(true)
+    expect(v.examples.map((e:any)=>e.title)).toEqual(['Ejemplo 1','Ejemplo 2'])
+    expect(v.audio.stops).toHaveLength(2)
+    expect(v.audio.stops[0]).toBeCloseTo(v.audio.events[7].start)
+    expect(v.audio.events.map((e:any)=>e.visualIndex)).toEqual(v.notes.map((_:any,i:number)=>i))
+    expect(v.notes.map((n:any)=>n.pitch)).toEqual(pair.rows.flatMap(notes).map((n:any)=>n.pitch))
+   }
+  }
+ })
  it('uses the requested higher registers without shifting the other major scales',()=>{
   expect(books.slice(0,15).map((b:any)=>notes(diagram(b,1).rows[0])[0].pitch)).toEqual(['C4','G4','D4','A3','E4','B3','F#4','C#4','F4','Bb3','Eb4','Ab3','Db4','Gb4','Cb4'])
   const minorRoots=['A3','E4','B3','F#4','C#4','G#4','D#4','A#3','D4','G4','C4','F4','Bb3','Eb4','Ab3']
   books.slice(0,15).forEach((b:any,i:number)=>{
-   for(const page of [3,4,5]) expect(notes(diagram(b,page).rows[0])[0].pitch).toBe(minorRoots[i])
-   const chords=diagram(b,6).rows
+   for(const page of [4,5,6]) expect(notes(diagram(b,page).rows[0])[0].pitch).toBe(minorRoots[i])
+   const chords=[...diagram(b,2).rows,...diagram(b,7).rows]
    expect(lessonNote(notes(chords[2])[0].pitch).midi%12).toBe(lessonNote(minorRoots[i]).midi%12)
    expect((lessonNote(notes(chords[3])[0].pitch).midi-lessonNote(minorRoots[i]).midi+24)%12).toBe(7)
   })
-  expect(notes(diagram(books[1],6).rows[1])[0].pitch).toBe('D4')
+  expect(notes(diagram(books[1],2).rows[1])[0].pitch).toBe('D4')
  })
  it('keeps the requested sharp/flat order, consecutive display numbers and separate routines',()=>{
   expect(books).toHaveLength(16)
@@ -34,21 +59,21 @@ describe('Module 4 complete tonality curriculum',()=>{
  })
  it('preserves diatonic spelling, the three minor patterns and all four chord structures',()=>{
   for(const b of books.slice(0,15)){
-   const scales=[1,3,4,5].map(i=>diagram(b,i))
+   const scales=[1,4,5,6].map(i=>diagram(b,i))
    const expected=[[2,2,1,2,2,2,1],[2,1,2,2,1,2,2],[2,1,2,2,1,3,1],[2,1,2,2,2,2,1]]
    scales.forEach((s:any,i:number)=>{
     expect(steps(notes(s.rows[0]))).toEqual(expected[i]);expect(steps(notes(s.rows[1]))).toEqual((i===3?expected[1]:expected[i]).slice().reverse().map(n=>-n))
     for(const r of s.rows){expect(new Set(notes(r).slice(0,7).map((n:any)=>n.pitch[0])).size).toBe(7);expect(r.key).toBe(b.tonalityModel.fifths);expect(r.centerWholeMeasures).toBe(true);expect(r.bars.every((bar:any[])=>bar.length===1&&bar[0].dur===1)).toBe(true)}
     expect(s.rows[0].meter).toBe('4/4');expect(s.rows[0].barStyles).toEqual({});expect(s.rows[1].barStyles['7']).toBe('final')
    })
-   const chords=diagram(b,6).rows
+   const chords=[...diagram(b,2).rows,...diagram(b,7).rows]
    chords.forEach((r:any,i:number)=>{
     const pitches=notes(r).slice(0,4).map((n:any)=>lessonNote(n.pitch).midi)
     expect(pitches.map((p:number)=>p-pitches[0])).toEqual(i%2?[0,4,7,10]:i===2?[0,3,7,12]:[0,4,7,12])
     expect(r.meter).toBe('4/4');expect(r.degreeLabels).toEqual(['I','III','V',i%2?'VII':'I','V','III','I']);expect(r.chordNoteLabels).toBeUndefined()
    })
   }
-  expect(notes(diagram(books[7],4).rows[0])[6].pitch).toContain('##')
+  expect(notes(diagram(books[7],5).rows[0])[6].pitch).toContain('##')
  })
  it('matches every sounding note to its staff position and a four-beat audio grid',()=>{
   const degree=(p:string)=>Number(p.match(/\d+$/)![0])*7+'CDEFGAB'.indexOf(p[0])
