@@ -1,10 +1,11 @@
 import {it,expect} from 'vitest'
 import {readFileSync} from 'node:fs'
+import {bookText} from '../book-translation'
 import {lessonNote} from '../notes'
 import {bookAudioSections,bookAudioTimeline} from '../book-audio-timeline'
 const read=(p:string)=>JSON.parse(readFileSync(p,'utf8'))
 const book=read('local-artifacts/solfeo-course/book-audit/local-solfeo-m03-c14.json')
-const diagram=book.pages[0].blocks.find((b:{type:string})=>b.type==='diagram')
+const diagram=book.pages[0].blocks.at(-1)
 const vector=book.vectors[diagram.vector]
 it('opens module three with the chromatic scale in both course outlines',()=>{
  for(const root of ['solfeo-course','solfeo-infantil-course']){
@@ -45,13 +46,24 @@ it('plays each direction as thirteen complete 4/4 bars at any selected tempo',()
  }
 })
 
-it('explains the octave in text just before the chromatic staff in both worlds',()=>{
- const kids=read('local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m03-c14.json')
- for(const lesson of [book,kids]){
-  const blocks=lesson.pages[0].blocks
-  expect(blocks[3].text).toMatch(/se sostiene durante cuatro tiempos\.$/)
-  expect(blocks[4].type).toBe('p')
-  expect(blocks[4].text).toContain('de Do4 a Do5 hay una octava')
-  expect(blocks[5].type).toBe('diagram')
- }
-})
+for(const base of ['solfeo-course/book-audit/local-solfeo','solfeo-infantil-course/books/local-solfeo-kids']){
+ it('introduces accidentals with the interactive 4.1 staff before the scale in '+base,()=>{
+  const lesson=read('local-artifacts/'+base+'-m03-c14.json')
+  const reference=read('local-artifacts/'+base+'-m03-c02.json')
+  const page=lesson.pages[0],blocks=page.blocks
+  expect(page.layout).toBe('source-sections')
+  const diagrams=blocks.filter((b:{type:string})=>b.type==='diagram')
+  expect(diagrams.map((d:{vector:string})=>d.vector)).toEqual(['m03-c02-accidental-effects',diagram.vector])
+  const id=diagrams[0].vector, notes=lesson.vectors[id].notes
+  expect(lesson.vectors[id]).toEqual(reference.vectors[id])
+  expect(notes.map((n:{pitch:string})=>lessonNote(n.pitch).midi)).toEqual([65,66,71,70,68,67])
+  for(const i of [0,2,4]) expect(notes[i].y).toBe(notes[i+1].y)
+  const table=blocks.find((b:{text?:string})=>b.text?.includes('<table>'))
+  expect(blocks.indexOf(table)).toBeLessThan(blocks.indexOf(diagrams[0]))
+  for(const name of ['Sostenido','Bemol','Becuadro'])expect(table.text).toContain(name)
+  for(const block of blocks)if(block.text)expect(bookText(block.text,'en')).not.toBe(block.text)
+  expect(blocks.at(-3).text).toMatch(/se sostiene durante cuatro tiempos\.$/)
+  expect(blocks.at(-2).text).toContain('de Do4 a Do5 hay una octava')
+  expect(lesson.vectors[blocks.at(-1).vector].continuousScale).toBe(true)
+ })
+}

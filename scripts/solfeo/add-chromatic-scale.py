@@ -24,13 +24,51 @@ for i,p in enumerate(up+down):
  pulses.extend({'start':i*2.4+j*.6,'beat':j+1,'beatsPerBar':4,'beatSeconds':.6,'bar':i} for j in range(4))
 v['audio']={'bpm':100,'duration':62.4,'stops':[62.4],'events':events,'pulses':pulses}
 title=tr('3.1 · Escala cromática','3.1 · Chromatic scale')
-book={'id':'local-solfeo-m03-c14','module':3,'number':14,'displayNumber':1,'title':title,'lessonOnly':True,'sharedPlaybackControls':True,'pages':[{'title':title,'blocks':[
- para('La <b>escala cromática</b> es una sucesión de sonidos que avanza exclusivamente por <b>semitonos</b>, tanto al subir como al bajar. Recorre las <b>doce alturas distintas de una octava</b>. Si repetimos la nota inicial una octava más arriba, escribimos <b>trece notas</b>, pero la última repite el nombre y la clase de altura de la primera.','The <b>chromatic scale</b> is a succession of pitches moving exclusively by <b>half steps</b>, ascending or descending. It covers the <b>twelve distinct pitch classes within an octave</b>. Including the starting note again one octave higher gives <b>thirteen written notes</b>; the last repeats the name and pitch class of the first.'),
- para('Aquí nos referimos al <b>sistema temperado de doce sonidos, o temperamento igual</b>: la octava se divide en doce semitonos de igual tamaño. Cada paso tiene la misma proporción entre frecuencias. En un piano afinado así, Do♯ y Re♭ corresponden a la misma tecla y altura, aunque se escriben y pueden cumplir funciones musicales diferentes.','Here we mean <b>twelve-tone equal temperament</b>: the octave is divided into twelve equally sized half steps. Each step has the same frequency ratio. On a piano tuned this way, C♯ and D♭ share a key and pitch, although their spellings and musical functions can differ.'),
- para('En el piano, seguimos <b>todas las teclas consecutivas</b>: blancas y negras, sin saltar ninguna. En una octava aparecen siete teclas blancas y cinco negras. Mi–Fa y Si–Do también están separados por un semitono, aunque no haya tecla negra entre ellos.','On the piano we follow <b>every consecutive key</b>, white and black, without skipping any. An octave contains seven white keys and five black keys. E–F and B–C are also half steps apart, even without a black key between them.'),
- para('Este modelo utiliza <b>sostenidos al ascender y bemoles al descender</b>. Es una escritura didáctica: en una obra, las alteraciones pueden variar según el contexto. Todos los arcos indican <b>ST = semitono</b>; el recorrido incluye semitonos cromáticos y diatónicos según los nombres escritos. Cada redonda ocupa un compás de <b>4/4</b> y se sostiene durante cuatro tiempos.','This model uses <b>sharps ascending and flats descending</b>. This is a teaching spelling; in actual music, accidentals can vary with the context. Every arc means <b>ST = half step</b>; the written sequence includes chromatic and diatonic half steps according to the note names. Each whole note fills one <b>4/4</b> measure and lasts four beats.'),
- para('<b>Nota aclaratoria.</b> Una octava es la distancia entre una nota y la siguiente del mismo nombre al subir o bajar. Por ejemplo, de Do4 a Do5 hay una octava. En la escala cromática, si contamos ambos Do, escribimos trece notas.','<b>Note.</b> An octave is the distance from one note to the next note of the same name as you move up or down. For example, C4 to C5 is one octave. In the chromatic scale, if we count both Cs, we write thirteen notes.'),
- block]}],'practice':[],'questions':[],'vectors':{k:v},'nextHref':'/solfeo-preview?class=local-solfeo-m03-c01','sources':['https://odp.library.tamu.edu/stepstomusictheory/chapter/more-basics/']}
+# Use the original engraving and note positions from Key signatures (4.1).
+accidental_id='m03-c02-accidental-effects'
+accidental_vector=json.loads((R/'local-artifacts/solfeo-course/book-audit/local-solfeo-m03-c02.json').read_text())['vectors'][accidental_id]
+def heading(es,en):return {'type':'h','text':tr(es,en)}
+def accidental_table(headers,rows):
+ head=''.join(f'<th scope="col">{label}</th>' for label in headers)
+ body=''.join(f'<tr><td><span data-accidental-symbol="true">{symbol}</span></td><th scope="row">{name}</th><td>{effect}</td><td>{example}</td></tr>' for symbol,name,effect,example in rows)
+ return f'<table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>'
+intro=[
+ para('Hasta ahora hemos conocido los siete nombres de las notas musicales y su ubicación en el pentagrama. Sin embargo, entre algunos de estos sonidos naturales existen otros sonidos intermedios que también forman parte de nuestro sistema musical.',
+      'We have learned the seven note names and where to find them on the staff. Between some of these natural notes we can play other pitches that also belong to our musical system.'),
+ para('Para representar estos sonidos utilizamos unos símbolos llamados <b>alteraciones musicales</b>, que permiten modificar la altura de una nota sin cambiar su nombre básico.',
+      'We use symbols called <b>accidentals</b> to write these pitches. They change the pitch of a note while keeping its letter name.'),
+ heading('Las alteraciones musicales','Accidentals'),
+ para(accidental_table(['Símbolo','Nombre','Función','Ejemplo'],[
+       ('♯','Sostenido','Eleva un semitono la altura de una nota natural.','Fa → Fa♯'),
+       ('♭','Bemol','Baja un semitono la altura de una nota natural.','Si → Si♭'),
+       ('♮','Becuadro','Restablece la altura natural de una nota alterada.','Sol♯ → Sol♮')]),
+      accidental_table(['Symbol','Name','Function','Example'],[
+       ('♯','Sharp','Raises a natural note by one half step.','F → F♯'),
+       ('♭','Flat','Lowers a natural note by one half step.','B → B♭'),
+       ('♮','Natural','Restores a note to its natural pitch.','G♯ → G♮')])),
+ para('El <b>semitono</b> es la distancia más pequeña entre dos sonidos consecutivos del sistema musical temperado que utilizaremos en este curso. En el piano corresponde a la distancia entre dos teclas inmediatamente contiguas, independientemente de su color.',
+      'A <b>half step</b>, or semitone, is the smallest distance between two pitches in the equal temperament system we use in this course. On a piano, it is the distance between two adjacent keys, regardless of their color.'),
+ para('En el pentagrama, la alteración se escribe <b>antes de la nota</b>, a la misma altura que su cabeza. Escucha cada par y observa cómo cambia el sonido aunque las dos notas ocupen la misma línea o el mismo espacio.',
+      'On the staff, an accidental appears <b>before the note</b>, level with the notehead. Listen to each pair and notice how the pitch changes while both notes stay on the same line or in the same space.'),
+ {'type':'diagram','kind':'score','vector':accidental_id},
+ heading('La escala cromática','The chromatic scale'),
+ para('Una vez conocidos estos símbolos, podemos recorrer de manera consecutiva todos los sonidos de nuestro sistema musical.',
+      'Now that we know these symbols, we can play all the pitches in our musical system in order.'),
+ para('La <b>escala cromática</b> es una sucesión de sonidos que avanza exclusivamente por <b>semitonos</b>, tanto en sentido ascendente como descendente. Comprende doce sonidos diferentes dentro de una octava. Si repetimos la nota inicial una octava más arriba, escribimos trece notas.',
+      'The <b>chromatic scale</b> moves entirely in <b>half steps</b>, both ascending and descending. It includes twelve different pitches within an octave. If we repeat the starting note an octave higher, we write thirteen notes.'),
+ para('En el <b>sistema de temperamento igual</b>, la octava se divide en doce semitonos de igual tamaño. En un piano afinado según este sistema, Do♯ y Re♭ corresponden a una misma tecla y producen el mismo sonido, aunque se escriban de manera diferente.',
+      'In <b>equal temperament</b>, the octave is divided into twelve equal half steps. On a piano tuned this way, C♯ and D♭ share a key and sound the same, even though they are written differently.'),
+ para('En el piano, para ejecutar la escala cromática, recorremos <b>todas las teclas consecutivas, blancas y negras, sin saltar ninguna</b>. Entre Mi y Fa, así como entre Si y Do, ya existe una distancia de un semitono, aunque no haya una tecla negra entre ellas.',
+      'To play the chromatic scale on the piano, play <b>every consecutive key, white and black, without skipping any</b>. E and F are a half step apart, as are B and C, even though there is no black key between them.'),
+ heading('Escritura de la escala cromática','Writing the chromatic scale'),
+ para('En los siguientes ejemplos utilizaremos <b>sostenidos al ascender y bemoles al descender</b>. Esta forma de escritura facilita el aprendizaje y la identificación de los sonidos. En una obra musical, la elección de las alteraciones dependerá del contexto.',
+      'In the following examples we use <b>sharps going up and flats going down</b>. This makes the pitches easier to learn and identify. In a piece of music, the choice of accidentals depends on the context.'),
+ para('Todos los arcos indican <b>ST = semitono</b>. Cada redonda ocupa un compás de <b>4/4</b> y se sostiene durante cuatro tiempos.',
+      'Each arc indicates <b>ST = semitone</b>. Each whole note fills one measure of <b>4/4</b> and lasts four beats.'),
+ para('<b>Nota aclaratoria.</b> Una octava es la distancia entre una nota y la siguiente del mismo nombre y alteración en sentido ascendente o descendente. Por ejemplo, de Do4 a Do5 hay una octava. En la escala cromática, si contamos ambos Do, escribimos trece notas.',
+      '<b>Note.</b> An octave is the distance from a note to the next note with the same name and accidental, going up or down. For example, C4 to C5 is one octave. Counting both Cs, we write thirteen notes in the chromatic scale.'),
+]
+book={'id':'local-solfeo-m03-c14','module':3,'number':14,'displayNumber':1,'title':title,'lessonOnly':True,'sharedPlaybackControls':True,'pages':[{'title':title,'layout':'source-sections','blocks':intro+[block]}],'practice':[],'questions':[],'vectors':{accidental_id:accidental_vector,k:v},'nextHref':'/solfeo-preview?class=local-solfeo-m03-c01','sources':['https://odp.library.tamu.edu/stepstomusictheory/chapter/more-basics/']}
 classic=R/'local-artifacts/solfeo-course';kids=R/'local-artifacts/solfeo-infantil-course'
 for root,iskids in [(classic,False),(kids,True)]:
  outline=json.loads((root/'structure.json').read_text());module=next(m for m in outline['sections'] if m['id'].endswith('-m03'));prefix='local-solfeo-kids-' if iskids else 'local-solfeo-';cid=prefix+'m03-c14'
