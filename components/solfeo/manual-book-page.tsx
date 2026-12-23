@@ -8,7 +8,7 @@ import {GroupedConductingGuide} from './grouped-conducting-guide'
 import {durationLanguage} from '@/lib/solfeo/duration-language'
 import {MeterComparisonInteractive} from './meter-comparison-interactive'
 import {RhythmicGroupingChart} from './rhythmic-grouping-chart'
-import {LessonChord,chordLesson,gMajorPlate,gMajorScale,GMajorRecap} from './g-major-comparison'
+import {LessonChord,chordLesson,ChordRecap} from './g-major-comparison'
 import {ScalePianoReference} from './scale-piano-reference'
 import {IntervalFamily} from './interval-family'
 import {EnharmonicKeyboardMap} from './enharmonic-keyboard-map'
@@ -262,10 +262,10 @@ function Diagram({id,settings,prose,conductingSource,controlsAside,compactCompar
      {cropExamples&&example.crop&&drawGraphic(undefined,example.crop,example.index)}
      {example.playback}
     </section></Fragment>)}
-    {compare?.plate===gMajorPlate&&vectors[gMajorScale]?.continuousScale&&
-     <GMajorRecap tonic={examples[0].audio} dominant={examples[1].audio} settings={settings} showNames={showNames}>
-      <Diagram id={gMajorScale} settings={settings}/>
-     </GMajorRecap>}
+    {compare?.review&&vectors[compare.review]?.continuousScale&&
+     <ChordRecap lesson={compare} tonic={examples[0].audio} dominant={examples[1].audio} settings={settings} showNames={showNames}>
+      <Diagram id={compare.review} settings={settings}/>
+     </ChordRecap>}
    </>}
    {performance.error&&<p role="alert">{t('No se pudo iniciar el sonido. Inténtalo de nuevo.')}</p>}
   </div>

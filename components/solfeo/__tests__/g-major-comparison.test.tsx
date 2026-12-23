@@ -2,7 +2,7 @@ import {readFileSync} from 'node:fs'
 import {it,expect} from 'vitest'
 import {lessonPageTitles} from '@/lib/solfeo/lesson-page-titles'
 import {renderToStaticMarkup} from 'react-dom/server'
-import {chordLesson,DominantIntro,TriadGuide,chordPositions,gMajorScale,gMajorPlate,comparisonPage,blockChord,demonstrationChord,mergeGMajorScale} from '../g-major-comparison'
+import {chordLesson,DominantIntro,TriadGuide,chordPositions,gMajorScale,gMajorPlate,eMinorPlate,eHarmonicMinorScale,comparisonPage,blockChord,demonstrationChord,mergeGMajorScale} from '../g-major-comparison'
 import {bookAudioSections,bookAudioTimeline} from '@/lib/solfeo/book-audio-timeline'
 import {lessonNote} from '@/lib/solfeo/notes'
 import type {ManualPage} from '../manual-book-page'
@@ -12,12 +12,15 @@ it.each(editions)('moves the entire G scale after the degrees and keeps one menu
  const [degrees,scale,...following]=book.pages
  const pages=mergeGMajorScale(book.id,book.pages)
  expect(pages[0].blocks).toEqual([...degrees.blocks,{type:'h',text:scale.title},...scale.blocks])
- expect(pages.slice(1)).toEqual(following)
+ expect(pages[1]).toEqual(following[0])
+ expect(pages[2].blocks).toEqual([...following[1].blocks,...following[5].blocks])
+ expect(pages.slice(3)).toEqual(following.slice(2,5))
  expect(mergeGMajorScale(book.id,pages)).toBe(pages)
  expect(mergeGMajorScale('local-solfeo-m05-c01',book.pages)).toBe(book.pages)
  for(const es of [true,false]){
   const titles=lessonPageTitles(pages.map(page=>comparisonPage(page,es).title),book.module,book.number,es)
-  expect(titles).toHaveLength(9)
+  expect(titles).toHaveLength(8)
+  expect(titles[3]).toContain(es?'Mi menor':'E minor')
   expect(titles[1]).toBe(degrees.title)
   expect(titles).not.toContain(scale.title)
   expect(titles[2]).toContain(es?'Acordes y arpegios':'chords and arpeggios')
@@ -140,6 +143,44 @@ it.each(editions)('reviews the existing G scale and rotates the bass without cha
  expect(sevenths.map(chord=>chord.events.map(e=>e.pitch))).toEqual([
   ['D4','F#4','A4','C5'],['F#4','A4','C5','D5'],['A4','C5','D5','F#5'],
   ['C5','D5','F#5','A5'],['D5','F#5','A5','C6']
+ ])
+ for(const chord of [...triads,...sevenths]){
+  const {score,precount}=bookAudioTimeline(chord,100)
+  expect(precount).toBeCloseTo(2.4)
+  score.events.forEach((note,i)=>{
+   expect(note.start).toBe(0)
+   expect(note.visualIndex).toBe(i)
+   expect(note.duration).toBeCloseTo(2.4)
+   expect(note.frequency).toBe(lessonNote(note.pitch).frequency)
+  })
+ }
+})
+
+it.each(editions)('places E minor after G major with harmonic scale and correct chord inversions in %s',base=>{
+ const book=JSON.parse(readFileSync('local-artifacts/'+base+'-m05-c20.json','utf8'))
+ const merged=mergeGMajorScale(book.id,book.pages)
+ const lesson=chordLesson(eMinorPlate,true)!
+ expect(lesson.review).toBe(eHarmonicMinorScale)
+ expect(chordLesson('f766cd70721dc721',true)?.review).toBeUndefined()
+ const scale=book.vectors[eHarmonicMinorScale]
+ expect(scale.continuousScale).toBe(true)
+ expect(scale.audio.events.map((n:{pitch:string})=>n.pitch).filter((n:string)=>n.startsWith('D'))).toEqual(['D#5','D#5'])
+ for(const es of [true,false]){
+  const pages=merged.map(p=>comparisonPage(p,es))
+  const minor=pages[2]
+  expect(minor.blocks.filter(b=>b.vector).map(b=>b.vector)).toEqual(['d6267c1b4fd2d07c',eMinorPlate])
+  expect(pages.flatMap(p=>p.blocks).filter(b=>b.vector===eMinorPlate)).toHaveLength(1)
+  expect(minor.blocks.at(-4)?.text).toContain(es?'Mi, Sol y Si':'E, G and B')
+  expect(minor.blocks.at(-3)?.text).toContain(es?'tercera menor':'minor third')
+ }
+ const [tonic,dominant]=bookAudioSections(book.vectors[eMinorPlate].audio,eMinorPlate)
+ const triads=chordPositions(tonic,false),sevenths=chordPositions(dominant,true)
+ expect(triads.map(chord=>chord.events.map(e=>e.pitch))).toEqual([
+  ['E3','G3','B3','E4'],['G3','B3','E4','G4'],['B3','E4','G4','B4'],['E4','G4','B4','E5']
+ ])
+ expect(sevenths.map(chord=>chord.events.map(e=>e.pitch))).toEqual([
+  ['B3','D#4','F#4','A4'],['D#4','F#4','A4','B4'],['F#4','A4','B4','D#5'],
+  ['A4','B4','D#5','F#5'],['B4','D#5','F#5','A5']
  ])
  for(const chord of [...triads,...sevenths]){
   const {score,precount}=bookAudioTimeline(chord,100)
