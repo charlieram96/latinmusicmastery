@@ -9,7 +9,7 @@ const vector=book.vectors[diagram.vector]
 it('opens module three with the chromatic scale in both course outlines',()=>{
  for(const root of ['solfeo-course','solfeo-infantil-course']){
   const module=read(`local-artifacts/${root}/structure.json`).sections.find((s:{id:string})=>s.id.endsWith('-m03'))
-  expect(module.classes.slice(0,4).map((c:{id:string})=>c.id.slice(-3))).toEqual(['c14','c01','c02','c03'])
+  expect(module.classes.slice(0,4).map((c:{id:string})=>c.id.slice(-3))).toEqual(['c14','c01','c03','c13'])
   expect(module.classes.map((c:{order_index:number})=>c.order_index)).toEqual(module.classes.map((_:unknown,i:number)=>i))
  }
 })

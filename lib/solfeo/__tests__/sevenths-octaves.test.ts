@@ -13,7 +13,7 @@ for(const base of ['solfeo-course/book-audit/local-solfeo','solfeo-infantil-cour
    const book=JSON.parse(readFileSync(`local-artifacts/${base}-m03-c${id}.json`,'utf8'))
    const page=book.pages[0]
    expect(page.title).toBe(book.title)
-   expect(bookText(page.title,'en')).toBe(id==='09'?'3.11 · Intervals of a seventh':'3.12 · Intervals of an octave')
+   expect(bookText(page.title,'en')).toBe(id==='09'?'3.10 · Intervals of a seventh':'3.11 · Intervals of an octave')
    const block=page.blocks.find((b:{kind:string})=>b.kind==='interval-walks')
    const vector=book.vectors[block.vector]
    expect(block.cards.map((c:{title:string})=>c.title)).toEqual(labels)

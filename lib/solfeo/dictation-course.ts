@@ -39,10 +39,10 @@ export function makeDictation(module:number,lesson:number,version:number,exam=fa
   const [sourceModule,sourceLesson]=excerpt.source.split('.').map(Number)
   if(sourceModule===1) excerpt.source='1.'+(moduleOneSequence.indexOf(sourceLesson)+1)
   // The recording catalog predates the split of sevenths and octaves.
-  if(excerpt.source==='3.11'&&!excerpt.exercise){
+  if(excerpt.source==='3.10'&&!excerpt.exercise){
     if(excerpt.page===4) excerpt.page=3
     else if(excerpt.page>=5&&excerpt.page<=9){
-      excerpt.source='3.12'
+      excerpt.source='3.11'
       excerpt.page-=2
     }
   }

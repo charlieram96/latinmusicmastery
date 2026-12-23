@@ -77,12 +77,13 @@ export function KidsCourseExperience({resume,book,quiz,exercise,headerContext,we
  const {locale}=useTranslation(),es=locale==='es'
  const kids=useLearningMode()==='kids'
  const authored=useMemo(()=>activities?.map(activity=>function Practice(props:{onComplete:()=>void}){return <AuthoredPractice activity={activity} {...props}/>}),[activities])
- const theme=adventureThemes[book.module-1]??adventureThemes[0]
+ const welcomeNumber=book.chapterModule??book.module
+ const theme=adventureThemes[welcomeNumber-1]??adventureThemes[0]
  const context={...headerContext,courseTitle:es?`Solfeo Aplicado · Mundo ${kids?'infantil':'clásico'}`:`Applied Solfege · ${kids?'Kids':'Classic'} world`}
  // Keep the reader at the same React position across mode changes: page, activity,
  // tempo and practice progress belong to the lesson, not to its decoration.
  return <AurielleProvider id={book.id}><ActivitySound scope={book.exam?book.id:undefined}><PulseScoreContext.Provider value={pulseScore}><LessonContext.Provider value={book.favorite?{...book,editor}:book}><AdventureThemeContext.Provider value={theme}><div className={kids?styles.course:undefined} data-kids-course={kids||undefined}>
- {welcome?(kids?<ModuleWelcome displayModule={book.displayModule} moduleNumber={book.module} favorites={!!book.favorite} {...welcome} headerContext={context}/>:<ClassicModuleWelcome displayModule={book.displayModule} moduleNumber={book.module} {...welcome} headerContext={context}/>):book.exam?
+ {welcome?(kids?<ModuleWelcome displayModule={book.displayModule} moduleNumber={welcomeNumber} favorites={!!book.favorite} {...welcome} headerContext={context}/>:<ClassicModuleWelcome displayModule={book.displayModule} moduleNumber={welcomeNumber} {...welcome} headerContext={context}/>):book.exam?
   <LearningSession position={{course:SOLFEO_ID,lesson:book.id,title:headerContext.title,items:['exam'],current:'exam'}}>
   {book.module===1?<ModuleOneExperience questions={quiz} number={8} nextHref={book.nextHref} headerContext={context}/>:
   book.module===2?<ModuleTwoExam book={book} headerContext={context}/>:<CourseBookExam book={book} headerContext={context}/>}

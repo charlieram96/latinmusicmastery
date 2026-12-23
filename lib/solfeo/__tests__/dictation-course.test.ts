@@ -22,7 +22,7 @@ describe('Progressive dictations in the displayed course order',()=>{
     }
     expect(lessonDictations(1,5)!.map(r=>r.notes)).toEqual([['C4/1'],['G4/1'],['A4/4','B4/4'],['B4/4','A4/4']])
     expect(makeDictation(1,6,0).plan.rhythm).toBe(true)
-    expect([1,2,3].map(n=>makeDictation(4,n,0).plan.key)).toEqual(['C','G','D'])
+    expect([2,3,4].map(n=>makeDictation(4,n,0).plan.key)).toEqual(['C','G','D'])
     expect(lessonDictations(10,61)).toBeNull()
     expect([1,21,41,60].map(n=>makeDictation(10,n,2).plan.bars)).toEqual([4,6,6,6])
     expect(audioSteps(['F#4/8','R/16','C#5/16'])).toEqual([
@@ -61,7 +61,7 @@ describe('Progressive dictations in the displayed course order',()=>{
 
   it('checks all three training rounds and the independent assessment in every teaching lesson',()=>{
     let total=0
-    for(const [m,count] of [6,6,11,16,8,2,6,4,3,60].entries()) {
+    for(const [m,count] of [6,6,11,17,8,2,6,4,3,60].entries()) {
       for(let n=1;n<=count;n++){
         const rounds=lessonDictations(m+1,n)
         if(!rounds) continue
@@ -93,9 +93,9 @@ describe('Progressive dictations in the displayed course order',()=>{
   })
 
   it('points to the current pages of the original seventh and octave recordings',()=>{
-    expect(makeDictation(3,11,1).plan.excerpt).toMatchObject({source:'3.12',page:3,example:3})
-    expect(makeDictation(3,11,3).plan.excerpt).toMatchObject({source:'3.11',page:3,example:2})
-    expect(makeDictation(3,11,0).plan.excerpt).toMatchObject({source:'3.11',exercise:2})
+    expect(makeDictation(3,10,1).plan.excerpt).toMatchObject({source:'3.11',page:3,example:3})
+    expect(makeDictation(3,10,3).plan.excerpt).toMatchObject({source:'3.10',page:3,example:2})
+    expect(makeDictation(3,10,0).plan.excerpt).toMatchObject({source:'3.10',exercise:2})
   })
 
   it('only uses available lesson recordings, with complete excerpts inside the recording',()=>{

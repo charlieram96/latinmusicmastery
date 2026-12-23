@@ -1,8 +1,9 @@
+import {readingTempo} from '../reading-tempo'
 import {expect,it} from 'vitest'
 import {readFileSync} from 'node:fs'
 import {lessonNote} from '../notes'
 const read=(p:string)=>JSON.parse(readFileSync(p,'utf8'))
-const classes=read('local-artifacts/solfeo-course/structure.json').sections.find((m:any)=>m.id==='local-solfeo-m05').classes.slice(0,15)
+const classes=read('local-artifacts/solfeo-course/structure.json').sections.find((m:any)=>m.id==='local-solfeo-m05').classes.slice(1,16)
 const books=classes.map((c:any)=>read('local-artifacts/solfeo-course/book-audit/'+c.id+'.json'))
 const diagrams=(p:any)=>p.blocks.filter((b:any)=>b.vector)
 const bars=(d:any)=>d.rows.flatMap((r:any)=>r.bars)
@@ -18,17 +19,19 @@ it('fills every measure, reserves whole notes for final roots and synchronizes e
    expect(ns.at(-1).pitch).toBe(ns[0].pitch)
    bs.forEach((bar:any[])=>expect(bar.reduce((t,n)=>t+4/n.dur,0)).toBe(4))
    expect(v.notes).toHaveLength(ns.length)
+   const tempo=readingTempo(ns), beatSeconds=60/tempo
+   expect(v.audio.bpm).toBe(tempo)
    let time=0
    ns.forEach((n:any,i:number)=>{
-    expect(ev[i].pitch).toBe(n.pitch);expect(v.notes[i].pitch).toBe(n.pitch)
+    expect(ev[i].pitch).toBe(n.pitch);expect(lessonNote(v.notes[i].pitch).name).toBe(lessonNote(n.pitch).name)
     expect(ev[i].start).toBeCloseTo(time)
-    expect(ev[i].duration).toBeCloseTo(4/n.dur*.6*23/24)
+    expect(ev[i].duration).toBeCloseTo(4/n.dur*beatSeconds*23/24)
     expect(ev[i].frequency).toBeCloseTo(lessonNote(n.pitch).frequency,8)
-    time+=4/n.dur*.6
+    time+=4/n.dur*beatSeconds
    })
    expect(v.audio.duration).toBeCloseTo(time)
    expect(v.audio.pulses).toHaveLength(bs.length*4)
-   v.audio.pulses.forEach((p:any,i:number)=>expect(p.start).toBeCloseTo(i*.6))
+   v.audio.pulses.forEach((p:any,i:number)=>expect(p.start).toBeCloseTo(i*beatSeconds))
    expect(d.rows[0].meter).toBe('4/4')
    expect(d.rows.slice(1).every((r:any)=>!r.meter)).toBe(true)
    expect(d.rows.at(-1).barStyles[String(d.rows.at(-1).bars.length-1)]).toBe('final')
