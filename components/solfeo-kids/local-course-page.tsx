@@ -16,6 +16,8 @@ export async function KidsLocalCoursePage({searchParams,editor=false}:{searchPar
  const [locale,outline,query]=await Promise.all([getServerLocale(),readKidsOutline(),searchParams]),es=locale==='es'
  query.class=kidsContentId(query.class);query.module=kidsContentId(query.module)
  const route=editor?SOLFEO_AUTHOR_ROUTE:KIDS_ROUTE
+ // Saved links to the former 4.17 now open the chromatic scale in 3.1.
+ if(query.class==='local-solfeo-kids-m07-c01')redirect(`${route}?class=local-solfeo-kids-m03-c14`)
  if(query.class==='local-solfeo-kids-m01-c07')redirect(`${route}?class=local-solfeo-kids-m01-c05`)
  // Retired opening lesson: old bookmarks and remembered links open the new first class.
  if(query.class==='local-solfeo-kids-m04-c01')redirect(`${route}?class=local-solfeo-kids-m04-c02`)
