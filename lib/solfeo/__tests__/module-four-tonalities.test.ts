@@ -52,7 +52,7 @@ describe('Module 4 complete tonality curriculum',()=>{
   expect(books).toHaveLength(16)
   expect(books.slice(0,15).map((b:any)=>b.tonalityModel.major)).toEqual(['C','G','D','A','E','B','F#','C#','F','Bb','Eb','Ab','Db','Gb','Cb'])
   expect(books.slice(0,15).map((b:any)=>b.tonalityModel.fifths)).toEqual([0,1,2,3,4,5,6,7,-1,-2,-3,-4,-5,-6,-7])
-  books.forEach((b:any,i:number)=>expect(b.displayNumber).toBe(b.exam?18:i+2))
+  books.forEach((b:any,i:number)=>expect(b.displayNumber).toBe(i+2))
   books.slice(0,15).forEach((b:any,i:number)=>{expect(b.practice).toHaveLength(6);expect(b.practicePerTab).toBe(true);expect(classes[i].items.some((item:any)=>item.item_type==='EXERCISE')).toBe(true);expect(b.sharedPlaybackControls).toBe(true);expect(b.questions).toHaveLength(8);expect(b.practice.every((p:any)=>p.blocks.every((x:any)=>!x.question))).toBe(true)})
   expect(books[15].questions).toHaveLength(20)
   expect(books[15].independentQuestions).toBe(true)

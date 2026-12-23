@@ -49,6 +49,9 @@ it('keeps the numbered lessons in sequence without changing practice or quiz IDs
         '3.2 · Tono y semitono',
       ])
       const fourth = outline.sections[3]
+      expect(fourth.classes).toHaveLength(17)
+      expect(fourth.classes.slice(-2).map(c=>c.id.slice(-7))).toEqual(['m05-c33','m05-c07'])
+      expect(outline.sections.flatMap(s=>s.classes).filter(c=>c.title_es?.endsWith('· Escala cromática')).map(c=>c.title_es)).toEqual(['3.1 · Escala cromática'])
       expect(fourth.classes[0].section_id).toBe(fourth.id)
       expect(fourth.classes[0].id.endsWith('m03-c02')).toBe(true)
       expect(fourth.classes.slice(0,2).map(c=>c.title_es)).toEqual([
@@ -56,6 +59,7 @@ it('keeps the numbered lessons in sequence without changing practice or quiz IDs
         '4.2 · Do mayor, La menor, tríadas y arpegios',
       ])
     }
+    expect(await readKidsLesson('local-solfeo-kids-m07-c01','es')).toBeNull()
     const transition = [kids.sections[2].classes.at(-1)!, ...kids.sections[3].classes]
     for(const [i,lesson] of transition.slice(0,-1).entries()){
       const {book,quiz}=(await readKidsLesson(lesson.id,'es'))!

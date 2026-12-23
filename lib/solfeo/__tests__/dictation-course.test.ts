@@ -55,13 +55,13 @@ describe('Progressive dictations in the displayed course order',()=>{
         patterns.set(key,(patterns.get(key)??0)+1)
       }
     }
-    expect(melodies.size).toBe(492)
+    expect(melodies.size).toBe(488)
     expect([...patterns.values()].filter(n=>n===1).length).toBeGreaterThanOrEqual(Math.ceil(melodies.size*.8))
   })
 
   it('checks three training rounds per lesson and the assessment wherever there is a quiz',()=>{
     let total=0
-    for(const [m,count] of [6,6,11,17,8,2,6,4,3,60].entries()) {
+    for(const [m,count] of [6,6,11,16,8,2,6,4,3,60].entries()) {
       for(let n=1;n<=count;n++){
         const rounds=lessonDictations(m+1,n)
         if(!rounds) continue
@@ -95,7 +95,7 @@ describe('Progressive dictations in the displayed course order',()=>{
         if (plan.rhythm) expect(gradeQuestionScore(q,{...answer,pitches:notes.map(t=>t.replace(/^[^/]+\//,'R/'))})).toBe(0)
       }
     }
-    expect(total).toBe(121)
+    expect(total).toBe(120)
   })
 
   it('points to the current pages of the original seventh and octave recordings',()=>{
