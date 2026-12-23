@@ -72,3 +72,5 @@
 /* Larger reading text gets natural page height, never a clipped fixed stage. */
 .page:has([data-lesson-prose=true]){height:auto;min-height:clamp(580px,72dvh,680px)}
 .page:has([data-lesson-prose=true])>.content{height:auto;overflow:visible;padding-bottom:12px}
+
+.page[data-multiline-title] h2 { white-space: pre-line; text-wrap: balance; }

@@ -28,8 +28,19 @@ it('keeps the numbered lessons in sequence without changing practice or quiz IDs
       }
     }
     for (const outline of [kids, classic]) {
+      expect(outline.sections[2].classes.slice(3,12).map(c=>c.title_es)).toEqual([
+        '3.4 · Intervalos musicales:\nIntervalos unísonos',
+        '3.5 · Intervalo de primera',
+        '3.6 · Intervalos de segundas',
+        '3.7 · Intervalos de terceras',
+        '3.8 · Intervalos de cuartas',
+        '3.9 · Intervalos de quintas',
+        '3.10 · Intervalos de sextas',
+        '3.11 · Intervalos de séptimas',
+        '3.12 · Intervalos de octavas',
+      ])
       const last = outline.sections[2].classes.slice(-3)
-      expect(last.map(c=>c.title_es)).toEqual(['3.11 · Séptimas','3.12 · Octavas','Examen final · Módulo 3'])
+      expect(last.map(c=>c.title_es)).toEqual(['3.11 · Intervalos de séptimas','3.12 · Intervalos de octavas','Examen final · Módulo 3'])
       expect(last.map(c=>c.id.slice(-3))).toEqual(['c09','c16','c10'])
       const first = outline.sections[2].classes.slice(0, 4)
       expect(first.map(c => c.id.slice(-3))).toEqual(['c14','c01','c02','c03'])

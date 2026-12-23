@@ -30,12 +30,12 @@ it.each(destinations)(`moves $family from 3.4 to the end of page two in ${base}`
  expect(overview.pages.map(page=>page.blocks[0].kind)).toEqual([undefined,'firsts'])
  expect(lesson.pages).toHaveLength(pages)
  if(family==='sevenths')expect(lesson.pages.map(p=>p.title)).toEqual([
-  '3.11 · Séptimas',
+  '3.11 · Intervalos de séptimas',
   'Preparación de la séptima mayor',
  ])
  if(family==='octaves'){
   expect(lesson.pages.map(p=>p.title)).toEqual([
-   '3.12 · Octavas',
+   '3.12 · Intervalos de octavas',
    'Preparación de la octava justa',
    'Octavas con preparación · 1/2',
    'Octavas con preparación · 2/2',
@@ -50,26 +50,26 @@ it.each(destinations)(`moves $family from 3.4 to the end of page two in ${base}`
   }
  }
  if(family==='seconds')expect(lesson.pages.map(p=>p.title)).toEqual([
-  '3.6 · Segundas',
+  '3.6 · Intervalos de segundas',
   'Entonación de segundas mayores',
   'Entonación de segundas menores',
  ])
  if(family==='fourths')expect(lesson.pages.map(p=>p.title)).toEqual([
-  '3.8 · Cuartas',
+  '3.8 · Intervalos de cuartas',
   'Preparación de la cuarta justa',
   'Cuartas con preparación',
   'Cuartas sin preparación · 1/2',
   'Cuartas sin preparación · 2/2',
  ])
  if(family==='fifths')expect(lesson.pages.map(p=>p.title)).toEqual([
-  '3.9 · Quintas',
+  '3.9 · Intervalos de quintas',
   'Preparación de la quinta justa',
   'Quintas con preparación',
   'Quintas sin preparación · 1/2',
   'Quintas sin preparación · 2/2',
  ])
  if(family==='sixths')expect(lesson.pages.map(p=>p.title)).toEqual([
-  '3.10 · Sextas',
+  '3.10 · Intervalos de sextas',
   'Preparación de la sexta mayor',
   'Sextas con preparación · 1/2',
   'Sextas con preparación · 2/2',
