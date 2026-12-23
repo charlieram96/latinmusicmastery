@@ -2,7 +2,7 @@ import {readFileSync} from 'node:fs'
 import {it,expect} from 'vitest'
 import {lessonPageTitles} from '@/lib/solfeo/lesson-page-titles'
 import {renderToStaticMarkup} from 'react-dom/server'
-import {chordLesson,DominantIntro,gMajorPlate,comparisonPage,blockChord,demonstrationChord,mergeGMajorScale} from '../g-major-comparison'
+import {chordLesson,DominantIntro,TriadGuide,gMajorPlate,comparisonPage,blockChord,demonstrationChord,mergeGMajorScale} from '../g-major-comparison'
 import {bookAudioSections,bookAudioTimeline} from '@/lib/solfeo/book-audio-timeline'
 import {lessonNote} from '@/lib/solfeo/notes'
 import type {ManualPage} from '../manual-book-page'
@@ -114,4 +114,17 @@ it.each(editions)('introduces each dominant in its own key and preserves the ori
    }
   }
  }
+})
+
+it('names both intervals from the root of each demonstration triad in both languages',()=>{
+ const es=renderToStaticMarkup(<TriadGuide es selected={1}/>)
+ const en=renderToStaticMarkup(<TriadGuide es={false} selected={2}/>)
+ expect(es).toContain('Tercera menor (Sol–Si♭) y quinta justa (Sol–Re).')
+ expect(es).toContain('Tercera menor (Sol–Si♭) y quinta disminuida (Sol–Re♭).')
+ expect(es).toContain('Tercera mayor (Sol–Si) y quinta aumentada (Sol–Re♯).')
+ expect(es).toMatch(/aria-current="true"><dt[^>]*>Tríada disminuida/)
+ expect(en).toMatch(/aria-current="true"><dt[^>]*>Augmented triad/)
+ expect(en).toContain('Minor third (G–B♭) and perfect fifth (G–D).')
+ expect(en).toContain('Minor third (G–B♭) and diminished fifth (G–D♭).')
+ expect(en).toContain('Major third (G–B) and augmented fifth (G–D♯).')
 })

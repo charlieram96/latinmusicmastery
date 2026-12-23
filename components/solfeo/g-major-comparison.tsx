@@ -91,10 +91,27 @@ export function blockChord(arpeggio:BookAudio,dominant:boolean,plate:string=gMaj
 }
 
 const qualities=[
- {name:['Sol menor','G minor'],pitches:['G4','Bb4','D5']},
- {name:['Sol disminuido','G diminished'],pitches:['G4','Bb4','Db5']},
- {name:['Sol aumentado','G augmented'],pitches:['G4','B4','D#5']},
+ {name:['Sol menor','G minor'],pitches:['G4','Bb4','D5'],triad:['Tríada menor','Minor triad'],third:['Tercera menor','Minor third'],fifth:['quinta justa','perfect fifth']},
+ {name:['Sol disminuido','G diminished'],pitches:['G4','Bb4','Db5'],triad:['Tríada disminuida','Diminished triad'],third:['Tercera menor','Minor third'],fifth:['quinta disminuida','diminished fifth']},
+ {name:['Sol aumentado','G augmented'],pitches:['G4','B4','D#5'],triad:['Tríada aumentada','Augmented triad'],third:['Tercera mayor','Major third'],fifth:['quinta aumentada','augmented fifth']},
 ] as const
+
+export function TriadGuide({es,selected}:{es:boolean;selected:number}){
+ const lang=es?0:1
+ return <>
+  <p>{es?'Sol es la fundamental en los tres acordes. Para identificar cada tríada, mide la tercera y la quinta desde Sol.':'G is the root of all three chords. To identify each triad, measure the third and fifth from G.'}</p>
+  <dl data-lesson-prose="true" className="my-3 grid gap-1">
+   {qualities.map(({triad,pitches,third,fifth},i)=>{
+    const [root,middle,top]=pitches.map(note=>pitchLabel(note.slice(0,-1),es))
+    return <div key={triad[lang]} className="flex flex-wrap gap-x-3" aria-current={i===selected?true:undefined}>
+     <dt className="w-44 font-bold" style={{color:i===selected?'var(--notation-accent)':'var(--manual-green)'}}>{triad[lang]}</dt>
+     <dd>{third[lang]} ({root}–{middle}) {es?'y':'and'} {fifth[lang]} ({root}–{top}).</dd>
+    </div>
+   })}
+  </dl>
+  <p>{es?'Toca cada acorde del pentagrama y escucha cómo cambia su sonido.':'Select each chord on the staff and listen to how its sound changes.'}</p>
+ </>
+}
 
 export function demonstrationChord(major:BookAudio,index:number):BookAudio{
  const events=major.events.map((event,i)=>{
@@ -194,12 +211,14 @@ function ChordPanel({lesson,arpeggio,dominant,settings,showNames,children,compar
   ?(es?'Re es la fundamental, Fa♯ la tercera mayor, La la quinta justa y Do la séptima menor. El sostenido de la armadura se aplica al Fa.':'D is the root, F♯ the major third, A the perfect fifth and C the minor seventh. The sharp in the key signature applies to F.')
   :(es?'En esta tríada perfecta mayor, Sol es la fundamental, Si la tercera mayor y Re la quinta justa.':'In this major triad, G is the root, B the major third and D the perfect fifth.')
  const heading=comparison?(es?'Demostración · Otras tríadas sobre Sol':'Demonstration · Other triads on G'):number+' · '+title
- const instruction=es?'Toca cada acorde para escucharlo por separado. Sol permanece fijo. Observa qué cambia en la tercera y en la quinta.':'Select each chord to hear it separately. G stays the same. Notice what changes in the third and fifth.'
- return <section className={styles.listeningExample} aria-label={heading}>
+ return <section className={styles.listeningExample} aria-label={heading}
+  style={comparison?{border:'1px solid var(--notation-border)',borderRadius:16,padding:'clamp(12px, 2cqi, 24px)',background:'var(--notation-paper)'}:undefined}>
   <div className={styles.exampleHeader}>
    <h3>{heading}</h3>
-   <p>{comparison?instruction:es?'Escucha cómo todas las notas empiezan juntas y se sostienen durante cuatro tiempos.':'Listen for all the notes starting together and lasting four beats.'}</p>
-   {!comparison&&<div className={styles.bookProse}>{detail}</div>}
+   {comparison?<TriadGuide es={es} selected={selected}/>:<>
+    <p>{es?'Escucha cómo todas las notas empiezan juntas y se sostienen durante cuatro tiempos.':'Listen for all the notes starting together and lasting four beats.'}</p>
+    <div className={styles.bookProse}>{detail}</div>
+   </>}
   </div>
   <ChordStaff signature={lesson.signature} comparison={comparison} title={heading}>
    {comparison?qualities.map(({name,pitches},index)=>{
