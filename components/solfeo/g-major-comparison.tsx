@@ -49,13 +49,13 @@ export function minorDegreeVector(id:string,vectors:Record<string,Vector>,es:boo
 
 function melodicMinorNote(es:boolean){
  return (es?[
-  'En las tres formas de Mi menor (natural, armónica y melódica), los grados I, III y V son siempre Mi, Sol y Si. Por eso, la tríada perfecta menor (Mi–Sol–Si), su arpegio y sus inversiones se tocan igual en las tres.',
-  '¿Qué cambia en el acorde del quinto grado? En Mi menor natural se forma Si menor séptima (Si–Re–Fa♯–La). En la menor armónica y en la melódica ascendente elevamos el VII grado un semitono. El Re se convierte en Re♯, la sensible que nos lleva a Mi.',
-  'Con Re♯, la tríada de Si menor pasa a ser mayor (Si–Re♯–Fa♯). Al añadir La, la séptima menor de Si, obtenemos el acorde de séptima de dominante o quinto siete (V7). Por eso, en ambas formas tocamos el mismo arpegio de Si7 que practicamos en la página 4 (Si–Re♯–Fa♯–La).',
+  'Como hemos visto, la escala menor se presenta en tres formas (natural, armónica y melódica). Las formas armónica y melódica conservan la tríada perfecta menor de la escala natural porque los grados I, III y V permanecen iguales. En Mi menor, estas tres notas son Mi–Sol–Si.',
+  'Para formar el acorde de séptima de dominante o quinto siete (V7), elevamos un semitono el séptimo grado de la escala menor natural y lo convertimos en sensible. En Mi menor, el Re pasa a Re♯. Así, el acorde de Si menor séptima (Si–Re–Fa♯–La) se convierte en Si7 (Si–Re♯–Fa♯–La). Este acorde reúne la tríada perfecta mayor de Si (Si–Re♯–Fa♯) y la séptima menor de Si (La).',
+  'Tanto Mi menor armónica como Mi menor melódica ascendente ya incluyen el Re♯. Por eso, en ambas formas tocamos los mismos arpegios que estudiamos en la página 4, el de la tríada perfecta menor (Mi–Sol–Si) y el de quinto siete (Si–Re♯–Fa♯–La).',
  ]:[
-  'In all three forms of E minor (natural, harmonic and melodic), degrees I, III and V are always E, G and B. That is why the minor triad (E–G–B), its arpeggio and its inversions are played the same way in all three.',
-  'What changes in the chord on the fifth degree? In E natural minor we get B minor seventh (B–D–F♯–A). In harmonic minor and ascending melodic minor, we raise the seventh degree by a half step. D becomes D♯, the leading tone that draws us toward E.',
-  'That change turns the B minor triad into B major (B–D♯–F♯). Adding A, a minor seventh above B, gives us the dominant seventh chord (V7). In both harmonic minor and ascending melodic minor, we play the same B7 arpeggio we practiced on page 4 (B–D♯–F♯–A).',
+  'We have studied three forms of the minor scale (natural, harmonic and melodic). Harmonic and melodic minor keep the same tonic triad as natural minor because degrees I, III and V stay the same. In E minor, that triad is E–G–B.',
+  'To form the dominant seventh chord (V7), we raise the seventh degree of the natural minor scale by a half step to make it the leading tone. In E minor, D becomes D♯. This turns B minor seventh (B–D–F♯–A) into B7 (B–D♯–F♯–A). B7 combines a B major triad with A, a minor seventh above B.',
+  'Both E harmonic minor and ascending E melodic minor already include D♯. In both forms, we therefore play the same two arpeggios we learned on page 4, the E minor triad and the dominant seventh chord, B7.',
  ]).join('\n\n')
 }
 

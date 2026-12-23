@@ -97,7 +97,8 @@ it.each(editions)('plays the altered degrees before each complete minor scale an
   if(melodic){
    expect(paragraphs[0]).toContain(es?'Mi–Sol–Si':'E–G–B')
    expect(paragraphs[1]).toContain(es?'sensible':'leading tone')
-   expect(paragraphs[2]).toContain(es?'séptima menor de Si':'minor seventh above B')
+   expect(paragraphs[1]).toContain(es?'séptima menor de Si':'minor seventh above B')
+   expect(paragraphs[2]).toContain(es?'menor melódica ascendente':'ascending E melodic minor')
    expect(paragraphs[2]).toContain(es?'página 4':'page 4')
   }
  }
