@@ -1,7 +1,8 @@
 import {readFileSync} from 'node:fs'
 import {it,expect} from 'vitest'
 import {lessonPageTitles} from '@/lib/solfeo/lesson-page-titles'
-import {gMajorPlate,comparisonPage,blockChord,demonstrationChord,mergeGMajorScale} from '../g-major-comparison'
+import {renderToStaticMarkup} from 'react-dom/server'
+import {chordLesson,DominantIntro,gMajorPlate,comparisonPage,blockChord,demonstrationChord,mergeGMajorScale} from '../g-major-comparison'
 import {bookAudioSections,bookAudioTimeline} from '@/lib/solfeo/book-audio-timeline'
 import {lessonNote} from '@/lib/solfeo/notes'
 import type {ManualPage} from '../manual-book-page'
@@ -25,7 +26,7 @@ it.each(editions)('moves the entire G scale after the degrees and keeps one menu
 it.each(editions)('pairs the four-beat chords with the original arpeggios in %s',base=>{
  const book=JSON.parse(readFileSync('local-artifacts/'+base+'-m05-c20.json','utf8'))
  book.pages.forEach((page:ManualPage,i:number)=>{
-  if(i!==2)expect(comparisonPage(page,true)).toBe(page)
+  if(i!==2&&i!==7)expect(comparisonPage(page,true)).toBe(page)
   else{
    expect(comparisonPage(page,true).title).toContain('Acordes y arpegios')
    expect(comparisonPage(page,false).title).toContain('chords and arpeggios')
@@ -77,4 +78,40 @@ it.each(editions)('keeps the introduction and three independent comparison triad
   })
  })
  expect(major.events.map(e=>e.pitch)).toEqual(['G4','B4','D5'])
+})
+
+it.each(editions)('introduces each dominant in its own key and preserves the original arpeggios in %s',base=>{
+ for(const [id,index,tonic,dominant,name,leading] of [
+  ['20',2,['G4','B4','D5'],['D4','F#4','A4','C5'],'Sol mayor','Fa♯'],
+  ['20',7,['E4','G4','B4'],['B3','D#4','F#4','A4'],'Mi menor','Re♯'],
+  ['01',7,['A3','C4','E4'],['E4','G#4','B4','D5'],'La menor','Sol♯'],
+ ] as const){
+  const book=JSON.parse(readFileSync('local-artifacts/'+base+'-m05-c'+id+'.json','utf8'))
+  const page=book.pages[index]
+  const plate=page.blocks.at(-1).vector
+  const [first,second]=bookAudioSections(book.vectors[plate].audio,plate)
+  for(const es of [true,false]){
+   const lesson=chordLesson(plate,es)!
+   const content=comparisonPage(page,es)
+   expect(content.title).toContain(es?name:lesson.name)
+   expect(content.blocks.at(-1)).toBe(page.blocks.at(-1))
+   expect(JSON.stringify(content.blocks.slice(0,-1))).not.toContain(es?'sensible':'leading tone')
+   const html=renderToStaticMarkup(<DominantIntro lesson={lesson} arpeggio={second} es={es}/>)
+   expect(html).toContain(es?leading:dominant[1][0]+'♯')
+   expect(html.includes(es?'escala de '+name+' armónica':'harmonic minor scale')).toBe(index===7)
+   expect(html.match(/scope="row"/g)).toHaveLength(4)
+   expect(html).toContain(es?'Séptima menor':'Minor seventh')
+  }
+  for(const [arpeggio,isV7,expected] of [[first,false,tonic],[second,true,dominant]] as const){
+   const chord=blockChord(arpeggio,isV7,plate)
+   expect(chord.events.map(n=>n.pitch)).toEqual(expected)
+   expect(arpeggio.events).toHaveLength(7)
+   expect(arpeggio.events[1].start).toBeGreaterThan(0)
+   for(const note of bookAudioTimeline(chord,100).score.events){
+    expect(note.start).toBe(0)
+    expect(note.duration).toBeCloseTo(2.4)
+    expect(note.frequency).toBe(lessonNote(note.pitch).frequency)
+   }
+  }
+ }
 })

@@ -25,7 +25,41 @@ export function mergeGMajorScale(classId:string,pages:ManualPage[]):ManualPage[]
  ]},...following]
 }
 
+const chordLessons=[
+ {plate:gMajorPlate,minor:false,signature:1,tonic:'G',third:'B',fifth:'D'},
+ {plate:'99fe64c378b92ee0',minor:true,signature:1,tonic:'E',third:'G',fifth:'B'},
+ {plate:'f766cd70721dc721',minor:true,signature:0,tonic:'A',third:'C',fifth:'E'},
+] as const
+
+function pitchLabel(pitch:string,es:boolean){
+ return (es?['Do','Re','Mi','Fa','Sol','La','Si']['CDEFGAB'.indexOf(pitch[0])]:pitch[0])+pitch.slice(1).replace('#','♯').replace('b','♭')
+}
+export function chordLesson(plate:string|undefined,es:boolean){
+ const lesson=chordLessons.find(entry=>entry.plate===plate)
+ if(!lesson)return
+ const [root,third,fifth]=[lesson.tonic,lesson.third,lesson.fifth].map(note=>pitchLabel(note,es))
+ const name=root+(lesson.minor?(es?' menor':' minor'):(es?' mayor':' major'))
+ return {...lesson,name,root,third,fifth}
+}
+type ChordLesson=NonNullable<ReturnType<typeof chordLesson>>
+
+function minorPage(page:ManualPage,{name,root,third,fifth}:ChordLesson,es:boolean):ManualPage{
+ const title=name+(es?' · Acordes y arpegios de la tríada y de la dominante V7':' · Tonic triad and dominant seventh as chords and arpeggios')
+ const paragraphs=es?[
+  'En la escala de <b>'+name+'</b>, los grados primero, tercero y quinto corresponden a las notas <b>'+root+', '+third+' y '+fifth+'</b>. Juntas forman la <b>tríada perfecta menor</b> sobre la tónica.',
+  'Desde la fundamental, <b>'+root+'</b>, hasta <b>'+third+'</b> hay una tercera menor (tres semitonos). De <b>'+root+'</b> a <b>'+fifth+'</b> hay una quinta justa (siete semitonos).',
+  'Escucha primero las tres notas a la vez en el <b>acorde</b>. Después, reconoce esas mismas notas una a una en el <b>arpegio</b> ascendente y descendente.',
+ ]:[
+  'In <b>'+name+'</b>, the first, third and fifth scale degrees are <b>'+root+', '+third+' and '+fifth+'</b>. Together they form the <b>minor triad</b> on the tonic.',
+  'From the root, <b>'+root+'</b>, to <b>'+third+'</b> is a minor third (three semitones). From <b>'+root+'</b> to <b>'+fifth+'</b> is a perfect fifth (seven semitones).',
+  'First listen to all three notes together as a <b>chord</b>. Then listen for those same notes one at a time in the ascending and descending <b>arpeggio</b>.',
+ ]
+ return {...page,title,blocks:[...paragraphs.map(text=>({type:'p',text})),...page.blocks]}
+}
+
 export function comparisonPage(page:ManualPage,es:boolean){
+ const lesson=chordLesson(page.blocks[0]?.vector,es)
+ if(lesson?.minor&&page.blocks.length===1)return minorPage(page,lesson,es)
  if(page.blocks[1]?.vector!==gMajorPlate||page.blocks[0].type!=='p')return page
  const title=es?'Sol mayor · Acordes y arpegios de la tríada y de la dominante V7':'G major · Tonic triad and dominant seventh as chords and arpeggios'
  const paragraphs=es?[
@@ -47,10 +81,10 @@ export function comparisonPage(page:ManualPage,es:boolean){
 }
 
 // Use the ascending notes already in the lesson, omitting the doubled tonic.
-export function blockChord(arpeggio:BookAudio,dominant:boolean):BookAudio{
+export function blockChord(arpeggio:BookAudio,dominant:boolean,plate:string=gMajorPlate):BookAudio{
  const duration=4*60/arpeggio.bpm
  const events=arpeggio.events.slice(0,dominant?4:3).map(({pitch:source,gain},visualIndex)=>{
-  const pitch=dominant?source:transpose(source,'8P')
+  const pitch=dominant||plate!==gMajorPlate?source:transpose(source,'8P')
   return {pitch,frequency:lessonNote(pitch).frequency,visualIndex,start:0,duration,gain:gain/(dominant?2:Math.sqrt(3))}
  })
  return {bpm:arpeggio.bpm,duration,events,pulses:arpeggio.pulses?.slice(0,4),authoredTempo:true}
@@ -72,7 +106,8 @@ export function demonstrationChord(major:BookAudio,index:number):BookAudio{
 
 const y=(pitch:string)=>92-(staffStep(pitch)-staffStep('E4'))*8
 const bravura={fontFamily:'ChordBravura',fontSize:64}
-function ChordStaff({comparison,title,children}:{comparison:boolean;title:string;children:ReactNode}){
+function ChordStaff({comparison,title,children,signature}:{signature:0|1;comparison:boolean;title:string;children:ReactNode}){
+ const meterX=signature?83:57
  const width=comparison?786:410
  return <div data-staff-viewport tabIndex={0}>
   <svg data-standard-staff viewBox={'0 0 '+width+' 162'} style={staffSize(staffDisplayWidth(width,16),width)} role="group" aria-label={title+' · 4/4'}>
@@ -80,8 +115,8 @@ function ChordStaff({comparison,title,children}:{comparison:boolean;title:string
    <g transform={comparison?'translate(0 18)':undefined}>
     {[28,44,60,76,92].map(line=><path key={line} d={'M6 '+line+'H'+(width-7)} stroke="currentColor" opacity=".65"/>)}
     <text fill="currentColor" style={bravura}>
-     <tspan x="10" y="76">{'\uE050'}</tspan><tspan x="57" y="28">{'\uE262'}</tspan>
-     <tspan x="83" y="44">{'\uE084'}</tspan><tspan x="83" y="76">{'\uE084'}</tspan>
+     <tspan x="10" y="76">{'\uE050'}</tspan>{signature===1&&<tspan x="57" y="28">{'\uE262'}</tspan>}
+     <tspan x={meterX} y="44">{'\uE084'}</tspan><tspan x={meterX} y="76">{'\uE084'}</tspan>
     </text>
     <path stroke="currentColor" d={'M'+(width-15)+' 28v64'}/><path stroke="currentColor" strokeWidth="5" d={'M'+(width-8)+' 28v64'}/>
     {children}
@@ -90,23 +125,53 @@ function ChordStaff({comparison,title,children}:{comparison:boolean;title:string
  </div>
 }
 
+export function DominantIntro({lesson,arpeggio,es}:{lesson:ChordLesson;arpeggio:BookAudio;es:boolean}){
+ const {name,root,minor}=lesson
+ const notes=arpeggio.events.slice(0,4).map(event=>pitchLabel(event.pitch.replace(/-?\d+$/,''),es))
+ const [dominant,leading,fifth,seventh]=notes
+ const natural=leading.replace('♯','')
+ const roles=es?['Fundamental','Tercera mayor','Quinta justa','Séptima menor']:['Root','Major third','Perfect fifth','Minor seventh']
+ const degrees=['V',minor?(es?'VII elevado':'Raised VII'):'VII','II','IV']
+ return <div className={styles.exampleHeader}>
+  <h3>{es?'El acorde de séptima de dominante (V7) de '+name:'The dominant seventh chord (V7) in '+name}</h3>
+  <div className={styles.bookProse}>
+   {es?<div>En <b>{name}</b>, el quinto grado de la escala es <b>{dominant}</b>. Este grado se llama <b>dominante</b> y es la fundamental del acorde de séptima de dominante, también llamado «quinto siete».</div>
+    :<div>In <b>{name}</b>, the fifth scale degree is <b>{dominant}</b>. This degree is called the <b>dominant</b> and is the root of the dominant seventh chord, also called “five seven”.</div>}
+   {minor&&(es?<div>En la escala de {name} natural, el séptimo grado es <b>{natural}</b>. Al elevarlo un semitono obtenemos <b>{leading}</b>, la <b>sensible</b>, que queda a un semitono de la tónica, {root}. Este cambio da lugar a la <b>escala de {name} armónica</b> y convierte la tríada de {dominant} menor en {dominant} mayor.</div>
+    :<div>In the natural minor scale, the seventh degree is <b>{natural}</b>. Raising it by a semitone gives us <b>{leading}</b>, the <b>leading tone</b>, one semitone below the tonic, {root}. This produces the <b>{root} harmonic minor scale</b> and changes the {dominant} minor triad into {dominant} major.</div>)}
+   {es?<div>Sobre {dominant} formamos una <b>tríada perfecta mayor</b> ({dominant}–{leading}–{fifth}) y añadimos <b>{seventh}</b>, que forma una <b>séptima menor</b> con {dominant}. En el cifrado <b>V7</b>, la V indica el grado de la escala sobre el que se construye el acorde y el 7 indica la séptima que añadimos a la tríada.</div>
+    :<div>On {dominant} we build a <b>major triad</b> ({dominant}–{leading}–{fifth}) and add <b>{seventh}</b>, a <b>minor seventh</b> above {dominant}. In <b>V7</b>, V indicates the scale degree on which the chord is built and 7 indicates the seventh added to the triad.</div>}
+   <div><table aria-label={'V7 · '+name}>
+    <thead><tr><th scope="col">{es?'Nota':'Note'}</th><th scope="col">{es?'Componente del acorde':'Chord member'}</th><th scope="col">{es?'Grado de la escala de '+name:'Scale degree in '+name}</th></tr></thead>
+    <tbody>{notes.map((note,i)=><tr key={note}><th scope="row">{note}</th><td>{roles[i]}</td><td>{degrees[i]}</td></tr>)}</tbody>
+   </table></div>
+   {es?<div>El acorde de <b>{dominant}7</b> crea una tensión que tiende a resolverse en el acorde de tónica, <b>{name}</b>. Escucha cómo la sensible, {leading}, parece pedir que la melodía continúe hacia {root}.</div>
+    :<div>The <b>{dominant}7</b> chord creates tension that tends to resolve to the tonic chord, <b>{name}</b>. Listen for the pull of the leading tone, {leading}, toward {root}.</div>}
+  </div>
+ </div>
+}
+
 type ChordProps={
+ lesson:ChordLesson;
  arpeggio:BookAudio;dominant:boolean;settings:DemonstrationSettings&{volume?:number};showNames:boolean;children?:ReactNode
 }
 
-export function GMajorChord(props:ChordProps){
+export function LessonChord(props:ChordProps){
+ const {es}=useBookTranslation()
  return <>
+  {props.dominant&&<DominantIntro lesson={props.lesson} arpeggio={props.arpeggio} es={es}/>}
   <ChordPanel {...props} comparison={false}/>
-  {!props.dominant&&<ChordPanel arpeggio={props.arpeggio} dominant={false} settings={props.settings} showNames={props.showNames} comparison/>}
+  {!props.dominant&&!props.lesson.minor&&<ChordPanel lesson={props.lesson} arpeggio={props.arpeggio} dominant={false} settings={props.settings} showNames={props.showNames} comparison/>}
  </>
 }
 
-function ChordPanel({arpeggio,dominant,settings,showNames,children,comparison}:ChordProps&{comparison:boolean}){
+function ChordPanel({lesson,arpeggio,dominant,settings,showNames,children,comparison}:ChordProps&{comparison:boolean}){
  const {es}=useBookTranslation()
  const [selected,setSelected]=useState(0)
- const base=blockChord(arpeggio,dominant)
+ const {plate,name,root,third,fifth,minor}=lesson
+ const base=blockChord(arpeggio,dominant,plate)
  const score=comparison?demonstrationChord(base,selected):base,notes=score.events
- const key=comparison?gMajorPlate+':qualities':dominant?gMajorPlate+':V7':gMajorPlate
+ const key=comparison?plate+':qualities':dominant?plate+':V7':plate
  const demo=useNoteDemonstration(settings)
  const player=useBookAudio(settings.volume,()=>{demo.stop();settings.onDemoStart?.()},settings.bpm)
  const active=demo.active===null?player.active:[demo.active]
@@ -119,10 +184,13 @@ function ChordPanel({arpeggio,dominant,settings,showNames,children,comparison}:C
   if(keys)keys.open=true
   void demo.play([{pitch,frequency,beats:4,index}],{preview:true})
  }
- const label=(pitch:string)=>(es?['Do','Re','Mi','Fa','Sol','La','Si']['CDEFGAB'.indexOf(pitch[0])]:pitch[0])+pitch.slice(1).replace('#','♯').replace('b','♭')
+ const label=(pitch:string)=>pitchLabel(pitch,es)
  const number=(es?'Ejemplo ':'Example ')+(dominant?3:1)
- const title=dominant?(es?'Acorde de séptima de dominante (V7)':'Dominant seventh chord (V7)'):(es?'Acorde de Sol mayor':'G major chord')
- const detail=dominant
+ const title=dominant?(es?'Acorde de séptima de dominante (V7)':'Dominant seventh chord (V7)'):(es?'Acorde de '+name:name+' chord')
+ const tones=notes.map(n=>label(n.pitch).replace(/-?\d+$/,'')).join(' · ')
+ const detail=minor
+  ?dominant?tones:(es?root+' es la fundamental, '+third+' la tercera menor y '+fifth+' la quinta justa.':root+' is the root, '+third+' the minor third and '+fifth+' the perfect fifth.')
+  :dominant
   ?(es?'Re es la fundamental, Fa♯ la tercera mayor, La la quinta justa y Do la séptima menor. El sostenido de la armadura se aplica al Fa.':'D is the root, F♯ the major third, A the perfect fifth and C the minor seventh. The sharp in the key signature applies to F.')
   :(es?'En esta tríada perfecta mayor, Sol es la fundamental, Si la tercera mayor y Re la quinta justa.':'In this major triad, G is the root, B the major third and D the perfect fifth.')
  const heading=comparison?(es?'Demostración · Otras tríadas sobre Sol':'Demonstration · Other triads on G'):number+' · '+title
@@ -133,7 +201,7 @@ function ChordPanel({arpeggio,dominant,settings,showNames,children,comparison}:C
    <p>{comparison?instruction:es?'Escucha cómo todas las notas empiezan juntas y se sostienen durante cuatro tiempos.':'Listen for all the notes starting together and lasting four beats.'}</p>
    {!comparison&&<div className={styles.bookProse}>{detail}</div>}
   </div>
-  <ChordStaff comparison={comparison} title={heading}>
+  <ChordStaff signature={lesson.signature} comparison={comparison} title={heading}>
    {comparison?qualities.map(({name,pitches},index)=>{
     const current=selected===index
     const chordName=name[es?0:1]
@@ -164,6 +232,7 @@ function ChordPanel({arpeggio,dominant,settings,showNames,children,comparison}:C
     {notes.map(({pitch},i)=><g key={pitch} tabIndex={0} role="button" aria-label={(es?'Escuchar ':'Play ')+label(pitch)}
      data-sounding={active.includes(i)||undefined} style={{cursor:'pointer',color:active.includes(i)?'var(--notation-accent)':undefined}}
      onClick={()=>play(i)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();play(i)}}}>
+      {pitch[1]==='#'&&!(lesson.signature&&pitch[0]==='F')&&<text style={bravura} fill="currentColor" x={210} y={y(pitch)}>{'\uE262'}</text>}
       <RhythmGlyph index={0} centerHead x={252} y={y(pitch)} size={60}/>
       <rect x="230" width="44" y={y(pitch)-8} height="16" fill="transparent"/>
     </g>)}

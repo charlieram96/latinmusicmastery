@@ -8,7 +8,7 @@ import {GroupedConductingGuide} from './grouped-conducting-guide'
 import {durationLanguage} from '@/lib/solfeo/duration-language'
 import {MeterComparisonInteractive} from './meter-comparison-interactive'
 import {RhythmicGroupingChart} from './rhythmic-grouping-chart'
-import {GMajorChord,gMajorPlate} from './g-major-comparison'
+import {LessonChord,chordLesson} from './g-major-comparison'
 import {ScalePianoReference} from './scale-piano-reference'
 import {IntervalFamily} from './interval-family'
 import {EnharmonicKeyboardMap} from './enharmonic-keyboard-map'
@@ -215,23 +215,26 @@ function Diagram({id,settings,prose,conductingSource,controlsAside,compactCompar
  const cropExamples=!noteRows&&examples.every(e=>e.crop)
  if(examples.length>1){
   const shared=!pairedRows&&!cropExamples
-  const compare=id===gMajorPlate&&examples.length===2&&!shared
+  const compare=examples.length===2&&!shared?chordLesson(id,es):undefined
   const options=<>{!sharedNames?.centralized&&<HumanVoicePlaceholder/>}{nameToggle}</>
   const instruction=es?'Escucha este ejemplo con la cuenta previa y el clic de referencia. Puedes repetirlo cuando quieras.':'Listen to this example with a count-in and reference click. Replay whenever you like.'
   const items=[...examples].sort((a,b)=>(a.authored?.order??a.index)-(b.authored?.order??b.index)).map(example=>{
     const key=example.index===0?(compare?id+':triad-arpeggio':id):id+':'+example.index
     const {audio:exampleAudio,bpm}=listeningTempo(example.audio,v.notes.filter((_,i)=>example.audio.events.some(e=>e.visualIndex===i)),example.authored?.title)
     const effective=performance.tempoFor(bpm,key)
-    const arpeggioTitle=example.index===0?(es?'Arpegio de Sol mayor':'G major arpeggio'):(es?'Arpegio de séptima de dominante (V7)':'Dominant seventh arpeggio (V7)')
+    const arpeggioTitle=example.index===0&&compare?(es?'Arpegio de '+compare.name:compare.name+' arpeggio'):(es?'Arpegio de séptima de dominante (V7)':'Dominant seventh arpeggio (V7)')
     const title=compare?(es?'Ejemplo ':'Example ')+(example.index*2+2)+' · '+arpeggioTitle:example.authored?tempoTitle(t(example.authored.title),effective):`${es?'Ejemplo':'Example'} ${example.index+1}`
     const previous=examples[example.index-1]?.authored
     const previousKey=example.index===1?id:id+':'+(example.index-1)
     const changedRatio=example.authored?.detail?.includes('al doble de velocidad')&&effective!==2*performance.tempoFor(markedTempo(previous?.title)??bpm/2,previousKey)
     const detail=compare?(es?'Escucha ahora las notas del acorde una después de otra, al subir y al bajar.':'Now listen to the chord tones one at a time, going up and back down.'):changedRatio?(es?'Compara este tempo con el del ejemplo anterior. Se mantienen las proporciones del ritmo.':'Compare this tempo with the previous example. The rhythmic proportions stay the same.'):example.authored?.detail?t(example.authored.detail):instruction
+    const intro=v.exampleIntroductions?.[example.index]
+    // Keep the V7 scale degrees in the table distinct from the chord members.
+    const explanation=intro&&compare&&example.index===1?t(intro).replace(/ \((?:I|III|V|VII)\)/g,''):intro&&t(intro)
     const playing=performance.playing&&selectedExample===example.index
     const heading=<div className={styles.exampleHeader}>
      <h3>{title}</h3><p>{detail}</p>
-     {v.exampleIntroductions?.[example.index]&&<div className={styles.bookProse} dangerouslySetInnerHTML={{__html:t(v.exampleIntroductions[example.index])}}/>}
+     {explanation&&<div className={styles.bookProse} dangerouslySetInnerHTML={{__html:explanation}}/>}
     </div>
     const playback=<div className={styles.examplePlayback} key={key}>
      {v.chordPiano&&<ScalePianoReference kind="arpeggio" notes={v.notes.slice(example.index*7,example.index*7+7)} active={sounding.filter(i=>i>=example.index*7&&i<example.index*7+7).map(i=>i-example.index*7)} onNote={i=>play(example.index*7+i)} onStop={()=>{demo.stop();performance.stop()}}/>}
@@ -239,7 +242,7 @@ function Diagram({id,settings,prose,conductingSource,controlsAside,compactCompar
        {example.index===0&&!compare&&options}
        </ListenExampleCard>
     </div>
-    const chord=compare&&<GMajorChord arpeggio={exampleAudio} dominant={example.index===1} settings={settings} showNames={showNames}>{example.index===0&&options}</GMajorChord>
+    const chord=compare&&<LessonChord lesson={compare} arpeggio={exampleAudio} dominant={example.index===1} settings={settings} showNames={showNames}>{example.index===0&&options}</LessonChord>
     return {key,title,heading,playback,chord,index:example.index,crop:example.crop}
   })
   // A shared engraving may contain simultaneous staves. Never slice or repeat it per clip.
