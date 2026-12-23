@@ -91,18 +91,18 @@ it.each(editions)('plays the altered degrees before each complete minor scale an
   expect(book.vectors[scale].audio.events.map((n:{pitch:string})=>n.pitch)).toEqual([...ascent,...descent])
   expect(page.blocks.at(-1)?.kind).toBe('course-note')
   expect(page.blocks.at(-1)?.text).toContain(es?'Si–Re♯–Fa♯–La':'B–D♯–F♯–A')
-  expect(page.blocks.at(-1)?.text).toContain(es?'Si–Re–Fa♯–La':'B–D–F♯–A')
   const paragraphs=page.blocks.at(-1)!.text!.split('\n\n')
-  expect(paragraphs).toHaveLength(melodic?3:1)
-  if(melodic){
-   expect(paragraphs[0]).toContain(es?'Mi–Sol–Si':'E–G–B')
-   expect(paragraphs[1]).toContain(es?'tríada perfecta mayor y una séptima menor':'major triad with a minor seventh')
-   expect(paragraphs[1]).toContain(es?'la tercera del acorde':'the third of the chord')
-   expect(paragraphs[1]).toContain(es?'sensible':'leading tone')
-   expect(paragraphs[1]).toContain(es?'séptima menor de Si':'minor seventh above B')
-   expect(paragraphs[2]).toContain(es?'menor melódica ascendente':'ascending E melodic minor')
-   expect(paragraphs[2]).toContain(es?'página 4':'page 4')
-  }
+  expect(paragraphs).toHaveLength(4)
+  expect(paragraphs[0]).toContain(es?'Mi–Sol–Si':'E–G–B')
+  expect(paragraphs[1]).toContain(es?'tercera mayor, una quinta justa y una séptima menor':'major third, a perfect fifth and a minor seventh')
+  expect(paragraphs[2]).toContain(es?'sensible':'leading tone')
+  for(const interval of (es?['Si–Re♯','Si–Fa♯','Si–La']:['B–D♯','B–F♯','B–A']))expect(paragraphs[2]).toContain('('+interval+')')
+  expect(paragraphs[3]).toContain(es?'menor melódica ascendente':'ascending E melodic minor')
+  expect(paragraphs[3]).toContain(es?'página 4':'page 4')
+  expect(page.blocks.at(-1)).toEqual(comparisonPage(merged[melodic?3:4],es).blocks.at(-1))
+  const intro=page.blocks.slice(0,page.blocks.indexOf(diagrams[0])).map(b=>b.text).join(' ')
+  expect(intro).toContain(melodic?'T–ST–T–T–T–T–ST':'T–ST–T–T–ST–(T + ST)–ST')
+  expect(intro).toContain(melodic?(es?'Mi–Re–Do–Si–La–Sol–Fa♯–Mi':'E–D–C–B–A–G–F♯–E'):(es?'tanto al subir como al bajar':'both ascending and descending'))
  }
 })
 
@@ -217,6 +217,12 @@ it.each(editions)('places E minor after G major with harmonic scale and correct 
   const pages=merged.map(p=>comparisonPage(p,es))
   const minor=pages[2]
   const natural='336deb049aec063e'
+  const intro=minor.blocks.slice(0,minor.blocks.findIndex(b=>b.vector)).map(b=>b.text).join(' ')
+  expect(intro).toContain(es?'sexta mayor':'major sixth')
+  expect(intro).toContain(es?'tercera menor':'minor third')
+  expect(intro).toContain(es?'Sol–Fa♯–Mi':'G–F♯–E')
+  expect(intro).toContain('T–ST–T–T–ST–T–T')
+  expect(intro).toContain(es?'subtónica':'subtonic')
   expect(minor.blocks.filter(b=>b.vector).map(b=>b.vector)).toEqual(['d6267c1b4fd2d07c',natural,eMinorPlate])
   expect(pages.flatMap(p=>p.blocks).filter(b=>b.vector===natural)).toHaveLength(1)
   expect(book.vectors[natural].continuousScale).toBe(true)
