@@ -98,7 +98,7 @@ export function FirstSolfeoDocumentLesson({resume,nextHref:nextHrefOverride,exer
  const completionPage=continuous?-1:last
  const introPage=hasCover?0:-1
  const baseQuestions=book?.replaceLegacyQuiz?courseQuestions(book,locale):authoredActivities?(questions??[]):book?.module===2&&book.number===1?(questions??[]):((book?.module??1)===1&&(book?.number??lessonNumber)===6)?durationQuestions(es):mergePracticeQuestions(questions??(!book?bookQuestions(moduleOneQuiz(lessonNumber),locale):[]),[...exerciseQuestions,...transferredPracticeQuestions(book?.module??1,book?.number??lessonNumber,locale,classId)])
- const quizQuestions=dictations&&!noQuiz&&!book?.dictationPracticeOnly?withPitchDictation(baseQuestions,classId,es,dictations[3]):baseQuestions
+ const quizQuestions=dictations?.[3]&&!noQuiz&&!book?.dictationPracticeOnly?withPitchDictation(baseQuestions,classId,es,dictations[3]):baseQuestions
  const keys=sections.map(item=>item.tab===0?'lesson':item.tab===1?'practice:'+item.index:'quiz')
  const tracked=keys.filter((key,index)=>key==='quiz'?quizQuestions.length>0:key==='lesson'||isDictation(index-1)||!!resolvedPractices?.[index-1]||!!PracticeRenderer||hasStaffHistory||manual.practice.length>0)
  const start=resume&&tracked.includes(resume.activity)?sections[keys.indexOf(resume.activity)]:undefined
@@ -264,7 +264,7 @@ export function FirstSolfeoDocumentLesson({resume,nextHref:nextHrefOverride,exer
 </div>
   </div>}/>:tab===1&&practiceComplete&&noQuiz?<div className="rounded-xl border p-8 text-center"><p>{es?"Práctica completada.":"Practice complete."}</p><Button className="mt-4" onClick={()=>selectSection(1)}>{es?"Repetir práctica":"Repeat practice"}</Button><Button asChild variant="outline" className="ml-3 mt-4"><a href={nextHref}>{es?"Siguiente clase":"Next class"}</a></Button></div>:tab===1&&dictations&&isDictation(practiceIndex)?<PitchDictationPractice key={`${classId}:dictation:${sectionVisit}`} rounds={dictations.slice(0,3)} hasQuiz={!noQuiz} onComplete={finishPractice}/>:tab===1?
    <LessonSoundSettings.Provider value={{bpm,lesson:threeTempos?lesson:undefined,volume}}>
-    <section ref={narrationTarget}>
+    <section ref={narrationTarget} className={book?.practicePerTab&&book.practice[practiceIndex]?.blocks.some(b=>b.type==='interval-practice')?'mx-3 md:mx-6':undefined}>
      {book?.practicePerTab?<ScoreReadingPractice key={`${classId}:${practiceIndex}:${sectionVisit}`} page={book.practice[practiceIndex]} onComplete={finishPractice}/>:ActivePractice?<ActivePractice key={`${classId}:${practiceIndex}:${sectionVisit}`} onComplete={finishPractice}/>:<>{manual.practice.length>0&&!practiceComplete?<ManualPractice key={sectionVisit} manual={{...manual,practice:routinePages(manual.practice,book?.module??1,book?.number??lessonNumber,locale)}} number={lessonNumber} settings={settings} onComplete={finishPractice}/>:<div className="rounded-xl border p-8"><p>{es?"Práctica completada.":"Practice complete."}</p><Button onClick={()=>quizQuestions.length?setTab(2):setTab(0)}>{quizQuestions.length?(es?'Continuar al quiz':'Continue to quiz'):(es?'Volver a la lección':'Return to lesson')}</Button><Button variant="outline" onClick={()=>setPracticeComplete(false)}>{es?"Repetir práctica":"Repeat practice"}</Button></div>}</>}
     </section>
     <div className={practiceBar.toolbar} data-narration-ignore>

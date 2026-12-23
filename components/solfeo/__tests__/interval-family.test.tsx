@@ -3,7 +3,7 @@ import React,{act} from 'react'
 import {createRoot} from 'react-dom/client'
 import {expect,it,vi} from 'vitest'
 const audio=vi.hoisted(()=>({play:vi.fn().mockResolvedValue(undefined),stop:vi.fn(),active:2 as number|null,playing:true}))
-vi.mock('../use-book-translation',()=>({useBookTranslation:()=>({es:true})}))
+vi.mock('../use-book-translation',()=>({useBookTranslation:()=>({es:true,t:(text:string)=>text})}))
 vi.mock('../use-note-demonstration',()=>({useNoteDemonstration:()=>audio}))
 import {IntervalFamily} from '../interval-family'
 import {INTERVAL_FAMILIES,intervalStaffY,KEY_CENTERS,intervalSemitoneSteps} from '@/lib/solfeo/interval-examples'
@@ -135,7 +135,7 @@ it('opens only the clicked interval in a dismissible dialog and restores focus',
  await act(async()=>root.unmount());host.remove()
 })
 
-it('ends page 3 of lesson 3.4 with unison and keeps all three augmented prime models in 3.5',async()=>{
+it('ends page 3 of lesson 3.3 with unison and keeps all three augmented prime models in 3.4',async()=>{
  Object.assign(globalThis,{React,IS_REACT_ACT_ENVIRONMENT:true})
  const host=document.createElement('div'),root=createRoot(host)
  await act(async()=>root.render(<IntervalFamily family="firsts" settings={{}}/>))
@@ -177,4 +177,33 @@ it('keeps the standalone prime lesson on C–C sharp with all three listening mo
  expect(host.querySelectorAll('[data-interval-staff] details')).toHaveLength(3)
  expect(Array.from(host.querySelectorAll('[data-interval-staff="up"] ellipse')).map(n=>n.getAttribute('data-pitch'))).toEqual(['C4','C#4'])
  await act(async()=>root.unmount())
+})
+
+it('shows one unison and two chromatic directions on the same ledger line, before the listening models',async()=>{
+ Object.assign(globalThis,{React,IS_REACT_ACT_ENVIRONMENT:true})
+ const host=document.createElement('div'),root=createRoot(host)
+ try{
+  for(const family of ['firsts','first-only']){
+   const prime=family==='first-only'
+   await act(async()=>root.render(<IntervalFamily family={family} settings={{}}/>))
+   const model=host.querySelector('[data-first-interval]')!
+   expect(model.compareDocumentPosition(host.querySelector('[data-interval-staff]')!)&Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+   const staff=model.querySelectorAll('[data-standard-staff]')
+   expect(staff).toHaveLength(prime?2:1)
+   const expected=prime?['C4','C#4','C#4','C4']:['C4','C4']
+   const notes=Array.from(model.querySelectorAll('[data-pitch]'))
+   expect(notes.map(n=>n.getAttribute('data-pitch'))).toEqual(expected)
+   expect(notes.map(n=>n.querySelector('text')?.textContent??'')).toEqual(prime?['','\uE262','\uE262','\uE261']:['',''])
+   for(const row of staff){
+    expect(row.textContent).toContain(prime?'1 ST':'0 ST')
+    expect(row.querySelectorAll('[data-rhythm-glyph="note-0"]')).toHaveLength(2)
+    expect(row.querySelector('[data-final-bar]')).not.toBeNull()
+    row.querySelectorAll('[data-pitch]').forEach(note=>expect(note.getAttribute('transform')).toMatch(/ 92\)$/))
+   }
+   await act(async()=>notes.at(-1)!.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true})))
+   expect(audio.play.mock.lastCall![0]).toMatchObject([{pitch:'C4',frequency:lessonNote('C4').frequency,index:expected.length-1}])
+  }
+  await act(async()=>root.render(<IntervalFamily family="seconds" settings={{}}/>))
+  expect(host.querySelector('[data-first-interval]')).toBeNull()
+ }finally{await act(async()=>root.unmount())}
 })

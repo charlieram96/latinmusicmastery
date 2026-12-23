@@ -54,8 +54,8 @@ export function makeDictation(module:number,lesson:number,version:number,exam=fa
     compound,bars:music.split('|').length,bpm,rhythm:true,introductory,excerpt,advanced:module>=5}}
 }
 export function lessonDictations(module:number,lesson:number) {
-  if(!catalog[module+'.'+lesson])return null
-  return [0,1,2,3].map(version=>makeDictation(module,lesson,version))
+  const rounds=catalog[module+'.'+lesson]
+  return rounds?.map((_,version)=>makeDictation(module,lesson,version))??null
 }
 export const initialRounds=lessonDictations(1,3)!.slice(0,3)
 export const firstPlan=initialRounds[0].plan

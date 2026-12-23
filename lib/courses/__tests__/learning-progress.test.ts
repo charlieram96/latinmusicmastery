@@ -1,3 +1,4 @@
+import { moveIntervalProgress } from '../interval-progress'
 import { describe, expect, it } from 'vitest'
 import { SOLFEO_ID, SOLFEO_ROUTE } from '@/lib/solfeo/hybrid'
 import {
@@ -125,4 +126,26 @@ describe('learning journal', () => {
     expect(stats.week).toHaveLength(7)
     expect(weeklyActivity([r,other],'2026-03-03').streak.current).toBe(0)
   })
+})
+
+it('moves only interval exercises and quiz results, keeping the two dictations independent', () => {
+  const lesson = 'local-solfeo-kids-m03-c03', next = 'local-solfeo-kids-m03-c16'
+  const a = recordKey(SOLFEO_ID,lesson), b = recordKey(SOLFEO_ID,next)
+  const items = ['lesson', ...Array.from({length:9},(_,i)=>'practice:'+i), 'quiz']
+  const practice = apply(undefined,{lesson,items,current:'practice:0'},{type:'practice'})
+  const source = apply(practice,{lesson,items,current:'quiz'},grade(85),3)
+  const records = {[a]:source, [b]:apply(undefined,{lesson:next,items:['lesson'],pages:8,page:3})}
+  const writes:string[]=[]
+  moveIntervalProgress(records,k=>writes.push(k))
+  moveIntervalProgress(records,k=>writes.push(k))
+  expect(writes).toEqual([b,a])
+  expect(recordSchema.parse(records[a]).completed).toEqual([])
+  expect(recordSchema.parse(records[b]).completed).toEqual(['practice:0','quiz'])
+  expect(records[b].results[0].best).toBe(85)
+  expect(records[b].seen).toEqual([3])
+  expect(records[b].current).toBe('quiz')
+  const finished = {[a]:apply(source,{lesson,items,current:'practice:8'},{type:'practice'})}
+  moveIntervalProgress(finished,()=>{})
+  expect(finished[a].completed).toEqual(['practice:0'])
+  expect(finished[b].completed).not.toContain('practice:8')
 })

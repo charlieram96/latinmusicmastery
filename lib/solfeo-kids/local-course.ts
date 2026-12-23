@@ -68,7 +68,7 @@ export async function readKidsLesson(id:string,locale:string) {
  }
  book.nextHref=classes[index+1]&&(!isFavorite(classes[index+1].id)||isFavorite(id))?`${KIDS_ROUTE}?class=${classes[index+1].id}`:'/dashboard/courses'
  if(book.lessonOnly)return {book,quiz:[],exercise:[]}
- if((moduleNumber===2&&(number===5||number===7))||(moduleNumber===3&&(number===1||number===2||number===3))){const canonical=id.replace('local-solfeo-kids-','local-solfeo-');const quiz=(await localQuestions(canonical+'-quiz')).map(q=>localizeRow({...q},locale==='es'?'es':'en',['question','explanation','options'])!);return {book,quiz,exercise:[]}}
+ if((moduleNumber===2&&(number===5||number===7))||(moduleNumber===3&&(number===1||number===2||number===16))){const canonical=id.replace('local-solfeo-kids-','local-solfeo-');const quiz=(await localQuestions(canonical+'-quiz')).map(q=>localizeRow({...q},locale==='es'?'es':'en',['question','explanation','options'])!);return {book,quiz,exercise:[]}}
  if(moduleNumber===1||(moduleNumber===2&&(number===2||number===3||number===4||number===6))){
   const canonical=id.replace('local-solfeo-kids-','local-solfeo-')
   const quiz=(await localQuestions(canonical+'-quiz')).map(q=>localizeRow({...q},locale==='es'?'es':'en',['question','explanation','options'])!)

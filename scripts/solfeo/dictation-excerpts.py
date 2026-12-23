@@ -179,7 +179,19 @@ def opening(pitch):
     t=next(t for t in exercises[1,1,1] if t['events'][0]['pitch']==pitch)
     return passage(t,0,80,'4/4','C',[pitch+'/1'])
 
+# The unison lesson retains its three rounds. The last assessment moved to
+# octaves, together with the original quiz. Keep their published recordings.
+interval_rounds={dest:previous[dest] for dest in ('3.3','3.11')}
+assert [len(entries) for entries in interval_rounds.values()]==[3,4]
+for entries in interval_rounds.values():
+    for entry in entries:
+        assert entry['take'] in keys
+        used.add(melody(entry))
+        rhythms.add(rhythm(entry))
+
 def choose(m,l,exam=False):
+    if not exam and f'{m}.{l}' in interval_rounds:
+        return interval_rounds[f'{m}.{l}']
     selected=[]
     for i in ([3] if exam else range(4)):
         rng=Random(f'{m}.{l}.{i}.{exam}')
@@ -286,7 +298,7 @@ for m,section in enumerate(sections[:10],1):
 def diversify():
     counts=Counter(rhythm(p) for entries in out.values() for p in entries)
     slots=[(dest,i,p) for dest,entries in out.items() for i,p in enumerate(entries)
-           if dest not in ('4.1','10.60') and not dest.endswith('exam') and int(dest.split('.')[0])>=3]
+           if dest not in interval_rounds and dest not in ('4.1','10.60') and not dest.endswith('exam') and int(dest.split('.')[0])>=3]
     # Removing one of a pair makes two dictations unique.
     for dest,i,p in sorted(slots,key=lambda s:counts[rhythm(s[2])]):
         pattern=rhythm(p)

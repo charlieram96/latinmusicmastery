@@ -7,7 +7,7 @@ import {gradeQuestion} from '@/lib/quiz/grading'
 import {localizeRow} from '@/lib/i18n/localize'
 import type {QuizQuestion} from '@/types/modules'
 const read=(p:string)=>JSON.parse(readFileSync(p,'utf8'))
-describe('3.3 interval practice and assessment',()=>{
+describe('3.11 interval practice and assessment',()=>{
  it('covers every taught interval in eight routine groups with varied tonics and valid notation',()=>{
   expect(INTERVAL_PRACTICE).toHaveLength(8)
   expect(INTERVAL_PRACTICE[0].items[0].id).toBe('P1')
@@ -29,13 +29,19 @@ describe('3.3 interval practice and assessment',()=>{
   expect(intervalStaffY('F5')).toBe(60);expect(intervalStaffY('G5')).toBe(50)
  })
  it('shares eight practice-only pages between worlds and retains a backup',()=>{
-  const a=read('local-artifacts/solfeo-course/book-audit/local-solfeo-m03-c03.json'),b=read('local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m03-c03.json')
+  const a=read('local-artifacts/solfeo-course/book-audit/local-solfeo-m03-c16.json'),b=read('local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m03-c16.json')
+  for(const base of ['solfeo-course/book-audit/local-solfeo','solfeo-infantil-course/books/local-solfeo-kids']){
+   const source=read('local-artifacts/'+base+'-m03-c03.json')
+   expect(source.lessonOnly).toBe(true)
+   expect(source.practice).toEqual([])
+   expect(read('local-artifacts/'+base+'-m03-c16.json').lessonOnly).toBeFalsy()
+  }
   expect(a.practicePerTab).toBe(true);expect(a.practice).toHaveLength(8);expect(a.practice).toEqual(b.practice)
   expect(a.practice.every((p:any)=>p.blocks.every((b:any)=>b.type==='interval-practice'))).toBe(true)
   expect(existsSync('local-artifacts/solfeo-course/backups/m03-c03-practice-20261123/classic.json')).toBe(true)
  })
  it('grades all twenty authored questions in both languages and supplies every asset',()=>{
-  const source=read('local-artifacts/solfeo-course/questions.json')['local-solfeo-m03-c03-quiz'] as QuizQuestion[]
+  const source=read('local-artifacts/solfeo-course/questions.json')['local-solfeo-m03-c16-quiz'] as QuizQuestion[]
   expect(source).toHaveLength(20);expect(new Set(source.map(q=>q.question_type)).size).toBeGreaterThanOrEqual(6)
   for(const lang of ['es','en'] as const)for(const raw of source){
    const q=localizeRow({...raw},lang,['question','explanation','options'])!,o=q.options as any

@@ -1,3 +1,4 @@
+import { moveIntervalProgress } from './interval-progress'
 import { recordKey, recordSchema, updateRecord, type Journal, type Position, type Update } from './learning-progress'
 
 const empty = { records: {} as Journal, temporary: false }
@@ -33,6 +34,7 @@ export function createLearningStore(user: string) {
         const record = read(key)
         if (record) records[key] = record
       }
+      moveIntervalProgress(records, (key, record) => localStorage.setItem(prefix + key, JSON.stringify(record)))
       publish(records)
     } catch { publish(records, true) }
   }

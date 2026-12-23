@@ -55,11 +55,11 @@ describe('Progressive dictations in the displayed course order',()=>{
         patterns.set(key,(patterns.get(key)??0)+1)
       }
     }
-    expect(melodies.size).toBe(489)
+    expect(melodies.size).toBe(492)
     expect([...patterns.values()].filter(n=>n===1).length).toBeGreaterThanOrEqual(Math.ceil(melodies.size*.8))
   })
 
-  it('checks all three training rounds and the independent assessment in every teaching lesson',()=>{
+  it('checks three training rounds per lesson and the assessment wherever there is a quiz',()=>{
     let total=0
     for(const [m,count] of [6,6,11,17,8,2,6,4,3,60].entries()) {
       for(let n=1;n<=count;n++){
@@ -67,7 +67,12 @@ describe('Progressive dictations in the displayed course order',()=>{
         if(!rounds) continue
         total++
         const id=(m+1)+'.'+n
-        expect(new Set(rounds.map(r=>r.notes.join(' '))).size,id).toBe(4)
+        expect(new Set(rounds.map(r=>r.notes.join(' '))).size,id).toBe(id==='3.3'?3:4)
+        if(id==='3.11'){
+          expect(rounds.slice(0,3).map(r=>r.plan.bars)).toEqual([4,4,4])
+          expect(rounds.slice(0,3).every(r=>r.plan.excerpt?.source==='3.11')).toBe(true)
+          expect(rounds[3].plan.excerpt?.take).toBe('5e1554a6ad015672')
+        }
         for (const {plan,notes} of rounds){
           const bars=measures(notes)
           expect(bars,id).toHaveLength(plan.bars)
@@ -79,6 +84,7 @@ describe('Progressive dictations in the displayed course order',()=>{
           expect(audio.every(step=>!step.pitch||scales[plan.key].includes(step.pitch))).toBe(true)
           if (m<3) expect(plan.key).toBe('C')
         }
+        if(id==='3.3')continue
         const {plan,notes}=rounds[3]
         const [q]=withPitchDictation([],id,true,rounds[3])
         const answer={pitches:notes,listens:2}
@@ -89,7 +95,7 @@ describe('Progressive dictations in the displayed course order',()=>{
         if (plan.rhythm) expect(gradeQuestionScore(q,{...answer,pitches:notes.map(t=>t.replace(/^[^/]+\//,'R/'))})).toBe(0)
       }
     }
-    expect(total).toBe(120)
+    expect(total).toBe(121)
   })
 
   it('points to the current pages of the original seventh and octave recordings',()=>{

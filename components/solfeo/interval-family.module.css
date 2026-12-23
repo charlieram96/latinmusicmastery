@@ -44,6 +44,7 @@
 .popupHeading{display:flex;align-items:center;justify-content:space-between;gap:16px;position:sticky;top:-12px;z-index:1;background:var(--notation-paper);padding:10px 0}
 .popupClose{border:1px solid var(--notation-accent);border-radius:8px;min-height:44px;padding:8px 14px;color:var(--notation-accent);cursor:pointer}
 
+.practice{grid-template-columns:minmax(0,1fr)}
 .practice>.actions button{border:1px solid var(--notation-accent);min-height:44px}
 
 .semitones{container-type:inline-size}
