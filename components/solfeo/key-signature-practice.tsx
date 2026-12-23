@@ -8,6 +8,7 @@ import {useBookTranslation} from './use-book-translation'
 import {ManualBookPage,type ManualPage} from './manual-book-page'
 import {useNoteDemonstration} from './use-note-demonstration'
 import {staffPrefixLayout} from '@/lib/solfeo/staff-prefix-layout'
+import {pitchClass} from '@/lib/solfeo/scale-lessons'
 import {lessonNote} from '@/lib/solfeo/notes'
 import {keyRoutineGroups,majorScaleDirections,practiceNoteName,staffStep,sharpOrder,flatOrder,type KeyRoutine} from '@/lib/solfeo/key-signature-routines'
 
@@ -17,8 +18,9 @@ function BuildRoutine({routine,onDone,onSkip}:{onSkip?:()=>void;routine:KeyRouti
  const edit=(next:string[])=>{demo.stop();setUndo(h=>[...h,notes]);setRedo([]);setNotes(next)}
  const scale=routine.notes.length===8,directions=scale?majorScaleDirections(routine.notes):null,target=directions?directions.flatMap(d=>d.pitches):routine.notes,shown=model?target:notes
  const palette=[...new Set(routine.notes)]
- const play=async(pitches:string[],preview=false)=>{setError(false);try{await demo.play(pitches.map((p,i)=>({pitch:p,frequency:lessonNote(p).frequency,beats:preview?1:scale?1:routine.notes.length===3?(i===2?4:2):2,index:i})),{preview})}catch{setError(true)}}
+ const play=async(pitches:string[],preview=false)=>{setError(false);try{await demo.play(pitches.map((p,i)=>({pitch:p,frequency:lessonNote(p).frequency,beats:preview?1:scale?1:routine.notes.length===3?(i===2?4:2):2,index:preview?notes.length:i})),{preview})}catch{setError(true)}}
  const signatureNames=(routine.signature>0?sharpOrder:flatOrder).slice(0,Math.abs(routine.signature)).map(p=>practiceNoteName(p+(routine.signature>0?'#':'b')+'4',es).replace('4',''))
+ const heard=demo.active===null?[]:shown.slice(0,demo.active+1).map(pitchClass)
  const signs=(routine.signature>0?['F5','C5','G5','D5','A4','E5','B4']:['B4','E5','A4','D5','G4','C5','F4']).slice(0,Math.abs(routine.signature))
  const prefix=staffPrefixLayout({keyCount:routine.signature})
  const noteX=(i:number)=>prefix.notesX+i*((920-prefix.notesX)/Math.max(1,routine.notes.length-1))
@@ -41,12 +43,12 @@ function BuildRoutine({routine,onDone,onSkip}:{onSkip?:()=>void;routine:KeyRouti
  <div data-staff-viewport tabIndex={0} role="region" aria-label={es?'Pentagrama de práctica':'Practice staff'}><svg data-standard-staff viewBox={`0 100 1000 ${scale?280:190}`} style={staffSize(800,1200)}>
  {[148,160,172,184,196].map(v=><line key={v} x1="20" x2="980" y1={v} y2={v} stroke="currentColor" opacity=".7"/>)}
  <text x="25" y="184" fontFamily="Bravura" fontSize="48" fill="currentColor">{'\uE050'}</text>
- {signs.map((p,i)=><text key={p} x={prefix.keyX+i*prefix.keyStep} y={y(p)} fontFamily="Bravura" fontSize="48" fill="currentColor">{routine.signature>0?'\uE262':'\uE260'}</text>)}
+ {signs.map((p,i)=><text key={p} x={prefix.keyX+i*prefix.keyStep} y={y(p)} fontFamily="Bravura" fontSize="48" fill={heard.slice(rowIndex*8,rowIndex*8+8).includes(p[0]+(routine.signature>0?'#':'b'))?'var(--notation-accent)':'currentColor'}>{routine.signature>0?'\uE262':'\uE260'}</text>)}
  <text x={prefix.meterX} y="170" fill="currentColor" fontSize="25">4</text><text x={prefix.meterX} y="194" fill="currentColor" fontSize="25">4</text>
  {Array.from({length:routine.notes.length},(_,i)=>{const globalIndex=rowIndex*8+i,p=shown[globalIndex],x=noteX(i),cy=p?y(p):184;const acc=p?.match(/^[A-G](##|bb|#|b|n)/)?.[1];const dur=scale?4:routine.notes.length===3?(i===2?1:2):2;return <g key={i} data-note={p??''}>
  {p&&Array.from({length:Math.max(0,Math.floor((148-cy)/12))},(_,j)=><line key={`hi${j}`} x1={x-12} x2={x+15} y1={136-j*12} y2={136-j*12} stroke="currentColor"/>)}
  {p&&Array.from({length:Math.max(0,Math.floor((cy-196)/12))},(_,j)=><line key={`lo${j}`} x1={x-12} x2={x+15} y1={208+j*12} y2={208+j*12} stroke="currentColor"/>)}
- {!scale&&acc&&<text x={x-25} y={cy} fontFamily="Bravura" fontSize="48" fill="currentColor">{{'#':'\uE262',b:'\uE260',n:'\uE261','##':'\uE263',bb:'\uE264'}[acc]}</text>}
+ {!scale&&acc&&<text x={x-25} y={cy} fontFamily="Bravura" fontSize="48" fill={heard.length>globalIndex?'var(--notation-accent)':'currentColor'}>{{'#':'\uE262',b:'\uE260',n:'\uE261','##':'\uE263',bb:'\uE264'}[acc]}</text>}
  {p?<text x={x-5} y={cy} fontFamily="Bravura" fontSize="48" fill={demo.active===globalIndex?'#ff9500':'currentColor'}>{dur===1?'\uE1D2':dur===2?(cy<=172?'\uE1D4':'\uE1D3'):(cy<=172?'\uE1D6':'\uE1D5')}</text>:<circle cx={x} cy={cy} r="7" fill="currentColor" opacity=".15"/>}
  <text x={x} y="250" textAnchor="middle" fill="currentColor" fontSize="16">{p?practiceNoteName(p,es):globalIndex+1}</text>
  </g>})}

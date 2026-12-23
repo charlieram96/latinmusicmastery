@@ -12,7 +12,7 @@ it('counts one 3/4 measure, shares note/click timestamps, and stops both at the 
  const voices:Array<{frequency:{value:number};start:ReturnType<typeof vi.fn>;stop:ReturnType<typeof vi.fn>;onended:(()=>void)|null}>=[]
  class FakeAudio{get currentTime(){return time}destination={};resume=vi.fn().mockResolvedValue(undefined);close=vi.fn();createOscillator(){const o={frequency:{value:0},type:'sine',connect:vi.fn(),disconnect:vi.fn(),start:vi.fn(),stop:vi.fn(),onended:null};voices.push(o);return o}createGain(){return {gain:{setValueAtTime:vi.fn(),linearRampToValueAtTime:vi.fn()},connect:vi.fn(),disconnect:vi.fn()}}}
  vi.stubGlobal('AudioContext',FakeAudio)
- let playback!:ReturnType<typeof useBookAudio>;function Probe(){playback=useBookAudio();return null}
+ let playback!:ReturnType<typeof useBookAudio>;function Probe(){playback=useBookAudio(.7,undefined,undefined,false,true);return null}
  const states:BookPlaybackState[]=[];const listener=(e:Event)=>states.push((e as CustomEvent<BookPlaybackState>).detail);window.addEventListener(BOOK_PLAYBACK_STATE,listener)
  const root=createRoot(document.createElement('div'));act(()=>root.render(<Probe/>))
  const score={bpm:60,duration:3,pulses:[0,1,2].map(i=>({start:i,beat:i+1,beatsPerBar:3,beatSeconds:1})),events:[{frequency:392,start:0,duration:2.76,gain:.17,visualIndex:0,pitch:'G4'}]}
@@ -20,12 +20,21 @@ it('counts one 3/4 measure, shares note/click timestamps, and stops both at the 
  expect(voices[0].start.mock.calls[0][0]).toBeCloseTo(13.04)
  expect(voices[4].start.mock.calls[0][0]).toBe(voices[0].start.mock.calls[0][0])
  expect(voices).toHaveLength(8);expect(playback.count).toBe(3);expect(playback.active).toEqual([])
+ expect(playback.heard).toEqual([])
  time=13.1;act(()=>vi.advanceTimersByTime(20));expect(playback.active).toEqual([0]);expect(playback.count).toBe(0)
  expect(playback.pulseIndex).toBe(0)
  time=14.1;act(()=>vi.advanceTimersByTime(20));expect(playback.pulseIndex).toBe(1);expect(playback.active).toEqual([0])
  time=15.1;act(()=>vi.advanceTimersByTime(20));expect(playback.pulseIndex).toBe(2);expect(playback.active).toEqual([0])
  time=15.9;act(()=>vi.advanceTimersByTime(20));expect(playback.pulseIndex).toBe(2);expect(playback.active).toEqual([])
+ expect(playback.heard).toEqual([0]) // Retain the signature across the gap before the bar line.
  time=16.1;act(()=>vi.advanceTimersByTime(20));expect(playback.pulseIndex).toBeNull();expect(playback.playing).toBe(false);expect(states.at(-1)?.playing).toBe(false)
+ expect(playback.heard).toEqual([])
+ const scale={...score,events:[0,1,2].map((start,i)=>({...score.events[0],start,duration:.9,visualIndex:8+i}))}
+ await act(async()=>playback.play(scale,'descending'))
+ time+=4.3;act(()=>vi.advanceTimersByTime(20))
+ expect(playback.heard).toEqual([8,9])
+ act(()=>playback.stop())
+ expect(playback.heard).toEqual([])
  await act(async()=>playback.play(score,'test'));act(()=>window.dispatchEvent(new Event(BOOK_SOUND_STOP)));expect(playback.playing).toBe(false)
  expect(voices.every(o=>o.stop.mock.calls.length>=2)).toBe(true)
  // Only schedule the selected staff. Natural completion advances; manual stop repeats it.

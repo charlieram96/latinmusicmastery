@@ -209,7 +209,7 @@ it.each(editions)('places E minor after G major with harmonic scale and correct 
  const merged=mergeGMajorScale(book.id,book.pages)
  const lesson=chordLesson(eMinorPlate,true)!
  expect(lesson.review).toBe(eHarmonicMinorScale)
- expect(chordLesson('f766cd70721dc721',true)?.review).toBeUndefined()
+ expect(chordLesson('f766cd70721dc721',true)?.review).toBe('6fd3f1801f510188')
  const scale=book.vectors[eHarmonicMinorScale]
  expect(scale.continuousScale).toBe(true)
  expect(scale.audio.events.map((n:{pitch:string})=>n.pitch).filter((n:string)=>n.startsWith('D'))).toEqual(['D#5','D#5'])

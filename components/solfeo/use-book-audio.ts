@@ -14,7 +14,7 @@ import {useEffect,useRef,useState,useCallback} from 'react'
 import {BOOK_SOUND_STOP,publishBookPlayback,type BookPulse} from '@/lib/solfeo/book-playback'
 export type BookAudio={repertoire?:boolean;dynamicGainCeiling?:number;preserveTempo?:boolean;readingDurations?:number[];authoredTempo?:boolean;duration:number;bpm:number;completeScore?:boolean;stops?:number[];pulses?:BookPulse[];events:{endFrequency?:number;frequency:number;start:number;duration:number;gain:number;gainAfterAttack?:number;connected?:boolean;visualIndex:number;continuations?:{offset:number;visualIndex:number}[];pitch:string;vectorId?:string}[]}
 export type VoiceSamples=Record<string,string>|((event:BookAudio['events'][number])=>string|undefined)
-export function useBookAudio(volume=.7,onStart?:()=>void,targetBpm?:number,independentStaves=false){
+export function useBookAudio(volume=.7,onStart?:()=>void,targetBpm?:number,independentStaves=false,trackSigns=false){
  const course=useCourseVoice()
  const context=useRef<AudioContext|null>(null),voices=useRef<(OscillatorNode|AudioBufferSourceNode)[]>([]),frame=useRef(0),generation=useRef(0),ownsPlayback=useRef(false),selection=useRef({source:null as BookAudio|null,vectorId:"",index:0})
  const muted=useRef(new Set<number>()),noteGates=useRef<{index:number;gate:GainNode}[]>([])
@@ -28,9 +28,10 @@ export function useBookAudio(volume=.7,onStart?:()=>void,targetBpm?:number,indep
  const motionClock=useRef<null|{context:AudioContext;start:number}>(null)
  const getElapsed=useCallback(()=>motionClock.current?motionClock.current.context.currentTime-motionClock.current.start:null,[])
  const completion=useRef<null|{at:number;advance:()=>void}>(null)
+ const [heard,setHeard]=useState<number[]>([])
  const [pulseIndex,setPulseIndex]=useState<number|null>(null)
  const [playing,setPlaying]=useState(false),[active,setActive]=useState<number[]>([]),[continuations,setContinuations]=useState<number[]>([]),[error,setError]=useState(false),[count,setCount]=useState(0),[section,setSection]=useState(0),[sectionCount,setSectionCount]=useState(1)
- const stop=useCallback(()=>{retime.current=null;motionClock.current=null;const pending=completion.current;completion.current=null;if(pending&&context.current&&context.current.currentTime>=pending.at)pending.advance();generation.current++;clearSchedule();setPlaying(false);setPulseIndex(null);setActive([]);setContinuations([]);setCount(0);if(ownsPlayback.current){ownsPlayback.current=false;publishBookPlayback({playing:false,beat:0,beatsPerBar:4,count:0})}},[clearSchedule,retime])
+ const stop=useCallback(()=>{retime.current=null;motionClock.current=null;const pending=completion.current;completion.current=null;if(pending&&context.current&&context.current.currentTime>=pending.at)pending.advance();generation.current++;clearSchedule();setPlaying(false);setHeard(old=>old.length?[]:old);setPulseIndex(null);setActive([]);setContinuations([]);setCount(0);if(ownsPlayback.current){ownsPlayback.current=false;publishBookPlayback({playing:false,beat:0,beatsPerBar:4,count:0})}},[clearSchedule,retime])
  useEffect(()=>{window.addEventListener(BOOK_SOUND_STOP,stop);return()=>{window.removeEventListener(BOOK_SOUND_STOP,stop);stop();const previous=context.current;context.current=null;if(previous&&previous.state!=='closed')void previous.close()?.catch(()=>{})}},[stop])
  async function play(source:BookAudio,vectorId:string,voiceSamples?:VoiceSamples,example?:{key:string;bpm:number}){
   if(!SOLFEO_HUMAN_VOICE_ENABLED)voiceSamples=undefined
@@ -122,11 +123,18 @@ export function useBookAudio(volume=.7,onStart?:()=>void,targetBpm?:number,indep
     marker.onended=()=>{marker.disconnect();silent.disconnect();if(id===generation.current&&ticket===revision)stop()}
     marker.start(Math.max(now,start));marker.stop(end);voices.current.push(marker)
     setPlaying(true);ownsPlayback.current=true;let previous=-1
-    const tick=()=>{if(id!==generation.current||ticket!==revision)return;const elapsed=ctx.currentTime-start,t=elapsed-precount+origin;if(t>=score.duration){stop();return}const pulse=clicks.findLastIndex(p=>p.start<=elapsed);if(pulse!==previous||previous===-1){previous=pulse;const p=clicks[Math.max(0,pulse)];setCount(p.count);setPulseIndex(p.count===0?pulse-clicks[0].beatsPerBar:null);publishBookPlayback({playing:true,beat:p.beat,beatsPerBar:p.beatsPerBar,count:p.count,sourceId:vectorId})}setActive(elapsed<precount?[]:score.events.filter(e=>(!e.vectorId||e.vectorId===vectorId)&&t>=e.start&&t<e.start+e.duration).map(e=>e.visualIndex));setContinuations(elapsed<precount?[]:score.events.filter(e=>(!e.vectorId||e.vectorId===vectorId)&&t>=e.start&&t<e.start+e.duration).flatMap(e=>{const note=e.continuations?.findLast(n=>t>=e.start+n.offset);return note?[note.visualIndex]:[]}));frame.current=requestAnimationFrame(tick)};tick()
+    let heardCount=-1
+    const tick=()=>{if(id!==generation.current||ticket!==revision)return;const elapsed=ctx.currentTime-start,t=elapsed-precount+origin;if(t>=score.duration){stop();return}const pulse=clicks.findLastIndex(p=>p.start<=elapsed);if(pulse!==previous||previous===-1){previous=pulse;const p=clicks[Math.max(0,pulse)];setCount(p.count);setPulseIndex(p.count===0?pulse-clicks[0].beatsPerBar:null);publishBookPlayback({playing:true,beat:p.beat,beatsPerBar:p.beatsPerBar,count:p.count,sourceId:vectorId})}if(trackSigns&&elapsed>=precount){
+      // The audio clock includes tempo changes. Use the current phrase only,
+      // including attacks skipped by a suspended animation frame.
+      const attacks=score.events.filter(e=>(!e.vectorId||e.vectorId===vectorId)&&e.start<=t)
+      if(attacks.length!==heardCount){heardCount=attacks.length;setHeard(attacks.map(e=>e.visualIndex))}
+     }
+     setActive(elapsed<precount?[]:score.events.filter(e=>(!e.vectorId||e.vectorId===vectorId)&&t>=e.start&&t<e.start+e.duration).map(e=>e.visualIndex));setContinuations(elapsed<precount?[]:score.events.filter(e=>(!e.vectorId||e.vectorId===vectorId)&&t>=e.start&&t<e.start+e.duration).flatMap(e=>{const note=e.continuations?.findLast(n=>t>=e.start+n.offset);return note?[note.visualIndex]:[]}));frame.current=requestAnimationFrame(tick)};tick()
    }
    retime.current=schedule
    schedule(initial)
   }catch{if(id===generation.current){stop();setError(true)}}
  }
- return {tempoFor,centralized,setMutedIndices,playing,active,continuations,play,stop,error,count,section,sectionCount,getElapsed,pulseIndex}
+ return {tempoFor,centralized,setMutedIndices,playing,active,heard,continuations,play,stop,error,count,section,sectionCount,getElapsed,pulseIndex}
 }
