@@ -6,6 +6,7 @@ import {chordLesson,DominantIntro,TriadGuide,chordPositions,gMajorScale,gMajorPl
 import {bookAudioSections,bookAudioTimeline} from '@/lib/solfeo/book-audio-timeline'
 import {lessonNote} from '@/lib/solfeo/notes'
 import type {ManualPage} from '../manual-book-page'
+import {minorDegreeVector,eMelodicMinorScale} from '../g-major-comparison'
 const editions=['solfeo-course/book-audit/local-solfeo','solfeo-infantil-course/books/local-solfeo-kids']
 it.each(editions)('moves the entire G scale after the degrees and keeps one menu entry in %s',base=>{
  const book=JSON.parse(readFileSync('local-artifacts/'+base+'-m05-c20.json','utf8'))
@@ -32,6 +33,7 @@ it.each(editions)('moves the entire G scale after the degrees and keeps one menu
 it.each(editions)('pairs the four-beat chords with the original arpeggios in %s',base=>{
  const book=JSON.parse(readFileSync('local-artifacts/'+base+'-m05-c20.json','utf8'))
  book.pages.forEach((page:ManualPage,i:number)=>{
+  if(i===5||i===6)return // The two minor scale pages have their own degree models.
   if(i!==2&&i!==7)expect(comparisonPage(page,true)).toBe(page)
   else{
    expect(comparisonPage(page,true).title).toContain('Acordes y arpegios')
@@ -59,6 +61,38 @@ it.each(editions)('pairs the four-beat chords with the original arpeggios in %s'
    }
   }
  })
+})
+
+it.each(editions)('plays the altered degrees before each complete minor scale and ends with a harmony note in %s',base=>{
+ const book=JSON.parse(readFileSync('local-artifacts/'+base+'-m05-c20.json','utf8'))
+ const merged=mergeGMajorScale(book.id,book.pages)
+ for(const es of [true,false])for(const melodic of [false,true]){
+  const scale=melodic?eMelodicMinorScale:eHarmonicMinorScale
+  const page=comparisonPage(merged[melodic?4:3],es)
+  const diagrams=page.blocks.filter(b=>b.vector)
+  expect(diagrams.map(b=>b.vector)).toEqual([scale+'-degrees',scale])
+  expect(page.layout).toBe('full-width')
+  const v=minorDegreeVector(diagrams[0].vector!,book.vectors,es)!
+  const ascent=['E4','F#4','G4','A4','B4',melodic?'C#5':'C5','D#5','E5']
+  const descent=['E5',melodic?'D5':'D#5','C5','B4','A4','G4','F#4','E4']
+  expect(v.notes.map(n=>n.pitch)).toEqual(ascent)
+  expect(v.svg).toContain('>Sensible<')
+  expect(v.svg).not.toContain('>Subtónica<')
+  expect(v.svg.split('\uE262').length-1).toBe(melodic?2:1)
+  expect(v.svg).toContain(es?'Grados de Mi menor':'Degrees I to VIII')
+  const {score,precount}=bookAudioTimeline(v.audio!,100)
+  expect(precount).toBeCloseTo(2.4)
+  expect(score.events.map(n=>n.pitch)).toEqual(ascent)
+  score.events.forEach((n,i)=>{
+   expect(n.visualIndex).toBe(i)
+   expect(n.frequency).toBeCloseTo(lessonNote(ascent[i]).frequency)
+   expect(n.start).toBeCloseTo(2.4*i)
+  })
+  expect(book.vectors[scale].audio.events.map((n:{pitch:string})=>n.pitch)).toEqual([...ascent,...descent])
+  expect(page.blocks.at(-1)?.kind).toBe('course-note')
+  expect(page.blocks.at(-1)?.text).toContain(es?'Si–Re♯–Fa♯–La':'B–D♯–F♯–A')
+  expect(page.blocks.at(-1)?.text).toContain(es?'Si–Re–Fa♯–La':'B–D–F♯–A')
+ }
 })
 
 it.each(editions)('keeps the introduction and three independent comparison triads on the G major page in %s',base=>{

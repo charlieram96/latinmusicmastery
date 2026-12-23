@@ -8,7 +8,7 @@ import {GroupedConductingGuide} from './grouped-conducting-guide'
 import {durationLanguage} from '@/lib/solfeo/duration-language'
 import {MeterComparisonInteractive} from './meter-comparison-interactive'
 import {RhythmicGroupingChart} from './rhythmic-grouping-chart'
-import {LessonChord,chordLesson,ChordRecap} from './g-major-comparison'
+import {LessonChord,chordLesson,ChordRecap,minorDegreeVector} from './g-major-comparison'
 import {ScalePianoReference} from './scale-piano-reference'
 import {IntervalFamily} from './interval-family'
 import {EnharmonicKeyboardMap} from './enharmonic-keyboard-map'
@@ -124,7 +124,8 @@ function Diagram({id,settings,prose,conductingSource,controlsAside,compactCompar
  const [localShowNames,setLocalShowNames]=useState(true)
  const sharedNames=useContext(PlaybackNamesContext)
  const showNames=sharedNames?.showNames??localShowNames,setShowNames=sharedNames?.setShowNames??setLocalShowNames
- const raw:Vector=ledgerMap?{...vectors[id],noteNameRows:[{first:0,last:4,x:300,y:96,top:10,bottom:90},{first:5,last:9,x:300,y:190,top:100,bottom:176}]}:vectors[id]
+ const degrees=useMemo(()=>minorDegreeVector(id,vectors,es),[id,vectors,es])
+ const raw:Vector=ledgerMap?{...vectors[id],noteNameRows:[{first:0,last:4,x:300,y:96,top:10,bottom:90},{first:5,last:9,x:300,y:190,top:100,bottom:176}]}:degrees??vectors[id]
  const v=useMemo(()=>({
   ...raw,svg:groupSubdivisionLabels(raw,es),
   audio:raw.audio?withReadingTempo({...raw.audio,repertoire:raw.repertoire},raw.notes):raw.audio,
