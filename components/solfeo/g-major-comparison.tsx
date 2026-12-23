@@ -14,6 +14,16 @@ import styles from './manual-book-page.module.css'
 
 // The G major arpeggio plate on 4.3, page 4, shared by the two editions.
 export const gMajorPlate='ad0387780e02c39b'
+// Keep the scale immediately below the degree player in both editions of 4.3.
+export function mergeGMajorScale(classId:string,pages:ManualPage[]):ManualPage[]{
+ if(classId!=='local-solfeo-m05-c20'&&classId!=='local-solfeo-kids-m05-c20')return pages
+ const [degrees,scale,...following]=pages
+ if(degrees?.blocks.at(-1)?.vector!=='57dab105bd7038e7'||!scale?.blocks.some(b=>b.vector==='b59b3ad62a5b1a5c'))return pages
+ return [{...degrees,layout:'full-width',blocks:[
+  ...degrees.blocks,{type:'h',text:scale.title},...scale.blocks,
+ ]},...following]
+}
+
 export function comparisonPage(page:ManualPage,es:boolean){
  if(page.blocks[1]?.vector!==gMajorPlate||page.blocks[0].type!=='p')return page
  const title=es?'Sol mayor · Acordes y arpegios de la tríada y de la dominante V7':'G major · Tonic triad and dominant seventh as chords and arpeggios'

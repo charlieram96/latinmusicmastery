@@ -1,10 +1,28 @@
 import {readFileSync} from 'node:fs'
 import {it,expect} from 'vitest'
-import {gMajorPlate,comparisonPage,blockChord} from '../g-major-comparison'
+import {lessonPageTitles} from '@/lib/solfeo/lesson-page-titles'
+import {gMajorPlate,comparisonPage,blockChord,mergeGMajorScale} from '../g-major-comparison'
 import {bookAudioSections,bookAudioTimeline} from '@/lib/solfeo/book-audio-timeline'
 import {lessonNote} from '@/lib/solfeo/notes'
 import type {ManualPage} from '../manual-book-page'
-it.each(['solfeo-course/book-audit/local-solfeo','solfeo-infantil-course/books/local-solfeo-kids'])('pairs the four-beat chords with the original arpeggios in %s',base=>{
+const editions=['solfeo-course/book-audit/local-solfeo','solfeo-infantil-course/books/local-solfeo-kids']
+it.each(editions)('moves the entire G scale after the degrees and keeps one menu entry in %s',base=>{
+ const book=JSON.parse(readFileSync('local-artifacts/'+base+'-m05-c20.json','utf8'))
+ const [degrees,scale,...following]=book.pages
+ const pages=mergeGMajorScale(book.id,book.pages)
+ expect(pages[0].blocks).toEqual([...degrees.blocks,{type:'h',text:scale.title},...scale.blocks])
+ expect(pages.slice(1)).toEqual(following)
+ expect(mergeGMajorScale(book.id,pages)).toBe(pages)
+ expect(mergeGMajorScale('local-solfeo-m05-c01',book.pages)).toBe(book.pages)
+ for(const es of [true,false]){
+  const titles=lessonPageTitles(pages.map(page=>comparisonPage(page,es).title),book.module,book.number,es)
+  expect(titles).toHaveLength(9)
+  expect(titles[1]).toBe(degrees.title)
+  expect(titles).not.toContain(scale.title)
+  expect(titles[2]).toContain(es?'Acordes y arpegios':'chords and arpeggios')
+ }
+})
+it.each(editions)('pairs the four-beat chords with the original arpeggios in %s',base=>{
  const book=JSON.parse(readFileSync('local-artifacts/'+base+'-m05-c20.json','utf8'))
  book.pages.forEach((page:ManualPage,i:number)=>{
   if(i!==2)expect(comparisonPage(page,true)).toBe(page)

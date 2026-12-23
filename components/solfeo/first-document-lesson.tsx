@@ -12,7 +12,7 @@ import {courseQuestions} from '@/lib/solfeo/course-assessment'
 import Link from 'next/link'
 import {LessonSoundChoice,LessonSoundInHeader,SoundPickerForPlayers} from './human-voice-placeholder'
 import { ReaderPosition } from './reader-position'
-import {comparisonPage} from './g-major-comparison'
+import {comparisonPage,mergeGMajorScale} from './g-major-comparison'
 import {EarCover} from './ear-cover'
 import {isEarTraining} from '@/lib/solfeo/ear-training'
 import { BookCover } from './book-cover'
@@ -93,7 +93,8 @@ export function FirstSolfeoDocumentLesson({resume,nextHref:nextHrefOverride,exer
  const hasHistory=hasStaffHistory||hasClefHistory
  const manual=book??moduleOneTeachingLessons[lessonNumber-1],classId=book?.id??`local-solfeo-m01-c${String(lessonNumber).padStart(2,'0')}`
  const world=childFriendly?'kids':'classic'
- const pages=manual.pages.filter((entry:ManualPage)=>!entry.world||entry.world===world).map(entry=>comparisonPage(entry,es))
+ const visiblePages=manual.pages.filter((entry:ManualPage)=>!entry.world||entry.world===world)
+ const pages=mergeGMajorScale(classId,visiblePages).map(entry=>comparisonPage(entry,es))
  const writingIndex=hasClefHistory?pages.findIndex(p=>p.blocks.some(b=>b.type==='treble-writing')):-1
  const pageOrder=lessonPageOrder(pages.map(p=>bookText(p.title,locale)),book?.module??1,book?.number??lessonNumber,es,writingIndex)
  if(continuous){pageOrder.pop();if(!hasCover)pageOrder.shift()}
