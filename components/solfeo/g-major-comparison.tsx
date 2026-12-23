@@ -49,15 +49,13 @@ export function minorDegreeVector(id:string,vectors:Record<string,Vector>,es:boo
 
 function melodicMinorNote(es:boolean){
  return (es?[
-  'Como hemos visto, la escala menor se presenta en tres formas (natural, armónica y melódica). Las formas armónica y melódica conservan la tríada perfecta menor de la escala natural porque los grados I, III y V permanecen iguales. En Mi menor, estas tres notas son Mi–Sol–Si.',
-  'El acorde de séptima de dominante (V7) se construye sobre el quinto grado de la escala con una tríada perfecta mayor y una séptima menor medida desde la fundamental del acorde. En Mi menor natural, la tríada del quinto grado es Si–Re–Fa♯. Observa que Re es el séptimo grado de la escala y, a la vez, la tercera de esta tríada. Con Re natural, la tríada es menor. Al elevar Re a Re♯, la tercera pasa de menor a mayor y la tríada se convierte en Si mayor.',
-  'Para formar el acorde de séptima de dominante o quinto siete (V7), elevamos un semitono el séptimo grado de la escala menor natural y lo convertimos en sensible. En Mi menor, el Re pasa a Re♯. Así, el acorde de Si menor séptima (Si–Re–Fa♯–La) se convierte en Si7 (Si–Re♯–Fa♯–La). Este acorde reúne la tríada perfecta mayor de Si (Si–Re♯–Fa♯) y la séptima menor de Si (La).',
-  'Tanto Mi menor armónica como Mi menor melódica ascendente ya incluyen el Re♯. Por eso, en ambas formas tocamos los mismos arpegios que estudiamos en la página 4, el de la tríada perfecta menor (Mi–Sol–Si) y el de quinto siete (Si–Re♯–Fa♯–La).',
+  'Las tres formas de Mi menor (natural, armónica y melódica) conservan la misma tríada perfecta menor (Mi–Sol–Si) porque los grados I, III y V permanecen iguales.',
+  'El acorde de séptima de dominante o quinto siete (V7) se construye sobre el quinto grado con una tríada perfecta mayor y una séptima menor. Con las notas de Mi menor natural obtenemos Si menor séptima (Si–Re–Fa♯–La). Observa que Re es el séptimo grado de la escala y, a la vez, la tercera del acorde. Al elevarlo un semitono a Re♯, obtenemos la sensible de Mi y la tríada de Si pasa de menor a mayor. El La se mantiene como séptima menor de Si. Así se forma Si7 (Si–Re♯–Fa♯–La).',
+  'Mi menor armónica y Mi menor melódica ascendente ya incluyen el Re♯. Por eso, en ambas formas tocamos los arpegios de Mi menor y de Si7 que estudiamos en la página 4.',
  ]:[
-  'We have studied three forms of the minor scale (natural, harmonic and melodic). Harmonic and melodic minor keep the same tonic triad as natural minor because degrees I, III and V stay the same. In E minor, that triad is E–G–B.',
-  'The dominant seventh chord (V7) is built on the fifth degree of the scale. It combines a major triad with a minor seventh measured from the root of the chord. In E natural minor, the triad on the fifth degree is B–D–F♯. Notice that D is both the seventh degree of the scale and the third of this triad. With D natural, the triad is minor. Raising D to D♯ turns the minor third into a major third, giving us a B major triad.',
-  'To form the dominant seventh chord (V7), we raise the seventh degree of the natural minor scale by a half step to make it the leading tone. In E minor, D becomes D♯. This turns B minor seventh (B–D–F♯–A) into B7 (B–D♯–F♯–A). B7 combines a B major triad with A, a minor seventh above B.',
-  'Both E harmonic minor and ascending E melodic minor already include D♯. In both forms, we therefore play the same two arpeggios we learned on page 4, the E minor triad and the dominant seventh chord, B7.',
+  'All three forms of E minor (natural, harmonic and melodic) share the same tonic triad (E–G–B) because degrees I, III and V stay the same.',
+  'The dominant seventh chord (V7) is built on the fifth degree of the scale. It combines a major triad with a minor seventh. In E natural minor, the seventh chord on that degree is B minor seventh (B–D–F♯–A). Notice that D is both the seventh degree of the scale and the third of the chord. Raising it a half step to D♯ gives us the leading tone of E and turns the B minor triad into B major. A remains a minor seventh above B. The result is B7 (B–D♯–F♯–A).',
+  'E harmonic minor and ascending E melodic minor both include D♯. In both forms, we play the E minor and B7 arpeggios we studied on page 4.',
  ]).join('\n\n')
 }
 
