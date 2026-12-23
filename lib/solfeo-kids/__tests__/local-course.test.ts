@@ -1,4 +1,5 @@
 import { describe,it,expect,vi } from 'vitest'
+import {earId,earLessons,isEarTraining} from '@/lib/solfeo/ear-training'
 import manifest from '@/lib/release/manifest.json'
 import {readFile} from 'node:fs/promises'
 const gate=vi.hoisted(()=>({host:'localhost:3000'}))
@@ -15,15 +16,15 @@ import {readKidsOutline,readKidsLesson,kidsEnabled} from '../local-course'
 type SourceOutline={sections:{classes:{items:{item_type:string}[]}[]}[]}
 const original:SourceOutline=JSON.parse(await readFile('local-artifacts/solfeo-course/structure.json','utf8'))
 describe('Independent local children’s course',()=>{
- it('mirrors active modules and appends only the local kids collection',async()=>{
+ it('mirrors active modules and adds ear training in both worlds and favorites only in kids',async()=>{
   vi.stubEnv('NODE_ENV','development');gate.host='localhost:3000'
   const kids=await readKidsOutline()
   const shared=visibleSolfeoSections(kids.sections,false)
-  expect(shared).toHaveLength(original.sections.length)
+  expect(shared).toHaveLength(original.sections.length+1)
   expect(kids.sections).toHaveLength(shared.length+1)
-  expect(kids.sections.at(-1)?.classes.map(c=>c.id)).toEqual(favorites.map((_,i)=>favoriteId(i)))
-  expect(shared.flatMap(s=>s.classes)).toHaveLength(133)
-  for(const [i,s] of shared.entries()){
+  expect(kids.sections.at(-2)?.classes.map(c=>c.id)).toEqual(favorites.map((_,i)=>favoriteId(i)))
+  expect(shared.flatMap(s=>s.classes)).toHaveLength(133+earLessons.length)
+  for(const [i,s] of shared.slice(0,-1).entries()){
    expect(s.classes.map(c=>c.items.map(x=>x.item_type))).toEqual(original.sections[i].classes.map(c=>c.items.map(x=>x.item_type)))
    for(const c of s.classes){expect(c.id).toMatch(/^local-solfeo-kids-/);for(const item of c.items)expect(item.class_id).toBe(c.id)}
   }
@@ -33,10 +34,20 @@ describe('Independent local children’s course',()=>{
   vi.stubEnv('LMM_PUBLISHED_CONTENT','enabled')
   try{
    const {sections}=await readKidsOutline()
-   expect(visibleSolfeoSections(sections,false)).toHaveLength(10)
+   expect(visibleSolfeoSections(sections,false)).toHaveLength(11)
    const children=visibleSolfeoSections(sections,true)
-   expect(children).toHaveLength(11)
-   expect(children.at(-1)?.classes.filter(c=>c.items.length===1)).toHaveLength(50)
+   expect(children).toHaveLength(12)
+   expect(children.at(-2)?.classes.filter(c=>c.items.length===1)).toHaveLength(50)
+   expect(children.at(-1)?.id).toBe(earId)
+   for(const c of children.at(-1)!.classes){
+    for(const lang of ['es','en']){
+     const result=await readKidsLesson(c.id,lang)
+     expect(result?.book.pages).toHaveLength(2)
+     expect(result?.quiz.length).toBeGreaterThan(0)
+    }
+   }
+   vi.mocked(requireSolfeoLessonAccess).mockRejectedValueOnce(new Error('Course access required'))
+   await expect(readKidsLesson(earId+'-c01','es')).rejects.toThrow('Course access required')
    expect((await readKidsLesson(favoriteId(49),'en'))?.book.title).toBe(favorites[49].en)
    expect(requireSolfeoLessonAccess).toHaveBeenCalled()
    vi.mocked(requireSolfeoLessonAccess).mockRejectedValueOnce(new Error('Course access required'))
@@ -75,7 +86,8 @@ describe('Independent local children’s course',()=>{
    const quizIds=[c.id+'-quiz',c.id.replace('-kids-','-')+'-quiz']
    expect(result!.quiz.every(q=>quizIds.includes(q.class_item_id)),c.id).toBe(true)
    expect(result!.book.nextHref).not.toContain('/solfeo-preview')
-   if(result!.book.module>1){
+   if(isEarTraining(c.id))expect(result!.book.pages).toHaveLength(2)
+   else if(result!.book.module>1){
     const src=JSON.parse(await readFile(`local-artifacts/solfeo-course/book-audit/${c.id.replace('local-solfeo-kids-','local-solfeo-')}.json`,'utf8'))
     expect(result!.book.vectors).toEqual(src.vectors)
     expect(result!.book.practice).toEqual(src.practice)

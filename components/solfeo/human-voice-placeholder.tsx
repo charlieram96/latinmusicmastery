@@ -4,6 +4,7 @@ import {useTranslation} from '@/components/language-provider'
 import type { CourseSound } from '@/lib/solfeo/vocal-playback'
 import {useCourseVoice} from './aurielle-provider'
 import {RegisterLessonPlayer} from './use-live-sound'
+import {earTimbres} from '@/lib/solfeo/ear-timbres'
 import {Mic2, Piano} from 'lucide-react'
 
 export const LessonSoundInHeader = createContext(false)
@@ -13,7 +14,8 @@ const choices = [
  ['liam','Voz masculina humana','Male singing voice'],
 ] as const
 
-export function LessonSoundChoice({names,sound:override, onChange:change, maleAvailable=true}:{
+export function LessonSoundChoice({names,sound:override, onChange:change, maleAvailable=true,digital=false}:{
+  digital?:boolean
   names?:ReactNode
   sound?:CourseSound
   onChange?:(sound:CourseSound)=>void
@@ -30,15 +32,24 @@ export function LessonSoundChoice({names,sound:override, onChange:change, maleAv
   {choices.map(([value,spanish,english])=>{
    const singing=value!=='piano'
    const disabled=singing&&(locked||!onChange||(value==='liam'&&!maleAvailable))
-   const selected=value===sound
+   const selected=value===sound&&!(digital&&course.instrument)
    const Icon=singing?Mic2:Piano
-   const label=es?spanish:english
+   const label=digital&&value==='piano'?(es?'Piano digital':'Digital piano'):es?spanish:english
    return <label key={value} className={`flex min-h-10 items-center gap-1.5 rounded-lg px-2.5 font-medium focus-within:ring-2 focus-within:ring-primary ${disabled?'text-muted-foreground':selected?'bg-primary text-primary-foreground':'cursor-pointer hover:bg-primary/10'}`}>
     <input type="radio" className="sr-only" name={name} aria-label={label} aria-description={singing?(es?'Voz cantada generada por IA':'AI-generated singing voice'):undefined} checked={selected} disabled={disabled} onChange={()=>onChange?.(value)}/>
     <Icon aria-hidden size={16}/>{label}
     {disabled&&!locked&&<span className="text-xs font-normal">{es?'(pendiente)':'(pending)'}</span>}
    </label>
   })}
+  {digital&&!course.enableVoices&&<select aria-label={es?'Instrumentos sintetizados':'Synthesized instruments'} className="min-h-10 max-w-full rounded-lg border border-primary/70 bg-background px-2 text-sm font-medium aria-[current=true]:bg-primary aria-[current=true]:text-primary-foreground" aria-current={!!course.instrument} value={course.instrument??''}
+    onChange={e=>course.selectInstrument?.(e.target.value)}>
+    <option value="">{es?'Instrumentos':'Instruments'}</option>
+    <option value="random">{es?'Aleatorio':'Random'}</option>
+    {[...new Set(earTimbres.map(t=>t.familyEn))].map(family=>{
+      const group=earTimbres.filter(t=>t.familyEn===family)
+      return <optgroup key={family} label={es?group[0].familyEs:family}>{group.map(t=><option value={t.id} key={t.id}>{es?t.es:t.en}</option>)}</optgroup>
+    })}
+  </select>}
   {sound!=='piano'&&course.unavailable&&<span className="px-2 text-xs" role="status">{es?'No se pudo cargar la voz. Inténtalo de nuevo o elige Piano.':'Could not load the voice. Try again or choose Piano.'}</span>}
  </fieldset>
  if(!course.enableVoices)return <>{picker}{names}</>

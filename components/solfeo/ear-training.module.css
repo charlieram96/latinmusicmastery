@@ -1,0 +1,191 @@
+/* Course-only palette. Keep full colors separate from the HSL channels used
+   by Tailwind and by the existing player controls (e.g. hsl(var(--primary))). */
+.frame {
+  --course-surface: #FFFEFC;
+  --course-sunken: #F7F3EE;
+  --course-ink: #1F1A16;
+  --course-ink2: #5B514A;
+  --course-ink3: #72675D;
+  --course-line: #E5DDD3;
+  --course-line2: #EFE9E1;
+  --course-primary: #EC7A13;
+  --course-primary-hi: #F7953A;
+  --course-primary-deep: #B8530F;
+  --course-primary-text: #A94C0A;
+  --course-on-primary: #20130A;
+  --course-tint: #FDF0E2;
+  --course-tint2: #FBE3CB;
+  --course-glow: rgba(236,122,19,.30);
+  --notation-paper: var(--course-surface);
+  --notation-ink: #1F1A16;
+  --notation-staff: #6B635C;
+  --notation-guide: #26705A;
+  --course-art-a: #FFF9F1;
+  --course-art-b: #FBE5CB;
+  --course-art-glow: rgba(236,122,19,.22);
+  --course-art-ink: rgba(169,76,10,.09);
+  --course-r2: 12px;
+  --course-r3: 16px;
+  --course-head: var(--font-montserrat), system-ui, sans-serif;
+  --course-body: var(--font-inter), system-ui, sans-serif;
+  color-scheme: light;
+  --course-head-weight: 800;
+  --course-body-weight: 400;
+
+  /* Scores and lesson illustrations share the app's notation palette. */
+  --notation-border: var(--course-line);
+  --notation-muted: var(--course-ink3);
+}
+
+:global(html.dark) .frame {
+  --course-surface: #161311;
+  --course-sunken: #110F0D;
+  --course-ink: #F4EFE9;
+  --course-ink2: #B9AFA5;
+  --course-ink3: #8E847B;
+  --course-line: #2C2622;
+  --course-line2: #221D1A;
+  --course-primary: #F28C28;
+  --course-primary-hi: #FFA94F;
+  --course-primary-deep: #9A5311;
+  --course-primary-text: #F7A552;
+  --course-on-primary: #1E1105;
+  --course-tint: #2A1C0F;
+  --course-tint2: #3D2812;
+  --course-glow: rgba(242,140,40,.42);
+  --notation-ink: #FFFFFF;
+  --notation-staff: #C9C2BB;
+  --notation-guide: #83D6B4;
+  --course-art-a: #231910;
+  --course-art-b: #12100E;
+  --course-art-glow: rgba(242,140,40,.24);
+  --course-art-ink: rgba(247,165,82,.09);
+  color-scheme: dark;
+}
+
+:global(html[data-learning-mode='kids']) .frame {
+  --course-surface: #FFFDF7;
+  --course-sunken: #F1F8F2;
+  --course-ink: #24314E;
+  --course-ink2: #4B5874;
+  --course-ink3: #5C6882;
+  --course-line: #CADDD4;
+  --course-line2: #DFEBE5;
+  --course-primary: #F98A0C;
+  --course-primary-hi: #FFAA45;
+  --course-primary-deep: #C2620A;
+  --course-primary-text: #A8500A;
+  --course-on-primary: #2B1703;
+  --course-tint: #FFF0D9;
+  --course-tint2: #FFE2B8;
+  --course-glow: rgba(249,138,12,.30);
+  --notation-ink: #24314E;
+  --notation-staff: #5D6A85;
+  --notation-guide: #2B8A6E;
+  --course-chunk: #C6DCD0;
+  --course-r2: 18px;
+  --course-r3: 24px;
+  --course-head: var(--course-fredoka, var(--font-montserrat)), var(--course-nunito, var(--font-inter)), system-ui, sans-serif;
+  --course-body: var(--course-nunito, var(--font-inter)), system-ui, sans-serif;
+  --course-head-weight: 600;
+  --course-body-weight: 700;
+}
+
+:global(html.dark[data-learning-mode='kids']) .frame {
+  --course-surface: #222748;
+  --course-sunken: #1B2040;
+  --course-ink: #F6EEDD;
+  --course-ink2: #C6CAE2;
+  --course-ink3: #9DA4C7;
+  --course-line: #3B4272;
+  --course-line2: #2D335A;
+  --course-primary: #FFA23A;
+  --course-primary-hi: #FFBC66;
+  --course-primary-deep: #B8660F;
+  --course-primary-text: #FFB964;
+  --course-on-primary: #2B1703;
+  --course-tint: #3A2C1F;
+  --course-tint2: #4A361F;
+  --course-glow: rgba(255,162,58,.34);
+  --notation-ink: #FFFFFF;
+  --notation-staff: #C6CAE2;
+  --notation-guide: #8FE0C4;
+  --course-chunk: #0B0E22;
+  color-scheme: dark;
+}
+
+@font-face { font-family:EarFredoka; src:url('/fonts/ear-fredoka.woff2') format('woff2'); font-weight:300 700; font-display:swap }
+@font-face { font-family:EarNunito; src:url('/fonts/ear-nunito.woff2') format('woff2'); font-weight:200 1000; font-display:swap }
+.frame {
+  --course-fredoka:EarFredoka;
+  --course-nunito:EarNunito;
+  font-family:var(--course-body);
+  color:var(--course-ink);
+  font-weight:var(--course-body-weight);
+}
+.frame :is(h1,h2,h3) {font-family:var(--course-head);font-weight:var(--course-head-weight)}
+.frame [data-lesson-tabs] > nav {grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(86px,1fr)}
+.frame [data-lesson-page-controls] {flex-wrap:wrap}
+.frame article:has([data-book-cover]) > div:first-child {container:book-page / size;scrollbar-gutter:auto}
+.sheet,.round {
+  width:min(100%,1050px);margin:auto;padding:clamp(14px,3.4cqw,40px);
+  border-radius:var(--course-r3);
+  background:var(--course-surface);color:var(--course-ink);
+  display:grid;grid-template-columns:minmax(0,1fr);gap:16px;
+}
+.round {justify-items:center;text-align:center;padding:14px;}
+.label {color:var(--course-primary-text);font:700 11px/1.45 var(--course-body);text-transform:uppercase;letter-spacing:.13em}
+.sheet h2 {font-size:clamp(25px,3.8cqw,38px);letter-spacing:-.035em;line-height:1.1;text-wrap:balance}
+.sheet p,.fold p {font-size:17px;line-height:1.62;text-align:left}
+.sheet p {max-width:85ch}
+.fold {border:1px solid var(--course-primary);border-radius:var(--course-r2);text-align:left;overflow:hidden}
+.fold summary {display:flex;align-items:center;gap:10px;cursor:pointer;padding:12px 16px;color:var(--course-primary-text);font-weight:700}
+.fold summary::after {content:'+';font-size:20px;margin-left:auto}
+.fold[open] summary::after {content:'−'}
+.fold[open] summary,.fold summary:hover {background:var(--course-tint)}
+.fold p,.fold small {display:block;padding:8px 16px 14px}
+.fold small,.model small {color:var(--course-ink2)}
+.model {display:grid;grid-template-columns:minmax(0,1fr);gap:14px;width:100%;text-align:center}
+.scroll {overflow-x:auto;max-width:100%;padding:4px}
+.scroll svg {margin:auto;display:block;border-radius:12px}
+.music {font-family:CourseBravura;font-size:64px;font-weight:400}
+.note {cursor:pointer}
+.note:hover,.note[data-sounding] {color:var(--course-primary)}
+.note:focus-visible rect {stroke:var(--course-primary);stroke-width:2}
+.keyboard {display:flex;max-width:900px;min-width:645px;margin:12px auto;height:130px;border-top:5px solid var(--course-primary)}
+.keyboard>div{flex:1;position:relative}
+.keyboard button {position:relative;width:100%;height:100%;text-align:center;padding:85px 0 0;font-size:14px;font-weight:700;color:#392820;background:linear-gradient(white,#efe6da);border:1px solid #4a301648;border-radius:0 0 7px 7px}
+.keyboard button[data-example] {background:var(--course-tint2);color:var(--course-ink)}
+.keyboard button:enabled:hover,.keyboard button[data-sounding] {background:linear-gradient(#ffd29a,#f59331);color:#20130a}
+.keyboard button[data-black] {position:absolute;right:-34%;top:0;width:68%;height:61%;padding:42px 0 0;background:linear-gradient(#3b2f27,#120e0b);color:white;font-size:11px;z-index:1}
+.keyboard button[data-black]:hover,.keyboard button[data-black][data-sounding]{background:#aa4600}
+.note text {fill:currentColor}
+.note .music {pointer-events:none}
+.tags,.cards {display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.tags span,.tags button,.cards div {border:1px solid var(--course-line);background:var(--course-sunken);border-radius:10px;padding:6px 12px;font-size:14px}
+.tags button{border-color:var(--course-primary);min-height:42px}
+.tags button[aria-pressed=true]{background:var(--course-primary);color:var(--course-on-primary)}
+.cards div{flex:1;min-width:125px}
+.cards strong {display:block;font-size:24px}
+.stats {display:grid;gap:8px;padding:12px}
+.row {display:grid;align-items:center;grid-template-columns:minmax(72px,1fr) minmax(60px,3fr) minmax(75px,1fr);gap:8px;font-size:14px}
+.row progress {width:100%;accent-color:var(--course-primary)}
+@media(max-width:640px){
+  .frame [data-lesson-tabs] > nav button {font-size:12px;padding-inline:2px;}
+  .frame [data-lesson-tabs] > nav button svg {display:none}
+  .sheet,.round {padding:12px 8px}
+}
+.frame [data-course-lesson-header] h1 {
+  display:flex;align-items:center;gap:10px;margin-top:4px;
+  font-size:clamp(17px,2.2cqw,23px);line-height:1.2;letter-spacing:-.025em
+}
+.frame [data-ear-code] {
+  font:750 14px/1 var(--course-head);letter-spacing:0;border-radius:8px;
+  padding:6px 9px;color:var(--course-primary-text);background:var(--course-tint);
+}
+.frame [data-lesson-tabs] {
+  border:1px solid var(--course-line);border-bottom:0;
+  background:var(--course-surface);border-radius:var(--course-r3) var(--course-r3) 0 0;
+}
+.frame [data-lesson-tabs] button:not([aria-current]) {color:var(--course-ink2)}
+.frame [data-lesson-tabs] > nav button {font-family:var(--course-body)}

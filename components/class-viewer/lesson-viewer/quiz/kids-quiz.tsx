@@ -1,4 +1,8 @@
 'use client'
+import {EarTracker} from '@/components/solfeo/ear-progress'
+import {useContext as useStatsContext} from 'react'
+import {EarPrompt} from '@/components/solfeo/ear-prompt'
+
 import { ClassroomControls, ClassroomDock } from '@/components/learning-mode/theater/classroom-controls'
 import { QuestionImage } from './question-image'
 
@@ -105,12 +109,14 @@ export function KidsQuiz({questions,engine,finished,onFinish,onRestart,nextHref,
  }
  const choose=(value:unknown)=>{if(done)return;engine.setAnswer(q.id,value);setRetry(false)
   const label=((q.options as {choices?:Choice[]})?.choices??[]).find(c=>c.id===value)?.text?.trim()
-  if(label&&notePitches[label])void sound.play([{pitch:notePitches[label],frequency:lessonNote(notePitches[label]).frequency,beats:1,index:0}],{preview:true}).catch(()=>{})
+  if(!(q.options as {earCue?:unknown})?.earCue&&label&&notePitches[label])void sound.play([{pitch:notePitches[label],frequency:lessonNote(notePitches[label]).frequency,beats:1,index:0}],{preview:true}).catch(()=>{})
  }
+ const stats=useStatsContext(EarTracker)
  const check=()=>{
   if(!hasAnswer(q,answer)||done)return
   setAttempt(n=>n+1)
   const score=gradeQuestionScore(q,answer)
+  if(!(q.id in evaluation))stats.grade(q,answer,score)
   playCue(score>=1?'fanfare':'bad',prefs.sound)
   setEvaluation(previous=>q.id in previous?previous:{...previous,[q.id]:score})
   if(score>=1){engine.check(q.id);setRetry(false);setCelebration(n=>n+1)}else setRetry(true)
@@ -163,6 +169,7 @@ export function KidsQuiz({questions,engine,finished,onFinish,onRestart,nextHref,
   <div className={s.discoveryScene} data-retry={retry} key={q.id} data-solved={done}><div className={s.prompt}><span className={s.guide} aria-hidden="true">{theme.id==='garden'&&index%6===0?<Bird width={44}/>:habitat[0]}</span><div><small>{es?'ESCUCHA · TOCA · DESCUBRE':'LISTEN · TAP · DISCOVER'}</small><h3>{q.question}</h3></div><button className={`${s.listen} ${s.listenFlower}`} onClick={()=>speak(q.question)} aria-label={es?'Escuchar la pregunta':'Listen to the question'}><Volume2 size={20} aria-hidden/> <span>{es?'Escuchar':'Listen'}</span></button></div>
   {/después de Re|after Re/i.test(q.question)&&<div className={s.noteBridge} aria-hidden="true"><span>Re</span><b>→</b><span data-arrived={done}>{done?'Mi':'?'}</span><i data-arrived={done}><Bird width={37}/></i></div>}
   {q.image_url&&<QuestionImage className={s.questionImage} src={q.image_url} alt={es?'Imagen de la pregunta':'Question image'}/>}
+  {(q.options as {earPitch?:string})?.earPitch && <EarPrompt key={q.id} question={q} graded={done}/>}
   {q.question_type==='audio_choice'&&q.audio_url&&(q.options as {optionMode?:string})?.optionMode!=='audio'&&<div className={s.audioHabitat}><AudioPrompt key={q.id} src={q.audio_url} metronome={quizClickSettings(q.options)}/></div>}
   {q.question_type==='multiple_choice'||(q.question_type==='audio_choice'&&(q.options as {optionMode?:string})?.optionMode!=='audio')?<div className={s.choices} role="radiogroup" aria-label={q.question}>{((q.options as {choices?:Choice[]})?.choices??[]).map((choice,i)=><button key={choice.id} role="radio" aria-checked={answer===choice.id} disabled={done} onClick={()=>choose(choice.id)} className={s.character} style={{'--friend':colors[i%colors.length]} as CSSProperties}><span className={s.answerCreature} aria-hidden="true">{theme.id!=='garden'?theme.friends[i%3]:<NoteFace width={32}/>}</span><strong>{choice.text}</strong><span className={s.pick} aria-hidden="true">{answer===choice.id?(done?<GoldStar width={28}/>:'✓'):'♪'}</span></button>)}</div>:<div className={s.otherInput}><QuestionInput question={q} answer={answer} isGraded={done} onChange={choose}/></div>}
   </div>

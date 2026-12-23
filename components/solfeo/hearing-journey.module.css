@@ -1,0 +1,94 @@
+.content {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  padding: clamp(8px,2%,18px);
+  gap: 14px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 10px;
+}
+.content button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  min-height: 40px;
+  font: 650 14px/1.3 var(--course-body);
+  gap: 7px;
+  border-radius: var(--course-r2);
+}
+.content button:focus-visible, .scene:focus-visible, .controls input:focus-visible {
+  outline: 3px solid var(--course-primary);
+  outline-offset: 2px;
+}
+.cards button {
+  flex-direction: column;
+  padding-bottom: 10px;
+  background: var(--course-sunken);
+  border: 1px solid var(--course-line);
+  overflow: hidden;
+}
+.cards button:hover, .cards [aria-pressed=true] {
+  border-color: var(--course-primary);
+  color: var(--course-primary-text);
+  background: var(--course-tint);
+}
+.cards [aria-pressed=true] {box-shadow:0 0 0 1px var(--course-primary)}
+.cards span, .zoom {display:grid;place-items:center;width:100%;background:white}
+.cards span {height:clamp(120px,17cqw,166px);padding:6px}
+.cards svg, .zoom svg {display:block;height:100%;width:100%;min-height:0;min-width:0;overflow:hidden}
+.zoom {height:min(59dvh, 650px);border-radius:12px;padding:8px}
+.info, .bar, .controls, .foot {
+  display:flex;
+  align-items:center;
+  gap: 10px 16px;
+  flex-wrap:wrap;
+}
+.explanation {display:grid;flex:1 1 340px}
+.explanation [aria-hidden=true] {visibility:hidden}
+.content .info p {grid-area:1 / 1;padding:0;font-size:16px;line-height:1.52}
+.info button {padding:6px 12px;color:var(--course-primary-text);border:1px solid var(--course-primary)}
+.info button:hover,.controls button:hover {background:var(--course-tint2)}
+.journey {overflow:hidden;border:1px solid var(--course-line);border-radius:var(--course-r2)}
+.bar,.controls {padding:8px 14px;background:var(--course-sunken)}
+.bar div {flex:1 1 250px;display:grid;gap:2px}
+.bar span {min-height:1.5em;font-size:14px;color:var(--course-ink2)}
+.bar strong {font:700 18px/1.3 var(--course-head)}
+.bar button {padding:8px 16px;background:var(--course-primary);color:var(--course-on-primary)}
+.bar button:hover {background:var(--course-primary-hi)}
+.scene {max-width:100%;overflow-x:auto;background:#fff;scrollbar-width:thin}
+.scene svg {display:block;aspect-ratio:3430/1479;width:100%;min-width:860px;max-width:none;height:auto}
+.controls {font-size:14px;gap:8px}
+.controls button {width:40px}
+.controls strong {min-width:11em;text-align:center}
+.controls input {flex:1;min-width:80px;accent-color:var(--course-primary);cursor:pointer;height:34px}
+.foot,.sources {color:var(--course-ink2);font-size:13px;line-height:1.5}
+.content a {text-decoration:underline;text-underline-offset:3px;color:var(--course-primary-text)}
+.sources ul {display:grid;gap:6px;padding:10px 0}
+.content .sources summary {padding:0;background:none;font-weight:600;display:inline-flex;gap:8px}
+.content .sources small {padding:0;font-size:inherit}
+@container (max-width: 620px) {
+  .cards {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cards button {font-size:13px}
+  .cards span {height:clamp(106px,33cqw,150px)}
+  .content .info p {font-size:15px}
+  .controls strong {order:1;width:100%}
+  .bar span {min-height:3lh}
+  .bar,.controls {padding:8px}
+}
+
+.journey:fullscreen {
+  display:grid;
+  grid-template-rows:auto minmax(0,1fr) auto;
+  background:var(--course-surface);
+  color:var(--course-ink);
+  border:0;
+  border-radius:0;
+}
+.journey:fullscreen .scene {display:grid;align-items:center}
+.journey:fullscreen .scene svg {max-height:100%;min-width:0}
+.journey:fullscreen .bar {padding:12px 20px}
+.journey:fullscreen .bar span {font-size:17px}

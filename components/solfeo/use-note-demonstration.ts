@@ -1,6 +1,8 @@
 'use client'
 import {tempoClock,useLiveSound} from './use-live-sound'
 import {preparePiano,pianoKey} from '@/lib/solfeo/acoustic-piano'
+import {playEarTimbre} from '@/lib/solfeo/ear-timbres'
+import {lessonNote} from '@/lib/solfeo/notes'
 import {useCourseVoice} from './aurielle-provider'
 import {demonstrationScore,type DemoStep} from '@/lib/solfeo/aurielle'
 import {followTempo,loadPerformance,performanceUrl,startPerformance,vocalUrl,type VoiceExcerpt} from '@/lib/solfeo/vocal-playback'
@@ -25,7 +27,7 @@ export function useNoteDemonstration({bpm=100,metronome=true,countInBars=1,onDem
  const stop=useCallback(()=>{retime.current=null;motionClock.current=null;if(ownsPlayback.current){ownsPlayback.current=false;publishBookPlayback({playing:false,beat:0,beatsPerBar:4,count:0})}generation.current++;clearSchedule();setPlaying(false);setCount(0);setBeatNumber(0);setMeasure(0);setActive(null)},[clearSchedule,retime])
  useEffect(()=>{stop();return stop},[metronome,countInBars,beatsPerBar,stop])
  useEffect(()=>{window.addEventListener(BOOK_SOUND_STOP,stop);return()=>{window.removeEventListener(BOOK_SOUND_STOP,stop);const previous=audio.current;audio.current=null;void previous?.close()}},[stop])
- async function play(notes:DemoStep[],options:{timbre?:'piano'|'aurielle'|'liam';pickupBeats?:number;excerpt?:VoiceExcerpt;recordedBpm?:number;preview?:boolean;original?:Audition;neutral?:boolean;holdNamed?:boolean;minimumBpm?:number;minimumBeats?:number;onFirstNote?:()=>void;onComplete?:()=>void}={}){
+ async function play(notes:DemoStep[],options:{instruments?:string[];timbre?:string;referenceC4?:boolean;pickupBeats?:number;excerpt?:VoiceExcerpt;recordedBpm?:number;preview?:boolean;original?:Audition;neutral?:boolean;holdNamed?:boolean;minimumBpm?:number;minimumBeats?:number;onFirstNote?:()=>void;onComplete?:()=>void}={}){
   const example=centralized&&(!options.preview||notes.length>1)
   if(example)selectTempo(bpm)
   stop();window.dispatchEvent(new Event(BOOK_SOUND_STOP));onDemoStart?.();const id=generation.current,ctx=audio.current&&audio.current.state!=='closed'?audio.current:new AudioContext();audio.current=ctx;await ctx.resume();if(id!==generation.current)return
@@ -33,7 +35,7 @@ export function useNoteDemonstration({bpm=100,metronome=true,countInBars=1,onDem
   let passages:VocalPassage[]=[]
   const selected=options.timbre
   const singer=selected==='liam'||selected==='aurielle'?selected:course.singer
-  const singing=selected?selected!=='piano':course.voice
+  const singing=selected?selected==='liam'||selected==='aurielle':course.voice
   if(singing){
    const score=demonstrationScore(notes,bpm)
    if(score.events.length){
@@ -64,8 +66,11 @@ export function useNoteDemonstration({bpm=100,metronome=true,countInBars=1,onDem
    }
   }
   const pitchesForPiano=singing?[]:notes.flatMap(n=>{
+    const timbre=options.instruments?.[n.index]??selected
+    if(timbre&&timbre!=='piano'&&timbre!=='grand')return []
     return [...(n.frequencies??(n.frequency?[n.frequency]:[])),...(n.tones??[]).map(t=>t.frequency)]
   })
+  if(options.referenceC4&&!options.preview)pitchesForPiano.push(lessonNote('C4').frequency)
   const bank=pitchesForPiano.length?await preparePiano(ctx,pitchesForPiano):undefined
   if(id!==generation.current)return
   const precount=options.preview?0:beatsPerBar
@@ -93,6 +98,8 @@ export function useNoteDemonstration({bpm=100,metronome=true,countInBars=1,onDem
    const later=(fn:()=>void,seconds:number)=>timers.current.push(setTimeout(fn,Math.max(0,(start+seconds-now)*1000)))
    setPlaying(true);ownsPlayback.current=!options.preview
    if(ownsPlayback.current&&start>=now)publishBookPlayback({playing:true,beat:1,beatsPerBar,count:precount})
+   // Sustain concert C4 through the existing count-in, even for the lower vocal register.
+   if(options.referenceC4&&precount)tone(lessonNote('C4').frequency,start,precount*beat,.16,'triangle')
    if(options.onFirstNote&&notes.length&&!notified)later(()=>{notified=true;options.onFirstNote?.()},cursor)
    if(recording){
      const take=followTempo(ctx,recording,ratio)
@@ -106,13 +113,24 @@ export function useNoteDemonstration({bpm=100,metronome=true,countInBars=1,onDem
     const node=startPassage(ctx,{...passage,note:{...note,duration:note.duration*ratio}},start+cursor+note.start*ratio,1,output(ctx))
     if(node)voices.current.push(node)
    }
+   let currentTimbre=selected
+   const instrument=(hz:number,at:number,length:number,gain:number)=>{
+     if(at+length<=now)return
+     if(currentTimbre&&currentTimbre!=='piano'&&currentTimbre!=='grand')voices.current.push(...playEarTimbre(ctx,output(ctx),currentTimbre,hz,Math.max(now,at),length-Math.max(0,now-at),gain))
+     else tone(hz,at,length,gain,'triangle')
+   }
    // Do not replay the sequence of past highlights on every tempo edit.
    let sounding:number|null=null
    const highlight=(index:number,offset:number)=>{
     if(start+offset<=now)sounding=index
     else later(()=>setActive(index),offset)
    }
-   for(const n of notes){if(!singing){const pitches=n.frequencies??(n.frequency?[n.frequency]:[]);for(const voice of n.tones??[])tone(voice.frequency,start+cursor,voice.beats*beat*.96,(n.gain??.17)/Math.max(1,n.tones!.length),'triangle');for(const frequency of pitches)tone(frequency,start+cursor,n.beats*beat*.92,(n.gain??.17)/Math.max(1,pitches.length),'triangle')}highlight(n.index,cursor);for(const head of n.tiedHeads??[])highlight(head.index,cursor+head.offset*beat);cursor+=n.beats*beat}
+   for(const n of notes){if(!singing){
+     currentTimbre=options.instruments?.[n.index]??selected
+     const pitches=n.frequencies??(n.frequency?[n.frequency]:[]);for(const voice of n.tones??[])instrument(voice.frequency,start+cursor,voice.beats*beat*.96,(n.gain??.17)/Math.max(1,n.tones!.length));for(const frequency of pitches)instrument(frequency,start+cursor,n.beats*beat*.92,(n.gain??.17)/Math.max(1,pitches.length))}highlight(n.index,cursor)
+    for(const continuation of n.tiedHeads??[])highlight(continuation.index,cursor+continuation.offset*beat)
+    cursor+=n.beats*beat
+   }
    if(sounding!==null)setActive(sounding)
    cursor=Math.max(cursor,(precount+(options.minimumBeats??0))*beat)
    for(let i=0;i<cursor/beat-1e-8;i++){

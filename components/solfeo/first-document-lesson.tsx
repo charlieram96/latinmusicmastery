@@ -12,6 +12,9 @@ import {courseQuestions} from '@/lib/solfeo/course-assessment'
 import Link from 'next/link'
 import {LessonSoundChoice,LessonSoundInHeader,SoundPickerForPlayers} from './human-voice-placeholder'
 import { ReaderPosition } from './reader-position'
+import {comparisonPage} from './g-major-comparison'
+import {EarCover} from './ear-cover'
+import {isEarTraining} from '@/lib/solfeo/ear-training'
 import { BookCover } from './book-cover'
 import {LessonPageMenu} from './lesson-page-menu'
 import {lessonPageOrder} from '@/lib/solfeo/lesson-page-titles'
@@ -74,11 +77,12 @@ export function FirstSolfeoDocumentLesson({resume,nextHref:nextHrefOverride,exer
  const courseSequence=useContext(CourseSequenceContext)
  const resolvedPractices=book?.chromaticPractice?[ChromaticPractice]:practiceRenderers??(((book?.module??1)===1&&(book?.number??lessonNumber)===3)?clefPractices:((book?.module??1)===1&&(book?.number??lessonNumber)===4)?ledgerPractices:((book?.module??1)===1&&(book?.number??lessonNumber)===5)?rhythmPractices:((book?.module??1)===1&&(book?.number??lessonNumber)===6)?durationPractices:undefined)
  const dictations=book?.courseFarewell?null:lessonDictations(book?.displayModule??book?.module??1,book?.displayNumber??book?.number??lessonNumber)
+ const earExam=book?.module===14&&book.number===32
  const noQuiz=book?.lessonOnly||book?.noQuiz
  const basePracticeCount=book?.lessonOnly?0:book?.practicePerTab?book.practice.length:resolvedPractices?resolvedPractices.length+(book?.includeManualPractice?1:0):1
  const practiceCount=basePracticeCount+Number(!!dictations)
  const isDictation=(index:number)=>!!dictations&&index===basePracticeCount
- const sections=[{tab:0,index:0,label:es?'Lección':'Lesson'},...Array.from({length:practiceCount},(_,index)=>({tab:1,index,label:isDictation(index)?(es?'Dictado musical':'Music dictation'):(es?'Ejercicio':'Exercise')+(basePracticeCount>1?` ${index+1}`:'')})),...(noQuiz?[]:[{tab:2,index:0,label:'Quiz'}])]
+ const sections=[{tab:0,index:0,label:es?'Lección':'Lesson'},...Array.from({length:practiceCount},(_,index)=>({tab:1,index,label:isDictation(index)?(es?'Dictado musical':'Music dictation'):(es?'Ejercicio':'Exercise')+(basePracticeCount>1?` ${index+1}`:'')})),...(noQuiz?[]:[{tab:2,index:0,label:earExam?(es?'Examen final':'Final exam'):'Quiz'}])]
  const repertoire=Object.values(book?.vectors??{}).find(v=>v.repertoire)
  const isRepertoire=Boolean(repertoire||book?.favorite)
  const continuous=Boolean(isRepertoire||book?.courseFarewell)
@@ -89,7 +93,7 @@ export function FirstSolfeoDocumentLesson({resume,nextHref:nextHrefOverride,exer
  const hasHistory=hasStaffHistory||hasClefHistory
  const manual=book??moduleOneTeachingLessons[lessonNumber-1],classId=book?.id??`local-solfeo-m01-c${String(lessonNumber).padStart(2,'0')}`
  const world=childFriendly?'kids':'classic'
- const pages=manual.pages.filter((entry:ManualPage)=>!entry.world||entry.world===world)
+ const pages=manual.pages.filter((entry:ManualPage)=>!entry.world||entry.world===world).map(entry=>comparisonPage(entry,es))
  const writingIndex=hasClefHistory?pages.findIndex(p=>p.blocks.some(b=>b.type==='treble-writing')):-1
  const pageOrder=lessonPageOrder(pages.map(p=>bookText(p.title,locale)),book?.module??1,book?.number??lessonNumber,es,writingIndex)
  if(continuous){pageOrder.pop();if(!hasCover)pageOrder.shift()}
@@ -191,7 +195,7 @@ export function FirstSolfeoDocumentLesson({resume,nextHref:nextHrefOverride,exer
  const showNames=book?.sharedPlaybackControls&&((tab===1&&!isDictation(practiceIndex))||(tab===0&&page!==introPage&&page!==completionPage))
  const namesControl=showNames&&<label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={showPlaybackNames} onChange={e=>setShowPlaybackNames(e.target.checked)}/>{es?'Mostrar nombres al sonar':'Show names during playback'}</label>
  const soundControls=(showChoices||showNames)&&<div className="flex flex-wrap items-center gap-3">
-   {showChoices?<LessonSoundChoice names={namesControl}/>:namesControl}
+   {showChoices?<LessonSoundChoice digital={isEarTraining(classId)} names={namesControl}/>:namesControl}
  </div>
  const soundTools=<>
    <div className="cf-book-tools">
@@ -233,7 +237,7 @@ export function FirstSolfeoDocumentLesson({resume,nextHref:nextHrefOverride,exer
       <p><b>{es?'Dos alturas. ':'Two pitches. '}</b>{es?'Practica en el piano digital del ejemplo. Alterna F para mi4 y J para sol4. En una pantalla táctil, toca directamente las dos teclas marcadas.':'Use the digital piano in the example. Alternate F for E4 and J for G4. On a touchscreen, tap the two marked piano keys.'}</p>
      </aside>}
      <div className={page===introPage||page===completionPage?styles.cover:undefined}>
-      {hasRhythmHistory&&(page===1||page===2)?<RhythmHistory key={page} kids={childFriendly} part={page-1}/>:hasStaffHistory&&page===introPage&&childFriendly?<StaffLessonCover code={coverCode} kids={childFriendly} onStart={()=>go(1)}/>:hasStaffHistory&&page===1?<StaffHistoryIntro/>:hasClefHistory&&page===1?<ClefHistoryIntro kids={childFriendly}/>:octavePage?<OctaveReferencePage kids={childFriendly}/>:(page===introPage||page===completionPage)&&CoverRenderer?<CoverRenderer complete={page===completionPage}/>:page===completionPage&&(book?.module??1)===1&&(book?.number??lessonNumber)===1?<section className={styles.noteNamesConclusion}>
+      {hasRhythmHistory&&(page===1||page===2)?<RhythmHistory key={page} kids={childFriendly} part={page-1}/>:hasStaffHistory&&page===introPage&&childFriendly?<StaffLessonCover code={coverCode} kids={childFriendly} onStart={()=>go(1)}/>:hasStaffHistory&&page===1?<StaffHistoryIntro/>:hasClefHistory&&page===1?<ClefHistoryIntro kids={childFriendly}/>:octavePage?<OctaveReferencePage kids={childFriendly}/>:page===introPage&&book&&isEarTraining(book.id)?<EarCover es={es} title={title} moduleNumber={book.displayModule??11} number={book.displayModule+'.'+lessonNumber} pages={last+1} exercises={practiceCount} quiz={!noQuiz} onStart={()=>go(1)}/>:(page===introPage||page===completionPage)&&CoverRenderer?<CoverRenderer complete={page===completionPage}/>:page===completionPage&&(book?.module??1)===1&&(book?.number??lessonNumber)===1?<section className={styles.noteNamesConclusion}>
        <small>{es?'ORIGEN Y NOMBRES DE LAS NOTAS':'ORIGINS AND NOTE NAMES'}</small>
        <h2>{es?'¡Ya conoces los nombres de las notas!':'You know the names of the notes!'}</h2>
        <p>{es?'Conociste las notas, sus letras y su historia. Escucha sus sonidos una vez más y prepárate para practicar.':'You explored notes, their letters and their history. Listen to their sounds once more and get ready to practice.'}</p>

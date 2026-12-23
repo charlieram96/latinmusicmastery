@@ -1,0 +1,103 @@
+.room {
+  --sky:#0c1124; --spot:111 103 236; --rim:86 202 255;
+  position:relative; isolation:isolate; overflow:clip; color:#fff;
+  background:
+    radial-gradient(ellipse at 80% -6%,rgb(var(--spot)/.34),transparent 49%),
+    radial-gradient(ellipse at 5% 22%,rgb(var(--rim)/.17),transparent 37%),
+    linear-gradient(145deg,#1519311a,#10102744),var(--sky);
+}
+.room::before,.room::after{position:absolute;content:'';inset:0;z-index:-1;pointer-events:none}
+.room::before{
+  background:
+    conic-gradient(from 140deg at 93% -5%,transparent 0deg,#fff1d12b 11deg,#ffbc7b13 21deg,transparent 27deg),
+    conic-gradient(from 193deg at 67% -7%,transparent 0deg,#c2eaff24 10deg,transparent 26deg),
+    conic-gradient(from 144deg at 7% -7%,transparent 0deg,#c2eaff17 16deg,transparent 29deg),
+    radial-gradient(ellipse 14% 5% at 93% 0,#ffddb867,transparent);
+  mask-image:linear-gradient(#000,transparent 88%)
+}
+.room::after{
+  inset:auto -45% -10% -45%;height:32%;
+  background:repeating-linear-gradient(90deg,#04061669 0 2px,transparent 2px 56px,#ffffff09 56px 58px),
+    linear-gradient(90deg,#342236,#d67f4b 29%,#844d53 50%,#b7816c 68%,#332447);
+  opacity:.37;transform:perspective(160px) rotateX(48deg);mask-image:linear-gradient(transparent,#000)
+}
+:global(html[data-learning-mode='kids']) .room{--sky:#142750;--spot:194 95 253;--rim:37 220 207}
+.stage {position:relative;min-width:0;pointer-events:none}
+.stage>svg:first-child{display:block;width:100%;height:100%;object-fit:contain}
+.stage .friend{position:absolute;left:31%;top:3%;width:38%;height:94%;filter:drop-shadow(0 10px 10px #0d123c66)}
+.phones{filter:drop-shadow(0 8px 8px #080a25a1);transform-origin:center}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:18px clamp(15px,2.2cqw,32px) 32px}
+.family{
+  min-width:0;display:grid;grid-template-rows:auto 1fr;overflow:hidden;
+  border-radius:var(--course-r3);border:1px solid color-mix(in srgb,var(--light) 23%,transparent);
+  background:linear-gradient(145deg,color-mix(in srgb,var(--light) 7%,transparent),transparent),#0b1023a8;
+  box-shadow:0 4px 18px #05092316;
+}
+.family h3{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--light);text-align:center;
+  font-size:clamp(16px,1.48cqw,20px);letter-spacing:-.015em;line-height:1.2;
+  padding:10px 14px;background:color-mix(in srgb,var(--light) 7%,transparent)}
+.family h3::before,.family h3::after{content:'';width:15%;height:1px;background:linear-gradient(90deg,transparent,var(--light));opacity:.56}
+.family h3::after{transform:scaleX(-1)}
+.tiles{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding:5px;gap:3px}
+.tiles button{
+  position:relative;display:flex;flex-direction:column;gap:6px;align-items:center;padding:10px 4px 12px;
+  border-radius:calc(var(--course-r3) - 4px);text-align:center;min-width:0;color:#f7f8ff;
+  font-size:clamp(13px,1.16cqw,16px);font-weight:620;line-height:1.24;text-wrap:balance;
+}
+.tiles button+button::before{content:'';position:absolute;top:15%;height:70%;width:1px;left:-2px;background:#fff1}
+.tiles button span{max-width:19ch;min-height:2.5em;display:grid;align-content:center}
+.symbol{width:min(100%,100px);height:47px;color:var(--light);filter:drop-shadow(0 0 11px color-mix(in srgb,var(--light) 25%,transparent))}
+.checked,.arrow{position:absolute;right:6px;top:6px;color:var(--light)}
+.arrow{opacity:0}
+.tiles button:is(:hover,:focus-visible){background:color-mix(in srgb,var(--light) 15%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--light) 52%,transparent)}
+.tiles button:is(:hover,:focus-visible) .arrow{opacity:1}
+.tiles button:is(:hover,:focus-visible) .checked{opacity:0}
+.tiles button:active{background:color-mix(in srgb,var(--light) 28%,transparent)}
+.tiles button:focus-visible{outline-offset:-3px}
+@container studio (max-width:1000px){
+  .tiles:has(>:nth-child(4)){grid-auto-flow:row;grid-template-columns:1fr 1fr}
+  .tiles:has(>:nth-child(4)) button{flex-direction:row;text-align:left;padding:6px;gap:8px}
+  .tiles:has(>:nth-child(4)) svg:first-child{width:54px;flex-shrink:0}
+}
+@container studio (max-width:825px){
+  .gallery{grid-template-columns:minmax(0,1fr);padding:12px;gap:12px}
+  .tiles button{padding-block:7px;gap:4px;font-size:14px}
+  .symbol{height:42px}
+}
+@container studio (max-width:430px){
+  .gallery{padding:10px 7px}
+  .tiles:has(>:nth-child(4)) button{flex-direction:column;text-align:center;gap:4px}
+  .tiles:has(>:nth-child(4)) svg:first-child{width:80px}
+  .tiles button{font-size:13px;padding-inline:1px;overflow-wrap:anywhere}
+  .arrow{display:none}
+  .checked{right:0;top:1px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .phones,.friend{animation:drift 5.6s ease-in-out infinite}
+  .bars rect,.spectrum rect{transform-origin:center;transform-box:fill-box}
+  .spectrum rect{animation:meter 2.1s ease-in-out infinite}
+  .tiles button:is(:hover,:focus-visible) .bars rect{animation:meter .85s ease-in-out infinite}
+  .symbol,.tiles button,.arrow{transition:transform .2s,background-color .2s,opacity .2s}
+  .tiles button:is(:hover,:focus-visible) .symbol{transform:translateY(-2px) scale(1.1)}
+}
+@keyframes meter{50%{transform:scaleY(.43)}}
+@keyframes drift{50%{transform:translateY(4px) rotate(2deg)}}
+
+@media(max-height:970px){
+ @container studio (min-width:826px){
+  .gallery{padding-block:12px 22px;gap:10px 14px}
+  .family h3{padding-block:7px;font-size:clamp(16px,1.45cqw,19px)}
+  .tiles{padding:3px}
+  .tiles button{padding:6px 4px;gap:3px}
+  .tiles button span{min-height:2.48em}
+  .symbol{height:44px}
+ }
+}
+.opening{border-radius:var(--course-r3);min-height:clamp(360px,50vh,520px);width:100%}
+.opening [data-lesson-start]{background:transparent}
+.opening [data-lesson-start]>div{color:white;display:flex;flex-direction:column;align-items:center}
+.opening [data-lesson-start]>div>p{color:#e0e6fd;max-width:62ch;text-wrap:balance}
+.opening [data-lesson-start]>div>p:first-child{color:var(--light)}
+.opening [data-lesson-start] span{background:#ffffff0f;border-color:#ffffff44}
+.opening [data-lesson-start] button{background:linear-gradient(#ffad52,#ff8825);color:#271c12}
+.opening .symbol{order:-1;width:140px;height:72px;margin-bottom:12px}

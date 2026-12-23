@@ -7,6 +7,7 @@ import { ControlToggle } from '@/components/course/control-toggle'
 import { projectSolfeo } from '@/lib/courses/learning-progress'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
+import {earId} from '@/lib/solfeo/ear-training'
 import { isFavorite, visibleSolfeoSections, SOLFEO_ID, solfeoPresentation } from '@/lib/solfeo/hybrid'
 import { CourseSequenceHeaderProvider, CourseNavigationDock, CourseSequenceContext } from './course-sequence-navigation'
 import { setLearningMode, useLearningMode } from '@/components/learning-mode/store'
@@ -18,7 +19,9 @@ export function CoursePreviewShell({sections:source,classId,sectionId,children,c
  const {records,enabled}=useJournal()
  const kids=useLearningMode()==='kids'
  const blocked=!kids&&isFavorite(sectionId)
- const visible=visibleSolfeoSections(source,kids)
+ const visible=visibleSolfeoSections(source,kids).map((section,i)=>section.id===earId?{
+  ...section,classes:section.classes.map((lesson,j)=>({...lesson,title:(i+1)+'.'+(j+1)+' · '+lesson.title}))
+ }:section)
  const sections=enabled&&courseId===SOLFEO_ID?projectSolfeo(visible,records):visible
  const readingArea=useRef<HTMLDivElement>(null)
  const shell=useRef<HTMLDivElement>(null)

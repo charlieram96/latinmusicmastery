@@ -21,6 +21,7 @@ import { cn } from '@/lib/utils'
 import { OutsideLessonFrame, useLessonFrame } from './lesson-mode/lesson-frame'
 
 interface QuizRunnerProps {
+  onRetry?: () => void
   courseBook?: boolean
   classItemId: string
   questions: QuizQuestion[]
@@ -35,7 +36,7 @@ interface QuizRunnerProps {
 }
 
 /** Shell: owns the engine and the finished flag, picks the layout mode, marks completion once. */
-export function QuizRunner({ courseBook, classItemId, questions, kind = 'Quiz', settings, nextHref = null, title }: QuizRunnerProps) {
+export function QuizRunner({ courseBook, onRetry, classItemId, questions, kind = 'Quiz', settings, nextHref = null, title }: QuizRunnerProps) {
   const { t, locale } = useTranslation()
   const learningMode = useLearningMode()
   const kindLabel = t(kind === 'Exercise' ? 'dashboard.pages.modules.exercise' : 'dashboard.pages.modules.quiz')
@@ -61,6 +62,7 @@ export function QuizRunner({ courseBook, classItemId, questions, kind = 'Quiz', 
   const restart = () => {
     submitted.current = false
     engine.reset()
+    onRetry?.()
     setFinished(false)
   }
 

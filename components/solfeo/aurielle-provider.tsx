@@ -7,6 +7,8 @@ import {hasVocalLesson,type CourseSound,type Singer} from '@/lib/solfeo/vocal-pl
 type Sound = {
   voicesEnabled?:boolean
   enableVoices?:(value:boolean)=>void
+  instrument?:string
+  selectInstrument?:(id:string)=>void
   voice:boolean
   singer:Singer
   choose?:(sound:CourseSound)=>void
@@ -20,6 +22,7 @@ const preference='lmm:solfeo:aurielle'
 
 export function AurielleProvider({id,children}:{id:string;children:ReactNode}){
   const enabled=hasVocalLesson(id)
+  const [instrument,setInstrument]=useState('')
   const [sound,setSound]=useState<CourseSound>('aurielle')
   const [unavailable,setUnavailable]=useState(false)
   useEffect(()=>{
@@ -33,11 +36,13 @@ export function AurielleProvider({id,children}:{id:string;children:ReactNode}){
   },[])
   const choose=useCallback((next:CourseSound)=>{
     window.dispatchEvent(new Event(BOOK_SOUND_STOP))
+    setInstrument('')
     setSound(next)
     try{sessionStorage.setItem(preference,next)}catch{}
   },[])
   return <Context.Provider value={{
-    voice:enabled&&sound!=='piano',singer:sound==='liam'?'liam':'aurielle',
+    instrument,selectInstrument:(id)=>{window.dispatchEvent(new Event(BOOK_SOUND_STOP));setInstrument(id)},
+    voice:enabled&&!instrument&&sound!=='piano',singer:sound==='liam'?'liam':'aurielle',
     choose:enabled?choose:undefined,unavailable,fallback:()=>setUnavailable(true),
   }}>{children}</Context.Provider>
 }

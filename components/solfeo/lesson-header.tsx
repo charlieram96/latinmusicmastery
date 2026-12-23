@@ -1,4 +1,6 @@
 'use client'
+import Link from 'next/link'
+import {LayoutGrid} from 'lucide-react'
 import {CourseSequenceHeader} from './course-sequence-navigation'
 import {bookText} from '@/lib/solfeo/book-translation'
 import { FrameHeader } from '@/components/course/frame-header'
@@ -11,12 +13,13 @@ import { ThemeToggle } from '@/components/theme-toggle'
 import { LanguageToggle } from '@/components/language-toggle'
 import { useTranslation } from '@/components/language-provider'
 
-export interface LessonHeaderContext { title: string; module: string; courseTitle?:string; editorLinks?: ReactNode }
+export interface LessonHeaderContext { earMap?:string; title: string; module: string; courseTitle?:string; editorLinks?: ReactNode }
 
 /** Shared compact heading for local student lessons and authoring previews. */
 export function LessonHeader({title,context,tabs,settings}:{title:string;context?:LessonHeaderContext;tabs:ReactNode;settings?:ReactNode}) {
  const {locale}=useTranslation(),es=locale==='es'
  const frame=useCourseNavigation()
+ if(context?.earMap)settings=<><Link href={context.earMap} aria-label={es?'Mapa y talleres':'Map and workshops'} className="inline-flex min-h-10 items-center gap-1 rounded-xl border border-orange-400 px-2 text-sm"><LayoutGrid size={16}/><span className="hidden md:inline">{es?'Mapa y talleres':'Map and workshops'}</span></Link>{settings}</>
  if(frame) return frame.header ? createPortal(
    <FrameHeader book title={bookText(context?.title??title,locale)} courseTitle={frame.title}
     courseHref={SOLFEO_ROUTE} moduleTitle={bookText(context?.module??'',locale)} moduleHref={frame.moduleHref}

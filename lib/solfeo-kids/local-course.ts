@@ -1,3 +1,4 @@
+import {earSection,earLessons,isEarTraining,earQuestions} from '../solfeo/ear-training'
 import {favoriteSection} from './favorite-section'
 import {isFavorite} from '../solfeo/hybrid'
 import {favorites} from './favorites'
@@ -38,6 +39,7 @@ export async function readKidsOutline() {
  const activeSections = new Set(classic.sections.map(section => section.id))
  const sections=outline.sections.filter(section => activeSections.has(section.id.replace('local-solfeo-kids-', 'local-solfeo-')))
  if(!sections.some(section=>isFavorite(section.id)))sections.push(favoriteSection())
+ if(!sections.some(section=>isEarTraining(section.id)))sections.push(earSection())
  return {...outline,sections}
 }
 export function rekeyQuestions(questions:QuizQuestion[],classId:string,kind='quiz') {
@@ -49,6 +51,14 @@ export async function readKidsLesson(id:string,locale:string) {
  if(index<0)return null
  const moduleNumber=Number(id.match(/-m(\d+)/)![1]),number=Number(id.slice(-2))
  let book:CourseBookLesson
+ if(isEarTraining(id)){
+  if(publishedContentEnabled())await requireSolfeoLessonAccess()
+  const lesson=earLessons[number-1], es=locale==='es'
+  book={id,module:14,number,title:lesson.title[es?0:1],
+   pages:lesson.pages.map((title,i)=>({title:title[es?0:1],blocks:[{type:'ear-training',step:i}]})),
+   practice:[],vectors:{},nextHref:classes[index+1]?KIDS_ROUTE+'?class='+classes[index+1].id:'/dashboard/courses'}
+  return {book,quiz:earQuestions(id,number,es),exercise:[]}
+ }
  if(isFavorite(id)){
   if(publishedContentEnabled())await requireSolfeoLessonAccess()
   const song=favorites[number-1]

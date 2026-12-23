@@ -1,4 +1,7 @@
 'use client'
+import {EarTracker} from '@/components/solfeo/ear-progress'
+import {useContext as useStatsContext} from 'react'
+
 import { useContainerWidth } from '@/hooks/use-container-width'
 import { QuestionImage } from './question-image'
 import { useAchievementReturnState } from '@/hooks/use-achievement-return-state'
@@ -64,16 +67,18 @@ export function FocusStage({
   const isLast = index === questions.length - 1
   const frame = useLessonFrame()
 
+  const stats=useStatsContext(EarTracker)
   const check = useCallback(() => {
     if (isGraded || !canCheck) return
     const s = engine.check(q.id)
+    stats.grade(q,answer,s)
     const streak = s >= 1 ? state.streak + 1 : 0
     playCue(cueFor(s, streak), prefs.sound)
     if (s >= 1) {
       setPop(true)
       window.setTimeout(() => setPop(false), 520)
     }
-  }, [engine, q.id, isGraded, canCheck, state.streak, prefs.sound])
+  }, [engine, q, answer, stats, isGraded, canCheck, state.streak, prefs.sound])
 
   const next = useCallback(() => {
     if (isLast) {

@@ -144,6 +144,9 @@ export interface OrderingSequenceOptions {
 // Audio question: student listens to `QuizQuestion.audio_url`, then picks a
 // choice. Choices are text OR playable clips depending on `optionMode`.
 export interface AudioChoiceOptions {
+  /** A neutral-syllable prompt synthesized from the shared local sound bank. */
+  earPitch?: string
+  earCue?: import('@/lib/solfeo/ear-training').EarCue
   optionMode: 'text' | 'audio'
   choices: { id: string; text?: string; audioUrl?: string }[]
 }

@@ -1,4 +1,8 @@
 'use client'
+import {EarStudio} from '@/components/solfeo/ear-studio'
+import {EarPage,earPractices,EarQuiz} from '@/components/solfeo/ear-training'
+import earStyles from '@/components/solfeo/ear-training.module.css'
+import {earId,isEarTraining} from '@/lib/solfeo/ear-training'
 import {FavoriteMusicPage} from './favorite-music-page'
 
 import {ActivitySound,AurielleProvider} from '@/components/solfeo/aurielle-provider'
@@ -57,6 +61,7 @@ function KidsLessonCover({complete}:{complete:boolean}) {
 function SharedLessonPage({page,settings}:{page:ManualPage;settings:DemonstrationSettings&{volume?:number}}) {
  const kids=useLearningMode()==='kids'
  const book=useContext(LessonContext)
+ if(page.blocks[0]?.type==='ear-training')return <EarPage number={book.number} step={page.blocks[0].step??0} title={page.title} settings={settings}/>
  if(book.favorite)return <FavoriteMusicPage number={book.number} settings={settings} editor={!!book.editor}/>
  if(!kids||book.courseFarewell||page.blocks.some(b=>b.vector&&(book.vectors[b.vector]?.repertoire||b.vector==='10bc05760e6b9d68')))return <ManualBookPage page={page} settings={settings}/>
  const step=page.blocks.find(b=>b.type==='interactive')?.step
@@ -77,17 +82,18 @@ export function KidsCourseExperience({resume,book,quiz,exercise,headerContext,we
  const {locale}=useTranslation(),es=locale==='es'
  const kids=useLearningMode()==='kids'
  const authored=useMemo(()=>activities?.map(activity=>function Practice(props:{onComplete:()=>void}){return <AuthoredPractice activity={activity} {...props}/>}),[activities])
- const welcomeNumber=book.chapterModule??book.module
- const theme=adventureThemes[welcomeNumber-1]??adventureThemes[0]
- const context={...headerContext,courseTitle:es?`Solfeo Aplicado · Mundo ${kids?'infantil':'clásico'}`:`Applied Solfege · ${kids?'Kids':'Classic'} world`}
+ const ear=isEarTraining(book.id)
+ const welcomeNumber=ear?(kids?12:11):book.chapterModule??book.module
+ const theme=adventureThemes[ear?11:welcomeNumber-1]??adventureThemes[0]
+ const context={...headerContext,earMap:ear&&!welcome?'?module='+earId:undefined,title:ear&&!welcome?welcomeNumber+'.'+book.number+' · '+book.title:headerContext.title,courseTitle:es?`Solfeo Aplicado · Mundo ${kids?'infantil':'clásico'}`:`Applied Solfege · ${kids?'Kids':'Classic'} world`}
  // Keep the reader at the same React position across mode changes: page, activity,
  // tempo and practice progress belong to the lesson, not to its decoration.
- return <AurielleProvider id={book.id}><ActivitySound scope={book.exam?book.id:undefined}><PulseScoreContext.Provider value={pulseScore}><LessonContext.Provider value={book.favorite?{...book,editor}:book}><AdventureThemeContext.Provider value={theme}><div className={kids?styles.course:undefined} data-kids-course={kids||undefined}>
- {welcome?(kids?<ModuleWelcome displayModule={book.displayModule} moduleNumber={welcomeNumber} favorites={!!book.favorite} {...welcome} headerContext={context}/>:<ClassicModuleWelcome displayModule={book.displayModule} moduleNumber={welcomeNumber} {...welcome} headerContext={context}/>):book.exam?
+ return <AurielleProvider id={book.id}><ActivitySound scope={book.exam?book.id:undefined}><PulseScoreContext.Provider value={pulseScore}><LessonContext.Provider value={book.favorite?{...book,editor}:book}><AdventureThemeContext.Provider value={theme}><div className={ear?[kids&&styles.course,earStyles.frame].filter(Boolean).join(' '):kids?styles.course:undefined} data-kids-course={kids||undefined}>
+ {welcome&&ear?<EarStudio moduleNumber={welcomeNumber} startHref={welcome.startHref} headerContext={context}/>:welcome?(kids?<ModuleWelcome displayModule={book.displayModule} moduleNumber={welcomeNumber} favorites={!!book.favorite} {...welcome} headerContext={context}/>:<ClassicModuleWelcome displayModule={book.displayModule} moduleNumber={welcomeNumber} {...welcome} headerContext={context}/>):book.exam?
   <LearningSession position={{course:SOLFEO_ID,lesson:book.id,title:headerContext.title,items:['exam'],current:'exam'}}>
   {book.module===1?<ModuleOneExperience questions={quiz} number={8} nextHref={book.nextHref} headerContext={context}/>:
   book.module===2?<ModuleTwoExam book={book} headerContext={context}/>:<CourseBookExam book={book} headerContext={context}/>}
   </LearningSession>:
-  <FirstSolfeoDocumentLesson resume={resume} book={book} lessonNumber={book.number} questions={quiz} authoredActivities={activities!==undefined||(book.module===3&&(book.number===2||book.number===16))} exerciseQuestions={(book.module===1||book.module===2)&&book.number===1?[]:exercise} childFriendly={kids} headerContext={context} renderPage={SharedLessonPage} renderCover={kids?KidsLessonCover:undefined} practiceRenderers={authored??(book.module===2&&book.number===1?pulsePractices:book.module===1&&book.number===1?noteNamesPractices:undefined)}/>}
+  <FirstSolfeoDocumentLesson resume={resume} renderQuiz={ear?EarQuiz:undefined} book={ear?{...book,displayModule:welcomeNumber}:book} lessonNumber={book.number} questions={quiz} authoredActivities={ear||activities!==undefined||(book.module===3&&(book.number===2||book.number===16))} exerciseQuestions={(book.module===1||book.module===2)&&book.number===1?[]:exercise} childFriendly={kids} headerContext={context} renderPage={SharedLessonPage} renderCover={kids?KidsLessonCover:undefined} practiceRenderers={ear?earPractices[book.number-1]:authored??(book.module===2&&book.number===1?pulsePractices:book.module===1&&book.number===1?noteNamesPractices:undefined)}/>}
  </div></AdventureThemeContext.Provider></LessonContext.Provider></PulseScoreContext.Provider></ActivitySound></AurielleProvider>
 }

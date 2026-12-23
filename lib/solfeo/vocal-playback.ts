@@ -1,3 +1,4 @@
+import {isEarTraining} from './ear-training'
 import type { BookAudio } from '@/components/solfeo/use-book-audio'
 import {performanceKey} from './aurielle'
 import favoriteTakes from '../solfeo-kids/favorite-takes.json'
@@ -9,7 +10,7 @@ export type CourseSound = 'piano' | Singer
 const recorded = new Set<string>([...recordings.keys,...favoriteTakes])
 const lessons = new Set<string>(recordings.lessons)
 const clips: Record<string,string> = recordings.quiz
-export const hasVocalLesson = (id='') => /^local-solfeo-kids-m13-c(0[1-9]|[1-4][0-9]|50)$/.test(id) || lessons.has(id.replace('local-solfeo-kids-', 'local-solfeo-'))
+export const hasVocalLesson = (id='') => isEarTraining(id) || /^local-solfeo-kids-m13-c(0[1-9]|[1-4][0-9]|50)$/.test(id) || lessons.has(id.replace('local-solfeo-kids-', 'local-solfeo-'))
 export function vocalUrl(key:string,singer:Singer='aurielle') {
   if (!recorded.has(key)) return null
   const version = singer === 'liam' ? '?v=grave1' : ''

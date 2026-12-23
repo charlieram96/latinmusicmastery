@@ -23,7 +23,7 @@ export interface TunerEngineOptions {
   /** Manually selected course (its notes), or null for nearest-semitone mode. */
   targetCourse: number[] | null
   /** Called for every non-null frame (the page watches `justLocked`). */
-  onFrame?: (frame: TunerFrame) => void
+  onFrame?: (frame: TunerFrame, clipped: boolean) => void
 }
 
 const WORKLET_URL = '/audio-worklets/pitch-detector-processor.js'
@@ -73,6 +73,7 @@ export function useTunerEngine(opts: TunerEngineOptions) {
   const rafRef = useRef(0)
   const levelRef = useRef(0)
   const listeningRef = useRef(false)
+  const session = useRef(0)
   const hiddenTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   const getAudioContext = useCallback((): AudioContext => {
@@ -93,12 +94,14 @@ export function useTunerEngine(opts: TunerEngineOptions) {
         targetMidi: o.targetCourse ? courseTargetMidi(o.targetCourse, hz, o.a4) : null,
       })
       store.set({ frame, level: levelRef.current, clip: peak > CLIP_PEAK })
-      if (frame && o.onFrame) o.onFrame(frame)
+      if (frame && o.onFrame) o.onFrame(frame, peak > CLIP_PEAK)
     },
     [store, tracker]
   )
 
   const teardownGraph = useCallback(() => {
+    // A permission prompt can outlive the activity that requested it.
+    session.current++
     cancelAnimationFrame(rafRef.current)
     rafRef.current = 0
     if (workletRef.current) {
@@ -179,6 +182,8 @@ export function useTunerEngine(opts: TunerEngineOptions) {
         return
       }
       teardownGraph()
+      const token = session.current
+      const cancelled = () => token !== session.current
       try {
         const audio: MediaTrackConstraints = {
           channelCount: 1,
@@ -188,10 +193,15 @@ export function useTunerEngine(opts: TunerEngineOptions) {
         }
         if (requestedDeviceId) audio.deviceId = { exact: requestedDeviceId }
         const stream = await navigator.mediaDevices.getUserMedia({ audio })
+        if (cancelled()) {
+          stream.getTracks().forEach(track => track.stop())
+          return
+        }
         streamRef.current = stream
 
         const ctx = getAudioContext()
         await ctx.resume()
+        if (cancelled()) return
         const source = ctx.createMediaStreamSource(stream)
         const highpass = ctx.createBiquadFilter()
         highpass.type = 'highpass'
@@ -201,6 +211,7 @@ export function useTunerEngine(opts: TunerEngineOptions) {
 
         try {
           await ctx.audioWorklet.addModule(WORKLET_URL)
+          if (cancelled()) return
           const node = new AudioWorkletNode(ctx, WORKLET_NAME, { numberOfOutputs: 0 })
           node.port.postMessage({ type: 'config', ...SENSITIVITY_PRESETS[optsRef.current.sensitivity] })
           node.port.onmessage = (e: MessageEvent<{ hz: number | null; clarity: number; rms: number; peak: number }>) => {
@@ -211,6 +222,7 @@ export function useTunerEngine(opts: TunerEngineOptions) {
           nodesRef.current.push(node)
           workletRef.current = node
         } catch (err) {
+          if (cancelled()) return
           console.warn('[tuner] AudioWorklet unavailable, using AnalyserNode fallback', err)
           startFallback(ctx, highpass)
         }
@@ -221,6 +233,7 @@ export function useTunerEngine(opts: TunerEngineOptions) {
         setDeviceId(current)
         try {
           const all = await navigator.mediaDevices.enumerateDevices()
+          if (cancelled()) return
           setDevices(
             all
               .filter((d) => d.kind === 'audioinput')
@@ -230,9 +243,11 @@ export function useTunerEngine(opts: TunerEngineOptions) {
           /* device list is optional */
         }
 
+        if (cancelled()) return
         listeningRef.current = true
         setStatus('listening')
       } catch (err) {
+        if (cancelled()) return
         teardownGraph()
         setErrorKind(errorKindFor(err))
         setStatus('error')

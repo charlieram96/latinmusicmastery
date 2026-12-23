@@ -1,0 +1,51 @@
+.control {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  margin:0 16px 12px;
+  gap:8px;
+  font-weight:600;
+}
+
+.control select {
+  background:var(--course-surface);
+  color:var(--course-ink);
+  border:1px solid var(--course-primary);
+  min-height:44px;
+  max-width:100%;
+  padding:4px 10px;
+  border-radius:var(--course-r2);
+}
+
+.pair {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));
+  padding:0 12px;
+  gap:12px;
+}
+
+.plot {
+  text-align:center;
+  border-radius:var(--course-r2);
+  background:var(--course-sunken);
+  border:1px solid var(--course-line);
+  padding:12px;
+  font-size:14px;
+}
+
+.plot h4 {
+  font:var(--course-head-weight) 18px/1.4 var(--course-head);
+  margin:0 0 8px;
+}
+
+.plot > svg {
+  display:block;
+  width:100%;
+  max-width:340px;
+  margin:8px auto 12px;
+}
+
+.plot > [role=status] {
+  color:var(--course-primary-text);
+  min-height:1.5em;
+}
