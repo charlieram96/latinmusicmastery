@@ -15,11 +15,12 @@ import styles from './manual-book-page.module.css'
 
 // The G major arpeggio plate on 4.3, page 3, shared by the two editions.
 export const gMajorPlate='ad0387780e02c39b'
+export const gMajorScale='b59b3ad62a5b1a5c'
 // Keep the scale immediately below the degree player in both editions of 4.3.
 export function mergeGMajorScale(classId:string,pages:ManualPage[]):ManualPage[]{
  if(classId!=='local-solfeo-m05-c20'&&classId!=='local-solfeo-kids-m05-c20')return pages
  const [degrees,scale,...following]=pages
- if(degrees?.blocks.at(-1)?.vector!=='57dab105bd7038e7'||!scale?.blocks.some(b=>b.vector==='b59b3ad62a5b1a5c'))return pages
+ if(degrees?.blocks.at(-1)?.vector!=='57dab105bd7038e7'||!scale?.blocks.some(b=>b.vector===gMajorScale))return pages
  return [{...degrees,layout:'full-width',blocks:[
   ...degrees.blocks,{type:'h',text:scale.title},...scale.blocks,
  ]},...following]
@@ -123,13 +124,13 @@ export function demonstrationChord(major:BookAudio,index:number):BookAudio{
 
 const y=(pitch:string)=>92-(staffStep(pitch)-staffStep('E4'))*8
 const bravura={fontFamily:'ChordBravura',fontSize:64}
-function ChordStaff({comparison,title,children,signature}:{signature:0|1;comparison:boolean;title:string;children:ReactNode}){
+function ChordStaff({comparison,title,children,signature,positions=false}:{signature:0|1;comparison?:boolean;positions?:boolean;title:string;children:ReactNode}){
  const meterX=signature?83:57
- const width=comparison?786:410
+ const width=positions?1000:comparison?786:410
  return <div data-staff-viewport tabIndex={0}>
-  <svg data-standard-staff viewBox={'0 0 '+width+' 162'} style={staffSize(staffDisplayWidth(width,16),width)} role="group" aria-label={title+' · 4/4'}>
+  <svg data-standard-staff viewBox={'0 0 '+width+(positions?' 240':' 162')} style={staffSize(staffDisplayWidth(width,16),width)} role="group" aria-label={title+' · 4/4'}>
    <style>{"@font-face{font-family:ChordBravura;src:url('/fonts/notation/bravura.woff2')}"}</style>
-   <g transform={comparison?'translate(0 18)':undefined}>
+   <g transform={positions?'translate(0 66)':comparison?'translate(0 18)':undefined}>
     {[28,44,60,76,92].map(line=><path key={line} d={'M6 '+line+'H'+(width-7)} stroke="currentColor" opacity=".65"/>)}
     <text fill="currentColor" style={bravura}>
      <tspan x="10" y="76">{'\uE050'}</tspan>{signature===1&&<tspan x="57" y="28">{'\uE262'}</tspan>}
@@ -265,5 +266,127 @@ function ChordPanel({lesson,arpeggio,dominant,settings,showNames,children,compar
     onClick={()=>player.playing?stop():void player.play(score,key,undefined,{key,bpm:score.bpm})}>{children}</ListenExampleCard>
    {player.error&&<p role="alert">{es?'No se pudo iniciar el sonido. Inténtalo de nuevo.':'Audio could not start. Try again.'}</p>}
   </div>
+ </section>
+}
+
+// Revoice the existing four-note examples. Each position is an isolated chord.
+export function chordPositions(arpeggio:BookAudio,dominant:boolean){
+ const base=blockChord(arpeggio,dominant)
+ const size=dominant?4:3
+ return Array.from({length:size+1},(_,position)=>{
+  const events=arpeggio.events.slice(0,4).map((_,visualIndex)=>{
+   const offset=position+visualIndex
+   const tone=arpeggio.events[offset%size]
+   const pitch=offset<size?tone.pitch:offset===size*2?transpose(tone.pitch,'15P'):transpose(tone.pitch,'8P')
+   return {pitch,frequency:lessonNote(pitch).frequency,start:0,duration:base.duration,visualIndex,gain:tone.gain/2}
+  })
+  return {...base,events}
+ })
+}
+
+function positionName(index:number,last:number,es:boolean){
+ if(index===last)return es?'Fundamental (8ª)':'Root (octave)'
+ return (es?['Fundamental','1ª inversión','2ª inversión','3ª inversión']:['Root position','1st inversion','2nd inversion','3rd inversion'])[index]
+}
+
+// Offset adjacent C and D heads in the inverted seventh so both stay visible.
+function Stack({score,active}:{score:BookAudio;active:number[]}){
+ const steps=score.events.map(event=>y(event.pitch))
+ const adjacent=steps.findIndex((step,i)=>i>0&&steps[i-1]-step===8)
+ const offsets=steps.map((_,i)=>adjacent<0?0:i===adjacent?14:-14)
+ return <>
+  {[108,124,12,-4].map(line=>{
+   const onLine=steps.findIndex(step=>line>92?step>=line:step<=line)
+   if(onLine<0)return null
+   return <path key={line} stroke="currentColor" strokeWidth="1.6" d={'M'+(offsets[onLine]-22)+' '+line+'h44'}/>
+  })}
+  {steps.map((step,i)=><g key={i} data-sounding={active.includes(i)||undefined} style={{color:active.includes(i)?'var(--notation-accent)':undefined}}>
+   <RhythmGlyph index={0} centerHead x={offsets[i]} y={step} size={60}/>
+  </g>)}
+ </>
+}
+
+type PositionsProps=Pick<ChordProps,'arpeggio'|'dominant'|'settings'|'showNames'>
+function Positions({arpeggio,dominant,settings,showNames}:PositionsProps){
+ const {es}=useBookTranslation()
+ const [selected,setSelected]=useState(0)
+ const scores=chordPositions(arpeggio,dominant)
+ const score=scores[selected]
+ const title=dominant?(es?'Re7 · Séptima de dominante (V7)':'D7 · Dominant seventh (V7)'):(es?'Sol mayor · Tríada perfecta mayor (I)':'G major · Major triad (I)')
+ const key=gMajorPlate+(dominant?':positions-V7':':positions-I')
+ const demo=useNoteDemonstration(settings)
+ const player=useBookAudio(settings.volume,()=>{demo.stop();settings.onDemoStart?.()},settings.bpm)
+ const active=demo.active===null?player.active:[demo.active]
+ const stop=()=>{demo.stop();player.stop()}
+ const choose=(i:number)=>{
+  if(i===selected&&player.playing){stop();return}
+  setSelected(i)
+  void player.play(scores[i],key,undefined,{key,bpm:scores[i].bpm})
+ }
+ const span=(985-110)/scores.length
+ const label=(i:number)=>positionName(i,scores.length-1,es)
+ return <section className={styles.listeningExample} aria-label={title}>
+  <div className={styles.exampleHeader}>
+   <h3>{title}</h3>
+   <p>{dominant
+    ?es?'Re sigue siendo la fundamental. Escucha cómo cambia el bajo de Re a Fa♯, La y Do. Con Do en el bajo, la séptima del acorde, se forma la tercera inversión.':'D remains the root. Listen as the bass changes from D to F♯, A and C. With C, the seventh, in the bass, the chord is in third inversion.'
+    :es?'La tríada tiene dos inversiones. Aquí repetimos el bajo una octava más arriba para que suenen cuatro voces. Al volver a Sol en el bajo recuperamos el estado fundamental.':'The triad has two inversions. Doubling the bass an octave higher gives us four voices. When G returns to the bass, the chord is back in root position.'}</p>
+  </div>
+  <ChordStaff signature={1} title={title} positions>
+   {scores.map((chord,i)=>{
+    const current=i===selected
+    const pitches=chord.events.map(e=>pitchLabel(e.pitch,es))
+    const ink=current?'var(--notation-accent)':'var(--manual-green)'
+    return <g key={i} transform={'translate('+(110+span*(i+.5))+' 0)'}>
+     {i>0&&<path stroke="currentColor" d={'M'+(-span/2)+' 28v64'}/>}
+     <g tabIndex={0} role="button" aria-pressed={current} style={{cursor:'pointer'}}
+      aria-label={(es?'Escuchar ':'Play ')+label(i)+' · '+pitches.join(' ')}
+      onClick={()=>choose(i)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(i)}}}>
+      <rect x={1-span/2} y="-62" width={span-2} height="232" rx="10" fill="transparent"/>
+      <text textAnchor="middle" fontWeight="700" fontSize="17" y="-40" fill={ink}>{label(i)}</text>
+      <Stack score={chord} active={current?active:[]}/>
+      {showNames&&<text textAnchor="middle" y="161" fontSize="16" fill="currentColor">
+       {pitches.map((pitch,n)=><tspan key={pitch} fontWeight={n?400:700} fill={n?'currentColor':ink}>{(n?' · ':'')+pitch.replace(/\d+$/,'')}</tspan>)}
+      </text>}
+     </g>
+    </g>
+   })}
+  </ChordStaff>
+  <div className={styles.examplePlayback}>
+   <ScalePianoReference kind="chord" notes={score.events} active={active} onStop={stop} onNote={index=>{
+    const {pitch,frequency}=score.events[index]
+    player.stop()
+    void demo.play([{pitch,frequency,beats:4,index}],{preview:true})
+   }}/>
+   <ListenExampleCard bpm={player.tempoFor(score.bpm,key)} playing={player.playing} title={es?'Reproducir':'Play'}
+    detail={player.count?(es?'Cuenta previa · ':'Count-in · ')+player.count:label(selected)} onClick={()=>choose(selected)}/>
+   {player.error&&<p role="alert">{es?'No se pudo iniciar el sonido. Inténtalo de nuevo.':'Audio could not start. Try again.'}</p>}
+  </div>
+ </section>
+}
+
+export function GMajorRecap({tonic,dominant,settings,showNames,children}:Pick<ChordProps,'settings'|'showNames'|'children'>&{tonic:BookAudio;dominant:BookAudio}){
+ const {es}=useBookTranslation()
+ const title=es?'Ejemplo 5 · Resumen de la escala de Sol mayor':'Example 5 · G major scale review'
+ return <section className={styles.listeningExamples} aria-label={title}>
+  <div className={styles.listeningExample}>
+   <div className={styles.exampleHeader}>
+    <h3>{title}</h3>
+    <p>{es?'Recorre la escala al subir y al bajar. Recuerda que la armadura de Sol mayor lleva Fa♯.':'Follow the scale up and down. Remember that the key signature of G major has F♯.'}</p>
+   </div>
+   {children}
+  </div>
+  <div className={styles.exampleHeader}>
+   <h3>{es?'¿Qué es una inversión?':'What is an inversion?'}</h3>
+   <div className={styles.bookProse}>
+    {es?<div>El <b>bajo</b> es la nota más grave del acorde. Cuando la fundamental está en el bajo, el acorde está en <b>estado fundamental</b>. Si la nota más grave es otra nota del acorde, tenemos una <b>inversión</b>. La fundamental sigue siendo la misma.</div>
+     :<div>The <b>bass</b> is the lowest note of a chord. When the root is in the bass, the chord is in <b>root position</b>. When another chord tone is in the bass, we have an <b>inversion</b>. The root stays the same.</div>}
+    {es?<div>En las tríadas mayores y menores, la <b>primera inversión</b> lleva la tercera en el bajo y la <b>segunda inversión</b> lleva la quinta. El acorde de séptima de dominante admite además una <b>tercera inversión</b>, con la séptima en el bajo.</div>
+     :<div>In major and minor triads, <b>first inversion</b> puts the third in the bass and <b>second inversion</b> puts the fifth there. A dominant seventh chord also has a <b>third inversion</b>, with the seventh in the bass.</div>}
+   </div>
+   <p className="pt-3">{es?'Toca cada posición y escucha la nota más grave. Lee las notas de abajo hacia arriba.':'Select each position and listen for the lowest note. Read the notes from bottom to top.'}</p>
+  </div>
+  <Positions arpeggio={tonic} dominant={false} settings={settings} showNames={showNames}/>
+  <Positions arpeggio={dominant} dominant settings={settings} showNames={showNames}/>
  </section>
 }

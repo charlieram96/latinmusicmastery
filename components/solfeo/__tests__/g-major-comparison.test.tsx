@@ -2,7 +2,7 @@ import {readFileSync} from 'node:fs'
 import {it,expect} from 'vitest'
 import {lessonPageTitles} from '@/lib/solfeo/lesson-page-titles'
 import {renderToStaticMarkup} from 'react-dom/server'
-import {chordLesson,DominantIntro,TriadGuide,gMajorPlate,comparisonPage,blockChord,demonstrationChord,mergeGMajorScale} from '../g-major-comparison'
+import {chordLesson,DominantIntro,TriadGuide,chordPositions,gMajorScale,gMajorPlate,comparisonPage,blockChord,demonstrationChord,mergeGMajorScale} from '../g-major-comparison'
 import {bookAudioSections,bookAudioTimeline} from '@/lib/solfeo/book-audio-timeline'
 import {lessonNote} from '@/lib/solfeo/notes'
 import type {ManualPage} from '../manual-book-page'
@@ -127,4 +127,28 @@ it('names both intervals from the root of each demonstration triad in both langu
  expect(en).toContain('Minor third (G–B♭) and perfect fifth (G–D).')
  expect(en).toContain('Minor third (G–B♭) and diminished fifth (G–D♭).')
  expect(en).toContain('Major third (G–B) and augmented fifth (G–D♯).')
+})
+
+it.each(editions)('reviews the existing G scale and rotates the bass without changing the chord in %s',base=>{
+ const book=JSON.parse(readFileSync('local-artifacts/'+base+'-m05-c20.json','utf8'))
+ expect(book.vectors[gMajorScale].continuousScale).toBeTruthy()
+ const [tonic,dominant]=bookAudioSections(book.vectors[gMajorPlate].audio,gMajorPlate)
+ const triads=chordPositions(tonic,false),sevenths=chordPositions(dominant,true)
+ expect(triads.map(chord=>chord.events.map(e=>e.pitch))).toEqual([
+  ['G3','B3','D4','G4'],['B3','D4','G4','B4'],['D4','G4','B4','D5'],['G4','B4','D5','G5']
+ ])
+ expect(sevenths.map(chord=>chord.events.map(e=>e.pitch))).toEqual([
+  ['D4','F#4','A4','C5'],['F#4','A4','C5','D5'],['A4','C5','D5','F#5'],
+  ['C5','D5','F#5','A5'],['D5','F#5','A5','C6']
+ ])
+ for(const chord of [...triads,...sevenths]){
+  const {score,precount}=bookAudioTimeline(chord,100)
+  expect(precount).toBeCloseTo(2.4)
+  score.events.forEach((note,i)=>{
+   expect(note.start).toBe(0)
+   expect(note.visualIndex).toBe(i)
+   expect(note.duration).toBeCloseTo(2.4)
+   expect(note.frequency).toBe(lessonNote(note.pitch).frequency)
+  })
+ }
 })
