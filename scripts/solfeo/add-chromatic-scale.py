@@ -68,12 +68,58 @@ intro=[
  para('<b>Nota aclaratoria.</b> Una octava es la distancia entre una nota y la siguiente del mismo nombre y alteración en sentido ascendente o descendente. Por ejemplo, de Do4 a Do5 hay una octava. En la escala cromática, si contamos ambos Do, escribimos trece notas.',
       '<b>Note.</b> An octave is the distance from a note to the next note with the same name and accidental, going up or down. For example, C4 to C5 is one octave. Counting both Cs, we write thirteen notes in the chromatic scale.'),
 ]
-book={'id':'local-solfeo-m03-c14','module':3,'number':14,'displayNumber':1,'title':title,'lessonOnly':True,'sharedPlaybackControls':True,'pages':[{'title':title,'layout':'source-sections','blocks':intro+[block]}],'practice':[],'questions':[],'vectors':{accidental_id:accidental_vector,k:v},'nextHref':'/solfeo-preview?class=local-solfeo-m03-c01','sources':['https://odp.library.tamu.edu/stepstomusictheory/chapter/more-basics/']}
+# Compact reference: six whole notes in one staff, one measure per pitch.
+octave_id='m03-c14-octave-pairs'
+octave_pitches=('C4','C5','E4','E5','F4','F5')
+octave_block={'type':'diagram','kind':'score','height':66,'rows':[{
+ 'meter':'4/4','space':6.8,'topOffset':45,'centerWholeMeasures':True,
+ 'bars':[[{'pitch':pitch,'dur':1}] for pitch in octave_pitches],'barStyles':{'5':'final'}}]}
+original_width=api['ns']['CW']
+try:
+ api['ns']['CW']=354
+ octave_vector=copy.deepcopy(api['assets'][api['vector'](octave_block)])
+finally:
+ api['ns']['CW']=original_width
+octave_block['vector']=octave_id
+octave_vector.update(illustrationOnly=True,showPlaybackNames=False)
+octave_label=tr('1 octava','1 octave')
+for note,syllable in zip(octave_vector['notes'],('Do4','Do5','Mi4','Mi5','Fa4','Fa5')):
+ # Bravura whole-note midpoint in place of the renderer's quarter-note hit anchor.
+ note['x']=round(note['x']-4+211*6.8*4/1000,4)
+ label=tr(syllable,note['pitch'])
+ octave_vector['svg']+=f'<text x="{note["x"]}" y="81" text-anchor="middle" font-size="9" fill="#252723">{label}</text>'
+for i in (0,2,4):
+ left,right=[note['x'] for note in octave_vector['notes'][i:i+2]]
+ octave_vector['svg']+=f'<path d="M{left} 21V16H{right}V21" fill="none" stroke="#df670b" stroke-width=".85"/><text x="{(left+right)/2}" y="11" text-anchor="middle" font-size="8" fill="#df670b">{octave_label}</text>'
+def chromatic_question(prompt,choices,correct,feedback):
+ return dict(question_es=prompt[0],question_en=prompt[1],choices=[dict(es=a,en=b) for a,b in choices],
+             correct=correct,explanation_es=feedback[0],explanation_en=feedback[1],sourcePage=2)
+questions=[
+ chromatic_question(
+  ('¿Qué distancia separa dos sonidos consecutivos de la escala cromática?','How far apart are consecutive pitches in the chromatic scale?'),
+  [('Un tono','A whole step'),('Un semitono','A half step'),('Una octava','An octave')],1,
+  ('En el piano avanzas a la tecla inmediata, sea blanca o negra. Esa distancia es un semitono.','Move to the adjacent piano key, white or black. That distance is a half step.')),
+ chromatic_question(
+  ('En el modelo ascendente de esta clase, ¿qué nota va entre Fa4 y Sol4?','In this lesson’s ascending model, which note goes between F4 and G4?'),
+  [('Fa♯4','F♯4'),('Fa♭4','F♭4'),('Sol♯4','G♯4')],0,
+  ('Subimos un semitono desde Fa4 hasta Fa♯4 y otro hasta Sol4.','We go up a half step from F4 to F♯4 and another to G4.')),
+ chromatic_question(
+  ('Al bajar desde Si4 hasta La4 con el modelo de la clase, ¿qué nota falta entre ambas?','Going down from B4 to A4 as shown in the lesson, which note goes between them?'),
+  [('La♭4','A♭4'),('Si♯4','B♯4'),('Si♭4','B♭4')],2,
+  ('El bemol baja Si4 un semitono. El recorrido es Si4, Si♭4 y La4.','A flat lowers B4 by a half step. The notes are B4, B♭4 and A4.')),
+ chromatic_question(
+  ('Al subir por la escala cromática de Do4 a Do5, ¿cuántas notas escribes si incluyes ambos Do?','How many notes do you write going up the chromatic scale from C4 to C5, including both Cs?'),
+  [('Doce','Twelve'),('Trece','Thirteen'),('Ocho','Eight')],1,
+  ('Partes de Do4 y avanzas doce semitonos hasta Do5. Con la nota inicial escribes trece notas.','Start on C4 and move up twelve half steps to C5. Including the starting note gives thirteen notes.')),
+]
+def chromatic_items(item):
+ return [dict(item,id=item['class_id']+'-'+kind.lower(),item_type=kind,order_index=i) for i,kind in enumerate(['VIDEO','EXERCISE','QUIZ'])]
+book={'id':'local-solfeo-m03-c14','module':3,'number':14,'displayNumber':1,'title':title,'lessonOnly': False, 'chromaticPractice': True, 'replaceLegacyQuiz': True, 'dictationPracticeOnly': True,'sharedPlaybackControls':True,'pages':[{'title':title,'layout':'source-sections','blocks':intro+[octave_block,block]}],'practice':[],'questions':questions,'vectors':{accidental_id:accidental_vector,octave_id:octave_vector,k:v},'nextHref':'/solfeo-preview?class=local-solfeo-m03-c01','sources':['https://odp.library.tamu.edu/stepstomusictheory/chapter/more-basics/']}
 classic=R/'local-artifacts/solfeo-course';kids=R/'local-artifacts/solfeo-infantil-course'
 for root,iskids in [(classic,False),(kids,True)]:
  outline=json.loads((root/'structure.json').read_text());module=next(m for m in outline['sections'] if m['id'].endswith('-m03'));prefix='local-solfeo-kids-' if iskids else 'local-solfeo-';cid=prefix+'m03-c14'
  module['classes']=[c for c in module['classes'] if c['id']!=cid]
- c=copy.deepcopy(module['classes'][1]);c.update(id=cid,title_es=title,title=trdata[title]);item=copy.deepcopy(c['items'][0]);item.update(id=cid+'-video',class_id=cid,title_es=title,title=trdata[title],order_index=0);c['items']=[item];module['classes'].insert(0,c)
+ c=copy.deepcopy(module['classes'][1]);c.update(id=cid,title_es=title,title=trdata[title]);item=copy.deepcopy(c['items'][0]);item.update(id=cid+'-video',class_id=cid,title_es=title,title=trdata[title],order_index=0);c['items']=chromatic_items(item);module['classes'].insert(0,c)
  for i,c in enumerate(module['classes']):
   c['order_index']=i
   for field in ['title','title_es']:
