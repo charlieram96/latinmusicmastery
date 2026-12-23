@@ -47,6 +47,18 @@ export function minorDegreeVector(id:string,vectors:Record<string,Vector>,es:boo
  return {...template,notes,svg,audio:{...template.audio,events}}
 }
 
+function melodicMinorNote(es:boolean){
+ return (es?[
+  'En las tres formas de Mi menor (natural, armónica y melódica), los grados I, III y V son siempre Mi, Sol y Si. Por eso, la tríada perfecta menor (Mi–Sol–Si), su arpegio y sus inversiones se tocan igual en las tres.',
+  '¿Qué cambia en el acorde del quinto grado? En Mi menor natural se forma Si menor séptima (Si–Re–Fa♯–La). En la menor armónica y en la melódica ascendente elevamos el VII grado un semitono. El Re se convierte en Re♯, la sensible que nos lleva a Mi.',
+  'Con Re♯, la tríada de Si menor pasa a ser mayor (Si–Re♯–Fa♯). Al añadir La, la séptima menor de Si, obtenemos el acorde de séptima de dominante o quinto siete (V7). Por eso, en ambas formas tocamos el mismo arpegio de Si7 que practicamos en la página 4 (Si–Re♯–Fa♯–La).',
+ ]:[
+  'In all three forms of E minor (natural, harmonic and melodic), degrees I, III and V are always E, G and B. That is why the minor triad (E–G–B), its arpeggio and its inversions are played the same way in all three.',
+  'What changes in the chord on the fifth degree? In E natural minor we get B minor seventh (B–D–F♯–A). In harmonic minor and ascending melodic minor, we raise the seventh degree by a half step. D becomes D♯, the leading tone that draws us toward E.',
+  'That change turns the B minor triad into B major (B–D♯–F♯). Adding A, a minor seventh above B, gives us the dominant seventh chord (V7). In both harmonic minor and ascending melodic minor, we play the same B7 arpeggio we practiced on page 4 (B–D♯–F♯–A).',
+ ]).join('\n\n')
+}
+
 function minorScalePage(page:ManualPage,scale:string,es:boolean):ManualPage{
  const melodic=scale===eMelodicMinorScale
  const explanation=melodic
@@ -54,7 +66,7 @@ function minorScalePage(page:ManualPage,scale:string,es:boolean):ManualPage{
      :'The leading tone <b>D♯</b> leads up to E by a half step. Raising degree VI to <b>C♯</b> reduces the augmented second from C to D♯ to a whole step. Sing <b>B–C♯–D♯–E</b> and listen for two whole steps followed by a half step. On the way down from E, the melody moves away from the tonic and no longer needs the leading tone to approach it.'
   :es?'Compara el VII grado con el de Mi menor natural. De Re a Mi hay un tono. Al elevar Re a <b>Re♯</b>, queda solo un semitono hasta la tónica. Escucha cómo la sensible tiende a resolver en Mi.'
      :'Compare degree VII with E natural minor. D to E is a whole step. Raising D to <b>D♯</b> leaves only a half step to the tonic. Listen for the pull of the leading tone toward E.'
- const note=es
+ const note=melodic?melodicMinorNote(es):es
   ?'La tríada de Mi menor (Mi–Sol–Si), su arpegio y sus inversiones se conservan en las tres formas. La menor armónica y la melódica ascendente comparten la séptima de dominante (V7) y su arpegio de Si7 (Si–Re♯–Fa♯–La). Con Re natural, el acorde del quinto grado es Si menor séptima (Si–Re–Fa♯–La).'
   :'The E minor triad (E–G–B), its arpeggio and its inversions are the same in all three forms. The dominant seventh chord and its arpeggio use B–D♯–F♯–A (B7) in both harmonic minor and ascending melodic minor. Using D natural as in natural minor gives B minor seventh (B–D–F♯–A).'
  return {...page,layout:'full-width',blocks:[
