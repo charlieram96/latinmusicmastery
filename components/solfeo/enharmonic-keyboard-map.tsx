@@ -1,4 +1,5 @@
 'use client'
+import {modelTypography} from './model-typography'
 import {useState,type ReactNode} from 'react'
 import {lessonNote} from '@/lib/solfeo/notes'
 import {notationInk} from '@/lib/solfeo/notation-ink'
@@ -26,7 +27,7 @@ export function EnharmonicKeyboardMap({vector,settings,prose}:{vector:{svg:strin
  <p className={s.hint}>{es?'Toca una nota o su nombre: se iluminan sus tres escrituras equivalentes y la tecla que comparten. Usa las teclas blancas de Do mayor.':'Tap a note or its name: its three equivalent spellings and their shared key light up. Use the white keys of C major.'}</p>
  <div className={s.controls}>{[0,1,2].map((r)=><Button key={r} variant="outline" onClick={()=>void playRow(r)}>{es?['Escuchar naturales','Escuchar sostenidos','Escuchar bemoles'][r]:['Play naturals','Play sharps','Play flats'][r]}</Button>)}{demo.playing&&<Button onClick={demo.stop}>{es?'Detener':'Stop'}</Button>}<span role="status">{demo.count?`${es?'Cuenta previa':'Count-in'}: ${demo.count}`:''}</span></div>
  <div className={s.scroll} role="region" tabIndex={0} aria-label={es?'Pentagramas y piano; desliza para ver todo':'Staves and piano; scroll to see all'}>
- <svg viewBox="0 0 595.28 510" className={s.board} role="group" aria-label={es?'Tres escrituras y un teclado':'Three spellings and one keyboard'}>
+ <svg ref={modelTypography.ref} viewBox="0 0 595.28 510" className={[s.board,modelTypography.className].join(" ")} role="group" aria-label={es?'Tres escrituras y un teclado':'Three spellings and one keyboard'}>
  <g dangerouslySetInnerHTML={{__html:notationInk(translateSvg(vector.svg))}}/>
  {whites.map((p,i)=><g key={p} role="button" tabIndex={0} aria-label={`${es?'Tecla':'Key'} ${label(p)}`} onClick={()=>void playNote(p,0)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();void playNote(p,0)}}}><rect x={98+i*58} y="55" width="58" height="95" rx="2" fill={lessonNote(p).midi===midi?(playing?'#f6a83d':'#f6d49b'):'#fffaf1'} stroke="#555963" strokeWidth=".9"/><text x={127+i*58} y="138" textAnchor="middle" fill="#252730" fontSize="10" fontWeight="700">{label(p)}</text></g>)}
  {blacks.map(([p,i])=><g key={p} aria-hidden="true"><rect x={98+(i+1)*58-17} y="55" width="34" height="60" rx="2" fill="#191c22" stroke="#555963" strokeWidth=".9"/><rect x={98+(i+1)*58-13} y="58" width="26" height="4" rx="1.5" fill="#393e49"/></g>)}

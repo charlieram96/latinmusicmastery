@@ -1,4 +1,5 @@
 'use client'
+import {modelTypography} from './model-typography'
 import {staffSize} from '@/lib/solfeo/staff-display'
 import {RhythmGlyph} from './rhythm-value-symbol'
 import {useBookTranslation} from './use-book-translation'
@@ -16,8 +17,8 @@ export function MetricUnitsChart({meter}:{meter?:string}){
  {meters.filter(m=>!meter||m.meter===meter).map(m=>{const start=205,end=725,span=end-start,center=(start+end)/2;return <figure key={m.meter} className={`${surface.surface} rounded-xl border border-orange-500 p-4`}>
  <figcaption className="mb-3 font-semibold text-orange-500">{m.meter} · {m.meter==='2/2'?<>{es?'Compás partido':'Cut time'} (<span className={bookStyles.cutTimeSign}>𝄵</span>)</>:es?(m.parts===3?'Dos tiempos de negra con puntillo':'Tiempos de negra'):(m.parts===3?'Two dotted-quarter beats':'Quarter-note beats')}</figcaption>
  <div data-staff-viewport tabIndex={0} role="region" aria-label={`${m.meter} · ${es?'Compás, tiempos y subdivisiones':'Measure, beats and subdivisions'}`}>
- <svg data-standard-staff viewBox="0 0 760 315" role="img" aria-label={`${m.meter}: ${labels.join(', ')}`} style={staffSize(720,'none')}>
- {labels.map((label,i)=><text key={label} x="8" y={66+i*100} fill="currentColor" fontSize="14">{label}</text>)}
+ <svg {...modelTypography} data-standard-staff viewBox="0 0 760 315" role="img" aria-label={`${m.meter}: ${labels.join(', ')}`} style={staffSize(720,'none')}>
+ {labels.map((label,i)=><text key={label} x="8" y={66+i*100} fill="currentColor" data-model-text="body">{label}</text>)}
  <g stroke="var(--notation-guide)" strokeWidth="1" fill="none">
  <path d={`M${center} 78 V94 M${start+span/(2*m.beats)} 94 H${end-span/(2*m.beats)}`}/>
  {Array.from({length:m.beats},(_,i)=>{const x=start+span*(i+.5)/m.beats;return <path key={i} d={`M${x} 94 V119`}/>})}
@@ -29,7 +30,7 @@ export function MetricUnitsChart({meter}:{meter?:string}){
  <path d={`M${x} 194 V209 M${a+(b-a)/(2*m.parts)} 209 H${b-(b-a)/(2*m.parts)}`} stroke="var(--notation-guide)" fill="none"/>
  {Array.from({length:m.parts},(_,j)=>{const nx=a+(b-a)*(j+.5)/m.parts;return <g key={j}><path d={`M${nx} 209 V227`} stroke="var(--notation-guide)" fill="none"/><RhythmGlyph index={m.meter==='2/2'?2:3} x={nx} y={269} size={32} centerHead/></g>})}
  <path d={`M${a+10} 282 v6 H${b-10} v-6`} stroke="var(--notation-accent)" fill="none"/>
- <text x={x} y="307" textAnchor="middle" fontSize="12" fill="currentColor">{m.parts} {m.meter==='2/2'?(es?'negras':'quarter notes'):(es?'corcheas':'eighth notes')}</text>
+ <text x={x} y="307" textAnchor="middle" data-model-text="caption" fill="currentColor">{m.parts} {m.meter==='2/2'?(es?'negras':'quarter notes'):(es?'corcheas':'eighth notes')}</text>
  </g>})}
  </svg></div></figure>})}
  {!meter&&<p>{es?'En 3/4 y 6/8 la blanca con puntillo llena el compás, pero los tiempos se organizan de forma distinta: tres negras en 3/4 y dos negras con puntillo en 6/8.':'In both 3/4 and 6/8 a dotted half fills the measure, but the beats differ: three quarters in 3/4 and two dotted quarters in 6/8.'}</p>}

@@ -1,4 +1,5 @@
 'use client'
+import {modelTypography} from './model-typography'
 import {PracticeCompletionButton} from './practice-completion-button'
 import {staffDisplayWidth,staffSize} from '@/lib/solfeo/staff-display'
 import {notationInk} from '@/lib/solfeo/notation-ink'
@@ -22,7 +23,7 @@ export function ReadingSingPractice({routine,onComplete}:{routine:number;onCompl
   <p>{es?'1. Escribe los nombres debajo de las notas. Cada redonda dura cuatro tiempos y llena un compás. Puedes consultar el modelo sin calificación.':'1. Name the notes below. Each whole note lasts four beats and fills one measure. Consult the model without grading.'}</p>
   <label className="flex items-center gap-2"><input type="checkbox" checked={hints} onChange={e=>setHints(e.target.checked)}/>{es?'Mostrar modelo de nombres':'Show name model'}</label>
   {entry.rows.map((row,r)=><div key={r} data-staff-viewport tabIndex={0} className="rounded-xl border p-2"><div className="mx-auto" style={staffSize(staffDisplayWidth(row.width-40,6.8))}>
-   <svg data-standard-staff viewBox={`20 10 ${row.width-40} 110`} role="img" aria-label={es?`Pentagrama: compases ${r*4+1} a ${r*4+4}`:`Staff: measures ${r*4+1} to ${r*4+4}`} style={{width:'100%',maxWidth:'none',height:'auto'}}>
+   <svg {...modelTypography} data-standard-staff viewBox={`20 10 ${row.width-40} 110`} role="img" aria-label={es?`Pentagrama: compases ${r*4+1} a ${r*4+4}`:`Staff: measures ${r*4+1} to ${r*4+4}`} style={{width:'100%',maxWidth:'none',height:'auto'}}>
     <g dangerouslySetInnerHTML={{__html:notationInk(row.svg)}}/>
     {row.notes.map((n,i)=><g key={i}>{sound.active.includes(r*4+i)&&<circle cx={n.x} cy={n.y} r={12} fill="#ff820033" stroke="#ff8200"/>}{hints&&<text x={n.x} y={96} textAnchor="middle" fill="currentColor" fontSize={9}>{names[n.pitch[0]]}</text>}</g>)}
    </svg>

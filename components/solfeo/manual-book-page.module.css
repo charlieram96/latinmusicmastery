@@ -350,7 +350,8 @@
 /* Shared section hierarchy for lesson and practice examples. */
 .sheet.sheet h3,
 .sheet[data-book=true] .illustrated h3{
- font-size:clamp(21px,1.65vw,25px);
+ font-size:20px;
+ font-family:"LMM Label Accidentals",var(--font-montserrat,Arial),sans-serif;
  line-height:1.3;
 }
 .sheet .blocks > * + h3,
@@ -459,4 +460,14 @@
     }
     & > :last-child { grid-column:1 / -1; margin-top:26px; }
   }
+}
+
+/* Match instructional copy across manual and practice models. */
+.sheet [data-lesson-prose=true],
+.sheet .exampleHeader > p,
+.sheet .exampleHeader > .bookProse,
+.sheet .diagramCaption .bookProse {
+  font-family:"LMM Label Accidentals",var(--font-inter,Arial),sans-serif;
+  font-size:var(--lesson-reading-size,17px);
+  line-height:var(--lesson-reading-leading,1.7);
 }

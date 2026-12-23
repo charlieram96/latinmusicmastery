@@ -1,9 +1,24 @@
 import {centerWholeNoteLedgers} from './ledger-alignment'
+// Semantic text roles for the lesson drawings. Never style music symbols,
+// time signatures, dynamic markings or Roman numerals as explanatory prose.
+function modelTextRole(tag: string, text: string) {
+ const size = Number(tag.match(/font-size="([\d.]+)"/)?.[1])
+ if (!size || !/[a-záéíóúñ]{2}/i.test(text) || /^(?:[IVX]+|(?:Do|Re|Mi|Fa|Sol|La|Si|[A-G])[♮♯♭𝄪𝄫#b]*\d*|p{1,3}|f{1,3}|m[pf]|sfz?)$/u.test(text.trim())) return
+ if (/fill="#(?:f58215|df670b|f28c18|e77b13|65bca5)"/i.test(tag)) {
+  if (size >= 12) return text.includes('=') ? 'summary' : 'title'
+  return 'label'
+ }
+ if (/fill="#265b4d"/i.test(tag) && size >= 8.5 && tag.includes('font-weight="700"')) return 'body'
+ if (/fill="#(?:252723|686d67)"/i.test(tag) && size <= 10 && !tag.includes('font-weight="700"') && text.includes(' ')) return 'caption'
+}
+
 /** Normalize imported monochrome engraving without recoloring learning highlights. */
 export function notationInk(svg: string): string {
  return centerWholeNoteLedgers(svg).replace(/(<text\b[^>]*>)([^<]*)(<\/text>)/g,(_match,open,text,close)=>{
   const degrees=text.replace(/(:\s*)i(?=\s*[·:–-])/g,'$1I')
-  // Imported labels use engraving units; preserve their scale relative to the staff.
+  const role=modelTextRole(open,text)
+  if(role)open=open.replace('<text ', '<text data-model-text="'+role+'" ')
+  // Keep the engraving fallback for symbols and non-model consumers.
   if (/fill="#(?:f58215|df670b|f28c18)"/i.test(open)) {
    open=open.replace(/fill="#[^"]+"/,'fill="var(--notation-annotation)"')
     .replace(/font-size="([\d.]+)"/,(_attr:string,size:string)=>`font-size="${Number(size)*1.2}"`)

@@ -1,4 +1,5 @@
 'use client'
+import {modelTypography} from './model-typography'
 import {useState} from 'react'
 import {useBookTranslation} from './use-book-translation'
 import {RhythmValueSymbol,RhythmGlyph} from './rhythm-value-symbol'
@@ -21,12 +22,12 @@ export function TimeSignatureExplanation({settings}:{settings:DemonstrationSetti
  return <section className="my-6 rounded-2xl border border-primary/20 bg-primary/5 p-4 sm:p-6" aria-label={es?'Cómo leer la cifra de compás':'How to read a time signature'}>
   <div className={styles.topDiagrams}><div>
   <h3 className="!mt-0 text-center">{es?'Cómo leer el 4/4':'How to read 4/4'}</h3>
-  <svg viewBox="0 0 640 250" className={styles.annotation} role="img" aria-label={es?'Pentagrama con 4/4: numerador 4, cuatro figuras; denominador 4, la negra.':'Staff in 4/4: top number 4, four note values; bottom number 4, quarter note.'}>
+  <svg viewBox="0 0 640 250" ref={modelTypography.ref} className={[styles.annotation,modelTypography.className].join(" ")} role="img" aria-label={es?'Pentagrama con 4/4: numerador 4, cuatro figuras; denominador 4, la negra.':'Staff in 4/4: top number 4, four note values; bottom number 4, quarter note.'}>
    <g stroke="currentColor" opacity=".3">{[90,110,130,150,170].map(y=><line key={y} x1="24" x2="210" y1={y} y2={y}/>)}</g>
    <g transform="translate(-95 -18) scale(.7)" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round"><path d={TREBLE_CLEF_PATH}/></g>
    <g fill="currentColor" fontFamily="serif" fontWeight="bold" fontSize="53" textAnchor="middle"><text x="145" y="128">4</text><text x="145" y="168">4</text></g>
    <g fill="none" stroke="currentColor" className="text-primary" strokeWidth="2.5" strokeLinejoin="round"><path d="M 272 65 H 222 L 170 107 M 173 96 L 170 107 L 182 106"/><path d="M 272 205 H 222 L 170 153 M 182 154 L 170 153 L 172 165"/></g>
-   <g fill="currentColor" fontSize="23"><text x="285" y="60" fontWeight="700">{es?'Numerador · cantidad':'Top number · quantity'}</text><text x="285" y="90">{es?'4 figuras de ese valor':'4 notes of that value'}</text><text x="285" y="195" fontWeight="700">{es?'Denominador · figura':'Bottom number · note'}</text><text x="285" y="225">{es?'4 representa la negra':'4 means a quarter note'}</text></g>
+   <g fill="currentColor" fontSize="23"><text data-model-text="body" x="285" y="60" fontWeight="700">{es?'Numerador · cantidad':'Top number · quantity'}</text><text data-model-text="body" x="285" y="90">{es?'4 figuras de ese valor':'4 notes of that value'}</text><text data-model-text="body" x="285" y="195" fontWeight="700">{es?'Denominador · figura':'Bottom number · note'}</text><text data-model-text="body" x="285" y="225">{es?'4 representa la negra':'4 means a quarter note'}</text></g>
   </svg>
   <div className={styles.mobileAnnotation}>
    <svg viewBox="0 70 220 120" role="img" aria-label="4/4">
@@ -40,7 +41,7 @@ export function TimeSignatureExplanation({settings}:{settings:DemonstrationSetti
   <p className="text-center text-sm">{es?'En 4/4 entran cuatro negras, o su valor equivalente en notas y silencios.':'In 4/4, a measure holds four quarter notes, or their equivalent value in notes and rests.'}</p>
   </div><div>
    <h3 className="!mt-0 text-center">{es?'Líneas divisorias y compás':'Barlines and measures'}</h3>
-   <svg viewBox="0 0 640 250" className={styles.barDiagram} role="img" aria-label={es?'Pentagrama en 4/4 con líneas divisorias. El espacio resaltado entre dos líneas es un compás.':'Staff in 4/4 with barlines. The highlighted space between two barlines is one measure.'}>
+   <svg viewBox="0 0 640 250" ref={modelTypography.ref} className={[styles.barDiagram,modelTypography.className].join(" ")} role="img" aria-label={es?'Pentagrama en 4/4 con líneas divisorias. El espacio resaltado entre dos líneas es un compás.':'Staff in 4/4 with barlines. The highlighted space between two barlines is one measure.'}>
     <rect x="270" y="84" width="160" height="92" rx="6" fill="currentColor" className="text-primary" opacity=".18"/>
     <g stroke="currentColor" opacity=".45">{[90,110,130,150,170].map(y=><line key={y} x1="24" x2="616" y1={y} y2={y}/>)}</g>
     <path d={TREBLE_CLEF_PATH} transform="translate(-95 -18) scale(.7)" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round"/>
@@ -51,7 +52,7 @@ export function TimeSignatureExplanation({settings}:{settings:DemonstrationSetti
      <path d="M473 48 L433 81 M435 70 L433 81 L444 78"/>
      <path d="M270 183 V194 H430 V183 M350 222 V199 M344 207 L350 199 L356 207"/>
     </g>
-    <g fill="currentColor" fontSize="23" fontWeight="600" textAnchor="middle"><text x="213" y="33">{es?'Línea divisoria':'Barline'}</text><text x="501" y="33">{es?'Línea divisoria':'Barline'}</text><text x="350" y="245">{es?'Compás':'Measure'}</text></g>
+    <g fill="currentColor" fontSize="23" fontWeight="600" textAnchor="middle"><text data-model-text="body" x="213" y="33">{es?'Línea divisoria':'Barline'}</text><text data-model-text="body" x="501" y="33">{es?'Línea divisoria':'Barline'}</text><text data-model-text="body" x="350" y="245">{es?'Compás':'Measure'}</text></g>
    </svg>
    <p className="text-center text-sm">{es?'Cada línea divisoria separa un compás del siguiente. El espacio resaltado corresponde a un compás.':'Each barline separates one measure from the next. The highlighted space is one measure.'}</p>
   </div></div>

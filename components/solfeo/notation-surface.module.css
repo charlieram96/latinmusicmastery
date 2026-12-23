@@ -11,10 +11,29 @@
   fill: currentColor;
 }
 
-/* Staff diagrams use a common callout scale independent of the music font. */
+/* Limit text to the space reserved by the engraving when a model shrinks.
+   Meter digits, music glyphs, note names and other score marks are independent. */
+.model {
+  --model-label: min(16px, calc(14 * var(--model-px, 1px)));
+  --model-body: min(18px, calc(16 * var(--model-px, 1px)));
+  --model-title: min(20px, calc(19 * var(--model-px, 1px)));
+}
+.model [data-model-text],
 text.annotation,
 .annotation text {
-  fill: var(--notation-annotation);
-  font-size: 19px;
-  font-weight: 600;
+  font-family: "LMM Label Accidentals", var(--font-inter, Arial), sans-serif;
+  font-size: var(--model-label, 14px);
+  font-weight: 500;
+}
+text.annotation,
+.annotation text { fill: var(--notation-annotation); }
+.model [data-model-text="body"] { font-size: var(--model-body); }
+.model [data-model-text="title"],
+.model [data-model-text="summary"] { font-size: var(--model-title); font-weight: 600; }
+.model [data-model-text="caption"] { font-weight: 400; }
+
+/* Keep close, multi-line guides at their reading width on tablets too.
+   The existing staff viewport handles horizontal scrolling within the card. */
+[data-staff-viewport] > svg.model:has([data-model-text="label"], [data-model-text="summary"]) {
+  min-width: min(920px, var(--staff-reading-width, 0px));
 }

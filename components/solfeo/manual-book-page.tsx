@@ -1,4 +1,5 @@
 'use client'
+import {modelTypography} from './model-typography'
 import {ExampleMetronome} from './example-metronome'
 import {AgogicSampleTable} from './agogic-sample-table'
 import {TempoSampleTable} from './tempo-sample-table'
@@ -161,7 +162,7 @@ function Diagram({id,settings,prose,conductingSource,controlsAside,compactCompar
   :row?`${margin} ${top} ${width} ${row.y+10-top}`
   :v.kind==='staffmap'?'25 8 475 220'
   :`${margin} ${(v.viewY??0)-(vectors!==defaultVectors?10:0)} ${width} ${Math.max(v.height+(vectors!==defaultVectors?20:0),guideBottom)}`
- const graphic=<svg data-compact-reading={v.compactReading||undefined} data-standard-staff={staff?true:undefined} data-staff-map={v.kind==='staffmap'||undefined}
+ const graphic=<svg {...modelTypography} data-compact-reading={v.compactReading||undefined} data-standard-staff={staff?true:undefined} data-staff-map={v.kind==='staffmap'||undefined}
   viewBox={viewBox} aria-label={`${es?"Diagrama del manual":"Manual diagram"}: ${v.kind}`} role="group"
   style={staff?staffSize(staff.preferred):{width:'100%',minWidth:v.minDisplayWidth,maxHeight:v.kind==='values'?290:v.kind==='pyramid'?420:vectors!==defaultVectors?520:380}}>
    {v.kind==='staffmap'?<StaffMapLabels/>:row?<svg x={0} y={top} width={v.width} height={engravingBottom-top} viewBox={`0 ${top} ${v.width} ${engravingBottom-top}`} overflow="hidden"><EngravedScore finalBars={v.kind==='score'&&!v.continuousScale&&!v.authoredBarlines} svg={translateSvg(clip?.svg??v.svg)}/></svg>:clip?.engravingBottom?<svg x={0} y={clip.top} width={v.width} height={clip.engravingBottom-clip.top} viewBox={`0 ${clip.top} ${v.width} ${clip.engravingBottom-clip.top}`} overflow="hidden"><EngravedScore finalBars={v.kind==='score'&&!v.continuousScale&&!v.authoredBarlines} svg={translateSvg(clip?.svg??v.svg)}/></svg>:<EngravedScore finalBars={v.kind==='score'&&!v.continuousScale&&!v.authoredBarlines} svg={translateSvg(clip?.svg??v.svg)}/>}

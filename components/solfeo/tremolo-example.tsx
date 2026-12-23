@@ -1,4 +1,5 @@
 'use client'
+import {modelTypography} from './model-typography'
 import {upStemTremolo} from '@/lib/solfeo/tremolo-strokes'
 import {staffDisplayWidth,staffSize} from '@/lib/solfeo/staff-display'
 import {rollAttacks,staffY,tremoloPerformance} from '@/lib/solfeo/tremolo-performance'
@@ -19,7 +20,7 @@ export function TremoloExample({kind,settings}:{kind:string;settings:Demonstrati
  const label=roll?(es?'Redoble no medido en 2/4':'Unmeasured roll in 2/4'):alternating?(es?'Alterna mi–sol':'Alternate E–G'):free?(es?'Sostén el redoble':'Sustain the roll'):melody?(es?'Toca dos veces cada nota':'Play each note twice'):(es?'Repite el sonido mi':'Repeat E')
  const writtenActive=player.active===null?null:roll?rollAttacks[player.active]?.beat:free?0:alternating?player.active%2:Math.floor(player.active/(2**strokes))
  return <figure className={`${surface.surface} rounded-xl border p-3`}>
- <div data-staff-viewport role="region" tabIndex={0} aria-label={label}><svg data-standard-staff viewBox={roll?"0 0 540 182":free?"0 0 540 145":"0 0 540 260"} style={staffSize(staffDisplayWidth(540,12),720)} role="img" aria-label={label}>
+ <div data-staff-viewport role="region" tabIndex={0} aria-label={label}><svg {...modelTypography} data-standard-staff viewBox={roll?"0 0 540 182":free?"0 0 540 145":"0 0 540 260"} style={staffSize(staffDisplayWidth(540,12),720)} role="img" aria-label={label}>
  <style>{"@font-face{font-family:TremoloBravura;src:url('/fonts/notation/bravura.woff2')}"}</style>
  {[48,60,72,84,96].map(y=><path key={y} d={`M12 ${y}H520`} stroke="currentColor"/>)}
  <g fill="currentColor" fontFamily="TremoloBravura" fontSize="48"><text x="15" y="84">{'\uE050'}</text><text x="60" y="61">{'\uE082'}</text><text x="60" y="86">{'\uE084'}</text></g>
@@ -31,7 +32,7 @@ export function TremoloExample({kind,settings}:{kind:string;settings:Demonstrati
  {alternating&&[0,6].map(d=><path key={d} d={`M198 ${62+d}l155 -10`} stroke="currentColor" strokeWidth="4"/>)}
  {free&&<text x="172" y="40" fill="currentColor" fontSize="18" fontStyle="italic">trem.</text>}
  <path d="M514 48v48M520 48v48" stroke="currentColor"/><path d="M520 48v48" stroke="currentColor" strokeWidth="4"/>
- <text x="270" y={roll?24:131} textAnchor="middle" className={surface.annotation}>{roll?(es?'Una posible ejecución':'One possible performance'):label}</text>
+ <text data-model-text="title" x="270" y={roll?24:131} textAnchor="middle" className={surface.annotation}>{roll?(es?'Una posible ejecución':'One possible performance'):label}</text>
  {roll&&<g>
   {rollCenters.map((center,beat)=>{
    const attacks=rollAttacks.filter(attack=>attack.beat===beat)
@@ -50,7 +51,7 @@ export function TremoloExample({kind,settings}:{kind:string;settings:Demonstrati
   })}
  </g>}
  {!free&&!roll&&<g transform="translate(0 135)">
- <text x="270" y="22" textAnchor="middle" className={surface.annotation}>{es?'Los mismos dos pulsos, ataque por ataque':'The same two beats, written out'}</text>
+ <text data-model-text="title" x="270" y="22" textAnchor="middle" className={surface.annotation}>{es?'Los mismos dos pulsos, ataque por ataque':'The same two beats, written out'}</text>
  {[48,60,72,84,96].map(y=><path key={y} d={`M12 ${y}H520`} stroke="currentColor"/>)}
  <text x="15" y="84" fontFamily="TremoloBravura" fontSize="48" fill="currentColor">{'\uE050'}</text>
  {events.map((_,i)=>{

@@ -1,4 +1,5 @@
 'use client'
+import {modelTypography} from './model-typography'
 import {staffSize} from '@/lib/solfeo/staff-display'
 import {lessonNote} from '@/lib/solfeo/notes'
 import {RhythmGlyph} from './rhythm-value-symbol'
@@ -33,7 +34,7 @@ function Example({model:m,settings}:{model:typeof models[number];settings:Demons
  const repeatStart=m.notes.length-m.size
  return <section className={`${surface.surface} space-y-3 rounded-xl border p-4`}>
  <h3>{title}</h3><p>{es?m.tip:m.english}</p>
- <div data-staff-viewport tabIndex={0} role="region" aria-label={title}><svg data-standard-staff viewBox={`0 ${m.size===1?-68:-45} ${right+10} ${m.size===1?207:184}`} style={staffSize(right+10,right+140)} role="img" aria-label={title}>
+ <div data-staff-viewport tabIndex={0} role="region" aria-label={title}><svg {...modelTypography} data-standard-staff viewBox={`0 ${m.size===1?-68:-45} ${right+10} ${m.size===1?207:184}`} style={staffSize(right+10,right+140)} role="img" aria-label={title}>
  <style>{"@font-face{font-family:ShorthandBravura;src:url('/fonts/notation/bravura.woff2')}"}</style>
  {m.size===4&&<path d={`M${left+w*repeatStart+2} 4v-8h${w*m.size-4}v8`} fill="none" stroke="var(--notation-accent)" strokeWidth="2"/>}
  {[40,52,64,76,88].map(y=><path key={y} d={`M8 ${y}H${right}`} stroke="currentColor" opacity=".65"/>)}
@@ -52,7 +53,7 @@ function Example({model:m,settings}:{model:typeof models[number];settings:Demons
  {label&&<g className={surface.annotation} stroke="currentColor">
  <text x={arrow} y="-26" textAnchor="middle" stroke="none" aria-label={label}>{lines.map((line,j)=><tspan key={j} x={arrow} y={-26-(lines.length-1-j)*22}>{line}</tspan>)}</text>
  <path d={`M${arrow} -19v26m-4-6 4 6 4-6`} fill="none" strokeWidth="1.6"/></g>}
- {m.size>0&&i>=repeatStart&&i<m.notes.length&&<text x={c} y="135" textAnchor="middle" fontSize="16" fontWeight="600" fill="var(--notation-annotation)">{es?'Toca el':'Play bar'} {bar-m.size+1}</text>}
+ {m.size>0&&i>=repeatStart&&i<m.notes.length&&<text x={c} y="135" textAnchor="middle" className={surface.annotation}>{es?'Toca el':'Play bar'} {bar-m.size+1}</text>}
 
  {lit&&<rect x={x} y="37" width={w} height="55" fill="var(--notation-accent)" opacity=".16"/>}
  <path d={`M${x+w} 40v48`} stroke="currentColor" strokeWidth={i===cells-1?4:1}/>
@@ -70,7 +71,7 @@ function Example({model:m,settings}:{model:typeof models[number];settings:Demons
  <p>{es?'Ahora imagina que los metales tienen una entrada nueva en el 5. Conserva los compases 5–8 en todas las partes y pon el signo de cuatro compases en la del piano. Cuando el director marque el 5, el piano recuperará su primer compás y los metales harán su entrada. Los dos estarán leyendo el 5.':'Now imagine the horns have a new entrance in bar 5. Keep bars 5–8 in every part and put the four-bar repeat symbol in the piano part. When the director cues bar 5, the pianist plays the music from bar 1 and the horns make their entrance. Both are reading bar 5.'}</p>
  </aside>}
  {m.size===4&&<figure><figcaption>{es?'Así suenan los compases 5–8, escritos nota por nota':'What bars 5–8 sound like, written out in full'}</figcaption>
- <div data-staff-viewport tabIndex={0}><svg data-standard-staff viewBox="0 0 548 121" style={staffSize(548,720)} role="img" aria-label={es?'Realización de los compases 5 a 8':'Written-out bars 5 through 8'}>
+ <div data-staff-viewport tabIndex={0}><svg {...modelTypography} data-standard-staff viewBox="0 0 548 121" style={staffSize(548,720)} role="img" aria-label={es?'Realización de los compases 5 a 8':'Written-out bars 5 through 8'}>
  {[40,52,64,76,88].map(y=><path key={y} d={`M8 ${y}H536`} stroke="currentColor" opacity=".65"/>)}
  <g fill="currentColor"><text x="12" y="76" fontFamily="ShorthandBravura" fontSize="48">{'\uE050'}</text><text x="50" y="63" fontSize="29">4<tspan x="50" dy="24">4</tspan></text></g>
  {m.notes.slice(4).map((degree,i)=><g key={i} style={{color:active===i+4?'var(--notation-accent)':undefined}}>

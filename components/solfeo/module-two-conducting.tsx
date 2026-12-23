@@ -1,4 +1,5 @@
 'use client'
+import {modelTypography} from './model-typography'
 import {notationInk} from '@/lib/solfeo/notation-ink'
 import {useState} from 'react'
 import {useLearningMode} from '@/components/learning-mode/store'
@@ -18,7 +19,7 @@ export function ModuleTwoConducting({vector,id,settings}:{vector:Vector;id:strin
  const handPaths=points.map((p,i)=>[points[(i+points.length-1)%points.length],p])
  const point=pulse===null?undefined:points[(pulse-1)%points.length]
  return <div className="space-y-2 text-foreground" style={{'--manual-muted':'hsl(var(--muted-foreground))','--manual-green':'#265b4d','--manual-line':'hsl(var(--border))'} as React.CSSProperties}>
- <svg viewBox="160 20 340 265" role="img" aria-label={es?`Marcación animada de ${points.length}/4`:`Animated conducting in ${points.length}/4`} className="mx-auto w-full max-w-[560px]" style={{height:'clamp(260px, 36vw, 360px)'}}>
+ <svg ref={modelTypography.ref} viewBox="160 20 340 265" role="img" aria-label={es?`Marcación animada de ${points.length}/4`:`Animated conducting in ${points.length}/4`} className={[modelTypography.className,"mx-auto w-full max-w-[560px]"].join(" ")} style={{height:'clamp(260px, 36vw, 360px)'}}>
  <g dangerouslySetInnerHTML={{__html:notationInk(svg(withoutStaticConductingHand(vector.svg)))}}/>
  {point&&<circle data-conducting-beat={pulse} cx={point.x} cy={point.y} r="16" fill="#ff820033" stroke="#f58215" strokeWidth="4"/>}
  {showHand&&<ConductingHand paths={handPaths} seconds={beat} getElapsed={playback.getElapsed} running={playback.playing}/>}
