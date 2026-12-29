@@ -57,8 +57,8 @@
 .score[data-count="1"] {max-width: 37rem;}
 .score[data-count="2"] {max-width: 56rem;}
 @media (pointer: coarse) {
-  .score:not([data-count="1"]) > svg[role="group"] {--touch-scale: 1.4;}
-  .score:is([data-count="4"],[data-count="5"],[data-count="6"]) > svg[role="group"] {--touch-scale: 2;}
+  :global([data-dictation-writer]) .score:not([data-count="1"]) > svg {--touch-scale: 1.4;}
+  :global([data-dictation-writer]) .score:is([data-count="4"],[data-count="5"],[data-count="6"]) > svg {--touch-scale: 2;}
 }
 .score > svg {
   display: block;

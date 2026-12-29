@@ -1,6 +1,6 @@
 'use client'
 
-import {useId} from 'react'
+import {useId,type ReactNode} from 'react'
 import {PitchControls,pitchKeys} from './dictation-pitch-controls'
 import {retuneNote,soundingName} from '@/lib/solfeo/dictation-pitch'
 import {useTranslation} from '@/components/language-provider'
@@ -27,6 +27,7 @@ type Props = {
   beamed:boolean
   setBeamed:(value:boolean)=>void
   active: number|null
+  comparison?:ReactNode
 }
 
 function splitBars(pitches:readonly string[],count:number){
@@ -35,7 +36,7 @@ function splitBars(pitches:readonly string[],count:number){
   return bars
 }
 
-export function DictationPhrase({plan,pitches,barIndex:current,changeBar,edit,stop,playingBar,active,draft,setDraft,beamed,setBeamed}:Props) {
+export function DictationPhrase({plan,pitches,barIndex:current,changeBar,edit,stop,playingBar,active,draft,setDraft,beamed,setBeamed,comparison}:Props) {
   const es=useTranslation().locale==='es'
   const tieHelpId=useId()
   const bars=splitBars(pitches,plan.bars)
@@ -115,6 +116,7 @@ export function DictationPhrase({plan,pitches,barIndex:current,changeBar,edit,st
   return <div className="min-w-0 space-y-2" data-dictation-writer="" onKeyDown={pitchKeys(pitch,tune,plan.key)}>
     <DictationStaff beamed={beamed} plan={plan} bars={bars} active={active} playingBar={playingBar} label={es?'Mi dictado':'My dictation'}
       editor={{current,slot,pitch:written===pitch?undefined:pitch,chooseBar,select,pick}}/>
+    {comparison}
       <p className="text-sm" role="status">
         <strong>{es?'Compás ':'Measure '}{current+1} / {plan.bars} · {progress} / {plan.beats} {es?'pulsos':'beats'}</strong>
         {' · '}{full?(es?'Toca una figura para corregirla.':'Tap a symbol to edit it.'):

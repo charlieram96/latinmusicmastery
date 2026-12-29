@@ -71,6 +71,38 @@ function DictationPlayer({dictation,answer,update,quiz,graded=false,onNext,last,
   const filled = filledDictation(pitches,plan)
   const show = graded || (!quiz && revealed)
   const review = show && filled
+  const [reviewHidden,setReviewHidden]=useState(false)
+  const scoreArea=useRef<HTMLDivElement>(null)
+  const modelHeading=useRef<HTMLDivElement>(null)
+  const modelVisible=show && !(graded && reviewHidden)
+  // The heading is the midpoint of the two staves. Only scroll on opening,
+  // never during playback or when mounting an already graded exam sheet.
+  const wasVisible=useRef(modelVisible)
+  useEffect(()=>{
+    if(modelVisible&&!wasVisible.current)modelHeading.current?.scrollIntoView?.({block:'center',inline:'nearest'})
+    wasVisible.current=modelVisible
+  },[modelVisible])
+  useEffect(()=>{
+    if(!modelVisible || !scoreArea.current)return
+    const [written,original]=scoreArea.current.querySelectorAll<HTMLDivElement>(`.${styles.score}`)
+    if(!written || !original)return
+    // On narrow screens the student may already be looking at the last bar.
+    const align=(from:HTMLElement,to:HTMLElement)=>{
+      const range=from.scrollWidth-from.clientWidth
+      if(range<=0)return
+      const next=from.scrollLeft/range*(to.scrollWidth-to.clientWidth)
+      if(Math.abs(next-to.scrollLeft)>1)to.scrollLeft=next
+    }
+    const followWritten=()=>align(written,original)
+    const followOriginal=()=>align(original,written)
+    followWritten()
+    written.addEventListener('scroll',followWritten)
+    original.addEventListener('scroll',followOriginal)
+    return ()=>{
+      written.removeEventListener('scroll',followWritten)
+      original.removeEventListener('scroll',followOriginal)
+    }
+  },[modelVisible,graded])
   const {voice,singer}=useCourseVoice()
   const instruction = review
     ? (es?'Compara el modelo con tu escritura. Las voces cantan el nombre de cada nota.':'Compare the model with your notes. Both voices sing the note names.')
@@ -106,6 +138,29 @@ function DictationPlayer({dictation,answer,update,quiz,graded=false,onNext,last,
     update({listens,pitches:next.pitches})
   }
 
+  function hideModel(){
+    if(graded){setReviewHidden(true);return}
+    setRevealed(false)
+  }
+  const comparison=modelVisible ? <div className="min-w-0 space-y-2">
+    <div ref={modelHeading} className="flex flex-wrap items-center justify-center gap-2">
+      <h3 className="font-semibold">{es?'Modelo original':'Original model'}</h3>
+      <Button type="button" size="sm" variant="outline" className="border-primary/70" aria-expanded onClick={hideModel}>
+        {es?'Ocultar modelo':'Hide model'}
+      </Button>
+    </div>
+    <DictationScore model beamed={beamed} plan={plan} pitches={target} active={hearing?sound.active:null}
+      playingBar={hearing&&sound.beatNumber?sound.measure:undefined}/>
+    {plan.excerpt && <p className="text-sm">{es?'Clase':'Lesson'} {plan.excerpt.source} · {plan.excerpt.exercise ? (es?'Ejercicio':'Exercise')+' '+plan.excerpt.exercise : (es?'Página':'Page')+' '+plan.excerpt.page}</p>}
+    {!rhythm && <div className="text-sm">
+      <p>{es?'Modelo':'Model'} · {dictationLabel(target,es)}</p>
+      <p>{es?'Tu escritura':'Your notes'} · {dictationLabel(pitches,es)}</p>
+    </div>}
+  </div> : graded ? <div className={styles.actions}>
+    <Button type="button" variant="outline" className="border-primary/70" aria-expanded={false} onClick={()=>setReviewHidden(false)}>
+      {es?'Mostrar modelo':'Show model'}
+    </Button>
+  </div> : null
   const countIn = sound.count ? (es?'Cuenta previa':'Count-in')+' · '+(beats-sound.count+1)+' / '+beats : ''
   const settings = [keyLabel(plan.key,es),meterName(plan),Number(bpm.toFixed(2))+' BPM'].filter(Boolean).join(' · ')
   const playingBar = singleBar ? bar : sound.measure
@@ -131,9 +186,13 @@ function DictationPlayer({dictation,answer,update,quiz,graded=false,onNext,last,
         </p>
         {error && <p role="alert">{es?'No se pudo iniciar el audio. Inténtalo de nuevo.':'Audio could not start. Try again.'}</p>}
       </div>}
-      <div className={styles.input}>
-        {graded ? <DictationScore plan={plan} pitches={pitches} active={writing?sound.active:null} playingBar={writing&&sound.beatNumber?sound.measure:undefined}/> :
-          <DictationPhrase beamed={beamed} setBeamed={setBeamed} plan={plan} pitches={pitches} barIndex={bar} changeBar={setBar} stop={()=>{if(!hearing)stop()}}
+      <div ref={scoreArea} className={styles.input}>
+        {graded ? <>
+          <DictationScore plan={plan} pitches={pitches} active={writing?sound.active:null} beamed={beamed}
+            playingBar={writing&&sound.beatNumber?sound.measure:undefined}/>
+          {comparison}
+        </> :
+          <DictationPhrase comparison={comparison} beamed={beamed} setBeamed={setBeamed} plan={plan} pitches={pitches} barIndex={bar} changeBar={setBar} stop={()=>{if(!hearing)stop()}}
             draft={draft} setDraft={setDraft} edit={(next,index)=>edit({pitches:next,bar:index})}
             active={writing?sound.active:null} playingBar={sound.playing&&!sound.count&&sound.beatNumber?playingBar:undefined}/>}
         {!graded && <div className="flex flex-wrap justify-center gap-2">
@@ -151,18 +210,12 @@ function DictationPlayer({dictation,answer,update,quiz,graded=false,onNext,last,
           onClick={()=>writing?stop():listen('written')}><Volume2/>
           {writing?(es?'Detener':'Stop'):(es?'Escuchar mis notas':'Listen to my notes')}
         </Button>
-        {!quiz && <Button type="button" variant="outline" className="border-primary/70" disabled={!filled || !listens}
-          aria-expanded={show} onClick={()=>{setDraft({});setRevealed(!show);navigation?.review(true)}}>
-          {show?(es?'Ocultar modelo':'Hide model'):(es?'Comparar con el modelo':'Compare with model')}
+        {!quiz && !show && <Button type="button" variant="outline" className="border-primary/70" disabled={!filled || !listens}
+          aria-expanded={false} onClick={()=>{setDraft({});setRevealed(true);navigation?.review(true)}}>
+          {es?'Comparar con el modelo':'Compare with model'}
         </Button>}
       </div>}
     </div>
-    {show && <div className="mt-3 space-y-2 rounded-xl border border-primary/40 p-3">
-      <p className="font-semibold">{es?'Modelo':'Model'}{!rhythm && ' · '+dictationLabel(target,es)}</p>
-      <DictationScore model beamed={beamed} plan={plan} pitches={target} active={hearing?sound.active:null}/>
-      {plan.excerpt && <p className="text-sm">{es?'Clase':'Lesson'} {plan.excerpt.source} · {plan.excerpt.exercise ? (es?'Ejercicio':'Exercise')+' '+plan.excerpt.exercise : (es?'Página':'Page')+' '+plan.excerpt.page}</p>}
-      {!rhythm && <p>{es?'Tu escritura':'Your notes'} · {dictationLabel(pitches,es)}</p>}
-    </div>}
     {!graded && <DictationToolbar target={instructions} beats={beats} bpm={Number(bpm.toFixed(2))}
       playing={sound.playing} beat={sound.count?beats-sound.count+1:sound.beatNumber} volume={mix.volume} change={changeMix}>
       {navigation && <nav className="cf-pages" data-lesson-page-controls aria-label={es?'Páginas del dictado':'Dictation pages'}>
