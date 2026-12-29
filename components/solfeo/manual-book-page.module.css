@@ -462,6 +462,18 @@
   }
 }
 
+.sheet :is(.bookProse,.exampleHeader,.blocks) h3.conceptHeading {
+  color:var(--notation-guide);
+  font-size:clamp(22px,2vw,24px);
+  font-weight:750;
+  text-align:center;
+  text-wrap:balance;
+  margin:0 0 8px;
+  padding:0;
+  border:0;
+}
+.sheet .bookProse > * + h3.conceptHeading { margin-top:20px; }
+
 /* Match instructional copy across manual and practice models. */
 .sheet [data-lesson-prose=true],
 .sheet .exampleHeader > p,

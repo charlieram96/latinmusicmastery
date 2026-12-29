@@ -150,7 +150,10 @@ export function comparisonPage(page:ManualPage,es:boolean):ManualPage{
   'In <b>'+name+'</b>, the first, third and fifth scale degrees (I, III and V) are <b>'+root+', '+third+' and '+fifth+'</b>. Together they form the '+name+' triad.',
   '<b>For demonstration only.</b> Below you will see one example of each of the four types of triads. In this course we will study only major and minor triads and the dominant seventh chords (V7) of their respective keys, both as chords and as arpeggios.',
  ]
- return {...page,title,blocks:[...paragraphs.map(text=>({...page.blocks[0],text})),...page.blocks.slice(1)]}
+ const headings=es
+  ?['Escala','Acorde','Tríada','Arpegio','Tríada perfecta mayor de '+root]
+  :['Scale','Chord','Triad','Arpeggio','The '+root+' major triad']
+ return {...page,title,blocks:[...paragraphs.map((text,i)=>({...page.blocks[0],text,conceptHeading:headings[i]})),...page.blocks.slice(1)]}
 }
 
 // Use the ascending notes already in the lesson, omitting the doubled tonic.
@@ -241,7 +244,7 @@ export function DominantIntro({lesson,arpeggio,es}:{lesson:ChordLesson;arpeggio:
  const roles=es?['Fundamental','Tercera mayor','Quinta justa','Séptima menor']:['Root','Major third','Perfect fifth','Minor seventh']
  const degrees=['V',minor?(es?'VII elevado':'Raised VII'):'VII','II','IV']
  return <div className={styles.exampleHeader}>
-  <h3>{es?'El acorde de séptima de dominante (V7) de '+name:'The dominant seventh chord (V7) in '+name}</h3>
+  <h3 className={styles.conceptHeading}>{es?'El acorde de séptima de dominante (V7) de '+name:'The dominant seventh chord (V7) in '+name}</h3>
   <div className={styles.bookProse}>
    {es?<div>En <b>{name}</b>, el quinto grado de la escala es <b>{dominant}</b>. Este grado se llama <b>dominante</b> y es la fundamental del acorde de séptima de dominante, también llamado «quinto siete».</div>
     :<div>In <b>{name}</b>, the fifth scale degree is <b>{dominant}</b>. This degree is called the <b>dominant</b> and is the root of the dominant seventh chord, also called “five seven”.</div>}

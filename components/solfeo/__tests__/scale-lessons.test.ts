@@ -25,6 +25,10 @@ for(const edition of editions)it.each(scaleLessons)('matches the book, both lang
    [k.harmonic+'-degrees',k.harmonic],[k.melodic+'-degrees',k.melodic],
   ])
   const label=(p:string)=>noteLabel(p,es)
+  const root=label(k.majorNotes[0])
+  expect(pages[1].blocks.map(b=>b.conceptHeading).filter(Boolean)).toEqual(es
+   ?['Escala','Acorde','Tríada','Arpegio','Tríada perfecta mayor de '+root]
+   :['Scale','Chord','Triad','Arpeggio','The '+root+' major triad'])
   const [i,ii,iii,iv,v]=k.minorNotes
   const text=pages[3].blocks.at(-1)!
   expect(text).toEqual(pages[4].blocks.at(-1))
