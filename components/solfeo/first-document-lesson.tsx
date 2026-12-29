@@ -45,6 +45,7 @@ import {BOOK_PLAYBACK_STATE,BOOK_SOUND_STOP,type BookPlaybackState} from '@/lib/
 import {bookText,bookQuestions} from '@/lib/solfeo/book-translation'
 import { LessonNarration } from '@/components/lesson-narration/lesson-narration'
 import styles from './first-document-lesson.module.css'
+import bookStyles from './manual-book-page.module.css'
 import { useContext, useEffect, useLayoutEffect, useRef, useState, type ComponentType } from 'react'
 import { CourseTool } from '@/components/course/course-tool'
 import { useBookTrail, useCourseNavigation } from '@/components/course/course-navigation'
@@ -237,7 +238,7 @@ export function FirstSolfeoDocumentLesson({resume,nextHref:nextHrefOverride,exer
       <p><b>{es?'Una sola nota. ':'One pitch. '}</b>{es?'Alterna las manos sobre los muslos. Da un toque suave con la derecha en el muslo derecho y otro con la izquierda en el izquierdo. Si el trémolo es medido, sigue la subdivisión. Si es libre, mantén los golpes durante todo el valor escrito.':'Alternate gentle taps on your thighs, right hand on right thigh and left hand on left thigh. For measured tremolo, follow the subdivision. For unmeasured tremolo, keep tapping throughout the written duration.'}</p>
       <p><b>{es?'Dos alturas. ':'Two pitches. '}</b>{es?'Practica en el piano digital del ejemplo. Alterna F para mi4 y J para sol4. En una pantalla táctil, toca directamente las dos teclas marcadas.':'Use the digital piano in the example. Alternate F for E4 and J for G4. On a touchscreen, tap the two marked piano keys.'}</p>
      </aside>}
-     <div className={page===introPage||page===completionPage?styles.cover:undefined}>
+     <div className={page===introPage||page===completionPage?styles.cover:bookStyles.lessonSections}>
       {hasRhythmHistory&&(page===1||page===2)?<RhythmHistory key={page} kids={childFriendly} part={page-1}/>:hasStaffHistory&&page===introPage&&childFriendly?<StaffLessonCover code={coverCode} kids={childFriendly} onStart={()=>go(1)}/>:hasStaffHistory&&page===1?<StaffHistoryIntro/>:hasClefHistory&&page===1?<ClefHistoryIntro kids={childFriendly}/>:octavePage?<OctaveReferencePage kids={childFriendly}/>:page===introPage&&book&&isEarTraining(book.id)?<EarCover es={es} title={title} moduleNumber={book.displayModule??11} number={book.displayModule+'.'+lessonNumber} pages={last+1} exercises={practiceCount} quiz={!noQuiz} onStart={()=>go(1)}/>:(page===introPage||page===completionPage)&&CoverRenderer?<CoverRenderer complete={page===completionPage}/>:page===completionPage&&(book?.module??1)===1&&(book?.number??lessonNumber)===1?<section className={styles.noteNamesConclusion}>
        <small>{es?'ORIGEN Y NOMBRES DE LAS NOTAS':'ORIGINS AND NOTE NAMES'}</small>
        <h2>{es?'¡Ya conoces los nombres de las notas!':'You know the names of the notes!'}</h2>
@@ -269,7 +270,10 @@ export function FirstSolfeoDocumentLesson({resume,nextHref:nextHrefOverride,exer
 </div>
   </div>}/>:tab===1&&practiceComplete&&noQuiz?<div className="rounded-xl border p-8 text-center"><p>{es?"Práctica completada.":"Practice complete."}</p><Button className="mt-4" onClick={()=>selectSection(1)}>{es?"Repetir práctica":"Repeat practice"}</Button><Button asChild variant="outline" className="ml-3 mt-4"><a href={nextHref}>{es?"Siguiente clase":"Next class"}</a></Button></div>:tab===1&&dictations&&isDictation(practiceIndex)?<PitchDictationPractice key={`${classId}:dictation:${sectionVisit}`} rounds={dictations.slice(0,3)} hasQuiz={!noQuiz} onComplete={finishPractice}/>:tab===1?
    <LessonSoundSettings.Provider value={{bpm,lesson:threeTempos?lesson:undefined,volume}}>
-    <section ref={narrationTarget} className={book?.practicePerTab&&book.practice[practiceIndex]?.blocks.some(b=>b.type==='interval-practice')?'mx-3 md:mx-6':undefined}>
+    <section ref={narrationTarget} className={[
+     !isEarTraining(classId)&&bookStyles.lessonSections,
+     book?.practicePerTab&&book.practice[practiceIndex]?.blocks.some(b=>b.type==='interval-practice')&&'mx-3 md:mx-6',
+    ].filter(Boolean).join(' ')}>
      {book?.practicePerTab?<ScoreReadingPractice key={`${classId}:${practiceIndex}:${sectionVisit}`} page={book.practice[practiceIndex]} onComplete={finishPractice}/>:ActivePractice?<ActivePractice key={`${classId}:${practiceIndex}:${sectionVisit}`} onComplete={finishPractice}/>:<>{manual.practice.length>0&&!practiceComplete?<ManualPractice key={sectionVisit} manual={{...manual,practice:routinePages(manual.practice,book?.module??1,book?.number??lessonNumber,locale)}} number={lessonNumber} settings={settings} onComplete={finishPractice}/>:<div className="rounded-xl border p-8"><p>{es?"Práctica completada.":"Practice complete."}</p><Button onClick={()=>quizQuestions.length?setTab(2):setTab(0)}>{quizQuestions.length?(es?'Continuar al quiz':'Continue to quiz'):(es?'Volver a la lección':'Return to lesson')}</Button><Button variant="outline" onClick={()=>setPracticeComplete(false)}>{es?"Repetir práctica":"Repeat practice"}</Button></div>}</>}
     </section>
     <div className={practiceBar.toolbar} data-narration-ignore>
