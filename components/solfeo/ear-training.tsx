@@ -215,7 +215,7 @@ export function Workshop({number=0,index=2,skill,options=guidedOptions(number),o
   }
   if(!started){
     const card=<LessonStartCard inFlow title={title} label={es?'Entrena tu oído':'Train your ear'}
-      detail={detail} pills={special?[skill==='field'?'National Park Service':'4/4']:['2/4',practice.write?(es?'Escritura':'Writing'):(es?'Escucha':'Listen'),es?'Memoria':'Memory']}
+      detail={detail} pills={special?[skill==='field'?(es?'Sonidos de la naturaleza':'Nature sounds'):'4/4']:['2/4',practice.write?(es?'Escritura':'Writing'):(es?'Escucha':'Listen'),es?'Memoria':'Memory']}
       action={es?'Comenzar':'Start'} onStart={begin}>
       {skill&&<SkillMark skill={skill}/>}
     </LessonStartCard>

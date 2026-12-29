@@ -46,7 +46,6 @@ export function FieldGame({done,blind=false}:{done:()=>void;blind?:boolean}){
     <audio key={index} ref={audio} src={'/ear-training/field/lmm-'+clip.file+'.mp3'} controls preload="metadata"
       onPlay={()=>sound.stop()} onPlaying={()=>setListened(true)} onError={()=>setError(true)}/>
     {error&&<span role="alert">{es?'No se pudo cargar la grabación.':'The recording could not load.'}</span>}
-    {!masked&&<a href={'https://www.nps.gov/subjects/sound/sounds-'+clip.page+'.htm'} target="_blank" rel="noreferrer">National Park Service · {clip.page==='rain'?'Devils Postpile':'Yosemite'} ↗</a>}
     {!open?<Button variant="outline" disabled={!listened} onClick={()=>setOpen(true)}>{es?'Descubrir la pista':'Reveal the clue'}</Button>:<>
       <p>{clip.text[lang]}</p>
       <ListenExampleCard playing={sound.playing} title={(es?'Comparar con ':'Compare with ')+earName(clip.key||'D5',es)} detail={'Piano · 2/4 · '+sound.tempo+' BPM'}

@@ -147,13 +147,12 @@ function SoundPath({time,es,reduced}:{time:number;es:boolean;reduced:boolean}) {
 function Credits({es}:{es:boolean}) {
   const creative = 'https://creativecommons.org/licenses/by-sa/3.0/'
   return <details className={s.sources}>
-    <summary>{es?'Fuentes y créditos de las imágenes':'Sources and image credits'}</summary>
+    <summary>{es?'Licencias de las imágenes':'Image licenses'}</summary>
     <ul>
-      <li><a href={es?'https://www.nidcd.nih.gov/es/espanol/como-oimos':'https://www.nidcd.nih.gov/health/how-do-we-hear'}>NIH/NIDCD · {es?'¿Cómo oímos?':'How Do We Hear?'}</a> · <a href="https://www.nidcd.nih.gov/news/multimedia/medical-illustration-parts-ear">{es?'Lámina del oído · Dominio público':'Ear illustration · Public domain'}</a></li>
+      <li><a href="https://www.nidcd.nih.gov/news/multimedia/medical-illustration-parts-ear">{es?'Lámina del oído · Dominio público':'Ear illustration · Public domain'}</a></li>
       <li><a href="https://commons.wikimedia.org/wiki/File:Middle_Ear_Ossicles.jpg">Middle Ear Ossicles</a> · Mattia Ferrazzini, ETH Zürich · <a href={creative}>CC BY-SA 3.0</a></li>
       <li><a href="https://commons.wikimedia.org/wiki/File:Cochl%C3%A9e.png">Cochlée</a> · José Braga · <a href={creative}>CC BY-SA 3.0</a></li>
       <li><a href="https://commons.wikimedia.org/wiki/File:Temporal_lobe_-_lateral_view.png">Temporal lobe – lateral view</a> · BodyParts3D/Anatomography, © The Database Center for Life Science · <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/">CC BY-SA 2.1 JP</a></li>
-      <li><a href="https://www.ncbi.nlm.nih.gov/books/NBK10900/">{es?'Corteza auditiva':'Auditory cortex'} · Neuroscience, NCBI Bookshelf</a></li>
     </ul>
     <small>{es?'LMM muestra detalles ampliados del oído externo y la cóclea. La animación añade guías visuales a las imágenes originales. Cada vista conserva la licencia de su fuente.':'LMM shows enlarged details of the outer ear and cochlea. The animation adds visual guides to the original images. Each view retains its source license.'}</small>
   </details>
@@ -273,7 +272,7 @@ export function Hearing({es}:{es:boolean}) {
       </section>
       <div className={s.foot}>
         {es?'Recorrido simplificado a cámara lenta. Las luces indican la etapa activa.':'Simplified slow-motion journey. Light signals show the current stage.'}
-        <a href={earFile(es)} target="_blank" rel="noreferrer">{es?'Ver lámina del NIH en alta resolución':'View high-resolution NIH diagram'}</a>
+        <a href={earFile(es)} target="_blank" rel="noreferrer">{es?'Ver lámina en alta resolución':'View high-resolution diagram'}</a>
       </div>
       <Credits es={es}/>
     </div>

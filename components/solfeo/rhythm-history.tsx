@@ -28,7 +28,7 @@ function DocumentLink({index}:{index:number}){
  <LessonDialogDecoration kind="history"/><DialogTitle>{item.title[l]}</DialogTitle><DialogDescription>{item.caption[l]}</DialogDescription>
  <div className={s.zoom} tabIndex={zoom?0:undefined}><img src={item.image} alt={item.title[l]} style={zoom?{minWidth:1200,maxWidth:'none'}:undefined}/></div>
  <Button variant="outline" aria-pressed={zoom} onClick={()=>setZoom(v=>!v)}>{es?(zoom?'Reducir imagen':'Ampliar imagen'):(zoom?'Reduce image':'Enlarge image')}</Button><p>{item.description[l]}</p>
- <details><summary>{es?'Procedencia y enlace':'Source and link'}</summary><p className="my-2 text-sm">{item.credit}</p><a className="text-primary underline" href={item.image} target="_blank" rel="noreferrer">{es?'Abrir imagen en nuestro servidor':'Open image on our server'} ↗</a>{index===1&&<a className="ml-4 text-primary underline" href="/local-course-assets/licenses/cc-by-sa-4.0.txt" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>}</details>
+ <details><summary>{es?'Ver imagen original':'View original image'}</summary>{index===1&&<p className="my-2 text-sm">{item.credit}</p>}<a className="text-primary underline" href={item.image} target="_blank" rel="noreferrer">{es?'Abrir imagen en nuestro servidor':'Open image on our server'} ↗</a>{index===1&&<a className="ml-4 text-primary underline" href="/local-course-assets/licenses/cc-by-sa-4.0.txt" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>}</details>
  </DialogContent></Dialog>
 }
 
