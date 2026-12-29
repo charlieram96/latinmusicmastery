@@ -11,7 +11,7 @@ import {GroupedConductingGuide} from './grouped-conducting-guide'
 import {durationLanguage} from '@/lib/solfeo/duration-language'
 import {MeterComparisonInteractive} from './meter-comparison-interactive'
 import {RhythmicGroupingChart} from './rhythmic-grouping-chart'
-import {LessonChord,chordLesson,ChordRecap,minorDegreeVector} from './g-major-comparison'
+import {LessonChord,chordLesson,ChordRecap,minorDegreeVector,TriadTypes} from './g-major-comparison'
 import {ScalePianoReference} from './scale-piano-reference'
 import {IntervalFamily} from './interval-family'
 import {EnharmonicKeyboardMap} from './enharmonic-keyboard-map'
@@ -65,7 +65,7 @@ import {RepeatRouteModel} from './repeat-route-model'
 import type {RepeatRoute} from '@/lib/solfeo/repeat-routes'
 import {ManualValuesTable} from './manual-values-table'
 import {ManualWritingStaff} from './manual-writing-staff'
-export type ManualBlock={blocks?:ManualBlock[];type:string;text?:string;conceptHeading?:string;kind?:string;vector?:string;step?:number;pdfPage?:number;animation?:string}
+export type ManualBlock={blocks?:ManualBlock[];type:string;text?:string;conceptHeading?:string;triadRoot?:string;kind?:string;vector?:string;step?:number;pdfPage?:number;animation?:string}
 function LigatureDisclosure({block,settings}:{block:ManualBlock;settings:DemonstrationSettings}){
  const [open,setOpen]=useState(false)
  const {t}=useBookTranslation()
@@ -328,9 +328,10 @@ export function ManualBookPage({page:source,settings,practice=false}:{page:Manua
    <p className={styles.coverSubjects}>{t("Teoría · lectura · escritura · entonación")}</p>
   </div>
  </div>
- const renderBlock=(b:ManualBlock,i:number)=>b.conceptHeading?<Fragment key={i}>
-  <h3 className={styles.conceptHeading}>{b.conceptHeading}</h3>
+ const renderBlock=(b:ManualBlock,i:number)=>b.conceptHeading||b.triadRoot?<Fragment key={i}>
+  {b.conceptHeading&&<h3 className={styles.conceptHeading}>{b.conceptHeading}</h3>}
   {renderContent(b,i)}
+  {b.triadRoot&&<TriadTypes key={b.triadRoot} tonic={b.triadRoot} es={es}/>}
  </Fragment>:renderContent(b,i)
  const renderContent=(b:ManualBlock,i:number)=>b.kind==='course-note'?<aside key={i} role="note" className={styles.courseNote}>
   <strong className={styles.courseNoteHeading}>{es?'Nota aclaratoria':'Course note'}</strong>

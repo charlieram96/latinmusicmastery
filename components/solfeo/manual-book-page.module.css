@@ -474,6 +474,15 @@
 }
 .sheet .bookProse > * + h3.conceptHeading { margin-top:20px; }
 
+.triadTypes { min-width:0; max-width:100%; margin-block:12px; }
+.sheet details.triadTypes > summary { font-family:inherit; font-size:17px; min-height:44px; }
+.triadTypes > div { overflow-x:auto; }
+.triadTypes table { text-align:left; }
+.triadTypes td:last-child { white-space:nowrap; }
+@container (max-width:600px) {
+ .sheet .triadTypes table:not([data-expression-table] table) :is(th,td) { padding:8px 5px; font-size:14px; line-height:1.4; }
+}
+
 /* Match instructional copy across manual and practice models. */
 .sheet [data-lesson-prose=true],
 .sheet .exampleHeader > p,

@@ -1,4 +1,7 @@
 import {readFileSync} from 'node:fs'
+import {createElement} from 'react'
+import {renderToStaticMarkup} from 'react-dom/server'
+import {TriadTypes} from '../g-major-comparison'
 import {it,expect} from 'vitest'
 import {scaleLessons,localSign,pitchClass,noteLabel} from '@/lib/solfeo/scale-lessons'
 import {prepareScaleSigns,scaleSignColors} from '@/lib/solfeo/scale-accidentals'
@@ -8,6 +11,16 @@ import {chordLesson,mergeGMajorScale,comparisonPage,minorDegreeVector,blockChord
 import type {Vector,ManualPage} from '../manual-book-page'
 
 const editions=['solfeo-course/book-audit/local-solfeo','solfeo-infantil-course/books/local-solfeo-kids']
+it('spells all four triads from the same root, retaining double accidentals',()=>{
+ for(const [tonic,notes] of [
+  ['C',['Do–Mi–Sol','Do–Mi♭–Sol','Do–Mi♭–Sol♭','Do–Mi–Sol♯']],
+  ['Ab',['La♭–Do–Mi♭','La♭–Do♭–Mi♭','La♭–Do♭–Mi𝄫','La♭–Do–Mi']],
+  ['A#',['La♯–Do𝄪–Mi♯','La♯–Do♯–Mi♯','La♯–Do♯–Mi','La♯–Do𝄪–Mi𝄪']],
+ ] as const){
+  const table=renderToStaticMarkup(createElement(TriadTypes,{tonic,es:true}))
+  expect([...table.matchAll(/<td>([^<]+–[^<]+)<\/td>/g)].map(m=>m[1])).toEqual(notes)
+ }
+})
 const offsets=(notes:{pitch:string}[])=>notes.map(n=>lessonNote(n.pitch).midi-lessonNote(notes[0].pitch).midi)
 for(const edition of editions)it.each(scaleLessons)('matches the book, both languages and the two playback directions for key $signature in '+edition,k=>{
  const file=edition+'-m05-c'+String(k.number).padStart(2,'0')
@@ -38,6 +51,14 @@ for(const edition of editions)it.each(scaleLessons)('matches the book, both lang
   expect(pages[4].blocks.map(b=>b.text).join(' ')).toContain([...k.minorNotes].reverse().map(label).join('–'))
   for(const [j,id] of [k.majorChords,k.minorChords].entries()){
    const l=chordLesson(id,es)!
+   const references=pages[j+1].blocks.filter(b=>b.triadRoot)
+   expect(references.map(b=>b.triadRoot)).toEqual([l.tonic])
+   expect(references[0].text).toContain(es?'tercera':'third')
+   const table=renderToStaticMarkup(createElement(TriadTypes,{tonic:l.tonic,es}))
+   const rows=[...table.matchAll(/<td>([^<]+–[^<]+)<\/td>/g)].map(m=>m[1])
+   expect(rows).toHaveLength(4)
+   expect(rows[j]).toEqual([l.root,l.third,l.fifth].join('–'))
+   expect(table).toContain(es?'Tipos de tríada sobre '+l.root:'Types of triads on '+l.root)
    expect(l.review).toEqual(j?k.harmonic:k.major)
    const [triad,dom]=bookAudioSections(vectors[id].audio!,id)
    expect(triad.events.slice(0,3).map(e=>label(e.pitch))).toEqual([l.root,l.third,l.fifth])

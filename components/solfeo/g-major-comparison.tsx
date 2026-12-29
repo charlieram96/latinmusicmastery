@@ -95,7 +95,7 @@ export function chordLesson(plate:string|undefined,es:boolean){
 const pitchLabel=practiceNoteName
 type ChordLesson=NonNullable<ReturnType<typeof chordLesson>>
 
-function minorPage(page:ManualPage,{name,root,third,fifth}:ChordLesson,es:boolean):ManualPage{
+function minorPage(page:ManualPage,{name,root,third,fifth,tonic}:ChordLesson,es:boolean):ManualPage{
  const title=name+(es?' · Acordes y arpegios de la tríada y de la dominante V7':' · Tonic triad and dominant seventh as chords and arpeggios')
  const paragraphs=es?[
   'En la escala de <b>'+name+'</b>, los grados primero, tercero y quinto corresponden a las notas <b>'+root+', '+third+' y '+fifth+'</b>. Juntas forman la <b>tríada perfecta menor</b> sobre la tónica.',
@@ -106,7 +106,7 @@ function minorPage(page:ManualPage,{name,root,third,fifth}:ChordLesson,es:boolea
   'From the root, <b>'+root+'</b>, to <b>'+third+'</b> is a minor third (three semitones). From <b>'+root+'</b> to <b>'+fifth+'</b> is a perfect fifth (seven semitones).',
   'First listen to all three notes together as a <b>chord</b>. Then listen for those same notes one at a time in the ascending and descending <b>arpeggio</b>.',
  ]
- return {...page,title,blocks:[...paragraphs.map(text=>({type:'p',text})),...page.blocks]}
+ return {...page,title,blocks:[...paragraphs.map((text,i)=>({type:'p',text,triadRoot:i===1?tonic:undefined})),...page.blocks]}
 }
 
 export function comparisonPage(page:ManualPage,es:boolean):ManualPage{
@@ -153,7 +153,7 @@ export function comparisonPage(page:ManualPage,es:boolean):ManualPage{
  const headings=es
   ?['Escala','Acorde','Tríada','Arpegio','Tríada perfecta mayor de '+root]
   :['Scale','Chord','Triad','Arpeggio','The '+root+' major triad']
- return {...page,title,blocks:[...paragraphs.map((text,i)=>({...page.blocks[0],text,conceptHeading:headings[i]})),...page.blocks.slice(1)]}
+ return {...page,title,blocks:[...paragraphs.map((text,i)=>({...page.blocks[0],text,conceptHeading:headings[i],triadRoot:i===2?lesson.tonic:undefined})),...page.blocks.slice(1)]}
 }
 
 // Use the ascending notes already in the lesson, omitting the doubled tonic.
@@ -173,6 +173,30 @@ const types=[
 ] as const
 function variants(tonic:string){
  return types.map(type=>({...type,pitches:[tonic,...type.intervals.map(interval=>transpose(tonic,interval))]}))
+}
+
+const triadIntervals=[['3M','5P'],...types.map(type=>type.intervals)] as const
+export function TriadTypes({tonic,es}:{tonic:string;es:boolean}){
+ const root=noteLabel(tonic,es)
+ const title=es?'Tipos de tríada sobre '+root:'Types of triads on '+root
+ const headers=es?['Tríada','Tercera','Quinta','Notas']:['Triad','Third','Fifth','Notes']
+ const qualities=es?['Perfecta mayor','Perfecta menor','Disminuida','Aumentada']:['Major','Minor','Diminished','Augmented']
+ const thirds=es?{'3M':'Mayor','3m':'Menor'}:{'3M':'Major','3m':'Minor'}
+ const fifths=es?{'5P':'Justa','5d':'Disminuida','5A':'Aumentada'}:{'5P':'Perfect','5d':'Diminished','5A':'Augmented'}
+ return <details className={styles.triadTypes}>
+  <summary>{title}</summary>
+  <div>
+   <table aria-label={title}>
+    <thead><tr>{headers.map(header=><th key={header} scope="col">{header}</th>)}</tr></thead>
+    <tbody>{triadIntervals.map(([third,fifth],i)=>{
+     const notes=[tonic,transpose(tonic,third),transpose(tonic,fifth)].map(pitch=>noteLabel(pitch,es))
+     return <tr key={qualities[i]}>
+      <th scope="row">{qualities[i]}</th><td>{thirds[third]}</td><td>{fifths[fifth]}</td><td>{notes.join('–')}</td>
+     </tr>
+    })}</tbody>
+   </table>
+  </div>
+ </details>
 }
 
 export function TriadGuide({es,selected,tonic='G4'}:{es:boolean;selected:number;tonic?:string}){
