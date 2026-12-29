@@ -2,6 +2,21 @@
 import {expect,it,vi} from 'vitest'
 import {renderToStaticMarkup} from 'react-dom/server'
 import {RhythmicGroupingChart} from '../rhythmic-grouping-chart'
+import {readFileSync} from 'node:fs'
+import {lessonPageOrder} from '@/lib/solfeo/lesson-page-titles'
+import index from '@/lib/solfeo/course-search-index.json'
+
+it.each(['solfeo-course/book-audit/local-solfeo','solfeo-infantil-course/books/local-solfeo-kids'])('keeps the only grouping chart at the start of page 2 in %s',base=>{
+ const book=JSON.parse(readFileSync(`local-artifacts/${base}-m04-c12.json`,'utf8'))
+ const titles=book.pages.map((p:{title:string})=>p.title)
+ const order=lessonPageOrder(titles,book.module,book.number,true)
+ expect(order).toHaveLength(6)
+ expect(order[5].kind).toBe('conclusion')
+ expect(order[1].contentIndex).toBe(0)
+ expect(book.pages[0].blocks[0].type).toBe('rhythmic-grouping-chart')
+ expect(book.pages.flatMap((p:{blocks:{type:string}[]})=>p.blocks.filter(b=>b.type==='rhythmic-grouping-chart'))).toHaveLength(1)
+ expect(index['local-solfeo-kids-m04-c12'].map(p=>p.es[0])).toEqual(titles)
+})
 
 vi.mock('../use-book-translation',()=>({useBookTranslation:()=>({es:true})}))
 

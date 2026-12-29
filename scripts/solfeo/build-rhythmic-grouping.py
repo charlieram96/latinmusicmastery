@@ -81,7 +81,6 @@ pages=[page('Corchete y barra de unión','Flags and beams',[
 for pg in pages:
  pg['blocks']=[b for b in pg['blocks'] if not b.get('text','').startswith('Fuentes:')]
 pages[0]['blocks'].insert(0,{'type':'rhythmic-grouping-chart'})
-pages.append(page('Cuadro visual de agrupación rítmica','Visual rhythmic grouping chart',[{'type':'rhythmic-grouping-chart'}]))
 book={'id':'local-solfeo-m04-c12','module':4,'number':12,'displayModule':5,'displayNumber':1,'title':t('5.1 · Agrupación rítmica','5.1 · Rhythmic grouping'),'sources':['https://www.open.edu/openlearn/history-the-arts/music/an-introduction-music-theory/content-section-3.6','https://odp.library.tamu.edu/stepstomusictheory/chapter/simple-meters/'],'pages':pages,'practice':[],'vectors':vectors,'lessonOnly':True,'sharedPlaybackControls':True,'nextHref':'/solfeo-preview?class=local-solfeo-m04-c02'}
 def save(path,obj):
  raw=path.read_text() if path.exists() else '\n\n\n';path.write_text(json.dumps(obj,ensure_ascii=False,indent=2 if raw.count('\n')>2 else None)+'\n')
@@ -101,4 +100,4 @@ for prefix,folder,sub in [('local-solfeo','solfeo-course','book-audit'),('local-
  # The preceding module now points at the new introduction.
  prev=root/sub/(prefix+'-m05-c07.json');b=json.loads(prev.read_text());b['nextHref']=('/solfeo-preview?class=' if prefix=='local-solfeo' else '/dashboard/course/solfeo-aplicado?class=')+cid;save(prev,b)
 save(T,tr)
-print('Created five content pages with two collapsible charts,',len(vectors),'synchronized demonstrations; renumbered module 5.')
+print('Created',len(pages),'content pages with one collapsible chart,',len(vectors),'synchronized demonstrations; renumbered module 5.')
