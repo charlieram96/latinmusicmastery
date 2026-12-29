@@ -10,14 +10,29 @@ const figures=[
  {es:'Fusas',en:'Thirty-second notes',levels:3,pair:'¼',four:'½'},
  {es:'Semifusas',en:'Sixty-fourth notes',levels:4,pair:'⅛',four:'¼'},
 ]
+// Bravura's up-stem notes at 1000 units/em. The shorter values need taller
+// stems for extra flags. Crop at the stem's right edge to replace only the flags.
+const noteMetrics=[
+ {top:873,right:332}, {top:873,right:332}, {top:1023,right:331}, {top:1222,right:331},
+]
+const size=44, unit=size/1000, baseline=85, stemLeft=302*unit
+
 function Notes({levels,group,label}:{levels:number;group:1|2|4;label:string}){
  const xs=group===2?[20,57,119,156]:[20,65,110,155]
+ const glyph=String.fromCodePoint(0xe1d7+(levels-1)*2)
+ const {top,right}=noteMetrics[levels-1]
+ const stemRight=right*unit
+ const beamTop=baseline-top*unit
  return <svg viewBox="0 0 200 110" role="img" aria-label={label} className={styles.notes}>
-  {xs.map((x,i)=><g key={i}>
-   <text x={x} y="85" fontFamily="Bravura" fontSize="44">{group===1?String.fromCodePoint(0xe1d7+(levels-1)*2):'\uE0A4'}</text>
-   {group!==1&&<line x1={x+12.5} y1="84" x2={x+12.5} y2="28" stroke="currentColor" strokeWidth="1.3"/>}
-  </g>)}
-  {group!==1&&Array.from({length:4/group},(_,g)=>Array.from({length:levels},(_,l)=><line key={`${g}-${l}`} x1={xs[g*group]+12.5} x2={xs[g*group+group-1]+12.5} y1={28+l*7} y2={28+l*7} stroke="currentColor" strokeWidth="4"/>))}
+  {xs.map(x=><svg key={x} x={x} width={group===1?size:stemRight} height="110" overflow="hidden">
+   <text y={baseline} fontFamily="Bravura" fontSize={size}>{glyph}</text>
+  </svg>)}
+  {group!==1&&Array.from({length:4/group},(_,g)=>{
+   const left=xs[g*group]+stemLeft
+   const end=xs[g*group+group-1]+stemRight
+   return Array.from({length:levels},(_,l)=><rect key={l} x={left} y={beamTop+l*7}
+    width={end-left} height="4" fill="currentColor"/>)
+  })}
  </svg>
 }
 export function RhythmicGroupingChart(){
