@@ -73,6 +73,23 @@ it('traces a complete multi-stroke ornament with mouse and touch, keeping orange
  act(()=>root.unmount());vi.unstubAllGlobals()
 })
 
+it('shows one 3/4 after the clef and completes every 5.1 flag and beam guide',async()=>{
+ const {SymbolTraceCard}=await import('../symbol-trace-practice')
+ const {symbolModel,traceGroups}=await import('@/lib/solfeo/symbol-tracing')
+ vi.stubGlobal('React',React);vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT',true)
+ const host=document.createElement('div'),root=createRoot(host)
+ for(const id of traceGroups.flags){
+  const model=symbolModel(id),done=vi.fn()
+  act(()=>root.render(<SymbolTraceCard key={id} model={model} onDone={done} onReset={()=>{}}/>))
+  expect([...host.querySelectorAll('svg.meter-trace text')].map(t=>t.textContent)).toEqual(['\uE050','\uE083','\uE084'])
+  const advance=[...host.querySelectorAll('button')].find(b=>b.textContent==='Avanzar trazo con teclado')!
+  for(let i=0;i<200&&!advance.disabled;i++)act(()=>advance.click())
+  expect(done).toHaveBeenCalledOnce()
+  expect(host.textContent).toContain(`${model.strokes.length} / ${model.strokes.length} trazos`)
+ }
+ act(()=>root.unmount());vi.unstubAllGlobals()
+})
+
 it('reveals each complete key-signature name below the staff and clears it on reset',async()=>{
  const {SymbolTraceCard}=await import('../symbol-trace-practice')
  const {symbolModel,completedTracePitchNames}=await import('@/lib/solfeo/symbol-tracing')

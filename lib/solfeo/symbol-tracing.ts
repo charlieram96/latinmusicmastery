@@ -18,21 +18,52 @@ const defaults=[{x:92,y:128},{x:130,y:116},{x:174,y:104},{x:216,y:116},{x:268,y:
 function base(id:string,title:[string,string],tip:[string,string],strokes:WritingStroke[],notes=defaults,bars=[150,246]):TraceModel{return{id,title,tip,strokes,notes,bars}}
 export function accidental(kind:string,x:number,y:number):WritingStroke[]{switch(kind){case'sharp':return[line(x-4,y-18,x-4,y+17),line(x+4,y-21,x+4,y+14),line(x-9,y-5,x+10,y-10),line(x-9,y+6,x+10,y+1)];case'flat':return[line(x-5,y-25,x-5,y+8),curve(x-5,y-2,x-5,y+8,x+16,y-14)];case'natural':return[line(x-5,y-22,x-5,y+6,x+5,y+2),line(x+5,y+20,x+5,y-8,x-5,y-4)];case'double-sharp':return[line(x-7,y-7,x+7,y+7),line(x+7,y-7,x-7,y+7)];default:return[...accidental('flat',x-6,y),...accidental('flat',x+5,y)]}}
 const wave=(x:number,y:number,length:number,vertical=false)=>stroke(Array.from({length:101},(_,i)=>({x:x+(vertical?Math.sin(i/100*Math.PI*10)*3:i/100*length),y:y+(vertical?i/100*length:Math.sin(i/100*Math.PI*6)*3)})))
+// In 5.1 both spellings use the same notes. Each group fills beat one,
+// followed by a half note. The final quarter and half also total three beats.
+function groupingModel(id:string):TraceModel{
+ const separate=id.startsWith('flag')
+ const eighths=id.endsWith('1')
+ const notes:TraceModel['notes']=[]
+ const strokes:WritingStroke[]=[]
+ const bars:number[]=[]
+ const offsets=eighths?[0,38]:[0,22,44,66]
+ let start=86
+ for(const y of [128,104]){
+  const top=y-42
+  const group=offsets.map(dx=>({x:start+dx,y,stemTop:top}))
+  const last=group[group.length-1].x
+  notes.push(...group,{x:last+30,y:116,open:true,stemTop:74})
+  if(separate){
+   for(const {x} of group){
+    for(const dy of eighths?[0]:[0,7]){
+     const tip=top+dy
+     strokes.push(curve(x+5,tip,x+11,tip+21,x+31,tip+13))
+    }
+   }
+  }else{
+   for(const dy of eighths?[0]:[0,7]){
+    strokes.push({...line(start+5,top+dy,last+5,top+dy),width:3.6})
+   }
+  }
+  const bar=last+(eighths?56:44)
+  bars.push(bar)
+  start=bar+13
+ }
+ const end=bars[1]
+ notes.push({x:end+(376-end)*.23,y:128,stemTop:86},{x:end+(376-end)*.64,y:140,open:true,stemTop:98})
+ const title:TraceModel['title']=separate
+  ? [`Corchetes separados · ${eighths?'corcheas':'semicorcheas'}`,`Separate flags · ${eighths?'eighths':'sixteenths'}`]
+  : [eighths?'Barras de corcheas':'Barras de semicorcheas',eighths?'Eighth-note beams':'Sixteenth-note beams']
+ const tip:TraceModel['tip']=separate
+  ? [`Traza ${eighths?'un corchete':'dos corchetes'} en cada plica de Mi y de Si. Empieza en la punta de la plica y sigue las guías.`,`Draw ${eighths?'one flag':'two flags'} on each E and B stem. Start at the tip of the stem and follow the guides.`]
+  : [`Une las ${eighths?'dos corcheas con una barra':'cuatro semicorcheas con dos barras'}. Cada grupo ocupa un tiempo.`,`Join the ${eighths?'two eighth notes with one beam':'four sixteenth notes with two beams'}. Each group fills one beat.`]
+ return {id,title,tip,strokes,notes,bars,meter:'3/4'}
+}
 export function symbolModel(id:string):TraceModel{
  const basicTip:[string,string]=['Sigue el modelo gris desde el punto naranja. Conserva la posición del signo respecto a las notas.','Follow the grey guide from the orange dot. Keep the marking aligned with its notes.']
  if(['sharp','flat','natural','double-sharp','double-flat'].includes(id))return base(id,[{'sharp':'Sostenido','flat':'Bemol','natural':'Becuadro','double-sharp':'Doble sostenido','double-flat':'Doble bemol'}[id]!,{'sharp':'Sharp','flat':'Flat','natural':'Natural','double-sharp':'Double sharp','double-flat':'Double flat'}[id]!],['Traza la alteración antes de la nota, centrada en su altura.','Trace the accidental before its note, centred on its pitch.'],accidental(id,78,128),[{x:100,y:128},{x:210,y:116},{x:326,y:140,open:true}])
  if(id==='sharp-order'||id==='flat-order'){const sharp=id==='sharp-order',ys=sharp?[80,98,74,92,110,86,104]:[104,86,110,92,116,98,122];return {...base(id,[sharp?'Orden de sostenidos: fa–do–sol–re–la–mi–si':'Orden de bemoles: si–mi–la–re–sol–do–fa',sharp?'Sharp order: F–C–G–D–A–E–B':'Flat order: B–E–A–D–G–C–F'],['Traza los siete signos después de la clave, en sus líneas o espacios. Esto es una armadura, no una serie de notas.','Trace the seven signs after the clef at their staff positions. This is a key signature, not a melody.'],ys.flatMap((y,i)=>accidental(sharp?'sharp':'flat',78+i*37,y)),[],[]),signature:true,meter:undefined}}
- if(id==='flag1'||id==='flag2'){
-  const single=id==='flag1'
-  const notes=defaults.map((note,i)=>i===0||i===2?{...note,stemTop:note.y-42}:note)
-  const strokes=notes.flatMap(note=>{
-   if(!('stemTop' in note)||typeof note.stemTop!=='number')return []
-   const top=note.stemTop
-   return (single?[0]:[0,7]).map(offset=>curve(note.x+5,top+offset,note.x+11,top+21+offset,note.x+31,top+13+offset))
-  })
-  return base(id,[`Corchetes separados · ${single?'corcheas':'semicorcheas'}`,`Separate flags · ${single?'eighths':'sixteenths'}`],['Añade los corchetes a las plicas de mi y si. Comienza en la punta de cada plica y sigue las guías.','Add flags to the E and B stems. Start at each stem tip and follow the guides.'],strokes,notes)
- }
- if(id.startsWith('beam')){const count=Number(id.slice(-1));return base(id,[count===1?'Barras de corcheas':'Barras de semicorcheas',count===1?'Eighth-note beams':'Sixteenth-note beams'],['Une las plicas de cada pareja; conserva el grupo dentro del tiempo, sin cruzar la barra de compás.','Join each pair of stems within its beat, without crossing the barline.'],[...Array.from({length:count},(_,i)=>line(97,90+i*6,135,90+i*6)),...Array.from({length:count},(_,i)=>line(179,90+i*6,221,90+i*6))],[{x:92,y:128},{x:130,y:128},{x:174,y:128},{x:216,y:128},{x:326,y:140,open:true}])}
+ if(id==='flag1'||id==='flag2'||id==='beam1'||id==='beam2')return groupingModel(id)
  if(id==='tie-within'||id==='tie-across')return base(id,[id==='tie-within'?'Ligadura en el mismo compás':'Ligadura entre compases',id==='tie-within'?'Tie within a bar':'Tie across bars'],['Une dos notas de la misma altura. La segunda continúa el sonido sin un nuevo ataque.','Join notes of the same pitch. The second sustains the sound without a new attack.'],[curve(122,151,242,151,182,179)],[{x:122,y:140,open:true},{x:242,y:140,open:true}],id==='tie-within'?[]:[182])
  if(['slur','phrase','portato','legato','non-legato','staccato','staccatissimo','tenuto','accent','marcato'].includes(id)){
   const names:Record<string,[string,string]>={slur:['Ligadura de articulación','Articulation slur'],phrase:['Ligadura de fraseo','Phrase mark'],portato:['Portato','Portato'],legato:['Legato · indicación escrita','Legato · written direction'],'non-legato':['Non legato','Non legato'],staccato:['Staccato','Staccato'],staccatissimo:['Staccatissimo','Staccatissimo'],tenuto:['Tenuto','Tenuto'],accent:['Acento','Accent'],marcato:['Marcato','Marcato']}

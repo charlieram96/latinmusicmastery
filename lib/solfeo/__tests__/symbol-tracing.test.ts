@@ -6,6 +6,34 @@ import {lessonNote} from '../notes'
 import {courseQuestions} from '../course-assessment'
 import fs from 'node:fs'
 describe('continuous symbol writing',()=>{
+ it('keeps three complete 3/4 bars and the same pitches for both spellings of each 5.1 rhythm',()=>{
+  for(const level of [1,2]){
+   const separate=symbolModel('flag'+level),joined=symbolModel('beam'+level)
+   expect(joined.notes).toEqual(separate.notes)
+   expect(joined.bars).toEqual(separate.bars)
+   for(const model of [separate,joined]){
+    expect(model.meter).toBe('3/4')
+    expect(model.bars).toHaveLength(2)
+    const edges=[68,...model.bars,376]
+    const guides=model.strokes.map(s=>[s.points[0],s.points.at(-1)!])
+    for(const [from,to] of guides){
+     expect(model.notes.some(n=>n.x+5===from.x&&n.stemTop===from.y)||model.notes.some(n=>n.x+5===from.x&&n.stemTop===from.y-7)).toBe(true)
+     expect(edges.some(x=>x>=from.x&&x<=to.x)).toBe(false)
+     if(model===joined)expect(model.notes.some(n=>n.x+5===to.x)).toBe(true)
+    }
+    for(let i=0;i<3;i++){
+     const notes=model.notes.filter(n=>n.x>edges[i]&&n.x<edges[i+1])
+     // Read the duration from each head and the number of flags or beams touching its stem.
+     const beats=notes.map(n=>{
+      const count=guides.filter(([a,b])=>a.x<=n.x+5&&b.x>=n.x+5).length
+      return n.open?2:1/(2**count)
+     })
+     expect(beats).toEqual(i===2?[1,2]:level===1?[.5,.5,2]:[.25,.25,.25,.25,2])
+     expect(beats.reduce((a,b)=>a+b,0)).toBe(3)
+    }
+   }
+  }
+ })
  it('keeps every centre-line stroke inside the common board and samples without jumps',()=>{
   for(const id of new Set(Object.values(traceGroups).flat())){
    const model=symbolModel(id);expect(model.strokes.length,id).toBeGreaterThan(0)
