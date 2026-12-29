@@ -1,4 +1,5 @@
 'use client'
+import {staffDisplayWidth,staffSize} from '@/lib/solfeo/staff-display'
 import {useEffect,useRef,useState} from 'react'
 import {REFERENCE_PITCH_EVENT} from '@/lib/solfeo/reference-pitch'
 import {useTranslation} from '@/components/language-provider'
@@ -39,8 +40,8 @@ export function ClefNoteJourneys({settings,explanation=[]}:{settings:Demonstrati
    const pitches=journey.notes.map(([pitch])=>pitch)
    return <section key={row} className={s.card} aria-label={es?journey.es:journey.en}>
     <header><h3><span>{row+1}</span>{es?journey.es:journey.en}</h3></header>
-    <div className={s.scroll} tabIndex={0} role="region" aria-label={es?'Pentagrama interactivo; desliza horizontalmente si es necesario':'Interactive staff; scroll horizontally if needed'}>
-     <svg viewBox="0 20 800 165" role="group" aria-label={es?journey.es:journey.en}>
+    <div data-staff-viewport className={s.scroll} tabIndex={0} role="region" aria-label={es?'Pentagrama interactivo; desliza horizontalmente si es necesario':'Interactive staff; scroll horizontally if needed'}>
+     <svg data-standard-staff style={staffSize(staffDisplayWidth(800,16))} viewBox="0 20 800 165" role="group" aria-label={es?journey.es:journey.en}>
       {[60,76,92,108,124].map(y=><line key={y} x1="20" x2="780" y1={y} y2={y} stroke="currentColor" strokeOpacity=".4" strokeWidth="1.2"/>)}
       {[774,780].map(x=><line key={x} x1={x} x2={x} y1="60" y2="124" stroke="currentColor" strokeWidth={x===780?2:1}/>)}
       <RhythmHeader left={20} top={60} space={16}/>

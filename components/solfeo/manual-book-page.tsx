@@ -88,7 +88,7 @@ const defaultVectors=data.vectors as Record<string,Vector>
 export const ManualVectorContext=createContext(defaultVectors)
 export const PlaybackNamesContext=createContext<{showNames:boolean;setShowNames:(value:boolean)=>void;centralized?:boolean;controlId?:string}|null>(null)
 // Engraved ledger-line coordinates for the two class 1.4 staff rows.
-const ledgerLinesByPitch:Record<string,number[]>={A3:[77.6,70.8],B3:[70.8],C4:[70.8],A5:[119],B5:[119],C6:[119,112]}
+const ledgerLinesByPitch:Record<string,number[]>={A3:[77.6,70.8],B3:[70.8],C4:[70.8],A5:[119],B5:[119],C6:[119,112.2]}
 const ledgerPositions:Record<string,[string,string]>={
  A3:['Segunda línea adicional inferior','Second ledger line below'],
  B3:['Segundo espacio adicional inferior','Second space below the staff'],

@@ -37,7 +37,7 @@ it('shows the octave on pointer exploration and highlights only the required led
     i===0?['A3','B3','C4','D4','E4']:['F5','G5','A5','B5','C6'])
  }
  const note=(name:string)=>host.querySelector(`[aria-label="Escuchar ${name}"]`)!
- for(const [name,ys] of [['La3',[77.6,70.8]],['Do4',[70.8]],['Re4',[]],['La5',[119]],['Do6',[119,112]]] as const){
+ for(const [name,ys] of [['La3',[77.6,70.8]],['Do4',[70.8]],['Re4',[]],['La5',[119]],['Do6',[119,112.2]]] as const){
   await act(async()=>note(name).dispatchEvent(new MouseEvent('pointerover',{bubbles:true})))
   expect(Array.from(host.querySelectorAll('[role="status"]')).map(el=>el.textContent).join(' ')).toContain(name)
   const expected:Record<string,string>={La3:'Segunda línea adicional inferior',Do4:'Primera línea adicional inferior',Re4:'Primer espacio inferior · sin línea adicional',La5:'Primera línea adicional superior',Do6:'Segunda línea adicional superior'}

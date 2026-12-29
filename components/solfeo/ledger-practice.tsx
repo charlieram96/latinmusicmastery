@@ -1,4 +1,5 @@
 'use client'
+import {staffDisplayWidth,staffSize} from '@/lib/solfeo/staff-display'
 import {PracticeCompletionButton,usePracticeRounds} from './practice-completion-button'
 import {SpiderTraceLayer} from '@/components/solfeo-kids/spider-trace-layer'
 import {useRef,useState,type PointerEvent} from 'react'
@@ -53,8 +54,8 @@ export function LedgerRoutine({routine,onComplete}:{routine:number;onComplete:()
   {routine===2&&(!free||placed)&&<h3>{es?`Escribe ${note.label}`:`Write ${note.pitch}`} {!free&&<small>{target+1} / {LEDGER_PRACTICE_NOTES.length}</small>}</h3>}
   {free&&!placed&&<label className={s.freeSelect}>{es?'O elige una nota:':'Or choose a note:'} <select aria-label={es?'Elegir nota libre':'Choose free note'} defaultValue="" onChange={e=>{setPosition({x:350,step:Number(e.target.value)});setPlaced(true)}}><option value="" disabled>{es?'Seleccionar':'Select'}</option>{Array.from({length:20},(_,i)=>ledgerNoteAt(i-5)).map(n=><option key={n.pitch} value={n.step}>{es?n.label:n.pitch}</option>)}</select></label>}
   <p className={s.task}>{free&&!placed?(es?'Elige dónde escribir tu nota':'Choose where to write your note'):done?(es?'¡Trazo completado!':'Drawing complete!'):drawingHead?(es?`Traza la redonda de ${note.label}`:`Trace the whole note ${note.pitch}`):label(stage)}</p>
-  <div className={s.viewport} tabIndex={0} role="region" aria-label={es?'Pentagrama para dibujar; desliza horizontalmente si es necesario':'Drawing staff; scroll horizontally if needed'}>
-   <svg className={s.board} viewBox="0 0 640 365" role="group" aria-label={titles[routine]} onPointerDown={e=>pointer(e,true)} onPointerMove={e=>pointer(e)} onPointerUp={()=>{drag.current=null}} onPointerCancel={()=>{drag.current=null}} onLostPointerCapture={()=>{drag.current=null}}><SpiderTraceLayer background width={640} height={365}/>
+  <div data-staff-viewport className={s.viewport} tabIndex={0} role="region" aria-label={es?'Pentagrama para dibujar; desliza horizontalmente si es necesario':'Drawing staff; scroll horizontally if needed'}>
+   <svg data-standard-staff className={s.board} style={{...staffSize(staffDisplayWidth(640,20)),minWidth:staffDisplayWidth(640,20)}} viewBox="0 0 640 365" role="group" aria-label={titles[routine]} onPointerDown={e=>pointer(e,true)} onPointerMove={e=>pointer(e)} onPointerUp={()=>{drag.current=null}} onPointerCancel={()=>{drag.current=null}} onLostPointerCapture={()=>{drag.current=null}}><SpiderTraceLayer background width={640} height={365}/>
     {[140,160,180,200,220].map(y=><line key={y} x1="30" x2="610" y1={y} y2={y} stroke="currentColor" strokeOpacity=".45" strokeWidth="1.3"/>)}
     <RhythmHeader left={30} top={140} space={20}/>
     {steps.map((step,i)=>i<stage?<g key={step}><line x1={center-36} x2={center+36} y1={ledgerY(step)} y2={ledgerY(step)} stroke="#f58213" strokeWidth="2.5"/><text textAnchor={center>380?'end':'start'} x={center>380?center-50:center+55} y={ledgerY(step)+4} fontSize="12">{label(i)}</text></g>:null)}

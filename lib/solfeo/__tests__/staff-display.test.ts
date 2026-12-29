@@ -68,7 +68,10 @@ it.each(courses)('checks every active book and practice score in %s', (course, f
         const {staves, lines} = engravedStaves(svg)
         for (const {first, last, spacing} of staves) {
           if (first.x1 < margin + 3 || first.x2 > right - 3) errors.push(key + ' staff')
-          if (preferred * spacing / width < 11.999) errors.push(key + ' spacing')
+          // Rounding up the fitted SVG width may add at most one source pixel.
+          const displayGap = preferred * spacing / width
+          if (displayGap < STAFF_LINE_GAP_PX - .001 || displayGap > STAFF_LINE_GAP_PX + spacing / width + .001)
+            errors.push(key + ' spacing ' + displayGap)
           if (!score.repertoire) continue
           rows++
           const end = lines.find(l => l.x1 === l.x2 && Math.abs(l.x1 - first.x2) < 1 &&

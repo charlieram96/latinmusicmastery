@@ -1,12 +1,48 @@
 import {describe,it,expect} from 'vitest'
 import {MANUAL_STAFF_WIDTH,MANUAL_STAFF_MARGIN,MANUAL_STEM_OFFSET} from '../staff-display'
-import {symbolModel,traceGroups} from '../symbol-tracing'
+import {fitTieStaff,symbolModel,traceGroups} from '../symbol-tracing'
 import {repeatRoutes,repeatRouteAudio} from '../repeat-routes'
 import {ornamentSample} from '../ornament-samples'
 import {lessonNote} from '../notes'
 import {courseQuestions} from '../course-assessment'
 import fs from 'node:fs'
 describe('continuous symbol writing',()=>{
+ it('uses lesson 2.6 geometry for every tracing group and meter for measured passages',()=>{
+  for(const id of new Set(Object.values(traceGroups).flat())){
+   const model=symbolModel(id)
+   expect(model.width,id).toBe(MANUAL_STAFF_WIDTH)
+   if(model.signature)expect(model.meter,id).toBeUndefined()
+   else expect(model.meter,id).toMatch(/^[234]\/4$/)
+   for(const note of model.notes){
+    expect(note.x,id).toBeGreaterThan(MANUAL_STAFF_MARGIN+90)
+    expect(note.x,id).toBeLessThan(model.width-MANUAL_STAFF_MARGIN-12)
+    expect((140-note.y)%6===0,id).toBe(true)
+   }
+   for(const stroke of model.strokes)expect(stroke.points.every(({x,y})=>x>=0&&x<=model.width&&y>=0&&y<=224),id).toBe(true)
+  }
+ })
+ it('fills every bar in 5.2 with two tied C4 halves in total',()=>{
+  for(const id of traceGroups.ties){
+   const source=symbolModel(id)
+   for(const width of [260,332,675,MANUAL_STAFF_WIDTH]){
+   const model=fitTieStaff(source,width)
+   expect(model.width).toBe(width)
+   expect(model.notes[0].x).toBeGreaterThan(MANUAL_STAFF_MARGIN+90)
+   expect(model.notes[1].x).toBeLessThan(width-MANUAL_STAFF_MARGIN-14)
+   expect(model.strokes[0].points).toHaveLength(source.strokes[0].points.length)
+   const edges=[0,...model.bars,model.width]
+   expect(model.notes).toHaveLength(2)
+   expect(model.notes.every(note=>note.open&&note.y===140)).toBe(true)
+   for(let i=1;i<edges.length;i++){
+    const halves=model.notes.filter(note=>note.x>edges[i-1]&&note.x<edges[i])
+    expect(halves.length*2).toBe(Number(model.meter![0]))
+   }
+   const arc=model.strokes[0].points
+   expect([arc[0].x,arc.at(-1)!.x]).toEqual(model.notes.map(n=>n.x))
+   expect(arc.every(point=>point.y>146)).toBe(true)
+   }
+  }
+ })
  it('keeps three complete 3/4 bars and the same pitches for both spellings of each 5.1 rhythm',()=>{
   for(const level of [1,2]){
    const separate=symbolModel('flag'+level),joined=symbolModel('beam'+level)

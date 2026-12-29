@@ -52,7 +52,7 @@ export function manualStaffLayout(score: {svg: string; width: number; minDisplay
     : 0
   const width = score.width - 2 * margin
   const natural = staffDisplayWidth(width, Number.isFinite(gap) && gap > 0 ? gap : 6.8)
-  const preferred = fullStaff ? natural : Math.max(natural, Math.round((score.minDisplayWidth ?? 0) * width / score.width))
+  const preferred = staves.length ? natural : Math.max(natural, Math.round((score.minDisplayWidth ?? 0) * width / score.width))
   return {margin, width, preferred}
 }
 

@@ -73,15 +73,20 @@ it('traces a complete multi-stroke ornament with mouse and touch, keeping orange
  act(()=>root.unmount());vi.unstubAllGlobals()
 })
 
-it('shows one 3/4 after the clef and completes every 5.1 flag and beam guide',async()=>{
+it('uses one time signature after the clef and completes every 5.1 and 5.2 guide',async()=>{
  const {SymbolTraceCard}=await import('../symbol-trace-practice')
  const {symbolModel,traceGroups}=await import('@/lib/solfeo/symbol-tracing')
  vi.stubGlobal('React',React);vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT',true)
  const host=document.createElement('div'),root=createRoot(host)
- for(const id of traceGroups.flags){
+ for(const id of [...traceGroups.flags,...traceGroups.ties]){
   const model=symbolModel(id),done=vi.fn()
   act(()=>root.render(<SymbolTraceCard key={id} model={model} onDone={done} onReset={()=>{}}/>))
-  expect([...host.querySelectorAll('svg.meter-trace [data-rhythm-header] text')].map(t=>t.textContent)).toEqual(['\uE050','3','4'])
+  expect([...host.querySelectorAll('svg.meter-trace [data-rhythm-header] text')].map(t=>t.textContent)).toEqual(['\uE050',...(id==='tie-within'?['4','4']:id==='tie-across'?['2','4']:['3','4'])])
+  expect(host.querySelectorAll('[data-time-signature]')).toHaveLength(1)
+  const staff=host.querySelector<SVGSVGElement>('[data-staff-viewport] > svg[data-standard-staff]')!
+  expect(staff.style.maxWidth).toBe('963px')
+  expect(staff.style.getPropertyValue('--staff-reading-width')).toBe('963px')
+  expect([...staff.querySelectorAll('path')].filter(p=>p.getAttribute('d')?.match(/^M27 (80|92|104|116|128)H936$/))).toHaveLength(5)
   expect(host.querySelector('svg.meter-trace')?.getAttribute('viewBox')).toBe('0 0 963 200')
   expect(host.querySelector('[data-time-signature]')?.getAttribute('font-size')).toBe('27')
   expect(host.querySelectorAll('svg.meter-trace text[font-size="48"]')).toHaveLength(model.notes.length+1)

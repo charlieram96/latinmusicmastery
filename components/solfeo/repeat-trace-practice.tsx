@@ -2,6 +2,7 @@
 import {useState,useSyncExternalStore} from 'react'
 import {traceLine,traceWord} from '@/lib/solfeo/symbol-tracing'
 import type {WritingStroke} from '@/lib/solfeo/rhythm-writing'
+import {RhythmHeader} from './rhythm-staff'
 import {MeterTraceBoard} from './meter-trace-board'
 import {PracticeCompletionButton} from './practice-completion-button'
 import {useBookTranslation} from './use-book-translation'
@@ -41,7 +42,7 @@ function ExampleBoard({e,index,es,done,reset}:{e:Example;index:number;es:boolean
    if(bar===e.tacet[0]||col===0){const last=Math.min(e.tacet[1],bar+columns-col-1),end=x+(last-bar+1)*cell-3;strokes.push(traceLine(x+2,y-19,end,y-19,...(last===e.tacet[1]?[end,y-10]:[])))}
   }
   return <g key={bar}>
-   {col===0&&<><path d={Array.from({length:5},(_,l)=>`M10 ${y+12*l}h${70+cell*Math.min(columns,e.bars-i)}`).join(' ')} stroke="currentColor" fill="none"/><text x="14" y={y+36} fontFamily="Bravura" fontSize="48">{'\uE050'}</text>{bar===1&&<text x="46" y={y+22} fontSize="25" fontWeight="bold">4<tspan x="46" dy="24">4</tspan></text>}</>}
+   {col===0&&<><path d={Array.from({length:5},(_,l)=>`M10 ${y+12*l}h${70+cell*Math.min(columns,e.bars-i)}`).join(' ')} stroke="currentColor" fill="none"/><RhythmHeader left={10} top={y} meterX={62} meter={bar===1?'4/4':undefined}/></>}
    <text x={x+cell/2} y={y+74} textAnchor="middle" fontSize="15">{bar}</text>
    {Array.from({length:2},(_,j)=>{const offset=[0,2,1,3,2,4,3,1][(i*3+j+e.seed)%8];return <text key={j} x={x+35+j*62} y={y+48-offset*6} fontFamily="Bravura" fontSize="48">{'\uE1D3'}</text>})}
    {!close&&e.open!==bar+1&&bar<e.bars&&<path d={`M${x+cell} ${y}v48`} stroke="currentColor"/>}
@@ -50,7 +51,7 @@ function ExampleBoard({e,index,es,done,reset}:{e:Example;index:number;es:boolean
   </g>
  })
  const label=(es?'Ejemplo ':'Example ')+(index+1)
- return <article className={surface.surface+' rounded-xl border p-3 sm:p-5'}><h3 className="text-lg font-semibold">{label}</h3><p className="my-3">{instructions(e,es)}</p><MeterTraceBoard key={columns} width={width} height={rows*155} strokes={strokes} label={label} autoFinish completedColor="var(--notation-accent)" onFinish={done} onReset={reset}>{bars}</MeterTraceBoard></article>
+ return <article className={surface.surface+' rounded-xl border p-3 sm:p-5'}><h3 className="text-lg font-semibold">{label}</h3><p className="my-3">{instructions(e,es)}</p><MeterTraceBoard readingStaff key={columns} width={width} height={rows*155} strokes={strokes} label={label} autoFinish completedColor="var(--notation-accent)" onFinish={done} onReset={reset}>{bars}</MeterTraceBoard></article>
 }
 export function RepeatTracePractice({kind,title,onComplete}:{kind:string;title:string;onComplete:()=>void}){
  const {es}=useBookTranslation(), examples=exercises[kind], [completed,setCompleted]=useState<number[]>([])

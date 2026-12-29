@@ -1,4 +1,5 @@
 'use client'
+import {staffDisplayWidth,staffSize} from '@/lib/solfeo/staff-display'
 
 import {useContext,useEffect,useRef,useState} from 'react'
 import {Bird,CloudRain,Feather,Hand,Headphones,RotateCcw} from 'lucide-react'
@@ -96,7 +97,7 @@ export function KeyCard({signature}:{signature:number}){
   const symbol=signature>0?(es?'sostenido':'sharp'):(es?'bemol':'flat')
   const label=count===0?(es?'Sin alteraciones':'No accidentals'):count+' '+symbol+(count===1?'':es&&signature<0?'es':'s')
   const notes=signature>0?['F5','C5','G5','D5','A4','E5','B4']:['B4','E5','A4','D5','G4','C5','F4']
-  return <svg className={s.key} viewBox="0 0 260 150" role="img" aria-label={(es?'Armadura · ':'Key signature · ')+label}>
+  return <svg className={s.key} style={staffSize(staffDisplayWidth(260,16))} viewBox="0 0 260 150" role="img" aria-label={(es?'Armadura · ':'Key signature · ')+label}>
     {[40,56,72,88,104].map(y=><path key={y} d={'M4 '+y+'H256'} stroke="currentColor"/>)}
     <text x="12" y="88">&#xe050;</text>
     {notes.slice(0,Math.abs(signature)).map((p,i)=><text key={p} x={64+i*24} y={noteY(p)}>{signature>0?'\uE262':'\uE260'}</text>)}

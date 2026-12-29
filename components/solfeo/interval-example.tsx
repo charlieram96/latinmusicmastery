@@ -4,6 +4,7 @@ import {SemitonePath} from './semitone-path'
 import {Button} from '@/components/ui/button'
 import {lessonNote} from '@/lib/solfeo/notes'
 import {intervalKeyboard,intervalStaffY,intervalLabel,intervalDistance,intervalFrequencies,intervalChromaticPath,intervalSemitoneSteps,type IntervalExample} from '@/lib/solfeo/interval-examples'
+import {staffDisplayWidth,staffSize} from '@/lib/solfeo/staff-display'
 import {RhythmHeader} from './rhythm-staff'
 import {useBookTranslation} from './use-book-translation'
 import {useNoteDemonstration,type DemonstrationSettings} from './use-note-demonstration'
@@ -45,8 +46,8 @@ export function IntervalExampleView({item,settings,playback,standaloneFirst=fals
  <p className={s.legend}>{es?'Diatónico: cambia el nombre básico. Cromático: conserva el nombre básico y cambia la alteración.':'Diatonic: the letter name changes. Chromatic: the letter name stays the same and the accidental changes.'}</p>
  <SemitonePath item={item} descending={staffMode==='down'} es={es}/></details>}
 
- <div className={s.scroll} tabIndex={0} role="region" aria-label={`${title} · ${caption}`}>
- <svg className={s.staff} viewBox="0 -40 800 340" role="group" aria-label={caption}>
+ <div data-staff-viewport className={s.scroll} tabIndex={0} role="region" aria-label={`${title} · ${caption}`}>
+ <svg className={s.staff} style={{...staffSize(staffDisplayWidth(800,20)),minWidth:staffDisplayWidth(800,20)}} viewBox="0 -40 800 340" role="group" aria-label={caption}>
  {[60,80,100,120,140].map(y=><line key={y} x1="25" x2="775" y1={y} y2={y} stroke="currentColor" opacity=".6"/>)}
  <RhythmHeader left={25} top={60} space={20} meterX={120} meter="4/4"/>
  {!harmonic&&<line data-measure-divider="true" x1="410" x2="410" y1="60" y2="140" stroke="currentColor"/>}

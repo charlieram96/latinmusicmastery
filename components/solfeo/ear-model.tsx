@@ -4,7 +4,9 @@ import {Piano} from 'lucide-react'
 import {useTranslation} from '@/components/language-provider'
 import {earSteps,earName,pitchAt,type EarCue} from '@/lib/solfeo/ear-training'
 import {lessonNote} from '@/lib/solfeo/notes'
-import {staffDisplayWidth} from '@/lib/solfeo/staff-display'
+import {TimeSignature} from './rhythm-staff'
+import {useReadingWidth} from './use-reading-width'
+import {STAFF_LINE_GAP_PX,staffDisplayWidth,staffSize} from '@/lib/solfeo/staff-display'
 import {useNoteDemonstration} from './use-note-demonstration'
 import {EarListen,chooseInstrument,useEarInstrument} from './ear-prompt'
 import notation from './notation-surface.module.css'
@@ -16,11 +18,11 @@ export function noteY(pitch:string){
 export function EarStaff({pitches,active=[],chord=false,onHit,slots,reading=false}:{reading?:boolean;pitches:string[];active?:number[];chord?:boolean;onHit?:(i:number)=>void;slots?:number}){
   const es=useTranslation().locale==='es'
   const count=chord?1:(slots??pitches.length)
-  const width=124+Math.max(count,3)*84
+  const container=useRef<HTMLDivElement>(null)
+  const width=Math.max(useReadingWidth(container)*16/STAFF_LINE_GAP_PX,124+count*84)
   const span=(width-126)/count
   const top=Math.min(0,...pitches.map(p=>noteY(p)-35))
   const bottom=Math.max(151,...pitches.map(p=>noteY(p)+32))
-  const container=useRef<HTMLDivElement>(null)
   useEffect(()=>{
     const scroller=container.current
     const current=scroller?.querySelector('[data-sounding]')
@@ -29,14 +31,14 @@ export function EarStaff({pitches,active=[],chord=false,onHit,slots,reading=fals
     if(box.right>frame.right||box.left<frame.left)scroller.scrollLeft+=box.left-frame.left-frame.width/2
   },[active])
   const downChord=pitches.reduce((a,p)=>a+noteY(p),0)/pitches.length<=72
-  return <div className={s.scroll} ref={container}>
+  return <div className={s.scroll} data-staff-viewport tabIndex={0} ref={container}>
     <svg viewBox={'0 '+top+' '+width+' '+(bottom-top+14)} role="group" aria-label={es?'Notas en clave de Sol':'Treble clef notes'}
-      className={notation.surface} fill="currentColor" style={{width:'100%',minWidth:staffDisplayWidth(width,16),maxWidth:width*1.32}}>
+      className={notation.surface} fill="currentColor" style={staffSize(staffDisplayWidth(width,16))}>
       {[40,56,72,88,104].map(y=><path key={y} stroke="var(--notation-staff)" d={'M8 '+y+'H'+(width-9)}/>)}
       <g className={s.music} fill="currentColor" aria-hidden="true">
         <text x="17" y="88">&#xe050;</text>
-        <text x="69" y="56">&#xe082;</text><text x="69" y="88">&#xe084;</text>
       </g>
+      <TimeSignature top={40} space={16} x={81} meter="2/4"/>
       {Array.from({length:count},(_,i)=><path key={i} d={'M'+(110+(i+1)*span)+' 40v64'} stroke="currentColor" strokeWidth="1.4"/>)}
       {pitches.map((pitch,i)=>{
         const y=noteY(pitch),accidental=pitch.includes('#')?'\uE262':pitch.includes('b')?'\uE260':pitch.includes('n')?'\uE261':''

@@ -5,7 +5,9 @@ import {useTranslation} from '@/components/language-provider'
 import {availablePitches,PitchGuides,pitchY} from '@/components/class-viewer/lesson-viewer/quiz/pitch-pair-staff'
 import {writtenAccidentals} from '@/lib/solfeo/dictation-pitch'
 import {staffPrefixLayout} from '@/lib/solfeo/staff-prefix-layout'
-import {staffDisplayWidth} from '@/lib/solfeo/staff-display'
+import {TimeSignature} from './rhythm-staff'
+import {useReadingWidth} from './use-reading-width'
+import {STAFF_LINE_GAP_PX,staffDisplayWidth,staffSize} from '@/lib/solfeo/staff-display'
 import {beatsUsed,dictationLabel,noteBeats} from '@/lib/solfeo/pitch-dictation'
 import {capacity,pulseSize,type DictationPlan} from '@/lib/solfeo/dictation-course'
 import catalog from '@/lib/solfeo/rhythm-symbols.json'
@@ -102,7 +104,7 @@ function WrittenNotes({bar,plan,start,width,active,editor,index,beamed,previousX
         {!rest && [115,129,31,17].filter(line=>line>=115?line<=y:line>=y).map(line=>
           <path key={line} d={'M'+(x-16)+' '+line+'h32'} stroke="currentColor" strokeWidth="1.3"/>)}
         {mark && <text data-accidental={mark} x={x-17} y={y} textAnchor="end" fontFamily="Bravura"
-          fontSize="52" fill={color}>{mark==='#'?'\uE262':mark==='b'?'\uE260':'\uE261'}</text>}
+          fontSize="56" fill={color}>{mark==='#'?'\uE262':mark==='b'?'\uE260':'\uE261'}</text>}
         {rest ? <RhythmGlyph rest index={glyph} size={56} x={x-catalog.rests[glyph].bounds[2]*.028} y={glyph===0?59:73}/> :
           grouped ? <>
             <path d={catalog.filledHead.path} transform={`translate(${x-8.26} ${y}) scale(.056 -.056)`} fill={color}/>
@@ -122,9 +124,10 @@ function WrittenNotes({bar,plan,start,width,active,editor,index,beamed,previousX
 export function DictationStaff({plan,bars,label,active,playingBar,editor,beamed}:Props) {
   const es=useTranslation().locale==='es'
   const viewport=useRef<HTMLDivElement>(null)
+  const readingWidth=useReadingWidth(viewport)
   const keyCount={C:0,G:1,D:2}[plan.key]
-  const prefix=staffPrefixLayout({clefX:10,space:11,keyCount})
-  const start=prefix.meterX+18
+  const prefix=staffPrefixLayout({clefX:10,space:14,keyCount})
+  const start=prefix.meterX+28
   const count=availablePitches(plan).length
   const max=capacity(plan)
   const heights=bars.flat().filter(t=>!t.startsWith('R/')).map(t=>pitchY(t.split('/')[0]))
@@ -133,12 +136,12 @@ export function DictationStaff({plan,bars,label,active,playingBar,editor,beamed}
   const parts=bars.map((bar,i)=>{
     const guides=editor && (beatsUsed(bar)<max || (editor.current===i && editor.slot!==undefined))
     const minNotes=bar.length*(writtenAccidentals(bar,plan.key).some(Boolean)?64:beamed?32:40)
-    const minGuides=guides?count*14:0
+    const minGuides=guides?count*24:0
     const minWidth=Math.max(98,16+minNotes+minGuides)
     return {bar,minWidth,minNotes,minGuides}
   })
   const minimum=parts.reduce((sum,p)=>sum+p.minWidth,0)
-  const room=Math.max(minimum,[0,290,580,700,740,900,960][bars.length]??960)
+  const room=Math.max(minimum,Math.floor(readingWidth*14/STAFF_LINE_GAP_PX)-start-12)
   // Keep barlines still as notes are entered, unless a dense bar needs
   // more space than an equal share of the available width.
   const even=parts.every(p=>p.minWidth<=room/bars.length)
@@ -163,13 +166,13 @@ export function DictationStaff({plan,bars,label,active,playingBar,editor,beamed}
     const view=area.getBoundingClientRect(),rect=measure.getBoundingClientRect()
     if(rect.left<view.left || rect.right>view.right)area.scrollLeft+=rect.left-view.left-(view.width-rect.width)/2
   },[focusBar,width])
-  return <div ref={viewport} className={surface.surface+' '+styles.score} data-count={bars.length}>
+  return <div ref={viewport} data-staff-viewport tabIndex={0} className={surface.surface+' '+styles.score} data-count={bars.length}>
     <svg data-dictation-staff="" role={editor?'group':'img'} aria-label={label}
-      viewBox={`0 ${-rise} ${width} ${145+rise+bottom}`} style={{minWidth:`calc(${staffDisplayWidth(width,14)}px * var(--touch-scale, 1))`}}>
+      viewBox={`0 ${-rise} ${width} ${145+rise+bottom}`} style={{...staffSize(staffDisplayWidth(width,14)),minWidth:staffDisplayWidth(width,14)}}>
       {[45,59,73,87,101].map(y=><line key={y} x1="8" x2={width-12} y1={y} y2={y} stroke="currentColor" opacity=".63"/>)}
       <text x="10" y="87" fontFamily="Bravura" fontSize="56" fill="currentColor">{'\uE050'}</text>
       {[45,66].slice(0,keyCount).map((y,i)=><text key={y} x={prefix.keyX-6+i*prefix.keyStep} y={y} fontFamily="Bravura" fontSize="56" fill="currentColor">{'\uE262'}</text>)}
-      {[59,87].map(y=><text x={prefix.meterX} key={y} y={y} dy=".34em" fontWeight="bold" fontSize="25" textAnchor="middle" fill="currentColor">{plan.compound?(y===59?6:8):(y===59?plan.beats:4)}</text>)}
+      <TimeSignature top={45} space={14} x={prefix.meterX} meter={plan.compound?'6/8':plan.beats+'/4'}/>
       {layouts.map(({bar,size,guideWidth,writtenWidth},i)=>{
         const offset=bars.slice(0,i).flat().length
         const left=start+sizes.slice(0,i).reduce((sum,w)=>sum+w,0)

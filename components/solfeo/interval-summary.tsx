@@ -12,7 +12,7 @@ import {intervalStaffY,type IntervalExample} from '@/lib/solfeo/interval-example
 
 function IntervalVisual({item,es}:{item:IntervalExample;es:boolean}){
  const pitches=[item.lower??'C4',item.upper]
- return <svg className={v.staff} viewBox="0 0 320 190" role="img" aria-label={`${es?item.es:item.en}: ${pitches.map(p=>intervalLabel(p,es)).join(' – ')}, ${intervalDistance(item.semitones,es)}`}>
+ return <svg className={v.staff} style={{maxWidth:320,marginInline:'auto'}} viewBox="0 0 320 190" role="img" aria-label={`${es?item.es:item.en}: ${pitches.map(p=>intervalLabel(p,es)).join(' – ')}, ${intervalDistance(item.semitones,es)}`}>
  {[52,64,76,88,100].map(y=><line key={y} x1="12" x2="306" y1={y} y2={y} stroke="currentColor" opacity=".5"/>)}
  <RhythmHeader left={12} top={52} meterX={66} meter="4/4"/>
  <line x1="190" x2="190" y1="52" y2="100" stroke="currentColor"/>

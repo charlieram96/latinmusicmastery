@@ -25,7 +25,7 @@ function MetricUnitFigure({kind,settings,notes,row}:{kind:string;settings:Demons
  <g stroke="currentColor" opacity=".45">{[55,65,75,85,95].map(y=><line key={y} x1="10" x2="515" y1={y} y2={y}/>)}</g>
  <RhythmHeader left={10} top={55} space={10} meter="4/4"/>
  {notes.map((n,i)=><g key={i} role="button" tabIndex={0} aria-label={`${es?'Escuchar':'Listen'} ${n.beats} ${es?'tiempos':'beats'}`} style={{cursor:'pointer',color:demo.active===row*10+i?'#f58215':undefined}} onClick={()=>void demo.play([{frequency:lessonNote('G4').frequency,beats:n.beats,index:row*10+i}],{preview:true})} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();void demo.play([{frequency:lessonNote('G4').frequency,beats:n.beats,index:row*10+i}],{preview:true})}}}>
- <rect x={n.x-16} y="38" width="42" height="62" fill="transparent"/><RhythmGlyph index={n.index} x={n.x} y={85} size={36} centerHead/>{n.dot&&<circle cx={n.x+16} cy="80" r="2.4" fill="currentColor"/>}
+ <rect x={n.x-16} y="38" width="42" height="62" fill="transparent"/><RhythmGlyph index={n.index} x={n.x} y={85} size={40} centerHead/>{n.dot&&<circle cx={n.x+16} cy="80" r="2.4" fill="currentColor"/>}
  </g>)}
  <g stroke="currentColor"><line x1="510" x2="510" y1="55" y2="95"/><line x1="516" x2="516" y1="55" y2="95" strokeWidth="3"/></g>
  {!dotted&&<text x="270" y="125" textAnchor="middle" fill="currentColor" data-model-text="title">{caption}</text>}
