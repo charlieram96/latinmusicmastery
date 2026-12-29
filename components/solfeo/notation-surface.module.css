@@ -1,3 +1,9 @@
+@font-face {
+  font-family: Bravura;
+  src: url('/fonts/notation/bravura.woff2') format('woff2');
+  font-display: swap;
+}
+.music { font-family: Bravura; font-weight: normal; }
 /* Use for every notation canvas; semantic tokens automatically follow day/night. */
 .surface {
   background: var(--notation-paper);

@@ -28,10 +28,11 @@ def diagram(es,en,meter,bars,beam=True,mark=True,custom=None):
     group=[]
   if len(group)>1:groups.append(group)
  if custom is not None:groups=custom
- row={'meter':meter,'bars':bars,'beams':groups if beam else [],'space':8,'topOffset':64,'notePadding':14,'proportionalBars':True,'barStyles':{str(len(bars)-1):'final'}}
+ space=6.8  # Shared lesson 2.6 engraving size.
+ row={'meter':meter,'bars':bars,'beams':groups if beam else [],'space':space,'topOffset':64,'notePadding':14,'proportionalBars':True,'barStyles':{str(len(bars)-1):'final'}}
  block={'type':'diagram','kind':'score','height':150,'rowHeights':[150],'rows':[row]}
- k=api['vector'](block);v=copy.deepcopy(api['assets'][k]);pad=72;v['svg']=f'<g transform="translate(0 {pad})">{v["svg"]}</g>';v['height']+=pad;v['minDisplayWidth']=1000
- v['svg']+=f'<text x="40" y="19" font-family="Arial" font-size="11" fill="#65bca5">{escape(t(es,en))}</text>'
+ k=api['vector'](block);v=copy.deepcopy(api['assets'][k]);pad=72;v['svg']=f'<g transform="translate(0 {pad})">{v["svg"]}</g>';v['height']+=pad
+ v['svg']+=f'<text x="40" y="19" font-family="Arial" font-size="9" fill="#65bca5">{escape(t(es,en))}</text>'
  # Stem/beam endpoints are derived from the same engraved note positions.
  if mark:
   flat=[e for bar in bars for e in bar];mapping={};ni=0
@@ -39,7 +40,7 @@ def diagram(es,en,meter,bars,beam=True,mark=True,custom=None):
    if not e.get('rest'):mapping[i]=ni;ni+=1
   targets=(groups[:2] if beam else [[i] for i,e in enumerate(flat) if e['dur']>=8 and not e.get('rest')][:1])
   for g in targets:
-   ns=[v['notes'][mapping[i]] for i in g];x=(ns[0]['x']+ns[-1]['x'])/2+5.28;y=min(n['y'] for n in ns)+pad-28
+   ns=[v['notes'][mapping[i]] for i in g];x=(ns[0]['x']+ns[-1]['x'])/2+space*1.16-4;y=min(n['y'] for n in ns)+pad-space*3.5
    label=t('Barra de unión','Beam') if beam else t('Corchete individual','Individual flag')
    v['svg']+=f'<text x="{x}" y="43" text-anchor="middle" font-family="Arial" font-size="8" fill="#e77b13">{escape(label)}</text><path d="M{x} 49 V{y-5} m-3 -5 l3 5 l3 -5" fill="none" stroke="#e77b13" stroke-width="1.1"/>'
  events=[];pulses=[];time=0;idx=0

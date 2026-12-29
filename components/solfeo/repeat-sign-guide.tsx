@@ -1,3 +1,4 @@
+import {RhythmHeader} from './rhythm-staff'
 import {staffSize} from '@/lib/solfeo/staff-display'
 import { useBookTranslation } from './use-book-translation'
 import surface from './notation-surface.module.css'
@@ -55,12 +56,9 @@ export function RepeatSignGuide() {
       <h3>{es ? 'Tacet · Lectura de ocho compases' : 'Tacet · Eight-bar reading'}</h3>
       <p>{es ? 'Tacet indica que se guarda silencio durante el tramo señalado. En esta introducción se repiten ocho compases. La línea sobre los cuatro primeros indica hasta dónde llega el silencio en la primera pasada.' : 'Tacet indicates silence for the indicated passage. This eight-bar phrase repeats. The line above the first four bars shows where to remain silent on the first pass.'}</p>
       <div data-staff-viewport className={styles.staffScroll} role="region" tabIndex={0} aria-label={es ? 'Lectura de ocho compases' : 'Eight-bar reading example'}>
-        <svg data-standard-staff style={staffSize(920,1100)} className={surface.surface} viewBox="0 0 920 155" role="img" aria-label={es ? 'Primera pasada: tacet del 1 al 4. Segunda pasada: leer del 1 al 8.' : 'First pass: rest in bars 1–4. Second pass: read bars 1–8.'}>
+        <svg data-standard-staff style={staffSize(920)} className={surface.surface} viewBox="0 0 920 155" role="img" aria-label={es ? 'Primera pasada: tacet del 1 al 4. Segunda pasada: leer del 1 al 8.' : 'First pass: rest in bars 1–4. Second pass: read bars 1–8.'}>
           {[64, 76, 88, 100, 112].map(y => <path key={y} d={`M10 ${y}H904`} stroke="currentColor" strokeWidth="1"/>)}
-          <g fontFamily="Bravura" fontSize="48" fill="currentColor">
-            <text x="14" y="100">{'\uE050'}</text>
-            <text x="54" y="76">{'\uE084'}</text><text x="54" y="100">{'\uE084'}</text>
-          </g>
+          <RhythmHeader left={10} top={64} meter="4/4" meterX={62}/>
           <g fill="currentColor">
             <rect x="82" y="64" width="6" height="48"/><rect x="92" y="64" width="2" height="48"/>
             <circle cx="100" cy="82" r="3"/><circle cx="100" cy="94" r="3"/>

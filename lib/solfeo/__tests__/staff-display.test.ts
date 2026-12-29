@@ -1,6 +1,6 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { expect, it } from 'vitest'
-import { engravedStaves, manualStaffLayout, staffDisplayWidth, staffSize } from '../staff-display'
+import { engravedStaves, manualStaffLayout, staffDisplayWidth, staffSize, MANUAL_STAFF_WIDTH, STAFF_LINE_GAP_PX } from '../staff-display'
 import type { Vector } from '@/components/solfeo/manual-book-page'
 import readings from '../reading-sing-data.json'
 
@@ -9,6 +9,23 @@ const courses = [
   ['solfeo-course', 'book-audit', 'lib/solfeo/module-one-book.json'],
   ['solfeo-infantil-course', 'books', 'local-artifacts/solfeo-infantil-course/module-one-book.json'],
 ]
+
+it.each(courses)('matches all 5.1 systems to the 2.6 reading scale in %s', (course, folder) => {
+  const prefix = course === 'solfeo-course' ? 'local-solfeo' : 'local-solfeo-kids'
+  const book = (id: string) => json('local-artifacts/'+course+'/'+folder+'/'+prefix+'-'+id+'.json')
+  const reference = Object.values(book('m02-c05').vectors as Record<string, Vector>)[0]
+  const {preferred} = manualStaffLayout(reference)
+  expect(preferred).toBe(MANUAL_STAFF_WIDTH)
+  const diagrams = Object.values(book('m04-c12').vectors as Record<string, Vector>)
+  expect(diagrams).toHaveLength(10)
+  for (const score of diagrams) {
+    const layout = manualStaffLayout(score)
+    expect(layout.preferred).toBe(preferred)
+    const {staves} = engravedStaves(score.svg)
+    expect(staves).toHaveLength(1)
+    expect(staves[0].spacing * layout.preferred / layout.width).toBeCloseTo(STAFF_LINE_GAP_PX, 1)
+  }
+})
 
 it('sizes the D major reading by its 8-unit spacing and retains room past the final stroke', () => {
   const book = json('local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m11-c48.json')

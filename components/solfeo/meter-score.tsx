@@ -1,15 +1,15 @@
 'use client'
 import {useLayoutEffect,useRef} from 'react'
 import catalog from '@/lib/solfeo/rhythm-symbols.json'
-import {staffDisplayWidth,staffSize} from '@/lib/solfeo/staff-display'
+import {MANUAL_STAFF_SPAN,STAFF_LINE_GAP_PX,staffDisplayWidth,staffSize} from '@/lib/solfeo/staff-display'
 import {ConductingBeatGuide} from './conducting-beat-guide'
 import {RhythmGlyph} from './rhythm-value-symbol'
-import {TREBLE_CLEF_PATH} from './treble-clef-path'
+import {RhythmHeader} from './rhythm-staff'
 import {useBookTranslation} from './use-book-translation'
 export type MeterNote={denominator:number;rest?:boolean;dot?:boolean}
-const glyphSize=32
+const glyphSize=36
 // Allow a flagged note with a dot plus a gap, even for sixteenths in 4/1.
-const slotWidth=32
+const slotWidth=36
 const inset=12
 function glyphOrigin(note:MeterNote,center:number){
  const glyph=(note.rest?catalog.rests:catalog.notes)[Math.log2(note.denominator)]
@@ -39,8 +39,9 @@ export function MeterStaff({meter,bars,activeBar,onBar,activeNote,onNote,final=t
  },[selected,count,activeBar])
  return <div className="grid min-w-0 grid-cols-1 gap-4">{Array.from({length:Math.ceil(bars.length/4)},(_,row)=>{
  const measures=bars.slice(row*4,row*4+4)
- const baseWidth=728/measures.length
- let end=72,noteIndex=bars.slice(0,row*4).reduce((sum,bar)=>sum+bar.length,0)
+ const headerEnd=90
+ const baseWidth=(Math.round(MANUAL_STAFF_SPAN*10/STAFF_LINE_GAP_PX)+10-headerEnd-3)/measures.length
+ let end=headerEnd,noteIndex=bars.slice(0,row*4).reduce((sum,bar)=>sum+bar.length,0)
  const layout=measures.map(bar=>{
   const x=end,firstNote=noteIndex
   const barWidth=Math.max(baseWidth,2*inset+2+bar.length*slotWidth)
@@ -49,11 +50,10 @@ export function MeterStaff({meter,bars,activeBar,onBar,activeNote,onNote,final=t
   return {bar,x,barWidth,firstNote}
  })
  const width=end+18,readingWidth=staffDisplayWidth(width,10)
- const size=staffSize(readingWidth,Math.round(width*1100/818))
+ const size=staffSize(readingWidth)
  return <div key={row} data-staff-viewport tabIndex={0}><svg data-standard-staff viewBox={`0 14 ${width} ${conducting?140:110}`} className="meter-staff" style={{...size,minWidth:readingWidth}} role="group" aria-label={es?`Pentagrama ${row+1}`:`Staff ${row+1}`}>
- <g stroke="currentColor" opacity=".4">{[55,65,75,85,95].map(y=><line key={y} x1="10" x2={end+5} y1={y} y2={y}/>)}</g>
- <path d={TREBLE_CLEF_PATH} transform="translate(-61 8.2) scale(.32)" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round"/>
- {row===0&&<g fill="currentColor" fontFamily="serif" fontSize="26" fontWeight="bold" textAnchor="middle"><text x="52" y="75">{meter[0]}</text><text x="52" y="95">{meter[1]}</text></g>}
+ <g stroke="currentColor" opacity=".65" strokeWidth=".8">{[55,65,75,85,95].map(y=><line key={y} x1="10" x2={end+(final&&row*4+4>=bars.length?3:-2)} y1={y} y2={y}/>)}</g>
+ <RhythmHeader left={10} top={55} space={10} meter={row===0?meter.join("/"):undefined}/>
  {layout.map(({bar,x,barWidth,firstNote},col)=>{
  const i=row*4+col
  return <g key={i} ref={i===selected?selection:undefined} role={onBar?'button':undefined} tabIndex={onBar?0:undefined} aria-label={es?`Compás ${i+1}`:`Measure ${i+1}`} onClick={()=>onBar?.(i)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onBar?.(i)}}}>

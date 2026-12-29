@@ -10,7 +10,7 @@ import {advanceTrace} from '@/lib/solfeo/trace-guide'
 import {LEDGER_PRACTICE_NOTES,ledgerY,ledgerSteps,lineTrace,noteTrace,ledgerNoteAt} from '@/lib/solfeo/ledger-practice'
 import {lessonNote} from '@/lib/solfeo/notes'
 import {useNoteDemonstration} from './use-note-demonstration'
-import {TREBLE_CLEF_PATH} from './treble-clef-path'
+import {RhythmHeader} from './rhythm-staff'
 import s from './ledger-practice.module.css'
 
 export function LedgerRoutine({routine,onComplete}:{routine:number;onComplete:()=>void}){
@@ -56,7 +56,7 @@ export function LedgerRoutine({routine,onComplete}:{routine:number;onComplete:()
   <div className={s.viewport} tabIndex={0} role="region" aria-label={es?'Pentagrama para dibujar; desliza horizontalmente si es necesario':'Drawing staff; scroll horizontally if needed'}>
    <svg className={s.board} viewBox="0 0 640 365" role="group" aria-label={titles[routine]} onPointerDown={e=>pointer(e,true)} onPointerMove={e=>pointer(e)} onPointerUp={()=>{drag.current=null}} onPointerCancel={()=>{drag.current=null}} onLostPointerCapture={()=>{drag.current=null}}><SpiderTraceLayer background width={640} height={365}/>
     {[140,160,180,200,220].map(y=><line key={y} x1="30" x2="610" y1={y} y2={y} stroke="currentColor" strokeOpacity=".45" strokeWidth="1.3"/>)}
-    <path d={TREBLE_CLEF_PATH} transform="translate(-80 40) scale(.666667)" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round"/>
+    <RhythmHeader left={30} top={140} space={20}/>
     {steps.map((step,i)=>i<stage?<g key={step}><line x1={center-36} x2={center+36} y1={ledgerY(step)} y2={ledgerY(step)} stroke="#f58213" strokeWidth="2.5"/><text textAnchor={center>380?'end':'start'} x={center>380?center-50:center+55} y={ledgerY(step)+4} fontSize="12">{label(i)}</text></g>:null)}
     {!done&&(!free||placed)&&<><polyline points={points.map(p=>`${p.x},${p.y}`).join(' ')} fill="none" stroke="#b9a58b" strokeWidth="12" strokeOpacity=".3" strokeLinecap="round"/><polyline points={points.slice(0,drawn+1).map(p=>`${p.x},${p.y}`).join(' ')} fill="none" stroke="#f58213" strokeWidth="3" strokeLinecap="round"/><circle cx={points[drawn].x} cy={points[drawn].y} r="5" fill="#f58213"/></>}
     {routine===2&&done&&<ellipse cx={center} cy={ledgerY(note.step)} rx="16" ry="10" stroke="currentColor" strokeWidth="3" fill="none"/>}

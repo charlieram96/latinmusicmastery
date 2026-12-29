@@ -1,3 +1,4 @@
+import {RhythmHeader} from './rhythm-staff'
 import {tremoloVisualPerformance as performance} from '@/lib/solfeo/tremolo-performance'
 import {useNoteDemonstration,type DemonstrationSettings} from './use-note-demonstration'
 import {ListenExampleCard} from './listen-example-card'
@@ -28,10 +29,10 @@ export function TremoloVisual({kind,settings}:{kind:string;settings:Demonstratio
  const label=single?(es?'Trémolo no medido en una negra, una corchea con puntillo y una blanca':'Unmeasured tremolo on a quarter, dotted eighth and half note'):whole?(es?'Redondas con tres trazos centrados arriba y abajo':'Whole notes with three strokes centered above and below'):(es?'Dos blancas ligadas en cada compás':'Two tied half notes in each measure')
  return <figure className={`${surface.surface} rounded-xl border p-3`} aria-label={label}>
   <div data-staff-viewport tabIndex={0} role="region" aria-label={label}>
-  <svg data-standard-staff role="img" aria-label={label} viewBox="0 0 530 145" style={staffSize(staffDisplayWidth(530,12),720)}>
+  <svg data-standard-staff role="img" aria-label={label} viewBox="0 0 530 145" style={staffSize(staffDisplayWidth(530,12))}>
    <style>{"@font-face{font-family:TremoloBravura;src:url('/fonts/notation/bravura.woff2')}"}</style>
    <g stroke="currentColor">{[52,64,76,88,100].map(y=><path key={y} d={`M12 ${y}H516`}/>)}{!single&&<path d="M307 52v48"/>}<path d="M511 52v48"/><path d="M516 52v48" strokeWidth="4"/></g>
-   <g fontFamily="TremoloBravura" fontSize="48" fill="currentColor"><text x="14" y="88">{'\uE050'}</text><text x="62" y="64">{'\uE084'}</text><text x="62" y="88">{'\uE084'}</text></g>
+   <RhythmHeader left={12} top={52} meter="4/4" meterX={70}/>
    {single?<g>
     {[131,248,427].map(x=><text key={x} x={x} y="29" fill="currentColor" textAnchor="middle" fontSize="20" fontStyle="italic">trem.</text>)}
     <g color={ink(0)} transform="translate(131 64) rotate(180)"><RhythmGlyph index={2} size={48} centerHead/></g>

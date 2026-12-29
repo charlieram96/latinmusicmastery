@@ -81,7 +81,10 @@ it('shows one 3/4 after the clef and completes every 5.1 flag and beam guide',as
  for(const id of traceGroups.flags){
   const model=symbolModel(id),done=vi.fn()
   act(()=>root.render(<SymbolTraceCard key={id} model={model} onDone={done} onReset={()=>{}}/>))
-  expect([...host.querySelectorAll('svg.meter-trace text')].map(t=>t.textContent)).toEqual(['\uE050','\uE083','\uE084'])
+  expect([...host.querySelectorAll('svg.meter-trace [data-rhythm-header] text')].map(t=>t.textContent)).toEqual(['\uE050','3','4'])
+  expect(host.querySelector('svg.meter-trace')?.getAttribute('viewBox')).toBe('0 0 963 200')
+  expect(host.querySelector('[data-time-signature]')?.getAttribute('font-size')).toBe('27')
+  expect(host.querySelectorAll('svg.meter-trace text[font-size="48"]')).toHaveLength(model.notes.length+1)
   const advance=[...host.querySelectorAll('button')].find(b=>b.textContent==='Avanzar trazo con teclado')!
   for(let i=0;i<200&&!advance.disabled;i++)act(()=>advance.click())
   expect(done).toHaveBeenCalledOnce()

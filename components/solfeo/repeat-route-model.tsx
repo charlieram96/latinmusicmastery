@@ -1,4 +1,5 @@
 'use client'
+import {RhythmHeader} from './rhythm-staff'
 import {modelTypography} from './model-typography'
 import {staffSize} from '@/lib/solfeo/staff-display'
 import {useState} from 'react'
@@ -19,7 +20,7 @@ export function RepeatRouteModel({kind='dcfine',onComplete}:{kind?:RepeatRoute;o
  <h3 className="text-center text-lg font-semibold">{route.title[es?0:1]}</h3>{route.tip[es?0:1].split('\n\n').map(paragraph=><p key={paragraph}>{paragraph}</p>)}
  <style>{`@font-face{font-family:Bravura;src:url('/fonts/notation/bravura.woff2') format('woff2');font-display:swap}[data-repeat-route] svg{height:auto!important;max-height:none!important}`}</style>
  <div data-staff-viewport className={surface.surface} role="region" tabIndex={0} aria-label={es?'Partitura del recorrido':'Route score'}>
- {(repeated?[0,4]:[0]).map(firstBar=><svg {...modelTypography} key={firstBar} viewBox="0 0 1000 250" style={staffSize(1000,1100)} role="img" aria-label={route.title[es?0:1]}>
+ {(repeated?[0,4]:[0]).map(firstBar=><svg {...modelTypography} key={firstBar} viewBox="0 0 1000 250" style={staffSize(1000)} role="img" aria-label={route.title[es?0:1]}>
  {silentBars>0&&firstBar===0&&<g className={surface.annotation}>
    <text x="115" y="58" fontSize="18">{es?'Tacet la primera vez':'Tacet on the first pass'}</text>
    <path d={`M115 78v-8H${110+215*silentBars}v8`} fill="none" stroke="currentColor"/>
@@ -30,7 +31,7 @@ export function RepeatRouteModel({kind='dcfine',onComplete}:{kind?:RepeatRoute;o
  </g>}
  {firstBar===0&&<text x="45" y="87" fill="currentColor" fontSize="14">♩ = {audio.tempoFor(75,'route-'+kind)}</text>}
  {[112,124,136,148,160].map(y=><path key={y} d={`M25 ${y}H${repeated&&firstBar===0?970:975}`} stroke="currentColor" strokeWidth=".8"/>)}
- <g fill="currentColor" fontFamily="Bravura" fontSize="48"><text x="35" y="148">{'\uE050'}</text></g>{firstBar===0&&<><text x="78" y="134" fill="currentColor" fontSize="25">4</text><text x="78" y="158" fill="currentColor" fontSize="25">4</text></>}
+ <RhythmHeader left={25} top={112} meter={firstBar===0?'4/4':undefined} meterX={85}/>
  {[0,1,2,3].map(column=>{const bar=firstBar+column,x=115+column*215,center=x+100,label=route.labels[bar]??'',on=route.order[active]===bar;return <g key={bar}>
  {on&&<rect x={x} y="106" width="210" height="80" rx="6" fill="var(--notation-accent)" opacity=".12"/>}
  <text x={center} y="220" textAnchor="middle" fill="currentColor" fontSize="14">{bar+1}</text>

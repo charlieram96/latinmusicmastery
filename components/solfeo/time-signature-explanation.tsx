@@ -3,7 +3,7 @@ import {modelTypography} from './model-typography'
 import {useState} from 'react'
 import {useBookTranslation} from './use-book-translation'
 import {RhythmValueSymbol,RhythmGlyph} from './rhythm-value-symbol'
-import {TREBLE_CLEF_PATH} from './treble-clef-path'
+import {RhythmHeader} from './rhythm-staff'
 
 import {useNoteDemonstration,type DemonstrationSettings} from './use-note-demonstration'
 import {ListenExampleCard} from './listen-example-card'
@@ -24,16 +24,14 @@ export function TimeSignatureExplanation({settings}:{settings:DemonstrationSetti
   <h3 className="!mt-0 text-center">{es?'Cómo leer el 4/4':'How to read 4/4'}</h3>
   <svg viewBox="0 0 640 250" ref={modelTypography.ref} className={[styles.annotation,modelTypography.className].join(" ")} role="img" aria-label={es?'Pentagrama con 4/4: numerador 4, cuatro figuras; denominador 4, la negra.':'Staff in 4/4: top number 4, four note values; bottom number 4, quarter note.'}>
    <g stroke="currentColor" opacity=".3">{[90,110,130,150,170].map(y=><line key={y} x1="24" x2="210" y1={y} y2={y}/>)}</g>
-   <g transform="translate(-95 -18) scale(.7)" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round"><path d={TREBLE_CLEF_PATH}/></g>
-   <g fill="currentColor" fontFamily="serif" fontWeight="bold" fontSize="53" textAnchor="middle"><text x="145" y="128">4</text><text x="145" y="168">4</text></g>
+   <RhythmHeader left={24} top={90} space={20} meterX={145} meter="4/4"/>
    <g fill="none" stroke="currentColor" className="text-primary" strokeWidth="2.5" strokeLinejoin="round"><path d="M 272 65 H 222 L 170 107 M 173 96 L 170 107 L 182 106"/><path d="M 272 205 H 222 L 170 153 M 182 154 L 170 153 L 172 165"/></g>
    <g fill="currentColor" fontSize="23"><text data-model-text="body" x="285" y="60" fontWeight="700">{es?'Numerador · cantidad':'Top number · quantity'}</text><text data-model-text="body" x="285" y="90">{es?'4 figuras de ese valor':'4 notes of that value'}</text><text data-model-text="body" x="285" y="195" fontWeight="700">{es?'Denominador · figura':'Bottom number · note'}</text><text data-model-text="body" x="285" y="225">{es?'4 representa la negra':'4 means a quarter note'}</text></g>
   </svg>
   <div className={styles.mobileAnnotation}>
    <svg viewBox="0 70 220 120" role="img" aria-label="4/4">
     <g stroke="currentColor" opacity=".3">{[90,110,130,150,170].map(y=><line key={y} x1="24" x2="200" y1={y} y2={y}/>)}</g>
-    <path d={TREBLE_CLEF_PATH} transform="translate(-95 -18) scale(.7)" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round"/>
-    <g fill="currentColor" fontFamily="serif" fontWeight="bold" fontSize="53" textAnchor="middle"><text x="145" y="128">4</text><text x="145" y="168">4</text></g>
+    <RhythmHeader left={24} top={90} space={20} meterX={145} meter="4/4"/>
     <g fill="none" stroke="currentColor" className="text-primary" strokeWidth="3"><path d="M218 90 L170 107 L180 96 M170 107 L184 110"/><path d="M218 176 L170 153 L184 152 M170 153 L178 165"/></g>
    </svg>
    <div><p><strong>{es?'Numerador':'Top number'}</strong><br/>{es?'Cantidad: 4 figuras':'Quantity: 4 notes'}</p><p><strong>{es?'Denominador':'Bottom number'}</strong><br/>{es?'Figura: la negra':'Value: quarter note'}</p></div>
@@ -44,8 +42,7 @@ export function TimeSignatureExplanation({settings}:{settings:DemonstrationSetti
    <svg viewBox="0 0 640 250" ref={modelTypography.ref} className={[styles.barDiagram,modelTypography.className].join(" ")} role="img" aria-label={es?'Pentagrama en 4/4 con líneas divisorias. El espacio resaltado entre dos líneas es un compás.':'Staff in 4/4 with barlines. The highlighted space between two barlines is one measure.'}>
     <rect x="270" y="84" width="160" height="92" rx="6" fill="currentColor" className="text-primary" opacity=".18"/>
     <g stroke="currentColor" opacity=".45">{[90,110,130,150,170].map(y=><line key={y} x1="24" x2="616" y1={y} y2={y}/>)}</g>
-    <path d={TREBLE_CLEF_PATH} transform="translate(-95 -18) scale(.7)" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round"/>
-    <g fill="currentColor" fontFamily="serif" fontWeight="bold" fontSize="53" textAnchor="middle"><text x="145" y="128">4</text><text x="145" y="168">4</text></g>
+    <RhythmHeader left={24} top={90} space={20} meterX={145} meter="4/4"/>
     <g stroke="currentColor" strokeWidth="2">{[270,430,600].map(x=><line key={x} x1={x} x2={x} y1="90" y2="170"/>)}</g>
     <g stroke="currentColor" className="text-primary" strokeWidth="2.5" fill="none" strokeLinejoin="round">
      <path d="M235 48 L268 81 M258 78 L268 81 L266 71"/>
@@ -73,8 +70,7 @@ export function TimeSignatureExplanation({settings}:{settings:DemonstrationSetti
       <figcaption className="text-center text-sm font-semibold">{label}</figcaption>
       <svg viewBox="0 0 260 140" className={styles.example} role="img" aria-label={`4/4: ${label}`}>
        <g stroke="currentColor" strokeWidth=".8" opacity=".5">{[50,60,70,80,90].map(y=><line key={y} x1="8" x2="248" y1={y} y2={y}/>)}</g>
-       <path d={TREBLE_CLEF_PATH} transform="translate(-58 3.2) scale(.32)" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round"/>
-       <g fill="currentColor" fontFamily="serif" fontSize="27" fontWeight="bold" textAnchor="middle"><text x="53" y="69">4</text><text x="53" y="89">4</text></g>
+       <RhythmHeader left={8} top={50} space={10} meterX={58} meter="4/4"/>
        {bar.map((duration,i)=>{
         const x=76+(bar.slice(0,i).reduce((sum,d)=>sum+4/d,0)+2/duration)*39
         return <g key={i} role="button" tabIndex={0} aria-label={`${label}: ${i+1}`} onClick={()=>{setReference(null);void audio.play([notes[offset+i]],{preview:true})}} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setReference(null);void audio.play([notes[offset+i]],{preview:true})}}} style={{cursor:'pointer',color:audio.active===offset+i?'hsl(var(--primary))':undefined}}><rect x={x-15} y="40" width="30" height="58" fill="transparent"/><RhythmGlyph index={Math.log2(duration)} x={x} y={80} size={40} centerHead/></g>

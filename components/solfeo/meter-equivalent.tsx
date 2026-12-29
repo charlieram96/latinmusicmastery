@@ -4,7 +4,7 @@ import {staffSize} from '@/lib/solfeo/staff-display'
 import {lessonNote} from '@/lib/solfeo/notes'
 import {ListenExampleCard} from './listen-example-card'
 import {RhythmGlyph} from './rhythm-value-symbol'
-import {TREBLE_CLEF_PATH} from './treble-clef-path'
+import {RhythmHeader} from './rhythm-staff'
 import {useBookTranslation} from './use-book-translation'
 import {useNoteDemonstration,type DemonstrationSettings} from './use-note-demonstration'
 import surface from './notation-surface.module.css'
@@ -25,14 +25,14 @@ export function MeterEquivalent({cut,settings}:{cut:boolean;settings:Demonstrati
  })))
  return <section className={`${surface.surface} space-y-3 rounded-xl border p-4`} aria-label={meter}>
   {[true,false].map(symbolic=><figure key={String(symbolic)}>
-   <div data-staff-viewport tabIndex={0}><svg {...modelTypography} data-standard-staff viewBox="0 -18 842 154" style={staffSize(842,1100)} role="img" aria-label={symbolic?(cut?'𝄵':'C'):meter}>
+   <div data-staff-viewport tabIndex={0}><svg {...modelTypography} data-standard-staff viewBox="0 -18 842 154" style={staffSize(842)} role="img" aria-label={symbolic?(cut?'𝄵':'C'):meter}>
     <g className={surface.annotation}>
      <text x="91" y="9">{symbolic?(es?(cut?'Compás partido':'Compasillo'):(cut?'Cut time':'Common time')):(es?'Cifra equivalente':'Equivalent signature')+' · '+meter}</text>
      <path d="M88 13 L70 32 M71 24 L70 32 L78 29" fill="none" stroke="currentColor" style={{color:'var(--notation-annotation)'}} strokeWidth="1.5"/>
     </g>
     <g stroke="currentColor" opacity=".65">{[40,52,64,76,88].map(y=><path key={y} d={`M10 ${y}H830`}/>)}</g>
-    <path d={TREBLE_CLEF_PATH} transform="translate(-73 -16) scale(.385)" fill="none" stroke="currentColor" strokeWidth="5"/>
-    {symbolic?<g fill="currentColor"><text x="56" y="77" fontFamily="serif" fontSize="39" fontWeight="bold">C</text>{cut&&<path d="M70 42V85" stroke="currentColor" strokeWidth="2.3"/>}</g>:<g fill="currentColor" fontSize="30" fontFamily="serif" fontWeight="bold"><text x="60" y="63">{meter[0]}</text><text x="60" y="87">{meter[2]}</text></g>}
+    <RhythmHeader left={10} top={40} meterX={66} meter={symbolic?undefined:meter}/>
+    {symbolic&&<g fill="currentColor"><text x="56" y="77" fontFamily="serif" fontSize="39" fontWeight="bold">C</text>{cut&&<path d="M70 42V85" stroke="currentColor" strokeWidth="2.3"/>}</g>}
     {[278,462,646,824,830].map(x=><path key={x} d={`M${x} 40V88`} stroke="currentColor" strokeWidth={x===830?4:1}/>)}
     {melody.map((pitch,i)=>{
      const whole=i===melody.length-1

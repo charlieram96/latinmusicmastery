@@ -1,4 +1,5 @@
 'use client'
+import {RhythmHeader} from './rhythm-staff'
 import {staffDisplayWidth,staffSize} from '@/lib/solfeo/staff-display'
 import {lessonNote} from '@/lib/solfeo/notes'
 import {RhythmGlyph} from './rhythm-value-symbol'
@@ -26,10 +27,10 @@ export function OctaveComparison({low,settings}:{low:boolean;settings:Demonstrat
  const notes=marked?written:sounding
  const caption=marked?(es?'Con el signo · se escribe':'With the sign · written pitches'):(es?'Para conservar el mismo sonido sin el signo, así se escribe la frase con líneas adicionales':'To keep the same sound without the sign, write the phrase on ledger lines')
  return <figure key={caption}><figcaption className="font-semibold text-orange-500">{caption}: {names(notes)}</figcaption>
- <div data-staff-viewport tabIndex={0}><svg data-standard-staff viewBox="0 0 780 151" style={staffSize(staffDisplayWidth(780,12),960)} role="img" aria-label={caption+' '+names(notes)}>
+ <div data-staff-viewport tabIndex={0}><svg data-standard-staff viewBox="0 0 780 151" style={staffSize(staffDisplayWidth(780,12))} role="img" aria-label={caption+' '+names(notes)}>
  <style>{"@font-face{font-family:OctaveBravura;src:url('/fonts/notation/bravura.woff2')}"}</style>
  {[50,62,74,86,98].map(y=><path key={y} d={`M9 ${y}H768`} stroke="currentColor" opacity=".65"/>)}
- <g fill="currentColor"><text x="12" y="86" fontFamily="OctaveBravura" fontSize="48">{'\uE050'}</text><text x="58" y="62" fontFamily="OctaveBravura" fontSize="48">{'\uE084'}<tspan x="58" dy="24">{'\uE084'}</tspan></text></g>
+ <RhythmHeader left={9} top={50} meter="4/4" meterX={66}/>
  {marked&&<g fill="var(--notation-accent)" stroke="var(--notation-accent)" transform={`translate(0 ${low?124:28})`}>
  <text x="94" y="5" stroke="none" fontFamily="serif" fontStyle="italic" fontWeight="bold" fontSize="18">{sign}</text>
  <path d={`M${low?172:129} ${continuationY}H761`} strokeDasharray="6 4"/><path d={`M761 ${continuationY}v${low?-9:9}`}/></g>}

@@ -1,7 +1,8 @@
 import {upStemTremolo} from './tremolo-strokes'
+import {MANUAL_STAFF_MARGIN,MANUAL_STAFF_WIDTH,MANUAL_STEM_OFFSET} from './staff-display'
 import type {WritingStroke} from './rhythm-writing'
 import type {TracePoint} from './trace-guide'
-export type TraceModel={id:string;title:[string,string];tip:[string,string];strokes:WritingStroke[];notes:{x:number;y:number;stem?:'up'|'down';stemTop?:number;open?:boolean}[];bars:number[];meter?:string;signature?:boolean}
+export type TraceModel={id:string;title:[string,string];tip:[string,string];strokes:WritingStroke[];notes:{x:number;y:number;stem?:'up'|'down';stemTop?:number;open?:boolean}[];bars:number[];meter?:string;signature?:boolean;width?:number}
 const stroke=(points:TracePoint[],width=2.6):WritingStroke=>{const out:TracePoint[]=[points[0]];for(let i=1;i<points.length;i++){const a=points[i-1],b=points[i],n=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)));for(let j=1;j<=n;j++)out.push({x:a.x+(b.x-a.x)*j/n,y:a.y+(b.y-a.y)*j/n})}return {points:out,width,part:'flag'}}
 export const traceLine=(...n:number[])=>stroke(Array.from({length:n.length/2},(_,i)=>({x:n[i*2],y:n[i*2+1]})))
 const line=traceLine
@@ -26,38 +27,40 @@ function groupingModel(id:string):TraceModel{
  const notes:TraceModel['notes']=[]
  const strokes:WritingStroke[]=[]
  const bars:number[]=[]
- const offsets=eighths?[0,38]:[0,22,44,66]
- let start=86
+ const offsets=eighths?[0,96]:[0,48,96,144]
+ let start=MANUAL_STAFF_MARGIN+130
  for(const y of [128,104]){
   const top=y-42
   const group=offsets.map(dx=>({x:start+dx,y,stemTop:top}))
   const last=group[group.length-1].x
-  notes.push(...group,{x:last+30,y:116,open:true,stemTop:74})
+  notes.push(...group,{x:start+192,y:116,open:true,stemTop:74})
   if(separate){
    for(const {x} of group){
     for(const dy of eighths?[0]:[0,7]){
      const tip=top+dy
-     strokes.push(curve(x+5,tip,x+11,tip+21,x+31,tip+13))
+     const stem=x+MANUAL_STEM_OFFSET
+     strokes.push(curve(stem,tip,stem+7,tip+25,stem+21,tip+13))
     }
    }
   }else{
    for(const dy of eighths?[0]:[0,7]){
-    strokes.push({...line(start+5,top+dy,last+5,top+dy),width:3.6})
+    strokes.push({...line(start+MANUAL_STEM_OFFSET,top+dy,last+MANUAL_STEM_OFFSET,top+dy),width:3.6})
    }
   }
-  const bar=last+(eighths?56:44)
+  const bar=start+250
   bars.push(bar)
-  start=bar+13
+  start=bar+46
  }
  const end=bars[1]
- notes.push({x:end+(376-end)*.23,y:128,stemTop:86},{x:end+(376-end)*.64,y:140,open:true,stemTop:98})
+ const remaining=MANUAL_STAFF_WIDTH-MANUAL_STAFF_MARGIN-6-end
+ notes.push({x:end+remaining*.23,y:128,stemTop:86},{x:end+remaining*.64,y:140,open:true,stemTop:98})
  const title:TraceModel['title']=separate
   ? [`Corchetes separados · ${eighths?'corcheas':'semicorcheas'}`,`Separate flags · ${eighths?'eighths':'sixteenths'}`]
   : [eighths?'Barras de corcheas':'Barras de semicorcheas',eighths?'Eighth-note beams':'Sixteenth-note beams']
  const tip:TraceModel['tip']=separate
   ? [`Traza ${eighths?'un corchete':'dos corchetes'} en cada plica de Mi y de Si. Empieza en la punta de la plica y sigue las guías.`,`Draw ${eighths?'one flag':'two flags'} on each E and B stem. Start at the tip of the stem and follow the guides.`]
   : [`Une las ${eighths?'dos corcheas con una barra':'cuatro semicorcheas con dos barras'}. Cada grupo ocupa un tiempo.`,`Join the ${eighths?'two eighth notes with one beam':'four sixteenth notes with two beams'}. Each group fills one beat.`]
- return {id,title,tip,strokes,notes,bars,meter:'3/4'}
+ return {id,title,tip,strokes,notes,bars,meter:'3/4',width:MANUAL_STAFF_WIDTH}
 }
 export function symbolModel(id:string):TraceModel{
  const basicTip:[string,string]=['Sigue el modelo gris desde el punto naranja. Conserva la posición del signo respecto a las notas.','Follow the grey guide from the orange dot. Keep the marking aligned with its notes.']

@@ -1,4 +1,5 @@
 import {describe,it,expect} from 'vitest'
+import {MANUAL_STAFF_WIDTH,MANUAL_STAFF_MARGIN,MANUAL_STEM_OFFSET} from '../staff-display'
 import {symbolModel,traceGroups} from '../symbol-tracing'
 import {repeatRoutes,repeatRouteAudio} from '../repeat-routes'
 import {ornamentSample} from '../ornament-samples'
@@ -14,18 +15,19 @@ describe('continuous symbol writing',()=>{
    for(const model of [separate,joined]){
     expect(model.meter).toBe('3/4')
     expect(model.bars).toHaveLength(2)
-    const edges=[68,...model.bars,376]
+    expect(model.width).toBe(MANUAL_STAFF_WIDTH)
+    const edges=[MANUAL_STAFF_MARGIN+90,...model.bars,MANUAL_STAFF_WIDTH-MANUAL_STAFF_MARGIN-6]
     const guides=model.strokes.map(s=>[s.points[0],s.points.at(-1)!])
     for(const [from,to] of guides){
-     expect(model.notes.some(n=>n.x+5===from.x&&n.stemTop===from.y)||model.notes.some(n=>n.x+5===from.x&&n.stemTop===from.y-7)).toBe(true)
+     expect(model.notes.some(n=>n.x+MANUAL_STEM_OFFSET===from.x&&n.stemTop===from.y)||model.notes.some(n=>n.x+MANUAL_STEM_OFFSET===from.x&&n.stemTop===from.y-7)).toBe(true)
      expect(edges.some(x=>x>=from.x&&x<=to.x)).toBe(false)
-     if(model===joined)expect(model.notes.some(n=>n.x+5===to.x)).toBe(true)
+     if(model===joined)expect(model.notes.some(n=>n.x+MANUAL_STEM_OFFSET===to.x)).toBe(true)
     }
     for(let i=0;i<3;i++){
      const notes=model.notes.filter(n=>n.x>edges[i]&&n.x<edges[i+1])
      // Read the duration from each head and the number of flags or beams touching its stem.
      const beats=notes.map(n=>{
-      const count=guides.filter(([a,b])=>a.x<=n.x+5&&b.x>=n.x+5).length
+      const count=guides.filter(([a,b])=>a.x<=n.x+MANUAL_STEM_OFFSET&&b.x>=n.x+MANUAL_STEM_OFFSET).length
       return n.open?2:1/(2**count)
      })
      expect(beats).toEqual(i===2?[1,2]:level===1?[.5,.5,2]:[.25,.25,.25,.25,2])
@@ -37,7 +39,7 @@ describe('continuous symbol writing',()=>{
  it('keeps every centre-line stroke inside the common board and samples without jumps',()=>{
   for(const id of new Set(Object.values(traceGroups).flat())){
    const model=symbolModel(id);expect(model.strokes.length,id).toBeGreaterThan(0)
-   for(const stroke of model.strokes){expect(stroke.points.length,id).toBeGreaterThan(1);for(let i=0;i<stroke.points.length;i++){const p=stroke.points[i];expect(p.x,id).toBeGreaterThanOrEqual(0);expect(p.x,id).toBeLessThanOrEqual(400);expect(p.y,id).toBeGreaterThanOrEqual(0);expect(p.y,id).toBeLessThanOrEqual(240);if(i)expect(Math.hypot(p.x-stroke.points[i-1].x,p.y-stroke.points[i-1].y),id).toBeLessThanOrEqual(1.001)}}
+   for(const stroke of model.strokes){expect(stroke.points.length,id).toBeGreaterThan(1);for(let i=0;i<stroke.points.length;i++){const p=stroke.points[i];expect(p.x,id).toBeGreaterThanOrEqual(0);expect(p.x,id).toBeLessThanOrEqual(model.width??400);expect(p.y,id).toBeGreaterThanOrEqual(0);expect(p.y,id).toBeLessThanOrEqual(240);if(i)expect(Math.hypot(p.x-stroke.points[i-1].x,p.y-stroke.points[i-1].y),id).toBeLessThanOrEqual(1.001)}}
   }
  })
  it('includes both accidental orders and all new ornament directions',()=>{

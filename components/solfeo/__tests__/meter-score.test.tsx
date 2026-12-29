@@ -43,7 +43,7 @@ it('grows only the dense measure, moves later measures together, and fits the cl
   const host=score([[],notes,mix,[]])
   const bars=host.querySelectorAll('[role=button]')
   bars.forEach(checkSpacing)
-  expect(bars[0].querySelector('rect')!.getAttribute('width')).toBe('180')
+  expect(bars[0].querySelector('rect')!.getAttribute('width')).toBe('166.75')
   expect(Number(bars[1].querySelector('line')!.getAttribute('x1'))+2).toBe(Number(bars[2].querySelector('rect')!.getAttribute('x')))
   const svg=host.querySelector('svg')!,width=Number(svg.getAttribute('viewBox')!.split(' ')[2])
   expect(Number(svg.querySelector('line[stroke-width="3"]')!.getAttribute('x1'))).toBe(width-15)
@@ -59,7 +59,16 @@ it('keeps eight bars on two independent staves and accounts for dots',()=>{
  const host=score([[],[],[],[],notes,[],[],[]],[4,4])
  const rows=host.querySelectorAll('svg')
  expect(rows).toHaveLength(2)
- expect(rows[0].getAttribute('viewBox')).toBe('0 14 818 110')
+ expect(rows[0].getAttribute('viewBox')).toBe('0 14 783 110')
  expect(rows[0].querySelector('line[stroke-width="3"]')).toBeNull()
  checkSpacing(rows[1].querySelector('[aria-label="Compás 5"]')!)
+})
+
+it('uses the engraved manual clef and meter at a 12px line gap in rhythm practice',()=>{
+ const host=score([mix],[4,4])
+ const svg=host.querySelector('svg')!
+ expect([...svg.querySelectorAll('[data-rhythm-header] text')].map(t=>t.textContent)).toEqual(['\uE050','4','4'])
+ const scale=parseFloat(svg.style.maxWidth)/Number(svg.getAttribute('viewBox')!.split(' ')[2])
+ expect(scale*10).toBeCloseTo(12,1)
+ expect(Number(svg.querySelector('[data-time-signature]')!.getAttribute('font-size'))*scale).toBeCloseTo(27,1)
 })

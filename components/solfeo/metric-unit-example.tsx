@@ -4,7 +4,7 @@ import {staffDisplayWidth,staffSize} from '@/lib/solfeo/staff-display'
 import {useId} from 'react'
 import surface from './notation-surface.module.css'
 import {RhythmGlyph} from './rhythm-value-symbol'
-import {TREBLE_CLEF_PATH} from './treble-clef-path'
+import {RhythmHeader} from './rhythm-staff'
 import {useBookTranslation} from './use-book-translation'
 import {useNoteDemonstration,type DemonstrationSettings} from './use-note-demonstration'
 import {ListenExampleCard} from './listen-example-card'
@@ -20,13 +20,12 @@ function MetricUnitFigure({kind,settings,notes,row}:{kind:string;settings:Demons
  const dotted=kind==='dots',unit=kind==='measure'?0:kind==='beat'?1:2
  const caption=dotted?'':es?['Unidad de compás','Unidad de tiempo','Unidad de subdivisión'][unit]:['Measure unit','Beat unit','Beat-division unit'][unit]
  return <figure className="mx-auto w-full max-w-3xl rounded-xl border bg-background/50 p-3">
- <div data-staff-viewport tabIndex={0}><svg {...modelTypography} data-standard-staff viewBox={`0 0 540 ${dotted?181:140}`} style={staffSize(staffDisplayWidth(540,10),'none')} role="group" aria-label={dotted?(es?`Puntillo: ejemplo ${row+1}`:`Dot: example ${row+1}`):caption}>
+ <div data-staff-viewport tabIndex={0}><svg {...modelTypography} data-standard-staff viewBox={`0 0 540 ${dotted?181:140}`} style={staffSize(staffDisplayWidth(540,10))} role="group" aria-label={dotted?(es?`Puntillo: ejemplo ${row+1}`:`Dot: example ${row+1}`):caption}>
  <defs><marker id={`${id}-${row}`} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8" fill="var(--notation-accent)"/></marker></defs>
  <g stroke="currentColor" opacity=".45">{[55,65,75,85,95].map(y=><line key={y} x1="10" x2="515" y1={y} y2={y}/>)}</g>
- <path d={TREBLE_CLEF_PATH} transform="translate(-61 8.2) scale(.32)" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round"/>
- <g fill="currentColor" fontFamily="serif" fontSize="26" fontWeight="bold" textAnchor="middle"><text x="58" y="75">4</text><text x="58" y="95">4</text></g>
+ <RhythmHeader left={10} top={55} space={10} meter="4/4"/>
  {notes.map((n,i)=><g key={i} role="button" tabIndex={0} aria-label={`${es?'Escuchar':'Listen'} ${n.beats} ${es?'tiempos':'beats'}`} style={{cursor:'pointer',color:demo.active===row*10+i?'#f58215':undefined}} onClick={()=>void demo.play([{frequency:lessonNote('G4').frequency,beats:n.beats,index:row*10+i}],{preview:true})} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();void demo.play([{frequency:lessonNote('G4').frequency,beats:n.beats,index:row*10+i}],{preview:true})}}}>
- <rect x={n.x-16} y="38" width="42" height="62" fill="transparent"/><RhythmGlyph index={n.index} x={n.x} y={85} size={32} centerHead/>{n.dot&&<circle cx={n.x+16} cy="80" r="2.4" fill="currentColor"/>}
+ <rect x={n.x-16} y="38" width="42" height="62" fill="transparent"/><RhythmGlyph index={n.index} x={n.x} y={85} size={36} centerHead/>{n.dot&&<circle cx={n.x+16} cy="80" r="2.4" fill="currentColor"/>}
  </g>)}
  <g stroke="currentColor"><line x1="510" x2="510" y1="55" y2="95"/><line x1="516" x2="516" y1="55" y2="95" strokeWidth="3"/></g>
  {!dotted&&<text x="270" y="125" textAnchor="middle" fill="currentColor" data-model-text="title">{caption}</text>}

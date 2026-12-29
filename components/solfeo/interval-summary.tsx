@@ -7,15 +7,14 @@ import {INTERVAL_FAMILIES,intervalLabel,intervalDistance,intervalChromaticPath,i
 import {useBookTranslation} from './use-book-translation'
 import s from './interval-family.module.css'
 import v from './interval-summary.module.css'
-import {TREBLE_CLEF_PATH} from './treble-clef-path'
+import {RhythmHeader} from './rhythm-staff'
 import {intervalStaffY,type IntervalExample} from '@/lib/solfeo/interval-examples'
 
 function IntervalVisual({item,es}:{item:IntervalExample;es:boolean}){
  const pitches=[item.lower??'C4',item.upper]
  return <svg className={v.staff} viewBox="0 0 320 190" role="img" aria-label={`${es?item.es:item.en}: ${pitches.map(p=>intervalLabel(p,es)).join(' – ')}, ${intervalDistance(item.semitones,es)}`}>
  {[52,64,76,88,100].map(y=><line key={y} x1="12" x2="306" y1={y} y2={y} stroke="currentColor" opacity=".5"/>)}
- <path d={TREBLE_CLEF_PATH} transform="translate(-82 -8) scale(.4)" fill="none" stroke="currentColor" strokeWidth="3.5"/>
- <g fill="currentColor" fontFamily="serif" fontWeight="bold" fontSize="26" textAnchor="middle"><text x="62" y="73">4</text><text x="62" y="97">4</text></g>
+ <RhythmHeader left={12} top={52} meterX={66} meter="4/4"/>
  <line x1="190" x2="190" y1="52" y2="100" stroke="currentColor"/>
  <path d="M302 52V100 M306 52V100" stroke="currentColor" fill="none"/>
  {pitches.map((p,i)=>{const x=130+i*120,y=intervalStaffY(p)*.6+16;return <g key={i}>

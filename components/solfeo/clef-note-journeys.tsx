@@ -10,7 +10,7 @@ import {Volume2,Square} from 'lucide-react'
 import {lessonNote} from '@/lib/solfeo/notes'
 import {CLEF_NOTE_JOURNEYS} from '@/lib/solfeo/clef-note-journeys'
 import {RegisterPiano} from './octave-reference'
-import {TREBLE_CLEF_PATH} from './treble-clef-path'
+import {RhythmHeader} from './rhythm-staff'
 import {useNoteDemonstration,type DemonstrationSettings} from './use-note-demonstration'
 import {useBookTranslation} from './use-book-translation'
 import chest from '@/components/solfeo-kids/lesson-content-chest.module.css'
@@ -43,7 +43,7 @@ export function ClefNoteJourneys({settings,explanation=[]}:{settings:Demonstrati
      <svg viewBox="0 20 800 165" role="group" aria-label={es?journey.es:journey.en}>
       {[60,76,92,108,124].map(y=><line key={y} x1="20" x2="780" y1={y} y2={y} stroke="currentColor" strokeOpacity=".4" strokeWidth="1.2"/>)}
       {[774,780].map(x=><line key={x} x1={x} x2={x} y1="60" y2="124" stroke="currentColor" strokeWidth={x===780?2:1}/>)}
-      <path d={TREBLE_CLEF_PATH} transform="translate(-100 -20) scale(.533333)" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round"/>
+      <RhythmHeader left={20} top={60} space={16}/>
       {journey.notes.map(([pitch,label,step],i)=>{
        const x=150+i*580/(journey.notes.length-1),y=124-step*8,sounding=demo.active===row*10+i||referencePitch===pitch
        return <g key={pitch} role="button" tabIndex={0} aria-label={`${es?'Escuchar':'Hear'} ${es?label:pitch}`} data-sounding={sounding||undefined} data-reference={pitch==='G4'||undefined} className={s.note} onClick={()=>play(row,i)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();play(row,i)}}}>

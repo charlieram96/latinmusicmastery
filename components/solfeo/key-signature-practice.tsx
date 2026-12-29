@@ -1,4 +1,5 @@
 'use client'
+import {RhythmHeader} from './rhythm-staff'
 import {PracticeCompletionButton,PracticeSkipButton} from './practice-completion-button'
 import {staffSize} from '@/lib/solfeo/staff-display'
 import {useState} from 'react'
@@ -40,11 +41,10 @@ function BuildRoutine({routine,onDone,onSkip}:{onSkip?:()=>void;routine:KeyRouti
  {(directions??[null]).map((direction,rowIndex)=><section key={rowIndex} className="space-y-2 rounded-xl border p-3" aria-label={direction?(rowIndex===0?(es?'Escala ascendente':'Ascending scale'):(es?'Escala descendente':'Descending scale')):(es?'Modelo de escritura':'Notation model')}>
  {direction&&<h4 className="text-lg font-semibold">{rowIndex===0?(es?'Escala ascendente':'Ascending scale'):(es?'Escala descendente':'Descending scale')}</h4>}
  {controls(rowIndex)}
- <div data-staff-viewport tabIndex={0} role="region" aria-label={es?'Pentagrama de práctica':'Practice staff'}><svg data-standard-staff viewBox={`0 100 1000 ${scale?280:190}`} style={staffSize(800,1200)}>
+ <div data-staff-viewport tabIndex={0} role="region" aria-label={es?'Pentagrama de práctica':'Practice staff'}><svg data-standard-staff viewBox={`0 100 1000 ${scale?280:190}`} style={staffSize(1000)}>
  {[148,160,172,184,196].map(v=><line key={v} x1="20" x2="980" y1={v} y2={v} stroke="currentColor" opacity=".7"/>)}
- <text x="25" y="184" fontFamily="Bravura" fontSize="48" fill="currentColor">{'\uE050'}</text>
+ <RhythmHeader left={13} top={148} meter="4/4" meterX={prefix.meterX+7}/>
  {signs.map((p,i)=><text key={p} x={prefix.keyX+i*prefix.keyStep} y={y(p)} fontFamily="Bravura" fontSize="48" fill={heard.slice(rowIndex*8,rowIndex*8+8).includes(p[0]+(routine.signature>0?'#':'b'))?'var(--notation-accent)':'currentColor'}>{routine.signature>0?'\uE262':'\uE260'}</text>)}
- <text x={prefix.meterX} y="170" fill="currentColor" fontSize="25">4</text><text x={prefix.meterX} y="194" fill="currentColor" fontSize="25">4</text>
  {Array.from({length:routine.notes.length},(_,i)=>{const globalIndex=rowIndex*8+i,p=shown[globalIndex],x=noteX(i),cy=p?y(p):184;const acc=p?.match(/^[A-G](##|bb|#|b|n)/)?.[1];const dur=scale?4:routine.notes.length===3?(i===2?1:2):2;return <g key={i} data-note={p??''}>
  {p&&Array.from({length:Math.max(0,Math.floor((148-cy)/12))},(_,j)=><line key={`hi${j}`} x1={x-12} x2={x+15} y1={136-j*12} y2={136-j*12} stroke="currentColor"/>)}
  {p&&Array.from({length:Math.max(0,Math.floor((cy-196)/12))},(_,j)=><line key={`lo${j}`} x1={x-12} x2={x+15} y1={208+j*12} y2={208+j*12} stroke="currentColor"/>)}

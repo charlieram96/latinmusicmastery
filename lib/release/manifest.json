@@ -1,5 +1,5 @@
 {
-  "release": "solfeo-grouping-qIfVA734",
+  "release": "solfeo-staff-c52jaoeA",
   "files": {
     "public/local-course-assets/codex-ritmo/codex-ritmo-audio-corrected.mp4": {
       "sha": "0256b5ed1e952064cd822af5948d06f990f011b04fa50078b50575338895ca06",
@@ -16958,10 +16958,10 @@
       "bytes": 49083
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m04-c12.json": {
-      "sha": "b4c5ba5f0205a29f68b95e8f105c9c5769291c238ebe6ba4603498687466cdc6",
+      "sha": "8dc775697f2368a57ef932fe8b9d396bc1f8977c9040c8ffaa87c94092ba6b6f",
       "bucket": "playsense-studio-scores",
-      "key": "releases/solfeo-grouping-qIfVA734/b4c5ba5f0205a29f/local-artifacts/solfeo-course/book-audit/local-solfeo-m04-c12.json.zip",
-      "bytes": 241634
+      "key": "releases/solfeo-staff-c52jaoeA/8dc775697f2368a5/local-artifacts/solfeo-course/book-audit/local-solfeo-m04-c12.json.zip",
+      "bytes": 242548
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m11-c44.json": {
       "sha": "cbfe520b64ae1e6efd817d5acadcadb889714f48169d4fa54b6158ea407a84b3",
@@ -17078,10 +17078,10 @@
       "bytes": 106015
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m04-c12.json": {
-      "sha": "2591d6d04f7f06ba5cd62706188ca0335f85f8e9eb695044e78589a9ad247370",
+      "sha": "7d23efaf7a1ce074f1810524fab85bafbe0e5dec769ed4a38cbf533d52fb3756",
       "bucket": "playsense-studio-scores",
-      "key": "releases/solfeo-grouping-qIfVA734/2591d6d04f7f06ba/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m04-c12.json.zip",
-      "bytes": 241662
+      "key": "releases/solfeo-staff-c52jaoeA/7d23efaf7a1ce074/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m04-c12.json.zip",
+      "bytes": 242576
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m11-c43.json": {
       "sha": "9dc9deb239cbe3bec712f0f383f49724c9455478fd744735b046154f7e7e8635",

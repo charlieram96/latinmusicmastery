@@ -1,4 +1,5 @@
 'use client'
+import {TimeSignature} from './rhythm-staff'
 import {modelTypography} from './model-typography'
 import {useRef,useState} from 'react'
 import {clefPerformance} from '@/lib/solfeo/clef-performance'
@@ -57,7 +58,7 @@ export function MiddleCPositions({settings}:{settings:DemonstrationSettings}){
  return <figure className={`${paper.surface} rounded-xl border p-3`}>
   <figcaption className="font-semibold">{title}</figcaption>
   <div data-staff-viewport tabIndex={0}>
-   <svg {...modelTypography} data-standard-staff role="group" aria-label={title} viewBox="0 0 820 155" style={staffSize(staffDisplayWidth(820,12),900)}>
+   <svg {...modelTypography} data-standard-staff role="group" aria-label={title} viewBox="0 0 820 155" style={staffSize(staffDisplayWidth(820,12))}>
     <style>{"svg{--clef-reference:#268162}.dark svg{--clef-reference:#89d4b6}@font-face{font-family:AppliedBravura;src:url('/fonts/notation/bravura.woff2')}"}</style>
     {lines.map(line=><path key={line} d={`M8 ${110-(line-1)*12}H810`} stroke="currentColor" opacity=".65"/>)}
     {lines.map((line,i)=>{
@@ -65,7 +66,7 @@ export function MiddleCPositions({settings}:{settings:DemonstrationSettings}){
      const lit=player.active===0&&pitch==='C4'&&(selectedLine===null||selectedLine===line)
      return <g key={line}>
       <text x={i===0?left+4:left-30} y={y} fontFamily="AppliedBravura" fontSize={i===0?48:36}>{glyphs.C}</text>
-      {i===0&&<text x={left+44} y="74" fontFamily="AppliedBravura" fontSize="48">{'\uE084'}<tspan x={left+44} dy="24">{'\uE084'}</tspan></text>}
+      {i===0&&<TimeSignature x={left+53} top={62} meter="4/4"/>}
       <Guide x={left+60} y={23} toX={i===0?left+12:left-23} toY={y} label={es?`Do · ${line}.ª línea`:`C · line ${line}`}/>
       {lit&&<Guide green active x={noteX} y={142} toX={noteX} toY={y+9} label={name('C4',es)}/>}
       <g role="button" tabIndex={0} className="cursor-pointer" aria-label={es?`Tocar do4 en la ${line}.ª línea`:`Play middle C on line ${line}`}
@@ -120,7 +121,7 @@ export function AppliedClefs({kind,settings}:{kind:string;settings:Demonstration
  {referenceClefs.map(c=>{const n=c[1],label=c[0]==='C'?(es?'Do':'C'):c[0]==='F'?(es?'Fa':'F'):(es?'Sol':'G')
  const position=c==='F4'?(es?'Primera línea adicional superior':'First ledger line above'):c==='G2'?(es?'Primera línea adicional inferior':'First ledger line below'):(es?'Línea ':'Line ')+(c==='F3'?'5':n)
  return <tr key={c} className="odd:bg-teal-600/10"><td className="p-2"><button className="rounded border border-orange-500 px-3 py-1" aria-pressed={c===selected} onClick={()=>{player.stop();setSelected(c)}}>{c===selected?'✓ ':''}{label} · {n}</button></td><td>{position}</td></tr>})}</tbody></table>}
- {[0,4].map(start=><div key={start} data-staff-viewport tabIndex={0}><svg {...modelTypography} data-standard-staff role="group" aria-label={(es?'Compases ':'Measures ')+(start+1)+'–'+(start+4)} viewBox={`0 0 830 ${height}`} style={staffSize(staffDisplayWidth(830,12),900)}>
+ {[0,4].map(start=><div key={start} data-staff-viewport tabIndex={0}><svg {...modelTypography} data-standard-staff role="group" aria-label={(es?'Compases ':'Measures ')+(start+1)+'–'+(start+4)} viewBox={`0 0 830 ${height}`} style={staffSize(staffDisplayWidth(830,12))}>
  <style>{"svg{--clef-reference:#268162}.dark svg{--clef-reference:#89d4b6}@font-face{font-family:AppliedBravura;src:url('/fonts/notation/bravura.woff2')}"}</style>
  {clefs.map((initial,v)=>{
  const bottom=105+v*staffGap,clef=midBar?midBarClef(start*2):change&&start===4?'G2':initial,cy=(c:string)=>bottom-(Number(c[1])-1)*12
@@ -128,7 +129,7 @@ export function AppliedClefs({kind,settings}:{kind:string;settings:Demonstration
  {labels[v]&&<text x="3" y={bottom-20} fontSize="15">{labels[v]}</text>}
  {[0,1,2,3,4].map(i=><path key={i} d={`M${first} ${bottom-i*12}H816`} stroke="currentColor" opacity=".65"/>)}
  <text x={first+3} y={cy(clef)} fontFamily="AppliedBravura" fontSize="48">{glyphs[clef[0]]}</text>
- {start===0&&<text x={first+45} y={bottom-36} fontSize="48" fontFamily="AppliedBravura">{dance?'\uE086':'\uE084'}<tspan x={first+45} dy="24">{dance?'\uE088':'\uE084'}</tspan></text>}
+ {start===0&&<TimeSignature x={first+54} top={bottom-48} meter={dance?'6/8':'4/4'}/>}
  {[0,1,2,3].map(i=>{
  const n=start+i,c=change&&n>=2?(n>=4?'G2':'C3'):initial,left=first+75+i*(816-first-75)/4,w=(816-first-75)/4
  const notes=notesInBar(v,n)

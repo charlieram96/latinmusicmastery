@@ -7,3 +7,6 @@
 .choice{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;min-height:40px;margin-block:8px 16px;font-size:14px}
 .choice select{max-width:100%;min-height:40px}
 @media(max-width:600px){.grid{gap:20px}.grid>div{flex-basis:100%}.board{gap:12px}.actions>button{white-space:normal;height:auto;min-height:44px}}
+
+:global([data-symbol-trace]:not([data-reading-staff])) .board {max-width:720px;min-width:520px}
+:global([data-symbol-trace]:not([data-reading-staff])) .board > svg {min-width:520px;max-width:none}

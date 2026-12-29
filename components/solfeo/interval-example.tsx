@@ -4,7 +4,7 @@ import {SemitonePath} from './semitone-path'
 import {Button} from '@/components/ui/button'
 import {lessonNote} from '@/lib/solfeo/notes'
 import {intervalKeyboard,intervalStaffY,intervalLabel,intervalDistance,intervalFrequencies,intervalChromaticPath,intervalSemitoneSteps,type IntervalExample} from '@/lib/solfeo/interval-examples'
-import {TREBLE_CLEF_PATH} from './treble-clef-path'
+import {RhythmHeader} from './rhythm-staff'
 import {useBookTranslation} from './use-book-translation'
 import {useNoteDemonstration,type DemonstrationSettings} from './use-note-demonstration'
 import s from './interval-family.module.css'
@@ -48,8 +48,7 @@ export function IntervalExampleView({item,settings,playback,standaloneFirst=fals
  <div className={s.scroll} tabIndex={0} role="region" aria-label={`${title} · ${caption}`}>
  <svg className={s.staff} viewBox="0 -40 800 340" role="group" aria-label={caption}>
  {[60,80,100,120,140].map(y=><line key={y} x1="25" x2="775" y1={y} y2={y} stroke="currentColor" opacity=".6"/>)}
- <path d={TREBLE_CLEF_PATH} transform="translate(-125 -40) scale(.666667)" fill="none" stroke="currentColor" strokeWidth="4"/>
- <g data-time-signature="4/4" aria-label="4/4" fill="currentColor" fontFamily="serif" fontWeight="bold" fontSize="42" textAnchor="middle"><text x="110" y="96">4</text><text x="110" y="136">4</text></g>
+ <RhythmHeader left={25} top={60} space={20} meterX={120} meter="4/4"/>
  {!harmonic&&<line data-measure-divider="true" x1="410" x2="410" y1="60" y2="140" stroke="currentColor"/>}
  <line data-final-bar="true" x1="768" x2="768" y1="60" y2="140" stroke="currentColor"/><line x1="775" x2="775" y1="60" y2="140" stroke="currentColor" strokeWidth="3"/>
  {order.map((i,position)=>{const p=pitches[i],x=harmonic&&item.id==='P1'?380+position*60:harmonic?410+((item.number===2||item.id==='A1')&&i===1?(item.id==='A1'?68:26):0):250+position*320,y=intervalStaffY(p);return <g key={i} role="button" tabIndex={0} aria-label={`${es?'Escuchar':'Play'} ${intervalLabel(p,es)} · ${i+1}`} onClick={()=>void play('key',p)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();void play('key',p)}}} style={{color:lit(i)?'var(--notation-accent)':'var(--notation-ink)'}}>

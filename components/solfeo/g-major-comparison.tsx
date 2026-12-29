@@ -1,4 +1,5 @@
 'use client'
+import {TimeSignature} from './rhythm-staff'
 import {useRef,useState,type ReactNode} from 'react'
 import {transpose} from '@tonaljs/note'
 import {lessonNote} from '@/lib/solfeo/notes'
@@ -243,7 +244,7 @@ function ChordStaff({extraBottom=0,comparison,title,children,lesson,sounding,pos
  const width=(positions?1000:comparison?786:410)+offset
  const signPositions=signature>0?['F5','C5','G5','D5','A4','E5','B4']:['B4','E5','A4','D5','G4','C5','F4']
  return <div data-staff-viewport tabIndex={0}>
-  <svg data-standard-staff viewBox={[0,-headroom,width,(low?260:positions?240:162)+headroom+extraBottom].join(' ')} style={staffSize(staffDisplayWidth(width,16),width)} role="group" aria-label={title+' · 4/4'}>
+  <svg data-standard-staff viewBox={[0,-headroom,width,(low?260:positions?240:162)+headroom+extraBottom].join(' ')} style={staffSize(staffDisplayWidth(width,16))} role="group" aria-label={title+' · 4/4'}>
    <style>{"@font-face{font-family:ChordBravura;src:url('/fonts/notation/bravura.woff2')}"}</style>
    <g transform={positions?'translate(0 66)':comparison?'translate(0 18)':undefined}>
     {[28,44,60,76,92].map(line=><path key={line} d={'M6 '+line+'H'+(width-7)} stroke="currentColor" opacity=".65"/>)}
@@ -251,8 +252,8 @@ function ChordStaff({extraBottom=0,comparison,title,children,lesson,sounding,pos
      <tspan x="10" y="76">{'\uE050'}</tspan>
      {key.signs.map((sign,i)=><tspan key={sign} data-key-sign={sign} x={57+i*20} y={y(signPositions[i])}
       fill={sounding.includes(sign)?'var(--notation-accent)':'currentColor'}>{signature>0?'\uE262':'\uE260'}</tspan>)}
-     <tspan x={meterX} y="44">{'\uE084'}</tspan><tspan x={meterX} y="76">{'\uE084'}</tspan>
     </text>
+    <TimeSignature top={28} space={16} x={meterX+12} meter="4/4"/>
     <path stroke="currentColor" d={'M'+(width-15)+' 28v64'}/><path stroke="currentColor" strokeWidth="5" d={'M'+(width-8)+' 28v64'}/>
     <g transform={'translate('+offset+' 0)'}>{children}</g>
    </g>

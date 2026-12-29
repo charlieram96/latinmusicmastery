@@ -1,4 +1,5 @@
 'use client'
+import {RhythmHeader} from './rhythm-staff'
 import {modelTypography} from './model-typography'
 import {upStemTremolo} from '@/lib/solfeo/tremolo-strokes'
 import {staffDisplayWidth,staffSize} from '@/lib/solfeo/staff-display'
@@ -20,10 +21,10 @@ export function TremoloExample({kind,settings}:{kind:string;settings:Demonstrati
  const label=roll?(es?'Redoble no medido en 2/4':'Unmeasured roll in 2/4'):alternating?(es?'Alterna mi–sol':'Alternate E–G'):free?(es?'Sostén el redoble':'Sustain the roll'):melody?(es?'Toca dos veces cada nota':'Play each note twice'):(es?'Repite el sonido mi':'Repeat E')
  const writtenActive=player.active===null?null:roll?rollAttacks[player.active]?.beat:free?0:alternating?player.active%2:Math.floor(player.active/(2**strokes))
  return <figure className={`${surface.surface} rounded-xl border p-3`}>
- <div data-staff-viewport role="region" tabIndex={0} aria-label={label}><svg {...modelTypography} data-standard-staff viewBox={roll?"0 0 540 182":free?"0 0 540 145":"0 0 540 260"} style={staffSize(staffDisplayWidth(540,12),720)} role="img" aria-label={label}>
+ <div data-staff-viewport role="region" tabIndex={0} aria-label={label}><svg {...modelTypography} data-standard-staff viewBox={roll?"0 0 540 182":free?"0 0 540 145":"0 0 540 260"} style={staffSize(staffDisplayWidth(540,12))} role="img" aria-label={label}>
  <style>{"@font-face{font-family:TremoloBravura;src:url('/fonts/notation/bravura.woff2')}"}</style>
  {[48,60,72,84,96].map(y=><path key={y} d={`M12 ${y}H520`} stroke="currentColor"/>)}
- <g fill="currentColor" fontFamily="TremoloBravura" fontSize="48"><text x="15" y="84">{'\uE050'}</text><text x="60" y="61">{'\uE082'}</text><text x="60" y="86">{'\uE084'}</text></g>
+ <RhythmHeader left={12} top={48} meter="2/4" meterX={69}/>
  {(roll?rollCenters:free?[180]:alternating?[180,360]:Array.from({length:written},(_,i)=>120+i*365/written)).map((x,i)=>{
  const y=staffY[writtenPitch(i)]
  return <g key={i}><g style={{color:writtenActive===i?'var(--notation-accent)':undefined}}><RhythmGlyph index={free||alternating?1:2+flags} x={x} y={y} size={48} centerHead/></g>
@@ -53,7 +54,7 @@ export function TremoloExample({kind,settings}:{kind:string;settings:Demonstrati
  {!free&&!roll&&<g transform="translate(0 135)">
  <text data-model-text="title" x="270" y="22" textAnchor="middle" className={surface.annotation}>{es?'Los mismos dos pulsos, ataque por ataque':'The same two beats, written out'}</text>
  {[48,60,72,84,96].map(y=><path key={y} d={`M12 ${y}H520`} stroke="currentColor"/>)}
- <text x="15" y="84" fontFamily="TremoloBravura" fontSize="48" fill="currentColor">{'\uE050'}</text>
+ <RhythmHeader left={12} top={48}/>
  {events.map((_,i)=>{
  const x=100+Math.floor(i/perBeat)*204+(i%perBeat)*180/perBeat
  const y=staffY[attackPitch(i)]

@@ -1,5 +1,11 @@
 /** Minimum readable spacing between staff lines, shared by manual and practice. */
 export const STAFF_LINE_GAP_PX = 12
+// Manual 2.6: 40..555.28 on the printed page, 6.8 units per staff space.
+// Keep the same music scale when distributing interactive notes across a row.
+export const MANUAL_STAFF_SPAN = Math.round(515.28 * STAFF_LINE_GAP_PX / 6.8)
+export const MANUAL_STAFF_MARGIN = Math.ceil(15 * STAFF_LINE_GAP_PX / 6.8)
+export const MANUAL_STAFF_WIDTH = MANUAL_STAFF_SPAN + 2 * MANUAL_STAFF_MARGIN
+export const MANUAL_STEM_OFFSET = 6.5
 export function staffDisplayWidth(viewBoxWidth:number, engravedLineGap:number){
  return Math.ceil(viewBoxWidth * STAFF_LINE_GAP_PX / engravedLineGap)
 }
@@ -46,7 +52,7 @@ export function manualStaffLayout(score: {svg: string; width: number; minDisplay
     : 0
   const width = score.width - 2 * margin
   const natural = staffDisplayWidth(width, Number.isFinite(gap) && gap > 0 ? gap : 6.8)
-  const preferred = Math.max(natural, Math.round((score.minDisplayWidth ?? 0) * width / score.width))
+  const preferred = fullStaff ? natural : Math.max(natural, Math.round((score.minDisplayWidth ?? 0) * width / score.width))
   return {margin, width, preferred}
 }
 
