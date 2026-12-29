@@ -75,7 +75,20 @@ def questions(d):
  else:
   q('Observa la armadura. ¿Qué tonalidad mayor indica?','Look at the key signature. Which major key does it indicate?',[(M,ME),(keyname(DATA[(d['index']+1)%15]),keyname(DATA[(d['index']+1)%15],en=True)),(keyname(DATA[(d['index']+4)%15]),keyname(DATA[(d['index']+4)%15],en=True)),(keyname(DATA[(d['index']+8)%15]),keyname(DATA[(d['index']+8)%15],en=True))],f'La armadura corresponde a {M}.',f'The key signature belongs to {ME}.',{'image_url':quiz_image(d,'signature',N['major'][:1])})
  q(f'En {m} armónica, ¿qué nota sustituye al VII grado natural, {name(N["natural"][6])}?',f'In {me} harmonic, which note replaces natural degree VII, {name(N["natural"][6],True)}?',[(name(N['harmonic'][6]),name(N['harmonic'][6],True)),(name(N['natural'][6]),name(N['natural'][6],True)),(name(N['natural'][5]),name(N['natural'][5],True)),(name(N['natural'][0]),name(N['natural'][0],True))],f'Se eleva el VII grado un semitono: {name(N["natural"][6])} pasa a {name(N["harmonic"][6])}, tanto al subir como al bajar.',f'Raise degree VII by one semitone: {name(N["natural"][6],True)} becomes {name(N["harmonic"][6],True)}, ascending and descending.')
- q(f'¿Cómo se interpreta {m} melódica según el modelo clásico tradicional?',f'How is {me} melodic played in the traditional classical model?',[(f'Sube con {name(N["melodic"][5])} y {name(N["melodic"][6])}; baja como la natural',f'Ascends with {name(N["melodic"][5],True)} and {name(N["melodic"][6],True)}; descends as natural minor'),('Eleva solo el VII grado en ambas direcciones','Raises only degree VII in both directions'),('Eleva el III grado al subir','Raises degree III ascending'),('Mantiene VI y VII elevados al bajar','Keeps VI and VII raised descending')],f'VI y VII se elevan al subir. Al bajar vuelven a {name(N["natural"][6])} y {name(N["natural"][5])}, según la armadura.',f'VI and VII rise ascending. Descending they return to {name(N["natural"][6],True)} and {name(N["natural"][5],True)}, as specified by the key signature.')
+ q(f'¿Cómo se interpreta {m} melódica según el modelo clásico tradicional?',
+   f'How is the {me.removesuffix(" minor")} melodic minor scale played in the classical tradition?',
+   [
+    ('Al ascender, los grados VI y VII se elevan un semitono. Al descender, ambos recuperan la altura que tienen en la escala menor natural.',
+     'On the way up, scale degrees VI and VII are raised by a semitone. On the way down, both return to their pitches in the natural minor scale.'),
+    ('Al ascender, solo el grado VII se eleva un semitono. Al descender, el VII se mantiene elevado y el VI conserva su altura original.',
+     'On the way up, only scale degree VII is raised by a semitone. On the way down, VII stays raised and VI keeps its original pitch.'),
+    ('Al ascender, solo el grado III se eleva un semitono. Al descender, este grado recupera la altura que tiene en la escala menor natural.',
+     'On the way up, only scale degree III is raised by a semitone. On the way down, it returns to its pitch in the natural minor scale.'),
+    ('Al ascender, los grados VI y VII se elevan un semitono. Al descender, ambos se mantienen un semitono por encima de su altura original.',
+     'On the way up, scale degrees VI and VII are raised by a semitone. On the way down, both stay a semitone above their original pitches.'),
+   ],
+   'En el modelo clásico, los grados VI y VII se elevan un semitono solo al ascender. El descenso sigue la estructura de la escala menor natural.',
+   'In the classical form, scale degrees VI and VII are raised by a semitone only on the way up. The descent follows the natural minor scale.')
  chord=d['index']%4
  types=[('Tríada perfecta mayor','Major triad'),('Acorde de séptima de dominante','Dominant seventh chord'),('Tríada perfecta menor','Minor triad')]
  target=0 if chord==0 else 2 if chord==2 else 1

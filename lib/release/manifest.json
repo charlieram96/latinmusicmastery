@@ -1,5 +1,5 @@
 {
-  "release": "solfeo-arpeggios-64422ca5",
+  "release": "solfeo-melodic-minor-o6WPULBb",
   "files": {
     "public/local-course-assets/codex-ritmo/codex-ritmo-audio-corrected.mp4": {
       "sha": "0256b5ed1e952064cd822af5948d06f990f011b04fa50078b50575338895ca06",
@@ -11690,10 +11690,10 @@
       "bytes": 52697
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c01.json": {
-      "sha": "f5a29602d887b0472fff6fa8f694e1944625ae37053b6c1a0709790f0f06e0f9",
+      "sha": "707f0e6e3d423dcccdd74aa948866fbd5feca3e82999b7b882d01c3da3b4e31b",
       "bucket": "playsense-studio-scores",
-      "key": "releases/solfeo-arpeggios-64422ca5/f5a29602d887b047/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c01.json.zip",
-      "bytes": 1380610
+      "key": "releases/solfeo-melodic-minor-o6WPULBb/707f0e6e3d423dcc/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c01.json.zip",
+      "bytes": 1381474
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c05.json": {
       "sha": "ad4b90d1452c930605f7450db22b93f48699d96e6e1aab22a39621a3c76ced88",
@@ -11708,10 +11708,10 @@
       "bytes": 300418
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c07.json": {
-      "sha": "fefad5e53d603447e41ae5017b018c62919caf5b6269df68ebc2bbc7109fb035",
+      "sha": "b03da8d86b4b1c0c6bafe785fc948793a0bb11278357c741b52343ea772b4feb",
       "bucket": "playsense-studio-scores",
-      "key": "releases/solfeo-remove-417/fefad5e53d603447/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c07.json.zip",
-      "bytes": 13495
+      "key": "releases/solfeo-melodic-minor-o6WPULBb/b03da8d86b4b1c0c/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c07.json.zip",
+      "bytes": 16093
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m06-c01.json": {
       "sha": "4892dcf09a619f8dbac1c6634dc27049542fc2b106aec2a7012ad7d086162bb5",
@@ -12350,10 +12350,10 @@
       "bytes": 530880
     },
     "local-artifacts/solfeo-infantil-course/questions.json": {
-      "sha": "76107a219b552ef2a8b70fde7e4aa307808d5e7dea1c51a69f2cb33fb2155171",
+      "sha": "53c67fc1af9718a75c09e7ff75e542fa2e3dabe41123dcb6cc88519fbe42fab9",
       "bucket": "playsense-studio-scores",
-      "key": "releases/solfeo-remove-417/76107a219b552ef2/local-artifacts/solfeo-infantil-course/questions.json.zip",
-      "bytes": 381615
+      "key": "releases/solfeo-melodic-minor-o6WPULBb/53c67fc1af9718a7/local-artifacts/solfeo-infantil-course/questions.json.zip",
+      "bytes": 397161
     },
     "local-artifacts/solfeo-infantil-course/structure.json": {
       "sha": "c84a5b09353daba1f819f167ffcc175d61499ea3adc0c2a43f037e93ebb17dd0",
@@ -12374,10 +12374,10 @@
       "bytes": 361089
     },
     "local-artifacts/solfeo-course/questions.json": {
-      "sha": "a36302002fe46c539721b43b6eabea0d2739c5a44d276a37e324e2798bb99eec",
+      "sha": "79ab0ecacf486472c183d96dfddd2275c649186c506267c54d6f0342abdf4ae4",
       "bucket": "playsense-studio-scores",
-      "key": "releases/solfeo-interval-review/a36302002fe46c53/local-artifacts/solfeo-course/questions.json.zip",
-      "bytes": 275276
+      "key": "releases/solfeo-melodic-minor-o6WPULBb/79ab0ecacf486472/local-artifacts/solfeo-course/questions.json.zip",
+      "bytes": 290822
     },
     "local-artifacts/solfeo-course/studio.json": {
       "sha": "3c4ff3f5dd427ed294b71775a9324416015103a703ed11746b25aeff74ffa7cf",
@@ -12584,10 +12584,10 @@
       "bytes": 38653
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c01.json": {
-      "sha": "41b5fba242943223125dcb8307cfdfa2610dfce7abae57832e44752fb6754fb4",
+      "sha": "94cd7f6cf76927bac491ec14f1079c5938cbc1695e423b4540b9b9c912dc1165",
       "bucket": "playsense-studio-scores",
-      "key": "releases/solfeo-arpeggios-64422ca5/41b5fba242943223/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c01.json.zip",
-      "bytes": 1380582
+      "key": "releases/solfeo-melodic-minor-o6WPULBb/94cd7f6cf76927ba/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c01.json.zip",
+      "bytes": 1381446
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c05.json": {
       "sha": "ba450a9644834edba7c783f11781b4e7e95eee66c40b47f988125965abc70824",
@@ -12602,10 +12602,10 @@
       "bytes": 300381
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c07.json": {
-      "sha": "15a1678972cd15e6338ede3a10a4c6e1a40bea1c941dae08ce02cba7070fb985",
+      "sha": "540e7fc38be638e0d7ba583327793ec31480ec8630516b60f29a0ec336d961cf",
       "bucket": "playsense-studio-scores",
-      "key": "releases/solfeo-remove-417/15a1678972cd15e6/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c07.json.zip",
-      "bytes": 13467
+      "key": "releases/solfeo-melodic-minor-o6WPULBb/540e7fc38be638e0/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c07.json.zip",
+      "bytes": 16065
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c08.json": {
       "sha": "a7eb61e75c9b49d51dc75340eccfc312e2aa2535d4dc718f47a003ae2bfb06f0",
@@ -15218,88 +15218,88 @@
       "bytes": 202969
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c20.json": {
-      "sha": "94225bcaa8a88dc979da18ab16e4613be148121309f12f344d507308d807b994",
+      "sha": "0489c1184102cac536920a2845dd10f34a175826abc09e9e07e53300ed976f65",
       "bucket": "playsense-studio-scores",
-      "key": "releases/solfeo-arpeggios-64422ca5/94225bcaa8a88dc9/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c20.json.zip",
-      "bytes": 1631076
+      "key": "releases/solfeo-melodic-minor-o6WPULBb/0489c1184102cac5/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c20.json.zip",
+      "bytes": 1631942
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c22.json": {
-      "sha": "d5755458648222604d15f1d42571a489f52e616c16bc05e9bb9d36a434da55b4",
+      "sha": "b7ef12e8627e822311eb525bc67257665992d431f93c2858385c0c23a1be18ad",
       "bucket": "playsense-studio-scores",
-      "key": "releases/solfeo-arpeggios-64422ca5/d575545864822260/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c22.json.zip",
-      "bytes": 2193339
+      "key": "releases/solfeo-melodic-minor-o6WPULBb/b7ef12e8627e8223/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c22.json.zip",
+      "bytes": 2194205
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c23.json": {
-      "sha": "bc1804379de5665ce14f10af4ece9bd5874703442df49bac8c8c4d953e4be8c8",
+      "sha": "ad984231fe5696eb4ee42d16d5a17c20e462029186a7e66760d68a877b5fe803",
       "bucket": "playsense-studio-scores",
-      "key": "releases/solfeo-arpeggios-64422ca5/bc1804379de5665c/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c23.json.zip",
-      "bytes": 2465851
+      "key": "releases/solfeo-melodic-minor-o6WPULBb/ad984231fe5696eb/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c23.json.zip",
+      "bytes": 2466717
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c21.json": {
-      "sha": "175c8655f5ec80deee187a7d9736d78c6663bcca97a940894f35ea868bc0cac6",
+      "sha": "ac88e840ae0f2ba08be20455b96657871c785727e543ab9208572fc3e278b5af",
       "bucket": "playsense-studio-scores",
-      "key": "releases/solfeo-arpeggios-64422ca5/175c8655f5ec80de/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c21.json.zip",
-      "bytes": 1917173
+      "key": "releases/solfeo-melodic-minor-o6WPULBb/ac88e840ae0f2ba0/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c21.json.zip",
+      "bytes": 1918037
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c24.json": {
-      "sha": "ec89eafd737b5812d94b924c3d006027e6d151b4227393f8101c0e7e39887868",
+      "sha": "d498fe4fe207fc934fa2d635ee1597b3cf87ecacfca7c87323bb7b642f7a415d",
       "bucket": "playsense-studio-scores",
-      "key": "releases/solfeo-arpeggios-64422ca5/ec89eafd737b5812/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c24.json.zip",
-      "bytes": 2715726
+      "key": "releases/solfeo-melodic-minor-o6WPULBb/d498fe4fe207fc93/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c24.json.zip",
+      "bytes": 2716584
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c25.json": {
-      "sha": "2431e65f958929039e295cccf22d420a8791ef49f8c2f4701e36c179c1d771b9",
+      "sha": "9e257063b66cddb647d2d86baac9647fa2488b01bd79fef30dce00f6ae27df5d",
       "bucket": "playsense-studio-scores",
-      "key": "releases/solfeo-arpeggios-64422ca5/2431e65f95892903/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c25.json.zip",
-      "bytes": 2984922
+      "key": "releases/solfeo-melodic-minor-o6WPULBb/9e257063b66cddb6/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c25.json.zip",
+      "bytes": 2985780
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c26.json": {
-      "sha": "12ef1d8da0359d66c303e1d2e7e9c2ef455d4a4508f6ddd8a63ec0c3373e881a",
+      "sha": "2bc4703b713df7abba7582dcbdbb356d1e81a6c6f1b07252bd208c6d52829e03",
       "bucket": "playsense-studio-scores",
-      "key": "releases/solfeo-arpeggios-64422ca5/12ef1d8da0359d66/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c26.json.zip",
-      "bytes": 3279395
+      "key": "releases/solfeo-melodic-minor-o6WPULBb/2bc4703b713df7ab/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c26.json.zip",
+      "bytes": 3280243
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c28.json": {
-      "sha": "e1c9670eb90b24482ab7c0e15d73d4b1926d287f051cd2a7fa046ef1e7612212",
+      "sha": "5389c1555d159b0c49ee4d05963105f00df4349ba62cea42bbadce8f53dfe734",
       "bucket": "playsense-studio-scores",
-      "key": "releases/solfeo-arpeggios-64422ca5/e1c9670eb90b2448/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c28.json.zip",
-      "bytes": 1582592
+      "key": "releases/solfeo-melodic-minor-o6WPULBb/5389c1555d159b0c/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c28.json.zip",
+      "bytes": 1583458
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c27.json": {
-      "sha": "e98f3b0b1148c1865208a1df6486f0e86a0887248c4bc45e70ff82b72578e8cd",
+      "sha": "cbfff2b33c298feae74076ab852e7f1f6f1b93fc8152cf6cbe5b81ef495e7951",
       "bucket": "playsense-studio-scores",
-      "key": "releases/solfeo-arpeggios-64422ca5/e98f3b0b1148c186/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c27.json.zip",
-      "bytes": 1456503
+      "key": "releases/solfeo-melodic-minor-o6WPULBb/cbfff2b33c298fea/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c27.json.zip",
+      "bytes": 1457369
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c29.json": {
-      "sha": "fe298c0912a8aaa1d09fa62a28cecf737b834f4968e0a8327927102acd62a460",
+      "sha": "f556e3ac2ef8d6f3749fd6653dcb06754ad1be4beaacdfe266ca0e0d18cd8073",
       "bucket": "playsense-studio-scores",
-      "key": "releases/solfeo-arpeggios-64422ca5/fe298c0912a8aaa1/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c29.json.zip",
-      "bytes": 1628163
+      "key": "releases/solfeo-melodic-minor-o6WPULBb/f556e3ac2ef8d6f3/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c29.json.zip",
+      "bytes": 1629029
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c31.json": {
-      "sha": "0d06c6727812374febec0b880cedf373b58734acefa8062db2668e61ab68dfbb",
+      "sha": "53a31cf656c2fbdaf00b8feef6568fa9bd69905d2f9e254e20b3d6ff4553a310",
       "bucket": "playsense-studio-scores",
-      "key": "releases/solfeo-arpeggios-64422ca5/0d06c6727812374f/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c31.json.zip",
-      "bytes": 1869491
+      "key": "releases/solfeo-melodic-minor-o6WPULBb/53a31cf656c2fbda/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c31.json.zip",
+      "bytes": 1870355
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c30.json": {
-      "sha": "bbb6d92f0aff30c42912fd8b9a1533dfdc4c0fe3cc6be953acd205cf9a3e6a27",
+      "sha": "6129af1d1e249716342fa7fcc0673efdf5422fc18b38fd922debb55bd03a8141",
       "bucket": "playsense-studio-scores",
-      "key": "releases/solfeo-arpeggios-64422ca5/bbb6d92f0aff30c4/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c30.json.zip",
-      "bytes": 1751223
+      "key": "releases/solfeo-melodic-minor-o6WPULBb/6129af1d1e249716/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c30.json.zip",
+      "bytes": 1752089
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c32.json": {
-      "sha": "8ffacebf365935cfca02a51aec8ba69b40840252131348d289c36d380fa1517e",
+      "sha": "9328b407294d3504efb466fe291e402d941a9c8aa4e56c733a8ef6c0d10cb43c",
       "bucket": "playsense-studio-scores",
-      "key": "releases/solfeo-arpeggios-64422ca5/8ffacebf365935cf/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c32.json.zip",
-      "bytes": 1978337
+      "key": "releases/solfeo-melodic-minor-o6WPULBb/9328b407294d3504/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c32.json.zip",
+      "bytes": 1979203
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c33.json": {
-      "sha": "c081b7667729380de8266911e69ba0bb8ac7743c8abfd9cfd13fd52a495aefae",
+      "sha": "87386ea4a365d24ea313785ab4648ac5ea402f98abad60a3c3b049df5da80a35",
       "bucket": "playsense-studio-scores",
-      "key": "releases/solfeo-arpeggios-64422ca5/c081b7667729380d/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c33.json.zip",
-      "bytes": 2120671
+      "key": "releases/solfeo-melodic-minor-o6WPULBb/87386ea4a365d24e/local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c33.json.zip",
+      "bytes": 2121535
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m03-c13.json": {
       "sha": "9ccad189e302fd1e6c69c6790aadefcc5eb5f70a1f554e69667375c51aca701b",
@@ -15314,76 +15314,76 @@
       "bytes": 202997
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c20.json": {
-      "sha": "d42d041fea4dd4fbfc59cdfbff4437c42b912f0fdcad3b2200838dad47ba83af",
+      "sha": "c5e99ff1824d8db014c342af423dbb0d7db8157473ff594baeff4b35e1e16321",
       "bucket": "playsense-studio-scores",
-      "key": "releases/solfeo-arpeggios-64422ca5/d42d041fea4dd4fb/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c20.json.zip",
-      "bytes": 1631104
+      "key": "releases/solfeo-melodic-minor-o6WPULBb/c5e99ff1824d8db0/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c20.json.zip",
+      "bytes": 1631970
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c22.json": {
-      "sha": "264dcdd5168e80fc35b9aaf2f6818076d9ab4c144fe187ac5f0cc2f7b66b23d2",
+      "sha": "a01ac32b1519152898a447c3c421df20cc4511f896ed123e8c621e5ef136664a",
       "bucket": "playsense-studio-scores",
-      "key": "releases/solfeo-arpeggios-64422ca5/264dcdd5168e80fc/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c22.json.zip",
-      "bytes": 2193367
+      "key": "releases/solfeo-melodic-minor-o6WPULBb/a01ac32b15191528/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c22.json.zip",
+      "bytes": 2194233
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c21.json": {
-      "sha": "52c92177f18b53246a8068bd3d454ecc6b146d0b0e39c75b88283348162005cd",
+      "sha": "69af0456180caeabf5e1d3cb4c397ad592c24c40eab4bcf35a464fe2271d3eaf",
       "bucket": "playsense-studio-scores",
-      "key": "releases/solfeo-arpeggios-64422ca5/52c92177f18b5324/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c21.json.zip",
-      "bytes": 1917201
+      "key": "releases/solfeo-melodic-minor-o6WPULBb/69af0456180caeab/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c21.json.zip",
+      "bytes": 1918065
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c23.json": {
-      "sha": "b490bd2e170fa250e4da91a420121b5b4829430af8b4a0771700cca81c4e8502",
+      "sha": "8ea6dc8dd6f60d091fccae5f62d352dcb62cdb990560b8a32822b72646cfbdb3",
       "bucket": "playsense-studio-scores",
-      "key": "releases/solfeo-arpeggios-64422ca5/b490bd2e170fa250/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c23.json.zip",
-      "bytes": 2465879
+      "key": "releases/solfeo-melodic-minor-o6WPULBb/8ea6dc8dd6f60d09/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c23.json.zip",
+      "bytes": 2466745
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c24.json": {
-      "sha": "a35bc4c47a737825d79d451561a17d2c5608f23f0d7eccfcdb21efb55df674e4",
+      "sha": "5aeacce079855ecdbf982d1fdcdd0e7a3fd297d5847105025901f8f7eea9d9cf",
       "bucket": "playsense-studio-scores",
-      "key": "releases/solfeo-arpeggios-64422ca5/a35bc4c47a737825/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c24.json.zip",
-      "bytes": 2715754
+      "key": "releases/solfeo-melodic-minor-o6WPULBb/5aeacce079855ecd/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c24.json.zip",
+      "bytes": 2716612
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c25.json": {
-      "sha": "08db258f6868f2ae13b263357aee8b585bc923f38f5ccccf67ea0b2f8fcd3a73",
+      "sha": "d3ae97f7eb6ed17031aac7f0f0aa0dd5925be986f173cb9fa9efb696dae753cc",
       "bucket": "playsense-studio-scores",
-      "key": "releases/solfeo-arpeggios-64422ca5/08db258f6868f2ae/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c25.json.zip",
-      "bytes": 2984950
+      "key": "releases/solfeo-melodic-minor-o6WPULBb/d3ae97f7eb6ed170/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c25.json.zip",
+      "bytes": 2985808
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c26.json": {
-      "sha": "7cee2d4c78f48d11d805a0541cdf707bf1ca87a349e3a35f0b080848b2b188a2",
+      "sha": "0de6925fb754514d2e25294e7d5f3d80cb2fcb4a4bfd87aad84440479abdaa24",
       "bucket": "playsense-studio-scores",
-      "key": "releases/solfeo-arpeggios-64422ca5/7cee2d4c78f48d11/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c26.json.zip",
-      "bytes": 3279423
+      "key": "releases/solfeo-melodic-minor-o6WPULBb/0de6925fb754514d/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c26.json.zip",
+      "bytes": 3280271
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c27.json": {
-      "sha": "3a939760cb9f9dfd3ea1ba23e15b56f8953b349c1d255748ccabad75788b7132",
+      "sha": "dfd9182b254da116cd066852a2629bc3f34617fde13c1f13a760db6ebb2cca2e",
       "bucket": "playsense-studio-scores",
-      "key": "releases/solfeo-arpeggios-64422ca5/3a939760cb9f9dfd/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c27.json.zip",
-      "bytes": 1456531
+      "key": "releases/solfeo-melodic-minor-o6WPULBb/dfd9182b254da116/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c27.json.zip",
+      "bytes": 1457397
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c28.json": {
-      "sha": "c7c88b47fa860fc8ee7f7228cd28927934230b014d4c0fdc7b1aa495ba127a67",
+      "sha": "1e911a91cce691eb9cfffcdd29417549462b4b3f309365b06c5960bc8a64dbe1",
       "bucket": "playsense-studio-scores",
-      "key": "releases/solfeo-arpeggios-64422ca5/c7c88b47fa860fc8/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c28.json.zip",
-      "bytes": 1582620
+      "key": "releases/solfeo-melodic-minor-o6WPULBb/1e911a91cce691eb/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c28.json.zip",
+      "bytes": 1583486
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c29.json": {
-      "sha": "e6c6516e8f095114cbdea4205d262cae0e7fb21d90e0f89f72cd405e84567898",
+      "sha": "a12134ba021ebe38dd852eefdb12b9044521b22f949ae11bfa305fda478504fc",
       "bucket": "playsense-studio-scores",
-      "key": "releases/solfeo-arpeggios-64422ca5/e6c6516e8f095114/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c29.json.zip",
-      "bytes": 1628191
+      "key": "releases/solfeo-melodic-minor-o6WPULBb/a12134ba021ebe38/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c29.json.zip",
+      "bytes": 1629057
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c30.json": {
-      "sha": "fa3fda297f290f99e1e806636d452851cfb84fe8876be5b589bc84c414a31624",
+      "sha": "1d0867a3d09b00a6514ba17b64560f3412ce3bc0413130bb60fe231a6749ddb5",
       "bucket": "playsense-studio-scores",
-      "key": "releases/solfeo-arpeggios-64422ca5/fa3fda297f290f99/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c30.json.zip",
-      "bytes": 1751251
+      "key": "releases/solfeo-melodic-minor-o6WPULBb/1d0867a3d09b00a6/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c30.json.zip",
+      "bytes": 1752117
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c31.json": {
-      "sha": "f177d3a1ba493d4967b3b3f8d66f1120d0aa3985ab58f01a252d0c7715d55ade",
+      "sha": "c62d3dfe7f3b2459e355170914c152c80dcf6baa92f297071ddb0bf0ade9cbc0",
       "bucket": "playsense-studio-scores",
-      "key": "releases/solfeo-arpeggios-64422ca5/f177d3a1ba493d49/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c31.json.zip",
-      "bytes": 1869519
+      "key": "releases/solfeo-melodic-minor-o6WPULBb/c62d3dfe7f3b2459/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c31.json.zip",
+      "bytes": 1870383
     },
     "public/local-course-assets/solfeo/puntillo-practice/dot-2.svg": {
       "sha": "f6023efb9ceb0f58d36d99208d13b564a21cfb664dea0e06232e909b56dcf428",
@@ -15392,10 +15392,10 @@
       "bytes": 14454
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c32.json": {
-      "sha": "6cd769e1af5e1ae41883152347ed0f919738b6d4af8c6c7763e5ff490097b57a",
+      "sha": "77a5e321d7ed5e8ac0c449e85deb4796e9dd8a5321544fc6127f41b343b23fa1",
       "bucket": "playsense-studio-scores",
-      "key": "releases/solfeo-arpeggios-64422ca5/6cd769e1af5e1ae4/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c32.json.zip",
-      "bytes": 1978365
+      "key": "releases/solfeo-melodic-minor-o6WPULBb/77a5e321d7ed5e8a/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c32.json.zip",
+      "bytes": 1979231
     },
     "public/local-course-assets/solfeo/puntillo-practice/dot-8.svg": {
       "sha": "46f8fcb6c8c1acab79942fca526315b2404be25808889ffbb77698e8600147ba",
@@ -15416,10 +15416,10 @@
       "bytes": 15872
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c33.json": {
-      "sha": "56cc6077ecb500829d20a64e3a4bcf5cb2dec59bccd3f46bab4542d4ea85da36",
+      "sha": "c809c775c56648be2c35703c4c5b832fbb83e03f09a36b1cee6caab809a904c5",
       "bucket": "playsense-studio-scores",
-      "key": "releases/solfeo-arpeggios-64422ca5/56cc6077ecb50082/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c33.json.zip",
-      "bytes": 2120699
+      "key": "releases/solfeo-melodic-minor-o6WPULBb/c809c775c56648be/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c33.json.zip",
+      "bytes": 2121563
     },
     "public/local-course-assets/solfeo/puntillo-practice/double-dot.wav": {
       "sha": "9425dce78ad4cc03fc7aeda45c32e7b6678f97d84810616ed17c6c8c91f78f91",

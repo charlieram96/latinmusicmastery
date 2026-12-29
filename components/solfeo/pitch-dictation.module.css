@@ -140,6 +140,18 @@
   margin: 0;
 }
 
+/* A sticky footer stops at the scrollport's content edge. Leave no strip
+   below it where the notation palette can appear again while scrolling. */
+:global(.cf-exam-body):has(> .board[data-pitch-dictation="quiz"] > .toolbar) {
+  padding-block-end: 0;
+  scroll-padding-block-end: 5rem;
+}
+
+/* Other quiz layouts place the check action in the scrolling panel itself. */
+:not(:global(.cf-exam-body)) > .board[data-pitch-dictation="quiz"] > .toolbar {
+  position: static;
+}
+
 .toolbar {
   container: book-bar / inline-size;
   position: sticky;

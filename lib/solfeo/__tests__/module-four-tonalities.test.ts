@@ -12,6 +12,21 @@ const steps=(ns:any[])=>ns.slice(1).map((n,i)=>lessonNote(n.pitch).midi-lessonNo
 const notes=(r:any)=>r.bars.map((b:any[])=>b[0])
 const diagram=(b:any,p:number)=>b.pages[p].blocks.find((x:any)=>x.vector)
 describe('Module 4 complete tonality curriculum',()=>{
+ it('describes both directions in every melodic minor choice and keeps the right answer after shuffling',()=>{
+  for(const b of books){
+   const questions=b.questions.filter((q:any)=>q.question_es.includes('menor melódica según el modelo clásico'))
+   expect(questions).toHaveLength(b===books[15]?3:1)
+   for(const q of questions){
+    for(const choice of q.choices){
+     expect(choice.es).toMatch(/^Al ascender, .+\. Al descender, .+\.$/)
+     expect(choice.en).toMatch(/^On the way up, .+\. On the way down, .+\.$/)
+    }
+    const answer=q.choices[q.correct]
+    expect(answer.es).toMatch(/VI y VII se elevan un semitono\..+ambos recuperan la altura que tienen en la escala menor natural/)
+    expect(answer.en).toMatch(/VI and VII are raised by a semitone\..+both return to their pitches in the natural minor scale/)
+   }
+  }
+ })
  it('finishes each mode before moving on and indexes both languages in page order',()=>{
   const index=read('lib/solfeo/course-search-index.json')
   for(const b of books.slice(0,15)){
