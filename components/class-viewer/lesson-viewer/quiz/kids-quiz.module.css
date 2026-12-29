@@ -43,6 +43,14 @@
 .noteBridge i { position:absolute; bottom:96%; left:22px; transition:left .4s; }
 .noteBridge i[data-arrived=true] { left:calc(100% - 60px); }
 .noteBridge span[data-arrived] { border-color:#b8982a; background:#ffe887; box-shadow:0 4px #b8982a; }
+@container quiz (731px <= width < 1520px) {
+  .game:has([data-staff-viewport]) {
+    grid-template-columns:minmax(0,1fr) auto; grid-template-rows:auto auto auto auto auto;
+  }
+  .game:has([data-staff-viewport]) .discoveryScene { grid-area:3/1/4/-1; }
+  .game:has([data-staff-viewport]) .owlHelp { grid-area:4/1; }
+  .game:has([data-staff-viewport]) .coach { grid-area:4/2; flex-direction:row; align-items:center; max-width:48cqw; }
+}
 .questionImage { display:block; margin:auto; object-fit:contain; max-height:240px; max-width:100%; }
 .audioHabitat,.otherInput { min-width:0; max-width:100%; overflow:auto; }
 .choices { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr)); gap:14px; }

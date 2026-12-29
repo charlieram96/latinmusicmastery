@@ -67,7 +67,7 @@
 .focus { display: grid; gap: 18px; }
 .stageHead { min-width: 0; max-width: 820px; }
 .stageCol { min-width: 0; width: 100%; max-width: 820px; }
-.stageCol:has([data-pitch-dictation]) { max-width: none; }
+.stageCol:has([data-pitch-dictation], [data-staff-viewport]) { max-width: none; }
 .map { display: block; min-width: 0; grid-row: 2; }
 .stageCol { grid-row: 3; }
 .lessonMap { grid-column: 1 / -1; min-width: 0; }
@@ -86,10 +86,10 @@
   .map { display: block; position: sticky; top: 20px; grid-column: 2; grid-row: 2; }
 }
 /* Use the map above the staff when a second column would squeeze the score. */
-@container quiz (1000px <= width < 1230px) {
-  .focus:has([data-pitch-dictation]) { grid-template-columns: minmax(0, 1fr); }
-  .focus:has([data-pitch-dictation]) .map { position: static; grid-column: 1; grid-row: 2; }
-  .stageCol:has([data-pitch-dictation]) { grid-row: 3; }
+@container quiz (1000px <= width < 1338px) {
+  .focus:has([data-pitch-dictation], [data-staff-viewport]) { grid-template-columns: minmax(0, 1fr); }
+  .focus:has([data-pitch-dictation], [data-staff-viewport]) .map { position: static; grid-column: 1; grid-row: 2; }
+  .stageCol:has([data-pitch-dictation], [data-staff-viewport]) { grid-row: 3; }
 }
 .tilesWide { display: grid; }
 @container quiz (min-width: 760px) { .tilesWide { grid-template-columns: 1fr 1fr; } }
@@ -106,7 +106,7 @@
 }
 @container quiz (min-width: 900px) {
   .sheetGrid { grid-template-columns: 1fr 1fr; }
-  .sheetGrid > section:has([data-pitch-dictation]) { grid-column: 1 / -1; min-width: 0; }
+  .sheetGrid > section:has([data-pitch-dictation], [data-staff-viewport]) { grid-column: 1 / -1; min-width: 0; }
   .span { grid-column: 1 / -1; }
 }
 
@@ -147,11 +147,11 @@
 
 /* ---------- lesson mode (L2): question left, answers right ---------- */
 .lessonFocus { display: grid; gap: 22px; align-items: center; min-height: min(620px, calc(100dvh - 240px)); }
-.lessonQ { display: grid; gap: 14px; align-content: center; }
+.lessonQ { min-width: 0; display: grid; gap: 14px; align-content: center; }
 .lessonA { display: grid; min-width: 0; }
 .lessonQuestion { font-size: clamp(24px, 3.2cqw, 38px); line-height: 1.12; }
 @container quiz (min-width: 820px) {
-  .lessonFocus:not(.lessonFocusWide) { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(20px, 4cqw, 48px); padding-inline: clamp(0px, 2cqw, 28px); }
+  .lessonFocus:not(.lessonFocusWide):not(:has([data-staff-viewport])) { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(20px, 4cqw, 48px); padding-inline: clamp(0px, 2cqw, 28px); }
 }
 .lessonA [data-state] { padding: 20px; font-size: 16px; border-width: 2px; border-bottom-width: 4px; }
 .lessonA [data-state='selected'] { border-color: hsl(var(--info)); background: hsl(var(--info) / 0.1); box-shadow: 0 0 0 3px hsl(var(--info) / 0.18); }

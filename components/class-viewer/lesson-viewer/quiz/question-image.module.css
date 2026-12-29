@@ -1,10 +1,10 @@
 .frame { min-width: 0; max-width: 100%; overflow-x: auto; margin-inline: auto; }
-.frame[data-standard-staff-image] { padding-block: 8px; background: var(--notation-paper); color: var(--notation-ink); }
+.frame[data-standard-staff-image] { flex: none; padding-block: 8px; background: var(--notation-paper); color: var(--notation-ink); }
 .frame[data-standard-staff-image] > img { display: block; margin-inline: auto; border-radius: 0; background: transparent; filter: brightness(0); }
 :global(.dark) .frame[data-standard-staff-image] > img { filter: brightness(0) invert(1); }
 
 .engraving { margin-inline: auto; position: relative; }
-.engraving > img {
+.frame[data-standard-staff-image] .engraving > img {
   display: block;
   width: 100%;
   height: auto;
@@ -13,7 +13,7 @@
   background: transparent;
   filter: brightness(0);
 }
-:global(.dark) .engraving > img { filter: brightness(0) invert(1); }
+:global(.dark) .frame[data-standard-staff-image] .engraving > img { filter: brightness(0) invert(1); }
 .engraving > svg {
   position: absolute;
   inset: 0;

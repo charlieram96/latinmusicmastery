@@ -210,6 +210,14 @@
 .cf-question[data-full] { grid-template-columns:1fr; grid-template-rows:auto minmax(0,1fr) auto; }
 .cf-question[data-full] .cf-question-map { grid-area:1/1; margin:12px 14px 0; max-height:25cqh; }
 .cf-question[data-full] .cf-exam-body { grid-area:2/1; }
+/* Leave a full reading column for notation, just as for dictation. */
+@container quiz (770px <= width < 1402px) {
+  .cf-question:has([data-staff-viewport]) {
+    grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0,1fr) auto;
+  }
+  .cf-question:has([data-staff-viewport]) .cf-question-map { grid-area:1/1; margin:12px 14px 0; max-height:25cqh; }
+  .cf-question:has([data-staff-viewport]) .cf-exam-body { grid-area:2/1; padding-inline:clamp(16px,3cqw,38px); }
+}
 @container quiz (max-width:769px) {
   .cf-question { grid-template-columns:1fr; grid-template-rows:auto minmax(0,1fr) auto; }
   .cf-exam-body { grid-area:2/1; padding:20px 16px; gap:16px; }
