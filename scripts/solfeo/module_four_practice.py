@@ -7,13 +7,14 @@ def build_practices(d, book, api):
         return re.sub(r'-?\d+$', lambda m: str(int(m[0])+n), p)
     def event(p,duration=4):
         return {'pitch':p,'dur':duration}
-    def measured(title,bars,labels=None):
+    def degree(p):
+        return int(re.search(r'-?\d+$',p)[0])*7+'CDEFGAB'.index(p[0])
+    def measured(title,bars,per_line=3):
         rows=[];heights=[]
         # Three bars per system leave room for accidentals and readable eighth notes.
-        for at in range(0,len(bars),3):
-            part=bars[at:at+3]
+        for at in range(0,len(bars),per_line):
+            part=bars[at:at+per_line]
             pitches=[e['pitch'] for bar in part for e in bar]
-            degree=lambda p:int(re.search(r'-?\d+$',p)[0])*7+'CDEFGAB'.index(p[0])
             relative=[degree(p)-degree('E4') for p in pitches]
             top=max(62,max(relative)*3.4+36)
             height=top+max(45,-min(relative)*3.4+28)
@@ -26,7 +27,7 @@ def build_practices(d, book, api):
             r={'key':d['fifths'],'space':6.8,'topOffset':top,'bars':part,'centerWholeMeasures':True,
                'proportionalBars':True,'accidentalSpacing':True,'notePadding':20,'beams':beams,'barStyles':{}}
             if at==0:r.update(meter='4/4',title=title)
-            if at+3>=len(bars):r['barStyles'][str(len(part)-1)]='final'
+            if at+per_line>=len(bars):r['barStyles'][str(len(part)-1)]='final'
             rows.append(r);heights.append(height)
         block=diagram(book,d,rows,heights,continuous=True)
         book['vectors'][block['vector']]['minDisplayWidth']=1100
@@ -53,27 +54,47 @@ def build_practices(d, book, api):
             'Canta la escala ascendente y descendente respetando las figuras: blanca = 2 tiempos, negra = 1 y corchea = medio tiempo. Marca cuatro pulsos por compás. El descenso refleja el ritmo del ascenso; termina sosteniendo la tónica durante cuatro tiempos. Escucha, canta con el modelo y repite sin él. No hay preguntas ni calificación.'+(' Al descender, VI y VII vuelven a la menor natural.' if form=='melodic' else ''),
             'Sing the scale up and down, respecting the values: half note = 2 beats, quarter = 1, eighth = half a beat. Keep four beats per bar. The descent mirrors the ascending rhythm; finish by holding the tonic for four beats. Listen, sing with the model, then repeat alone. No questions or grading.'+(' Descending, VI and VII return to natural minor.' if form=='melodic' else ''),
             [measured(title,bars)]))
+    # Indices run from the lowest to the highest of four chord tones.
+    # Seven bars of quarters alternate direction, then the root lasts four beats.
+    contours=[
+        '0123 2101 2321 0210 1232 1012 3212',
+        '0212 3210 1232 1012 3121 0232 1201',
+        '0121 2321 0201 2123 2102 1201 2321',
+        '0123 2102 3210 2321 0232 1020 1232',
+    ]
+    # For high roots, start on the second pitch of an inversion. No octave
+    # folding within a phrase. The accompaniment and the staff use one voicing.
+    inverted=[
+        '1232 1012 3101 2321 0121 3212 3210',
+        '1321 0123 2121 0121 3231 0123 2123',
+        '1012 3212 3101 2323 1210 1231 0123',
+        '1231 0123 1012 3101 3210 1231 0123',
+    ]
     chordModels=[]
     for i,chord in enumerate(d['chords']):
         dominant=i%2==1
-        base=chord if dominant else chord[:3]
-        stream=[octave(base[j%len(base)],j//len(base)) for j in range(12)]
-        starts=range(len(base)+1)
-        up=[stream[start:start+4] for start in starts]
-        degree=lambda p:int(re.search(r'-?\d+$',p)[0])*7+'CDEFGAB'.index(p[0])
-        # Preserve every group; the approved upper limit takes priority over the low floor.
-        while max(degree(p) for bar in up for p in bar)>degree('C6'):
-            up=[[octave(p,-1) for p in bar] for bar in up]
-            base=[octave(p,-1) for p in base]
-        down=[list(reversed(bar)) for bar in reversed(up)]
-        bars=[[event(p) for p in bar] for bar in up+down]+[[event(base[0],1)]]
+        tones=list(chord)
+        if degree(tones[0])<degree('B3'):
+            tones=[octave(p) for p in tones]
+        root=tones[0]
+        pattern=contours[i]
+        if degree(tones[-1])>degree('F5'):
+            # Fifth below the root for triads, seventh below it for V7.
+            bass=tones[3 if dominant else 2]
+            tones=[octave(bass,-1),*tones[:3]]
+            pattern=inverted[i]
+        bars=[[event(tones[int(j)]) for j in bar] for bar in pattern.split()]
+        bars.append([event(root,1)])
         key=keyname(d,i>=2);keyEn=keyname(d,i>=2,True)
         title=tr(f'V7 de {key}' if dominant else f'Tríada {"menor" if i==2 else "mayor"} · {key}',f'V7 of {keyEn}' if dominant else f'{"Minor" if i==2 else "Major"} triad · {keyEn}')
-        chordModels.extend([para(f'<b>{title}.</b> Canta primero el arpegio de referencia: {seq(chord)}. Después practica los grupos de negras escritos abajo, ascendiendo y descendiendo. Cierra en la misma fundamental inicial.',
-                                f'<b>{api["translations"].get(title,title)}.</b> First sing the reference arpeggio: {seq(chord,True)}. Then practise the written quarter-note groups up and down. Finish on the original root.'),measured(title,bars)])
-    result.append(page('Progresiones de tríadas y dominantes','Triad and dominant progressions',
-        'Cuatro notas por compás, todas negras. Desplaza el grupo por los componentes del acorde hasta el registro superior; vuelve invirtiendo el recorrido. Practica por separado la tríada mayor, V7 mayor, la tríada menor y V7 menor. La última redonda cierra en la fundamental.',
-        'Four quarter notes per bar. Shift the group through the chord tones into the upper register, then reverse the route. Practise the major triad, major V7, minor triad and minor V7 separately. The final whole note closes on the root.',chordModels))
+        opening=[n['pitch'] for n in bars[0]]
+        chordModels.extend([para(f'<b>{title}.</b> Comienza cantando {seq(opening)}. Sigue los cambios de dirección hasta volver a {seq([root])}.',
+                                f'<b>{api["translations"].get(title,title)}.</b> Start by singing {seq(opening,True)}. Follow the changes of direction back to {seq([root],True)}.'),measured(title,bars,4)])
+    result.append(page('Variaciones de arpegios de tríadas y dominantes','Triad and dominant seventh arpeggio variations',
+        'Escucha y canta cada arpegio en ocho compases de 4/4. Alterna los ascensos y descensos sin perder el pulso. Canta cuatro negras por compás y sostén la redonda final durante cuatro tiempos.',
+        'Listen to each eight-bar arpeggio in 4/4, then sing it. Alternate upward and downward motion with a steady beat. Sing four quarter notes per bar and hold the final whole note for four beats.',chordModels))
+    # Keep each opening cue immediately above its own two systems.
+    result[-1]['layout']='full-width'
     groups=[]
     for form,es,en in forms:
         ascending=d['notes'][form];descending=d['notes']['natural' if form=='melodic' else form]

@@ -2,11 +2,18 @@ import {readingTempo} from '../reading-tempo'
 import {expect,it} from 'vitest'
 import {readFileSync} from 'node:fs'
 import {lessonNote} from '../notes'
+import {transpose} from '@tonaljs/note'
+import {scaleLessons} from '../scale-lessons'
 const read=(p:string)=>JSON.parse(readFileSync(p,'utf8'))
 const classes=read('local-artifacts/solfeo-course/structure.json').sections.find((m:any)=>m.id==='local-solfeo-m05').classes.slice(1,16)
 const books=classes.map((c:any)=>read('local-artifacts/solfeo-course/book-audit/'+c.id+'.json'))
 const diagrams=(p:any)=>p.blocks.filter((b:any)=>b.vector)
 const bars=(d:any)=>d.rows.flatMap((r:any)=>r.bars)
+function scaleModel(book:any,form:number){
+ const key=scaleLessons.find(k=>k.number===book.number)!
+ const vector=[key.major,key.natural,key.harmonic,key.melodic][form]
+ return book.pages.flatMap(diagrams).find((d:any)=>d.vector===vector)
+}
 it('fills every measure, reserves whole notes for final roots and synchronizes every rhythmic event',()=>{
  for(const b of books){
   expect(b.practice).toHaveLength(6)
@@ -44,23 +51,34 @@ it('mirrors scale rhythm and uses natural minor on the melodic descent',()=>{
   expect(ns).toHaveLength(17)
   expect(ns.slice(0,8).map((n:any)=>n.dur)).toEqual([2,4,8,8,2,4,8,8])
   expect(ns.slice(8,16).map((n:any)=>n.dur)).toEqual([8,8,4,2,8,8,4,2])
-  const source=diagrams(b.pages[[1,3,4,5][i]])[0].rows.flatMap((r:any)=>r.bars.flat())
+  const source=scaleModel(b,i).rows.flatMap((r:any)=>r.bars.flat())
   expect(ns.slice(0,16).map((n:any)=>n.pitch)).toEqual(source.map((n:any)=>n.pitch))
  }
 })
-it('uses the requested C triad and dominant patterns and reverses them back to the root',()=>{
- const ds=diagrams(books[0].practice[4])
- expect(ds).toHaveLength(4)
- expect(bars(ds[0]).slice(0,4).map((bar:any[])=>bar.map(n=>n.pitch).join(' '))).toEqual(['C4 E4 G4 C5','E4 G4 C5 E5','G4 C5 E5 G5','C5 E5 G5 C6'])
- expect(bars(ds[1]).slice(0,5).map((bar:any[])=>bar.map(n=>n.pitch).join(' '))).toEqual(['G3 B3 D4 F4','B3 D4 F4 G4','D4 F4 G4 B4','F4 G4 B4 D5','G4 B4 D5 F5'])
- for(const b of books)for(const d of diagrams(b.practice[4])){
-  const bs=bars(d)
-  const count=(bs.length-1)/2
-  expect([4,5]).toContain(count)
-  for(let i=1;i<count;i++){
-   expect(bs[i].slice(0,3).map((n:any)=>n.pitch)).toEqual(bs[i-1].slice(1).map((n:any)=>n.pitch))
-  }
-  expect(bs.slice(count,count*2).flat().map((n:any)=>n.pitch)).toEqual(bs.slice(0,count).flat().map((n:any)=>n.pitch).reverse())
+it('varies the four arpeggios in eight singable bars without climbing through registers',()=>{
+ for(const b of books){
+  const ds=diagrams(b.practice[4])
+  expect(ds).toHaveLength(4)
+  const contours=new Set<string>()
+  ds.forEach((d:any,i:number)=>{
+   const tonic=i<2?b.tonalityModel.major:b.tonalityModel.minor
+   const root=i%2?transpose(tonic,'5P'):tonic
+   const intervals=i%2?['1P','3M','5P','7m']:['1P',i===2?'3m':'3M','5P']
+   const bs=bars(d),pitches:string[]=bs.flat().map((n:any)=>n.pitch)
+   expect(d.rows.map((r:any)=>r.bars.length)).toEqual([4,4])
+   expect(bs.slice(0,7).every((bar:any[])=>bar.length===4&&bar.every(n=>n.dur===4))).toBe(true)
+   expect(bs[7]).toEqual([{pitch:pitches[0],dur:1}])
+   expect(pitches[0].slice(0,-1)).toBe(root)
+   expect(new Set(pitches.map(p=>p.slice(0,-1)))).toEqual(new Set(intervals.map(v=>transpose(root,v))))
+   const midi=pitches.map(p=>lessonNote(p).midi)
+   expect(Math.max(...midi)-Math.min(...midi)).toBeLessThanOrEqual(12)
+   const steps=midi.slice(1).map((pitch,j)=>pitch-midi[j])
+   expect(steps.every(s=>s!==0&&Math.abs(s)<=7)).toBe(true)
+   expect(steps.filter((s,j)=>j&&s*steps[j-1]<0).length).toBeGreaterThan(5)
+   contours.add(steps.map(Math.sign).join(','))
+   expect(b.vectors[d.vector].audio.events.map((e:any)=>e.visualIndex)).toEqual(midi.map((_,j)=>j))
+  })
+  expect(contours.size).toBe(4)
  }
 })
 it('moves groups of four degrees up and down in major and each minor form',()=>{
@@ -68,7 +86,7 @@ it('moves groups of four degrees up and down in major and each minor form',()=>{
   const ds=diagrams(b.practice[5]);expect(ds).toHaveLength(4)
   ds.forEach((d:any,i:number)=>{
    const bs=bars(d);expect(bs).toHaveLength(11)
-   const model=diagrams(b.pages[[1,3,4,5][i]])[0].rows
+   const model=scaleModel(b,i).rows
    const up=model[0].bars.flat().map((n:any)=>n.pitch),down=model[1].bars.flat().map((n:any)=>n.pitch)
    for(let n=0;n<5;n++){
     expect(bs[n].map((e:any)=>e.pitch)).toEqual(up.slice(n,n+4))
@@ -78,14 +96,19 @@ it('moves groups of four degrees up and down in major and each minor form',()=>{
  }
 })
 
-it('preserves scale registers and keeps complete arpeggios below the C6 ceiling',()=>{
+it('preserves scale registers and needs at most one ledger line for vocal arpeggios',()=>{
  const degree=(p:string)=>Number(p.match(/\d+$/)![0])*7+'CDEFGAB'.indexOf(p[0])
  for(const b of books){
   for(const [i,p] of b.practice.entries())for(const d of diagrams(p)){
-   for(const n of bars(d).flat()){if(i===4)expect(degree(n.pitch),n.pitch).toBeLessThanOrEqual(42);else expect(degree(n.pitch),n.pitch).toBeGreaterThanOrEqual(26)}
+   for(const n of bars(d).flat()){
+    if(i===4){
+     expect(degree(n.pitch),n.pitch).toBeGreaterThanOrEqual(degree('B3'))
+     expect(degree(n.pitch),n.pitch).toBeLessThanOrEqual(degree('B5'))
+    }else expect(degree(n.pitch),n.pitch).toBeGreaterThanOrEqual(26)
+   }
   }
  }
  const gb=books[13]
  expect(bars(diagrams(gb.practice[0])[0])[0][0].pitch).toBe('Gb4')
- expect(bars(diagrams(gb.practice[4])[0])[0][0].pitch).toBe('Gb3')
+ expect(bars(diagrams(gb.practice[4])[0])[0][0].pitch).toBe('Gb4')
 })
