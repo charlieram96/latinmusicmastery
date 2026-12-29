@@ -53,7 +53,7 @@ describe('continuous symbol writing',()=>{
    const b=JSON.parse(fs.readFileSync(`local-artifacts/${folder}m08-c06.json`,'utf8'));expect(b.pages[1].blocks.filter((x:any)=>x.type==='diagram')).toHaveLength(6)
    for(const p of b.practice.slice(0,8))for(const x of p.blocks.filter((x:any)=>x.type==='diagram')){expect(x.rows).toHaveLength(1);expect(x.rows[0].bars).toHaveLength(4);const key=x.rows[0].key;expect(x.rows[0].bars.at(-1).at(-1).pitch).toBe(({0:'C4',1:'G4','-1':'F4',2:'D4'} as any)[key])}
    const qs=courseQuestions(b,'es').filter(q=>(q.options as any).presentation==='symbol-trace');expect(qs).toHaveLength(10);expect(qs.every(q=>q.correct_answer?.startsWith('traced:'))).toBe(true)
-   for(const id of ['m03-c02','m04-c02','m04-c12']){const b=JSON.parse(fs.readFileSync(`local-artifacts/${folder}${id}.json`,'utf8'));expect((b.questions??[]).some((q:any)=>q.traceSymbol)).toBe(false);if(id==='m04-c12')expect(b.noQuiz).toBe(true)}
+   for(const id of ['m03-c02','m04-c02','m04-c12']){const b=JSON.parse(fs.readFileSync(`local-artifacts/${folder}${id}.json`,'utf8'));expect((b.questions??[]).some((q:any)=>q.traceSymbol)).toBe(false);if(id==='m04-c12')expect(b.noQuiz).toBeFalsy()}
   }
  })
 })

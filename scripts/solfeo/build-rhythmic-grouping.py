@@ -1,6 +1,6 @@
 """Introductory beaming lesson: shared notation, audio clock and bilingual copy."""
 from pathlib import Path
-import json,copy,re,subprocess
+import json,copy,re,subprocess,sys
 from xml.sax.saxutils import escape
 R=Path(__file__).resolve().parents[2]
 S=R/'scripts/solfeo/build-module-one-book.py';api={'__file__':str(S)}
@@ -85,8 +85,97 @@ pages[0]['blocks'].insert(0,{'type':'rhythmic-grouping-chart'})
 book={'id':'local-solfeo-m04-c12','module':4,'number':12,'displayModule':5,'displayNumber':1,'title':t('5.1 · Agrupación rítmica','5.1 · Rhythmic grouping'),'sources':['https://www.open.edu/openlearn/history-the-arts/music/an-introduction-music-theory/content-section-3.6','https://odp.library.tamu.edu/stepstomusictheory/chapter/simple-meters/'],'pages':pages,'practice':[],'vectors':vectors,'lessonOnly':True,'sharedPlaybackControls':True,'nextHref':'/solfeo-preview?class=local-solfeo-m04-c02'}
 def save(path,obj):
  raw=path.read_text() if path.exists() else '\n\n\n';path.write_text(json.dumps(obj,ensure_ascii=False,indent=2 if raw.count('\n')>2 else None)+'\n')
+# The numbered quiz readings have no hints or labels in the score. Keep the
+# manual's clef, note spacing, compact meter and final bar in both languages.
+def reading(number,meter,bars,beams):
+ for bar in bars:
+  assert sum(4/n['dur'] for n in bar)==int(meter[0])
+ row={'meter':meter,'bars':bars,'beams':beams,'space':6.8,'topOffset':64,
+      'notePadding':14,'proportionalBars':True,'barStyles':{str(len(bars)-1):'final'}}
+ key=api['vector']({'type':'diagram','kind':'score','height':150,'rowHeights':[150],'rows':[row]})
+ score=api['assets'][key]
+ url=f'/local-course-assets/solfeo/agrupacion-ritmica/lectura-{number}.svg'
+ output=R/'public'/url.lstrip('/')
+ output.parent.mkdir(parents=True,exist_ok=True)
+ output.write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="25 17 {score["width"]-50} 94">{score["svg"]}</svg>\n')
+ return url
+
+def question(prompt,choices,correct,feedback,image=None):
+ q={'question_es':prompt[0],'question_en':prompt[1],
+    'choices':[{'es':es,'en':en} for es,en in choices],'correct':correct,
+    'explanation_es':feedback[0],'explanation_en':feedback[1]}
+ if image:q['image_url']=image
+ return q
+
+pair=notes([8,8,8,8],['E4','F4','G4','E4'])
+questions=[
+ question(
+  ('Al agrupar las notas por tiempos en 4/4, ¿cuándo conviene dejar una corchea con su corchete individual?',
+   'When grouping notes by beat in 4/4, when is it helpful to give an eighth note its own flag?'),
+  [('Cuando dos corcheas seguidas completan un tiempo.','When two consecutive eighth notes fill one beat.'),
+   ('Cuando comparte el tiempo con un silencio de corchea.','When it shares the beat with an eighth rest.'),
+   ('Cuando forma un grupo de un tiempo con dos semicorcheas.','When it forms a one-beat group with two sixteenth notes.')],
+  1,('La corchea y el silencio duran medio tiempo cada uno. En este modelo, la corchea conserva su corchete porque es la única nota de ese tiempo.',
+     'The eighth note and the rest each last half a beat. In this model, the eighth note keeps its flag because it is the only note in that beat.')),
+ question(
+  ('Compara los dos compases de 2/4. ¿Qué cambia al sustituir los corchetes por barras de unión en el segundo compás?',
+   'Compare the two measures of 2/4. What changes when beams replace the flags in the second measure?'),
+  [('Cambia la agrupación visual. Se tocan las mismas cuatro notas con la misma duración.','The visual grouping changes. All four notes are played with the same durations.'),
+   ('Cada pareja se toca con un solo ataque, como si fuera una negra.','Each pair is played with a single attack, like a quarter note.'),
+   ('Cada corchea dura la mitad que en el primer compás.','Each eighth note lasts half as long as in the first measure.')],
+  0,('En ambos compases hay cuatro corcheas y dos tiempos. Cada barra reúne dos corcheas y permite ver un tiempo completo. Cada nota conserva su ataque.',
+     'Both measures have four eighth notes and two beats. Each beam groups two eighth notes into one visible beat. Each note keeps its own attack.'),
+  reading(1,'2/4',[pair,pair],[[4,5],[6,7]])),
+ question(
+  ('En este compás de 4/4, ¿en qué tiempo se tocan las cuatro semicorcheas unidas por dos barras?',
+   'In this measure of 4/4, on which beat do you play the four sixteenth notes joined by two beams?'),
+  [('En el primer tiempo.','On the first beat.'),('En el segundo tiempo.','On the second beat.'),
+   ('En el tercer tiempo.','On the third beat.'),('En el cuarto tiempo.','On the fourth beat.')],
+  2,('La primera negra ocupa el primer tiempo y las dos corcheas, el segundo. Las cuatro semicorcheas completan el tercero y la última negra ocupa el cuarto.',
+     'The first quarter note fills beat one and the two eighth notes fill beat two. The four sixteenth notes fill beat three and the final quarter note fills beat four.'),
+  reading(2,'4/4',[notes([4,8,8,16,16,16,16,4],['E4','F4','G4','G4','F4','E4','D4','C4'])],[[1,2],[3,4,5,6]])),
+ question(
+  ('En este compás de 3/4, ¿cuánto dura en total el primer grupo de notas unidas por barras?',
+   'In this measure of 3/4, how long does the first group of beamed notes last in total?'),
+  [('Ocupa medio tiempo.','It lasts half a beat.'),('Ocupa un tiempo.','It lasts one beat.'),
+   ('Ocupa un tiempo y medio.','It lasts one and a half beats.'),('Ocupa dos tiempos.','It lasts two beats.')],
+  1,('El primer grupo tiene una corchea y dos semicorcheas. La corchea dura medio tiempo y cada semicorchea, un cuarto de tiempo. Juntas suman un tiempo (½ + ¼ + ¼ = 1).',
+     'The first group contains one eighth note and two sixteenth notes. The eighth note lasts half a beat and each sixteenth note lasts a quarter of a beat. Together they fill one beat (½ + ¼ + ¼ = 1).'),
+  reading(3,'3/4',[notes([8,16,16,8,8,4],['E4','F4','G4','F4','D4','C4'])],[[0,1,2],[3,4]]))
+]
+
+def enable_quiz(b,lesson):
+ b.pop('noQuiz',None)
+ b.update(lessonOnly=False,replaceLegacyQuiz=True,dictationPracticeOnly=True,questions=questions)
+ if not any(i['item_type']=='QUIZ' for i in lesson['items']):
+  item=copy.deepcopy(lesson['items'][0])
+  item.update(id=lesson['id']+'-quiz',item_type='QUIZ',order_index=len(lesson['items']))
+  lesson['items'].append(item)
+
+# Refresh this quiz independently without regenerating other chapters or the lesson.
+if '--quiz-only' in sys.argv:
+ for prefix,folder,sub in [('local-solfeo','solfeo-course','book-audit'),('local-solfeo-kids','solfeo-infantil-course','books')]:
+  root=R/'local-artifacts'/folder
+  cid=prefix+'-m04-c12'
+  path=root/'structure.json'
+  outline=json.loads(path.read_text())
+  lesson=next(c for section in outline['sections'] for c in section['classes'] if c['id']==cid)
+  bp=root/sub/(cid+'.json')
+  b=json.loads(bp.read_text())
+  enable_quiz(b,lesson)
+  for file,data in [(path,outline),(bp,b)]:
+   raw=file.read_text()
+   opts={'indent':2} if raw.count('\n')>2 else {'separators':(',',':')}
+   file.write_text(json.dumps(data,ensure_ascii=False,**opts)+('\n' if raw.endswith('\n') else ''))
+ sys.exit(0)
+
 for prefix,folder,sub in [('local-solfeo','solfeo-course','book-audit'),('local-solfeo-kids','solfeo-infantil-course','books')]:
  root=R/'local-artifacts'/folder;path=root/'structure.json';outline=json.loads(path.read_text());section=next(s for s in outline['sections'] if s['id']==prefix+'-m04');cid=prefix+'-m04-c12';section['classes']=[c for c in section['classes'] if c['id']!=cid];c=copy.deepcopy(section['classes'][0]);c.update(id=cid,title=tr[book['title']],title_es=book['title']);c['items']=c['items'][:1];c['items'][0].update(id=cid+'-video',class_id=cid,title=tr[book['title']],title_es=book['title']);section['classes'].insert(0,c)
+ activity=copy.deepcopy(c['items'][0])
+ activity.update(id=cid+'-exercise',item_type='EXERCISE',order_index=1,title='Flags and beams',title_es='Corchetes y barras de unión')
+ c['items'].append(activity)
+ book.update(practice=[{'title':t(activity['title_es'],activity['title']),'blocks':[{'type':'symbol-trace','kind':'flags'}]}],practicePerTab=True)
+ enable_quiz(book,c)
  for i,cl in enumerate(section['classes']):
   cl['order_index']=i
   for row in [cl]+cl.get('items',[]):

@@ -26,14 +26,13 @@ def trace(b,group,es,en):
 for id,groups in {'m03-c02':[('accidentals','Traza las cinco alteraciones','Trace the five accidentals'),('signatures','Traza el orden de sostenidos y bemoles','Trace the sharp and flat orders')],'m04-c12':[('flags','Corchetes y barras de unión','Flags and beams')],'m04-c02':[('ties','Traza ligaduras dentro y entre compases','Trace ties within and across bars')]}.items():
  for path,b in books(id):
   for args in groups:trace(b,*args)
-  if id=='m04-c12':b['noQuiz']=True
   save(path,b)
 for module,ids in [(7,range(1,7)),(8,range(1,6))]:
  for i in ids:
   for path,b in books(f'm{8 if module==7 else 9:02d}-c{i:02d}'):
    trace(b,f'{module}.{i}',f'Traza los signos de la clase {module}.{i}',f'Trace the markings of lesson {module}.{i}')
    save(path,b)
-# 5.1 was lesson-only: expose its new practice item in both course shells.
+# Preserve the practice item when extending older 5.1 books.
 for folder,prefix in [('solfeo-course','local-solfeo-'),('solfeo-infantil-course','local-solfeo-kids-')]:
  path=R/'local-artifacts'/folder/'structure.json'
  structure=json.loads(path.read_text())

@@ -1,5 +1,5 @@
 {
-  "release": "solfeo-staff-c52jaoeA",
+  "release": "solfeo-quiz-51-hnuXfvsv",
   "files": {
     "public/local-course-assets/codex-ritmo/codex-ritmo-audio-corrected.mp4": {
       "sha": "0256b5ed1e952064cd822af5948d06f990f011b04fa50078b50575338895ca06",
@@ -12356,10 +12356,10 @@
       "bytes": 397161
     },
     "local-artifacts/solfeo-infantil-course/structure.json": {
-      "sha": "c84a5b09353daba1f819f167ffcc175d61499ea3adc0c2a43f037e93ebb17dd0",
+      "sha": "ab9cdabeaab6430a047dd0843f78830e59eb0e72336d567517cd4d15ae65fe2b",
       "bucket": "playsense-studio-scores",
-      "key": "releases/solfeo-arpeggios-64422ca5/c84a5b09353daba1/local-artifacts/solfeo-infantil-course/structure.json.zip",
-      "bytes": 215321
+      "key": "releases/solfeo-quiz-51-hnuXfvsv/ab9cdabeaab6430a/local-artifacts/solfeo-infantil-course/structure.json.zip",
+      "bytes": 215840
     },
     "local-artifacts/solfeo-infantil-course/studio.json": {
       "sha": "f7f9c60e9572a86d95f90132911fddfdd03b7dbfcf9a07280832d65359f68eaa",
@@ -12368,10 +12368,10 @@
       "bytes": 2761934
     },
     "local-artifacts/solfeo-course/structure.json": {
-      "sha": "97bde61f7faf843962628aaed19378698b180073e7532a4c4fb52ff90f8bcb60",
+      "sha": "6313c2e0a3851eaba66f29f35d7676bdda1571b1ac4593f6954b55b2260679cd",
       "bucket": "playsense-studio-scores",
-      "key": "releases/solfeo-arpeggios-64422ca5/97bde61f7faf8439/local-artifacts/solfeo-course/structure.json.zip",
-      "bytes": 361089
+      "key": "releases/solfeo-quiz-51-hnuXfvsv/6313c2e0a3851eab/local-artifacts/solfeo-course/structure.json.zip",
+      "bytes": 361992
     },
     "local-artifacts/solfeo-course/questions.json": {
       "sha": "79ab0ecacf486472c183d96dfddd2275c649186c506267c54d6f0342abdf4ae4",
@@ -16958,10 +16958,10 @@
       "bytes": 49083
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m04-c12.json": {
-      "sha": "8dc775697f2368a57ef932fe8b9d396bc1f8977c9040c8ffaa87c94092ba6b6f",
+      "sha": "93f7b8c4b001182651c2a888c59156e0d156617718a7713e32602725abed1afe",
       "bucket": "playsense-studio-scores",
-      "key": "releases/solfeo-staff-c52jaoeA/8dc775697f2368a5/local-artifacts/solfeo-course/book-audit/local-solfeo-m04-c12.json.zip",
-      "bytes": 242548
+      "key": "releases/solfeo-quiz-51-hnuXfvsv/93f7b8c4b0011826/local-artifacts/solfeo-course/book-audit/local-solfeo-m04-c12.json.zip",
+      "bytes": 246529
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m11-c44.json": {
       "sha": "cbfe520b64ae1e6efd817d5acadcadb889714f48169d4fa54b6158ea407a84b3",
@@ -17078,10 +17078,10 @@
       "bytes": 106015
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m04-c12.json": {
-      "sha": "7d23efaf7a1ce074f1810524fab85bafbe0e5dec769ed4a38cbf533d52fb3756",
+      "sha": "f32e2306c9616c28621b255c5db80323099e0b17fe1fe4b14edea6a74ed4d82f",
       "bucket": "playsense-studio-scores",
-      "key": "releases/solfeo-staff-c52jaoeA/7d23efaf7a1ce074/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m04-c12.json.zip",
-      "bytes": 242576
+      "key": "releases/solfeo-quiz-51-hnuXfvsv/f32e2306c9616c28/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m04-c12.json.zip",
+      "bytes": 246557
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m11-c43.json": {
       "sha": "9dc9deb239cbe3bec712f0f383f49724c9455478fd744735b046154f7e7e8635",
@@ -35550,6 +35550,24 @@
       "bucket": "play-sense-audio",
       "key": "releases/2026-12-12-liam-grave/intervals/be09b02004b12a09/public/local-course-assets/solfeo/liam/a558519b2f96a91b.mp3",
       "bytes": 308780
+    },
+    "public/local-course-assets/solfeo/agrupacion-ritmica/lectura-1.svg": {
+      "sha": "327c5412354a26b7362f4b7f7b9b1ec3d4a40ce59cb4e1faf5126d5c9c20d912",
+      "bucket": "quiz-media",
+      "key": "releases/solfeo-quiz-51-hnuXfvsv/327c5412354a26b7/local-course-assets/solfeo/agrupacion-ritmica/lectura-1.svg",
+      "bytes": 22076
+    },
+    "public/local-course-assets/solfeo/agrupacion-ritmica/lectura-2.svg": {
+      "sha": "8e4e0678f8cd833cd50da016552f82874aa60873e4d1d151d61010f47595437c",
+      "bucket": "quiz-media",
+      "key": "releases/solfeo-quiz-51-hnuXfvsv/8e4e0678f8cd833c/local-course-assets/solfeo/agrupacion-ritmica/lectura-2.svg",
+      "bytes": 17339
+    },
+    "public/local-course-assets/solfeo/agrupacion-ritmica/lectura-3.svg": {
+      "sha": "f344a5389a58e8d8f0b41bc548ed4d634b7f923e5cea60f3ec70a93502e510c1",
+      "bucket": "quiz-media",
+      "key": "releases/solfeo-quiz-51-hnuXfvsv/f344a5389a58e8d8/local-course-assets/solfeo/agrupacion-ritmica/lectura-3.svg",
+      "bytes": 14958
     }
   }
 }
