@@ -1,5 +1,5 @@
 'use client'
-import {SOLFEO_DEFAULT_BPM} from '@/lib/solfeo/course-tempo'
+import {dictationTempo} from '@/lib/solfeo/course-tempo'
 
 import {useEffect, useRef, useState} from 'react'
 import {LessonSoundSettings} from './use-live-sound'
@@ -43,18 +43,18 @@ type BoardProps = {
 type Snapshot = {pitches:string[]; bar:number}
 
 function DictationBoard(props:BoardProps){
+  const bpm=props.mix.tempo??dictationTempo(props.dictation.notes)
   return <ActivitySound scope="dictation">
-    <LessonSoundSettings.Provider value={{bpm:props.mix.tempo??SOLFEO_DEFAULT_BPM,volume:props.mix.volume}}>
-      <DictationPlayer {...props}/>
+    <LessonSoundSettings.Provider value={{bpm,volume:props.mix.volume}}>
+      <DictationPlayer {...props} bpm={bpm}/>
     </LessonSoundSettings.Provider>
   </ActivitySound>
 }
 
-function DictationPlayer({dictation,answer,update,quiz,graded=false,onNext,last,hasQuiz,mix,changeMix,navigation}: BoardProps) {
+function DictationPlayer({dictation,answer,update,quiz,graded=false,onNext,last,hasQuiz,mix,changeMix,navigation,bpm}: BoardProps & {bpm:number}) {
   const es = useTranslation().locale === 'es'
   const {notes:target,plan}=dictation
   const {beats,bars,rhythm}=plan
-  const bpm=mix.tempo??SOLFEO_DEFAULT_BPM
   const instructions=useRef<HTMLDivElement>(null)
   const [beamed,setBeamed]=useState(true)
   const [revealed,setRevealed] = useState(false)
@@ -241,7 +241,8 @@ const firstRounds = initialRounds
 export function PitchDictationPractice({onComplete,rounds=firstRounds,hasQuiz=true}:{onComplete:()=>void;rounds?:Dictation[];hasQuiz?:boolean}) {
   const es = useTranslation().locale==='es', kids = useLearningMode()==='kids'
   const [round,setRound] = useState(-1)
-  const [mix,setMix]=useState<DictationMix>({volume:.7})
+  const [volume,setVolume]=useState(.7)
+  const [tempos,setTempos]=useState<Record<number,number>>({})
   const [attempts,setAttempts]=useState(()=>rounds.map(()=>({answer:{pitches:[],listens:0} as DictationAnswer,reviewed:false})))
   const save=(patch:Partial<typeof attempts[number]>)=>setAttempts(items=>items.map((item,i)=>i===round?{...item,...patch}:item))
   const titles=rounds.map(({plan},index)=>(es?'Dictado ':'Dictation ')+(index+1)+' · '+meterName(plan)+' · '+plan.bars+
@@ -268,7 +269,10 @@ export function PitchDictationPractice({onComplete,rounds=firstRounds,hasQuiz=tr
   const routine = <PracticeSkipContext.Provider value={skip}>
     <DictationBoard key={round} dictation={rounds[round]} quiz={false} last={last} hasQuiz={hasQuiz}
       answer={attempts[round].answer} update={answer=>save({answer})} onNext={advance}
-      mix={mix} changeMix={edit=>setMix(prev=>({...prev,...edit}))}
+      mix={{volume,tempo:tempos[round]}} changeMix={({volume,tempo})=>{
+        if(volume!==undefined)setVolume(volume)
+        if(tempo!==undefined)setTempos(prev=>({...prev,[round]:tempo}))
+      }}
       navigation={{page:round,titles,go:setRound,reviewed:attempts[round].reviewed,review:reviewed=>save({reviewed}),
         canFinish:attempts.every(item=>item.reviewed)}}/>
   </PracticeSkipContext.Provider>

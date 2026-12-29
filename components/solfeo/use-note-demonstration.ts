@@ -11,9 +11,9 @@ import {connectExampleClick} from '@/lib/solfeo/example-click'
 import {METRONOME_CLICK} from '@/lib/audio/metronome-click'
 import {BOOK_SOUND_STOP,publishBookPlayback} from '@/lib/solfeo/book-playback'
 import {useCallback,useEffect,useRef,useState} from 'react'
-export interface DemonstrationSettings {onBpmChange?:(tempo:number)=>void;bpm?:number;metronome?:boolean;countInBars?:0|1|2;onDemoStart?:()=>void;beatsPerBar?:number}
+export interface DemonstrationSettings {figureBpm?:number;exampleKey?:string;onBpmChange?:(tempo:number)=>void;bpm?:number;metronome?:boolean;countInBars?:0|1|2;onDemoStart?:()=>void;beatsPerBar?:number}
 /** Notes and clicks are scheduled on one AudioContext clock, never separate intervals. */
-export function useNoteDemonstration({bpm=100,metronome=true,countInBars=1,onDemoStart,volume=.7,beatsPerBar=4}:DemonstrationSettings&{volume?:number}){
+export function useNoteDemonstration({bpm=100,figureBpm,exampleKey,metronome=true,countInBars=1,onDemoStart,volume=.7,beatsPerBar=4}:DemonstrationSettings&{volume?:number}){
  const course=useCourseVoice()
  const {output,retime,current:settings,selectTempo,tempoFor,pending,centralized}=useLiveSound(bpm,volume)
  const audio=useRef<AudioContext|null>(null),voices=useRef<AudioScheduledSourceNode[]>([]),timers=useRef<ReturnType<typeof setTimeout>[]>([]),generation=useRef(0),ownsPlayback=useRef(false)
@@ -27,9 +27,10 @@ export function useNoteDemonstration({bpm=100,metronome=true,countInBars=1,onDem
  const stop=useCallback(()=>{retime.current=null;motionClock.current=null;if(ownsPlayback.current){ownsPlayback.current=false;publishBookPlayback({playing:false,beat:0,beatsPerBar:4,count:0})}generation.current++;clearSchedule();setPlaying(false);setCount(0);setBeatNumber(0);setMeasure(0);setActive(null)},[clearSchedule,retime])
  useEffect(()=>{stop();return stop},[metronome,countInBars,beatsPerBar,stop])
  useEffect(()=>{window.addEventListener(BOOK_SOUND_STOP,stop);return()=>{window.removeEventListener(BOOK_SOUND_STOP,stop);const previous=audio.current;audio.current=null;void previous?.close()}},[stop])
- async function play(notes:DemoStep[],options:{instruments?:string[];timbre?:string;referenceC4?:boolean;pickupBeats?:number;excerpt?:VoiceExcerpt;recordedBpm?:number;preview?:boolean;original?:Audition;neutral?:boolean;holdNamed?:boolean;minimumBpm?:number;minimumBeats?:number;onFirstNote?:()=>void;onComplete?:()=>void}={}){
-  const example=centralized&&(!options.preview||notes.length>1)
-  if(example)selectTempo(bpm)
+ async function play(notes:DemoStep[],options:{figureBpm?:number;exampleKey?:string;instruments?:string[];timbre?:string;referenceC4?:boolean;pickupBeats?:number;excerpt?:VoiceExcerpt;recordedBpm?:number;preview?:boolean;original?:Audition;neutral?:boolean;holdNamed?:boolean;minimumBpm?:number;minimumBeats?:number;onFirstNote?:()=>void;onComplete?:()=>void}={}){
+  const preferred=options.figureBpm??figureBpm
+  const example=centralized&&(!options.preview||notes.length>1||options.figureBpm!==undefined)
+  if(example)selectTempo(bpm,options.exampleKey??exampleKey,preferred)
   stop();window.dispatchEvent(new Event(BOOK_SOUND_STOP));onDemoStart?.();const id=generation.current,ctx=audio.current&&audio.current.state!=='closed'?audio.current:new AudioContext();audio.current=ctx;await ctx.resume();if(id!==generation.current)return
   let recording:AudioBuffer|null=null
   let passages:VocalPassage[]=[]
@@ -76,7 +77,7 @@ export function useNoteDemonstration({bpm=100,metronome=true,countInBars=1,onDem
   const precount=options.preview?0:beatsPerBar
   const pickup=options.pickupBeats??0
   const phase=pickup?beatsPerBar-Math.ceil(pickup):0
-  const initial=example?(pending.current??bpm):settings.current.tempo??bpm
+  const initial=example?(pending.current??bpm):(!centralized?preferred:undefined)??settings.current.tempo??bpm
   const clock=tempoClock(ctx.currentTime+.03,initial)
   let notified=false
   function schedule(tempo:number){
@@ -151,5 +152,5 @@ export function useNoteDemonstration({bpm=100,metronome=true,countInBars=1,onDem
   retime.current=schedule
   schedule(initial)
  }
- return {tempo:tempoFor(bpm),active,playing,count,beatNumber,measure,play,stop,getElapsed}
+ return {tempo:tempoFor(bpm,exampleKey,figureBpm),active,playing,count,beatNumber,measure,play,stop,getElapsed}
 }

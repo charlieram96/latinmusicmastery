@@ -1,7 +1,7 @@
 'use client'
 
 import { Pause, Play } from 'lucide-react'
-import { SOLFEO_DEFAULT_BPM } from '@/lib/solfeo/course-tempo'
+import { assessmentTempo } from '@/lib/solfeo/course-tempo'
 import { LessonSoundSettings } from '@/components/solfeo/use-live-sound'
 import { useState, useMemo, useEffect, useContext } from 'react'
 import { useTranslation } from '@/components/language-provider'
@@ -51,7 +51,9 @@ function ClipPlayer({src,metronome={},onHeads}:AudioPromptProps) {
   const [click, setClick] = useState(true)
   const shared=useContext(LessonSoundSettings)
   const solfeo=shared.bpm!==undefined||!!course.choose||src.includes('/solfeo/')
-  const [tempo, setTempo] = useState(solfeo?SOLFEO_DEFAULT_BPM:clipSettings.bpm??90)
+  const [tempo, setTempo] = useState<number>(()=>solfeo
+    ?assessmentTempo(clipSettings.readingDurations,assessmentClip(src)?.[1],clipSettings.bpm??90)
+    :clipSettings.bpm??90)
   const playbackTempo=solfeo?tempo:clipSettings.bpm??tempo
   const sourceTempo=clipSettings.bpm??(solfeo?90:tempo)
   const sound=useQuizAudio(src,clipSettings,sourceTempo,click,course.voice&&sung?course.singer:undefined,playbackTempo)

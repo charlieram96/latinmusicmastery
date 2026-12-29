@@ -1,2 +1,56 @@
+import type {BookAudio} from '@/components/solfeo/use-book-audio'
+import {bookAudioSections} from './book-audio-timeline'
+
 // Playback defaults only. Source tempos still define the timing of recordings and scores.
 export const SOLFEO_DEFAULT_BPM = 100
+export const SOLFEO_SHORT_BPM = 80
+
+// Use the written denominator, including dotted values and rests. A short attack
+// or a tuplet of sixteenths does not turn the printed figure into a 32nd.
+export function figureTempo(durations:readonly number[]){
+  return durations.some(value=>value>=32) ? SOLFEO_SHORT_BPM : SOLFEO_DEFAULT_BPM
+}
+
+type Score = {
+  notes:readonly {dur:number}[]
+  audio?:BookAudio
+  continuousScale?:boolean
+  repertoire?:boolean
+}
+
+export function scoreTempoDefault(score:Score,section?:BookAudio){
+  if(!section){
+    return figureTempo(score.notes.map(n=>n.dur).concat(score.audio?.readingDurations??[]))
+  }
+  // Sections inherit the whole recording's readingDurations. Limit the test
+  // to this Play button, including tied notes without a separate attack.
+  const indices=section.events.flatMap(e=>[e.visualIndex,...(e.continuations??[]).map(c=>c.visualIndex)])
+  return figureTempo(indices.map(i=>score.notes[i]?.dur??0))
+}
+
+export function initialScoreTempo(score:Score|undefined,id:string){
+  if(!score)return SOLFEO_DEFAULT_BPM
+  const sections=score.audio?.stops?.length&&!score.continuousScale&&!score.repertoire
+    ?bookAudioSections(score.audio,id):[]
+  return scoreTempoDefault(score,sections.length>1?sections[0]:undefined)
+}
+
+export function dictationTempo(tokens:readonly string[]){
+  return figureTempo(tokens.map(token=>parseInt(token.split('/')[1]??'4',10)))
+}
+
+// Legacy audio-only assessments have a timed transcription instead of a
+// written score. Match metrical values, never the raw length of a sample.
+export function assessmentTempo(written:readonly number[]|undefined,
+  notes:readonly (readonly [string,number,number,number])[]|undefined,sourceBpm:number){
+  if(written?.length)return figureTempo(written)
+  if(!notes?.length||!Number.isFinite(sourceBpm)||sourceBpm<=0)return SOLFEO_DEFAULT_BPM
+  const beat=60/sourceBpm
+  const attacks=Array.from(new Set(notes.map(n=>n[1]))).sort((a,b)=>a-b)
+  for(const dur of [32,64,128,256]){
+    const matches=(seconds:number)=>[4,6].some(n=>Math.abs(seconds/beat-n/dur)<.001)
+    if(attacks.some((time,i)=>i>0&&matches(time-attacks[i-1]))||
+      notes.some(n=>matches(n[2])))return SOLFEO_SHORT_BPM
+  }
+  return SOLFEO_DEFAULT_BPM
+}

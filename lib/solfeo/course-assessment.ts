@@ -1,6 +1,6 @@
 import type {QuizQuestion} from '@/types/modules'
 type Localized={es:string;en:string}
-export type CourseQuestion={pairs?:{left:Localized;right:Localized}[];sequence?:Localized[];traceSymbol?:string;question_es:string;question_en:string;explanation_es:string;explanation_en:string;choices:{es:string;en:string}[];correct:number;writing?:{meter:string;pitch:string;dur:number;mark?:'staccato'|'tenuto'|'accent';label_es:string;label_en:string};metronome?:{bpm:number;beatsPerBar?:number;beatTimes?:number[]};audio_url?:string;image_url?:string;sourcePage?:number|null;evidence?:string}
+export type CourseQuestion={pairs?:{left:Localized;right:Localized}[];sequence?:Localized[];traceSymbol?:string;question_es:string;question_en:string;explanation_es:string;explanation_en:string;choices:{es:string;en:string}[];correct:number;writing?:{meter:string;pitch:string;dur:number;mark?:'staccato'|'tenuto'|'accent';label_es:string;label_en:string};metronome?:{bpm:number;readingDurations?:number[];beatsPerBar?:number;beatTimes?:number[]};audio_url?:string;image_url?:string;sourcePage?:number|null;evidence?:string}
 function options(q:CourseQuestion,language:'es'|'en'){
  if(q.pairs)return {pairs:q.pairs.map((pair,i)=>({id:String(i),left:pair.left[language],right:pair.right[language]}))}
  if(q.sequence)return {items:q.sequence.map((step,i)=>({id:String(i),text:step[language],correctPosition:i}))}

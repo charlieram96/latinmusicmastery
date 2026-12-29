@@ -7,12 +7,12 @@ export function useLessonTempo(page:string,first:string,setBpm:(value:number)=>v
   const [state,setState]=useState<{page:string;key:string;edits:Record<string,number>}>({page,key:first,edits:{}})
   const current=state.page===page?state:{page,key:first,edits:{}}
   if(state.page!==page)setState(current)
-  const tempoFor=(key:string,base:number)=>current.edits[key]??current.edits['']??
-    (key.startsWith('tempo-sample-')?base:defaultBpm??base)
-  function select(key:string,base:number){
+  const tempoFor=(key:string,base:number,figureBpm?:number)=>current.edits[key]??current.edits['']??
+    (key.startsWith('tempo-sample-')?base:figureBpm??defaultBpm??base)
+  function select(key:string,base:number,figureBpm?:number){
     // A page made entirely of interactive demos can have no initial score ID.
     const { '':beforeFirstPlay,...edits }=current.edits
-    const tempo=beforeFirstPlay??tempoFor(key,base)
+    const tempo=beforeFirstPlay??tempoFor(key,base,figureBpm)
     setState({page,key,edits:beforeFirstPlay===undefined?edits:{...edits,[key]:tempo}})
     setBpm(tempo)
     return tempo
@@ -38,12 +38,12 @@ export function useLiveSound(bpm:number|undefined,volume:number){
   const centralized=!!lesson
   const tempo=settings.bpm??bpm
   const pending=useRef<number|undefined>(undefined)
-  const tempoFor=(base:number,key=player)=>lesson?.tempoFor(key,base)??settings.bpm??base
+  const tempoFor=(base:number,key=player,figureBpm?:number)=>lesson?.tempoFor(key,base,figureBpm)??figureBpm??settings.bpm??base
   // Capture the new tempo immediately, even before React commits the toolbar update.
   // A further edit while piano/voice samples load supersedes this initial value.
-  function selectTempo(base:number,key=player){
-    pending.current=lesson?.select(key,base)
-    return pending.current??settings.bpm??base
+  function selectTempo(base:number,key=player,figureBpm?:number){
+    pending.current=lesson?.select(key,base,figureBpm)
+    return pending.current??figureBpm??settings.bpm??base
   }
   const level=settings.volume??volume
   const current=useRef({tempo,level})

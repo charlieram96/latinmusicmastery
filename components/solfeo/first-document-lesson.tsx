@@ -37,7 +37,7 @@ import {PracticeSkipContext} from './practice-completion-button'
 import { CourseSequenceNavigation, CourseSequenceContext } from './course-sequence-navigation'
 import {LessonSoundSettings,useLessonTempo} from './use-live-sound'
 import {useExampleClick} from '@/lib/solfeo/example-click'
-import {SOLFEO_DEFAULT_BPM} from '@/lib/solfeo/course-tempo'
+import {initialScoreTempo,SOLFEO_DEFAULT_BPM} from '@/lib/solfeo/course-tempo'
 import practiceBar from './pitch-dictation.module.css'
 import { LessonSoundButtons } from './lesson-sound-buttons'
 
@@ -64,7 +64,7 @@ import { moduleOneTeachingLessons, moduleOneQuiz, moduleOneSequence } from '@/li
 import { ManualBookPage, ManualPractice, ManualVectorContext, PlaybackNamesContext, type ManualPage, type Vector } from './manual-book-page'
 import {ScoreReadingPractice} from './score-reading-practice'
 import moduleOneBook from '@/lib/solfeo/module-one-book.json'
-const moduleOneVectors=moduleOneBook.vectors
+const moduleOneVectors:Record<string,Vector>=moduleOneBook.vectors
 import type { QuizQuestion } from '@/types/modules'
 import { LessonHeader, type LessonHeaderContext } from './lesson-header'
 import { LocalLessonCommunity } from './local-lesson-community'
@@ -169,16 +169,18 @@ export function FirstSolfeoDocumentLesson({resume,nextHref:nextHrefOverride,exer
  const readingTitle=repertoire?`${es?'Lección':'Lesson'} ${book?.displayNumber}`:title
  const currentPage=pages[contentIndex]&&repertoire?{...pages[contentIndex],title:readingTitle}:pages[contentIndex]
  const [editedVolume,setEditedVolume]=useState(false)
- const firstId=tab===0?pages[contentIndex]?.blocks.find(b=>b.vector)?.vector??'':''
+ const practicePage=tab===1?manual.practice[book?.practicePerTab?practiceIndex:0]:undefined
+ const firstId=(tab===0?currentPage:practicePage)?.blocks.find(b=>b.vector)?.vector??''
+ const scoredPractice=tab===1&&!!firstId
  const pageKey=[classId,tab,practiceIndex,sectionVisit,page].join(':')
  const threeTempos=tab===1&&book?.module===2&&book.number===1&&practiceIndex===2
  const [tempoPage,setTempoPage]=useState('')
  if(tempoPage!==pageKey){
   setTempoPage(pageKey)
-  setBpm(threeTempos?80:SOLFEO_DEFAULT_BPM)
+  setBpm(threeTempos?80:initialScoreTempo((book?.vectors??moduleOneVectors)[firstId],firstId))
  }
  const lesson=useLessonTempo(pageKey,firstId,setBpm,threeTempos?undefined:SOLFEO_DEFAULT_BPM)
- const changeTempo=tab===0||threeTempos?lesson.edit:setBpm
+ const changeTempo=tab===0||threeTempos||scoredPractice?lesson.edit:setBpm
  const settings={bpm,onBpmChange:changeTempo,metronome:true,countInBars:1 as const,volume,onDemoStart:()=>{request.current++;stop();window.dispatchEvent(new Event('lmm-book-sound-start'))}}
  const nextHref=book?.courseFarewell?(childFriendly?courseSequence.next?.href??'/dashboard/courses':'/dashboard/courses'):nextHrefOverride??book?.nextHref??`/solfeo-preview?class=local-solfeo-m01-c${String(moduleOneSequence[firstModuleIndex+1]??8).padStart(2,'0')}`
  const skipPractice=()=>{
@@ -269,7 +271,7 @@ export function FirstSolfeoDocumentLesson({resume,nextHref:nextHrefOverride,exer
    </nav>
 </div>
   </div>}/>:tab===1&&practiceComplete&&noQuiz?<div className="rounded-xl border p-8 text-center"><p>{es?"Práctica completada.":"Practice complete."}</p><Button className="mt-4" onClick={()=>selectSection(1)}>{es?"Repetir práctica":"Repeat practice"}</Button><Button asChild variant="outline" className="ml-3 mt-4"><a href={nextHref}>{es?"Siguiente clase":"Next class"}</a></Button></div>:tab===1&&dictations&&isDictation(practiceIndex)?<PitchDictationPractice key={`${classId}:dictation:${sectionVisit}`} rounds={dictations.slice(0,3)} hasQuiz={!noQuiz} onComplete={finishPractice}/>:tab===1?
-   <LessonSoundSettings.Provider value={{bpm,lesson:threeTempos?lesson:undefined,volume}}>
+   <LessonSoundSettings.Provider value={{bpm,lesson:threeTempos||scoredPractice?lesson:undefined,volume}}>
     <section ref={narrationTarget} className={[
      !isEarTraining(classId)&&bookStyles.lessonSections,
      book?.practicePerTab&&book.practice[practiceIndex]?.blocks.some(b=>b.type==='interval-practice')&&'mx-3 md:mx-6',

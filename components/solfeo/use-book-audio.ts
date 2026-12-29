@@ -33,14 +33,14 @@ export function useBookAudio(volume=.7,onStart?:()=>void,targetBpm?:number,indep
  const [playing,setPlaying]=useState(false),[active,setActive]=useState<number[]>([]),[continuations,setContinuations]=useState<number[]>([]),[error,setError]=useState(false),[count,setCount]=useState(0),[section,setSection]=useState(0),[sectionCount,setSectionCount]=useState(1)
  const stop=useCallback(()=>{retime.current=null;motionClock.current=null;const pending=completion.current;completion.current=null;if(pending&&context.current&&context.current.currentTime>=pending.at)pending.advance();generation.current++;clearSchedule();setPlaying(false);setHeard(old=>old.length?[]:old);setPulseIndex(null);setActive([]);setContinuations([]);setCount(0);if(ownsPlayback.current){ownsPlayback.current=false;publishBookPlayback({playing:false,beat:0,beatsPerBar:4,count:0})}},[clearSchedule,retime])
  useEffect(()=>{window.addEventListener(BOOK_SOUND_STOP,stop);return()=>{window.removeEventListener(BOOK_SOUND_STOP,stop);stop();const previous=context.current;context.current=null;if(previous&&previous.state!=='closed')void previous.close()?.catch(()=>{})}},[stop])
- async function play(source:BookAudio,vectorId:string,voiceSamples?:VoiceSamples,example?:{key:string;bpm:number}){
+ async function play(source:BookAudio,vectorId:string,voiceSamples?:VoiceSamples,example?:{key:string;bpm:number;figureBpm?:number}){
   if(!SOLFEO_HUMAN_VOICE_ENABLED)voiceSamples=undefined
   if(selection.current.source!==source||selection.current.vectorId!==vectorId)selection.current={source,vectorId,index:0}
   const sections=bookAudioSections(source,vectorId),index=selection.current.index%Math.max(1,sections.length)
   setSection(index);setSectionCount(sections.length)
   const phrase=sections[index]??source
   const base=example?.bpm??(source.authoredTempo?source.bpm:targetBpm??source.bpm)
-  const requested=selectTempo(base,example?.key??vectorId)
+  const requested=selectTempo(base,example?.key??vectorId,example?.figureBpm)
   const playback=expressiveScore(phrase)
   const {score}=bookAudioTimeline(playback,requested)
   stop();window.dispatchEvent(new Event(BOOK_SOUND_STOP));onStart?.();const id=generation.current

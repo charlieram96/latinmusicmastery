@@ -477,3 +477,17 @@ it('requires opt-in to play a final exam answer with a singer',()=>{
     expect(change).not.toHaveBeenCalled()
   }finally{act(()=>root.unmount())}
 })
+
+it('uses the written target for the default tempo in both practice and graded dictation',()=>{
+  const {root,click}=setup()
+  const dictation={plan:{key:'C' as const,bars:1,beats:2 as const,rhythm:true,bpm:60},
+    notes:[...Array(8).fill('C4/32'),'E4/4']}
+  try{
+    act(()=>root.render(<PitchDictationPractice rounds={[dictation]} onComplete={()=>{}}/>))
+    click('Comenzar')
+    expect(settings).toHaveBeenLastCalledWith(expect.objectContaining({bpm:80,countInBars:1}))
+    const question=withPitchDictation([],'graded',true,dictation)[0]
+    act(()=>root.render(<StaffNoteInput question={question} isGraded={false} answer={undefined} onChange={()=>{}}/>))
+    expect(settings).toHaveBeenLastCalledWith(expect.objectContaining({bpm:80,countInBars:1}))
+  }finally{act(()=>root.unmount())}
+})

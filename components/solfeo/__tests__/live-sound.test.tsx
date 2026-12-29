@@ -194,3 +194,31 @@ it('uses the course default for different source markings and resets edits on a 
  expect(toolbar.tempoFor('first',60)).toBe(100)
  act(()=>root.unmount())
 })
+
+it('uses the displayed figure tempo for the count-in and isolates manual edits per example',async()=>{
+ const {starts,root}=device()
+ let player!:ReturnType<typeof useBookAudio>,toolbar!:ReturnType<typeof useLessonTempo>,display=0
+ function Probe(){player=useBookAudio(.5,undefined,display);return null}
+ function Page(){
+  const [bpm,setBpm]=React.useState(100)
+  display=bpm
+  toolbar=useLessonTempo('mixed','first',setBpm,100)
+  return <LessonSoundSettings.Provider value={{bpm,lesson:toolbar}}><Probe/></LessonSoundSettings.Provider>
+ }
+ const note=lessonNote('C4')
+ const play=async(key:string,figureBpm:number,expected:number)=>{
+  starts.length=0
+  expect(player.tempoFor(60,key,figureBpm)).toBe(expected)
+  await act(async()=>player.play({duration:4,bpm:60,events:[{pitch:note.name,frequency:note.frequency,gain:.17,start:0,duration:.125,visualIndex:0}]},'staff',undefined,{key,bpm:60,figureBpm}))
+  expect(display).toBe(expected)
+  expect(starts.find(n=>n.hz===note.frequency)!.at).toBeCloseTo(.04+4*60/expected)
+ }
+ act(()=>root.render(<Page/>))
+ await play('first',100,100)
+ await play('second',80,80)
+ act(()=>toolbar.edit(92))
+ await play('first',100,100)
+ await play('second',80,92)
+ expect(toolbar.tempoFor('tempo-sample-1',120)).toBe(120)
+ act(()=>root.unmount())
+})

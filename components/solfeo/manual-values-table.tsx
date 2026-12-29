@@ -1,4 +1,5 @@
 'use client'
+import {figureTempo} from '@/lib/solfeo/course-tempo'
 import {RhythmValueSymbol} from './rhythm-value-symbol'
 import {useLearningMode} from '@/components/learning-mode/store'
 import {RhythmPicnic} from '@/components/solfeo-kids/rhythm-picnic'
@@ -13,7 +14,7 @@ const figures=['Redonda','Blanca','Negra','Corchea','Semicorchea','Fusa','Semifu
 export function ManualValuesTable({svg,settings,prose}:{svg:string;prose?:ReactNode;settings:DemonstrationSettings&{volume?:number}}){
  const {t,es}=useBookTranslation()
  const kids=useLearningMode()==='kids'
- const demo=useNoteDemonstration({...settings,bpm:60})
+ const demo=useNoteDemonstration({...settings,bpm:60,figureBpm:figureTempo(figures.map((_,i)=>2**i))})
  const ink=svg.replaceAll('#252723','currentColor').replaceAll('#686d67','currentColor').replaceAll('#265b4d','currentColor')
  // Isolate each authored row before enlarging its viewport, so tall flags are
  // visible without including fragments from the adjacent row.
@@ -22,7 +23,7 @@ export function ManualValuesTable({svg,settings,prose}:{svg:string;prose?:ReactN
   const end=i<figures.length-1?ink.lastIndexOf('<g ',ink.indexOf(`>${figures[i+1]}</text>`)):ink.length
   return ink.slice(start,end).match(/<(?:path|line)\b[^>]*\/>/g)?.filter(tag=>!tag.includes('stroke="#d7ddd5"')).join('')??''
  })
- function play(index:number,rest=false){void demo.play([{frequency:rest?undefined:lessonNote('C4').frequency,beats:4/2**index,index:rest?index+9:index}],{preview:true})}
+ function play(index:number,rest=false){void demo.play([{frequency:rest?undefined:lessonNote('C4').frequency,beats:4/2**index,index:rest?index+9:index}],{preview:true,figureBpm:figureTempo([2**index]),exampleKey:'value-'+index})}
  const listen=<ListenExampleCard bpm={demo.tempo} playing={demo.playing} title={t("Escuchar figuras")} detail={t("♩ = 60 · Compara la duración de cada figura.")} onClick={()=>demo.playing?demo.stop():void demo.play(figures.map((_,index)=>({frequency:lessonNote('C4').frequency,beats:4/2**index,index})))}/>
  if(kids)return <RhythmPicnic rows={rows} figures={figures} settings={settings}/>
  return <div className={prose?styles.layout:undefined}>

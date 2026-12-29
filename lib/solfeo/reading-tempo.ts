@@ -1,6 +1,7 @@
 import type {BookAudio} from '@/components/solfeo/use-book-audio'
 import {bookAudioTimeline} from './book-audio-timeline'
-/** Written values, not sounding lengths: tuplets and articulation do not redefine a figure. */
+/** Source grid for score/voice lookup. Playback defaults live in course-tempo.ts.
+ * Written values, not sounding lengths: tuplets and articulation do not redefine a figure. */
 export function readingTempo(values:readonly {dur:number}[]):60|75 {
  return values.some(n=>n.dur>=8)?60:75
 }

@@ -191,8 +191,8 @@ En todo Solfeo, iluminar en naranja la cabeza de cada nota que suena según el r
 - Cada quiz evalúa únicamente el contenido enseñado en su propia lección. Los exámenes de módulo integran solo contenidos de ese módulo. No incorporar automáticamente preguntas heredadas de alturas, tonos o semitonos en clases de ritmo. Respetar `replaceLegacyQuiz` al cargar bancos para alumno/autor y ambos mundos.
 - En las respuestas de duración, escribir también las cantidades enteras con palabras («dos») y cubrir el triple puntillo («un tiempo y medio más un cuarto de tiempo más un octavo de tiempo»). Conservar las cifras de compás y las relaciones de grupos especiales como notación musical.
 
-## Solfeo: tempo de lectura por figuras (2026-11-29)
-- En las lecturas de todas las lecciones, usar 75 BPM si solo hay redondas, blancas, negras y sus silencios. Si aparece una sola corchea o figura/silencio más breve, usar 60 BPM para el ejemplo continuo. Sincronizar notas, clic, preparación, prolongaciones y marcación. Reutilizar `lib/solfeo/reading-tempo.ts`; conservar el tempo explícito de las demostraciones cuyo contenido sea la agógica.
+## Tempo inicial de Solfeo
+- En lecciones, ejercicios, dictados, quizzes y exámenes de ambos mundos, calcular el tempo por ejemplo con `lib/solfeo/course-tempo.ts`. Usar negra = 80 BPM si aparece al menos una fusa, semifusa, garrapatea, semigarrapatea o su silencio (denominador escrito de 32 en adelante). Para el resto usar negra = 100 BPM. En una misma página o partitura con varias reproducciones, evaluar cada una por separado. Mantener los cambios manuales del estudiante y los tempos propios de las demostraciones de pulso. Sincronizar cuenta previa, clic, audio y marcación sin modificar los tiempos fuente de las grabaciones.
 
 
 ## Separación visual de capas (regla general de edición)

@@ -1,4 +1,5 @@
 'use client'
+import {figureTempo} from '@/lib/solfeo/course-tempo'
 import {Button} from '@/components/ui/button'
 import {Dialog,DialogContent,DialogTitle,DialogDescription,DialogTrigger,DialogClose} from '@/components/ui/dialog'
 import {useTranslation} from '@/components/language-provider'
@@ -17,7 +18,7 @@ const xAt=(level:number,i:number)=>620+((i+.5)/2**level-.5)*1100
 export function DurationTree({settings}:{settings:DemonstrationSettings&{volume?:number}}){
  const {locale}=useTranslation(),es=locale==='es'
  const demo=useNoteDemonstration(settings)
- const play=(level:number)=>void demo.play(Array.from({length:2**level},()=>({frequency:lessonNote('C4').frequency,beats:4/2**level,index:level})),{preview:true})
+ const play=(level:number)=>void demo.play(Array.from({length:2**level},()=>({frequency:lessonNote('C4').frequency,beats:4/2**level,index:level})),{preview:true,figureBpm:figureTempo([2**level]),exampleKey:'tree-'+level})
  return <div className={s.layout}>
   <div className={s.prose}><DurationIntroduction/></div>
   <Dialog onOpenChange={open=>{if(!open)demo.stop()}}>
