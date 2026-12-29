@@ -17,6 +17,9 @@ for(const edition of editions)it.each(scaleLessons)('matches the book, both lang
  const {vectors}=book
  for(const es of [true,false]){
   const pages=merged.map(p=>comparisonPage(p,es))
+  const introduction=pages[1].blocks[0].text
+  expect(introduction).toContain(es?'estructura interválica':'pattern of intervals')
+  expect(introduction).toContain(es?'desarrollo melódico y armónico de la música tonal':'melody and harmony in tonal music')
   expect(pages.map(p=>p.blocks.map(b=>b.vector).filter(Boolean))).toEqual([
    [k.majorDegrees,k.major],[k.majorChords],[k.minorDegrees,k.natural,k.minorChords],
    [k.harmonic+'-degrees',k.harmonic],[k.melodic+'-degrees',k.melodic],
