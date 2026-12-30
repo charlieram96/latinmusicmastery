@@ -396,6 +396,7 @@
 .sheet [data-table-family="grouping"]{
  --table-header:#624a78; --table-accent:#ab8ac8;
 }
+.sheet details.metricChart > summary,
 .sheet details:has(table) > summary{
  background:var(--table-header,#245b52); color:#fff7e7;
  border:1px solid var(--notation-accent); border-radius:8px;
@@ -478,7 +479,10 @@
 }
 .sheet .bookProse > * + h3.conceptHeading { margin-top:20px; }
 
-.triadTypes { min-width:0; max-width:100%; margin-block:12px; }
+.metricChart,.triadTypes { min-width:0; max-width:100%; margin-block:12px; }
+.metricChart[open] > summary > span > :first-child,
+.metricChart:not([open]) > summary > span > :last-child { display:none; }
+.sheet details.metricChart > summary,
 .sheet details.syncopation > summary,
 .sheet details.triadTypes > summary { font-family:inherit; font-size:17px; min-height:44px; }
 .triadTypes > div { overflow-x:auto; }
