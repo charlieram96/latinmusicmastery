@@ -10,6 +10,9 @@ const names = [
   ['Redonda','Blanca','Negra','Corchea','Semicorchea','Fusa','Semifusa'],
   ['Whole note','Half note','Quarter note','Eighth note','Sixteenth note','Thirty-second note','Sixty-fourth note'],
 ]
+const countNames:Record<number,[string,string]> = {
+  5:['Cinco','Five'], 6:['Seis','Six'], 7:['Siete','Seven'],
+}
 
 export function TupletStudyStaff({study,active,play,showNames}:{
   study:TupletStudy; active:number[]; play:(i:number)=>void; showNames:boolean
@@ -19,9 +22,12 @@ export function TupletStudyStaff({study,active,play,showNames}:{
   const figure=(dur:number)=>names[es?0:1][Math.log2(dur)]
   const value=notes[0].dur!
   const count=notes.length
+  const quantity=countNames[count]?.[es?0:1]??String(count)
+  const pattern=levels?.[1]?.map(group=>group.length).join(' + ')
   const alternate=groups.length>0 && count===6 && beams.length===1 && !levels
   const description = reference
-    ? (es ? 'Seis '+figure(value).toLowerCase()+'s en el tiempo de cuatro' : 'Six '+figure(value).toLowerCase()+'s in the time of four')
+    ? quantity+' '+figure(value).toLowerCase()+(es?'s en el tiempo de cuatro':'s in the time of four')
+      +(pattern?' · '+pattern:'')
     : count===1 ? figure(value)
     : count===2 ? (es?'División binaria de la negra':'Duple division of a quarter note')
     : count===3 ? (es?'División ternaria de la negra · Tresillo':'Triple division of a quarter note · Triplet')
