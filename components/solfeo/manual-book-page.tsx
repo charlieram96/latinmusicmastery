@@ -333,6 +333,15 @@ function Diagram({id,block,settings,prose,conductingSource,controlsAside,compact
 }
 const highlights=['lectura, escritura, audición, entonación y análisis','comprender, leer, escribir y analizar','de lo simple a lo complejo','audición interior','dificultad gradual','sin exigir formación vocal previa','se retoman y amplían','objetivos definidos','cinco líneas y cuatro espacios','Cada figura dura la mitad de la anterior','reading, writing, listening, singing and analysis','understand, read, write and analyze','from simple to complex','inner hearing','gradual difficulty','without requiring prior vocal training','are revisited and expanded','defined objectives','five lines and four spaces','Each note value lasts half as long as the previous one']
 function emphasize(text:string){text=text.replaceAll('<link href=','<a target="_blank" rel="noreferrer" href=').replaceAll('</link>','</a>');return highlights.reduce((html,phrase)=>html.replace(phrase,`<mark>${phrase}</mark>`),text)}
+function DynamicsTable({html}:{html:string}){
+ // The authored heading and table are translated together. Use the heading once, as the toggle.
+ const heading=html.match(/<header>\s*<strong>([^<]+)<\/strong>\s*<span>([^<]+)<\/span>\s*<\/header>/)
+ if(!heading)return <div dangerouslySetInnerHTML={{__html:html}}/>
+ return <details data-visual-table>
+  <summary><span>{heading[1]} · {heading[2]}</span></summary>
+  <div dangerouslySetInnerHTML={{__html:html.replace(heading[0],'')}}/>
+ </details>
+}
 function LearningOverview({blocks}:{blocks:ManualBlock[]}){
  const {t}=useBookTranslation()
  const groups:{title?:string;paragraphs:ManualBlock[]}[]=[{paragraphs:[]}]
@@ -378,7 +387,8 @@ export function ManualBookPage({page:source,settings,practice=false}:{page:Manua
   {renderContent(b,i)}
   {b.triadRoot&&<TriadTypes key={b.triadRoot} tonic={b.triadRoot} es={es}/>}
  </Fragment>:renderContent(b,i)
- const renderContent=(b:ManualBlock,i:number)=>b.type==='syncopation-example'?
+ const renderContent=(b:ManualBlock,i:number)=>b.text?.includes('data-expression-table="dynamics"')?
+  <DynamicsTable key={i} html={t(b.text)}/>:b.type==='syncopation-example'?
   <SyncopationExample key={i} block={b} settings={settings}/>:b.kind==='course-note'?<aside key={i} role="note" className={styles.courseNote}>
   <strong className={styles.courseNoteHeading}>{es?'Nota aclaratoria':'Course note'}</strong>
   {t(b.text??'').split('\n\n').map((paragraph,index)=><p key={index}>{paragraph}</p>)}
