@@ -27,6 +27,15 @@ it.each([2,3,4,7])('in a %i-beat meter, schedules count-in, music and uninterrup
  expect(tones).toHaveLength(beatsPerBar+10);expect(music).toHaveLength(1)
  const start=music[0].start.mock.calls[0][0]
  expect(start).toBeCloseTo(10.06+beatsPerBar*2/3)
+ expect(sound.preparationSteps).toBe(beatsPerBar)
+ for(let i=0;i<beatsPerBar;i++){
+  time=10.07+i*2/3
+  act(()=>vi.advanceTimersByTime(30))
+  expect(sound.count).toBe(i+1)
+ }
+ time=start+.01
+ act(()=>vi.advanceTimersByTime(30))
+ expect(sound.count).toBe(0)
  for(let i=0;i<beatsPerBar+10;i++)expect(tones[i].start.mock.calls[0][0]).toBeCloseTo(10.06+i*2/3)
  expect(tones[beatsPerBar].start.mock.calls[0][0]).toBe(start)
  // The unknown note begins after a whole-note reference plus one full beat.

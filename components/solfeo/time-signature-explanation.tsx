@@ -57,7 +57,7 @@ export function TimeSignatureExplanation({settings}:{settings:DemonstrationSetti
    <summary>{es?'Tabla de referencia · números y figuras':'Reference table · numbers and notes'}</summary>
    <p className="my-3 text-sm">{es?'El denominador 4 del ejemplo representa la negra. Toca cualquier figura para comparar su duración con el mismo sonido y tempo. Se escuchan cuatro clics de preparación.':'The example’s bottom number 4 represents a quarter note. Tap any note value to compare durations at the same pitch and tempo. Four preparation clicks play first.'}</p>
    <table className={styles.referenceTable}><caption className="sr-only">{es?'Referencia de figuras musicales':'Note-value reference'}</caption><thead><tr className="border-b"><th className="p-2">{es?'Número':'Number'}</th><th className="p-2">{es?'Figura':'Symbol'}</th><th className="p-2">{es?'Nombre':'Name'}</th></tr></thead><tbody>{names.map((name,index)=><tr key={index} className={`border-b last:border-0 ${audio.active===100+index?'bg-primary/10 font-semibold':''}`}><td className="p-2">{2**index}</td><td className="p-2"><button type="button" className="mx-auto flex min-h-12 min-w-16 items-center justify-center rounded-lg hover:bg-primary/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" aria-label={`${audio.playing&&reference===index?(es?'Detener':'Stop'):(es?'Escuchar':'Listen to')} ${name[es?0:1]}`} aria-pressed={audio.playing&&reference===index} onClick={()=>playReference(index)}><RhythmValueSymbol index={index} rest={false} width={64} height={48}/></button></td><td className="p-2">{name[es?0:1]}</td></tr>)}</tbody></table>
-   <p role="status" className="mt-2 text-sm">{audio.playing&&reference!==null?(audio.count?(es?`Preparación: ${audio.count}`:`Count-in: ${audio.count}`):audio.active===100+reference?`${es?'Escuchando':'Playing'}: ${names[reference][es?0:1]}`:''):''}</p>
+   <p role="status" className="mt-2 text-sm">{audio.playing&&reference!==null?(audio.count?(es?'Preparación':'Count-in'):audio.active===100+reference?`${es?'Escuchando':'Playing'}: ${names[reference][es?0:1]}`:''):''}</p>
   </details>
   <div className="mt-6 border-t border-primary/20 pt-5">
    <h3 className="!mt-0 text-center">{es?'Tres compases, el mismo valor':'Three measures, the same value'}</h3>
@@ -81,7 +81,7 @@ export function TimeSignatureExplanation({settings}:{settings:DemonstrationSetti
      </figure>
     })}
    </div>
-   <div className="mt-4"><ListenExampleCard bpm={audio.tempo} playing={audio.playing} detail={audio.count?(es?`Preparación: ${audio.count}`:`Count-in: ${audio.count}`):(es?'Escucha los tres compases en orden con el clic de referencia.':'Listen to the three measures in order with the reference click.')} onClick={()=>{setReference(null);audio.playing?audio.stop():void audio.play(notes)}}/></div>
+   <div className="mt-4"><ListenExampleCard bpm={audio.tempo} playing={audio.playing} detail={audio.count?(es?'Preparación':'Count-in'):(es?'Escucha los tres compases en orden con el clic de referencia.':'Listen to the three measures in order with the reference click.')} onClick={()=>{setReference(null);audio.playing?audio.stop():void audio.play(notes)}}/></div>
   </div>
  </section>
 }

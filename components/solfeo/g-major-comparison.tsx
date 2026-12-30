@@ -388,7 +388,7 @@ function ChordPanel({lesson,arpeggio,dominant,settings,showNames,children,compar
   <div className={styles.examplePlayback} ref={piano}>
    <ScalePianoReference kind="chord" notes={notes} active={active} onNote={play} onStop={stop}/>
    <ListenExampleCard bpm={player.tempoFor(score.bpm,key)} playing={player.playing} title={es?'Reproducir':'Play'}
-    detail={player.count?(es?'Cuenta previa · ':'Count-in · ')+player.count:comparison?root+' '+qualities[selected].name[es?0:1]:number}
+    detail={player.count?(es?'Cuenta previa':'Count-in'):comparison?root+' '+qualities[selected].name[es?0:1]:number}
     onClick={()=>player.playing?stop():void player.play(score,key,undefined,{key,bpm:score.bpm})}>{children}</ListenExampleCard>
    {player.error&&<p role="alert">{es?'No se pudo iniciar el sonido. Inténtalo de nuevo.':'Audio could not start. Try again.'}</p>}
   </div>
@@ -500,7 +500,7 @@ function Positions({lesson,arpeggio,dominant,settings,showNames}:PositionsProps)
     void demo.play([{pitch,frequency,beats:4,index}],{preview:true})
    }}/>
    <ListenExampleCard bpm={player.tempoFor(score.bpm,key)} playing={player.playing} title={es?'Reproducir':'Play'}
-    detail={player.count?(es?'Cuenta previa · ':'Count-in · ')+player.count:label(selected)} onClick={()=>choose(selected)}/>
+    detail={player.count?(es?'Cuenta previa':'Count-in'):label(selected)} onClick={()=>choose(selected)}/>
    {player.error&&<p role="alert">{es?'No se pudo iniciar el sonido. Inténtalo de nuevo.':'Audio could not start. Try again.'}</p>}
   </div>
  </section>

@@ -4,13 +4,14 @@ import {followTempo,type Singer} from '@/lib/solfeo/vocal-playback'
 import {useCallback,useEffect,useRef,useState} from 'react'
 import {pulseClicks, SUBDIVISION_PEAK} from '@/lib/solfeo/compound-subdivision'
 import {configureMetronomeClick,METRONOME_CLICK} from '@/lib/audio/metronome-click'
-import {BOOK_SOUND_STOP} from '@/lib/solfeo/book-playback'
+import {BOOK_SOUND_STOP,meterPulse} from '@/lib/solfeo/book-playback'
 import {balancePrompt,renderPianoPrompt} from '@/lib/solfeo/assessment-score'
 import {quizClickGrid,type QuizClickSettings} from '@/lib/quiz/audio-metronome'
 
 /** One AudioContext schedules preparation, decoded music and click; no media-event handoff. */
 export function useQuizAudio(src:string,settings:QuizClickSettings,tempo:number,audible:boolean,singer?:Singer,playbackTempo?:number,subdivide=false){
- const beatsPerBar=settings.beatsPerBar??4
+ const beatsPerBar=settings.beatsPerBar??meterPulse(settings.meter).beatsPerBar
+ const preparationSteps=beatsPerBar*(subdivide?3:1)
  const [playing,setPlaying]=useState(false),[count,setCount]=useState(0),[duration,setDuration]=useState(NaN),[loading,setLoading]=useState(false),[error,setError]=useState(false)
  const [position,setPosition]=useState(0)
  const ctxRef=useRef<AudioContext|null>(null),bufferRef=useRef<{src:string;buffer:AudioBuffer}|null>(null),generation=useRef(0)
@@ -69,8 +70,8 @@ export function useQuizAudio(src:string,settings:QuizClickSettings,tempo:number,
    const music=ctx.createBufferSource();music.buffer=rendered;music.connect(ctx.destination);music.start(musicStart,(from+embedded)*ratio);nodes.current.push(music)
    setPosition(prep?-1:from);clock.current={start:musicStart,offset:from,duration,ratio};setPlaying(true);setCount(prep?1:0)
    music.onended=()=>{if(token!==generation.current)return;offset.current=0;clock.current=null;clear()}
-   timer.current=setInterval(()=>{if(token===generation.current){setPosition(ctx.currentTime<musicStart?-1:from+(ctx.currentTime-musicStart)/ratio);setCount(ctx.currentTime<musicStart&&prep?Math.min(beatsPerBar,Math.max(1,1+Math.floor((ctx.currentTime-begin)/beat))):0)}},25)
+   timer.current=setInterval(()=>{if(token===generation.current){setPosition(ctx.currentTime<musicStart?-1:from+(ctx.currentTime-musicStart)/ratio);setCount(ctx.currentTime<musicStart&&prep?Math.min(preparationSteps,Math.max(1,1+Math.floor((ctx.currentTime-begin)*(subdivide?3:1)/beat))):0)}},25)
   }catch{if(token===generation.current){clear();setError(true)}}
- },[src,singer,settings.bpm,settings.beatTimes,settings.embeddedCountIn,beatsPerBar,tempo,playbackTempo,audible,subdivide,clear])
- return {playing,count,duration,loading,error,position,play,pause}
+ },[src,singer,settings.bpm,settings.beatTimes,settings.embeddedCountIn,beatsPerBar,tempo,playbackTempo,audible,subdivide,preparationSteps,clear])
+ return {playing,count,preparationSteps,duration,loading,error,position,play,pause}
 }

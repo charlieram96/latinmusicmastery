@@ -77,7 +77,7 @@ export function FirstIntervalDiagram({item,settings}:{item:IntervalExample;setti
    </figure>
   })}
   <ListenExampleCard playing={player.playing} bpm={player.tempo} onClick={()=>player.playing?player.stop():void listen()}
-   detail={player.count?(es?'Cuenta previa ':'Count-in ')+player.count:prime?(es?'Ascendente y descendente':'Ascending and descending'):(es?'Unísono':'Unison')}/>
+   detail={player.count?(es?'Cuenta previa':'Count-in'):prime?(es?'Ascendente y descendente':'Ascending and descending'):(es?'Unísono':'Unison')}/>
   {error&&<p role="alert">{es?'No se pudo reproducir el ejemplo. Vuelve a intentarlo.':'Could not play the example. Try again.'}</p>}
  </div>
 }

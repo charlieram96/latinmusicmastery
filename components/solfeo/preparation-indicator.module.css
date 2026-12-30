@@ -1,0 +1,48 @@
+.panel {
+  position: fixed;
+  z-index: 10000;
+  pointer-events: none;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(clamp(92px, 13dvh, 148px) + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .45rem 1.15rem;
+  width: max-content;
+  max-width: calc(100vw - 1.5rem);
+  padding: .45rem .65rem .45rem 1rem;
+  background: #24190ff7;
+  border: 1px solid #b47c4a;
+  border-radius: .9rem;
+  box-shadow: 0 4px 16px #0003;
+  font: 700 1rem/1.25 var(--font-montserrat, system-ui), sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #fff3de;
+}
+.beats {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .42rem;
+}
+.beats > span {
+  display: grid;
+  place-items: center;
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 50%;
+  color: #fff;
+  background: #4d3b2a;
+}
+.beats > span[aria-current] {
+  background: #ffa43c;
+  color: #1e1208;
+  outline: 1px solid #ffc580;
+}
+@media (max-width: 600px), (max-height: 480px) {
+  .panel {padding: .38rem .6rem; gap: .35rem .7rem; font-size: .88rem;}
+  .beats {gap: .27rem;}
+  .beats > span {width: 1.7rem; height: 1.7rem;}
+}

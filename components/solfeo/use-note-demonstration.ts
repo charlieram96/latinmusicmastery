@@ -99,7 +99,7 @@ export function useNoteDemonstration({subdivide=false,bpm=100,figureBpm,exampleK
      g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(level,at+Math.min(METRONOME_CLICK.attack,length/4));g.gain.setValueAtTime(level,at+length-Math.min(length*.2,.12));g.gain.linearRampToValueAtTime(0,at+length);o.connect(g);const disconnect=clickGate?connectExampleClick(ctx,g,output(ctx)):()=>{};if(!clickGate)g.connect(output(ctx));if(key&&elapsed>0)key.node.start(at,elapsed*key.node.playbackRate.value);else o.start(at);o.stop(at+length);voices.current.push(o);o.onended=()=>{o.disconnect();g.disconnect();disconnect()}}
    const later=(fn:()=>void,seconds:number)=>timers.current.push(setTimeout(fn,Math.max(0,(start+seconds-now)*1000)))
    setPlaying(true);ownsPlayback.current=!options.preview
-   if(ownsPlayback.current&&start>=now)publishBookPlayback({playing:true,beat:1,beatsPerBar,count:precount})
+   if(ownsPlayback.current&&start>=now)publishBookPlayback({playing:true,beat:1,beatsPerBar,count:precount,subdivision:subdivide?1:undefined})
    // Sustain concert C4 through the existing count-in, even for the lower vocal register.
    if(options.referenceC4&&precount)tone(lessonNote('C4').frequency,start,precount*beat,.16,'triangle')
    if(options.onFirstNote&&notes.length&&!notified)later(()=>{notified=true;options.onFirstNote?.()},cursor)
@@ -142,6 +142,9 @@ export function useNoteDemonstration({subdivide=false,bpm=100,figureBpm,exampleK
     const pulse=position%beatsPerBar+1
     if(!options.preview&&(preparing||metronome)){
      for(const [part,time] of pulseClicks(i*beat,beat,subdivide).entries()){
+      if(preparing&&part>0)later(()=>publishBookPlayback({
+       playing:true,beat:pulse,beatsPerBar,count:precount-i,subdivision:part+1
+      }),time)
       if(time<cursor-1e-8)tone(!part&&pulse===1?METRONOME_CLICK.accentHz:METRONOME_CLICK.beatHz,start+time,METRONOME_CLICK.duration,part?SUBDIVISION_PEAK:.08,'sine',!preparing)
      }
     }
@@ -149,7 +152,7 @@ export function useNoteDemonstration({subdivide=false,bpm=100,figureBpm,exampleK
      if(preparing)setCount(precount-i)
      setBeatNumber(preparing?0:pulse)
      if(!preparing)setMeasure(Math.floor(position/beatsPerBar))
-     publishBookPlayback({playing:true,beat:pulse,beatsPerBar,count:preparing?precount-i:0})
+     publishBookPlayback({playing:true,beat:pulse,beatsPerBar,count:preparing?precount-i:0,subdivision:preparing&&subdivide?1:undefined})
     },i*beat)
    }
    later(()=>setCount(0),precount*beat);later(()=>{stop();options.onComplete?.()},cursor)

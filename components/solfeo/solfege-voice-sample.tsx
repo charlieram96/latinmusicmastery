@@ -24,7 +24,7 @@ export function SolfegeVoiceSample({settings={},renderNotes}:{settings?:Demonstr
   <div className={s.controls} role="group" aria-label={es?'Sonido de las notas':'Note sound'}>
    <LessonSoundChoice/>
    <Button disabled={keyboard.playing} onClick={()=>void scale()}><Music2 size={17}/>{es?'Escuchar la escala':'Listen to the scale'}</Button>
-   {!!keyboard.count&&<span role="status">{es?'Preparación':'Count-in'} {keyboard.count}</span>}
+   {!!keyboard.count&&<span role="status">{es?'Preparación':'Count-in'}</span>}
    <Button variant="ghost" disabled={!keyboard.playing} onClick={()=>keyboard.stop()}><Square size={15}/>{es?'Detener':'Stop'}</Button>
   </div>
   <p className={s.hint}>{es?'Toca una nota para escucharla con el sonido elegido.':'Tap a note to hear it with the selected sound.'}</p>

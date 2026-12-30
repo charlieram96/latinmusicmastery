@@ -1,4 +1,6 @@
 'use client'
+import {PreparationIndicator} from '@/components/solfeo/preparation-indicator'
+import {meterPulse} from '@/lib/solfeo/book-playback'
 import {useSubdivision,SubdivisionStaff} from '@/components/solfeo/subdivision-control'
 
 import {hasTernaryBeats} from '@/lib/solfeo/compound-subdivision'
@@ -49,7 +51,7 @@ function ClipPlayer({src,metronome={},onHeads,staff}:AudioPromptProps) {
   const [showNames,setShowNames]=useState(true)
   const measured=/\/(module-one-exam-meter|duration-subdivision-16)\.wav$/.test(src)
   const clipSettings:QuizClickSettings=measured?{...metronome,bpm:60,beatsPerBar:4,embeddedCountIn:true}:dictation?{...metronome,bpm:96,beatsPerBar:dictation[1]==='4'?3:2,embeddedCountIn:true}:interval?{bpm:interval.bpm,beatTimes:interval.beatTimes}:metronome
-  const beatsPerBar=clipSettings.beatsPerBar??4
+  const beatsPerBar=clipSettings.beatsPerBar??meterPulse(clipSettings.meter).beatsPerBar
   const subdivision=useSubdivision(locale==='es',hasTernaryBeats(clipSettings.meter,beatsPerBar))
   const [click, setClick] = useState(true)
   const shared=useContext(LessonSoundSettings)
@@ -69,6 +71,7 @@ function ClipPlayer({src,metronome={},onHeads,staff}:AudioPromptProps) {
   const active=playing||sound.loading
   const toggle=()=>{if(active)sound.pause();else void sound.play()}
   return (<>
+    {sound.count>0&&<PreparationIndicator current={sound.count} total={sound.preparationSteps}/>}
     {staff&&<SubdivisionStaff control={subdivision.control(active)}>{staff}</SubdivisionStaff>}
     {sung&&showNames&&<div className="flex min-h-8 items-center justify-center" role="status" aria-live="polite" data-sounding-note-row="quiz">
       {notes.length>0&&<span className="rounded-full border border-primary px-3 text-base font-bold text-primary">
@@ -100,7 +103,7 @@ function ClipPlayer({src,metronome={},onHeads,staff}:AudioPromptProps) {
           />
         ))}
       </div>
-      <span className="text-xs tabular-nums text-muted-foreground">{sound.loading ? (locale==='es'?'Cargando audio…':'Loading audio…') : preparation.count ? `${locale==='es'?'Preparación':'Count-in'}: ${preparation.count} / ${beatsPerBar}` : playing ? t('dashboard.classViewer.quiz.audio.playing') : fmt(duration)}</span>
+      <span className="text-xs tabular-nums text-muted-foreground">{sound.loading ? (locale==='es'?'Cargando audio…':'Loading audio…') : preparation.count ? `${locale==='es'?'Preparación':'Count-in'}: ${preparation.count} / ${sound.preparationSteps}` : playing ? t('dashboard.classViewer.quiz.audio.playing') : fmt(duration)}</span>
       <div className="col-span-3 flex flex-wrap items-center gap-3 text-sm">
         {sung&&<LessonSoundChoice names={<label className="flex items-center gap-2"><input type="checkbox" checked={showNames} onChange={e=>setShowNames(e.target.checked)}/>{locale==='es'?'Mostrar nombres al sonar':'Show names during playback'}</label>}/>}
         <label className="flex items-center gap-2"><input type="checkbox" disabled={preparation.count>0} checked={click} onChange={e=>setClick(e.target.checked)}/>{locale==='es'?'Metrónomo':'Metronome'}</label>

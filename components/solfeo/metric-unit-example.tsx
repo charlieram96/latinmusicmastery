@@ -51,6 +51,6 @@ function MetricUnitFigure({kind,settings,notes,row}:{kind:string;settings:Demons
  </svg></div>
  <figcaption className="flex flex-col items-center gap-2">
  <ListenExampleCard bpm={demo.tempo} playing={demo.playing} onClick={()=>demo.playing?demo.stop():void demo.play(notes.map((n,i)=>({frequency:lessonNote('G4').frequency,beats:n.beats,index:row*10+i})),{minimumBeats:4})} detail={es?'Negra = 60 · Metrónomo durante todo el ejemplo · 4 tiempos de preparación':'Quarter = 60 · Metronome throughout · 4-beat count-in'}/>
- <span className="min-h-5 text-sm text-muted-foreground" aria-live="polite">{demo.playing?(demo.count?(es?`Preparación: ${demo.count}`:`Count-in: ${demo.count}`):(es?`Tiempo ${demo.beatNumber} de 4`:`Beat ${demo.beatNumber} of 4`)):''}</span>
+ <span className="min-h-5 text-sm text-muted-foreground" aria-live="polite">{demo.playing?(demo.count?(es?'Preparación':'Count-in'):(es?`Tiempo ${demo.beatNumber} de 4`:`Beat ${demo.beatNumber} of 4`)):''}</span>
  </figcaption></figure>
 }

@@ -1,3 +1,4 @@
+import { BookPreparation } from "@/components/solfeo/preparation-indicator";
 import { ReferencePitch } from "@/components/reference-pitch";
 import type { Metadata } from "next";
 import { Fredoka, Inter, Montserrat, Nunito } from "next/font/google";
@@ -74,6 +75,7 @@ export default async function RootLayout({
                 <PageLoadingProvider>
                   {children}
                   <ReferencePitch />
+                  <BookPreparation />
                 </PageLoadingProvider>
               </PlaysenseProvider>
             </CourseModeProvider>

@@ -126,7 +126,7 @@ function ListeningExample({tied,settings,es}:{tied:boolean; settings:Demonstrati
         title={tied ? (es?'Escuchar con síncopa':'Listen with syncopation') : (es?'Escuchar sin síncopa':'Listen without syncopation')}
         onClick={()=>demo.playing ? demo.stop() : void demo.play(phrase(tied))}/>
       <div className="min-h-6 text-sm text-muted-foreground" aria-live="polite">
-        {demo.count ? (es?`Preparación · ${demo.count}`:`Count-in · ${demo.count}`)
+        {demo.count ? (es?'Preparación':'Count-in')
           : demo.beatNumber ? (es?`Tiempo ${demo.beatNumber} de 4`:`Beat ${demo.beatNumber} of 4`)
           : <a href={`/audio/solfeo/sol4-${tied?'con':'sin'}-ligadura.mp3`} download aria-label={`${title} · MP3 · 80 BPM`}>
             {es?'Descargar audio':'Download audio'} · 80 BPM

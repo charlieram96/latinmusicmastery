@@ -67,6 +67,12 @@ it('counts one 3/4 measure, shares note/click timestamps, and stops both at the 
  clicks.forEach((at,i)=>expect(at).toBeCloseTo(origin+i*.25))
  expect(playback.count).toBe(3)
  expect(voices[from].start.mock.calls[0][0]).toBeCloseTo(origin+2.25)
+ for(let i=0;i<9;i++){
+  time=origin+.25*i+.01
+  act(()=>vi.advanceTimersByTime(20))
+  expect(states.at(-1)).toMatchObject({beat:1+Math.floor(i/3),subdivision:1+i%3,count:3-Math.floor(i/3)})
+  expect(playback.pulseIndex).toBeNull()
+ }
  time=origin+2.8;act(()=>vi.advanceTimersByTime(20))
  expect(playback.pulseIndex).toBe(0)
  act(()=>root.unmount());window.removeEventListener(BOOK_PLAYBACK_STATE,listener)

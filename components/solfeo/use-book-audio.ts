@@ -129,9 +129,20 @@ export function useBookAudio(volume=.7,onStart?:()=>void,targetBpm?:number,indep
     const marker=ctx.createOscillator(),silent=ctx.createGain();silent.gain.setValueAtTime(0,now);marker.connect(silent);silent.connect(ctx.destination)
     marker.onended=()=>{marker.disconnect();silent.disconnect();if(id===generation.current&&ticket===revision)stop()}
     marker.start(Math.max(now,start));marker.stop(end);voices.current.push(marker)
-    setPlaying(true);ownsPlayback.current=true;let previous=-1
+    setPlaying(true);ownsPlayback.current=true;let previous=-1,previousPart=-1
     let heardCount=-1
-    const tick=()=>{if(id!==generation.current||ticket!==revision)return;const elapsed=ctx.currentTime-start,t=elapsed-precount+origin;if(t>=score.duration){stop();return}const pulse=clicks.findLastIndex(p=>p.start<=elapsed);if(pulse!==previous||previous===-1){previous=pulse;const p=clicks[Math.max(0,pulse)];setCount(p.count);setPulseIndex(p.count===0?pulse-clicks[0].beatsPerBar:null);publishBookPlayback({playing:true,beat:p.beat,beatsPerBar:p.beatsPerBar,count:p.count,sourceId:vectorId})}if(trackSigns&&elapsed>=precount){
+    const tick=()=>{if(id!==generation.current||ticket!==revision)return;const elapsed=ctx.currentTime-start,t=elapsed-precount+origin;if(t>=score.duration){stop();return}const pulse=clicks.findLastIndex(p=>p.start<=elapsed);
+     const p=clicks[Math.max(0,pulse)]
+     // Use the same start and duration as the scheduled subdivision clicks.
+     const part=p.count&&example?.subdivide
+      ? 1+Math.max(0,Math.min(2,Math.floor((elapsed-p.start)*3/(precount/p.beatsPerBar))))
+      : 0
+     if(pulse!==previous||part!==previousPart){
+      previous=pulse;previousPart=part
+      setCount(p.count);setPulseIndex(p.count===0?pulse-clicks[0].beatsPerBar:null)
+      publishBookPlayback({playing:true,beat:p.beat,beatsPerBar:p.beatsPerBar,count:p.count,subdivision:part||undefined,sourceId:vectorId})
+     }
+     if(trackSigns&&elapsed>=precount){
       // The audio clock includes tempo changes. Use the current phrase only,
       // including attacks skipped by a suspended animation frame.
       const attacks=score.events.filter(e=>(!e.vectorId||e.vectorId===vectorId)&&e.start<=t)

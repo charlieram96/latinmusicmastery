@@ -57,7 +57,7 @@ export function RepeatRouteModel({kind='dcfine',onComplete}:{kind?:RepeatRoute;o
  </g>})}{(!repeated||firstBar===4)&&<path d="M975 112V160" stroke="currentColor" strokeWidth="4"/>}
  </svg>)}</div>
  <div className="flex flex-wrap justify-center gap-2" aria-label={es?'Orden de los compases':'Measure order'}>{route.order.map((bar,i)=><button key={i} type="button" className="rounded border border-orange-500 px-3 py-2" aria-current={active===i?'step':undefined} style={{background:active===i?'var(--notation-accent)':undefined,color:active===i?'#14100c':undefined}} onClick={()=>{audio.stop();setStep(i)}}>{bar+1}{i<silentBars?' · tacet':''}</button>)}</div>
- <div className="flex flex-wrap items-center justify-end gap-3"><button className="rounded-lg border border-orange-500 px-4 py-2" aria-label={es?'Escuchar recorrido':'Listen to route'} onClick={()=>audio.playing?audio.stop():void audio.play(repeatRouteAudio(kind),`route-${kind}`)}>{audio.playing?'■':'▶'}</button><span>{audio.tempoFor(75,'route-'+kind)} BPM</span><ExampleMetronome/><span role="status">{audio.count?`${es?'Preparación':'Count-in'}: ${audio.count}`:''}</span></div>
+ <div className="flex flex-wrap items-center justify-end gap-3"><button className="rounded-lg border border-orange-500 px-4 py-2" aria-label={es?'Escuchar recorrido':'Listen to route'} onClick={()=>audio.playing?audio.stop():void audio.play(repeatRouteAudio(kind),`route-${kind}`)}>{audio.playing?'■':'▶'}</button><span>{audio.tempoFor(75,'route-'+kind)} BPM</span><ExampleMetronome/><span role="status">{audio.count?(es?'Preparación':'Count-in'):''}</span></div>
  {onComplete&&<PracticeCompletionButton onClick={onComplete}>{es?'Ya practiqué el recorrido':'I practised the route'}</PracticeCompletionButton>}
  </section>
 }

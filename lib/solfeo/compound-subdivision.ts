@@ -6,8 +6,8 @@ export function hasTernaryBeats(meter?: string, beatsPerBar?: number) {
     && (beatsPerBar === undefined ? denominator !== 4 : beatsPerBar === units / 3)
 }
 
-/** Keep the primary beat and its accent intact. The extra clicks are audio
- * only, so they cannot advance the conductor, count-in or note highlighting. */
+/** Keep the primary beat and its accent intact. The additional clicks light up
+ * the preparation strip without advancing the conductor or the score. */
 export function pulseClicks(start: number, seconds: number, subdivide = false) {
   return subdivide
     ? [start, start + seconds / 3, start + seconds * 2 / 3]

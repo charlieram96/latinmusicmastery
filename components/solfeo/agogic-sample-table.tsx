@@ -61,7 +61,7 @@ export function AgogicSampleTable({html,mixed=false,articulation=false,ornaments
       </div>
       <div className="agogicBeats" aria-hidden="true">{Array.from({length:4},(_,bar)=><span key={bar}>{Array.from({length:4},(_,beat)=><i key={beat} data-active={pulse===bar*4+beat}>{beat+1}</i>)}</span>)}</div>
       {mixed&&<div className="mixedIntensity" aria-label={es?'Intensidad relativa del sonido':'Relative sound intensity'}><span>{es?'Intensidad':'Intensity'}</span><meter min={0} max={.4} value={gains?.[pulse??0]??0}/></div>}
-      <div className="agogicProgress">{active?(audio.count?(es?`Preparación · ${audio.count}`:`Count-in · ${audio.count}`):pulse!==null?`${es?'Compás':'Measure'} ${Math.floor(pulse/4)+1} · ♩ ≈ ${pulseTempo}`:''):'4/4 · 4 '+(es?'compases':'measures')}</div>
+      <div className="agogicProgress">{active?(audio.count?(es?'Preparación':'Count-in'):pulse!==null?`${es?'Compás':'Measure'} ${Math.floor(pulse/4)+1} · ♩ ≈ ${pulseTempo}`:''):'4/4 · 4 '+(es?'compases':'measures')}</div>
      </td>
     </tr>
    })}</tbody>

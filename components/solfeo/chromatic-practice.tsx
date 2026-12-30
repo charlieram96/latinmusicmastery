@@ -84,7 +84,7 @@ function Fragment({index,advance,skip}:{index:number;advance:()=>void;skip?:()=>
         <MeterTraceBoard label={title} strokes={strokes} height={166} width={width} autoFinish completedColor="var(--notation-accent)" onFinish={()=>setComplete(true)} onReset={()=>setComplete(false)}>{staff}</MeterTraceBoard>
       </div>:<svg data-standard-staff viewBox={`0 0 ${width} 166`} style={staffSize(staffDisplayWidth(width,12))}>{staff}</svg>}
     </div>
-    <ListenExampleCard playing={demo.playing} bpm={demo.tempo} title={es?'Escuchar ejemplo':'Listen to example'} detail={demo.count?(es?'Cuenta previa ':'Count-in ')+demo.count:'4/4'} onClick={()=>demo.playing?demo.stop():void play()}/>
+    <ListenExampleCard playing={demo.playing} bpm={demo.tempo} title={es?'Escuchar ejemplo':'Listen to example'} detail={demo.count?(es?'Cuenta previa':'Count-in'):'4/4'} onClick={()=>demo.playing?demo.stop():void play()}/>
     {error&&<p role="alert">{es?'No se pudo iniciar el audio. Inténtalo de nuevo.':'Audio could not start. Please try again.'}</p>}
     <PracticeCompletionButton disabled={!complete} onClick={advance} onSkip={skip}
       reminder={round.trace?(es?'Completa los trazos de los dos signos.':'Finish tracing both signs.'):(es?'Escucha el fragmento completo y cántalo a tu ritmo.':'Listen to the full phrase and sing it at your own pace.')}>

@@ -40,7 +40,7 @@ export function AccidentalPianoReference({kind,settings}:{kind:AccidentalPianoKi
  </g></svg></div>
  <p className={s.equivalence}>{flat?(es?'Si doble bemol = La natural: misma tecla y mismo sonido.':'B double flat = A natural: same key and same sound.'):(es?'Fa doble sostenido = Sol natural: misma tecla y mismo sonido.':'F double sharp = G natural: same key and same sound.')}</p>
  <div className={s.sequence}>{pitches.map((p,i)=><Button key={i} variant="outline" aria-pressed={demo.active===i} onClick={()=>void play(i)}>{i+1}. {labels[i]}{signature&&i===2?(es?' · vuelve la armadura':' · key signature returns'):''}</Button>)}</div>
- <div className={s.actions}><Button onClick={()=>demo.playing?demo.stop():void play()}>{demo.playing?(es?'Detener':'Stop'):(es?'Escuchar ejemplo':'Listen to example')}</Button><span>{demo.count?`${es?'Cuenta previa':'Count-in'}: ${demo.count}`:enharmonic?(es?'Toca las dos notas y compara su sonido.':'Tap both notes and compare their sound.'):(es?'ST = semitono cromático · T = tono. Toca las teclas para escucharlas.':'ST = chromatic half step · T = whole step. Tap keys to hear them.')}</span></div>
+ <div className={s.actions}><Button onClick={()=>demo.playing?demo.stop():void play()}>{demo.playing?(es?'Detener':'Stop'):(es?'Escuchar ejemplo':'Listen to example')}</Button><span>{demo.count?(es?'Cuenta previa':'Count-in'):enharmonic?(es?'Toca las dos notas y compara su sonido.':'Tap both notes and compare their sound.'):(es?'ST = semitono cromático · T = tono. Toca las teclas para escucharlas.':'ST = chromatic half step · T = whole step. Tap keys to hear them.')}</span></div>
  {error&&<p role="alert">{es?'No se pudo iniciar el sonido. Inténtalo de nuevo.':'Could not start audio. Please try again.'}</p>}
  </div></details>
 }
