@@ -3,8 +3,23 @@ import React,{act} from 'react'
 import {createRoot} from 'react-dom/client'
 import {it,expect,vi} from 'vitest'
 import {ReferencePitch} from '../reference-pitch'
-vi.mock('next/navigation',()=>({usePathname:()=>'/dashboard/course/solfeo-aplicado'}))
+const route=vi.hoisted(()=>({path:'/dashboard/course/solfeo-aplicado'}))
+vi.mock('next/navigation',()=>({usePathname:()=>route.path}))
 vi.mock('@/components/language-provider',()=>({useTranslation:()=>({locale:'es'})}))
+it('unmounts the piano and the kids star on leaving a course for the catalog',async()=>{
+ vi.stubGlobal('React',React);vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT',true)
+ const root=createRoot(document.createElement('div'))
+ try{
+  for(const path of ['/dashboard/course/solfeo-aplicado','/dashboard/courses','/admin/courses/solfeo-aplicado','/admin/courses/','/dashboard/course/timbal/class/1','/dashboard']){
+   route.path=path
+   await act(async()=>root.render(<ReferencePitch/>))
+   expect(!!document.querySelector('[data-reference-pitch]'),path).toBe(/solfeo-aplicado|timbal/.test(path))
+  }
+ }finally{
+  route.path='/dashboard/course/solfeo-aplicado'
+  act(()=>root.unmount());vi.unstubAllGlobals()
+ }
+})
 it.each(['classic','kids'])('plays and drags the reference in %s mode and follows fullscreen',async mode=>{
  document.documentElement.dataset.learningMode=mode
  vi.stubGlobal('React',React);vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT',true)

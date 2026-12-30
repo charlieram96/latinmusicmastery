@@ -11,8 +11,13 @@ import styles from './reference-pitch.module.css'
 
 /** One reference for every course shell, including fullscreen lesson surfaces. */
 export function ReferencePitch(){
- const pathname=usePathname(),{locale}=useTranslation(),es=locale==='es'
- const visible=pathname==='/solfeo-preview'||/^\/(dashboard|admin)\/(courses?|playsense)(\/|$)/.test(pathname??'')
+ const pathname=usePathname()
+ if(!pathname||!(pathname==='/solfeo-preview'||/^\/(dashboard|admin)\/(courses?\/[^/]+|playsense)(\/|$)/.test(pathname)))return null
+ return <CourseReferencePitch pathname={pathname}/>
+}
+
+function CourseReferencePitch({pathname}:{pathname:string}){
+ const {locale}=useTranslation(),es=locale==='es'
  const [position,setPosition]=useState({x:16,y:200}),[paused,setPaused]=useState(false),[dragging,setDragging]=useState(false)
  const button=useRef<HTMLButtonElement|null>(null),placement=useRef<{x:number;y:number;scroll:number}|null>(null)
  const scrollOffset=useRef(0)
@@ -106,7 +111,7 @@ export function ReferencePitch(){
    oscillator.start(start);oscillator.stop(end)
   }catch{if(request===version.current){setError(true);setPlaying(false)}}
  }
- if(!visible||!target)return null
+ if(!target)return null
  if(slot)return createPortal(<div data-reference-pitch className="cf-pitch">
   <button type="button" onClick={()=>void play()} aria-label={es?'Escuchar referencia de Do4, do central':'Hear reference pitch C4, middle C'} data-playing={playing}>
    <Star size={15} fill="currentColor" aria-hidden/>{es?'Do4':'C4'}
