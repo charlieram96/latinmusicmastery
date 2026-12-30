@@ -52,8 +52,8 @@ for(const world of ['classic','kids']){
   try{
    for(const locale of ['es','en']){
     mode.locale=locale
-    for(const id of ['m02-c01','m03-c14','m09-c04','m03-c02','m10-c03']){
-     const source=lesson(id,id==='m10-c03'?1:0)
+    for(const id of ['m02-c01','m03-c14','m09-c04','m03-c02','m10-c02']){
+     const source=lesson(id,id==='m10-c02'?3:0)
      const blocks=source.blocks.filter(b=>b.text?.includes('<table')||b.kind==='reference')
      await act(async()=>root.render(<ManualBookPage key={id} page={{...source,blocks}} settings={{bpm:100}}/>))
      expect(host.querySelectorAll('details table'),id).toHaveLength(1)

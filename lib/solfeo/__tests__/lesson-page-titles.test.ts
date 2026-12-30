@@ -3,7 +3,21 @@ import {readFileSync} from 'node:fs'
 import {lessonPageOrder,lessonPageTitles} from '../lesson-page-titles'
 import {moduleOneTeachingLessons} from '../module-one-assessment'
 import en from '../book-en.json'
+import search from '../course-search-index.json'
 describe('shared lesson page navigation',()=>{
+ it.each(['course/book-audit/local-solfeo-', 'infantil-course/books/local-solfeo-kids-'])('keeps the clef comparison in 9.2 and goes directly to two parts on 9.3 page 3 (%s)',prefix=>{
+  const {pages,module,number}=JSON.parse(readFileSync('local-artifacts/solfeo-'+prefix+'m10-c03.json','utf8'))
+  const titles:string[]=pages.map((p:{title:string})=>p.title)
+  const menu=lessonPageTitles(titles,module,number,true)
+  expect(menu).toHaveLength(7)
+  expect(menu.slice(1,3)).toEqual(['La llave y el pulso común','Ocho compases · dos voces'])
+  expect(menu).not.toContain('Do central en todas las claves')
+  const entries=search['local-solfeo-kids-m10-c03']
+  expect(entries.map(entry=>entry.es[0])).toEqual(titles)
+  expect(entries.map(entry=>entry.en[0])).toEqual(titles.map(title=>(en as Record<string,string>)[title]))
+  const previous=JSON.parse(readFileSync('local-artifacts/solfeo-'+prefix+'m10-c02.json','utf8'))
+  expect(previous.pages[3].blocks).toContainEqual({type:'applied-clefs',kind:'reference'})
+ })
  it.each(['course/book-audit/local-solfeo-', 'infantil-course/books/local-solfeo-kids-'])('opens 8.1 with measure repeats and keeps the rests together in 2.6 (%s)',prefix=>{
   const read=(id:string)=>JSON.parse(readFileSync('local-artifacts/solfeo-'+prefix+id+'.json','utf8'))
   const durations=read('m02-c05'), repeats=read('m09-c01')
