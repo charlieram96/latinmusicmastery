@@ -11600,16 +11600,16 @@
       "bytes": 1592645
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m03-c04.json": {
-      "sha": "1a884cbe334760c1c08defbf5a2609a88724c72664f252903391577a6cbb0375",
+      "sha": "a86355b06d00d2efb084cacd8762886729b9eec7677915a6e1df11fb61c5c061",
       "bucket": "playsense-studio-scores",
-      "key": "releases/solfeo-key-signatures-module-four/1a884cbe334760c1/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m03-c04.json.zip",
+      "key": "releases/solfeo-signs-mz0HJ6vF/a86355b06d00d2ef/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m03-c04.json.zip",
       "bytes": 191214
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m03-c05.json": {
-      "sha": "1d4484958974022fc78bbb90855d6ae449a0ab06146b91052892bc329000a611",
+      "sha": "2684c824df972c420cedc2ce48068bd8dfca3c4214ae2b236412576107023511",
       "bucket": "playsense-studio-scores",
-      "key": "releases/solfeo-key-signatures-module-four/1d4484958974022f/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m03-c05.json.zip",
-      "bytes": 4302396
+      "key": "releases/solfeo-signs-mz0HJ6vF/2684c824df972c42/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m03-c05.json.zip",
+      "bytes": 4302402
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m03-c06.json": {
       "sha": "c5b508f2e3e2dfda522d4ac7b4d5ab77a08db62d3a470d69cbf3ec020d93da83",
@@ -11984,16 +11984,16 @@
       "bytes": 308700
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m09-c05.json": {
-      "sha": "0ee2cf212ec31a31bca948c7613e1bdb025b435a4198051e1e68f30c6dffbadd",
+      "sha": "3cb9caca58761d710e6c46c280d9263817915271547427bffdafec0eabfd4719",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-12-11-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m09-c05.json.zip",
-      "bytes": 250513
+      "key": "releases/solfeo-signs-mz0HJ6vF/3cb9caca58761d71/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m09-c05.json.zip",
+      "bytes": 250797
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m09-c06.json": {
-      "sha": "dcec3c742ab5182a6601a3643a1ffd6ded6e688f7d6176740544ddbc731275f9",
+      "sha": "84211122f752cb2a8077b4faf0077a809b681dece5a866bed4535810b9006343",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-12-11-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m09-c06.json.zip",
-      "bytes": 42086
+      "key": "releases/solfeo-signs-mz0HJ6vF/84211122f752cb2a/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m09-c06.json.zip",
+      "bytes": 42715
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m10-c01.json": {
       "sha": "bdb90c6c12fdb0bcefd697e7fd26cc315e37271773aa45f57879438e9ed4c2d5",
@@ -12158,16 +12158,16 @@
       "bytes": 130747
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m11-c22.json": {
-      "sha": "85960509ce4971d3325d82d8443530ca4a1d93726dfe206522642a44d6405f5c",
+      "sha": "9c8db1d0ab002ab9cb25d4ccd324abf6b518d5709322d8458cc32a70ae9c1af5",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-12-11-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m11-c22.json.zip",
-      "bytes": 123079
+      "key": "releases/solfeo-signs-mz0HJ6vF/9c8db1d0ab002ab9/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m11-c22.json.zip",
+      "bytes": 123683
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m11-c23.json": {
-      "sha": "9872b6e7ce180839cf6a8e8c27b7172ce37297333a3812b17fd0cd92dcf59de9",
+      "sha": "5d9d5455f5393ad16274a475a1eb0e8ab97e5782c433af899b1b6c74818032d0",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-12-11-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m11-c23.json.zip",
-      "bytes": 157029
+      "key": "releases/solfeo-signs-mz0HJ6vF/5d9d5455f5393ad1/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m11-c23.json.zip",
+      "bytes": 157468
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m11-c24.json": {
       "sha": "41be9c7391c11ced3286883d52cec83ab7ac244fed7c790498208a3dce552e66",
@@ -12200,10 +12200,10 @@
       "bytes": 163511
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m11-c29.json": {
-      "sha": "52bf8da93fd4f15549a8232498fc07c2f1a012cfa474f88d39011bc3caaf3974",
+      "sha": "df0b644549c75e016c811e8e23ff8b92be3b7a80cea283866bb072b198a1adf1",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-12-11-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m11-c29.json.zip",
-      "bytes": 161409
+      "key": "releases/solfeo-signs-mz0HJ6vF/df0b644549c75e01/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m11-c29.json.zip",
+      "bytes": 162035
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m11-c30.json": {
       "sha": "3140d615b7bb710f9745ba6bd02e686a6733adbd80e1dcaa821d11250de09993",
@@ -12230,10 +12230,10 @@
       "bytes": 153744
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m11-c34.json": {
-      "sha": "bc70f7417f80be8da7a8bccf7de09b59cf52814f218765b308de4ea3a1211924",
+      "sha": "a3aeb62b72ead185a94f9ba56dc1340ad20296e953e3c26409fccbfd2a3e3c9f",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-12-11-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m11-c34.json.zip",
-      "bytes": 127110
+      "key": "releases/solfeo-signs-mz0HJ6vF/a3aeb62b72ead185/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m11-c34.json.zip",
+      "bytes": 127800
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m11-c35.json": {
       "sha": "12f2c43e2cba989e42ce3b43264a5aea619bf16f393dc448cfebdc98a6150fe8",
@@ -12254,10 +12254,10 @@
       "bytes": 152904
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m11-c38.json": {
-      "sha": "49fbb6bc4f140c8271ddcce204adae074cd186430d08631d1d6eefefa9784964",
+      "sha": "9ec17200c542310b31b1dbc3bb7d603a42243753b2c94fe57c8224fe1ac35084",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-12-11-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m11-c38.json.zip",
-      "bytes": 167999
+      "key": "releases/solfeo-signs-mz0HJ6vF/9ec17200c542310b/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m11-c38.json.zip",
+      "bytes": 168595
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m11-c39.json": {
       "sha": "474df7ebce2d708b49fbe48d5ccd0322509d0a65d8d82b1f329dd944f9901299",
@@ -12266,16 +12266,16 @@
       "bytes": 119043
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m11-c40.json": {
-      "sha": "d64af86deb2fe4d05634d7f03b1fb4b1d12516bab0834d643c987b2b52989e24",
+      "sha": "cd6a11486f0148f863e4aa0fa6390e19df0649005a4125763e763da0abd8c199",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-12-11-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m11-c40.json.zip",
-      "bytes": 149136
+      "key": "releases/solfeo-signs-mz0HJ6vF/cd6a11486f0148f8/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m11-c40.json.zip",
+      "bytes": 149618
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m11-c41.json": {
-      "sha": "1c746d46e6fd958b029458e359466cdff21536d603370506bbbd7cb30a50088a",
+      "sha": "48337af719357291677f597a5b41bbfc87690cce2693a5e062e607f98b7da935",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-12-11-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m11-c41.json.zip",
-      "bytes": 164103
+      "key": "releases/solfeo-signs-mz0HJ6vF/48337af719357291/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m11-c41.json.zip",
+      "bytes": 164708
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m11-c42.json": {
       "sha": "8c759cc03f3e86fb4f4d54e7dcc40309c7bc3f19c1350e197c20ba7069156cd4",
@@ -12470,16 +12470,16 @@
       "bytes": 1592617
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m03-c04.json": {
-      "sha": "671bbf11b6019008f312fb101871789c586d7f7fd83e3b9696d6b834c649372b",
+      "sha": "737cdb123a33fb7c3aa959f2a23401949ed327f33476dd47f692241fee54751b",
       "bucket": "playsense-studio-scores",
-      "key": "releases/solfeo-key-signatures-module-four/671bbf11b6019008/local-artifacts/solfeo-course/book-audit/local-solfeo-m03-c04.json.zip",
+      "key": "releases/solfeo-signs-mz0HJ6vF/737cdb123a33fb7c/local-artifacts/solfeo-course/book-audit/local-solfeo-m03-c04.json.zip",
       "bytes": 192483
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m03-c05.json": {
-      "sha": "52aa05d03221b5ddc0d647ed7314b20bf00c66cdc35fb0b3bf5a2b4975374d0b",
+      "sha": "3a904d45e8ae505d7da56830fd054c4b01cb443083e88e216d0571c6af9239f1",
       "bucket": "playsense-studio-scores",
-      "key": "releases/solfeo-key-signatures-module-four/52aa05d03221b5dd/local-artifacts/solfeo-course/book-audit/local-solfeo-m03-c05.json.zip",
-      "bytes": 4308756
+      "key": "releases/solfeo-signs-mz0HJ6vF/3a904d45e8ae505d/local-artifacts/solfeo-course/book-audit/local-solfeo-m03-c05.json.zip",
+      "bytes": 4308762
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m03-c06.json": {
       "sha": "f74567da1385669f073ba61b9a3603564481eed9dc66ac6548cd76efca82bf75",
@@ -12824,10 +12824,10 @@
       "bytes": 50236
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m07-c04.json": {
-      "sha": "8abf4e2c64d90b40174e5e5d4514fe9e7243bf0c88b68bba0b9744cbf2537117",
+      "sha": "30f48f276bbf8320629e46c88389409a1b0a8142addd20317e05c6d8681140d4",
       "bucket": "playsense-studio-scores",
-      "key": "releases/solfeo-study-sources-v86uFDyZ/8abf4e2c64d90b40/local-artifacts/solfeo-course/book-audit/local-solfeo-m07-c04.json.zip",
-      "bytes": 541969
+      "key": "releases/solfeo-signs-mz0HJ6vF/30f48f276bbf8320/local-artifacts/solfeo-course/book-audit/local-solfeo-m07-c04.json.zip",
+      "bytes": 542201
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m07-c05.json": {
       "sha": "2a7902adbca07470ce8f74bd7e67ce045e8dd125503ee0f0ea2bc6956d91a432",
@@ -12914,16 +12914,16 @@
       "bytes": 308672
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m09-c05.json": {
-      "sha": "0806b7855e477ab5bb515966d900f74d54ed28ae8babafbfdc444f064f4dbd8a",
+      "sha": "906e4b4a153ab4fb4232aacedd1d0578e3b7188575725473d85610c74eacf98f",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-12-11-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m09-c05.json.zip",
-      "bytes": 250485
+      "key": "releases/solfeo-signs-mz0HJ6vF/906e4b4a153ab4fb/local-artifacts/solfeo-course/book-audit/local-solfeo-m09-c05.json.zip",
+      "bytes": 250769
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m09-c06.json": {
-      "sha": "86e8ab1825376b25497dc94e6b2d71b62a6cde55bf6cacc4dd23f5bdcc6a68dd",
+      "sha": "a5916cbf883fe52924cd161a76778a71815b6ad69adad71d9ad23ffe0b7cb8cf",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-12-11-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m09-c06.json.zip",
-      "bytes": 42058
+      "key": "releases/solfeo-signs-mz0HJ6vF/a5916cbf883fe529/local-artifacts/solfeo-course/book-audit/local-solfeo-m09-c06.json.zip",
+      "bytes": 42687
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m09-c07.json": {
       "sha": "98112049f86ac24c051dc67cb91b6ea3d75a74b1e87339af82cd05ab12b0fb01",
@@ -12932,10 +12932,10 @@
       "bytes": 90964
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m09-c08.json": {
-      "sha": "183330ca84874990d5db2a5ca59b35cf08d7f145d3a4ad542e3a39da8ad14a04",
+      "sha": "ed18f102c9d524ffb9f67f3414dc29e144eefafd205fb8098889cd0b6d028c4a",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-12-11-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m09-c08.json.zip",
-      "bytes": 25105
+      "key": "releases/solfeo-signs-mz0HJ6vF/ed18f102c9d524ff/local-artifacts/solfeo-course/book-audit/local-solfeo-m09-c08.json.zip",
+      "bytes": 25734
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m10-c01.json": {
       "sha": "23238ada2b0e95cc0dc760aac30936e81a81b24909dd270d779408d6712a2260",
@@ -13112,16 +13112,16 @@
       "bytes": 130696
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m11-c22.json": {
-      "sha": "72d7c92794a618d3907a5abbf5d102a7c002b8f5080e6413dd7dbe649e5f7704",
+      "sha": "503fa3bbf9280a39812319c13d3e8697a50c61d45c6d554316727b1cf4ae311d",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-12-11-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m11-c22.json.zip",
-      "bytes": 123028
+      "key": "releases/solfeo-signs-mz0HJ6vF/503fa3bbf9280a39/local-artifacts/solfeo-course/book-audit/local-solfeo-m11-c22.json.zip",
+      "bytes": 123632
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m11-c23.json": {
-      "sha": "c7e275080dcc4284752c6323cc0efbe0777cacbcb8336f951745dcdcafabd7a6",
+      "sha": "6aa032ab6223310640215b13416dc289f8ab9d6d603abc8accda4219b3c079fb",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-12-11-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m11-c23.json.zip",
-      "bytes": 156978
+      "key": "releases/solfeo-signs-mz0HJ6vF/6aa032ab62233106/local-artifacts/solfeo-course/book-audit/local-solfeo-m11-c23.json.zip",
+      "bytes": 157417
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m11-c24.json": {
       "sha": "6ccdc6a5ee48cf24d13b69bee42707058bfad00ce9afeabd918da267a757e541",
@@ -13154,10 +13154,10 @@
       "bytes": 163460
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m11-c29.json": {
-      "sha": "d73970f1e37ab8568d872412913d8de3b5ee71dee17146377917efe5656d0f7b",
+      "sha": "26708f3cf305726de668270d4624aeb9df21562c6f68bb064fd9447def1844af",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-12-11-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m11-c29.json.zip",
-      "bytes": 161358
+      "key": "releases/solfeo-signs-mz0HJ6vF/26708f3cf305726d/local-artifacts/solfeo-course/book-audit/local-solfeo-m11-c29.json.zip",
+      "bytes": 161984
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m11-c30.json": {
       "sha": "5010b6ac82ac24278356d6b89911c8500030c3530cf55fcf99dd47b036ddd994",
@@ -13184,10 +13184,10 @@
       "bytes": 153693
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m11-c34.json": {
-      "sha": "bcfc7c89031ed64c9c0cbf3d804ef4ba82abf6532f686fc290a59c3c741b203a",
+      "sha": "78a4d1c3669b13cf94c6718cb3e2fd2b5715b63fcc8c34aeb8c4c316885efe4f",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-12-11-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m11-c34.json.zip",
-      "bytes": 127059
+      "key": "releases/solfeo-signs-mz0HJ6vF/78a4d1c3669b13cf/local-artifacts/solfeo-course/book-audit/local-solfeo-m11-c34.json.zip",
+      "bytes": 127749
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m11-c35.json": {
       "sha": "d0a027569ee0dcae1d3a04b7fa64b29a0268d50c67c6accfa5420f20e1fb4d88",
@@ -13208,10 +13208,10 @@
       "bytes": 152853
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m11-c38.json": {
-      "sha": "1ab770a4d0a0fe33c31c7e7d950c154d21fb42bea35f8f7eb4d81bf33932a7ae",
+      "sha": "73e1d13224f17cd586e53e8cb33492b9069f25764f22b9f7cdcf4a1623300c65",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-12-11-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m11-c38.json.zip",
-      "bytes": 167948
+      "key": "releases/solfeo-signs-mz0HJ6vF/73e1d13224f17cd5/local-artifacts/solfeo-course/book-audit/local-solfeo-m11-c38.json.zip",
+      "bytes": 168544
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m11-c39.json": {
       "sha": "01d7266a63df3ae4fa5c32c531e7c584d09efd5c4267a41d6eb0981d8014341d",
@@ -13220,16 +13220,16 @@
       "bytes": 118992
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m11-c40.json": {
-      "sha": "ae285142b0336b162146afeca5ad9cabbc674b6bda8b145a9e5d2d20a44d6d4c",
+      "sha": "ebaff56f98b0ba7f61fabe887dbeed06e808977be4988e48fc8a6c2979edd144",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-12-11-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m11-c40.json.zip",
-      "bytes": 149085
+      "key": "releases/solfeo-signs-mz0HJ6vF/ebaff56f98b0ba7f/local-artifacts/solfeo-course/book-audit/local-solfeo-m11-c40.json.zip",
+      "bytes": 149567
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m11-c41.json": {
-      "sha": "c06e334ae83e5be0d248870bea3f19f991c6fac400795cf0edfa3beeb9a22692",
+      "sha": "c1bb2a5bcc1d62844ea29bc6aeec039541575f2aa53bc33cc83cddfa1aa53211",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-12-11-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m11-c41.json.zip",
-      "bytes": 164052
+      "key": "releases/solfeo-signs-mz0HJ6vF/c1bb2a5bcc1d6284/local-artifacts/solfeo-course/book-audit/local-solfeo-m11-c41.json.zip",
+      "bytes": 164657
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m11-c42.json": {
       "sha": "2ad0fbd99bd2678a073e4ee53e1bf7fdfc8e1369ef45607f7c969a6e39986520",
@@ -15212,10 +15212,10 @@
       "bytes": 326
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m03-c14.json": {
-      "sha": "89d8a270704338e30eadfdf055b2b03db61d9e0f74b75dc7bc866783e35e5621",
+      "sha": "9648813b7481bce8ccb21ab79571d19d11c3ab432464b265fdb26d68fb4bdf77",
       "bucket": "playsense-studio-scores",
-      "key": "releases/solfeo-chromatic-octaves-practice/89d8a270704338e3/local-artifacts/solfeo-course/book-audit/local-solfeo-m03-c14.json.zip",
-      "bytes": 202969
+      "key": "releases/solfeo-signs-mz0HJ6vF/9648813b7481bce8/local-artifacts/solfeo-course/book-audit/local-solfeo-m03-c14.json.zip",
+      "bytes": 202901
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m05-c20.json": {
       "sha": "0489c1184102cac536920a2845dd10f34a175826abc09e9e07e53300ed976f65",
@@ -15308,10 +15308,10 @@
       "bytes": 354
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m03-c14.json": {
-      "sha": "4e980300c4ea7c76e6438d85f2f14549e71246144409dcb3e592dc25acff8875",
+      "sha": "6245a2f31be34ce0133c063a7b0739773cedcffb7ff35fafe372af0baf642f10",
       "bucket": "playsense-studio-scores",
-      "key": "releases/solfeo-chromatic-octaves-practice/4e980300c4ea7c76/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m03-c14.json.zip",
-      "bytes": 202997
+      "key": "releases/solfeo-signs-mz0HJ6vF/6245a2f31be34ce0/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m03-c14.json.zip",
+      "bytes": 202929
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m05-c20.json": {
       "sha": "c5e99ff1824d8db014c342af423dbb0d7db8157473ff594baeff4b35e1e16321",
@@ -17000,10 +17000,10 @@
       "bytes": 113280
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m11-c50.json": {
-      "sha": "f6b50113151942851b16523b1279c492b7fc4097fbfdada9adc28cf8484a6310",
+      "sha": "7ae92bb1c7fffb892374d852192631a2b2d0fda12c1930fb8da78c8dc38b45d5",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-12-11-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m11-c50.json.zip",
-      "bytes": 70996
+      "key": "releases/solfeo-signs-mz0HJ6vF/7ae92bb1c7fffb89/local-artifacts/solfeo-course/book-audit/local-solfeo-m11-c50.json.zip",
+      "bytes": 70989
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m11-c51.json": {
       "sha": "615e54eccac8dd5883267dee8ed5970484646048f020858263b9114f1500d1ab",
@@ -17030,10 +17030,10 @@
       "bytes": 132682
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m11-c55.json": {
-      "sha": "c66384ce3ef7409d38f729234bee8754cb37139f06d3e4d8ba9c06303ea96525",
+      "sha": "0fdc98d7bec4d79e0565afdd641cadfb9e26d69aa10c4cda390762b3261d4a10",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-12-11-solfeo/local-artifacts/solfeo-course/book-audit/local-solfeo-m11-c55.json.zip",
-      "bytes": 124051
+      "key": "releases/solfeo-signs-mz0HJ6vF/0fdc98d7bec4d79e/local-artifacts/solfeo-course/book-audit/local-solfeo-m11-c55.json.zip",
+      "bytes": 124325
     },
     "local-artifacts/solfeo-course/book-audit/local-solfeo-m11-c56.json": {
       "sha": "d5e432300c2f72c3542a1aa600837657cd7d4b05346ca986b81cd7e0676571a6",
@@ -17138,10 +17138,10 @@
       "bytes": 54664
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m11-c50.json": {
-      "sha": "c133d32f211b7b7936f0dab7f74e3a78edd1c1a2fc2882fe356fcfcb90e21706",
+      "sha": "f6d75cdbdd8014f8cdfc24e80b21547d175427b9c2e17f86d602d2f7ab64779a",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-12-11-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m11-c50.json.zip",
-      "bytes": 71047
+      "key": "releases/solfeo-signs-mz0HJ6vF/f6d75cdbdd8014f8/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m11-c50.json.zip",
+      "bytes": 71040
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m11-c54.json": {
       "sha": "1d5010ca050aa921a9fdce933c6bcde275568609f289fc63b254cb70ef261ecc",
@@ -17156,10 +17156,10 @@
       "bytes": 104806
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m11-c55.json": {
-      "sha": "30ba23de880e2d9ac32eca64c6cce8dade49d2852b01d3039eaae9a6a13df1ba",
+      "sha": "329db4e2e43eaa534008b4d014371bd2e93d04d2efa6714d19d3a2dd9b649390",
       "bucket": "playsense-studio-scores",
-      "key": "releases/2026-12-11-solfeo/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m11-c55.json.zip",
-      "bytes": 124102
+      "key": "releases/solfeo-signs-mz0HJ6vF/329db4e2e43eaa53/local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m11-c55.json.zip",
+      "bytes": 124376
     },
     "local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m11-c56.json": {
       "sha": "31a2888e2fc4a35646f58f673654e605652601ee0acafe8044138551e95f7893",

@@ -27,6 +27,7 @@ export function markedTempoBpm(mark?:string){
 // of a sounding note (staccato, rubato and rests can all shorten an attack).
 type WrittenNote = {dur?: number; mark?: string | null; tuplet?: readonly number[] | null}
 export type ReadingRow = {
+  repeatStart?: boolean
   title?: string
   tempo?: string
   key?: number

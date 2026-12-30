@@ -48,8 +48,14 @@ def vector(b):
  original_width=ns['CW'];width=ns['W']
  if b['kind']=='score':
   for row in b.get('rows',[]):
-   if row.get('bars') and not any(row.get(k) for k in ('noteOffsets','alignBeats','equivalentPair','centerWholeMeasures')):
-    needed=90+abs(row.get('key',0))*6+sum(18+sum(ns['engraving_gaps'](bar,row.get('space',8),row.get('key',0))) for bar in row['bars'])
+   if row.get('bars') and not any(row.get(k) for k in ('noteOffsets','alignBeats','equivalentPair')):
+    # A centered whole note needs room for the accidental on its left
+    # without shifting the head or its interval guides off center.
+    if row.get('centerWholeMeasures'):
+     if max(ns['engraving_pads'](row))<17:continue
+     content=42*len(row['bars'])
+    else:content=sum(ns['engraving_widths'](row))
+    needed=90+abs(row.get('key',0))*6+content+(16 if row.get('repeatStart') else 0)
     ns['CW']=max(ns['CW'],needed)
   width=ns['CW']+2*ns['M']
  h=b.get('height',160)+24;c=SVGCanvas(h);ns['c']=c;hits=[];old=ns['note']

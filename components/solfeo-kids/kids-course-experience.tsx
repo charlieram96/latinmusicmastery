@@ -1,4 +1,5 @@
 'use client'
+import { repertoireTitle } from '@/lib/solfeo/hybrid'
 import {EarStudio} from '@/components/solfeo/ear-studio'
 import {EarPage,earPractices,EarQuiz} from '@/components/solfeo/ear-training'
 import earStyles from '@/components/solfeo/ear-training.module.css'
@@ -83,6 +84,10 @@ export function KidsCourseExperience({resume,book,quiz,exercise,headerContext,we
  const kids=useLearningMode()==='kids'
  const authored=useMemo(()=>activities?.map(activity=>function Practice(props:{onComplete:()=>void}){return <AuthoredPractice activity={activity} {...props}/>}),[activities])
  const ear=isEarTraining(book.id)
+ if(book.displayModule===10&&!kids){
+  if(welcome)welcome={...welcome,lessons:welcome.lessons.map((title,i)=>repertoireTitle(title,false,'10.'+(i+1)))}
+  else headerContext={...headerContext,title:repertoireTitle(headerContext.title,false)}
+ }
  const welcomeNumber=ear?(kids?12:11):book.chapterModule??book.module
  const theme=adventureThemes[ear?11:welcomeNumber-1]??adventureThemes[0]
  const context={...headerContext,earMap:ear&&!welcome?'?module='+earId:undefined,title:ear&&!welcome?welcomeNumber+'.'+book.number+' · '+book.title:headerContext.title,courseTitle:es?`Solfeo Aplicado · Mundo ${kids?'infantil':'clásico'}`:`Applied Solfege · ${kids?'Kids':'Classic'} world`}

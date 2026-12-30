@@ -306,20 +306,41 @@ def interval_path(card,top,height=120,compact=False):
         for i in range(0,len(xs)-2,2):
             a=xs[i]+4;z=xs[i+2]+2;tby=by-14;c.setStrokeColor(ORANGE);c.line(a,tby,z,tby);c.line(a,tby+2,a,tby);c.line(z,tby,z,tby+2);label('T',(a+z)/2,tby-8,6.3,ORANGE,True,True)
 
+def engraving_pads(row):
+    # The accidental glyph starts 12 units before the head. Keep another
+    # five clear of the barline, including after a local key change.
+    pads=[];fifths=row.get('key',0)
+    for i,bar in enumerate(row.get('bars') or [row.get('events',[])]):
+        fifths=row.get('keyChanges',{}).get(str(i),fifths)
+        first=bar[0] if bar else {}
+        pitch=first.get('pitch','')
+        shown=pitch and not first.get('rest') and (first.get('showAcc') or
+            pitch[1:-1].replace('n','')!=key_map(fifths).get(pitch[0],''))
+        pad=row.get('notePadding',7)
+        pads.append(max(pad,17) if shown and (i or row.get('repeatStart')) else pad)
+    return pads
+
 def engraving_gaps(events, sp=8, fifths=0):
     # A rhythmic space must also fit the head, dot and the next accidental.
     result=[];seen={};shown=[]
     for e in events:
         pitch=e.get("pitch", "")
-        accidental=pitch[1:-1]
+        accidental=pitch[1:-1].replace('n','')
         slot=pitch[:1]+pitch[-1:]
-        shown.append(bool(pitch) and (e.get("showAcc") or accidental!=seen.get(slot,key_map(fifths).get(pitch[:1],""))))
-        seen[slot]=accidental
+        shown.append(bool(pitch) and not e.get('rest') and (e.get("showAcc") or accidental!=seen.get(slot,key_map(fifths).get(pitch[:1],""))))
+        if not e.get('rest'):seen[slot]=accidental
     for i,e in enumerate(events):
         next_event=events[i+1] if i+1<len(events) else {}
         accidental=shown[i+1] if i+1<len(events) else False
         result.append(sp*(2.1 + (.65 if e.get('dot') or e.get('dots') else 0) + (1.1 if accidental else 0) + (.8 if next_event.get('grace') else 0)))
     return result
+
+def engraving_widths(row):
+    fifths=row.get('key',0);widths=[]
+    for i,(bar,pad) in enumerate(zip(row['bars'],engraving_pads(row))):
+        fifths=row.get('keyChanges',{}).get(str(i),fifths)
+        widths.append(pad+11+sum(engraving_gaps(bar,row.get('space',8),fifths)))
+    return widths
 
 def articulation_y(row,index,staff_bottom,space):
     events=[e for bar in row.get('bars',[row.get('events',[])]) for e in bar]
@@ -392,6 +413,14 @@ def score_row(r,top):
         label(str(b),M+off+5,yy+sp-size*.35,size,INK,True,True);off+=23
     if r.get('tempo'):label(r['tempo'],M+off,yy+sp*4+14,8,GRAY)
     start=M+off+12;end=M+staff_width
+    if r.get('repeatStart'):
+        # Mirror the closing sign after the clef, key and time signature.
+        x=start-6
+        c.setStrokeColor(INK);c.setLineWidth(2);c.line(x,yy,x,yy+sp*4)
+        c.setLineWidth(.7);c.line(x+5,yy,x+5,yy+sp*4)
+        c.setFillColor(INK)
+        for dy in (sp*1.5,sp*2.5):c.circle(x+10,yy+dy,1.4,fill=1,stroke=0)
+        start+=16
     positions=[]
     bars=r.get('bars')
     groups=bars or [r.get('events',[])]
@@ -403,14 +432,15 @@ def score_row(r,top):
     bar_weights=[1 for _ in groups]
     if r.get('proportionalBars'):
         bar_weights=[25+len(bar)*9+sum(5 for e in bar if e.get('pitch','')[1:-1]) for bar in groups]
-    if adaptive:bar_weights=[18+sum(engraving_gaps(bar,sp,fifths)) for bar in groups]
+    pads=engraving_pads(r)
+    if adaptive:bar_weights=engraving_widths(r)
     changes=r.get('keyChanges',{})
     for bi,w in enumerate(bar_weights):
         if str(bi) in changes:bar_weights[bi]+=18+abs(changes[str(bi)])*9
     bounds=[start]
     for w in bar_weights:bounds.append(bounds[-1]+(end-start)*w/sum(bar_weights))
     for bi,evs in enumerate(groups):
-        bw=bounds[bi+1]-bounds[bi];active={};left=bounds[bi];pad=r.get('notePadding',7);usable=bw-((pad+11) if bars else 36)
+        bw=bounds[bi+1]-bounds[bi];active={};left=bounds[bi];pad=pads[bi];usable=bw-((pad+11) if bars else 36)
         if str(bi) in changes:
             fifths=changes[str(bi)]
             signature_width=key_draw(fifths,left+8,yy,clef,sp)+18

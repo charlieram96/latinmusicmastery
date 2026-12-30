@@ -567,6 +567,7 @@ def make_rows(number,key,meter,clef,bars):
         if start:del row['meter']
         if start+len(chunk)==len(bars):row['barStyles'][str(len(chunk)-1)]='final'
         if number in MODULATIONS and start==8:row['barStyles']['3']='double'
+        if number in ALTERNATE|REPEAT and start==0:row['repeatStart']=True
         if number in ALTERNATE|REPEAT and start==4:row['barStyles']['3']='repeat'
         if number in ALTERNATE and start in (4,8):
             idx=3 if start==4 else 0

@@ -1,4 +1,5 @@
 'use client'
+import { repertoireTitle } from '@/lib/solfeo/hybrid'
 import {ActivitySound} from './aurielle-provider'
 import {lessonDictations} from '@/lib/solfeo/dictation-course'
 import {withPitchDictation} from '@/lib/solfeo/pitch-dictation'
@@ -160,14 +161,24 @@ export function FirstSolfeoDocumentLesson({resume,nextHref:nextHrefOverride,exer
  const contentIndex=pageOrder[page]?.contentIndex??-1
  const octavePage=pageOrder[page]?.kind==='octave'
  const clefLocationPage=hasClefHistory&&contentIndex===0
- const title=bookText(manual.title,locale)
+ const lessonTitle=(value:string)=>repertoire?repertoireTitle(bookText(value,locale),childFriendly):bookText(value,locale)
+ const title=lessonTitle(manual.title)
  // Keep the original lesson ID for audio, dictation, practice and saved progress.
  const firstModuleIndex=moduleOneSequence.indexOf(book?.number??lessonNumber)
  const coverCode=(book?.module??1)===1 && firstModuleIndex>=0
   ? '1.'+(firstModuleIndex+1)
   : (book?.displayModule??book?.module??1)+'.'+(book?.displayNumber??book?.number??lessonNumber)
- const readingTitle=repertoire?`${es?'Lección':'Lesson'} ${book?.displayNumber}`:title
- const currentPage=pages[contentIndex]&&repertoire?{...pages[contentIndex],title:readingTitle}:pages[contentIndex]
+ const readingTitle=title
+ const authoredPage=pages[contentIndex]
+ const repeatFromStart=repertoire&&authoredPage?.blocks.some(block=>block.rows?.[0]?.repeatStart)
+ const currentPage=authoredPage&&repertoire?{
+  ...authoredPage,title:readingTitle,
+  blocks:repeatFromStart?authoredPage.blocks.flatMap(block=>block.rows?.[0]?.repeatStart?[{
+   type:'p',kind:'course-note',text:es
+    ?'Cuando una repetición vuelve al principio de la pieza, la barra de apertura puede omitirse. Aquí mostramos las dos barras para que veas dónde empieza y dónde termina el fragmento que se repite.'
+    :'When a repeat goes back to the beginning of the piece, the opening repeat sign may be omitted. We show both signs here so you can see where the repeated passage begins and ends.'
+  },block]:[block]):authoredPage.blocks
+ }:authoredPage
  const [editedVolume,setEditedVolume]=useState(false)
  const practicePage=tab===1?manual.practice[book?.practicePerTab?practiceIndex:0]:undefined
  const firstBlock=(tab===0?currentPage:practicePage)?.blocks.find(b=>b.vector)
@@ -190,7 +201,7 @@ export function FirstSolfeoDocumentLesson({resume,nextHref:nextHrefOverride,exer
   if(next?.onClick&&!next.href)return next.onClick()
   window.location.assign(next?.href??nextHref)
  }
- const previousDestination=courseSequence.previous??(book?.previousLesson&&{...book.previousLesson,title:bookText(book.previousLesson.title,locale)})??(book?{title:es?'Inicio del módulo':'Module welcome',href:`${nextHref.split('?')[0]}?module=${book.id.replace(/-c\d+$/, '')}`}:undefined)
+ const previousDestination=courseSequence.previous??(book?.previousLesson&&{...book.previousLesson,title:lessonTitle(book.previousLesson.title)})??(book?{title:es?'Inicio del módulo':'Module welcome',href:`${nextHref.split('?')[0]}?module=${book.id.replace(/-c\d+$/, '')}`}:undefined)
  const go=(next:number)=>{request.current++;stop();setPage(Math.max(0,Math.min(last,next)))}
  const [paused,setPaused]=useState(false)
  // The note staircase and closing scale have their own controls beside Play.
@@ -293,7 +304,7 @@ export function FirstSolfeoDocumentLesson({resume,nextHref:nextHrefOverride,exer
  </div>
   <CourseSequenceNavigation onCurrentClick={()=>selectSection(sectionIndex)} currentTitle={title} activity={sections[sectionIndex]?.label}
    previousActivity={sectionIndex>0?{title:sections[sectionIndex-1].label,onClick:()=>selectSection(sectionIndex-1)}:previousDestination}
-   nextActivity={sectionIndex<sections.length-1?{title:sections[sectionIndex+1].label,onClick:()=>selectSection(sectionIndex+1)}:isRepertoire&&!courseSequence.next?{title:book?.favorite?(es?'Finalizar curso':'Finish course'):bookText(book?.nextLessonTitle??(es?'Siguiente clase':'Next lesson'),locale),href:nextHref}:undefined}/>
+   nextActivity={sectionIndex<sections.length-1?{title:sections[sectionIndex+1].label,onClick:()=>selectSection(sectionIndex+1)}:isRepertoire&&!courseSequence.next?{title:book?.favorite?(es?'Finalizar curso':'Finish course'):lessonTitle(book?.nextLessonTitle??(es?'Siguiente clase':'Next lesson')),href:nextHref}:undefined}/>
   <div className="mx-3 md:mx-6"><LocalLessonCommunity classId={classId}/></div>
  </div></ManualVectorContext.Provider></PlaybackNamesContext.Provider></ActivitySound></Recorder.Provider>
 }

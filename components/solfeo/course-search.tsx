@@ -6,10 +6,13 @@ import { CourseTool } from '@/components/course/course-tool'
 import { useState } from 'react'
 import type { LessonSidebarSection } from '@/lib/courses/structure'
 import index from '@/lib/solfeo/course-search-index.json'
+import { repertoireTitle } from '@/lib/solfeo/hybrid'
+import { useLearningMode } from '@/components/learning-mode/store'
 
 const pagesByLesson: Record<string, {es:string[];en:string[]}[]> = index
 
 export function CourseSearch({sections,es,asTool}:{sections:LessonSidebarSection[];es:boolean;asTool?:boolean}) {
+  const kids=useLearningMode()==='kids'
   const [query,setQuery] = useState('')
   const [open,setOpen] = useState(false)
   const phrase = query.trim().normalize('NFC')
@@ -27,7 +30,9 @@ export function CourseSearch({sections,es,asTool}:{sections:LessonSidebarSection
       if (match.test(lesson.title)) entries.push({href:lesson.href,title:lesson.title,context,rank:1})
       const id = lesson.id.replace(/^local-solfeo-(?!kids-)/,'local-solfeo-kids-')
       for (const page of pagesByLesson[id] ?? []) {
-        const [heading,...lines] = page[es?'es':'en']
+        const text=page[es?'es':'en']
+        const [heading,...lines] = !kids&&id.startsWith('local-solfeo-kids-m11-')
+          ? text.map(line=>repertoireTitle(line,false)) : text
         const line = [heading,...lines].find(text=>text && match.test(text))
         if (!line) continue
         const at = line.search(match)

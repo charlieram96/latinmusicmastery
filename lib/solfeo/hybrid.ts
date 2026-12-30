@@ -11,6 +11,24 @@ export function solfeoPresentation(kids:boolean,es:boolean){return {
 // The shared module 10 already uses m11 internally. Never reuse a retired id.
 export const favoritesId='local-solfeo-kids-m13'
 export const isFavorite=(id?:string|null)=>id===favoritesId || !!id?.startsWith(favoritesId+'-c')
-export function visibleSolfeoSections<T extends {id:string}>(sections:T[],kids:boolean) {
- return kids?sections:sections.filter(s=>!isFavorite(s.id))
+/** Only the numbered singing studies. Keep the authored titles intact for Kids. */
+export function repertoireTitle(title:string,kids:boolean,code?:string) {
+ const parts=/^((?:Lección|Lesson) \d+) · (.+)$/.exec(title)
+ if(!parts)return title
+ const number=code??parts[1]
+ const subject=parts[2]
+ if(kids)return number+' · '+subject
+ const key=subject.replace(/^(?:Lectura inicial|(?:Repaso de )?Síncopas) en do mayor$/i,'Do mayor')
+  .replace(/^(?:Beginning reading|Syncopation(?: review)?) in C major$/i,'C major')
+ const tonal=/\b(?:mayor|menor|major|minor)\b/i.test(key)||/^(?:De Sol a Re|From G to D)$/i.test(key)
+ return tonal?number+' · '+key:number
+}
+
+export function visibleSolfeoSections<T extends {id:string;classes?:{title:string|null}[]}>(sections:T[],kids:boolean):T[] {
+ if(kids)return sections
+ return sections.filter(s=>!isFavorite(s.id)).map(s=>{
+  if(!/^local-solfeo-(?:kids-)?m11$/.test(s.id)||!s.classes)return s
+  return {...s,classes:s.classes.map((lesson,i)=>lesson.title
+   ?{...lesson,title:repertoireTitle(lesson.title,false,'10.'+(i+1))}:lesson)}
+ })
 }

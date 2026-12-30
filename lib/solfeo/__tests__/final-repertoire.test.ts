@@ -195,3 +195,59 @@ it('sounds repeated bars in performance order and observes first-pass tacet',()=
   expect(audio.events.find(e=>e.visualIndex===0)!.start).toBeCloseTo(entries[1].start)
  }
 })
+
+it('keeps key names and removes literary subtitles only in Classic, in both languages',async()=>{
+ const {visibleSolfeoSections,repertoireTitle}=await import('../hybrid')
+ const data=JSON.parse(readFileSync('local-artifacts/solfeo-infantil-course/structure.json','utf8'))
+ const section=data.sections.find((s:{id:string})=>s.id.endsWith('-m11'))
+ for(const language of ['title','title_es']){
+  const classes=section.classes.map((l:Record<string,string>)=>({title:l[language],id:l.id}))
+  const original=classes.map((c:{title:string})=>c.title)
+  const source=[{id:section.id,classes}]
+  const labels=visibleSolfeoSections(source,false)[0].classes.map((c:{title:string})=>c.title)
+  for(const i of [8,18,19,37,39,40,60])expect(labels[i-1]).toBe('10.'+i)
+  expect(labels[15]).toBe(language==='title'?'10.16 · E-flat major':'10.16 · Mi bemol mayor')
+  expect(labels[21]).toBe(language==='title'?'10.22 · From B minor to G major':'10.22 · De si menor a sol mayor')
+  expect(labels.at(-1)).toBe(original.at(-1))
+  expect(repertoireTitle(original[39],false)).toBe(language==='title'?'Lesson 40':'Lección 40')
+  expect(visibleSolfeoSections(source,true)[0].classes.map((c:{title:string})=>c.title)).toEqual(original)
+ }
+})
+
+it('pairs the opening sign with the repeat in bar eight and follows both endings',()=>{
+ const lessons=[]
+ for(let n=1;n<=40;n++){
+  const b=book(n),diagram=b.pages[0].blocks[1],v=b.vectors[diagram.vector]
+  const repeats=diagram.rows[1].barStyles?.['3']==='repeat'
+  expect(!!diagram.rows[0].repeatStart).toBe(repeats)
+  if(!repeats)continue
+  lessons.push(b.displayNumber)
+  const opening=v.svg.split('<g class="manual-note"')[0]
+  const dots=Array.from((opening as string).matchAll(/<circle cx="([^"]+)" cy="([^"]+)" r="1.4"/g))
+  expect(dots).toHaveLength(2)
+  expect(dots[0][1]).toBe(dots[1][1])
+  expect(Number(dots[0][1])).toBeLessThan(v.notes[0].x-10)
+  const bars=v.audio.pulses.filter((p:{beat:number})=>p.beat===1).map((p:{bar:number})=>p.bar+1)
+  expect(bars.slice(6,16)).toEqual([7,8,1,2,3,4,5,6,7,diagram.rows[1].endings?9:8])
+ }
+ expect(lessons).toEqual([38,39,48,53,57,59,60])
+})
+
+it('places printed sharps to the right of the barline before their own heads',()=>{
+ for(const id of ['50','55']){
+  const b=JSON.parse(readFileSync(root+'/book-audit/local-solfeo-m11-c'+id+'.json','utf8'))
+  const v=b.vectors[b.pages[0].blocks[1].vector]
+  const sharps=[]
+  for(const m of (v.svg as string).matchAll(/<line x1="([^"]+)" y1="([^"]+)" x2="([^"]+)" y2="([^"]+)" [^>]*stroke-width="0.6"\/><g class="manual-note" style="--note-order:(\d+)">([\s\S]*?)<\/g>/g)){
+   if(m[1]!==m[3]||Number(m[4])-Number(m[2])!==32)continue
+   const accidental=m[6].match(/matrix\(0.028 [^ ]+ [^ ]+ [^ ]+ ([^ ]+) /)
+   if(!accidental)continue
+   const index=Number(m[5]),x=Number(accidental[1])
+   expect(x-Number(m[1])).toBeGreaterThanOrEqual(4.9)
+   expect(v.notes[index].x-x).toBeCloseTo(16)
+   sharps.push(index)
+  }
+  if(id==='50')expect(sharps).toEqual([1,8,26])
+  else expect(sharps).toContain(4)
+ }
+})
