@@ -1,6 +1,7 @@
 'use client'
 
-import {useState,type CSSProperties} from 'react'
+import {useState} from 'react'
+import {ReferencePanel} from './reference-panel'
 import {AgogicSampleTable} from './agogic-sample-table'
 import {TempoSampleTable} from './tempo-sample-table'
 import {useBookTranslation} from './use-book-translation'
@@ -23,14 +24,11 @@ export function ExpressionChart({html,term}:{html:string;term?:string}){
  const title=[heading[1],term?t(term):heading[2]].filter(Boolean).join(' · ')
  const body=html.replace(heading[0],'')
  const sample=['agogics','mixed','articulation','ornaments'].includes(category)
- const style=term?{'--table-band':signColor(term)} as CSSProperties:undefined
 
  // Unmount each audio player on close so its cleanup cancels both count-in and playback.
- return <details data-visual-table data-expression-chart={category} style={style}
-  onToggle={event=>setOpen(event.currentTarget.open)}>
-  <summary><span>{title}</span></summary>
+ return <ReferencePanel title={title} category={category} band={term?signColor(term):undefined} onOpenChange={setOpen}>
   {category==='tempo'?open&&<TempoSampleTable html={body}/>:sample?
    open&&<AgogicSampleTable html={body} mixed={category==='mixed'} articulation={category==='articulation'} ornaments={category==='ornaments'}/>
    :<div dangerouslySetInnerHTML={{__html:body}}/>}
- </details>
+ </ReferencePanel>
 }

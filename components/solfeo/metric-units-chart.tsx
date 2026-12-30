@@ -2,16 +2,17 @@
 import {modelTypography} from './model-typography'
 import {staffSize} from '@/lib/solfeo/staff-display'
 import {RhythmGlyph} from './rhythm-value-symbol'
+import {ReferencePanel} from './reference-panel'
 import {useBookTranslation} from './use-book-translation'
 import bookStyles from './manual-book-page.module.css'
 import surface from './notation-surface.module.css'
 
 /** Each row spans one complete measure; columns align with its main beats. */
-export function MetricUnitsChart({meter,collapsible=false}:{meter?:string;collapsible?:boolean}){
+export function MetricUnitsChart({meter}:{meter?:string}){
  const {es}=useBookTranslation()
  const meters=[{meter:'4/4',beats:4,parts:2,whole:0,dot:false},{meter:'3/4',beats:3,parts:2,whole:1,dot:true},{meter:'2/4',beats:2,parts:2,whole:1,dot:false},{meter:'6/8',beats:2,parts:3,whole:1,dot:true},{meter:'2/2',beats:2,parts:2,whole:0,dot:false}]
  const labels=es?['Unidad de compás','Unidad de tiempo','Unidad de subdivisión']:['Measure unit','Beat unit','Beat subdivision']
- const title=es?'Gráfica visual':'Visual chart'
+ const title=(es?'Gráfica visual':'Visual chart')+(meter?' · '+meter:'')
  const figures=<>
  <p>{es?'Lee de arriba hacia abajo: una figura abarca todo el compás; debajo aparecen sus tiempos y, finalmente, sus subdivisiones. Cada fila representa la misma duración total.':'Read from top to bottom: one note fills the measure; below it are its beats, then their subdivisions. Each row represents the same total duration.'}</p>
  {meters.filter(m=>!meter||m.meter===meter).map(m=>{const start=205,end=725,span=end-start,center=(start+end)/2;return <figure key={m.meter} className={`${surface.surface} rounded-xl border border-orange-500 p-4`}>
@@ -35,12 +36,7 @@ export function MetricUnitsChart({meter,collapsible=false}:{meter?:string;collap
  </svg></div></figure>})}
  {!meter&&<p>{es?'En 3/4 y 6/8 la blanca con puntillo llena el compás, pero los tiempos se organizan de forma distinta: tres negras en 3/4 y dos negras con puntillo en 6/8.':'In both 3/4 and 6/8 a dotted half fills the measure, but the beats differ: three quarters in 3/4 and two dotted quarters in 6/8.'}</p>}
  </>
- if(!collapsible)return <section className="my-8 space-y-5 border-t border-orange-500/40 pt-6" aria-label={title}>
-  <h3>{title}</h3>
-  {figures}
- </section>
- return <details data-visual-table>
-  <summary>{title}</summary>
+ return <ReferencePanel title={title}>
   <div className="mt-4 min-w-0 space-y-5">{figures}</div>
- </details>
+ </ReferencePanel>
 }

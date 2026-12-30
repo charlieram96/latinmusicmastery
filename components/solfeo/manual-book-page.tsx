@@ -5,6 +5,7 @@ import {prepareScaleSigns,scaleSignColors} from '@/lib/solfeo/scale-accidentals'
 import {ListeningScore} from './listening-score'
 import {ExampleMetronome} from './example-metronome'
 import {ExpressionChart} from './expression-chart'
+import {ReferencePanel} from './reference-panel'
 import {missingMeters} from '@/lib/solfeo/manual-meters'
 import {TimeSignature} from './rhythm-staff'
 import {RhythmGlyph} from './rhythm-value-symbol'
@@ -338,6 +339,21 @@ function LearningOverview({blocks}:{blocks:ManualBlock[]}){
  for(const block of blocks){if(block.type==='h')groups.push({title:block.text,paragraphs:[]});else groups[groups.length-1].paragraphs.push(block)}
  return <div className={styles.learning}>{groups.map((g,i)=><div key={i} className={styles.learningCard}>{g.title&&<h3>{t(g.title)}</h3>}{g.paragraphs.map((p,j)=><p key={j} dangerouslySetInnerHTML={{__html:emphasize(t(p.text??''))}}/>)}</div>)}</div>
 }
+
+/** Standalone tables from the manual. Authored disclosures already have their own summary. */
+function ManualReferenceTable({html,es}:{html:string;es:boolean}){
+ const caption=html.match(/<caption>([^<]+)<\/caption>/i)?.[1]
+ const title=caption??(html.includes('data-tremolo-strokes')
+  ?(es?'Barras de trémolo y figuras equivalentes':'Tremolo strokes and equivalent notes')
+  :html.includes('data-accidental-symbol')
+   ?(es?'Símbolos y función de las alteraciones':'Accidental symbols and their functions')
+   :(es?'Tabla de referencia':'Reference table'))
+ return <ReferencePanel title={title} band="var(--table-header,#245b52)">
+  <div className="mt-2 overflow-x-auto" tabIndex={0} role="region" aria-label={title}
+   dangerouslySetInnerHTML={{__html:emphasize(caption?html.replace(/<caption>/i,'<caption class="sr-only">'):html)}}/>
+ </ReferencePanel>
+}
+
 // Keep the written symbol available to screen readers and copy/paste.
 function inlineMeterTitle(text:string){
  if(!text.includes('𝄵'))return text
@@ -379,6 +395,7 @@ export function ManualBookPage({page:source,settings,practice=false}:{page:Manua
  </Fragment>:renderContent(b,i)
  const renderContent=(b:ManualBlock,i:number)=>b.text?.includes('data-expression-table=')||b.text?.includes('data-expression-placement=')?
   <ExpressionChart key={page.title+':'+i} html={t(b.text)} term={page.blocks[page.blocks.indexOf(b)-1]?.expressionTerm}/>:
+  b.text&&/^\s*<table\b/i.test(b.text)?<ManualReferenceTable key={page.title+':'+i} html={t(b.text)} es={es}/>:
   b.type==='syncopation-example'?
   <SyncopationExample key={i} block={b} settings={settings}/>:b.kind==='course-note'?<aside key={i} role="note" className={styles.courseNote}>
   <strong className={styles.courseNoteHeading}>{es?'Nota aclaratoria':'Course note'}</strong>
@@ -388,7 +405,7 @@ export function ManualBookPage({page:source,settings,practice=false}:{page:Manua
    <summary>{es?'Cuadro visual de equivalencias':'Visual equivalences'}</summary>
    <TupletEquivalence/>
   </details>:b.type==='meter-equivalent'?<MeterEquivalent key={i} cut={b.kind==='cut'} settings={settings}/>:
-  b.type==='metric-units-chart'?<MetricUnitsChart key={i} meter={b.kind} collapsible={!b.kind&&page.blocks.some(block=>block.type==='meter-comparison-interactive')}/>:
+  b.type==='metric-units-chart'?<MetricUnitsChart key={i} meter={b.kind}/>:
   b.type==='meter-comparison-interactive'?<MeterComparisonInteractive key={i} settings={settings}/>:b.type==='rhythmic-grouping-chart'?<RhythmicGroupingChart key={i}/>:b.type==='notation-writing'?<ManualWritingStaff key={i} settings={settings}/>:b.type==='interval-family'?<IntervalFamily key={i} family={b.kind??'seconds'} settings={settings}/>:b.type==='clarification'?<details key={i} className="my-5 rounded-xl border border-orange-200 bg-orange-50/40 p-5 dark:border-orange-900 dark:bg-orange-950/20"><summary className="cursor-pointer font-semibold text-orange-600 dark:text-orange-400">{t('Nota aclaratoria · Las partes y el todo')}</summary><div className="mt-4 space-y-4 leading-relaxed" dangerouslySetInnerHTML={{__html:t(b.text??'')}}/></details>:b.type==='metric-unit-example'?<MetricUnitExample key={i} kind={b.kind??'measure'} settings={settings}/>:b.type?.startsWith('meter-')?<MeterLesson key={i} kind={b.type} settings={settings}/>:b.type==='time-signature-explanation'?<TimeSignatureExplanation key={i} settings={settings}/>:b.kind==='neumes'?<p key={i}>{t(b.text??'')} <NeumesDetail/></p>:b.type==='diagram'&&b.vector?b.animation==='module-two-completion'?<ModuleTwoCompletion key={i} settings={settings}/>:b.animation==='module-two-conduct'?<ModuleTwoConducting key={i} id={b.vector} vector={vectors[b.vector]} settings={settings}/>:b.kind==='values'?<ManualValuesTable key={i} svg={vectors[b.vector].svg} settings={settings}/>:b.kind==='blank'&&vectors===defaultVectors?<ManualWritingStaff key={i} settings={settings}/>:<Diagram key={i} block={b} id={b.vector} settings={settings} conductingSource={b.kind==='score'?page.blocks.slice(0,i).findLast(block=>block.animation==='module-two-conduct')?.vector:undefined}/>:b.type==='h'?b.text===page.title&&!practice?null:<h3 key={i}>{inlineMeterTitle(t(b.text??''))}</h3>:<div data-lesson-prose={b.type==='p'||b.type==='small'||undefined} className={b.type==='small'?styles.small:undefined} key={i} dangerouslySetInnerHTML={{__html:emphasize(t(b.text??'')).replaceAll('𝄵',`<span class="${styles.cutTimeSign}">𝄵</span>`)}}/>
  const valuesBlock=page.blocks.find(b=>b.type==='diagram'&&b.kind==='values'&&b.vector)
  const currentNotation=!practice&&Boolean(valuesBlock)&&page.title==='Figuras musicales y silencios'

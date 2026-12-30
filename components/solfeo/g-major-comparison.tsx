@@ -1,5 +1,6 @@
 'use client'
 import {TimeSignature} from './rhythm-staff'
+import {ReferencePanel} from './reference-panel'
 import {useRef,useState,type ReactNode} from 'react'
 import {transpose} from '@tonaljs/note'
 import {lessonNote} from '@/lib/solfeo/notes'
@@ -277,10 +278,12 @@ export function DominantIntro({lesson,arpeggio,es}:{lesson:ChordLesson;arpeggio:
     :<div>In the natural minor scale, the seventh degree is <b>{natural}</b>. Raising it by a semitone gives us <b>{leading}</b>, the <b>leading tone</b>, one semitone below the tonic, {root}. This produces the <b>{root} harmonic minor scale</b> and changes the {dominant} minor triad into {dominant} major.</div>)}
    {es?<div>Sobre {dominant} formamos una <b>tríada perfecta mayor</b> ({dominant}–{leading}–{fifth}) y añadimos <b>{seventh}</b>, que forma una <b>séptima menor</b> con {dominant}. En el cifrado <b>V7</b>, la V indica el grado de la escala sobre el que se construye el acorde y el 7 indica la séptima que añadimos a la tríada.</div>
     :<div>On {dominant} we build a <b>major triad</b> ({dominant}–{leading}–{fifth}) and add <b>{seventh}</b>, a <b>minor seventh</b> above {dominant}. In <b>V7</b>, V indicates the scale degree on which the chord is built and 7 indicates the seventh added to the triad.</div>}
-   <div><table aria-label={'V7 · '+name}>
+   <ReferencePanel title={(es?'Notas y grados del V7 de ':'Notes and degrees of V7 in ')+name} band="var(--table-header,#245b52)">
+   <div className="mt-2 overflow-x-auto"><table aria-label={'V7 · '+name}>
     <thead><tr><th scope="col">{es?'Nota':'Note'}</th><th scope="col">{es?'Componente del acorde':'Chord member'}</th><th scope="col">{es?'Grado de la escala de '+name:'Scale degree in '+name}</th></tr></thead>
     <tbody>{notes.map((note,i)=><tr key={note}><th scope="row">{note}</th><td>{roles[i]}</td><td>{degrees[i]}</td></tr>)}</tbody>
    </table></div>
+   </ReferencePanel>
    {es?<div>El acorde de <b>{dominant}7</b> crea una tensión que tiende a resolverse en el acorde de tónica, <b>{name}</b>. Escucha cómo la sensible, {leading}, parece pedir que la melodía continúe hacia {root}.</div>
     :<div>The <b>{dominant}7</b> chord creates tension that tends to resolve to the tonic chord, <b>{name}</b>. Listen for the pull of the leading tone, {leading}, toward {root}.</div>}
   </div>

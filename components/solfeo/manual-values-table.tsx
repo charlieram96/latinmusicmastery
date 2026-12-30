@@ -1,6 +1,7 @@
 'use client'
 import {figureTempo} from '@/lib/solfeo/course-tempo'
 import {RhythmValueSymbol} from './rhythm-value-symbol'
+import {ReferencePanel} from './reference-panel'
 import {useLearningMode} from '@/components/learning-mode/store'
 import {RhythmPicnic} from '@/components/solfeo-kids/rhythm-picnic'
 import type {ReactNode} from 'react'
@@ -28,13 +29,16 @@ export function ManualValuesTable({svg,settings,prose}:{svg:string;prose?:ReactN
  if(kids)return <RhythmPicnic rows={rows} figures={figures} settings={settings}/>
  return <div className={prose?styles.layout:undefined}>
   {prose&&<div className={styles.prose}>{prose}{listen}</div>}
-  <div className={styles.chart}>
+  <ReferencePanel className={styles.chart} title={t('Figuras musicales y silencios: tabla completa')}
+   band="var(--table-header,#245b52)" onOpenChange={open=>{if(!open)demo.stop()}}>
+  <div className="mt-2 overflow-x-auto">
   <table aria-label={t("Figuras musicales y silencios: tabla completa")}><thead><tr>{['FIGURA','NOTA','SILENCIO','FRACCIÓN'].map(label=><th key={label} scope="col">{t(label)}</th>)}</tr></thead><tbody>
    {figures.map((name,i)=><tr key={name} className={demo.active===i||demo.active===i+9?styles.active:undefined} style={{animationDelay:`${i*45}ms`}}><th scope="row">{t(name)}</th>
     {[false,true].map(rest=><td key={String(rest)}><button type="button" className={styles.symbol} aria-label={`${es?(rest?'Escuchar silencio de':'Escuchar'):(rest?'Listen to rest:':'Listen to')} ${t(name).toLowerCase()}`} onClick={()=>play(i,rest)}><RhythmValueSymbol row={rows[i]} index={i} rest={rest}/></button></td>)}
     <td>{i===0?'1':`1/${2**i}`}</td></tr>)}
   </tbody></table>
+  </div>
   {!prose&&listen}
- </div>
+ </ReferencePanel>
  </div>
 }

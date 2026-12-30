@@ -1,4 +1,5 @@
 import {RhythmHeader} from './rhythm-staff'
+import {ReferencePanel} from './reference-panel'
 import {staffSize} from '@/lib/solfeo/staff-display'
 import { useBookTranslation } from './use-book-translation'
 import surface from './notation-surface.module.css'
@@ -34,13 +35,13 @@ export function RepeatSignGuide() {
   ]
   return <div className={styles.guide}>
     {[rows.slice(0, 2), rows.slice(2)].map((group, i) =>
-      <section key={i}><h3>{i === 0 ? (es ? 'Las barras delimitan el fragmento' : 'Barlines mark the passage') : (es ? 'Las casillas indican qué final tocar' : 'Numbered brackets show which ending to play')}</h3>
-        <dl className={styles.grid}>{group.map(([sign, name, description]) =>
+      <ReferencePanel key={i} title={i === 0 ? (es ? 'Las barras delimitan el fragmento' : 'Barlines mark the passage') : (es ? 'Las casillas indican qué final tocar' : 'Numbered brackets show which ending to play')}>
+        <dl className={styles.grid+' mt-3'}>{group.map(([sign, name, description]) =>
           <div key={sign} className={styles.card}><dt>
             <span className={`${styles.plate} ${surface.surface}`}><SignDetail sign={sign} /></span>
             <strong>{name}</strong></dt><dd>{description}</dd></div>
         )}</dl>
-      </section>
+      </ReferencePanel>
     )}
     <figure className={styles.example}>
       <h3>{es ? 'Un mismo final para tres pasadas' : 'One ending for three passes'}</h3>

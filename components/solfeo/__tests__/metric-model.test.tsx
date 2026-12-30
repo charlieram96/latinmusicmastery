@@ -28,10 +28,10 @@ it('gives each figure and dot its own label above the total in both 5.2 models',
  await act(async()=>root.unmount())
 })
 
-it('groups all five meters into one closed disclosure in 5.4 and keeps standalone charts expanded',async()=>{
+it('folds both the five-meter comparison and the individual meter charts',async()=>{
  Object.assign(globalThis,{React,IS_REACT_ACT_ENVIRONMENT:true})
  const host=document.createElement('div'),root=createRoot(host)
- await act(async()=>root.render(<MetricUnitsChart collapsible/>))
+ await act(async()=>root.render(<MetricUnitsChart/>))
  expect(host.querySelectorAll('details')).toHaveLength(1)
  const chart=host.querySelector('details')!
  const toggle=chart.querySelector('summary')!
@@ -44,7 +44,8 @@ it('groups all five meters into one closed disclosure in 5.4 and keeps standalon
  toggle.click()
  expect(chart.open).toBe(false)
  await act(async()=>root.render(<MetricUnitsChart meter="6/8"/>))
- expect(host.querySelector('details')).toBeNull()
+ expect(host.querySelector('details')?.open).toBe(false)
+ expect(host.querySelector('summary')?.textContent).toBe('Gráfica visual · 6/8')
  expect(host.querySelectorAll('figure')).toHaveLength(1)
  await act(async()=>root.unmount())
 })

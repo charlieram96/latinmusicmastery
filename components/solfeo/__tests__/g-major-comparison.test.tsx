@@ -148,6 +148,7 @@ it.each(editions)('introduces each dominant in its own key and preserves the ori
    expect(content.blocks.at(-1)).toBe(page.blocks.at(-1))
    expect(JSON.stringify(content.blocks.slice(0,-1))).not.toContain(es?'sensible':'leading tone')
    const html=renderToStaticMarkup(<DominantIntro lesson={lesson} arpeggio={second} es={es}/>)
+   expect(html).toContain('<summary><span>'+(es?'Notas y grados del V7 de ':'Notes and degrees of V7 in ')+lesson.name)
    expect(html).toContain(es?leading:dominant[1][0]+'♯')
    expect(html.includes(es?'escala de '+name+' armónica':'harmonic minor scale')).toBe(index===7)
    expect(html.match(/scope="row"/g)).toHaveLength(4)

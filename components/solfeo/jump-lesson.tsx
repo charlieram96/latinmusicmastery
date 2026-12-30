@@ -1,5 +1,6 @@
 'use client'
 import {RhythmHeader} from './rhythm-staff'
+import {ReferencePanel} from './reference-panel'
 import {modelTypography} from './model-typography'
 import {staffSize} from '@/lib/solfeo/staff-display'
 import {useMemo} from 'react'
@@ -35,10 +36,13 @@ export function JumpReference(){
   {theme:'agogics',title:es?'Destinos y puntos de llegada':'Destinations and stopping points',subtitle:es?'Dónde retomar la lectura o terminar la frase':'Where to resume or finish the phrase',items:[...rows.filter(([mark])=>['Segno','Fine','Coda'].includes(mark)),['Coda cuadrada',es?'Coda cuadrada':'Square coda','Esta variante gráfica también señala la entrada a la coda.','This alternative shape also marks the entrance to the coda.']]},
   {theme:'character',title:es?'Letras de ensayo':'Rehearsal letters',subtitle:es?'Cómo localizar una sección':'Finding a section',items:[['ABC','A · B · C','Una letra mayúscula, a menudo en un recuadro, señala un punto de referencia. Si el grupo ensaya «desde B», busca esa letra y empieza en ese compás. Durante la lectura normal, sigue adelante.','An uppercase letter, often boxed, marks a rehearsal point. If the group starts “from B”, find that letter and begin at its bar. During normal playback, read straight through.']]}
  ]
- return <div className={manual.bookProse+' space-y-5'} data-jump-staff>{font}{groups.map(group=><section key={group.theme} data-expression-table={group.theme} data-jump-reference>
- <header><strong>{group.title}</strong><span>{group.subtitle}</span></header>
+ return <div className={manual.bookProse+' space-y-5'} data-jump-staff>{font}{groups.map(group=>
+ <ReferencePanel key={group.theme} category={group.theme} title={group.title} subtitle={group.subtitle}>
+ <div data-expression-table={group.theme} data-jump-reference tabIndex={0} role="region" aria-label={group.title}>
  <table><thead><tr>{(es?['Indicación','En el pentagrama','Significado y uso']:['Marking','On the staff','Meaning and use']).map(s=><th scope="col" key={s}>{s}</th>)}</tr></thead><tbody>
- {group.items.map(([mark,name,spanish,english])=><tr key={mark}><th scope="row">{name}</th><td><svg className={surface.surface} width="158" viewBox="0 0 158 105" role="img" aria-label={name}> {mark==='ABC'?<g fill="currentColor"><rect x="19" y="7" width="27" height="26" fill="none" stroke="currentColor"/><text x="25" y="27" fontSize="20">A</text></g>:<Mark name={mark} x={glyph(mark)?35:149} y={34}/>}{[51,60,69,78,87].map(y=><path key={y} d={`M4 ${y}H150`} stroke="currentColor"/>)}<text x="8" y="78" fontSize="36" fontFamily="Bravura">{'\uE050'}</text><text x="47" y="69" fontSize="20">4<tspan x="47" dy="18">4</tspan></text><text x="97" y="78" fontFamily="Bravura" fontSize="36">{'\uE0A2'}</text><path d="M149 51v36" stroke="currentColor"/></svg></td><td>{es?spanish:english}</td></tr>)}</tbody></table></section>)}</div>
+ {group.items.map(([mark,name,spanish,english])=><tr key={mark}><th scope="row">{name}</th><td><svg className={surface.surface} width="158" viewBox="0 0 158 105" role="img" aria-label={name}> {mark==='ABC'?<g fill="currentColor"><rect x="19" y="7" width="27" height="26" fill="none" stroke="currentColor"/><text x="25" y="27" fontSize="20">A</text></g>:<Mark name={mark} x={glyph(mark)?35:149} y={34}/>}{[51,60,69,78,87].map(y=><path key={y} d={`M4 ${y}H150`} stroke="currentColor"/>)}<text x="8" y="78" fontSize="36" fontFamily="Bravura">{'\uE050'}</text><text x="47" y="69" fontSize="20">4<tspan x="47" dy="18">4</tspan></text><text x="97" y="78" fontFamily="Bravura" fontSize="36">{'\uE0A2'}</text><path d="M149 51v36" stroke="currentColor"/></svg></td><td>{es?spanish:english}</td></tr>)}</tbody></table>
+ </div>
+ </ReferencePanel>)}</div>
 }
 function RepeatBar({x,start}:{x:number;start:boolean}){
  const side=start?1:-1

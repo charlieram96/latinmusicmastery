@@ -250,7 +250,7 @@
 .bookProse [data-expression-table] tbody th span{display:block}
 .bookProse [data-dynamic-symbol]{font:bold italic 25.5px/1.3 Georgia,serif}
 .bookProse [data-expression-hairpin]{display:block;width:102px;height:27px;margin:3px 0 7px}
-.bookProse [data-expression-chart] :is([data-expression-table="dynamics"],[data-expression-table="accents"],[data-expression-table="character"]){
+.bookProse [data-expression-chart] :is([data-expression-table="dynamics"],[data-expression-table="accents"],[data-expression-table="character"]):not([data-jump-reference]){
  & table{min-width:0;overflow-wrap:anywhere}
  @container (max-width:420px){
   padding:4px;
@@ -377,6 +377,15 @@
 .bookProse [data-jump-reference] thead th:last-child{width:auto}
 .bookProse [data-jump-reference] td:nth-child(2){width:180px;background:color-mix(in srgb,var(--category) 9%,var(--notation-paper));border-inline:1px solid var(--notation-border)}
 .bookProse [data-jump-reference] td svg{display:block;width:150px;background:transparent;margin:0}
+@container (max-width:560px){
+ .bookProse [data-jump-reference] {padding:6px}
+ .bookProse [data-jump-reference] table {min-width:0}
+ .bookProse [data-jump-reference] thead {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .bookProse [data-jump-reference] tbody tr {display:grid;grid-template-columns:minmax(0,1fr);justify-items:stretch}
+ .bookProse [data-jump-reference] tbody tr > :is(th,td) {width:auto;padding:8px 12px;overflow-wrap:anywhere;border:0}
+ .bookProse [data-jump-reference] tbody td:nth-child(2) {width:auto;border-inline:0;background:transparent}
+ .bookProse [data-jump-reference] td svg {max-width:100%;margin:auto}
+}
 
 /* Section subtitles share the natural-minor model. Staff labels keep their guide color. */
 .lessonSections h3:not([data-lesson-start] h3),
@@ -442,6 +451,7 @@
  }
  /* The imported scale-degree chart sets orange text and padding inline. */
  & > summary[style] { color:#fff7e7!important; padding:var(--table-padding)!important; }
+ & > summary > span > small {display:block;margin-top:4px;font-size:12px;font-weight:500;line-height:1.4;letter-spacing:.045em;text-transform:uppercase}
  & > summary:hover { background:color-mix(in srgb,var(--table-band) 90%,black); }
  & > summary:focus-visible { outline:2px solid var(--notation-accent); outline-offset:2px; }
  & > summary::-webkit-details-marker { display:none; }
