@@ -475,6 +475,7 @@
 .sheet .bookProse > * + h3.conceptHeading { margin-top:20px; }
 
 .triadTypes { min-width:0; max-width:100%; margin-block:12px; }
+.sheet details.syncopation > summary,
 .sheet details.triadTypes > summary { font-family:inherit; font-size:17px; min-height:44px; }
 .triadTypes > div { overflow-x:auto; }
 .triadTypes table { text-align:left; }
@@ -491,4 +492,11 @@
   font-family:"LMM Label Accidentals",var(--font-inter,Arial),sans-serif;
   font-size:var(--lesson-reading-size,17px);
   line-height:var(--lesson-reading-leading,1.7);
+}
+
+.syncopation { min-width:0; max-width:100%; margin-block:12px; }
+.syncopationHint { display:none; }
+@container staff (width < 680px) {
+ .syncopationHint { display:block; position:sticky; left:0; font-size:14px; color:var(--notation-guide); }
+ .syncopationHint + svg { min-width:var(--staff-reading-width); }
 }

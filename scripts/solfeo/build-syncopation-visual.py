@@ -83,11 +83,37 @@ extra_examples=[
  ],[[1,2],[7,8]]),
  reading_example('2/4',[[('G4',16),('G4',8),('G4',16),('E4',4)],[('G4',8),('G4',8),('G4',8),('C4',8)],[('C4',2)]],[[5,6]]),
 ]
-copy_es='Cuenta <b>1-y, 2-y, 3-y, 4-y</b>. En cada pulso distinguimos su <b>apoyo</b> y su segunda mitad, la <b>parte débil</b>. Aquí comparamos esas dos posiciones dentro de cada pulso; no estamos diciendo que los cuatro tiempos del compás tengan la misma fuerza. Las tres síncopas empiezan en <b>«1-y», «2-y» y «3-y»</b> y continúan sobre los apoyos de <b>2, 3 y 4</b>, sin repetir el ataque. <b>El énfasis se anticipa a la parte débil; el sonido se prolonga de la parte débil al apoyo siguiente.</b> Las flechas señalan dónde siguen cayendo los pulsos: no se mueven ni se retrasa la cuenta.'
-copy_en='Count <b>1-and, 2-and, 3-and, 4-and</b>. Within each beat we distinguish its <b>onset</b> and its second half, the <b>weak part</b>. We are comparing these two positions within each beat, not saying all four beats have equal metrical strength. The three syncopations start on <b>“1-and,” “2-and” and “3-and”</b> and continue over beats <b>2, 3 and 4</b> without another attack. <b>The emphasis shifts earlier to the weak part; the sound sustains from the weak part into the next beat.</b> The arrows mark the beats that remain in place: they do not move and the count is not delayed.'
-tr(copy_es,copy_en)
+# This example is separate from the three syncopations in the following grid.
+def syncopation_example(page):
+ blocks = page['blocks']
+ for old in blocks:
+  if old.get('tag') == 'syncopation-grid-copy':
+   translations.pop(old.get('text'), None)
+  if old.get('text','').startswith('Es decir, el sonido se anticipa al apoyo métrico esperado'):
+   translations.pop(old['text'], None)
+   old['text'] = tr(
+    'Es decir, el sonido se anticipa al apoyo métrico esperado y se sostiene al llegar a él. La fuerza métrica es <b>relativa</b>. En 4/4, incluso un tiempo débil tiene más peso que la segunda mitad del tiempo anterior.',
+    'In other words, the sound begins before the expected beat and continues through it. Metrical strength is <b>relative</b>. In 4/4, even a weak beat carries more weight than the second half of the previous beat.')
+ example = {'type':'syncopation-example','text':tr('Ejemplo de síncopa','Example of syncopation'),'blocks':[
+  {'type':'h','text':tr('1. Acentuación natural del compás de 4/4','1. Natural accents in 4/4')},
+  {'type':'accent-table'},
+  {'type':'h','text':tr('2. Las dos fracciones de cada tiempo','2. The two halves of each beat')},
+  {'type':'p','text':tr('Cada tiempo, independientemente de su fuerza dentro del compás, tiene una primera fracción relativamente fuerte y una segunda fracción débil.',
+   'Regardless of its strength within the measure, each beat has a relatively strong first half and a weak second half.')},
+  {'type':'h','text':tr('3. ¿Dónde está exactamente la síncopa?','3. Where exactly is the syncopation?')},
+  {'type':'p','text':tr('La síncopa está en las dos corcheas ligadas. El ataque que correspondería al comienzo del cuarto tiempo se anticipa a la segunda mitad del tercero, la «y» del 3. Cuando llega el cuarto tiempo, el sonido continúa sin volver a ejecutarse.',
+   'The syncopation occurs in the two tied eighth notes. The attack expected on beat 4 comes half a beat early, on the “and” of 3. When beat 4 arrives, the sound continues without a new attack.')},
+  {'type':'emphasis','text':tr('Aunque el cuarto tiempo sea débil dentro del compás, su primera fracción es más fuerte que la segunda fracción del tercer tiempo.',
+   'Although beat 4 is weak within the measure, its first half is stronger than the second half of beat 3.')},
+  {'type':'h','text':tr('4. Escucha la diferencia','4. Listen for the difference')},
+  {'type':'p','text':tr('Marca los cuatro tiempos con el pie. Fíjate en el 4. ¿Escuchas un nuevo Sol o sigue sonando el anterior?',
+   'Tap all four beats with your foot. Listen closely on beat 4. Do you hear a new G or does the previous one continue?')},
+  {'type':'comparison'}
+ ]}
+ page['blocks'] = [z for z in blocks if z.get('tag') != 'syncopation-grid-copy' and z['type'] not in ('diagram','syncopation-example')]
+ page['blocks'].append(example)
 for path in [R/'local-artifacts/solfeo-course/book-audit/local-solfeo-m04-c03.json',R/'local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m04-c03.json']:
- b=json.loads(path.read_text());page=b['pages'][0];page['blocks']=[z for z in page['blocks'] if z.get('tag')!='syncopation-grid-copy'];page['blocks']=[z for z in page['blocks'] if z.get('type')!='diagram'];page['blocks'] += [{'type':'p','text':copy_es,'tag':'syncopation-grid-copy'},block];b['vectors'][k]=v
+ b=json.loads(path.read_text());page=b['pages'][0];syncopation_example(page);page['blocks'].append(block);b['vectors'][k]=v
  for model,key,asset in extra_examples:
   page['blocks'].append(model);b['vectors'][key]=asset
  # Attach written continuation positions to sustained audio events throughout this class.
