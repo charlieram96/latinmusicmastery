@@ -31,7 +31,8 @@ def diagram(es,en,meter,bars,beam=True,mark=True,custom=None):
  space=6.8  # Shared lesson 2.6 engraving size.
  row={'meter':meter,'bars':bars,'beams':groups if beam else [],'space':space,'topOffset':64,'notePadding':14,'proportionalBars':True,'barStyles':{str(len(bars)-1):'final'}}
  block={'type':'diagram','kind':'score','height':150,'rowHeights':[150],'rows':[row]}
- k=api['vector'](block);v=copy.deepcopy(api['assets'][k]);pad=72;v['svg']=f'<g transform="translate(0 {pad})">{v["svg"]}</g>';v['height']+=pad
+ k=api['vector'](block);v=copy.deepcopy(api['assets'][k]);pad=30 if mark else 0
+ v['svg']=f'<g transform="translate(0 {pad})">{v["svg"]}</g>'
  v['svg']+=f'<text x="40" y="19" font-family="Arial" font-size="9" fill="#65bca5">{escape(t(es,en))}</text>'
  # Stem/beam endpoints are derived from the same engraved note positions.
  if mark:
@@ -51,6 +52,8 @@ def diagram(es,en,meter,bars,beam=True,mark=True,custom=None):
    if not e.get('rest'):
     v['notes'][idx].update(y=v['notes'][idx]['y']+pad,beats=4/e['dur']);events.append({'pitch':e['pitch'],'frequency':freq[e['pitch']],'start':time,'duration':duration,'gain':.16,'visualIndex':idx});idx+=1
    time+=duration
+ # Keep the playback card just below the lowest figure, as in the other rhythm diagrams.
+ v['height']=max(note['y'] for note in v['notes'])+24
  v['audio']={'bpm':80,'duration':time,'stops':[time],'events':events,'pulses':pulses};vectors[k]=v;block.update(vector=k,height=v['height']-24);return block
 b1=notes([8,8,4,8,8,4]);b2=notes([8,8,4,2],['E4','D4','D4','C4'])
 pages=[page('Corchete y barra de unión','Flags and beams',[

@@ -13,11 +13,13 @@ def rest(d):return {'rest':True,'dur':d}
 freq=json.loads(subprocess.check_output(['node','-e',"const n=require('@tonaljs/note');process.stdout.write(JSON.stringify(Object.fromEntries(['C4','E4','G4'].map(p=>[p,n.get(p).freq]))))"],cwd=R))
 assets={}
 def model(title,en,meter,bars,ties,marked,counting=False):
- row={'meter':meter,'bars':bars,'ties':ties,'barStyles':{str(len(bars)-1):'final'},'space':8,'topOffset':64,'notePadding':18,'proportionalBars':True,'centerWholeMeasures':True}
+ # Use the same staff scale as the 2.6 reading examples. Extra room above
+ # the staff is needed only for instructions that point down at a note.
+ row={'meter':meter,'bars':bars,'ties':ties,'barStyles':{str(len(bars)-1):'final'},'space':6.8,'topOffset':64,'notePadding':18,'proportionalBars':True,'centerWholeMeasures':True}
  block={'type':'diagram','kind':'score','height':140,'rowHeights':[140],'rows':[row]}
- key=api['vector'](block);a=copy.deepcopy(api['assets'][key]);pad=95
- a['svg']=f'<g transform="translate(0 {pad})">{a["svg"]}</g>';a['height']+=pad;a['minDisplayWidth']=1000
- a['svg']+=f'<text x="40" y="18" font-family="Arial" font-size="10" fill="#65bca5">{escape(t(title,en))}</text>'
+ key=api['vector'](block);a=copy.deepcopy(api['assets'][key]);pad=60 if marked else 0
+ a['svg']=f'<g transform="translate(0 {pad})">{a["svg"]}</g>'
+ a['svg']+=f'<text x="40" y="19" font-family="Arial" font-size="9" fill="#65bca5">{escape(t(title,en))}</text>'
  events=[];pulses=[];time=0;written=0;visual=0;owners={};parents={end:start for start,end in ties}
  for bi,bar in enumerate(bars):
   length=lambda e:4/e['dur']*(2-2**(-e.get('dots',0)))
@@ -38,21 +40,25 @@ def model(title,en,meter,bars,ties,marked,counting=False):
      a['svg']+=f'<text x="{x}" y="{label_y}" text-anchor="middle" font-family="Arial" font-size="8" fill="#e77b13">{escape(t(label,english))}</text><path d="M{x} {label_y+7} V{y} m-3 -5 l3 5 l3 -5" stroke="#e77b13" stroke-width="1" fill="none"/>'
     visual+=1
    time+=duration;written+=1
+ a['height']=max(note['y'] for note in a['notes'])+24
  if counting:
   # All practice bars alternate equal eighth rests and notes. Their engraving
   # positions are uniformly spaced; derive rest centers from adjacent heads.
-  baseline=max(note['y'] for note in a['notes'])+48
+  # Preserve each pointer's x position. A separate baseline per action
+  # leaves a whole beat for each word, even in the densest 4/4 example.
+  baseline=max(note['y'] for note in a['notes'])+32
   vi=0
   for bar in bars[:-1]:
    count=len(bar)//2;heads=a['notes'][vi:vi+count]
    step=(heads[1]['x']-heads[0]['x'])/2
    for beat,head in enumerate(heads):
     for x,word,enword,symbol in [(head['x']-step,'Silencio','Rest',str(beat+1)),(head['x'],'Canta','Sing','y')]:
-     a['svg']+=f'<path d="M{x} {baseline-16} V{baseline-34} m-2 4 l2 -4 l2 4" fill="none" stroke="#e77b13" stroke-width=".8"/>'
-     a['svg']+=f'<text x="{x}" y="{baseline}" text-anchor="middle" font-family="Arial" font-size="10" fill="#e77b13">{escape(t(symbol,"and" if symbol=="y" else symbol))}</text>'
-     a['svg']+=f'<text x="{x}" y="{baseline+14}" text-anchor="middle" font-family="Arial" font-size="6" fill="#e77b13">{escape(t(word,enword))}</text>'
+     a['svg']+=f'<path d="M{x} {baseline-10} V{baseline-26} m-2 4 l2 -4 l2 4" fill="none" stroke="#e77b13" stroke-width=".8"/>'
+     a['svg']+=f'<text data-beat-count="" x="{x}" y="{baseline}" text-anchor="middle" font-family="Arial" font-size="8" fill="#e77b13">{escape(t(symbol,"and" if symbol=="y" else symbol))}</text>'
+     action_y=baseline+(27 if symbol=='y' else 14)
+     a['svg']+=f'<text x="{x}" y="{action_y}" text-anchor="middle" font-family="Arial" font-size="8" fill="#e77b13">{escape(t(word,enword))}</text>'
    vi+=count
-  a['height']=max(a['height'],baseline+32)
+  a['height']=baseline+37
  a['audio']={'bpm':80,'duration':time,'stops':[time],'events':events,'pulses':pulses}
  key+='-rests';assets[key]=a;block.update(vector=key,height=a['height']-24);return block
 sync_blocks=[
