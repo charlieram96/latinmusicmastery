@@ -61,19 +61,25 @@ import { WATCH_WORKSPACE } from '@/lib/playsense-studio/workspace-layout'
 import { VideoWatermark } from '@/components/playsense-studio/shared/video-watermark'
 import { LessonStartCard } from '@/components/playsense-studio/shared/lesson-start-card'
 import { QuizRunner } from '@/components/class-viewer/lesson-viewer/quiz-runner'
-import { moduleOneTeachingLessons, moduleOneQuiz, moduleOneSequence } from '@/lib/solfeo/module-one-assessment'
+import { moduleOneSequence } from '@/lib/solfeo/hybrid'
+import { ModuleOnePreview, type PreviewManual } from './module-one-preview'
 import { ManualBookPage, ManualPractice, ManualVectorContext, PlaybackNamesContext, type ManualPage, type Vector } from './manual-book-page'
 import {ScoreReadingPractice} from './score-reading-practice'
-import moduleOneBook from '@/lib/solfeo/module-one-book.json'
-const moduleOneVectors:Record<string,Vector>=moduleOneBook.vectors
 import type { QuizQuestion } from '@/types/modules'
 import { LessonHeader, type LessonHeaderContext } from './lesson-header'
 import { LocalLessonCommunity } from './local-lesson-community'
 
 export type CourseBookLesson={chromaticPractice?:boolean;dictationPracticeOnly?:boolean;favorite?:{bpm:number;beats:number};courseFarewell?:boolean;noQuiz?:boolean;replaceLegacyQuiz?:boolean;sharedPlaybackControls?:boolean;assessmentIntroduction?:{es:string;en:string};id:string;module:number;displayModule?:number;chapterModule?:number;number:number;displayNumber?:number;title:string;pages:ManualPage[];practice:ManualPage[];vectors:Record<string,Vector>;nextHref:string;nextLessonTitle?:string;previousLesson?:{title:string;href:string};exam?:boolean;independentQuestions?:boolean;lessonOnly?:boolean;includeManualPractice?:boolean;practicePerTab?:boolean;questions?:import('@/lib/solfeo/course-assessment').CourseQuestion[];appendices?:ManualPage[]}
 
-/** Class 1 experiment: actual interactive pages, without any video transport. */
-export function FirstSolfeoDocumentLesson({resume,nextHref:nextHrefOverride,exercise=false,headerContext,lessonNumber=1,questions,book:sourceBook,initialTab,childFriendly=false,renderPage:PageRenderer,renderCover:CoverRenderer,renderPractice:PracticeRenderer,practiceRenderers,renderQuiz:QuizRenderer,exerciseQuestions=[],authoredActivities=false}:{resume?:{activity:string;page:number};authoredActivities?:boolean;nextHref?:string;practiceRenderers?:ComponentType<{onComplete:()=>void}>[];renderCover?:ComponentType<{complete:boolean}>;renderPractice?:ComponentType<{onComplete:()=>void}>;renderQuiz?:ComponentType<{questions:QuizQuestion[];classId:string;nextHref:string}>;childFriendly?:boolean;renderPage?:ComponentType<{page:ManualPage;settings:import('./use-note-demonstration').DemonstrationSettings&{volume?:number}}>;exerciseQuestions?:QuizQuestion[];exercise?:boolean;headerContext?:LessonHeaderContext;lessonNumber?:number;questions?:QuizQuestion[];book?:CourseBookLesson;initialTab?:number}) {
+type DocumentLessonProps = {resume?:{activity:string;page:number};authoredActivities?:boolean;nextHref?:string;practiceRenderers?:ComponentType<{onComplete:()=>void}>[];renderCover?:ComponentType<{complete:boolean}>;renderPractice?:ComponentType<{onComplete:()=>void}>;renderQuiz?:ComponentType<{questions:QuizQuestion[];classId:string;nextHref:string}>;childFriendly?:boolean;renderPage?:ComponentType<{page:ManualPage;settings:import('./use-note-demonstration').DemonstrationSettings&{volume?:number}}>;exerciseQuestions?:QuizQuestion[];exercise?:boolean;headerContext?:LessonHeaderContext;lessonNumber?:number;questions?:QuizQuestion[];book?:CourseBookLesson;initialTab?:number}
+
+export function FirstSolfeoDocumentLesson(props: DocumentLessonProps) {
+ if (props.book) return <DocumentLesson {...props} manual={props.book} />
+ const number = props.lessonNumber ?? 1
+ return <ModuleOnePreview key={number} number={number}>{manual => <DocumentLesson {...props} manual={manual} />}</ModuleOnePreview>
+}
+
+export function DocumentLesson({resume,nextHref:nextHrefOverride,exercise=false,headerContext,lessonNumber=1,questions,book:sourceBook,initialTab,childFriendly=false,renderPage:PageRenderer,renderCover:CoverRenderer,renderPractice:PracticeRenderer,practiceRenderers,renderQuiz:QuizRenderer,exerciseQuestions=[],authoredActivities=false,manual:preview}:DocumentLessonProps & {manual:PreviewManual}) {
  const frame=useCourseNavigation()
  const {locale,t}=useTranslation(),es=locale==='es'
  const book=useMemo(()=>{
@@ -98,7 +104,8 @@ export function FirstSolfeoDocumentLesson({resume,nextHref:nextHrefOverride,exer
  const hasClefHistory=(book?.module??1)===1&&(book?.number??lessonNumber)===3
  const hasRhythmHistory=(book?.module??1)===1&&(book?.number??lessonNumber)===5
  const hasHistory=hasStaffHistory||hasClefHistory
- const manual=book??moduleOneTeachingLessons[lessonNumber-1],classId=book?.id??`local-solfeo-m01-c${String(lessonNumber).padStart(2,'0')}`
+ const manual: PreviewManual = book ?? preview
+ const classId=book?.id??`local-solfeo-m01-c${String(lessonNumber).padStart(2,'0')}`
  const world=childFriendly?'kids':'classic'
  const visiblePages=manual.pages.filter((entry:ManualPage)=>!entry.world||entry.world===world)
  const pages=mergeGMajorScale(classId,visiblePages).map(entry=>comparisonPage(entry,es))
@@ -109,7 +116,7 @@ export function FirstSolfeoDocumentLesson({resume,nextHref:nextHrefOverride,exer
  const last=pageTitles.length-1
  const completionPage=continuous?-1:last
  const introPage=hasCover?0:-1
- const bank=book?.replaceLegacyQuiz?courseQuestions(book,locale):authoredActivities?(questions??[]):book?.module===2&&book.number===1?(questions??[]):((book?.module??1)===1&&(book?.number??lessonNumber)===6)?durationQuestions(es):mergePracticeQuestions(questions??(!book?bookQuestions(moduleOneQuiz(lessonNumber),locale):[]),[...exerciseQuestions,...transferredPracticeQuestions(book?.module??1,book?.number??lessonNumber,locale,classId)])
+ const bank=book?.replaceLegacyQuiz?courseQuestions(book,locale):authoredActivities?(questions??[]):book?.module===2&&book.number===1?(questions??[]):((book?.module??1)===1&&(book?.number??lessonNumber)===6)?durationQuestions(es):mergePracticeQuestions(questions??(!book?bookQuestions(manual.quiz??[],locale):[]),[...exerciseQuestions,...transferredPracticeQuestions(book?.module??1,book?.number??lessonNumber,locale,classId)])
  const baseQuestions=mergePracticeQuestions(bank,[])
  const quizQuestions=dictations?.[3]&&!noQuiz&&!book?.dictationPracticeOnly?withPitchDictation(baseQuestions,classId,es,dictations[3]):baseQuestions
  const keys=sections.map(item=>item.tab===0?'lesson':item.tab===1?'practice:'+item.index:'quiz')
@@ -196,7 +203,7 @@ export function FirstSolfeoDocumentLesson({resume,nextHref:nextHrefOverride,exer
  const [tempoPage,setTempoPage]=useState('')
  if(tempoPage!==pageKey){
   setTempoPage(pageKey)
-  setBpm(threeTempos?80:initialScoreTempo((book?.vectors??moduleOneVectors)[firstId],firstId,firstBlock))
+  setBpm(threeTempos?80:initialScoreTempo((manual.vectors)[firstId],firstId,firstBlock))
  }
  const lesson=useLessonTempo(pageKey,firstId,setBpm,threeTempos?undefined:SOLFEO_DEFAULT_BPM)
  const changeTempo=tab===0||threeTempos||scoredPractice?lesson.edit:setBpm
@@ -230,7 +237,7 @@ export function FirstSolfeoDocumentLesson({resume,nextHref:nextHrefOverride,exer
    </div>
    {error&&<p role="alert" className="text-sm">{es?'No se pudo iniciar el sonido. Vuelve a intentarlo.':'Audio could not start. Please try again.'}</p>}
  </>
- return <Recorder.Provider value={record}><ActivitySound scope={tab===0?undefined:`${classId}:${sectionIndex}:${sectionVisit}`}><PlaybackNamesContext.Provider value={{showNames:showPlaybackNames,setShowNames:setShowPlaybackNames,centralized:book?.sharedPlaybackControls,controlId:book?.sharedPlaybackControls?undefined:pages[contentIndex]?.blocks.find(b=>b.vector)?.vector}}><ManualVectorContext.Provider value={book?.vectors??moduleOneVectors}><div data-course-frame ref={lessonTop} className="scroll-mt-3 space-y-5">
+ return <Recorder.Provider value={record}><ActivitySound scope={tab===0?undefined:`${classId}:${sectionIndex}:${sectionVisit}`}><PlaybackNamesContext.Provider value={{showNames:showPlaybackNames,setShowNames:setShowPlaybackNames,centralized:book?.sharedPlaybackControls,controlId:book?.sharedPlaybackControls?undefined:pages[contentIndex]?.blocks.find(b=>b.vector)?.vector}}><ManualVectorContext.Provider value={manual.vectors}><div data-course-frame ref={lessonTop} className="scroll-mt-3 space-y-5">
  <div data-lesson-first-frame className="space-y-5 [&>header~*]:mx-3 [&>header~*]:max-w-[calc(100%-24px)] md:[&>header~*]:mx-6 md:[&>header~*]:max-w-[calc(100%-48px)]">
   <LessonHeader settings={frame&&soundControls?<CourseTool label={t('courseFrame.noteSound')} icon={<Piano size={18}/>}>
     {soundControls}

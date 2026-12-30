@@ -19,11 +19,9 @@ export function UserFilters() {
 
     const search = formData.get('search') as string
     const status = formData.get('status') as string
-    const plan = formData.get('plan') as string
 
     if (search) params.set('search', search)
     if (status && status !== 'all') params.set('status', status)
-    if (plan && plan !== 'all') params.set('plan', plan)
 
     router.push(`/admin/users?${params.toString()}`)
   }
@@ -49,15 +47,6 @@ export function UserFilters() {
         <option value="all"><AdminText text={"All Users"} /></option>
         <option value="subscribed"><AdminText text={"Subscribed"} /></option>
         <option value="free"><AdminText text={"Free"} /></option>
-      </select>
-      <select
-        name="plan"
-        defaultValue={searchParams.get('plan') || 'all'}
-        className="h-9 rounded-md border border-input bg-background px-3 text-sm"
-      >
-        <option value="all"><AdminText text={"All Cadences"} /></option>
-        <option value="month"><AdminText text={"Monthly"} /></option>
-        <option value="year"><AdminText text={"Annual"} /></option>
       </select>
       <Button type="submit"><AdminText text={"Search"} /></Button>
     </form>

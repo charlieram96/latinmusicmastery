@@ -1,3 +1,5 @@
+import { getSolfeoPlan } from '@/lib/subscriptions'
+import { hasPaidAccess } from '@/lib/payments/solfeo'
 import { LearningProgressProvider } from '@/components/learning-progress/session'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
@@ -22,13 +24,7 @@ export default async function DashboardLayout({
   const [{ data: profile }, { data: teacherProfile }, { data: subscription }] = await Promise.all([
     supabase.from('profiles').select('is_admin, email, full_name, avatar_url').eq('id', user.id).single(),
     supabase.from('teachers').select('id').eq('user_id', user.id).maybeSingle(),
-    supabase
-      .from('instrument_subscriptions')
-      .select('id')
-      .eq('user_id', user.id)
-      .eq('status', 'active')
-      .limit(1)
-      .maybeSingle(),
+    getSolfeoPlan(supabase, user.id),
   ])
 
   const navProps = {
@@ -37,7 +33,7 @@ export default async function DashboardLayout({
     userEmail: user.email || profile?.email || '',
     userName: profile?.full_name || '',
     userAvatar: profile?.avatar_url ?? null,
-    hasSubscription: !!subscription,
+    hasSubscription: hasPaidAccess(subscription),
   }
 
   return (

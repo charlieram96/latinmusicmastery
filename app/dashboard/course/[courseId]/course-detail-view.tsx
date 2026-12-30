@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useState, useTransition } from 'react'
+import { useMemo, useState } from 'react'
 import Image from 'next/image'
 import { LearningReport } from '@/components/learning-progress/report'
 import Link from 'next/link'
@@ -19,7 +19,6 @@ import {
   Lock,
   Music,
   Play,
-  Plus,
   RotateCcw,
   Target,
   Video,
@@ -35,10 +34,9 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
 import { useTranslation } from '@/components/language-provider'
-import { addCourseToSubscription } from '@/app/actions/billing'
+import { SOLFEO_PRICE } from '@/lib/payments/solfeo'
 import { coverStyle } from '@/lib/course-covers'
 import { initialsFor } from '@/lib/dashboard/initials'
-import { formatCents } from '@/lib/payments/pricing-types'
 import { tiptapToPlainText } from '@/lib/tiptap/plain-text'
 import { cn } from '@/lib/utils'
 import { moduleOverviewHref } from '@/lib/courses/structure'
@@ -99,8 +97,6 @@ export interface CourseDetailViewProps {
   hasStarted: boolean
   isStudent: boolean
   locked: boolean
-  canAddToPlan: boolean
-  addonPriceCents: number
 }
 
 const base = 'dashboard.pages.course'
@@ -127,12 +123,8 @@ export function CourseDetailView({
   hasStarted,
   isStudent,
   locked,
-  canAddToPlan,
-  addonPriceCents,
 }: CourseDetailViewProps) {
   const { t } = useTranslation()
-  const [pending, startTransition] = useTransition()
-  const [addError, setAddError] = useState<string | null>(null)
   const [previewOpen, setPreviewOpen] = useState(false)
   // Modules the student expanded with "Show all N lessons".
   const [expanded, setExpanded] = useState<Record<string, boolean>>({})
@@ -151,7 +143,7 @@ export function CourseDetailView({
   const courseFinished = totalItems > 0 && completedItems >= totalItems
   const firstLesson = classes.find((c) => c.totalItems > 0) ?? classes[0]
   const reviewHref = firstLesson ? (firstLesson.href ?? `/dashboard/course/${courseId}/class/${firstLesson.id}`) : undefined
-  const subscribeHref = `/dashboard/subscribe?instrument=${encodeURIComponent(course.instrument ?? '')}&course=${course.id}`
+  const subscribeHref = '/dashboard/subscribe'
   // One link rule for syllabus rows and path nodes: non-students go to subscribe unless the lesson is free.
   const lessonHref = (c: ClassRow) => (isStudent || !!c.is_free ? (c.href ?? `/dashboard/course/${courseId}/class/${c.id}`) : subscribeHref)
   const levelLabel = course.difficulty ? t(`${base}.difficulty.${difficultyKey}`) : t(`${base}.allLevels`)
@@ -185,6 +177,7 @@ export function CourseDetailView({
             totalItems: c.totalItems,
             completedItems: c.completedItems,
             href: lessonHref(c),
+            locked: !isStudent && !c.is_free,
             items: (c.items ?? []).flatMap((it) => (it.item_type ? [{ item_type: it.item_type, video_duration_seconds: it.video_duration_seconds }] : [])),
           }
         }),
@@ -193,7 +186,7 @@ export function CourseDetailView({
     )
     // moduleTitle only depends on t; lessonHref on the ids and isStudent
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [courseId, sections, nextClassId, t, isStudent, course.id, course.instrument])
+  }, [courseId, sections, nextClassId, t, isStudent])
 
   // The summary card's progress line, shared with the phone bar.
   const progressTitle = currentClass
@@ -206,22 +199,9 @@ export function CourseDetailView({
     tiptapToPlainText(teacher?.bio) ||
     t(`${base}.teacherBioFallback`, { style: style?.name || t(`${base}.latinFallback`) })
 
-  function handleAddToPlan() {
-    setAddError(null)
-    startTransition(async () => {
-      const res = await addCourseToSubscription(course.id)
-      if (res.error) setAddError(res.error)
-    })
-  }
-
   // The main forward action, as a chunky button (header, summary card and phone bar).
   const primaryCta = (size: 'sm' | 'default' | 'lg' = 'lg', className = '') =>
-    locked && canAddToPlan ? (
-      <Button variant="chunky" size={size} disabled={pending} onClick={handleAddToPlan} className={className}>
-        <Plus aria-hidden />
-        {pending ? t(`${base}.adding`) : t(`${base}.addToPlan`, { price: formatCents(addonPriceCents) })}
-      </Button>
-    ) : locked ? (
+    locked ? (
       <Button asChild variant="chunky" size={size} className={className}>
         <Link href={subscribeHref}>
           <Lock aria-hidden />
@@ -340,7 +320,7 @@ export function CourseDetailView({
               done ? 'bg-success/[0.14] text-success' : current ? 'bg-primary text-primary-foreground' : 'bg-secondary text-muted-foreground'
             )}
           >
-            {done ? <Check className="h-3.5 w-3.5" aria-hidden /> : current ? <Play className="h-3.5 w-3.5 fill-current" aria-hidden /> : !accessible ? <Lock className="h-3 w-3" aria-hidden /> : lessonNumber}
+            {!accessible ? <Lock className="h-3 w-3" aria-label={t('solfeoPlan.locked')} /> : done ? <Check className="h-3.5 w-3.5" aria-hidden /> : current ? <Play className="h-3.5 w-3.5 fill-current" aria-hidden /> : lessonNumber}
           </span>
           <span className="min-w-0 flex-1">
             <span className="block truncate text-sm font-semibold transition-colors group-hover:text-primary">{cls.title || t(`${base}.syllabus.lessonFallback`, { number: lessonNumber })}</span>
@@ -417,9 +397,14 @@ export function CourseDetailView({
               {isStudent && !locked && <div className="lg:hidden"><LearningReport courseId={localOnly ? course.id : courseId} sections={sections}/></div>}
             </div>
           </header>
-          {addError ? (
-            <p className="mt-4 rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-xs text-destructive">{addError}</p>
-          ) : null}
+          {!isStudent && (
+            <div className="mt-5 flex flex-wrap items-center gap-3 rounded-xl border border-primary/30 bg-primary/5 p-4 text-sm">
+              <span className="font-semibold">{t('solfeoPlan.free')}</span>
+              <Link className="font-semibold text-primary hover:underline" href="/dashboard/subscribe">
+                {t('solfeoPlan.checkout', { price: SOLFEO_PRICE })}
+              </Link>
+            </div>
+          )}
 
           {/* Phones and tablets: the summary card's stats (the card itself is lg-only). */}
           <dl className="mt-5 flex flex-wrap gap-x-6 gap-y-2 lg:hidden">
@@ -589,7 +574,7 @@ export function CourseDetailView({
           <div className="sticky top-[calc(var(--header-h)+1rem)] max-h-[calc(100dvh-var(--header-h)-2rem)] overflow-y-auto rounded-2xl border border-border bg-card shadow-lift">
             <div className={cn("relative bg-sunken", coverFit === 'contain' ? "aspect-[4/3]" : "aspect-video")}>
               {course.thumbnail_url ? (
-                <Image src={course.thumbnail_url} alt="" fill sizes="360px" className={coverFit === 'contain' ? "object-contain" : "object-cover"} />
+                <Image unoptimized={course.thumbnail_url.startsWith('/local-course-assets/')} src={course.thumbnail_url} alt="" fill sizes="360px" className={coverFit === 'contain' ? "object-contain" : "object-cover"} />
               ) : (
                 <span className="absolute inset-0" style={{ background: coverStyle(style?.name) }} aria-hidden />
               )}

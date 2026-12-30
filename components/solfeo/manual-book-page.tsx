@@ -47,7 +47,6 @@ import {ClefNoteJourneys} from './clef-note-journeys'
 import {NeumesDetail} from './neumes-detail'
 import {useBookTranslation} from './use-book-translation'
 import {Fragment,createContext,useContext,useEffect,useState,useMemo,memo,type ReactNode} from 'react'
-import data from '@/lib/solfeo/module-one-book.json'
 import {lessonNote} from '@/lib/solfeo/notes'
 import {HumanVoicePlaceholder} from './human-voice-placeholder'
 import {Button} from '@/components/ui/button'
@@ -89,10 +88,9 @@ function LigatureDisclosure({block,settings}:{block:ManualBlock;settings:Demonst
  return <details data-visual-table data-expression-chart="ligatures" onToggle={e=>setOpen(e.currentTarget.open)}><summary>{t(block.text??'Comparar ligaduras')}</summary>{open&&<div className={styles.ligatureComparison}>{groups.map((group,i)=><div key={i} className={styles.ligatureComparisonRow}><div><h4>{t(group.title)}</h4><p>{t(group.description)}</p></div><Diagram block={group.diagram} id={group.diagram.vector!} settings={settings} compactComparison/></div>)}<p className={styles.ligatureComparisonNote}>{t('La prolongación suma duraciones; no es un signo de expresión. La curva de fraseo puede ir arriba o abajo y al lado contrario de las ligaduras cortas: debe distinguirse sin cruzarlas.')}</p></div>}</details>
 
 }
-export type ManualPage={title:string;blocks:ManualBlock[];layout?:'source-sections'|'full-width';world?:'classic'|'kids'}
-export const moduleOneLessons=data.lessons as {number:number;title:string;pages:ManualPage[];practice:ManualPage[]}[]
+export type ManualPage={noteParts?:ManualPage[];title:string;blocks:ManualBlock[];layout?:'source-sections'|'full-width';world?:'classic'|'kids'}
 export type Vector={illustrationOnly?:boolean;repertoire?:boolean;compactReading?:boolean;staffAudioControls?:{first:number;last:number;y:number;kind:"regular"|"irregular"}[];authoredBarlines?:boolean;conductingGroups?:number[];scaleDirectionLength?:number;chordPiano?:boolean;continuousScale?:boolean;scalePiano?:boolean;descending?:boolean;pianoReference?:AccidentalPianoKind;exampleIntroductions?:Record<string,string>;captionTitle?:string;captionHtml?:string;conductingGuides?:ConductingBeatGuideData[];showPlaybackNames?:boolean;examples?:ListeningExample[];noteNameRows?:{first:number;last:number;x:number;y:number;top?:number;bottom?:number}[];audio?:BookAudio;minDisplayWidth?:number;width:number;height:number;viewY?:number;svg:string;kind:string;notes:{pitch:string;label?:string;playbackLabelX?:number;x:number;y:number;dur:number;beats?:number}[]}
-const defaultVectors=data.vectors as Record<string,Vector>
+const defaultVectors: Record<string,Vector> = {}
 export const ManualVectorContext=createContext(defaultVectors)
 export const PlaybackNamesContext=createContext<{showNames:boolean;setShowNames:(value:boolean)=>void;centralized?:boolean;controlId?:string}|null>(null)
 // Engraved ledger-line coordinates for the two class 1.4 staff rows.
@@ -422,7 +420,7 @@ export function ManualBookPage({page:source,settings,practice=false}:{page:Manua
   {page.layout==='source-sections'?<div className={styles.sourceSections}>{sourceSections.map((blocks,i)=>{const diagram=blocks.find(b=>b.type==='diagram'&&b.vector);return diagram?.vector?<div key={i}><Diagram block={diagram} id={diagram.vector} settings={settings} controlsAside={blocks.some(b=>b.type==='diagram-reference')?<div className={styles.bookProse}>{blocks.filter(b=>b.type==='diagram-reference').map(renderBlock)}</div>:undefined} prose={<div className={styles.bookProse}>{blocks.filter(b=>b.type!=='diagram'&&b.type!=='diagram-reference'&&b.type!=='disclosure').map(renderBlock)}</div>}/><div className={styles.bookProse}>{blocks.filter(b=>b.type==='disclosure').map(renderBlock)}</div></div>:<div key={i} className={styles.bookProse}>{blocks.map(renderBlock)}</div>})}</div>:expandedDiagram?.vector?<Diagram block={expandedDiagram} id={expandedDiagram.vector} settings={settings} prose={<div className={styles.bookProse}>{page.blocks.filter(b=>b.type!=='diagram').map(renderBlock)}</div>}/>:valuesBlock?.vector?<ManualValuesTable svg={vectors[valuesBlock.vector].svg} settings={settings} prose={<div className={styles.blocks}>{page.blocks.filter(b=>b.type!=='diagram').map(renderBlock)}</div>}/>:page.title.startsWith('Aprendizaje progresivo')?<LearningOverview blocks={page.blocks}/>:<div className={`${styles.blocks} ${bookColumns?styles.bookIllustrated:illustrated?styles.illustrated:''}`}>
    {bookColumns?<><div className={styles.bookProse}>{page.blocks.filter(b=>b.type!=='diagram').map(renderBlock)}</div><div className={styles.bookFigures}>{page.blocks.map((b,i)=>b.type==='diagram'?renderBlock(b,i):null)}</div></>:page.blocks.map(renderBlock)}
   </div>}
-  {currentNotation&&<NotePartsDetail settings={settings}/>}
+  {currentNotation&&page.noteParts&&<NotePartsDetail pages={page.noteParts} settings={settings}/>}
   {staffDemo&&<StaffLinesPractice settings={settings}/>}
   {continuation?.text&&continuation.kind&&<div className="mt-6">
    <div className={styles.heading}><h2>{t(continuation.text)}</h2><i/></div>
@@ -430,18 +428,18 @@ export function ManualBookPage({page:source,settings,practice=false}:{page:Manua
   </div>}
  </section>
 }
-export function ManualPractice({number,settings,onComplete,manual}:{number:number;manual?:{id?:string;title:string;practice:ManualPage[]};settings:DemonstrationSettings&{volume?:number};onComplete:()=>void}){
+export function ManualPractice({settings,onComplete,manual}:{number:number;manual:{id?:string;title:string;practice:ManualPage[]};settings:DemonstrationSettings&{volume?:number};onComplete:()=>void}){
  const {t,es}=useBookTranslation()
- const lesson=manual??moduleOneLessons[number-1],[step,setStep]=useState(0)
+ const lesson=manual,[step,setStep]=useState(0)
  return <div className="space-y-4 rounded-xl border bg-background p-4"><div className="flex items-center justify-between gap-4"><div><p className="mb-2 text-xs font-semibold uppercase tracking-widest text-primary">{es?'Ejercicio':'Exercise'} · {step+1} / {lesson.practice.length}</p><h2 className="font-heading text-xl">{t(lesson.title)}</h2></div></div><ManualBookPage key={step} page={lesson.practice[step]} settings={settings} practice/>
  <nav aria-label={es?"Pasos del ejercicio":"Practice steps"} className="flex justify-between gap-3 border-t pt-4"><Button variant="outline" disabled={step===0} onClick={()=>setStep(step-1)}>{t('Anterior')}</Button><Button onClick={()=>step<lesson.practice.length-1?setStep(step+1):onComplete()}>{t(step<lesson.practice.length-1?'Siguiente':'Continuar →')}</Button></nav>
  </div>
 }
 
-function NotePartsDetail({settings}:{settings:DemonstrationSettings&{volume?:number}}){
+function NotePartsDetail({pages,settings}:{pages:ManualPage[];settings:DemonstrationSettings&{volume?:number}}){
  const {es}=useBookTranslation()
  return <section className="mt-10 border-t border-primary/30 pt-8" aria-label={es?'Partes de una figura musical':'Parts of a musical note'}>
   <h3 className="mb-4 text-center font-heading text-2xl">{es?'Partes de una figura musical':'Parts of a musical note'}</h3>
-  <div className="min-w-0 w-full [&>section]:w-full">{data.lessons[6].pages.map((page,i)=><ManualBookPage key={i} page={page as ManualPage} settings={settings}/>)}</div>
+  <div className="min-w-0 w-full [&>section]:w-full">{pages.map((page,i)=><ManualBookPage key={i} page={page as ManualPage} settings={settings}/>)}</div>
  </section>
 }

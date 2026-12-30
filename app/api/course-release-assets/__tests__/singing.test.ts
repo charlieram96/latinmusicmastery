@@ -8,6 +8,10 @@ vi.mock('@/lib/release/manifest.json', () => ({
   ])) },
 }))
 
+const access = vi.hoisted(() => vi.fn(async () => true))
+const sign = vi.hoisted(() => vi.fn(async (key: string) => ({ data: { signedUrl: 'https://storage.example/signed/' + key }, error: null })))
+vi.mock('@/lib/release/media-access', () => ({ canReadReleaseMedia: access }))
+vi.mock('@/lib/supabase/admin', () => ({ getSupabaseAdmin: () => ({storage: {from: () => ({createSignedUrl: sign})}}) }))
 const remote = vi.fn<typeof fetch>()
 beforeEach(() => {
   vi.stubEnv('NEXT_PUBLIC_SUPABASE_URL', 'https://storage.example')
@@ -32,7 +36,7 @@ it.each(['liam','aurielle','lesson-1-1'])('streams %s without redirects or forwa
   remote.mockResolvedValueOnce(new Response('mp3', { headers: { 'Set-Cookie': 'test', 'Content-Length': '3' } }))
   const result = await request(folder)
   const [url, options] = remote.mock.calls[0]
-  expect(String(url)).toBe('https://storage.example/storage/v1/object/public/play-sense-audio/released/' + folder + '/song.mp3')
+  expect(String(url)).toBe('https://storage.example/signed/released/' + folder + '/song.mp3')
   expect(options?.headers).toEqual({})
   expect(options?.redirect).toBe('error')
   expect(result.status).toBe(200)
@@ -63,4 +67,13 @@ it('only serves approved files and handles a missing recording without changing 
   expect(result.status).toBe(502)
   expect(await result.text()).toBe('Audio unavailable')
   expect(remote).toHaveBeenCalledOnce()
+})
+
+it('checks access before generating a signed URL, including on seeks', async () => {
+  sign.mockClear()
+  access.mockResolvedValueOnce(false)
+  const result = await request('liam', 'bytes=0-2')
+  expect(result.status).toBe(403)
+  expect(sign).not.toHaveBeenCalled()
+  expect(remote).not.toHaveBeenCalled()
 })

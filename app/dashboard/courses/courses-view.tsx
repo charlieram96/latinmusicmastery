@@ -5,7 +5,7 @@ import { SOLFEO_ID, solfeoPresentation } from '@/lib/solfeo/hybrid'
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
-import { ArrowRight, LayoutGrid, List, Search, SearchX, X } from 'lucide-react'
+import { ArrowRight, LayoutGrid, List, Lock, Search, SearchX, X } from 'lucide-react'
 import { PageHeader } from '@/components/dashboard/page-header'
 import { EmptyState } from '@/components/dashboard/empty-state'
 import { CoursePoster, InstrumentGlyph, LevelDot, type PosterCourse } from '@/components/dashboard/course-poster'
@@ -89,6 +89,7 @@ export function CoursesView({ courses: sourceCourses }: CoursesViewProps) {
       return true
     })
     .sort((a, b) => {
+      if (a.id === SOLFEO_ID || b.id === SOLFEO_ID) return Number(b.id === SOLFEO_ID) - Number(a.id === SOLFEO_ID)
       // Courses that already have lessons come before empty placeholders in every order.
       const ready = Number(b.lessons > 0) - Number(a.lessons > 0)
       if (ready !== 0) return ready

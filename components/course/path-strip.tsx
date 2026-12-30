@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useEffect, useId, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Check, ChevronLeft, ChevronRight, CircleHelp, FileText, Music, Play, Trophy, Video } from 'lucide-react'
+import { Check, ChevronLeft, ChevronRight, CircleHelp, FileText, Lock, Music, Play, Trophy, Video } from 'lucide-react'
 import { useTranslation } from '@/components/language-provider'
 import { cn } from '@/lib/utils'
 import type { PathCheckpointNode, PathItem, PathLessonNode, PathLessonType } from '@/lib/courses/path-nodes'
@@ -279,10 +279,10 @@ export function PathStrip({ items, size = 'default', showArrows = false, showMod
               )
             }
             const isLesson = item.kind === 'lesson'
-            const current = item.state === 'current'
+            const current = item.state === 'current' && !(isLesson && item.locked)
             const done = item.state === 'done'
             const label = isLesson ? item.title : t(`${T}.checkpoint`, { n: item.moduleIndex + 1 })
-            const Icon = isLesson ? (done ? Check : current ? Play : TYPE_ICON[item.types[0] ?? 'other']) : Trophy
+            const Icon = isLesson ? (item.locked ? Lock : done ? Check : current ? Play : TYPE_ICON[item.types[0] ?? 'other']) : Trophy
             const hover = isLesson
               ? {
                   onMouseEnter: (e: React.MouseEvent<HTMLDivElement>) => { if (!touch.current) showTip(i, false, e.currentTarget) },
@@ -332,7 +332,7 @@ export function PathStrip({ items, size = 'default', showArrows = false, showMod
                 )}
                 <Link
                   href={item.href}
-                  aria-label={isLesson ? `${t(`${T}.lessonN`, { n: item.number })}: ${item.title}` : label}
+                  aria-label={isLesson ? `${t(`${T}.lessonN`, { n: item.number })}: ${item.title}${item.locked ? ' · ' + t('solfeoPlan.locked') : ''}` : label}
                   aria-current={current ? 'step' : undefined}
                   aria-describedby={tipItem && tip?.index === i && !tip.pinned ? tipId : undefined}
                   onClick={(e) => {

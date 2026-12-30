@@ -65,7 +65,7 @@ describe('Independent local children’s course',()=>{
     const url=performanceUrl(score,voice)!
     expect(url).toMatch('/local-course-assets/solfeo/'+voice+'/')
     const files:Record<string,{bucket:string}>=manifest.files
-    expect(files['public'+url.split('?')[0]]?.bucket).toBe('play-sense-audio')
+    expect(['play-sense-audio','course-release-media']).toContain(files['public'+url.split('?')[0]]?.bucket)
    }
   }
  })

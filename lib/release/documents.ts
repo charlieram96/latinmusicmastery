@@ -4,10 +4,11 @@ import { getSupabaseAdmin } from '@/lib/supabase/admin'
 import { createClient } from '@/lib/supabase/server'
 import { requireAdmin } from '@/lib/supabase/require-admin'
 import { canAccessCourse } from '@/lib/subscriptions'
+import { SOLFEO_ID as courseId, kidsContentId } from '@/lib/solfeo/hybrid'
+import { previewClasses } from '@/lib/payments/solfeo'
 import manifest from './manifest.json'
 
 const bucket = 'playsense-studio-scores'
-const courseId = '12468ffa-f23f-4e89-b2a2-ac28ffec3540'
 const files = manifest.files as Record<string, { bucket: string; key: string }>
 const missing = () => Object.assign(new Error('Document not found'), { code: 'ENOENT' })
 
@@ -24,10 +25,18 @@ const authorize = cache(async (write: boolean, outline: boolean, targetCourse: s
   if (outline) return // The authenticated course catalogue has no answer keys.
   const { data: profile } = await client.from('profiles').select('is_admin').eq('id', user.id).single()
   if (profile?.is_admin) return
-  const { data: course } = await client.from('courses').select('id,instrument,is_fundamentals').eq('id', targetCourse).single()
-  if (!course || !await canAccessCourse(client, user.id, course, false)) throw new Error('Course access required')
+  if (!await canAccessCourse(client, user.id, { id: targetCourse }, false)) throw new Error('Course access required')
 })
-export async function requireSolfeoLessonAccess() {
+
+// The release stores many lessons in the same private ZIP. Never mark an
+// entire question/activities file public just to make the preview work.
+const releasedPreview = cache(async () => {
+  const outline = JSON.parse(await readReleaseDocument('local-artifacts/solfeo-course/structure.json'))
+  return previewClasses(outline.sections)
+})
+export async function requireSolfeoLessonAccess(id?: string) {
+  if (id && /^local-solfeo-(?:kids-)?m\d{2}-c\d{2}$/.test(id) &&
+      (await releasedPreview()).has(kidsContentId(id)!)) return
   await authorize(false, false, courseId)
 }
 function entry(file: string) {
@@ -36,9 +45,32 @@ function entry(file: string) {
   if (!value || value.bucket !== bucket || !value.key.endsWith('.zip')) throw missing()
   return value
 }
-export async function readReleaseDocument(file: string): Promise<string> {
+export async function readReleaseDocument(file: string, itemId?: string): Promise<string> {
   const value = entry(file)
+  const item = itemId?.match(/^(local-solfeo-(?:kids-)?m\d{2}-c\d{2})-(quiz|exercise)$/)
+  if (item && /^local-artifacts\/solfeo(?:-infantil)?-course\/(questions|activities)\.json$/.test(file)) {
+    await requireSolfeoLessonAccess(item[1])
+    const bank = JSON.parse(await download(file, value))
+    return JSON.stringify({ [item[0]]: bank[item[0]] })
+  }
+  const studio = itemId?.match(/^(local-solfeo-(?:kids-)?m\d{2}-c\d{2})-(video|exercise)$/)
+  if (studio && file === 'local-artifacts/solfeo-course/studio.json') {
+    await requireSolfeoLessonAccess(studio[1])
+    const store = JSON.parse(await download(file, value))
+    const sections = store.sections.filter((s: { itemId: string }) => s.itemId === studio[0])
+    return JSON.stringify({ sections, media: { [studio[0]]: store.media[studio[0]] } })
+  }
+  const film = file.match(/^local-artifacts\/solfeo-course\/production\/films\/(local-solfeo-m\d{2}-c\d{2})\/manifest\.json$/)
+  const book = film ?? file.match(/^local-artifacts\/solfeo-course\/(?:book-audit|production\/ready)\/(local-solfeo-m\d{2}-c\d{2})\.json$/)
+  if (book) {
+    await requireSolfeoLessonAccess(book[1])
+    return download(file, value)
+  }
   await authorize(file.endsWith('/studio-preview/drafts.json') || file.includes('/studio-preview/backups/'), /\/(?:solfeo-course|solfeo-infantil-course)\/structure\.json$/.test(file) || file.startsWith('local-artifacts/studio-preview/audio-sources/'), file.includes('/studio-preview/') ? '197b393d-6d41-4147-9802-574919aa51fa' : courseId)
+  return download(file, value)
+}
+
+async function download(file: string, value: { key: string }) {
   const { data, error } = await getSupabaseAdmin().storage.from(bucket).download(value.key)
   if (error || !data) {
     // Storage's binary download wraps failed HTTP responses in StorageUnknownError.

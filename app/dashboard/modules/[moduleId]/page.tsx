@@ -60,7 +60,7 @@ export default async function ModulePage({ params }: PageProps) {
   const isStudent = await canAccessCourse(supabase, user.id, (module.course as any), profile?.is_admin ?? false)
 
   // Check if user has access
-  if (!module.is_free && !isStudent) {
+  if (!isStudent) {
     redirect(`/dashboard/course/${module.course_id}`)
   }
 
@@ -94,7 +94,7 @@ export default async function ModulePage({ params }: PageProps) {
   const nextModule = currentIndex < (courseModules?.length || 0) - 1 ? courseModules?.[currentIndex + 1] : null
 
   // Check if next module is accessible (isStudent already accounts for subscription + admin)
-  const canAccessNext = !!(nextModule && (nextModule.is_free || isStudent))
+  const canAccessNext = !!(nextModule && isStudent)
 
   return (
     <>

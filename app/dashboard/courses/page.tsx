@@ -28,6 +28,8 @@ export default async function BrowseCoursesPage() {
   } = await supabase.auth.getUser()
   if (!user) redirect('/login')
 
+  const { data: profile } = await supabase.from('profiles').select('is_admin').eq('id', user.id).single()
+
   // Every published course; filtering happens client-side so it is instant.
   const { data } = await supabase
     .from('courses')
@@ -47,6 +49,7 @@ export default async function BrowseCoursesPage() {
   for (const c of rows) localizeCourse(c as unknown as Record<string, unknown>, locale)
 
   const courses: BrowseCourse[] = rows.map((c) => ({
+    unlocked: !!profile?.is_admin,
     id: c.id,
     slug: c.slug,
     title: c.title,

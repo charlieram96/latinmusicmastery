@@ -9,13 +9,13 @@ import { useTranslation } from '@/components/language-provider'
 import { Button } from '@/components/ui/button'
 import { LessonHeader, type LessonHeaderContext } from './lesson-header'
 import { CourseSequenceNavigation } from './course-sequence-navigation'
-import { ManualBookPage, moduleOneLessons } from './manual-book-page'
+import { ManualBookPage, type ManualPage } from './manual-book-page'
 import { bookText } from '@/lib/solfeo/book-translation'
 import { VideoWatermark } from '@/components/playsense-studio/shared/video-watermark'
 
 /** A module landing page is distinct from its first teaching activity. */
-export function ClassicModuleWelcome({ moduleNumber, displayModule=moduleNumber, classicCount=10, startHref, lessons, headerContext }: {
-  moduleNumber: number; displayModule?:number; classicCount?:number; startHref: string; lessons: string[]; headerContext: LessonHeaderContext
+export function ClassicModuleWelcome({ moduleNumber, displayModule=moduleNumber, classicCount=10, startHref, lessons, introduction, headerContext }: {
+  introduction?: ManualPage[]; moduleNumber: number; displayModule?:number; classicCount?:number; startHref: string; lessons: string[]; headerContext: LessonHeaderContext
 }) {
   const { locale } = useTranslation(), es = locale === 'es'
   const title = bookText(headerContext.module, locale)
@@ -42,13 +42,13 @@ export function ClassicModuleWelcome({ moduleNumber, displayModule=moduleNumber,
           <ol className={s.lessons}>{lessons.map((lesson,i)=><li key={i}><span className={s.lessonNumber} aria-hidden="true">{String(i+1).padStart(2,'0')}</span><span>{bookText(lesson,locale)}</span></li>)}</ol>
         </div>
       </section>
-      {moduleNumber===1 && <details className="rounded-xl border p-5">
+      {moduleNumber===1 && introduction?.length && <details className="rounded-xl border p-5">
         <summary className="cursor-pointer font-semibold">{es?'Presentación del manual y método de estudio':'Manual introduction and study method'}</summary>
         <div className="relative mt-4 overflow-hidden rounded-xl">
-          <ManualBookPage page={moduleOneLessons[0].pages[0]} settings={{bpm:100,volume:.5}}/>
+          <ManualBookPage page={introduction[0]} settings={{bpm:100,volume:.5}}/>
           <VideoWatermark staticStage/>
         </div>
-        {moduleOneLessons[0].pages.slice(1,3).map((page,i)=><ManualBookPage key={i} page={page} settings={{bpm:100,volume:.5}}/>)}
+        {introduction.slice(1,3).map((page,i)=><ManualBookPage key={i} page={page} settings={{bpm:100,volume:.5}}/>)}
       </details>}
     </div>
     <CourseSequenceNavigation activity={es?'Presentación del módulo':'Module overview'} nextActivity={{title:bookText(lessons[0],locale),href:startHref}}/>

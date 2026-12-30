@@ -1,4 +1,5 @@
 'use server'
+import { canReadSolfeoItem } from '@/lib/solfeo/lesson-access'
 import {createClient} from '@/lib/supabase/server'
 import {usesLocalSolfeo} from '@/lib/courses/local-solfeo-draft'
 import {localStudio,findLocalSection} from '@/lib/courses/local-solfeo-studio'
@@ -9,6 +10,7 @@ export async function getPulsePracticeScore(){
  const {data:{user}}=await client.auth.getUser()
  if(!user)throw new Error('Sign in to open the exercise')
  const item='local-solfeo-m02-c01-exercise'
+ if(!await canReadSolfeoItem(item))throw new Error('Course access required')
  if(!await usesLocalSolfeo(item))throw new Error('Local exercise unavailable')
  return localStudio(item,store=>{
   const section=findLocalSection(store,'local-solfeo-section-pulse-eight-bars')

@@ -1,3 +1,4 @@
+const { protectedMedia, privateBucket } = require('../../lib/release/course-media.js')
 // Explicit student-content release. Changed objects receive a new immutable prefix.
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const previous=require('../../lib/release/manifest.json');
@@ -24,7 +25,7 @@ const {createClient}=require('@supabase/supabase-js');const JSZip=require('jszip
 const client=createClient(process.env.NEXT_PUBLIC_SUPABASE_URL,process.env.SUPABASE_SERVICE_ROLE_KEY,{auth:{persistSession:false}});
 const types={'.mp4':'video/mp4','.m4v':'video/mp4','.mp3':'audio/mpeg','.wav':'audio/wav','.flac':'audio/flac','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.vtt':'text/vtt','.json':'application/json','.musicxml':'application/vnd.recordare.musicxml+xml','.mxl':'application/vnd.recordare.musicxml'};
 let cursor=0,done=0;
-async function worker(){while(cursor<changes.length){const entry=changes[cursor++],file=entry.file,data=fs.readFileSync(file),asset=file.startsWith('public/'),type=types[path.extname(file)]||'application/octet-stream';const bucket=asset?(type.startsWith('video/')?'course-videos':type.startsWith('audio/')?'play-sense-audio':'quiz-media'):'playsense-studio-scores';const key=`releases/${release}/${asset?file.slice(7):file+'.zip'}`;const payload=asset?data:await new JSZip().file('document.json',data).generateAsync({type:'nodebuffer',compression:'DEFLATE'});
+async function worker(){while(cursor<changes.length){const entry=changes[cursor++],file=entry.file,data=fs.readFileSync(file),asset=file.startsWith('public/'),type=types[path.extname(file)]||'application/octet-stream';const bucket=protectedMedia(file)?privateBucket:asset?(type.startsWith('video/')?'course-videos':type.startsWith('audio/')?'play-sense-audio':'quiz-media'):'playsense-studio-scores';const key=`releases/${release}/${asset?file.slice(7):file+'.zip'}`;const payload=asset?data:await new JSZip().file('document.json',data).generateAsync({type:'nodebuffer',compression:'DEFLATE'});
  const {error}=await client.storage.from(bucket).upload(key,payload,{contentType:asset?type:'application/zip',upsert:true,cacheControl:asset?'31536000':'0'});if(error)throw Error(file+': '+error.message);
  files[file]={sha:entry.sha,bucket,key,bytes:entry.bytes};done++;if(done%25===0)console.log(`Uploaded ${done}/${changes.length}`);
 }}

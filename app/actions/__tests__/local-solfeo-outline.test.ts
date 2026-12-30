@@ -1,6 +1,7 @@
 import { beforeEach, afterEach, describe, expect, it, vi } from 'vitest'
 import outline from '@/local-artifacts/solfeo-course/structure.json'
 const mocks = vi.hoisted(() => ({ host: 'localhost:3000', readFile: vi.fn(), writeFile: vi.fn(), rename: vi.fn(), createClient: vi.fn() }))
+vi.mock('@/lib/supabase/require-admin', () => ({requireAdmin: async () => ({userId: 'admin'})}))
 vi.mock('next/headers', () => ({ headers: async () => new Headers({ host: mocks.host }) }))
 vi.mock('node:fs/promises', () => ({ readFile: mocks.readFile, writeFile: mocks.writeFile, rename: mocks.rename }))
 vi.mock('@/lib/supabase/server', () => ({ createClient: mocks.createClient }))
@@ -10,13 +11,15 @@ import { usesLocalSolfeo } from '@/lib/courses/local-solfeo-draft'
 
 beforeEach(() => {
   vi.clearAllMocks(); vi.stubEnv('NODE_ENV', 'development'); mocks.host = 'localhost:3000'
-  mocks.readFile.mockResolvedValue(JSON.stringify(outline)); mocks.writeFile.mockResolvedValue(undefined); mocks.rename.mockResolvedValue(undefined)
+  mocks.readFile.mockImplementation(async (file: string) =>
+    JSON.stringify(file.endsWith('timbal.json') ? { version: 1, courses: [] } : outline))
+  mocks.writeFile.mockResolvedValue(undefined); mocks.rename.mockResolvedValue(undefined)
 })
 afterEach(() => vi.unstubAllEnvs())
 describe('local-only Solfeo outline', () => {
-  it('reads the local structure without connecting to the shared database', async () => {
+  it('reads the authorized structure from the local file', async () => {
     const result = await getCourseStructure(outline.courseId)
-    expect(result.data).toHaveLength(12); expect(mocks.createClient).not.toHaveBeenCalled()
+    expect(result.data).toHaveLength(outline.sections.length); expect(mocks.readFile).toHaveBeenCalled()
   })
   it('saves class names only to the local file', async () => {
     const id = outline.sections[0].classes[0].id
@@ -41,11 +44,11 @@ describe('local-only Solfeo outline', () => {
     mocks.host = 'localhost:3000'; vi.stubEnv('NODE_ENV', 'production')
     expect(await usesLocalSolfeo(outline.courseId)).toBe(true)
   })
-  it('contains the 149 authored lessons with valid unique item identities', () => {
+  it('keeps the current manual, video-only repertoire and exams with unique item identities', () => {
     const ids: string[] = []
     for (const section of outline.sections) {
       expect(section.description).toBeNull(); expect(section.description_es).toBeNull()
-      expect(section.classes.at(-1)?.items.at(-1)?.item_type).toBe('QUIZ')
+      expect(section.classes.at(-1)?.items.at(-1)?.item_type).toBe(section.id === 'local-solfeo-m11' ? 'VIDEO' : 'QUIZ')
       for (const cls of section.classes) {
         ids.push(cls.id); expect(cls.description).toBeNull(); expect(cls.description_es).toBeNull()
         expect(cls.title_es).toBeTruthy()
@@ -58,8 +61,8 @@ describe('local-only Solfeo outline', () => {
         }
       }
     }
-    expect(outline.sections.flatMap(s=>s.classes)).toHaveLength(149)
-    expect(outline.sections.flatMap(s=>s.classes).every(c=>(c.items.some(i=>i.item_type==='VIDEO')&&c.items.some(i=>i.item_type==='EXERCISE'))||(c.items.length===1&&c.items[0].item_type==='QUIZ'))).toBe(true)
+    expect(outline.sections.flatMap(s=>s.classes)).toHaveLength(132)
+    expect(outline.sections.flatMap(s=>s.classes).every(c=>(c.items.some(i=>i.item_type==='VIDEO')&&c.items.some(i=>i.item_type==='EXERCISE'))||(c.items.length===1&&['VIDEO','QUIZ'].includes(c.items[0].item_type)))).toBe(true)
     expect(new Set(ids).size).toBe(ids.length)
   })
 })

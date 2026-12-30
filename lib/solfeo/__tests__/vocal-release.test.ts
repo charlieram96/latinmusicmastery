@@ -23,7 +23,7 @@ it('publishes both voices for each musical phrase under the course domain', () =
     const female = files['public' + vocalUrl(key, 'aurielle')]
     const male = files['public' + vocalUrl(key, 'liam')?.split('?')[0]]
     if (!male?.key.includes('/2026-12-12-liam-grave/')) return true
-    return female?.bucket !== 'play-sense-audio' || male?.bucket !== 'play-sense-audio' || female.sha === male.sha
+    return !['play-sense-audio', 'course-release-media'].includes(female?.bucket) || !['play-sense-audio', 'course-release-media'].includes(male?.bucket) || female.sha === male.sha
   })
   expect(problems).toEqual([])
 })

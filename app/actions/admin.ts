@@ -6,8 +6,11 @@ import type { Database } from '@/types/database';
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
+import { requireAdmin } from '@/lib/supabase/require-admin'
+import { getSupabaseAdmin } from '@/lib/supabase/admin'
 import { getStripe } from '@/lib/stripe'
-import { getPricing } from '@/lib/payments/pricing-source'
+import { SOLFEO_PLAN, hasPaidAccess } from '@/lib/payments/solfeo'
+import { BASE_MONTHLY_CENTS } from '@/lib/payments/billing'
 import { validateCourseKind } from '@/lib/courses/fundamentals'
 
 // Countries
@@ -411,6 +414,14 @@ export async function deleteExercise(id: string) {
 
 // === USER MANAGEMENT ===
 
+// Profiles are only visible to their owners under the deployed SELECT policy.
+// Check the caller using their own session before reading across users.
+async function adminDirectoryReader() {
+  const session = await createClient()
+  if ('error' in await requireAdmin(session)) throw new Error('Administrator required')
+  return getSupabaseAdmin()
+}
+
 export async function getUsers(options?: {
   search?: string
   isAdmin?: boolean
@@ -421,17 +432,17 @@ export async function getUsers(options?: {
   limit?: number
   offset?: number
 }) {
-  const supabase = await createClient()
+  const supabase = await adminDirectoryReader()
 
   let query = supabase
     .from('profiles')
     .select(`
-      *,
+      id, email, full_name, avatar_url, is_admin,
       instrument_subscriptions (
         id,
         status,
         instrument,
-        billing_interval,
+        billing_interval, stripe_base_subscription_id, cancel_at_period_end,
         base_current_period_end
       ),
       teachers!teachers_user_id_fkey (
@@ -440,6 +451,18 @@ export async function getUsers(options?: {
         instrument
       )
     `, { count: 'exact' })
+
+  // Filter the embedded relation before pagination, including the count.
+  query = query
+    .eq('instrument_subscriptions.instrument', SOLFEO_PLAN)
+    .eq('instrument_subscriptions.status', 'active')
+    .eq('instrument_subscriptions.billing_interval', 'month')
+    .not('instrument_subscriptions.stripe_base_subscription_id', 'is', null)
+    .gt('instrument_subscriptions.base_current_period_end', new Date().toISOString())
+  if (options?.subscriptionStatus === 'free') query = query.is('instrument_subscriptions', null)
+  if (options?.subscriptionStatus === 'subscribed' || options?.interval === 'month') {
+    query = query.not('instrument_subscriptions', 'is', null)
+  }
 
   if (options?.search) {
     query = query.or(`email.ilike.%${options.search}%,full_name.ilike.%${options.search}%`)
@@ -465,78 +488,47 @@ export async function getUsers(options?: {
     users = users.filter((u: any) => !u.teachers || u.teachers.length === 0)
   }
 
-  // Filter by subscription status (any active instrument_subscriptions row).
-  if (options?.subscriptionStatus === 'subscribed') {
-    users = users.filter((u: any) =>
-      (u.instrument_subscriptions || []).some((s: any) => s.status === 'active')
-    )
-  } else if (options?.subscriptionStatus === 'free') {
-    users = users.filter((u: any) =>
-      !(u.instrument_subscriptions || []).some((s: any) => s.status === 'active')
-    )
-  }
-
-  if (options?.interval && options.interval !== 'all') {
-    users = users.filter((u: any) =>
-      (u.instrument_subscriptions || []).some(
-        (s: any) => s.status === 'active' && s.billing_interval === options.interval
-      )
-    )
-  }
-
   return { users, total: count }
 }
 
 export async function getUserStats() {
-  const supabase = await createClient()
-  const prices = await getPricing()
+  const supabase = await adminDirectoryReader()
 
-  const { data: subs } = await supabase
+  const { count: subscribers } = await supabase
     .from('instrument_subscriptions')
-    .select('status, billing_interval, user_id, subscription_courses(id)')
+    .select('user_id', { count: 'exact', head: true })
+    .eq('instrument', SOLFEO_PLAN).eq('billing_interval', 'month').eq('status', 'active')
+    .not('stripe_base_subscription_id', 'is', null).gt('base_current_period_end', new Date().toISOString())
 
   const { count: totalUsers } = await supabase
     .from('profiles')
     .select('id', { count: 'exact', head: true })
 
-  const activeSubs = (subs || []).filter(s => s.status === 'active')
-  const monthlyCount = activeSubs.filter(s => s.billing_interval === 'month').length
-  const annualCount = activeSubs.filter(s => s.billing_interval === 'year').length
-  const distinctSubscribers = new Set(activeSubs.map(s => s.user_id)).size
-  const freeUsers = Math.max(0, (totalUsers || 0) - distinctSubscribers)
-
-  // MRR in dollars; amortise annual base into months.
-  let mrrCents = 0
-  for (const s of activeSubs) {
-    const addons = Math.max(0, ((s.subscription_courses as any[]) ?? []).length - 1)
-    mrrCents += s.billing_interval === 'year'
-      ? Math.round(prices.base_annual.amount_cents / 12)
-      : prices.base_monthly.amount_cents
-    mrrCents += addons * prices.addon_monthly.amount_cents
-  }
-
+  const monthlyCount = subscribers ?? 0
   return {
     totalUsers: totalUsers || 0,
-    totalSubscribers: distinctSubscribers,
-    activeInstrumentSubs: activeSubs.length,
+    totalSubscribers: monthlyCount,
+    activeInstrumentSubs: monthlyCount,
     monthlyCount,
-    annualCount,
-    freeUsers,
-    mrr: mrrCents / 100,
+    annualCount: 0,
+    freeUsers: Math.max(0, (totalUsers || 0) - monthlyCount),
+    mrr: monthlyCount * BASE_MONTHLY_CENTS / 100,
   }
 }
 
 export async function getUser(userId: string) {
-  const supabase = await createClient()
+  const supabase = await adminDirectoryReader()
 
   const { data, error } = await supabase
     .from('profiles')
     .select(`
-      *,
+      id, email, full_name, avatar_url, is_admin, created_at,
+      solfeo_subscription_history (id, recorded_at, status, period_end, cancel_at_period_end),
       instrument_subscriptions (
         id,
         status,
         instrument,
+        billing_interval, stripe_base_subscription_id, cancel_at_period_end,
         base_current_period_end
       ),
       teachers!teachers_user_id_fkey (
@@ -547,6 +539,8 @@ export async function getUser(userId: string) {
       )
     `)
     .eq('id', userId)
+    .order('recorded_at', { referencedTable: 'solfeo_subscription_history', ascending: false })
+    .limit(12, { referencedTable: 'solfeo_subscription_history' })
     .single()
 
   if (error) throw new Error(error.message)
@@ -556,6 +550,7 @@ export async function getUser(userId: string) {
 
 export async function updateUserProfile(userId: string, formData: FormData) {
   const supabase = await createClient()
+  if ('error' in await requireAdmin(supabase)) throw new Error('Administrator required')
 
   const data: Record<string, unknown> = {
     updated_at: new Date().toISOString(),
@@ -692,40 +687,27 @@ export async function deleteTeacher(id: string) {
 
 export async function getFinancials() {
     const supabase = await createClient()
-    const prices = await getPricing()
+    if ('error' in await requireAdmin(supabase)) throw new Error('Administrator required')
 
-    // Per-instrument subscriptions with their entitled genre courses.
+    // Incomplete checkout sessions without a subscription are not subscribers.
     const { data: subscriptions } = await supabase
       .from('instrument_subscriptions')
       .select(`
         id, status, instrument, billing_interval, cancel_at_period_end,
-        created_at, base_current_period_end, user_id,
-        profiles:user_id (full_name, email),
-        subscription_courses (id)
+        created_at, updated_at, base_current_period_end, user_id, stripe_base_subscription_id,
+        profiles:user_id (full_name, email)
       `)
+      .eq('instrument', SOLFEO_PLAN)
+      .not('stripe_base_subscription_id', 'is', null)
       .order('created_at', { ascending: false })
 
     const allSubs = subscriptions || []
-    const activeSubs = allSubs.filter(s => s.status === 'active')
+    const activeSubs = allSubs.filter(s => hasPaidAccess(s))
     const canceledSubs = allSubs.filter(s => s.status === 'canceled')
     const pastDueSubs = allSubs.filter(s => s.status === 'past_due')
     const pendingCancelSubs = activeSubs.filter(s => s.cancel_at_period_end)
 
-    // MRR in dollars; amortise annual bases into months.
-    let mrrCents = 0
-    const byInstrument: Record<string, { count: number; addons: number }> = {}
-    for (const s of activeSubs) {
-      const addons = Math.max(0, ((s.subscription_courses as any[]) ?? []).length - 1)
-      mrrCents += s.billing_interval === 'year'
-        ? Math.round(prices.base_annual.amount_cents / 12)
-        : prices.base_monthly.amount_cents
-      mrrCents += addons * prices.addon_monthly.amount_cents
-      const ent = byInstrument[s.instrument] ?? { count: 0, addons: 0 }
-      ent.count++
-      ent.addons += addons
-      byInstrument[s.instrument] = ent
-    }
-    const mrr = mrrCents / 100
+    const mrr = activeSubs.length * BASE_MONTHLY_CENTS / 100
 
     // Fetch real revenue from Stripe invoices (last 12 months)
     const stripe = getStripe()
@@ -787,20 +769,18 @@ export async function getFinancials() {
       console.error('Failed to fetch Stripe invoices:', error)
     }
 
-    // Churn: canceled in last 30 days (uses the base sub period end).
+    // A subscription can be canceled before its paid-through date.
     const thirtyDaysAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000)
     const recentCanceled = canceledSubs.filter(s => {
-      if (!s.base_current_period_end) return false
-      return new Date(s.base_current_period_end) >= thirtyDaysAgo
+      return new Date(s.updated_at) >= thirtyDaysAgo
     })
 
     // Recent subscriptions (last 20)
     const recentSubs = allSubs.slice(0, 20).map(s => ({
       id: s.id,
-      status: s.status,
+      status: s.status === 'active' && !hasPaidAccess(s) ? 'expired' : s.status,
       instrument: s.instrument,
       interval: s.billing_interval,
-      genreCount: ((s.subscription_courses as any[]) ?? []).length,
       cancelAtPeriodEnd: s.cancel_at_period_end,
       createdAt: s.created_at,
       currentPeriodEnd: s.base_current_period_end,
@@ -808,9 +788,7 @@ export async function getFinancials() {
       userEmail: (s.profiles as any)?.email || '',
     }))
 
-    const instrumentBreakdown = Object.entries(byInstrument)
-      .map(([instrument, v]) => ({ instrument, ...v }))
-      .sort((a, b) => b.count - a.count)
+    const instrumentBreakdown = activeSubs.length ? [{ instrument: SOLFEO_PLAN, count: activeSubs.length }] : []
 
     return {
       mrr,

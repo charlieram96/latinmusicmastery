@@ -16,8 +16,7 @@ import path from 'node:path'
 import type { SectionWithClasses } from '@/components/admin/course-studio/types'
 import type { CourseBookLesson } from '@/components/solfeo/first-document-lesson'
 import type { QuizQuestion } from '@/types/modules'
-import moduleOneSource from '@/lib/solfeo/module-one-book.json'
-import { moduleOneTeachingLessons, moduleOneExam, moduleOneQuiz } from '@/lib/solfeo/module-one-assessment'
+import { moduleOneManual, moduleOneExam, moduleOneQuiz } from '@/lib/solfeo/module-one-assessment'
 import { moduleTwoQuiz, moduleTwoExam } from '@/lib/solfeo/module-two-assessment'
 import { courseQuestions } from '@/lib/solfeo/course-assessment'
 import { bookQuestions } from '@/lib/solfeo/book-translation'
@@ -49,10 +48,10 @@ export async function readKidsLesson(id:string,locale:string) {
  if(!/^local-solfeo-kids-m\d{2}-c\d{2}$/.test(id))return null
  const outline=await readKidsOutline(),classes=outline.sections.flatMap(m=>m.classes),index=classes.findIndex(c=>c.id===id)
  if(index<0)return null
+ if(publishedContentEnabled())await requireSolfeoLessonAccess(id)
  const moduleNumber=Number(id.match(/-m(\d+)/)![1]),number=Number(id.slice(-2))
  let book:CourseBookLesson
  if(isEarTraining(id)){
-  if(publishedContentEnabled())await requireSolfeoLessonAccess()
   const lesson=earLessons[number-1], es=locale==='es'
   book={id,module:14,number,title:lesson.title[es?0:1],
    pages:lesson.pages.map((title,i)=>({title:title[es?0:1],blocks:[{type:'ear-training',step:i}]})),
@@ -60,7 +59,6 @@ export async function readKidsLesson(id:string,locale:string) {
   return {book,quiz:earQuestions(id,number,es),exercise:[]}
  }
  if(isFavorite(id)){
-  if(publishedContentEnabled())await requireSolfeoLessonAccess()
   const song=favorites[number-1]
   if(!song)return null
   const title=locale==='es'?song.title:song.en
@@ -68,8 +66,8 @@ export async function readKidsLesson(id:string,locale:string) {
     favorite:{bpm:song.bpm,beats:song.meter[0]===6?2:song.meter[0]},
     pages:[{title,blocks:[]}],practice:[],vectors:{},nextHref:''}
  }else if(moduleNumber===1){
-  const teaching=moduleOneTeachingLessons[number-1]
-  book={id,module:moduleNumber,number,title:teaching?.title??classes[index].title_es??classes[index].title,pages:teaching?.pages??[],practice:teaching?.practice??[],vectors:moduleOneSource.vectors as CourseBookLesson['vectors'],nextHref:'',exam:number===8}
+  const teaching=moduleOneManual(number)
+  book={id,module:moduleNumber,number,title:teaching?.title??classes[index].title_es??classes[index].title,pages:teaching?.pages??[],practice:teaching?.practice??[],vectors:teaching.vectors as CourseBookLesson['vectors'],nextHref:'',exam:number===8}
  }else {
   // Both presentations consume the classic manual, including its audio timelines.
   const file='local-artifacts/solfeo-course/book-audit/'+id.replace('local-solfeo-kids-','local-solfeo-')+'.json'

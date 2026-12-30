@@ -10,7 +10,7 @@ const pilot='M01-L1.1-Clase-P04-Ej01-Escala-de-Do-mayor-'+singer+'-100bpm.mp3'
 const manifestFile='lib/release/manifest.json'
 const read=file=>JSON.parse(fs.readFileSync(file,'utf8'))
 const manifest=read(manifestFile)
-const bucket='play-sense-audio'
+const bucket='course-release-media'
 const upload=process.argv.includes('--upload')
 const catalog=read(root+'/catalog.json')
 const tracks=new Set(catalog.map(x=>x.key))
@@ -67,7 +67,7 @@ async function main(){
     try{
      const {error}=await store.upload(key,data,{contentType:'audio/mpeg',upsert:false,cacheControl:'31536000'})
      if(error&&!/already exists|duplicate/i.test(error.message))throw Error(error.message)
-     const response=await fetch(store.getPublicUrl(key).data.publicUrl,{signal:AbortSignal.timeout(60000)})
+     const response=await fetch((await store.createSignedUrl(key,120)).data.signedUrl,{signal:AbortSignal.timeout(60000)})
      if(!response.ok||hash(Buffer.from(await response.arrayBuffer()))!==sha)throw Error('Remote checksum failed '+name)
      entries[file]={sha,bucket,key,bytes:data.length}
      if(++changed%50===0)console.log(changed,'new files verified')

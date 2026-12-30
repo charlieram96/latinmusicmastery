@@ -14,6 +14,11 @@ export async function getCourseStructureForStudent(courseId: string) {
 
   if (!user) return { error: 'Not authenticated' }
 
+  // The Solfeo release has a separate, metadata-only outline. Do not expose
+  // full class items from a local draft through this public server action.
+  const { data: profile } = await supabase.from('profiles').select('is_admin').eq('id', user.id).single()
+  if (!profile?.is_admin) return { error: 'Course unavailable' }
+
   // Fetch sections with classes and items
   const draft = await localCourseDraft(courseId)
   const { data: sections, error } = draft ? { data: draft.sections, error: null } : await supabase

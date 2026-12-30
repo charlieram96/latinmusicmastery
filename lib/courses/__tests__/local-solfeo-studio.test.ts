@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+vi.mock('@/lib/subscriptions',()=>({ getSolfeoViewer:async()=>({admin:true,full:true}) }))
 const state=vi.hoisted(()=>({disk:'',allowed:true,write:vi.fn()}))
 vi.mock('node:fs/promises',()=>({readFile:vi.fn(async()=>state.disk),writeFile:vi.fn(async(_p:string,value:string)=>{state.disk=value;state.write(value)}),rename:vi.fn()}))
 vi.mock('../local-solfeo-draft',()=>({usesLocalSolfeo:vi.fn(async()=>state.allowed),readLocalSolfeo:vi.fn(async()=>({sections:[]})),localItem:vi.fn()}))

@@ -1,8 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { getServerTranslator } from '@/lib/i18n/server'
-import { getMarketingCatalog } from '@/lib/marketing/data'
-import { getPricing } from '@/lib/payments/pricing-source'
 import { buildFaq } from '@/lib/marketing/pages/faq'
 import { PageHead, Accent } from '@/components/marketing/site/PageHead'
 import { FaqNav } from '@/components/marketing/pages/FaqNav'
@@ -16,18 +14,8 @@ export async function generateMetadata(): Promise<Metadata> {
 const F = 'marketing.site.faq'
 
 export default async function FaqPage() {
-  const { t, locale } = await getServerTranslator()
-  const [catalog, pricing] = await Promise.all([getMarketingCatalog(locale), getPricing()])
-  const faq = buildFaq({
-    t,
-    locale,
-    prices: {
-      base_monthly: pricing.base_monthly.amount_cents,
-      base_annual: pricing.base_annual.amount_cents,
-      addon_monthly: pricing.addon_monthly.amount_cents,
-    },
-    instrumentKeys: catalog.instruments.map(i => i.key),
-  })
+  const { t } = await getServerTranslator()
+  const faq = buildFaq(t)
 
   return (
     <>

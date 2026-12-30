@@ -11,11 +11,11 @@ const root=path.join(process.cwd(),'local-artifacts/solfeo-course')
 const file=path.join(root,'questions.json')
 type Store=Record<string,QuizQuestion[]>
 let pending:Promise<unknown>=Promise.resolve()
-async function read():Promise<Store>{try{return JSON.parse(publishedContentEnabled()?await readReleaseDocument('local-artifacts/solfeo-course/questions.json'):await readFile(file,'utf8'))}catch(e){if((e as NodeJS.ErrnoException).code==='ENOENT')return {};throw e}}
+async function read(item?:string):Promise<Store>{try{return JSON.parse(publishedContentEnabled()?await readReleaseDocument('local-artifacts/solfeo-course/questions.json',item):await readFile(file,'utf8'))}catch(e){if((e as NodeJS.ErrnoException).code==='ENOENT')return {};throw e}}
 export async function localQuestions(itemId:string):Promise<QuizQuestion[]>{
  if(!await usesLocalSolfeo(itemId))throw Error('Local exercise unavailable')
  localItem((await readLocalSolfeo()).sections,itemId)
- const store=await read()
+ const store=await read(itemId)
  if(store[itemId]){
   // Older published snapshots predate the octave labels. Keep authored IDs,
   // ordering and custom text intact when reading that original question.
@@ -38,7 +38,7 @@ export async function localQuestions(itemId:string):Promise<QuizQuestion[]>{
  const bookQuiz=itemId.match(/^local-solfeo-m01-c(0[1-8])-quiz$/)
  if(bookQuiz){
   const legacyFile=path.join(process.cwd(),'local-artifacts/solfeo-infantil-course/questions.json')
-  const legacy=JSON.parse(publishedContentEnabled()?await readReleaseDocument('local-artifacts/solfeo-infantil-course/questions.json'):await readFile(legacyFile,'utf8')) as Store
+  const legacy=JSON.parse(publishedContentEnabled()?await readReleaseDocument('local-artifacts/solfeo-infantil-course/questions.json',itemId.replace('local-solfeo-','local-solfeo-kids-').replace(/-quiz$/,'-exercise')):await readFile(legacyFile,'utf8')) as Store
   return moduleOneAdminQuestions(Number(bookQuiz[1]),legacy[itemId.replace('local-solfeo-','local-solfeo-kids-').replace(/-quiz$/,'-exercise')]??[])
  }
  const match=itemId.match(/^(local-solfeo-m\d{2}-c\d{2})-exercise$/)

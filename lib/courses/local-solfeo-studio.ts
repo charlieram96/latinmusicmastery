@@ -1,3 +1,5 @@
+import { getSolfeoViewer } from '@/lib/subscriptions'
+import { canReadSolfeoItem } from '@/lib/solfeo/lesson-access'
 import { publishedContentEnabled } from '@/lib/release/content'
 import { readReleaseDocument, writeReleaseDocument } from '@/lib/release/documents'
 /** Local persistence adapter for the shared PlaySense Studio. */
@@ -16,8 +18,16 @@ const file=path.join(process.cwd(),'local-artifacts/solfeo-course/studio.json')
 let pending:Promise<unknown>=Promise.resolve()
 export async function localStudio<T>(id:string, edit:(store:Store)=>T, write=false):Promise<T> {
  if(!await usesLocalSolfeo(id))throw new Error('Local Studio is unavailable')
+ const viewer = await getSolfeoViewer()
+ if (!viewer?.admin && (write || !/^local-solfeo-(?:kids-)?m\d{2}-c\d{2}-(video|exercise)$/.test(id) || !await canReadSolfeoItem(id))) throw new Error('Course access required')
  const task=pending.then(async()=>{let store:Store
-  try{store=JSON.parse(publishedContentEnabled()?await readReleaseDocument('local-artifacts/solfeo-course/studio.json'):await readFile(file,'utf8'))}catch(e){if((e as NodeJS.ErrnoException).code!=='ENOENT')throw e;store={sections:[],media:{}}}
+  try{store=JSON.parse(publishedContentEnabled()?await readReleaseDocument('local-artifacts/solfeo-course/studio.json', viewer?.admin ? undefined : id):await readFile(file,'utf8'))}catch(e){if((e as NodeJS.ErrnoException).code!=='ENOENT')throw e;store={sections:[],media:{}}}
+  if (!viewer?.admin) {
+   store.sections = store.sections.filter(section => section.itemId === id).map(section => ({
+    ...section, versions: [], draft: id === 'local-solfeo-m02-c01-exercise' ? section.draft : null,
+   }))
+   store.media = { [id]: store.media[id] }
+  }
   const result=edit(store)
   if(write){if(publishedContentEnabled())await writeReleaseDocument('local-artifacts/solfeo-course/studio.json',JSON.stringify(store,null,2)+'\n');else{await writeFile(file+'.tmp',JSON.stringify(store,null,2)+'\n');await rename(file+'.tmp',file)}}
   return result

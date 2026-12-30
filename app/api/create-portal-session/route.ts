@@ -1,8 +1,9 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
+import { getSolfeoPlan } from '@/lib/subscriptions'
 import { getStripe } from '@/lib/stripe'
 
-export async function POST(_request: NextRequest) {
+export async function POST() {
   try {
     const supabase = await createClient()
     const { data: { user } } = await supabase.auth.getUser()
@@ -10,13 +11,9 @@ export async function POST(_request: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const { data: instSubs } = await supabase
-      .from('instrument_subscriptions')
-      .select('stripe_customer_id')
-      .eq('user_id', user.id)
-      .not('stripe_customer_id', 'is', null)
-      .limit(1)
-    const stripeCustomerId = instSubs?.[0]?.stripe_customer_id ?? null
+    const { data: plan, error } = await getSolfeoPlan(supabase, user.id)
+    if (error) throw error
+    const stripeCustomerId = plan?.stripe_customer_id
 
     if (!stripeCustomerId) {
       return NextResponse.json({ error: 'No subscription found' }, { status: 404 })

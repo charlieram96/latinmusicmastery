@@ -7,12 +7,9 @@ import { createClient } from '@/lib/supabase/server'
 import { getServerTranslator } from '@/lib/i18n/server'
 import { localizeRow, localizeSectionTree, localizeTeacher, pick, COURSE_FIELDS } from '@/lib/i18n/localize'
 import { instrumentLabel } from '@/lib/i18n/instruments'
-import { getPricing } from '@/lib/payments/pricing-source'
-import { formatCents } from '@/lib/payments/pricing-types'
 import { bioExcerpt } from '@/lib/marketing/bio-excerpt'
 import { getMarketingCatalog } from '@/lib/marketing/data'
 import { COUNTRY_META } from '@/lib/marketing/catalog'
-import { yearlySavingPercent } from '@/lib/marketing/pricing-calc'
 import { findTeacherByName } from '@/lib/marketing/style-teachers'
 import { splitNickname } from '@/lib/marketing/teacher-name'
 import { Accent } from '@/components/marketing/site/PageHead'
@@ -51,10 +48,6 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   }
 }
 
-const Check = () => (
-  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-)
-
 export default async function CoursePreviewPage({ params }: { params: Params }) {
   const { courseId } = await params
   const raw = await getCourse(courseId)
@@ -70,20 +63,19 @@ export default async function CoursePreviewPage({ params }: { params: Params }) 
   const styleName = styleRow ? pick(locale, styleRow.name, styleRow.name_es ?? '') || styleRow.name : null
   const inst = course.instrument ? instrumentLabel(course.instrument, locale) : null
 
-  const [{ data: sectionRows }, catalog, pricing] = await Promise.all([
+  const [{ data: sectionRows }, catalog] = await Promise.all([
     supabase
       .from('course_sections')
       .select('id, title, title_es, description, description_es, order_index, classes(id, title, title_es, description, description_es, order_index, is_free)')
       .eq('course_id', raw.id)
       .order('order_index'),
     getMarketingCatalog(locale),
-    getPricing(),
   ])
   localizeSectionTree(sectionRows as Record<string, unknown>[] | null, locale)
   const sections: CurriculumSection[] = (sectionRows ?? []).map(s => ({
     id: s.id,
     title: s.title,
-    lessons: [...(s.classes ?? [])].sort((a, b) => a.order_index - b.order_index).map(c => ({ id: c.id, title: c.title, free: !!c.is_free })),
+    lessons: [...(s.classes ?? [])].sort((a, b) => a.order_index - b.order_index).map(c => ({ id: c.id, title: c.title, free: false })),
   }))
   const lessonCount = sections.reduce((n, s) => n + s.lessons.length, 0)
   const pendingSections = sections.filter(s => s.lessons.length === 0).length
@@ -108,8 +100,6 @@ export default async function CoursePreviewPage({ params }: { params: Params }) 
     : styleName ? <>{styleName.split(/\s+/).map((w, i) => <span key={i}>{i > 0 && <br />}{w}</span>)}</> : course.title
   const countryCode = countryRow ? COUNTRY_META[countryRow.slug]?.code : undefined
 
-  const prices = { base_monthly: pricing.base_monthly.amount_cents, base_annual: pricing.base_annual.amount_cents, addon_monthly: pricing.addon_monthly.amount_cents }
-  const savePct = yearlySavingPercent(prices)
 
   const crumbs: { label: string; href?: string }[] = [
     { label: t('marketing.site.common.home'), href: '/' },
@@ -197,16 +187,9 @@ export default async function CoursePreviewPage({ params }: { params: Params }) 
             </div>
           </div>
           <aside className="enroll">
-            <span className="sp-label">{k('enroll.label', { instrument: inst ?? course.title })}</span>
-            <div className="price tnum">{formatCents(prices.base_monthly)}<small>{k('enroll.perMonth')}</small></div>
-            <ul>
-              {styleName && !course.is_fundamentals && <li><Check />{k('enroll.style', { style: styleName })}</li>}
-              <li><Check />{k('enroll.playsense')}</li>
-              <li><Check />{k('enroll.cancel')}</li>
-            </ul>
-            <a className="btn btn-hot" href="#join">{k('enroll.cta')}</a>
-            <Link className="btn btn-ghost" href="/pricing">{k('enroll.compare')}</Link>
-            {savePct > 0 && <small style={{ color: 'var(--humo-2)', fontSize: 13 }}>{k('enroll.yearly', { price: formatCents(prices.base_annual), pct: savePct })}</small>}
+            <span className="sp-label">{t('solfeoPlan.unavailable')}</span>
+            <p className="lede">{t('solfeoPlan.only')}</p>
+            <Link className="btn btn-hot" href="/pricing">{t('solfeoPlan.start')}</Link>
           </aside>
         </div>
       </section>

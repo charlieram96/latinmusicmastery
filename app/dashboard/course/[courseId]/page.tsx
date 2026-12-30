@@ -2,8 +2,8 @@ import { localCourseDraft } from '@/lib/courses/local-course-drafts'
 import { notFound, redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { getCourseStructureForStudent } from '@/app/actions/course-student'
-import { canAccessCourse, hasInstrumentSubscription } from '@/lib/subscriptions'
-import { getPricing } from '@/lib/payments/pricing-source'
+import { SOLFEO_ID, SOLFEO_ROUTE } from '@/lib/solfeo/hybrid'
+import { CourseLock } from '@/components/solfeo/course-lock'
 import { getServerLocale } from '@/lib/i18n/server'
 import { localizeCourse } from '@/lib/i18n/localize'
 import { CourseDetailView } from './course-detail-view'
@@ -22,6 +22,8 @@ export default async function CoursePage({ params }: PageProps) {
   if (!user) {
     redirect('/login')
   }
+
+  if (courseId === SOLFEO_ID) redirect(SOLFEO_ROUTE)
 
   // Get course with style, country, and teacher
   const isUUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(courseId)
@@ -62,7 +64,8 @@ export default async function CoursePage({ params }: PageProps) {
 
   if (!course.is_published && !profile?.is_admin) notFound()
 
-  const isStudent = await canAccessCourse(supabase, user.id, course, profile?.is_admin ?? false)
+  if (course.id === SOLFEO_ID) redirect(SOLFEO_ROUTE)
+  if (!profile?.is_admin) return <CourseLock title={course.title} />
 
   // Get course structure with progress
   const structureResult = await getCourseStructureForStudent(course.id)
@@ -78,27 +81,6 @@ export default async function CoursePage({ params }: PageProps) {
   const nextClassId = structure?.nextClassId || null
   const sections = structure?.sections || []
   const hasStarted = completedItems > 0
-
-  // Subscription gate: the CTA should prompt to subscribe (not "Begin Course")
-  // when the user can't access the class they'd land on and it isn't free.
-  let nextClassIsFree = false
-  for (const section of sections) {
-    const cls = section.classes?.find((c: any) => c.id === nextClassId)
-    if (cls) {
-      nextClassIsFree = cls.is_free ?? false
-      break
-    }
-  }
-  const locked = !!nextClassId && !isStudent && !nextClassIsFree
-
-  // If the user already has the instrument subscription but doesn't own this
-  // particular genre course, we offer "Add to my plan" instead of "Subscribe".
-  const hasInstrumentSub = course.instrument
-    ? await hasInstrumentSubscription(supabase, user.id, course.instrument)
-    : false
-  const canAddToPlan = locked && hasInstrumentSub && !course.is_fundamentals
-  const prices = await getPricing()
-  const addonPriceCents = prices.addon_monthly.amount_cents
 
   const style = course.musical_style
   const country = style?.country
@@ -131,10 +113,8 @@ export default async function CoursePage({ params }: PageProps) {
       nextClassId={nextClassId}
       sections={sections}
       hasStarted={hasStarted}
-      isStudent={isStudent}
-      locked={locked}
-      canAddToPlan={canAddToPlan}
-      addonPriceCents={addonPriceCents}
+      isStudent
+      locked={false}
     />
   )
 }

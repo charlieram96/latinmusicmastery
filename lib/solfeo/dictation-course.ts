@@ -1,5 +1,5 @@
 import {C_MAJOR_OCTAVE} from './notes'
-import {moduleOneSequence} from './module-one-assessment'
+import {moduleOneSequence} from './hybrid'
 import excerpts from './dictation-excerpts.json'
 
 export const dictationPitches = C_MAJOR_OCTAVE.map(note => note.name)

@@ -11,7 +11,7 @@ export async function staircaseRecording(singer:'Aurielle'|'Liam'='Aurielle') {
   if (publishedContentEnabled()) {
     const files: Record<string, { bucket: string; sha: string }> = manifest.files
     const entry = files[file]
-    return entry?.bucket === 'play-sense-audio' ? `${track}?v=${entry.sha}` : null
+    return entry && ['play-sense-audio', 'course-release-media'].includes(entry.bucket) ? `${track}?v=${entry.sha}` : null
   }
   const local = await stat(path.join(process.cwd(), file)).catch(() => null)
   return local?.isFile() && local.size > 0 ? `${track}?v=${local.mtimeMs}` : null

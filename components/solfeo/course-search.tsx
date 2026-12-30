@@ -3,18 +3,27 @@
 import Link from 'next/link'
 import { Search } from 'lucide-react'
 import { CourseTool } from '@/components/course/course-tool'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { LessonSidebarSection } from '@/lib/courses/structure'
-import index from '@/lib/solfeo/course-search-index.json'
 import { repertoireTitle } from '@/lib/solfeo/hybrid'
 import { useLearningMode } from '@/components/learning-mode/store'
 
-const pagesByLesson: Record<string, {es:string[];en:string[]}[]> = index
+type SearchIndex = Record<string, {es:string[];en:string[]}[]>
 
 export function CourseSearch({sections,es,asTool}:{sections:LessonSidebarSection[];es:boolean;asTool?:boolean}) {
   const kids=useLearningMode()==='kids'
   const [query,setQuery] = useState('')
   const [open,setOpen] = useState(false)
+  const [pagesByLesson, setPages] = useState<SearchIndex | null>(null)
+  useEffect(() => {
+    if (!open || pagesByLesson) return
+    const controller = new AbortController()
+    fetch('/api/local-solfeo/search', { signal: controller.signal })
+      .then(response => response.ok ? response.json() : {})
+      .then(setPages)
+      .catch(() => { if (!controller.signal.aborted) setPages({}) })
+    return () => controller.abort()
+  }, [open, pagesByLesson])
   const phrase = query.trim().normalize('NFC')
   const escaped = phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
   // Accept unaccented Spanish vowels while keeping ñ distinct from n.
@@ -29,7 +38,7 @@ export function CourseSearch({sections,es,asTool}:{sections:LessonSidebarSection
       const context = section.title
       if (match.test(lesson.title)) entries.push({href:lesson.href,title:lesson.title,context,rank:1})
       const id = lesson.id.replace(/^local-solfeo-(?!kids-)/,'local-solfeo-kids-')
-      for (const page of pagesByLesson[id] ?? []) {
+      for (const page of pagesByLesson?.[id] ?? []) {
         const text=page[es?'es':'en']
         const [heading,...lines] = !kids&&id.startsWith('local-solfeo-kids-m11-')
           ? text.map(line=>repertoireTitle(line,false)) : text

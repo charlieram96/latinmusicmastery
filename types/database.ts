@@ -1932,6 +1932,44 @@ export type Database = {
         }
         Relationships: []
       }
+      solfeo_subscription_history: {
+        Row: {
+          id: number
+          user_id: string
+          stripe_subscription_id: string
+          status: string
+          period_end: string | null
+          cancel_at_period_end: boolean
+          recorded_at: string
+        }
+        Insert: {
+          id?: never
+          user_id: string
+          stripe_subscription_id: string
+          status: string
+          period_end?: string | null
+          cancel_at_period_end: boolean
+          recorded_at?: string
+        }
+        Update: {
+          id?: never
+          user_id?: string
+          stripe_subscription_id?: string
+          status?: string
+          period_end?: string | null
+          cancel_at_period_end?: boolean
+          recorded_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "solfeo_subscription_history_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       subscription_courses: {
         Row: {
           course_id: string

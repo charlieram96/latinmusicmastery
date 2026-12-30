@@ -2,6 +2,8 @@ import { beforeEach, expect, it, vi } from 'vitest'
 import JSZip from 'jszip'
 const mocks = vi.hoisted(() => ({ user: true, admin: false, access: false, download: vi.fn(), upload: vi.fn() }))
 vi.mock('@/lib/release/manifest.json', () => ({ default: { release: 'test', files: {
+  ...Object.fromEntries(['structure.json', 'studio.json', 'questions.json', 'production/films/local-solfeo-m01-c06/manifest.json']
+    .map(name => ['local-artifacts/solfeo-course/' + name, { bucket: 'playsense-studio-scores', key: name + '.zip' }])),
   'local-artifacts/solfeo-infantil-course/books/local-solfeo-kids-m01-c01.json': { bucket: 'playsense-studio-scores', key: 'private/book.json.zip' },
 } } }))
 vi.mock('@/lib/supabase/admin', () => ({ getSupabaseAdmin: () => ({ storage: { from: () => ({ download: mocks.download, upload: mocks.upload }) } }) }))
@@ -47,4 +49,35 @@ it('recognizes a missing optional audio setting wrapped by binary Storage downlo
 it('does not disguise authorization or service failures as missing audio settings', async () => {
   mocks.download.mockResolvedValue({data:null,error:{originalError:new Response(JSON.stringify({statusCode:'403'}),{status:400})}})
   await expect(readReleaseDocument('local-artifacts/studio-preview/audio-sources/'+ '0'.repeat(64)+'.json')).rejects.toThrow('Unable to read published course document')
+})
+
+it('opens individual preview content without exposing bundled questions or studio scores', async () => {
+  const root = 'local-artifacts/solfeo-course/'
+  const free = 'local-solfeo-m01-c06'
+  const locked = 'local-solfeo-m01-c02'
+  const documents: Record<string, unknown> = {
+    'structure.json': { sections: [{ classes: ['01', '05', '06', '02'].map(n => ({ id: 'local-solfeo-m01-c' + n })) }] },
+    'questions.json': { [free + '-quiz']: ['free'], [locked + '-quiz']: ['locked'] },
+    'studio.json': {
+      sections: [free, locked].map(id => ({ itemId: id + '-video' })),
+      media: { [free + '-video']: 1, [locked + '-video']: 2 },
+    },
+    ['production/films/' + free + '/manifest.json']: { chapters: [] },
+  }
+  mocks.download.mockImplementation(async (key: string) => {
+    const json = JSON.stringify(documents[key.slice(0, -4)])
+    const payload = await new JSZip().file('document.json', json).generateAsync({ type: 'uint8array' })
+    return { data: new Blob([new Uint8Array(payload)]), error: null }
+  })
+  mocks.user = false
+  await expect(readReleaseDocument(root + 'questions.json', free + '-quiz')).rejects.toThrow('Not authenticated')
+  mocks.user = true
+  for (const id of [undefined, locked + '-quiz', free + '-quiz-other']) {
+    await expect(readReleaseDocument(root + 'questions.json', id)).rejects.toThrow('Course access required')
+  }
+  expect(JSON.parse(await readReleaseDocument(root + 'questions.json', free + '-quiz'))).toEqual({ [free + '-quiz']: ['free'] })
+  expect(JSON.parse(await readReleaseDocument(root + 'studio.json', free + '-video'))).toEqual({
+    sections: [{ itemId: free + '-video' }], media: { [free + '-video']: 1 },
+  })
+  expect(JSON.parse(await readReleaseDocument(root + 'production/films/' + free + '/manifest.json'))).toEqual({ chapters: [] })
 })

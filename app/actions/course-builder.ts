@@ -8,6 +8,7 @@ import { usesLocalSolfeo, readLocalSolfeo, editLocalSolfeo, newLocalSolfeoId, lo
 import type { ClassItem } from '@/types/modules'
 import type { Database } from '@/types/database';
 import { revalidatePath } from 'next/cache'
+import { requireAdmin } from '@/lib/supabase/require-admin'
 import { createClient } from '@/lib/supabase/server'
 import { getCourseInstrumentOptions } from '@/lib/courses/instrument-options'
 import { selectedCourseInstrument } from '@/lib/courses/instrument-classification'
@@ -556,6 +557,7 @@ export async function reorderClassItems(classId: string, itemIds: string[]) {
 // ============================================
 
 export async function getCourseStructure(courseId: string) {
+  if ('error' in await requireAdmin(await createClient())) return { error: 'Administrator required' }
   if (await usesLocalSolfeo(courseId)) return { data: (await readLocalSolfeo()).sections }
   const supabase = await createClient()
 

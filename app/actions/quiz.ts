@@ -1,5 +1,6 @@
 'use server'
 
+import { canReadSolfeoItem } from '@/lib/solfeo/lesson-access'
 import { localQuestions, createLocalQuestion, updateLocalQuestion, deleteLocalQuestion, reorderLocalQuestions } from '@/lib/courses/local-solfeo-questions'
 import type { Database } from '@/types/database';
 import { revalidatePath } from 'next/cache'
@@ -11,7 +12,10 @@ import type { QuizQuestion } from '@/types/modules'
 export async function getQuizQuestions(
   classItemId: string
 ): Promise<{ data: QuizQuestion[]; error?: string }> {
-  if(classItemId.startsWith('local-solfeo-')) return {data:await localQuestions(classItemId)}
+  if (classItemId.startsWith('local-solfeo-')) {
+    if (!await canReadSolfeoItem(classItemId)) return { data: [], error: 'Course access required' }
+    return { data: await localQuestions(classItemId) }
+  }
   const supabase = await createClient()
   const { data, error } = await supabase
     .from('quiz_questions')

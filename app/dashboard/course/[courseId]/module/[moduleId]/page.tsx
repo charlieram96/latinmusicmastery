@@ -7,6 +7,7 @@ import { getServerLocale } from '@/lib/i18n/server'
 import { localizeRow, localizeCourse, SECTION_FIELDS } from '@/lib/i18n/localize'
 import { getCourseStructureForStudent } from '@/app/actions/course-student'
 import { LessonShell } from '@/components/class-viewer/lesson-viewer/lesson-shell'
+import { SOLFEO_ID, SOLFEO_ROUTE } from '@/lib/solfeo/hybrid'
 import { canAccessCourse } from '@/lib/subscriptions'
 import {
   summarizeModule,
@@ -101,6 +102,9 @@ export default async function ModuleOverviewPage({ params }: PageProps) {
     .eq('id', user.id)
     .single()
   const hasAccess = await canAccessCourse(supabase, user.id, course, profile?.is_admin ?? false)
+
+  if (course.id === SOLFEO_ID) redirect(SOLFEO_ROUTE)
+  if (!hasAccess) redirect(`/dashboard/course/${course.id}`)
 
   // Already localized, ordered, and progress-enriched.
   const structureResult = await getCourseStructureForStudent(course.id)

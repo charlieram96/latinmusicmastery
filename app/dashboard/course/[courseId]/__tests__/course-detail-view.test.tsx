@@ -16,7 +16,6 @@ vi.mock('next/image', () => ({
   // eslint-disable-next-line @next/next/no-img-element
   default: ({ src, alt }: { src: string; alt: string }) => <img src={src} alt={alt} />,
 }))
-vi.mock('@/app/actions/billing', () => ({ addCourseToSubscription: vi.fn() }))
 vi.mock('@/components/dashboard/header-title-override', () => ({ HeaderTitleOverride: () => null }))
 vi.mock('@/components/dashboard/enter-course-mode-button', () => ({
   EnterCourseModeButton: ({ children, variant, href, ...rest }: { children: React.ReactNode; variant?: string; href?: string; 'aria-label'?: string }) => (
@@ -59,8 +58,6 @@ const PROPS = {
   hasStarted: true,
   isStudent: true,
   locked: false,
-  canAddToPlan: false,
-  addonPriceCents: 499,
 }
 
 let root: Root
@@ -144,7 +141,7 @@ describe('CourseDetailView (C3)', () => {
     render({ locked: true, isStudent: false })
     expect(host.querySelector('[data-enter]')).toBeNull()
     expect(host.textContent).not.toContain(`${P}.syllabus.go`)
-    const subscribe = [...host.querySelectorAll('a')].filter((a) => a.getAttribute('href')?.startsWith('/dashboard/subscribe?instrument=Timbal&course=cid'))
+    const subscribe = [...host.querySelectorAll('a')].filter((a) => a.getAttribute('href')?.startsWith('/dashboard/subscribe'))
     expect(subscribe.length).toBeGreaterThanOrEqual(3)
   })
 
@@ -206,7 +203,7 @@ describe('CourseDetailView (C3)', () => {
       render({ sections: secs, nextClassId: 'a', isStudent: false, locked: false, totalItems: 4, completedItems: 0, hasStarted: false })
       const nodes = [...host.querySelectorAll('section[aria-labelledby="your-path"] [data-path-scroller] [data-path-node] a')].map((a) => a.getAttribute('href'))
       expect(nodes[0]).toBe('/dashboard/course/son/class/a')
-      expect(nodes[1]).toBe('/dashboard/subscribe?instrument=Timbal&course=cid')
+      expect(nodes[1]).toBe('/dashboard/subscribe')
       expect(moduleSection('s1').querySelectorAll('li')).toHaveLength(0)
       act(() => (moduleSection('s1').querySelector('button[aria-expanded]') as HTMLButtonElement).click())
       const rows = [...moduleSection('s1').querySelectorAll('li a')].map((a) => a.getAttribute('href'))

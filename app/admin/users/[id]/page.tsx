@@ -1,5 +1,8 @@
 'use client'
 
+import { hasPaidAccess, SOLFEO_PLAN } from '@/lib/payments/solfeo'
+
+import { useTranslation } from '@/components/language-provider'
 import { AdminText } from '@/components/admin/admin-text'
 
 
@@ -38,9 +41,10 @@ interface UserDetailPageProps {
 
 export default function UserDetailPage({ params }: UserDetailPageProps) {
   const [isPending, startTransition] = useTransition()
-  const [user, setUser] = useState<any>(null)
+  const { t, locale } = useTranslation()
+  const [user, setUser] = useState<Awaited<ReturnType<typeof getUser>> | null>(null)
   const [loading, setLoading] = useState(true)
-  const [teachers, setTeachers] = useState<any[]>([])
+  const [teachers, setTeachers] = useState<Array<{ id: string; name: string; instrument: string | null; user_id: string | null }>>([])
   const [selectedTeacherId, setSelectedTeacherId] = useState('')
   const [fullName, setFullName] = useState('')
   const [isAdmin, setIsAdmin] = useState(false)
@@ -145,9 +149,9 @@ export default function UserDetailPage({ params }: UserDetailPageProps) {
     )
   }
 
-  const linkedTeacher = user.teachers?.[0]
+  const linkedTeacher = Array.isArray(user.teachers) ? user.teachers[0] : user.teachers
   const availableTeachers = teachers.filter(t => !t.user_id || t.user_id === user.id)
-  const activeSubs = (user.instrument_subscriptions || []).filter((s: any) => s.status === 'active')
+  const subscriptions = (user.instrument_subscriptions || []).filter(s => s.instrument === SOLFEO_PLAN && s.stripe_base_subscription_id)
 
   return (
     <div className="container mx-auto px-4 py-6 sm:px-6 sm:py-8">
@@ -168,7 +172,7 @@ export default function UserDetailPage({ params }: UserDetailPageProps) {
           </CardHeader>
           <CardContent className="flex flex-col items-center text-center">
             <Avatar className="w-20 h-20 mb-4">
-              <AvatarImage src={user.avatar_url} alt={user.full_name} />
+              <AvatarImage src={user.avatar_url ?? undefined} alt={user.full_name ?? ''} />
               <AvatarFallback className="text-2xl">
                 {user.email?.slice(0, 2).toUpperCase()}
               </AvatarFallback>
@@ -304,9 +308,9 @@ export default function UserDetailPage({ params }: UserDetailPageProps) {
               <CreditCard className="w-5 h-5" /> <AdminText text={"Subscriptions"} /> </CardTitle>
           </CardHeader>
           <CardContent>
-            {activeSubs.length > 0 ? (
+            {subscriptions.length > 0 ? (
               <div className="space-y-4">
-                {activeSubs.map((sub: any) => (
+                {subscriptions.map((sub) => (
                   <div key={sub.id} className="flex flex-wrap items-center justify-between gap-2 p-3 border rounded-lg">
                     <div className="flex items-center gap-2">
                       <Music className="w-4 h-4" />
@@ -321,13 +325,30 @@ export default function UserDetailPage({ params }: UserDetailPageProps) {
                       </div>
                     </div>
                     <Badge variant="default" className="capitalize text-xs">
-                      <AdminText text="Active" />
+                      {t('solfeoPlan.status.' + (hasPaidAccess(sub) ? (sub.cancel_at_period_end ? 'canceling' : 'active') :
+                        sub.status === 'active' ? 'expired' : sub.status))}
                     </Badge>
                   </div>
                 ))}
               </div>
             ) : (
-              <p className="text-muted-foreground"><AdminText text={"No active subscriptions"} /></p>
+              <p className="text-muted-foreground"><AdminText text={"No subscriptions"} /></p>
+            )}
+            {!!user.solfeo_subscription_history?.length && (
+              <details className="mt-4 text-sm">
+                <summary className="cursor-pointer font-semibold">{t('solfeoPlan.history')}</summary>
+                <ol className="mt-2 divide-y">
+                  {user.solfeo_subscription_history.map(entry => (
+                    <li key={entry.id} className="flex flex-wrap items-baseline gap-x-3 py-2">
+                      <time dateTime={entry.recorded_at}>{new Date(entry.recorded_at).toLocaleString(locale)}</time>
+                      <strong>{t('solfeoPlan.status.' + (entry.status === 'active' && entry.cancel_at_period_end ? 'canceling' : entry.status))}</strong>
+                      {entry.period_end && <span className="text-muted-foreground">
+                        {t('solfeoPlan.period', { date: new Date(entry.period_end).toLocaleDateString(locale) })}
+                      </span>}
+                    </li>
+                  ))}
+                </ol>
+              </details>
             )}
           </CardContent>
         </Card>

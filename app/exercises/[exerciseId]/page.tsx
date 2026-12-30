@@ -1,6 +1,7 @@
 import { notFound, redirect } from 'next/navigation'
 import Link from 'next/link'
 import { getServerTranslator } from '@/lib/i18n/server'
+import { canAccessCourse } from '@/lib/subscriptions'
 import { createClient } from '@/lib/supabase/server'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
@@ -45,6 +46,11 @@ export default async function ExercisePage({ params }: PageProps) {
 
   if (!exercise?.lesson?.course) {
     notFound()
+  }
+
+  const { data: profile } = await supabase.from('profiles').select('is_admin').eq('id', user.id).single()
+  if (!await canAccessCourse(supabase, user.id, exercise.lesson.course, !!profile?.is_admin)) {
+    redirect(`/dashboard/course/${exercise.lesson.course_id}`)
   }
 
   // Get user's previous attempts

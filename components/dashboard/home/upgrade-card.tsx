@@ -20,10 +20,10 @@ export function UpgradeCard({ hasSubscription }: { hasSubscription: boolean }) {
           <Crown className="h-4 w-4" aria-hidden />
         </span>
         <h2 id="home-upgrade" className="text-base font-semibold">
-          {t('dashboard.pages.home.subscriptionCta.title')}
+          {t('solfeoPlan.start')}
         </h2>
       </div>
-      <p className="text-xs text-muted-foreground">{t('dashboard.pages.home.subscriptionCta.body')}</p>
+      <p className="text-xs text-muted-foreground">{t('solfeoPlan.intro')}</p>
       <Button asChild variant="chunky" size="sm" className="self-start">
         <Link href="/dashboard/subscribe">{t('dashboard.pages.subscription.empty.cta')}</Link>
       </Button>

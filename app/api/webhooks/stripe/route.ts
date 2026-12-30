@@ -1,9 +1,7 @@
-// Stripe webhook handler. Routes by `subscription.metadata.flow`:
-//   - flow === 'per_course' → write to instrument_subscriptions + subscription_courses (new model).
-//   - flow missing          → write to the legacy `subscriptions` table (old two-tier model).
-//   - flow === 'ticket'     → one-time event ticket orders (Checkout mode 'payment').
-// The legacy branch stays alive until M5 cleanup deletes it.
-
+// Stripe signs the raw request. Ticket sales and legacy subscriptions retain
+// their own fulfillment paths, separate from Solfeo access.
+import { SOLFEO_FLOW, SOLFEO_PLAN } from '@/lib/payments/solfeo'
+import { invoiceSubscriptionId, syncSolfeoSubscription } from '@/lib/payments/solfeo-stripe'
 import { NextRequest, NextResponse, after } from 'next/server'
 import Stripe from 'stripe'
 import { getStripe } from '@/lib/stripe'
@@ -26,7 +24,7 @@ function normaliseStatus(s: string): SubStatus {
 }
 
 function periodEndIso(sub: Stripe.Subscription): string | null {
-  const ts = (sub as any).current_period_end
+  const ts = sub.items.data[0]?.current_period_end
   return ts ? new Date(ts * 1000).toISOString() : null
 }
 
@@ -57,6 +55,11 @@ export async function POST(request: NextRequest) {
           await handleTicketSession(supabaseAdmin, event.type, session)
           break
         }
+        if (session.metadata?.flow === SOLFEO_FLOW) {
+          const id = typeof session.subscription === 'string' ? session.subscription : session.subscription?.id
+          if (id && event.type !== 'checkout.session.expired') await syncSolfeoSubscription(id, session.metadata)
+          break
+        }
         if (event.type !== 'checkout.session.completed') break
         if (session.mode !== 'subscription') break
 
@@ -70,7 +73,7 @@ export async function POST(request: NextRequest) {
         const customerId = session.customer as string
         const subscription = await stripe.subscriptions.retrieve(subscriptionId)
 
-        if (flow !== 'per_course') {
+        if (flow !== 'per_course' || session.metadata?.instrument === SOLFEO_PLAN) {
           console.warn('[stripe webhook] checkout.session.completed without per_course flow — ignoring (legacy path removed)')
           break
         }
@@ -85,9 +88,14 @@ export async function POST(request: NextRequest) {
         break
       }
 
+      case 'customer.subscription.created':
       case 'customer.subscription.updated':
       case 'customer.subscription.deleted': {
         const subscription = event.data.object as Stripe.Subscription
+        if (subscription.metadata.flow === SOLFEO_FLOW) {
+          await syncSolfeoSubscription(subscription.id, subscription.metadata)
+          break
+        }
         const status = normaliseStatus(subscription.status)
         const periodEnd = periodEndIso(subscription)
 
@@ -99,16 +107,24 @@ export async function POST(request: NextRequest) {
         break
       }
 
+      case 'invoice.paid':
       case 'invoice.payment_succeeded':
       case 'invoice.payment_failed': {
         const invoice = event.data.object as Stripe.Invoice
-        const subId = (invoice as any).subscription as string | null
+        const subId = invoiceSubscriptionId(invoice)
         if (!subId) break
-        const newStatus: SubStatus = event.type === 'invoice.payment_succeeded' ? 'active' : 'past_due'
+        const metadata = invoice.parent?.subscription_details?.metadata ??
+          (await stripe.subscriptions.retrieve(subId)).metadata
+        if (metadata.flow === SOLFEO_FLOW) {
+          await syncSolfeoSubscription(subId, metadata)
+          break
+        }
+        const newStatus: SubStatus = event.type === 'invoice.payment_failed' ? 'past_due' : 'active'
 
         await supabaseAdmin
           .from('instrument_subscriptions')
           .update({ status: newStatus, updated_at: new Date().toISOString() })
+          .neq('instrument', SOLFEO_PLAN)
           .eq('stripe_base_subscription_id', subId)
         await supabaseAdmin
           .from('instrument_subscriptions')
@@ -263,6 +279,7 @@ async function syncInstrumentSubscriptionFromStripe(
   const { data: baseRow } = await supabaseAdmin
     .from('instrument_subscriptions')
     .select('id')
+    .neq('instrument', SOLFEO_PLAN)
     .eq('stripe_base_subscription_id', subscription.id)
     .single()
 

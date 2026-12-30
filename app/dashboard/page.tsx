@@ -1,3 +1,5 @@
+import { getSolfeoPlan } from '@/lib/subscriptions'
+import { hasPaidAccess } from '@/lib/payments/solfeo'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { getServerLocale } from '@/lib/i18n/server'
@@ -106,13 +108,7 @@ export default async function DashboardPage() {
     { data: masterClassRows },
   ] = await Promise.all([
     supabase.from('profiles').select('full_name').eq('id', user.id).single(),
-    supabase
-      .from('instrument_subscriptions')
-      .select('id')
-      .eq('user_id', user.id)
-      .eq('status', 'active')
-      .limit(1)
-      .maybeSingle(),
+    getSolfeoPlan(supabase, user.id),
     supabase
       .from('course_enrollments')
       .select(
@@ -401,7 +397,7 @@ export default async function DashboardPage() {
     calendar,
     masterClass,
     milestones,
-    hasSubscription: !!subscription,
+    hasSubscription: hasPaidAccess(subscription),
   }
 
   // ── Render ───────────────────────────────────────────────────────

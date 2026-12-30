@@ -13,12 +13,12 @@ import { LessonWrittenContent } from '@/components/class-viewer/lesson-written-c
 import { ClassItemRenderer } from '@/components/class-viewer/class-item-renderer'
 import { CommentsSection } from '@/components/comments/comments-section'
 import { LessonModeShell, type LessonModeShellProps } from '@/components/class-viewer/lesson-viewer/lesson-mode/lesson-mode-shell'
+import { SOLFEO_ID, SOLFEO_ROUTE } from '@/lib/solfeo/hybrid'
 import { canAccessCourse } from '@/lib/subscriptions'
 import { railLessons } from '@/lib/courses/lesson-rail'
 import { buildPathNodes } from '@/lib/courses/path-nodes'
 import { dateKeyFor, todayKey } from '@/lib/dashboard/time-zone'
 import { ClassViewerEmpty } from './class-viewer-empty'
-import { ClassViewerLocked } from './class-viewer-locked'
 
 interface PageProps {
   params: Promise<{
@@ -127,7 +127,8 @@ export default async function ClassViewerPage({ params, searchParams }: PageProp
       .eq('user_id', user.id).eq('completed', true).not('completed_at', 'is', null),
   ])
   const isStudent = await canAccessCourse(supabase, user.id, course, profile?.is_admin ?? false)
-  const locked = !classData.is_free && !isStudent
+  if (course.id === SOLFEO_ID) redirect(SOLFEO_ROUTE)
+  if (!isStudent) redirect(`/dashboard/course/${course.id}`)
 
   const structure = structureResult.data
 
@@ -167,7 +168,6 @@ export default async function ClassViewerPage({ params, searchParams }: PageProp
     (classData.description as string | null) ||
     null
 
-  const classNumber = rail.find(node => node.id === classId)?.number
   const shared: Omit<LessonModeShellProps, 'parts' | 'activeIndex' | 'progress' | 'body' | 'comments' | 'commentCount' | 'about'> = {
     course: { id: courseId, title: course.title },
     module: { id: displaySection?.id ?? section.id, title: moduleTitle, index: Math.max(0, moduleIndex) },
@@ -183,22 +183,6 @@ export default async function ClassViewerPage({ params, searchParams }: PageProp
       : null,
   }
   const teacherMeta = teacherName ? { name: teacherName, imageUrl: teacherImageUrl } : null
-
-  // Subscription-gated: show a paywall instead of the lesson content.
-  if (locked) {
-    return (
-      <LessonModeShell
-        {...shared}
-        parts={[]}
-        activeIndex={0}
-        progress={null}
-        about={{ description: lessonDescription, meta: { level: levelLabel, teacher: teacherMeta } }}
-        comments={null}
-        commentCount={0}
-        body={<ClassViewerLocked courseId={courseId} number={classNumber ? String(moduleIndex+1) + "." + classNumber : undefined} />}
-      />
-    )
-  }
 
   // Get progress for current class items
   const completedItemIds: string[] = []

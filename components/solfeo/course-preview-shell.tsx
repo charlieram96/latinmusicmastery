@@ -15,7 +15,7 @@ import { useId, useState, useRef, useEffect, useLayoutEffect, type ReactNode, ty
 import type { LessonSidebarSection } from '@/components/class-viewer/lesson-viewer/lesson-sidebar'
 import { useTranslation } from '@/components/language-provider'
 
-export function CoursePreviewShell({sections:source,classId,sectionId,children,courseId='12468ffa-f23f-4e89-b2a2-ac28ffec3540',courseTitle,courseImageUrl='/local-course-assets/solfeo-aplicado-cover.png'}:{courseId?:string;courseTitle?:string;courseImageUrl?:string;sections:LessonSidebarSection[];classId:string|null;sectionId:string;children:ReactNode}) {
+export function CoursePreviewShell({hasAccess=true,sections:source,classId,sectionId,children,courseId='12468ffa-f23f-4e89-b2a2-ac28ffec3540',courseTitle,courseImageUrl='/local-course-assets/solfeo-aplicado-cover.png'}:{hasAccess?:boolean;courseId?:string;courseTitle?:string;courseImageUrl?:string;sections:LessonSidebarSection[];classId:string|null;sectionId:string;children:ReactNode}) {
  const {records,enabled}=useJournal()
  const kids=useLearningMode()==='kids'
  const blocked=!kids&&isFavorite(sectionId)
@@ -74,7 +74,7 @@ export function CoursePreviewShell({sections:source,classId,sectionId,children,c
   <CourseNavigation header={hosts?.header} tools={(courseId===SOLFEO_ID||courseId==='solfeo-infantil-aplicado')&&
     <CourseSearch es={es} sections={sections} asTool/>} menu={{courseId,currentClassId:classId,currentSectionId:sectionId,sections,
     courseTitle:courseTitle??(es?'Solfeo Aplicado':'Applied Solfege'),courseImageUrl,teacherName:'Raffy Pérez',
-    hasAccess:true,collapsed,onToggle:()=>setCollapsed(!collapsed)}}>
+    hasAccess,collapsed,onToggle:()=>setCollapsed(!collapsed)}}>
     <CourseNavigationDock.Provider value={hosts?.dock??null}>
       <div className="cf-book">
         <div className="cf-book-header" ref={headerNode}/>

@@ -9,7 +9,10 @@ const nextConfig: NextConfig = {
   // Barcode/QR encoder for tickets: large CommonJS build, loaded from node_modules at runtime.
   serverExternalPackages: ['bwip-js'],
   async rewrites() {
-    return { beforeFiles: [], afterFiles: [], fallback: [{ source: '/local-course-assets/:asset*', destination: '/api/course-release-assets/:asset*' }] }
+    const assets = [{ source: '/local-course-assets/:asset*', destination: '/api/course-release-assets/:asset*' }]
+    // A local copy in public/ must not bypass the release reader in production.
+    const published = process.env.NODE_ENV === 'production' && process.env.LMM_PUBLISHED_CONTENT !== 'disabled'
+    return { beforeFiles: published ? assets : [], afterFiles: [], fallback: published ? [] : assets }
   },
   // Local source material is published to Storage, never bundled into serverless functions.
   outputFileTracingExcludes: { '*': ['./local-artifacts/**/*', './output/**/*', './public/local-course-assets/**/*'] },

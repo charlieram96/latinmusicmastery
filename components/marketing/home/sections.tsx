@@ -4,19 +4,14 @@ import { Accent } from '@/components/marketing/site/PageHead'
 import { WaitlistSignup } from '@/components/marketing/site/WaitlistSignup'
 import { StageClip } from '@/components/marketing/site/StageClip'
 import { StyleAtlas } from '@/components/marketing/site/StyleAtlas'
-import { PricingCalculator, type CalcInstrument } from '@/components/marketing/site/PricingCalculator'
+import { SolfeoOffer } from '@/components/marketing/pricing/SolfeoOffer'
 import type { Catalog, CatalogTeacher } from '@/lib/marketing/catalog'
-import type { PriceCents } from '@/lib/marketing/pricing-calc'
 import { HeroKeys, type HeroChip } from './HeroKeys'
 import { StagePlot, type PlotSeat } from './StagePlot'
 import { GrooveSeq } from './GrooveSeq'
 import { MaestroRail, RailButtons } from './MaestroRail'
 
 type T = (key: string, params?: Record<string, string | number>) => string
-
-const Check = () => (
-  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-)
 
 function SecHead({ eyebrow, title, accent, children }: { eyebrow: React.ReactNode; title: string; accent: string; children: React.ReactNode }) {
   return (
@@ -47,7 +42,7 @@ export function HeroSection({ t, counts, price, chip }: { t: T; counts: Catalog[
           </h1>
           <p className="hero-sub fade-up">{k('subA')} <em>{k('subEm')}</em> {k('subB')}</p>
           <div className="fade-up" style={{ animationDelay: '.45s' }}><WaitlistSignup id="email-hero" /></div>
-          <p className="signup-note fade-up">{k('notePrefix')} <b>{price}{k('notePer')}</b> {k('noteSuffix')}</p>
+          <p className="signup-note fade-up"><b>{t('solfeoPlan.title')} · {t('solfeoPlan.monthly', { price })}</b> · {t('solfeoPlan.free')}</p>
         </div>
         <HeroKeys chip={chip} />
       </div>
@@ -149,27 +144,14 @@ export function MaestrosSection({ t, teachers }: { t: T; teachers: CatalogTeache
   )
 }
 
-export function PricingSection({ t, instruments, prices, defaultKey }: { t: T; instruments: CalcInstrument[]; prices: PriceCents; defaultKey: string }) {
-  const k = (s: string) => t(`marketing.site.home.pricing.${s}`)
+export function PricingSection({ t }: { t: T }) {
   return (
     <section className="sec" id="pricing" style={{ paddingTop: 'clamp(40px,5vw,80px)' }}>
       <div className="wrap">
-        <SecHead eyebrow={<><b>05</b> · <span>{k('eyebrow')}</span></>} title={k('title')} accent={k('accent')}>
-          <p className="lede">{k('lede')}</p>
+        <SecHead eyebrow={<><b>05</b> · {t('marketing.site.home.pricing.eyebrow')}</>} title="" accent={t('solfeoPlan.title')}>
+          <p className="lede">{t('solfeoPlan.intro')}</p>
         </SecHead>
-        <Reveal className="price-grid">
-          <PricingCalculator instruments={instruments} prices={prices} defaultKey={defaultKey} />
-          <div className="side-cards">
-            <div className="inc">
-              <span className="sp-label">{k('includes')}</span>
-              <ul>{[1, 2, 3, 4, 5].map(i => <li key={i}><Check /><span>{k(`inc${i}`)}</span></li>)}</ul>
-            </div>
-            <div className="allaccess">
-              <div><b>{k('allAccess')}</b><p>{k('allAccessBody')}</p></div>
-              <span className="tag">{t('marketing.site.common.comingSoon')}</span>
-            </div>
-          </div>
-        </Reveal>
+        <SolfeoOffer t={t} />
       </div>
     </section>
   )

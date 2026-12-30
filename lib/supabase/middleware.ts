@@ -1,3 +1,5 @@
+import { RETURN_COOKIE, courseReturnPath } from '@/lib/payments/return-path'
+import { hasPaidAccess, SOLFEO_PLAN } from '@/lib/payments/solfeo'
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 
@@ -31,6 +33,19 @@ export async function updateSession(request: NextRequest) {
   const {
     data: { user },
   } = await supabase.auth.getUser()
+
+  // A few exam WAVs also exist on disk locally. Static files take priority
+  // over fallback rewrites, so apply the same gate before serving them.
+  if (/^\/local-course-assets\/(course-quiz\/|module-\w+-exam-)/.test(request.nextUrl.pathname)) {
+    if (!user) return new NextResponse(null, { status: 403 })
+    const { data: profile } = await supabase.from('profiles').select('is_admin').eq('id', user.id).single()
+    if (!profile?.is_admin) {
+      const { data } = await supabase.from('instrument_subscriptions')
+        .select('instrument,billing_interval,status,stripe_base_subscription_id,base_current_period_end,cancel_at_period_end')
+        .eq('user_id', user.id).eq('instrument', SOLFEO_PLAN).maybeSingle()
+      if (!hasPaidAccess(data)) return new NextResponse(null, { status: 403 })
+    }
+  }
 
   // Protect admin routes
   if (request.nextUrl.pathname.startsWith('/admin') && user) {
@@ -75,7 +90,12 @@ export async function updateSession(request: NextRequest) {
       request.nextUrl.pathname.startsWith('/teacher')) &&
     !user
   ) {
-    return NextResponse.redirect(new URL('/login', request.url))
+    const response = NextResponse.redirect(new URL('/login', request.url))
+    const destination = courseReturnPath(request.nextUrl.pathname)
+    if (destination !== '/dashboard' && !request.headers.has('next-router-prefetch')) {
+      response.cookies.set(RETURN_COOKIE, destination, { maxAge: 900, httpOnly: true, sameSite: 'lax', path: '/' })
+    }
+    return response
   }
 
   return supabaseResponse

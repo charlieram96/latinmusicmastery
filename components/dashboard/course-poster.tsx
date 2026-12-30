@@ -2,15 +2,17 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, Lock } from 'lucide-react'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { useTranslation } from '@/components/language-provider'
 import { coverStyle, glyph } from '@/lib/course-covers'
 import { initialsFor } from '@/lib/dashboard/initials'
 import { instrumentLabel } from '@/lib/i18n/instruments'
+import { SOLFEO_ID } from '@/lib/solfeo/hybrid'
 import { cn } from '@/lib/utils'
 
 export interface PosterCourse {
+  unlocked?: boolean
   href?: string
   id: string
   slug: string | null
@@ -92,6 +94,7 @@ export function CoursePoster({ course, priority = false, compact = false }: { co
       {course.thumbnailUrl ? (
         <Image
           src={course.thumbnailUrl}
+          unoptimized={course.thumbnailUrl.startsWith('/local-course-assets/')}
           alt=""
           fill
           priority={priority}
@@ -110,7 +113,9 @@ export function CoursePoster({ course, priority = false, compact = false }: { co
       />
 
       <span className="absolute left-3 right-3 top-3 flex items-center justify-between gap-2">
-        {tag ? <GlassChip className="min-w-0"><span className="truncate">{tag}</span></GlassChip> : <span />}
+        {course.id !== SOLFEO_ID && !course.unlocked ? (
+          <GlassChip><Lock size={12} />{t('solfeoPlan.locked')}</GlassChip>
+        ) : tag ? <GlassChip className="min-w-0"><span className="truncate">{tag}</span></GlassChip> : <span />}
         {course.difficulty ? (
           <GlassChip>
             <LevelDot difficulty={course.difficulty} />

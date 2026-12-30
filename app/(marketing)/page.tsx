@@ -3,7 +3,7 @@ import './styles/home.css'
 import { getServerTranslator } from '@/lib/i18n/server'
 import { instrumentLabel } from '@/lib/i18n/instruments'
 import { displayTeacherName } from '@/lib/marketing/teacher-name'
-import { getPricing, formatCents } from '@/lib/payments/pricing-source'
+import { SOLFEO_PRICE } from '@/lib/payments/solfeo'
 import { getMarketingCatalog } from '@/lib/marketing/data'
 import { SEATS, defaultSeatKey } from '@/lib/marketing/stage-plot'
 import { COUNTRY_META } from '@/lib/marketing/catalog'
@@ -28,12 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function MarketingHomePage() {
   const { t, locale } = await getServerTranslator()
-  const [catalog, pricing] = await Promise.all([getMarketingCatalog(locale), getPricing()])
-  const prices = {
-    base_monthly: pricing.base_monthly.amount_cents,
-    base_annual: pricing.base_annual.amount_cents,
-    addon_monthly: pricing.addon_monthly.amount_cents,
-  }
+  const catalog = await getMarketingCatalog(locale)
 
   const teacherById = new Map(catalog.teachers.map(tc => [tc.id, tc]))
   const seats: Record<string, PlotSeat> = {}
@@ -64,14 +59,9 @@ export default async function MarketingHomePage() {
   const countries = [...catalog.countries].sort((a, b) =>
     liveStyles(b) - liveStyles(a) || (metaOrder.indexOf(a.slug) >>> 0) - (metaOrder.indexOf(b.slug) >>> 0))
 
-  const calcInstruments = catalog.instruments
-    .filter(i => i.courses.length > 0)
-    .map(i => ({ key: i.key, label: instrumentLabel(i.key, locale), styleCourses: i.courses.length }))
-  const calcDefault = calcInstruments.some(i => i.key === defaultKey) ? defaultKey : calcInstruments[0]?.key ?? ''
-
   return (
     <>
-      <HeroSection t={t} counts={catalog.counts} price={formatCents(prices.base_monthly)} chip={chip} />
+      <HeroSection t={t} counts={catalog.counts} price={SOLFEO_PRICE} chip={chip} />
       <Marquee countries={countries} label={t('marketing.site.home.marquee.label')} />
       <Numbers counts={catalog.counts} />
       <StageSection t={t} seats={seats} defaultKey={defaultKey} />
@@ -79,7 +69,7 @@ export default async function MarketingHomePage() {
       <GrooveSection t={t} />
       <PlaySenseSection t={t} />
       <MaestrosSection t={t} teachers={catalog.teachers.filter(tc => tc.imageUrl)} />
-      <PricingSection t={t} instruments={calcInstruments} prices={prices} defaultKey={calcDefault} />
+      <PricingSection t={t} />
       <Finale />
     </>
   )

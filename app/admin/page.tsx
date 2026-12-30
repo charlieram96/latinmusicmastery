@@ -1,3 +1,4 @@
+import { hasPaidAccess } from '@/lib/payments/solfeo'
 import { AdminText } from '@/components/admin/admin-text'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
@@ -27,7 +28,7 @@ export default async function AdminDashboard() {
     getUserStats(),
     supabase
       .from('profiles')
-      .select('*, instrument_subscriptions(status, instrument, billing_interval)')
+      .select('*, instrument_subscriptions(status, instrument, billing_interval, stripe_base_subscription_id, base_current_period_end)')
       .order('created_at', { ascending: false })
       .limit(8),
   ])
@@ -120,7 +121,7 @@ export default async function AdminDashboard() {
           <div className="divide-y">
             {recentUsers && recentUsers.length > 0 ? (
               recentUsers.map((user: any) => {
-                const activeSubs = (user.subscriptions || []).filter((s: any) => s.status === 'active')
+                const activeSubs = (user.instrument_subscriptions || []).filter((s: any) => hasPaidAccess(s))
                 return (
                   <Link
                     key={user.id}

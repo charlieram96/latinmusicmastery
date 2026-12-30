@@ -32,3 +32,6 @@ export function visibleSolfeoSections<T extends {id:string;classes?:{title:strin
    ?{...lesson,title:repertoireTitle(lesson.title,false,'10.'+(i+1))}:lesson)}
  })
 }
+
+// Stable course order used by standalone previews and dictations.
+export const moduleOneSequence = [1, 5, 6, 2, 3, 4, 8]

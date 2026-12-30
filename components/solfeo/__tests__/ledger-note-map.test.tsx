@@ -10,10 +10,13 @@ const playSection=vi.fn()
 vi.mock('../use-book-audio',()=>({useBookAudio:()=>({active:[],continuations:[],playing:false,stop:vi.fn(),tempoFor:(bpm:number)=>bpm,play:playSection})}))
 import {ManualBookPage,ManualVectorContext,type Vector} from '../manual-book-page'
 import book from '@/lib/solfeo/module-one-book.json'
+import {moduleOneManual} from '@/lib/solfeo/module-one-assessment'
 it('shows the octave on pointer exploration and highlights only the required ledger lines',async()=>{
  Object.assign(globalThis,{React,IS_REACT_ACT_ENVIRONMENT:true})
  const host=document.createElement('div'),root=createRoot(host)
- await act(async()=>root.render(<ManualBookPage page={{title:'Líneas adicionales y registros',blocks:[{type:'diagram',vector:'b66cddc8198c7b01'}]}} settings={{bpm:100}}/>))
+ await act(async()=>root.render(<ManualVectorContext.Provider value={moduleOneManual(4).vectors as Record<string,Vector>}>
+  <ManualBookPage page={{title:'Líneas adicionales y registros',blocks:[{type:'diagram',vector:'b66cddc8198c7b01'}]}} settings={{bpm:100}}/>
+ </ManualVectorContext.Provider>))
  const groups=host.querySelectorAll('section[aria-label^="Ejemplo "]')
  expect(groups).toHaveLength(2)
  expect(host.textContent).not.toContain('Tempo del ejemplo')

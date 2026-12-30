@@ -1,9 +1,12 @@
 import type {QuizQuestion,MultipleChoiceOptions} from '@/types/modules'
 import {drawingAnswer} from './rhythm-drawing'
 import source from './module-one-book.json'
+import type { ManualBlock, ManualPage } from '@/components/solfeo/manual-book-page'
+
+export const moduleOneIntroduction = source.lessons[0].pages.slice(0, 3) as ManualPage[]
 
 // Stable manual IDs in teaching order, including the exam. Standalone previews lack the course outline.
-export const moduleOneSequence = [1, 5, 6, 2, 3, 4, 8]
+export { moduleOneSequence } from './hybrid'
 
 // Note anatomy is shown inline with note values and rests.
 export const moduleOneTeachingLessons: {number:number;title:string;pages:import('@/components/solfeo/manual-book-page').ManualPage[];practice:import('@/components/solfeo/manual-book-page').ManualPage[]}[] = source.lessons.slice(0,6).map((lesson,index)=>({
@@ -52,3 +55,28 @@ const examQuestions:QuizQuestion[]=[
 // Pair compact questions; give the four-part drawing its own full-width row.
 const examOrder = [0,1,2,3,4,12,5,6,7,8,9,10,13,11,14]
 export const moduleOneExam = examOrder.map((index,order_index)=>({...examQuestions[index],order_index}))
+
+
+// A lesson references only a few of the shared manual's diagrams.
+export function moduleOneManual(number: number) {
+  const lesson = moduleOneTeachingLessons[number - 1]
+  const ids = new Set<string>()
+  const pages = (lesson?.pages ?? []).map(page => page.title === 'Figuras musicales y silencios'
+    ? { ...page, noteParts: source.lessons[6].pages as ManualPage[] } : page)
+  function collect(blocks: ManualBlock[]) {
+    for (const block of blocks) {
+      if (block.vector) ids.add(block.vector)
+      if (block.blocks) collect(block.blocks)
+    }
+  }
+  for (const page of [...pages, ...(lesson?.practice ?? [])]) {
+    collect(page.blocks)
+    for (const part of page.noteParts ?? []) collect(part.blocks)
+  }
+  return {
+    title: lesson?.title,
+    pages,
+    practice: lesson?.practice ?? [],
+    vectors: Object.fromEntries(Object.entries(source.vectors).filter(([id]) => ids.has(id))),
+  }
+}

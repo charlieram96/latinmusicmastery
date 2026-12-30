@@ -79,7 +79,7 @@ function SharedLessonPage({page,settings}:{page:ManualPage;settings:Demonstratio
  return <div>{scene}<LessonContentChest page={page} settings={settings}/></div>
 }
 
-export function KidsCourseExperience({resume,book,quiz,exercise,headerContext,welcome,activities,pulseScore,editor=false}:{editor?:boolean;resume?:{activity:string;page:number};pulseScore?:ScoreDocument|null;activities?:PracticeActivity[];welcome?:{startHref:string;lessons:string[];classicCount?:number};book:CourseBookLesson;quiz:QuizQuestion[];exercise:QuizQuestion[];headerContext:LessonHeaderContext}) {
+export function KidsCourseExperience({resume,book,quiz,exercise,headerContext,welcome,activities,pulseScore,editor=false}:{editor?:boolean;resume?:{activity:string;page:number};pulseScore?:ScoreDocument|null;activities?:PracticeActivity[];welcome?:{introduction?:CourseBookLesson['pages'];startHref:string;lessons:string[];classicCount?:number};book:CourseBookLesson;quiz:QuizQuestion[];exercise:QuizQuestion[];headerContext:LessonHeaderContext}) {
  const {locale}=useTranslation(),es=locale==='es'
  const kids=useLearningMode()==='kids'
  const authored=useMemo(()=>activities?.map(activity=>function Practice(props:{onComplete:()=>void}){return <AuthoredPractice activity={activity} {...props}/>}),[activities])

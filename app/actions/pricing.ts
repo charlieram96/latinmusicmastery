@@ -2,59 +2,29 @@
 
 import { revalidatePath } from 'next/cache'
 import { createClient } from '@/lib/supabase/server'
-import type { PricingKey } from '@/lib/payments/pricing-types'
+import { requireAdmin } from '@/lib/supabase/require-admin'
+import { getStripe } from '@/lib/stripe'
+import { BASE_MONTHLY_CENTS } from '@/lib/payments/billing'
+import { isMonthlyPrice } from '@/lib/payments/solfeo-stripe'
 
-const KEYS: PricingKey[] = ['base_monthly', 'base_annual', 'addon_monthly']
+export async function updatePricing(formData: FormData) {
+  const db = await createClient()
+  const admin = await requireAdmin(db)
+  if ('error' in admin || process.env.STRIPE_SOLFEO_PRICE_ID) return false
 
-/**
- * Updates one or more pricing rows. The form may post any subset of the three
- * known keys; each posted key is updated as one row. Re-checks admin on the
- * server (defence in depth alongside the RLS policy).
- */
-export async function updatePricing(formData: FormData): Promise<{ error?: string; success?: true }> {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user) return { error: 'Not authenticated' }
-
-  const { data: profile } = await supabase
-    .from('profiles')
-    .select('is_admin')
-    .eq('id', user.id)
-    .single()
-  if (!profile?.is_admin) return { error: 'Forbidden' }
-
-  for (const key of KEYS) {
-    const dollarsRaw = formData.get(`${key}.dollars`)
-    const stripePriceIdRaw = formData.get(`${key}.stripe_price_id`)
-    const descriptionRaw = formData.get(`${key}.description`)
-
-    // Skip keys that weren't included in this submission.
-    if (dollarsRaw === null && stripePriceIdRaw === null && descriptionRaw === null) continue
-
-    const dollars = parseFloat(String(dollarsRaw ?? '0'))
-    if (!Number.isFinite(dollars) || dollars < 0) {
-      return { error: `Invalid price for ${key}` }
-    }
-    const amount_cents = Math.round(dollars * 100)
-
-    const { error } = await supabase
-      .from('pricing')
-      .update({
-        amount_cents,
-        stripe_price_id: String(stripePriceIdRaw ?? '').trim(),
-        description: descriptionRaw ? String(descriptionRaw) : null,
-        updated_at: new Date().toISOString(),
-        updated_by: user.id,
-      })
-      .eq('key', key)
-
-    if (error) return { error: `${key}: ${error.message}` }
-  }
-
-  // Public-facing surfaces that show prices.
+  const priceId = String(formData.get('stripe_price_id') ?? '').trim()
+  if (!/^price_[a-zA-Z0-9]+$/.test(priceId)) return false
+  const price = await getStripe().prices.retrieve(priceId).catch(() => null)
+  if (!price?.active || !isMonthlyPrice(price)) return false
+  const { data, error } = await db.from('pricing').update({
+    amount_cents: BASE_MONTHLY_CENTS,
+    currency: 'usd',
+    stripe_price_id: priceId,
+    updated_at: new Date().toISOString(),
+    updated_by: admin.userId,
+  }).eq('key', 'base_monthly').select('key').single()
+  if (error || !data) return false
   revalidatePath('/admin/pricing')
-  revalidatePath('/pricing')
-  revalidatePath('/')
   revalidatePath('/dashboard/subscribe')
-  return { success: true }
+  return true
 }

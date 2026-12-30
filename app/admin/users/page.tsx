@@ -42,7 +42,7 @@ export default async function AdminUsersPage({
 
   const statCards = [
     { label: 'Total Users', value: stats.totalUsers, icon: Users, color: 'text-blue-500', bg: 'bg-blue-500/10' },
-    { label: 'Active Subscribers', value: stats.totalSubscribers, icon: CreditCard, color: 'text-green-500', bg: 'bg-green-500/10', sub: `${stats.monthlyCount} monthly · ${stats.annualCount} annual` },
+    { label: 'Active Subscribers', value: stats.totalSubscribers, icon: CreditCard, color: 'text-green-500', bg: 'bg-green-500/10', sub: 'Solfeo Aplicado' },
     { label: 'Free Users', value: stats.freeUsers, icon: UserX, color: 'text-zinc-400', bg: 'bg-zinc-400/10' },
     { label: 'MRR', value: formatCurrency(stats.mrr), icon: DollarSign, color: 'text-emerald-500', bg: 'bg-emerald-500/10' },
   ]
@@ -122,20 +122,20 @@ export default async function AdminUsersPage({
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
-                    <div className="text-right hidden sm:block">
+                    <div className="text-right">
                       {activeSubs.length > 0 ? (
                         <div className="space-y-0.5">
                           <div className="flex gap-1 flex-wrap justify-end">
                             {activeSubs.map((sub: any) => (
                               <Badge key={sub.id} variant="default" className="text-xs h-5">
-                                {sub.plan_type === 'all_access' ? 'All-Access' : sub.instrument || 'Instrument'}
+                                {sub.instrument}
                               </Badge>
                             ))}
                           </div>
-                          {activeSubs[0]?.current_period_end && (
+                          {activeSubs[0]?.base_current_period_end && (
                             <div className="flex items-center gap-1 justify-end text-xs text-muted-foreground">
                               <CalendarClock className="w-3 h-3" />
-                              {new Date(activeSubs[0].current_period_end).toLocaleDateString()}
+                              {new Date(activeSubs[0].base_current_period_end).toLocaleDateString()}
                             </div>
                           )}
                         </div>

@@ -8,6 +8,7 @@ export type PathState = 'done' | 'current' | 'upcoming'
 
 export interface PathLessonNode {
   kind: 'lesson'
+  locked?: boolean
   id: string
   /** 1-based position across the whole course. */
   number: number
@@ -51,6 +52,7 @@ export interface PathSectionInput {
     items?: { item_type: string; video_duration_seconds: number | null }[]
     /** Where the node links; defaults to the class page (the course page sends non-students to subscribe). */
     href?: string
+    locked?: boolean
   }[]
 }
 
@@ -99,6 +101,7 @@ export function buildPathNodes(
       nodes.push({
         kind: 'lesson',
         id: c.id,
+        ...(c.locked ? { locked: true } : {}),
         number,
         moduleIndex,
         title: c.title,

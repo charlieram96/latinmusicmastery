@@ -34,7 +34,7 @@ export default async function AdminFinancialsPage() {
     {
       label: 'Active Subscriptions',
       value: financials.activeCount,
-      sub: `${financials.instrumentBreakdown.length} instrument${financials.instrumentBreakdown.length === 1 ? '' : 's'}`,
+      sub: 'Solfeo Aplicado',
       icon: CreditCard,
       color: 'text-blue-500',
       bg: 'bg-blue-500/10',
@@ -75,8 +75,8 @@ export default async function AdminFinancialsPage() {
       <div className="grid lg:grid-cols-2 gap-6 mb-6">
         {/* Per-instrument breakdown */}
         <div className="rounded-xl border bg-card p-6">
-          <h2 className="font-bold text-lg mb-1"><AdminText text={"Subscriptions by Instrument"} /></h2>
-          <p className="text-sm text-muted-foreground mb-6"><AdminText text={"Active subscribers per instrument (with add-ons)"} /></p>
+          <h2 className="font-bold text-lg mb-1"><AdminText text={"Subscriptions by Course"} /></h2>
+          <p className="text-sm text-muted-foreground mb-6"><AdminText text={"Active subscribers per course"} /></p>
           {financials.instrumentBreakdown.length === 0 ? (
             <p className="text-sm text-muted-foreground"><AdminText text={"No active subscriptions yet."} /></p>
           ) : (
@@ -89,7 +89,7 @@ export default async function AdminFinancialsPage() {
                       {row.instrument}
                     </span>
                     <span className="text-muted-foreground">
-                      {row.count} sub{row.count === 1 ? '' : 's'} · {row.addons} add-on{row.addons === 1 ? '' : 's'}
+                      {row.count} sub{row.count === 1 ? '' : 's'}
                     </span>
                   </div>
                   <div className="flex-1 bg-muted rounded-full h-2.5 overflow-hidden">
@@ -180,7 +180,6 @@ export default async function AdminFinancialsPage() {
                 <div className="flex items-center gap-2">
                   <Badge variant="secondary" className="text-xs">
                     {sub.instrument || 'Instrument'} · {sub.interval === 'year' ? <AdminText text={"Annual"} /> : <AdminText text={"Monthly"} />}
-                    {sub.genreCount > 1 ? ` +${sub.genreCount - 1}` : ''}
                   </Badge>
                   <Badge
                     variant={
