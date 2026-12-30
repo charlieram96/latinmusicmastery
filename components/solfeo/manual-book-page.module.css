@@ -142,7 +142,7 @@
 .bookProse th{font-weight:700}
 .bookProse h3{margin-top:24px;margin-bottom:10px;font-size:19px;font-weight:750}
 
-.listeningExamples{display:grid;gap:20px;width:100%;min-width:0}
+.listeningExamples{display:grid;gap:34px;width:100%;min-width:0}
 .listeningExample{min-width:0}
 .exampleHeader{text-align:left;margin-bottom:12px}
 .exampleHeader h3{margin:0 0 8px}
@@ -152,7 +152,8 @@
 /* Each independent example clips its source engraving to its own viewport. */
 .listeningExample svg[data-standard-staff]{overflow:hidden}
 
-.examplePlayback{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;margin-top:8px}
+.examplePlayback{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;margin-top:4px}
+.examplePlayback>details,.diagram>[data-staff-viewport]+details{margin-block:4px}
 .examplePlayback label{line-height:1.4}
 .sharedPlayback{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:center;align-items:flex-start}
 
@@ -216,14 +217,17 @@
 
 /* The rule closes the staff and its own listening controls as one unit. */
 .listeningExample>.noteMaps{min-height:0;padding:0;gap:0}
-.examplePlayback>div:has(> [data-listen-example]){margin-block:0}
+.examplePlayback>div:has([data-listen-example]){margin-block:0}
+.diagram:has(> [data-listening-controls]):not(:last-child){padding-bottom:28px}
+.diagram>[data-listening-controls]>div:has([data-listen-example]){margin-block:4px 0}
+.diagram>[data-listening-controls].playbackReferenceRow{margin-top:4px}
 .diagram:has(> div > [data-listen-example],> div > div > [data-listen-example]),
 .listeningExample,.ligatureCompactScore{
  padding-bottom:16px;
  margin-bottom:12px;
  border-bottom:1px solid hsl(var(--primary)/.24);
 }
-.listeningExample{margin-bottom:0}
+.listeningExample{padding-bottom:20px;margin-bottom:0}
 .diagram>div:has(> [data-listen-example]){margin-block:8px 0}
 .listeningLayout:has([data-compact-reading=true]){gap:8px;padding-bottom:12px;margin-bottom:8px}.diagram:has([data-compact-reading=true]){padding-block:0;min-height:0}
 

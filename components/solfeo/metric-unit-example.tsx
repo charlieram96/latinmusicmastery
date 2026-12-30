@@ -49,7 +49,7 @@ function MetricUnitFigure({kind,settings,notes,row}:{kind:string;settings:Demons
   <text x="270" y="168" data-model-text="summary">{row===0?(es?'Blanca con puntillo: 3 tiempos + negra: 1 = 4 tiempos':'Dotted half: 3 beats + quarter: 1 = 4 beats'):(es?'2 + 1 + ½ + ½ = 4 tiempos':'2 + 1 + ½ + ½ = 4 beats')}</text>
  </g>}
  </svg></div>
- <figcaption className="mt-3 flex flex-col items-center gap-2">
+ <figcaption className="flex flex-col items-center gap-2">
  <ListenExampleCard bpm={demo.tempo} playing={demo.playing} onClick={()=>demo.playing?demo.stop():void demo.play(notes.map((n,i)=>({frequency:lessonNote('G4').frequency,beats:n.beats,index:row*10+i})),{minimumBeats:4})} detail={es?'Negra = 60 · Metrónomo durante todo el ejemplo · 4 tiempos de preparación':'Quarter = 60 · Metronome throughout · 4-beat count-in'}/>
  <span className="min-h-5 text-sm text-muted-foreground" aria-live="polite">{demo.playing?(demo.count?(es?`Preparación: ${demo.count}`:`Count-in: ${demo.count}`):(es?`Tiempo ${demo.beatNumber} de 4`:`Beat ${demo.beatNumber} of 4`)):''}</span>
  </figcaption></figure>

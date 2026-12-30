@@ -1,6 +1,7 @@
 import {RhythmHeader} from './rhythm-staff'
 import {tremoloVisualPerformance as performance} from '@/lib/solfeo/tremolo-performance'
 import {useNoteDemonstration,type DemonstrationSettings} from './use-note-demonstration'
+import {ListeningScore} from './listening-score'
 import {ListenExampleCard} from './listen-example-card'
 import {RhythmGlyph} from './rhythm-value-symbol'
 import {useBookTranslation} from './use-book-translation'
@@ -29,7 +30,7 @@ export function TremoloVisual({kind,settings}:{kind:string;settings:Demonstratio
  const label=single?(es?'Trémolo no medido en una negra, una corchea con puntillo y una blanca':'Unmeasured tremolo on a quarter, dotted eighth and half note'):whole?(es?'Redondas con tres trazos centrados arriba y abajo':'Whole notes with three strokes centered above and below'):(es?'Dos blancas ligadas en cada compás':'Two tied half notes in each measure')
  return <figure className={`${surface.surface} rounded-xl border p-3`} aria-label={label}>
   <div data-staff-viewport tabIndex={0} role="region" aria-label={label}>
-  <svg data-standard-staff role="img" aria-label={label} viewBox="0 0 530 145" style={staffSize(staffDisplayWidth(530,12))}>
+  <ListeningScore data-standard-staff role="img" aria-label={label} viewBox="0 0 530 145" style={staffSize(staffDisplayWidth(530,12))}>
    <style>{"@font-face{font-family:TremoloBravura;src:url('/fonts/notation/bravura.woff2')}"}</style>
    <g stroke="currentColor">{[52,64,76,88,100].map(y=><path key={y} d={`M12 ${y}H516`}/>)}{!single&&<path d="M307 52v48"/>}<path d="M511 52v48"/><path d="M516 52v48" strokeWidth="4"/></g>
    <RhythmHeader left={12} top={52} meter="4/4" meterX={70}/>
@@ -48,7 +49,7 @@ export function TremoloVisual({kind,settings}:{kind:string;settings:Demonstratio
     <g color={ink(0)}><Half x={138} y={94}/></g><g color={ink(1)}><Half x={245} y={94}/></g><g color={ink(2)}><Half x={355} y={58} down/></g><g color={ink(3)}><Half x={462} y={58} down/></g>
     <path fill="currentColor" d="M144 101q48 22 95 0q-47 16 -95 0z M361 51q48 -22 95 0q-48 -16 -95 0z"/>
    </g>}
-  </svg></div>
+  </ListeningScore></div>
   <ListenExampleCard bpm={player.tempo} playing={player.playing} detail={player.count?String(player.count):'♩ = 72 · 4/4'}
    onClick={()=>player.playing?player.stop():void player.play(performance(single,whole))}/>
  </figure>

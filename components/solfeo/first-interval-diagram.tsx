@@ -35,6 +35,9 @@ export function FirstIntervalDiagram({item,settings}:{item:IntervalExample;setti
  const left=Math.max(86,Math.round(width*.105)),right=width-Math.max(37,Math.round(width*.05))
  const guide='var(--notation-guide)'
  return <div ref={frame} data-first-interval={item.id} className="mx-auto grid w-full min-w-0 max-w-[1060px] gap-5">
+  <p>{prime
+   ?(es?'Ambas notas conservan su nombre básico y su posición en el pentagrama, pero su altura cambia un semitono. El sostenido eleva el Do y el becuadro lo devuelve a su altura natural.':'Both notes keep the same letter name and staff position, but their pitch changes by one semitone. The sharp raises C and the natural sign returns it to C natural.')
+   :(es?'Ambas notas tienen el mismo nombre y la misma altura. La distancia entre ellas es cero.':'Both notes have the same name and pitch. The distance between them is zero.')}</p>
   {rows.map((pitches,row)=>{
    const title=!prime?(es?'Unísono · 0 semitonos':'Unison · 0 semitones'):row===0
     ?(es?'Primera aumentada ascendente · 1 semitono cromático':'Ascending augmented prime · 1 chromatic semitone')
@@ -73,9 +76,6 @@ export function FirstIntervalDiagram({item,settings}:{item:IntervalExample;setti
     </div>
    </figure>
   })}
-  <p>{prime
-   ?(es?'Ambas notas conservan su nombre básico y su posición en el pentagrama, pero su altura cambia un semitono. El sostenido eleva el Do y el becuadro lo devuelve a su altura natural.':'Both notes keep the same letter name and staff position, but their pitch changes by one semitone. The sharp raises C and the natural sign returns it to C natural.')
-   :(es?'Ambas notas tienen el mismo nombre y la misma altura. La distancia entre ellas es cero.':'Both notes have the same name and pitch. The distance between them is zero.')}</p>
   <ListenExampleCard playing={player.playing} bpm={player.tempo} onClick={()=>player.playing?player.stop():void listen()}
    detail={player.count?(es?'Cuenta previa ':'Count-in ')+player.count:prime?(es?'Ascendente y descendente':'Ascending and descending'):(es?'Unísono':'Unison')}/>
   {error&&<p role="alert">{es?'No se pudo reproducir el ejemplo. Vuelve a intentarlo.':'Could not play the example. Try again.'}</p>}

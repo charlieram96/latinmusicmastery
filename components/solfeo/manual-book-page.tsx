@@ -2,7 +2,7 @@
 import {practiceNoteName} from '@/lib/solfeo/key-signature-routines'
 import {scaleFor,practiceScale} from '@/lib/solfeo/scale-lessons'
 import {prepareScaleSigns,scaleSignColors} from '@/lib/solfeo/scale-accidentals'
-import {modelTypography} from './model-typography'
+import {ListeningScore} from './listening-score'
 import {ExampleMetronome} from './example-metronome'
 import {AgogicSampleTable} from './agogic-sample-table'
 import {TempoSampleTable} from './tempo-sample-table'
@@ -173,13 +173,20 @@ function Diagram({id,settings,prose,conductingSource,controlsAside,compactCompar
   :row?`${margin} ${top} ${width} ${row.y+10-top}`
   :v.kind==='staffmap'?'25 8 475 220'
   :`${margin} ${(v.viewY??0)-(vectors!==defaultVectors?10:0)} ${width} ${Math.max(v.height+(vectors!==defaultVectors?20:0),guideBottom)}`
- const graphic=<svg {...modelTypography} data-compact-reading={v.compactReading||undefined} data-standard-staff={staff?true:undefined} data-staff-map={v.kind==='staffmap'||undefined}
+ const inFrame=(n:Vector['notes'][number],i:number)=>
+  (!clip||(n.y>=clip.top&&n.y<clip.bottom))&&(!row||(i>=row.first&&i<=row.last))
+ // Playback names use a baseline 23 units below the head. Keep that space
+ // even before playback, including the descenders and the separate row labels.
+ const reserveBottom=playbackNames?v.notes.reduce((bottom,n,i)=>
+  inFrame(n,i)?Math.max(bottom,n.y+27):bottom,row?row.y+10:-Infinity):row?row.y+10:undefined
+ const graphic=<ListeningScore modelText fit={!!staff&&!v.illustrationOnly&&v.notes.length>0}
+  reserveBottom={reserveBottom} data-compact-reading={v.compactReading||undefined} data-standard-staff={staff?true:undefined} data-staff-map={v.kind==='staffmap'||undefined}
   viewBox={viewBox} aria-label={`${es?"Diagrama del manual":"Manual diagram"}: ${v.kind}`} role="group"
   style={staff?{...staffSize(staff.preferred),...colors}:{width:'100%',minWidth:v.minDisplayWidth,maxHeight:v.kind==='values'?290:v.kind==='pyramid'?420:vectors!==defaultVectors?520:380}}>
    {v.kind==='staffmap'?<StaffMapLabels/>:row?<svg x={0} y={top} width={v.width} height={engravingBottom-top} viewBox={`0 ${top} ${v.width} ${engravingBottom-top}`} overflow="hidden"><EngravedScore finalBars={v.kind==='score'&&!v.continuousScale&&!v.authoredBarlines} svg={translateSvg(clip?.svg??v.svg)}/></svg>:clip?.engravingBottom?<svg x={0} y={clip.top} width={v.width} height={clip.engravingBottom-clip.top} viewBox={`0 ${clip.top} ${v.width} ${clip.engravingBottom-clip.top}`} overflow="hidden"><EngravedScore finalBars={v.kind==='score'&&!v.continuousScale&&!v.authoredBarlines} svg={translateSvg(clip?.svg??v.svg)}/></svg>:<EngravedScore finalBars={v.kind==='score'&&!v.continuousScale&&!v.authoredBarlines} svg={translateSvg(clip?.svg??v.svg)}/>}
    {v.staffAudioControls?.map((staff,index)=><foreignObject key={staff.kind} x={v.width-180} y={staff.y} width={145} height={28}><button type="button" aria-pressed={!mutedStaves.includes(index)} aria-label={`${es?'Sonido del valor':'Sound for'} ${staff.kind==='regular'?(es?'regular':'regular'):(es?'irregular':'tuplet')}`} style={{fontSize:8,padding:'4px 7px',border:mutedStaves.includes(index)?'1px solid var(--notation-border)':'1px solid #f58215',borderRadius:4,color:mutedStaves.includes(index)?'var(--manual-muted)':'#ff9500',background:mutedStaves.includes(index)?'var(--notation-paper)':'#f5821526',fontWeight:mutedStaves.includes(index)?400:700,cursor:'pointer'}} onClick={()=>{const next=mutedStaves.includes(index)?mutedStaves.filter(i=>i!==index):[...mutedStaves,index];setMutedStaves(next);performance.setMutedIndices(next.flatMap(i=>{const row=v.staffAudioControls![i];return Array.from({length:row.last-row.first+1},(_,j)=>row.first+j)}))}}>{mutedStaves.includes(index)?(es?'Sonido desactivado · Activar':'Sound off · Unmute'):(es?'Sonido activado · Silenciar':'Sound on · Mute')}</button></foreignObject>)}
    {guides.map((g,i)=><ConductingBeatGuide key={i} {...g} active={conductingBeat!==null?i===conductingBeat-1:performance.playing&&(exampleIndex===undefined||selectedExample===exampleIndex)&&performance.pulseIndex===i}/>)}
-   {v.notes.map((n,i)=>clip&&(n.y<clip.top||n.y>=clip.bottom)?null:row&&(i<row.first||i>row.last)?null:<g key={i} role={n.pitch==='rest'?"img":"button"} tabIndex={n.pitch==='rest'?-1:0} aria-label={n.pitch==='rest'?(es?"Silencio":"Rest"):n.label?t(n.label):keyModel?(es?"Escuchar ":"Listen to ")+practiceNoteName(n.pitch,es):`${es?"Escuchar":"Listen to"} ${names[n.pitch[0]]}${n.pitch.slice(1)}`} onPointerEnter={()=>{if(ledgerMap)setInspected(i)}} onPointerLeave={()=>{if(ledgerMap)setInspected(null)}} onFocus={()=>{if(ledgerMap)setInspected(i)}} onBlur={()=>{if(ledgerMap)setInspected(null)}} onClick={()=>play(i)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();play(i)}}} className={styles.note} data-sounding={sounding.includes(i)||(ledgerMap&&inspected===i)||undefined}>
+   {v.notes.map((n,i)=>!inFrame(n,i)?null:<g key={i} role={n.pitch==='rest'?"img":"button"} tabIndex={n.pitch==='rest'?-1:0} aria-label={n.pitch==='rest'?(es?"Silencio":"Rest"):n.label?t(n.label):keyModel?(es?"Escuchar ":"Listen to ")+practiceNoteName(n.pitch,es):`${es?"Escuchar":"Listen to"} ${names[n.pitch[0]]}${n.pitch.slice(1)}`} onPointerEnter={()=>{if(ledgerMap)setInspected(i)}} onPointerLeave={()=>{if(ledgerMap)setInspected(null)}} onFocus={()=>{if(ledgerMap)setInspected(i)}} onBlur={()=>{if(ledgerMap)setInspected(null)}} onClick={()=>play(i)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();play(i)}}} className={styles.note} data-sounding={sounding.includes(i)||(ledgerMap&&inspected===i)||undefined}>
     {ledgerMap&&(sounding.includes(i)||inspected===i)&&(ledgerLinesByPitch[n.pitch]??[]).map(y=><line key={y} data-ledger-highlight x1={n.x-10} x2={n.x+10} y1={y} y2={y} stroke="#f58215" strokeWidth="2" pointerEvents="none"/>)}
     {(performance.continuations.includes(i)||(sounding.includes(i)&&n.pitch!=='rest'))&&<ellipse data-tied-continuation={performance.continuations.includes(i)||undefined} cx={n.x} cy={n.y} rx={4.6} ry={3.2} transform={`rotate(-18 ${n.x} ${n.y})`} fill={n.dur<=2?'none':'var(--notation-accent)'} stroke="var(--notation-accent)" strokeWidth="1.5" pointerEvents="none"/>}<rect x={n.x-12} y={n.y-23} width={24} height={40} rx={6} fill={sounding.includes(i)?'#ff820044':'transparent'}/><circle cx={n.x} cy={n.y} r={10} fill="none" className={styles.focusRing}/>{playbackNames&&showNames&&sounding.includes(i)&&<text x={n.playbackLabelX??n.x} y={n.y+23} textAnchor="middle" fontSize="10" fill="var(--manual-green)" fontWeight="700">{n.pitch==='rest'?(es?'Silencio':'Rest'):(es?names[n.pitch[0]]:n.pitch[0])+n.pitch.slice(1).replace(/-?\d+$/,'').replaceAll('##','𝄪').replaceAll('bb','𝄫').replaceAll('#','♯').replaceAll('b','♭').replaceAll('n','♮')}</text>}
    </g>)}
@@ -194,7 +201,7 @@ function Diagram({id,settings,prose,conductingSource,controlsAside,compactCompar
      </g>}
     </g>
    })}
-  </svg>
+  </ListeningScore>
  return staff?<div data-staff-viewport data-expanded-score={v.minDisplayWidth?true:undefined} tabIndex={0} role="region" aria-label={es?'Pentagrama':'Staff'}>{graphic}</div>:graphic
  }
  const noteRows=v.noteNameRows?.map((row,i)=>{
@@ -282,7 +289,8 @@ function Diagram({id,settings,prose,conductingSource,controlsAside,compactCompar
   </div>
   return <div className={styles.listeningLayout}><div className={styles.bookProse}>{prose}</div><div className={`${styles.diagram} ${styles.expandedDiagram}`}>{independent}</div></div>
  }
- const controls=v.illustrationOnly?null:<>{!sharedNames?.centralized&&<HumanVoicePlaceholder/>}{nameToggle}<div className={controlsAside?styles.playbackReferenceRow:undefined} style={controlsAside?undefined:{display:'contents'}}>{v.notes.length>0&&<ListenExampleCard bpm={v.audio?scoreTempo:demo.tempo} playing={demo.playing||performance.playing} title={v.repertoire?(es?'Escuchar la lección':'Play lesson'):t('Escuchar ejemplo')} detail={(performance.sectionCount>1?`${es?"Pentagrama":"Staff"} ${performance.section+1}/${performance.sectionCount} · `:"")+((demo.count||performance.count)?`${es?"Cuenta previa":"Count-in"}: ${demo.count||performance.count}`:v.audio?.authoredTempo?`${scoreTempo} BPM`:t("Toca también las notas para escucharlas."))} onClick={()=>v.audio?(performance.playing?performance.stop():void performance.play(v.audio,id,undefined,{key:id,bpm:scoreTempo,figureBpm})):demo.playing?demo.stop():void demo.play(v.notes.map((n,index)=>({pitch:n.pitch,frequency:n.pitch==="rest"?undefined:lessonNote(n.pitch).frequency,beats:n.beats??4/n.dur,index})))}/>}
+ const options=<>{!sharedNames?.centralized&&<HumanVoicePlaceholder/>}{nameToggle}</>
+ const controls=v.illustrationOnly?null:<>{!v.notes.length&&options}<div data-listening-controls={v.notes.length>0||undefined} className={controlsAside?styles.playbackReferenceRow:undefined} style={controlsAside?undefined:{display:'contents'}}>{v.notes.length>0&&<ListenExampleCard bpm={v.audio?scoreTempo:demo.tempo} playing={demo.playing||performance.playing} title={v.repertoire?(es?'Escuchar la lección':'Play lesson'):t('Escuchar ejemplo')} detail={(performance.sectionCount>1?`${es?"Pentagrama":"Staff"} ${performance.section+1}/${performance.sectionCount} · `:"")+((demo.count||performance.count)?`${es?"Cuenta previa":"Count-in"}: ${demo.count||performance.count}`:v.audio?.authoredTempo?`${scoreTempo} BPM`:t("Toca también las notas para escucharlas."))} onClick={()=>v.audio?(performance.playing?performance.stop():void performance.play(v.audio,id,undefined,{key:id,bpm:scoreTempo,figureBpm})):demo.playing?demo.stop():void demo.play(v.notes.map((n,index)=>({pitch:n.pitch,frequency:n.pitch==="rest"?undefined:lessonNote(n.pitch).frequency,beats:n.beats??4/n.dur,index})))}>{options}</ListenExampleCard>}
 
  {controlsAside&&<div className={styles.playbackReference}>{controlsAside}</div>}</div>
  {performance.error&&<p role="alert">{t('No se pudo iniciar el sonido. Inténtalo de nuevo.')}</p>}</>
