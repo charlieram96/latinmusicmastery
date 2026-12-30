@@ -1,75 +1,230 @@
 'use client'
-import { useEffect, useState } from 'react'
-import { Settings2, RotateCcw, Check } from 'lucide-react'
-import { useTranslation } from '@/components/language-provider'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Button } from '@/components/ui/button'
-import { ReadyCheck } from '@/components/class-viewer/lesson-viewer/ready-check'
-import { PlaysenseTestPanel } from '@/components/play-sense/playsense-test-panel'
-import { useExerciseSession } from '@/hooks/use-exercise-session'
-import { usePlaysense } from '@/contexts/playsense-context'
-import { TIMING_EXERCISE } from './timing-stage'
-import { ACOUSTIC_INSTRUMENTS } from '@/lib/audio/mic-setup'
-import type { AcousticProfile } from '@/lib/audio/acoustic-profile'
-import type { Instrument } from '@/lib/play-sense/types'
 
-function CalibrationSetup({ onDone }: { onDone: () => void }) {
-  const session = useExerciseSession()
-  const playsense = usePlaysense()
-  const { locale } = useTranslation()
-  const [sensorTest,setSensorTest] = useState(false)
-  const [instrument,setInstrument] = useState<Instrument>('timbale')
-  useEffect(()=>{session.selectExercise({...TIMING_EXERCISE,instrument})},[instrument]) // Calibration only: never starts or saves an exercise attempt.
-  useEffect(()=>{
-    if ((session.audioMode==='headphones'||session.audioMode==='speaker-safe') && !session.isListening && !session.micMuted && !session.audioError) void session.testMic()
-  },[session.audioMode,session.isListening,session.micMuted,session.audioError])
-  if(sensorTest) return <PlaysenseTestPanel instrument={instrument} onBack={()=>setSensorTest(false)} onReady={onDone} />
-  return <>
-    {session.audioMode==='playsense' && <label className="mb-4 flex items-center gap-2 text-sm">{locale==='es'?'Instrumento de sensores':'Sensor instrument'}<select className="rounded-lg border bg-background p-2" value={instrument} onChange={event=>setInstrument(event.target.value as Instrument)}><option value="timbale">Timbales</option><option value="conga">Congas</option><option value="bongo">Bongó</option></select></label>}
-    <ReadyCheck forceFresh instrument={instrument} audioMode={session.audioMode} onMode={session.setAudioMode}
-      inputLevel={session.inputLevel} inputPeak={session.inputPeak} micOpen={session.isListening} micHeard={session.inputLevel>0.001}
-      deviceLabel={session.micDeviceLabel} micError={session.audioError} onTestMic={session.testMic}
-      micSetup={{getLiveAudioInput:session.getLiveAudioInput,devices:session.micDevices,selectedId:session.micDeviceId,muted:session.micMuted,onSelect:session.selectMicDevice,onMute:session.toggleMicMute,onsets:session.micOnsets,onFloor:session.setMicDetectionFloor,timingResult:session.calibrationData}}
-      calibrating={session.isCalibrating} calibrationBeat={session.calibrationBeat} calibrationVisual={session.calibrationVisual}
-      getTimingElapsed={session.getTimingElapsed} timingHits={session.timingHits} onCancelCalibration={session.cancelCalibration}
-      totalCalibrationBeats={session.totalCalibrationBeats} calibrationError={session.calibrationError} latencyMs={session.calibrationData?.latencyMs??null} onCalibrate={session.startCalibration}
-      bleConnected={playsense.connectionStatus==='connected'} onConnectBle={()=>void playsense.connect()}
-      preview={null} meta="" completionLabel={locale==='es'?'Guardar y cerrar':'Save and close'}
-      onStart={()=>{session.stopTestMic();if(session.audioMode==='playsense')setSensorTest(true);else onDone()}} />
-  </>
+import { useEffect, useRef, useState } from 'react'
+import { Bluetooth, Check, ChevronRight, Drum, History, Mic, ShieldCheck } from 'lucide-react'
+import { useTranslation } from '@/components/language-provider'
+import { SoundcheckOnly } from '@/components/audio-setup/session-soundcheck'
+import { StudioPanel } from '@/components/audio-setup/studio-panel'
+import { VoiceSetup } from '@/components/audio-setup/voice-setup'
+import s from '@/components/audio-setup/studio.module.css'
+import { detectorFor, instrumentName, instruments } from '@/lib/audio/setup-instruments'
+import { readVoiceProfile, type VoiceProfile } from '@/lib/audio/voice-check'
+import type { AcousticProfile } from '@/lib/audio/acoustic-profile'
+
+type Destination = 'voice' | 'instrument' | 'playsense'
+type HistoryItem = { key: string; profile: AcousticProfile }
+const lastInstrument = (userId: string) => 'lmm.instrument.v1.' + encodeURIComponent(userId)
+function previousChoice(userId: string) {
+  try {
+    const id = localStorage.getItem(lastInstrument(userId))
+    if (id && id !== 'voice' && instruments.some((item) => item[0] === id)) return id
+  } catch {
+    /* Preferences are optional. */
+  }
+  return 'timbale'
 }
 
-export function AudioCalibration({userId}:{userId:string}) {
+function CalibrationSetup({
+  userId,
+  sensors,
+  onDone,
+  onClose,
+}: {
+  userId: string
+  sensors: boolean
+  onDone: () => void
+  onClose: () => void
+}) {
+  const [choice, setChoice] = useState(() => {
+    const id = previousChoice(userId)
+    return sensors && !['timbale', 'conga'].includes(id) ? 'timbale' : id
+  })
+  return (
+    <SoundcheckOnly
+      instrument={detectorFor(choice)}
+      acousticInstrument={choice}
+      onInstrument={setChoice}
+      sensors={sensors}
+      onClose={onClose}
+      onSave={() => {
+        try {
+          localStorage.setItem(lastInstrument(userId), choice)
+        } catch {
+          /* The active session still works. */
+        }
+        onDone()
+      }}
+    />
+  )
+}
+
+export function AudioCalibration({ userId }: { userId: string }) {
   const { locale } = useTranslation()
-  const es=locale==='es'
-  const [open,setOpen]=useState(false)
-  const [history,setHistory]=useState<Array<{key:string;profile:AcousticProfile}>>([])
-  const [finished,setFinished]=useState(false)
-  useEffect(()=>{
-    if(open) return
-    const rows:Array<{key:string;profile:AcousticProfile}>=[]
-    try {
-      const prefix=`lmm.acoustic.v3.${encodeURIComponent(userId)}.`
-      for(let i=0;i<localStorage.length;i++) {
-        const key=localStorage.key(i)!
-        if(!key.startsWith(prefix)||key.endsWith('.history'))continue
-        const latest=JSON.parse(localStorage.getItem(key)||'null')
-        const past=JSON.parse(localStorage.getItem(`${key}.history`)||'[]')
-        const entries=Array.isArray(past)&&past.length?past:[latest]
-        for(const profile of entries) if(profile?.version===3)rows.push({key,profile})
+  const es = locale === 'es'
+  const say = (a: string, b: string) => (es ? a : b)
+  const panel=useRef<HTMLDivElement>(null)
+  const [open, setOpen] = useState<Destination | null>(null)
+  const [illustration, setIllustration] = useState<Destination>('voice')
+  const [history, setHistory] = useState<HistoryItem[]>([])
+  const [voice, setVoice] = useState<VoiceProfile | null>(null)
+  const [instrument, setInstrument] = useState('timbale')
+  const [finished, setFinished] = useState(false)
+  useEffect(() => {
+    if (open) return
+    const refresh = () => {
+      setVoice(readVoiceProfile(userId))
+      setInstrument(previousChoice(userId))
+      const rows: HistoryItem[] = []
+      const prefix = 'lmm.acoustic.v3.' + encodeURIComponent(userId) + '.'
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const key = localStorage.key(i)
+          if (!key?.startsWith(prefix) || key.endsWith('.history')) continue
+          try {
+            const past = JSON.parse(localStorage.getItem(key + '.history') || '[]')
+            const entries =
+              Array.isArray(past) && past.length ? past : [JSON.parse(localStorage.getItem(key) || 'null')]
+            for (const profile of entries)
+              if (profile?.version === 3 && Number.isFinite(Date.parse(profile.at))) rows.push({ key, profile })
+          } catch {
+            /* Skip malformed entries individually. */
+          }
+        }
+      } catch {
+        /* History is optional in private browsing. */
       }
-    } catch { /* An unavailable local history must not block setup. */ }
-    setHistory(rows.sort((a,b)=>b.profile.at.localeCompare(a.profile.at)))
-  },[open,userId])
-  return <Card className="mb-6" id="audio-calibration">
-    <CardHeader><CardTitle className="flex items-center gap-2"><Settings2 className="h-5 w-5" />{es?'Audio y calibración':'Audio and calibration'}</CardTitle></CardHeader>
-    <CardContent className="space-y-4">
-      <p className="text-sm text-muted-foreground">{es?'Sonido, micrófono, ambiente, Timing 3D e instrumento. También puedes acceder a la configuración existente de sensores PlaySense. Los perfiles y su historial se guardan para tu usuario en este navegador.':'Sound, microphone, room noise, 3D Timing and instrument. You can also access the existing PlaySense sensor setup. Profiles and their history are stored for your user in this browser.'}</p>
-      {open ? <><Button variant="outline" onClick={()=>setOpen(false)}>{es?'Cancelar y conservar calibración anterior':'Cancel and keep previous calibration'}</Button><CalibrationSetup onDone={()=>{setOpen(false);setFinished(true)}} /></> : <>
-        <Button onClick={()=>{setFinished(false);setOpen(true)}}><RotateCcw className="h-4 w-4" />{es?'Recalibrar desde el principio':'Recalibrate from the beginning'}</Button>
-        {finished && <p className="flex items-center gap-2 text-sm text-success"><Check className="h-4 w-4" />{es?'Preparación completada':'Setup completed'}</p>}
-        <details><summary className="cursor-pointer text-sm font-medium">{es?'Historial de calibración':'Calibration history'} ({history.length})</summary><ul className="mt-3 max-h-60 space-y-2 overflow-y-auto text-sm">{history.map(({key,profile},i)=><li key={`${key}-${i}`} className="rounded-lg border p-3"><time>{new Date(profile.at).toLocaleString(locale)}</time><span className="ml-2">{ACOUSTIC_INSTRUMENTS.flatMap(group=>[...group.items]).find(item=>item[0]===key.split('.').at(-2))?.[es?1:2] ?? key.split('.').at(-2)} · {key.endsWith('.headphones')?(es?'Audífonos':'Headphones'):(es?'Altavoces':'Speakers')} · {profile.deviceLabel ?? (es?'Micrófono guardado':'Saved microphone')} · {profile.mode==='rhythm-only'?(es?'Solo ritmo':'Rhythm only'):(es?'Dinámica y ritmo':'Dynamics and rhythm')}</span></li>)}</ul></details>
-      </>}
-    </CardContent>
-  </Card>
+      setHistory(rows.sort((a, b) => b.profile.at.localeCompare(a.profile.at)))
+    }
+    refresh()
+    window.addEventListener('storage', refresh)
+    return () => window.removeEventListener('storage', refresh)
+  }, [open, userId])
+  useEffect(()=>{
+    if (!open || !panel.current) return
+    const box=panel.current.getBoundingClientRect()
+    if (box.top<60 || box.bottom>window.innerHeight-72) panel.current.scrollIntoView({block:'start'})
+  },[open])
+  const close = () => setOpen(null)
+  const finish = () => {
+    setFinished(true)
+    close()
+  }
+  const choices = [
+    {
+      id: 'voice',
+      Icon: Mic,
+      title: say('Preparación vocal', 'Voice setup'),
+      detail: voice
+        ? say('Prueba rápida', 'Quick check') +
+          ' · ' +
+          (voice.deviceLabel || say('Micrófono guardado', 'Saved microphone'))
+        : say('Micrófono, ambiente y afinación', 'Microphone, room and pitch'),
+    },
+    {
+      id: 'instrument',
+      Icon: Drum,
+      title: say('Preparar instrumento', 'Instrument setup'),
+      detail: say('Micrófono, sincronización o MIDI', 'Microphone, timing or MIDI'),
+    },
+    {
+      id: 'playsense',
+      Icon: Bluetooth,
+      title: say('Sensores PlaySense', 'PlaySense sensors'),
+      detail: say('Timbales y congas por Bluetooth', 'Bluetooth for timbales and congas'),
+    },
+  ] as const
+  const art = illustration === 'instrument' ? instrument : illustration
+  return (
+    <div ref={panel} id="audio-calibration" className="mb-6 min-w-0 scroll-mt-16">
+      {open === 'voice' ? (
+        <VoiceSetup es={es} userId={userId} onComplete={finish} onClose={close} />
+      ) : open ? (
+        <CalibrationSetup userId={userId} onDone={finish} onClose={close} sensors={open === 'playsense'} />
+      ) : (
+        <>
+          <StudioPanel
+            es={es}
+            steps={[]}
+            step={0}
+            badge={say('Audio y calibración', 'Audio and calibration')}
+            title={say('¿Qué vas a practicar?', 'What will you practice?')}
+            instrument={art}
+            label={art === 'playsense' ? 'PlaySense' : instrumentName(art, es)}
+            meter={
+              <div className={s.privacy}>
+                <ShieldCheck size={18} />
+                {say('Tu audio se queda en este dispositivo.', 'Audio stays on this device.')}
+              </div>
+            }
+          >
+            <div className={s.destinations}>
+              {choices.map(({ id, Icon, title, detail }) => (
+                <button
+                  key={id}
+                  className={s.destination}
+                  type="button"
+                  aria-label={title}
+                  onMouseEnter={() => setIllustration(id)}
+                  onFocus={() => setIllustration(id)}
+                  onClick={() => {
+                    setIllustration(id)
+                    setFinished(false)
+                    setOpen(id)
+                  }}
+                >
+                  <span>
+                    <Icon size={21} />
+                  </span>
+                  <div>
+                    <strong>{title}</strong>
+                    <small>{detail}</small>
+                  </div>
+                  <ChevronRight size={18} />
+                </button>
+              ))}
+            </div>
+            {finished && (
+              <div role="status" className={s.status} data-ok="true">
+                <Check size={18} />
+                {say('Preparación completada', 'Setup complete')}
+              </div>
+            )}
+            <p>
+              {say(
+                'Guardamos los ajustes de tu cuenta en este navegador. La próxima vez, haremos una prueba rápida.',
+                'Settings are saved for your account in this browser. Next time, you can run a quick check.',
+              )}
+            </p>
+          </StudioPanel>
+          {(voice || history.length > 0) && (
+            <details className={s.history}>
+              <summary>
+                <History size={16} />
+                {say('Historial de calibración', 'Calibration history')} ({history.length + Number(!!voice)})
+              </summary>
+              <ul>
+                {voice && (
+                  <li>
+                    {say('Voz', 'Voice')} · {voice.deviceLabel || say('Micrófono', 'Mic')} ·{' '}
+                    <time>{new Date(voice.at).toLocaleString(locale)}</time>
+                  </li>
+                )}
+                {history.map(({ key, profile }, i) => (
+                  <li key={key + i}>
+                    {instrumentName(key.split('.').at(-2) ?? '', es)} ·{' '}
+                    {key.endsWith('.headphones') ? say('Audífonos', 'Headphones') : say('Altavoces', 'Speakers')} ·{' '}
+                    {profile.deviceLabel || say('Micrófono guardado', 'Saved microphone')} ·{' '}
+                    {profile.mode === 'rhythm-only'
+                      ? say('Solo ritmo', 'Rhythm only')
+                      : say('Dinámica y ritmo', 'Dynamics and rhythm')}{' '}
+                    · <time>{new Date(profile.at).toLocaleString(locale)}</time>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+        </>
+      )}
+    </div>
+  )
 }

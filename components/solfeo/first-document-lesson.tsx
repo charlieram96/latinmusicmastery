@@ -40,6 +40,7 @@ import {LessonSoundSettings,useLessonTempo} from './use-live-sound'
 import {useExampleClick} from '@/lib/solfeo/example-click'
 import {initialScoreTempo,SOLFEO_DEFAULT_BPM} from '@/lib/solfeo/course-tempo'
 import practiceBar from './pitch-dictation.module.css'
+import { VoiceSetupButton } from '@/components/audio-setup/voice-dialog'
 import { LessonSoundButtons } from './lesson-sound-buttons'
 
 import {BOOK_PLAYBACK_STATE,BOOK_SOUND_STOP,type BookPlaybackState} from '@/lib/solfeo/book-playback'
@@ -231,6 +232,7 @@ export function DocumentLesson({resume,nextHref:nextHrefOverride,exercise=false,
    <div className="cf-book-tools">
     <LessonSoundButtons playing={metronomeOn} toggleMetronome={toggleMetronome}
       bpm={bpm} changeTempo={changeTempo} volume={volume} setVolume={value=>{setEditedVolume(true);setVolume(value)}}/>
+    <VoiceSetupButton es={es} onOpen={()=>{request.current++;stop()}}/>
     <LessonNarration showToolNames target={narrationTarget} resetKey={pageKey} language={locale} onStart={()=>{request.current++;stop();window.dispatchEvent(new Event(BOOK_SOUND_STOP))}}/>
     {childFriendly&&<MotionToggle compact paused={paused} toggle={()=>setPaused(v=>!v)}/>}
     {(metro.isPlaying||linked.playing)&&<span className="text-sm tabular-nums text-primary" aria-label={es?'Pulso actual':'Current beat'}>{linked.playing?linked.beat:metro.currentBeat} / {linked.playing?linked.beatsPerBar:pulseCount}{linked.count>0?` · ${es?"Precuenta":"Count-in"}`:""}</span>}

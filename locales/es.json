@@ -30,6 +30,8 @@
     "open": "Abrir curso",
     "unavailable": "Este curso está bloqueado",
     "only": "Por ahora solo puedes suscribirte a Solfeo Aplicado.",
+    "freeLessons": "{count} clases gratis",
+    "lessonLocked": "Lección con suscripción",
     "locked": "Bloqueado",
     "pending": "Estamos confirmando el pago con Stripe. Tendrás acceso cuando se confirme.",
     "retry": "Volver a comprobar",

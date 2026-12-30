@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import Image from 'next/image'
+import { AccessBadge } from '@/components/course/access-badge'
 import { LearningReport } from '@/components/learning-progress/report'
 import Link from 'next/link'
 import {
@@ -144,8 +145,8 @@ export function CourseDetailView({
   const firstLesson = classes.find((c) => c.totalItems > 0) ?? classes[0]
   const reviewHref = firstLesson ? (firstLesson.href ?? `/dashboard/course/${courseId}/class/${firstLesson.id}`) : undefined
   const subscribeHref = '/dashboard/subscribe'
-  // One link rule for syllabus rows and path nodes: non-students go to subscribe unless the lesson is free.
-  const lessonHref = (c: ClassRow) => (isStudent || !!c.is_free ? (c.href ?? `/dashboard/course/${courseId}/class/${c.id}`) : subscribeHref)
+  // The Solfeo route shows the specific lesson lock before checkout.
+  const lessonHref = (c: ClassRow) => (isStudent || !!c.is_free || (localOnly && c.href) ? (c.href ?? `/dashboard/course/${courseId}/class/${c.id}`) : subscribeHref)
   const levelLabel = course.difficulty ? t(`${base}.difficulty.${difficultyKey}`) : t(`${base}.allLevels`)
   const minutes = (n: number) => {
     const h = Math.floor(n / 60)
@@ -297,9 +298,9 @@ export function CourseDetailView({
 
   const renderRow = (cls: ClassRow) => {
     const lessonNumber = lessonNumberOf.get(cls.id) ?? 0
-    const done = classDone(cls)
-    const current = cls.id === nextClassId
     const accessible = isStudent || !!cls.is_free
+    const done = accessible && classDone(cls)
+    const current = accessible && cls.id === nextClassId
     const href = lessonHref(cls)
     const mins = classMinutes(cls)
     const sub = [itemKinds(cls) || t(cls.totalItems === 1 ? `${base}.itemCountOne` : `${base}.itemCountOther`, { count: cls.totalItems })]
@@ -320,14 +321,14 @@ export function CourseDetailView({
               done ? 'bg-success/[0.14] text-success' : current ? 'bg-primary text-primary-foreground' : 'bg-secondary text-muted-foreground'
             )}
           >
-            {!accessible ? <Lock className="h-3 w-3" aria-label={t('solfeoPlan.locked')} /> : done ? <Check className="h-3.5 w-3.5" aria-hidden /> : current ? <Play className="h-3.5 w-3.5 fill-current" aria-hidden /> : lessonNumber}
+            {done ? <Check className="h-3.5 w-3.5" aria-hidden /> : current ? <Play className="h-3.5 w-3.5 fill-current" aria-hidden /> : lessonNumber}
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block truncate text-sm font-semibold transition-colors group-hover:text-primary">{cls.title || t(`${base}.syllabus.lessonFallback`, { number: lessonNumber })}</span>
+            <span className="block text-sm font-semibold transition-colors group-hover:text-primary">{cls.title || t(`${base}.syllabus.lessonFallback`, { number: lessonNumber })}</span>
             <span className="block truncate text-xs text-muted-foreground">{sub.join(' · ')}</span>
           </span>
           <span className="flex shrink-0 items-center gap-3 text-xs tabular-nums text-muted-foreground">
-            {mins > 0 ? (
+            {!accessible ? <AccessBadge/> : mins > 0 ? (
               <span className="inline-flex items-center gap-1">
                 <Clock className="h-3.5 w-3.5" aria-hidden />
                 {minutes(mins)}

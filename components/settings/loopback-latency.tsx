@@ -91,7 +91,7 @@ export function LoopbackLatency({ getLiveAudioInput, deviceLabel, onClose }: {ge
     }
   }
   return <Dialog open onOpenChange={open=>{if(!open){cancel();onClose()}}}>
-    <DialogContent className="sm:max-w-5xl max-h-[90dvh] overflow-y-auto">
+    <DialogContent className="z-[260] sm:max-w-5xl max-h-[90dvh] overflow-y-auto">
       <DialogTitle>{es?'Sincronización automática · Timing 3D':'Automatic synchronization · 3D Timing'}</DialogTitle>
       <DialogDescription>{es?'Quítate los audífonos. Acerca un auricular a 2–5 cm del micrófono y silencia los speakers. No aplaudas ni hables.':'Take off your headphones. Place one earpiece 2–5 cm from the microphone and mute the speakers. Do not clap or speak.'}</DialogDescription>
       <p className="text-sm text-muted-foreground">{deviceLabel} · {es?'Sesión de audio activa':'Active audio session'}</p>

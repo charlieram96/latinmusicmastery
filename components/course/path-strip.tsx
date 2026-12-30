@@ -280,7 +280,7 @@ export function PathStrip({ items, size = 'default', showArrows = false, showMod
             }
             const isLesson = item.kind === 'lesson'
             const current = item.state === 'current' && !(isLesson && item.locked)
-            const done = item.state === 'done'
+            const done = item.state === 'done' && !(isLesson && item.locked)
             const label = isLesson ? item.title : t(`${T}.checkpoint`, { n: item.moduleIndex + 1 })
             const Icon = isLesson ? (item.locked ? Lock : done ? Check : current ? Play : TYPE_ICON[item.types[0] ?? 'other']) : Trophy
             const hover = isLesson
@@ -348,7 +348,7 @@ export function PathStrip({ items, size = 'default', showArrows = false, showMod
                     'absolute left-0 top-0 grid -translate-x-1/2 -translate-y-1/2 place-items-center transition-[transform,box-shadow] duration-tap ease-smooth active:translate-y-[calc(-50%+6px)] active:shadow-none',
                     compact ? 'h-[36px] w-[40px]' : 'h-[52px] w-[56px]',
                     isLesson ? 'rounded-full' : 'rounded-[18px]',
-                    done || current
+                    isLesson && item.locked ? 'border border-primary/30 bg-card text-primary shadow-[0_5px_0_hsl(var(--border))] hover:bg-primary/10' : done || current
                       ? isLesson
                         ? 'bg-primary text-primary-foreground shadow-[0_6px_0_hsl(var(--primary-deep))]'
                         : 'bg-gradient-to-br from-gold to-primary text-white shadow-[0_6px_0_hsl(var(--primary-deep))]'

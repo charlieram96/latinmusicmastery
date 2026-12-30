@@ -24,6 +24,9 @@ export interface TunerEngineOptions {
   targetCourse: number[] | null
   /** Called for every non-null frame (the page watches `justLocked`). */
   onFrame?: (frame: TunerFrame, clipped: boolean) => void
+  onDisconnect?: () => void
+  /** Room and setup measurements also need readings during silence. */
+  onBlock?: (frame: TunerFrame | null, rms: number, clipped: boolean, time: number) => void
 }
 
 const WORKLET_URL = '/audio-worklets/pitch-detector-processor.js'
@@ -88,12 +91,14 @@ export function useTunerEngine(opts: TunerEngineOptions) {
     (hz: number | null, clarity: number, rms: number, peak: number) => {
       const o = optsRef.current
       levelRef.current = levelRef.current * 0.5 + Math.min(1, rms * 9) * 0.5
-      const frame = tracker.push(hz != null ? { hz, clarity } : null, performance.now(), o.a4, {
+      const time = performance.now()
+      const frame = tracker.push(hz != null ? { hz, clarity } : null, time, o.a4, {
         holdMs: o.holdMs,
         tolCents: o.tolCents,
         targetMidi: o.targetCourse ? courseTargetMidi(o.targetCourse, hz, o.a4) : null,
       })
       store.set({ frame, level: levelRef.current, clip: peak > CLIP_PEAK })
+      o.onBlock?.(frame, rms, peak > CLIP_PEAK, time)
       if (frame && o.onFrame) o.onFrame(frame, peak > CLIP_PEAK)
     },
     [store, tracker]
@@ -228,6 +233,15 @@ export function useTunerEngine(opts: TunerEngineOptions) {
         }
 
         const track = stream.getAudioTracks()[0]
+        track?.addEventListener?.('ended', () => {
+          if (cancelled()) return
+          teardownGraph()
+          tracker.reset()
+          store.reset()
+          optsRef.current.onDisconnect?.()
+          setErrorKind('notfound')
+          setStatus('error')
+        }, { once: true })
         const current = track?.getSettings().deviceId ?? requestedDeviceId ?? null
         setDeviceLabel(track?.label ?? '')
         setDeviceId(current)
@@ -253,7 +267,7 @@ export function useTunerEngine(opts: TunerEngineOptions) {
         setStatus('error')
       }
     },
-    [getAudioContext, handleBlock, startFallback, teardownGraph]
+    [getAudioContext, handleBlock, startFallback, teardownGraph, tracker, store]
   )
 
   const setDevice = useCallback(

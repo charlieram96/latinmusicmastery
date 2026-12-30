@@ -30,7 +30,7 @@ interface CourseRow {
 // the file-backed Solfeo entry. A search does not need to load its cover or count.
 export async function courseCatalog(
   supabase: SupabaseClient<Database>, locale: Locale,
-  {admin = false, forSearch = false}: {admin?: boolean; forSearch?: boolean},
+  {admin = false, solfeoAccess = admin, forSearch = false}: {admin?: boolean; solfeoAccess?: boolean; forSearch?: boolean},
 ) {
   // Every published course; filtering happens client-side so it is instant.
   const { data, error } = await supabase
@@ -52,7 +52,7 @@ export async function courseCatalog(
   for (const c of rows) localizeCourse(c as unknown as Record<string, unknown>, locale)
 
   const courses: BrowseCourse[] = rows.map((c) => ({
-    unlocked: admin,
+    unlocked: c.id === SOLFEO_ID ? solfeoAccess : admin,
     id: c.id,
     slug: c.slug,
     title: c.title,
@@ -74,6 +74,7 @@ export async function courseCatalog(
     const existing = courses.findIndex(c => c.id === SOLFEO_ID)
     if (existing !== -1) courses.splice(existing, 1)
     courses.unshift({
+      unlocked: solfeoAccess,
       id: SOLFEO_ID, slug: null, title: 'Solfeo Aplicado',
       href: SOLFEO_ROUTE,
       description: (locale === 'es' ? draft?.description_es : draft?.description) ?? null,

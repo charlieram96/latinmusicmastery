@@ -5,7 +5,13 @@ import {afterEach,expect,it,vi} from 'vitest'
 import {BOOK_SOUND_STOP} from '@/lib/solfeo/book-playback'
 import {lessonNote} from '@/lib/solfeo/notes'
 import {saveIntonation} from '../ear-progress'
-import {EarMic} from '../ear-mic'
+import {EarMic,Singing} from '../ear-mic'
+import {voiceKey} from '@/lib/audio/voice-check'
+
+vi.mock('@/lib/supabase/client',()=>({createClient:()=>({auth:{
+  getSession:async()=>({data:{session:{user:{id:'voice-student'}}}}),
+  onAuthStateChange:()=>({data:{subscription:{unsubscribe:()=>{}}}}),
+}})}))
 
 vi.mock('../ear-progress',()=>({saveIntonation:vi.fn()}))
 Object.assign(globalThis,{React,IS_REACT_ACT_ENVIRONMENT:true})
@@ -15,7 +21,7 @@ afterEach(()=>{
   vi.unstubAllGlobals()
 })
 
-function setup(){
+function setup(lesson=false){
   let clock=100
   vi.spyOn(performance,'now').mockImplementation(()=>clock)
   const port = {postMessage:vi.fn(),onmessage:null as null|((event:unknown)=>void)}
@@ -39,13 +45,11 @@ function setup(){
   vi.stubGlobal('cancelAnimationFrame',vi.fn())
   const host=document.createElement('div')
   const root=createRoot(host)
-  act(()=>root.render(<EarMic pitch="F#4" es/>))
-  const details=host.querySelector('details')!
-  act(()=>{details.open=true;details.dispatchEvent(new Event('toggle'))})
+  act(()=>root.render(lesson?<EarMic pitch="F#4" es/>:<Singing pitch="F#4" es/>))
   const button=host.querySelector('button')!
-  const sample=(hz:number,clip=false)=>act(()=>{
+  const sample=(hz:number|null,clip=false,rms=.2)=>act(()=>{
     clock+=100
-    port.onmessage?.({data:{hz,peak:clip?1:.4,rms:.2,clarity:1}})
+    port.onmessage?.({data:{hz,peak:clip?1:.4,rms,clarity:1}})
   })
   return {host,root,button,track,stream,sample,getUserMedia}
 }
@@ -98,4 +102,43 @@ it.each(['unmount','stop'])('releases a permission grant arriving after %s',asyn
   await act(async()=>grant(stream))
   expect(track.stop).toHaveBeenCalledOnce()
   if(action==='stop')act(()=>root.unmount())
+})
+
+it('guides the first singing practice, hands off the chosen mic, then offers a quick check',async()=>{
+  const {root,host,sample,getUserMedia,track}=setup(true)
+  document.body.appendChild(host)
+  const details=host.querySelector('details')!
+  const toggle=async(value:boolean)=>act(async()=>{
+    details.open=value
+    details.dispatchEvent(new Event('toggle'))
+  })
+  const button=(name:string)=>[...document.querySelectorAll('button')].find(b=>b.textContent?.trim()===name)
+  const click=async(name:string)=>act(async()=>{expect(button(name),name).toBeDefined();button(name)!.click()})
+  const key=voiceKey('voice-student')
+  try{
+    await toggle(true)
+    expect(getUserMedia).not.toHaveBeenCalled()
+    await click('Activar micrófono')
+    await click('Medir ambiente')
+    for(let i=0;i<33;i++)sample(null,false,.001)
+    expect(document.body.textContent).toContain('Encuentra tu nota')
+    for(let i=0;i<16;i++)sample(lessonNote('D4').frequency)
+    expect(button('Comenzar la práctica')).toBeUndefined()
+    for(let i=0;i<17;i++)sample(lessonNote('C4').frequency)
+    await click('Comenzar la práctica')
+    expect(getUserMedia).toHaveBeenLastCalledWith({audio:expect.objectContaining({deviceId:{exact:'test'}})})
+    expect(JSON.parse(localStorage.getItem(key)!)).toEqual({note:'C4',deviceId:'test',deviceLabel:'Test',noise:.001,at:expect.any(String)})
+    expect(host.textContent).toContain('Fa♯4')
+    expect(saveIntonation).not.toHaveBeenCalled()
+    await toggle(false)
+    expect(track.stop).toHaveBeenCalledTimes(2)
+    await toggle(true)
+    expect(document.body.textContent).toContain('Comprueba tu voz')
+    await click('Activar micrófono')
+    for(let i=0;i<13;i++)sample(lessonNote('A3').frequency)
+    expect(button('Comenzar la práctica')).toBeDefined()
+    expect(saveIntonation).not.toHaveBeenCalled()
+  }finally{
+    act(()=>root.unmount());host.remove();localStorage.removeItem(key)
+  }
 })

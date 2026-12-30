@@ -19,7 +19,6 @@ import { VideoFullscreenButton } from '@/components/playsense-studio/shared/vide
 import { Pendulum } from '@/components/playsense-studio/player/transport/chronometer-control'
 import {ScoreHeading} from '@/components/playsense-studio/shared/score-heading'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
 import type { ExerciseDefinition } from '@/lib/play-sense/types'
 import type { BackingTrack, ExerciseMedia } from '@/app/actions/playsense-studio'
 import type { ScoreDocument } from '@/components/playsense-studio/shared/score-model/types'
@@ -34,8 +33,6 @@ import { ExerciseScore } from './exercise-score'
 import { exerciseScoreTime } from '@/lib/playsense-studio/notation-playback'
 import { NowPlayingBar } from '@/components/play-sense/now-playing-bar'
 import { CalibrationWizard } from '@/components/play-sense/calibration-wizard'
-import { AudioModePrompt } from '@/components/play-sense/audio-mode-prompt'
-import { PlaysenseTestPanel } from '@/components/play-sense/playsense-test-panel'
 import { getBestAttemptAccuracy, saveAttempt } from '@/app/actions/play-sense'
 import { buildBarResults, takeBaseline } from '@/lib/play-sense/bar-results'
 import { useCompletedTake } from '@/components/learning-progress/practice-log'
@@ -60,11 +57,10 @@ import { WorkspaceToolsPortal } from '@/components/playsense-studio/player/works
 import { useStaffLayoutPreference } from '@/components/playsense-studio/player/notation/staff-layout-switch'
 import { PLAY_WORKSPACE } from '@/lib/playsense-studio/workspace-layout'
 import { useLessonActivity } from './lesson-progress-context'
-import { ReadyCheck } from './ready-check'
+import { SessionSoundcheck, SoundcheckOnly } from '@/components/audio-setup/session-soundcheck'
 import { LessonTransport } from './lesson-transport'
 import { LessonAction, useLessonFrame } from './lesson-mode/lesson-frame'
 import { StaffRenderer } from '@/components/playsense-studio/player/notation/renderers/staff-renderer'
-import { usePlaysense } from '@/contexts/playsense-context'
 import { useRecorder } from '@/components/learning-progress/session'
 import { finishedExercise } from '@/lib/courses/lesson-completion'
 
@@ -117,7 +113,7 @@ interface ScoreExerciseGameProps {
   exercise: ExerciseDefinition
   /** The lesson's score — rendered as staff notation alongside the highway while playing. */
   score?: ScoreDocument
-  /** Audible playback preview, without input connection or saved attempts. */
+  /** Ungraded playback. Input is opened only through the optional soundcheck. */
   preview?: boolean
   /** When set (video lessons), the results screen offers "Watch demo again" which
    *  flips the parent back to the instructional video. */
@@ -199,7 +195,6 @@ function ScoreExerciseSession({
   videoVolumeRef.current = videoVolume
   const mediaAudible = previewVideoAudible
   const completePerformance = useLessonActivity('performance')
-  const playsense = usePlaysense()
   const frame = useLessonFrame()
   const inLesson = !!frame
   // Play opens with the staff and highway filling the stage and the teacher
@@ -565,120 +560,53 @@ function ScoreExerciseSession({
   }, [focused, showCanvas, inLesson])
 
 
-  const showAudioModePrompt =
-    !preview && session.sessionState === 'selecting' && session.audioMode === null
-
-  // ── Ready check: input, mic and timing on one screen before the first take ──
-  const [readyConfirmed, setReadyConfirmed] = useState(false)
+  // ── Ready check: shared soundcheck before the first take ──
+  const [previewSetup,setPreviewSetup]=useState(false)
+  const [preparedExercise,setPreparedExercise] = useState<string|null>(null)
+  const readyConfirmed = preparedExercise === authoredExercise.id && !!session.audioMode
   const [hardwareTestOpen,setHardwareTestOpen] = useState(false)
   const [calibrationAttempt, setCalibrationAttempt] = useState(freshSetup?1:0)
   const recalibrate = () => {
     cancelReady()
     session.retry()
     setCalibrationAttempt(value=>value+1)
-    setReadyConfirmed(false)
-    testedMode.current = null
+    setPreparedExercise(null)
   }
   const activeMicCompensation = sessionLatencyMs(session.getLiveAudioInput?.())
   const calibrationControl = <><Button type="button" variant="outline" size="icon" aria-label={locale==='es'?'Recalibrar':'Recalibrate'} title={locale==='es'?'Recalibrar':'Recalibrate'} onClick={recalibrate}><Settings2 className="h-4 w-4" /></Button>{!preview && (session.audioMode==='headphones'||session.audioMode==='speaker-safe') && session.sessionState==='selecting' && <Button type="button" variant="outline" size="sm" onClick={async()=>{await session.testMic();setHardwareTestOpen(true)}}>{activeMicCompensation!==null ? `${locale==='es'?'Mic sincronizado':'Mic synced'} · ${activeMicCompensation.toFixed(1)} ms` : (locale==='es'?'Sincronizar micrófono':'Sync microphone')}</Button>}</>
   const showReady = !preview && !readyConfirmed && !!session.exercise &&
     (session.sessionState === 'selecting' || session.sessionState === 'calibrating')
   const micMode = session.audioMode === 'headphones' || session.audioMode === 'speaker-safe'
-  const [micHeard, setMicHeard] = useState(false)
-  const micWaitForQuiet = useRef(false)
-
-  const [ble, setBle] = useState<{ connecting: boolean; error: boolean }>({ connecting: false, error: false })
-  const testedMode = useRef<string | null>(null)
-  // The mic test opens by itself once a mic mode is chosen (and again after a switch).
-  useEffect(() => {
-    if (!showReady || !micMode || session.micMuted || session.sessionState !== 'selecting') return
-    if (session.isListening || testedMode.current === session.audioMode) return
-    testedMode.current = session.audioMode
-    session.testMic()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [showReady, micMode, session.micMuted, session.audioMode, session.isListening, session.sessionState])
-  useEffect(() => {
-    if (!showReady || !session.isListening) return
-    if (micWaitForQuiet.current) {
-      if (session.inputLevel <= 0.04) micWaitForQuiet.current = false
-      return
-    }
-    if (session.inputLevel > 0.08) setMicHeard(true)
-  }, [showReady, session.isListening, session.inputLevel])
-  // A new input must prove itself again.
-  const [heardMode, setHeardMode] = useState(session.audioMode)
-  if (heardMode !== session.audioMode) { setHeardMode(session.audioMode); setMicHeard(false) }
-  const connectBle = async () => {
-    setBle({ connecting: true, error: false })
-    try {
-      await playsense.connect()
-      setBle({ connecting: false, error: !playsense.isConnected() })
-    } catch {
-      setBle({ connecting: false, error: true })
-    }
-  }
   const startFromReady = () => {
-    setReadyConfirmed(true)
+    setPreparedExercise(authoredExercise.id)
     start()
   }
 
-  const showPlaysenseTest =
-    !preview && session.sessionState === 'selecting' &&
-    session.audioMode === 'playsense' &&
-    !!session.exercise
-
-  useSpacePlayback(!!session.exercise && !showReady && !showAudioModePrompt && !showPlaysenseTest &&
+  useSpacePlayback(!previewSetup && !!session.exercise && !showReady &&
     (session.sessionState === 'selecting' || session.sessionState === 'playing' || session.sessionState === 'paused'), () => {
       if (session.sessionState === 'playing') session.pauseExercise()
       else if (session.sessionState === 'paused') { primeMedia(); session.resumeExercise() }
       else if (!session.backingTrackLoading) start()
     })
 
+  if (preview && previewSetup) {
+    return <div className="ps-lesson-ready mx-auto w-full max-w-5xl overflow-y-auto p-6">
+      <SoundcheckOnly instrument={exercise.instrument} onClose={()=>setPreviewSetup(false)}/>
+    </div>
+  }
+
   if (showReady && session.exercise) {
     const ex = session.exercise
     return (
       <div className="ps-lesson-ready">
         {!preview && <ExerciseSteps current="ready" demo={!!onWatchDemo} />}
-        <ReadyCheck
+        <SessionSoundcheck session={session}
           key={calibrationAttempt}
           forceFresh={calibrationAttempt > 0}
-          onCancelSetup={calibrationAttempt > 0 ? () => { session.cancelCalibration(); session.retry(); testedMode.current=null; setCalibrationAttempt(0); setReadyConfirmed(true) } : undefined}
+          onCancelSetup={calibrationAttempt > 0 ? () => { session.cancelCalibration(); session.retry(); setCalibrationAttempt(0); setPreparedExercise(authoredExercise.id) } : undefined}
           onWatchDemo={onWatchDemo ? () => { cancelReady(); session.cancelCalibration(); onWatchDemo() } : undefined}
           startLabel={locale === 'es' ? 'Tu turno · Comenzar' : 'Your turn · Start'}
-          onProfileRestored={()=>setReadyConfirmed(true)}
-          getTimingElapsed={session.getTimingElapsed}
-          timingHits={session.timingHits}
-          onCancelCalibration={session.cancelCalibration}
           instrument={ex.instrument}
-          audioMode={session.audioMode}
-          onMode={session.setAudioMode}
-          inputLevel={session.inputLevel}
-          inputPeak={session.inputPeak}
-          micOpen={session.isListening}
-          micHeard={micHeard}
-          deviceLabel={session.micDeviceLabel ?? null}
-          micSetup={session.selectMicDevice ? { getLiveAudioInput: session.getLiveAudioInput, devices: session.micDevices ?? [], selectedId: session.micDeviceId ?? '', muted: session.micMuted ?? false,
-            onSelect: async id => { setMicHeard(false); await session.selectMicDevice(id) },
-            onMute: session.toggleMicMute, onsets: session.micOnsets ?? [], onFloor: session.setMicDetectionFloor,
-            timingResult: session.calibrationData } : undefined}
-          micError={session.isListening ? null : audioError}
-          onTestMic={() => {
-            setMicHeard(false)
-            micWaitForQuiet.current = session.inputLevel > 0.04
-            testedMode.current = session.audioMode
-            session.testMic()
-          }}
-          calibrating={session.isCalibrating}
-          calibrationBeat={session.calibrationBeat}
-          calibrationVisual={session.calibrationVisual}
-          totalCalibrationBeats={session.totalCalibrationBeats}
-          calibrationError={session.calibrationError}
-          latencyMs={session.audioMode === 'midi' ? null : session.calibrationData?.latencyMs ?? null}
-          onCalibrate={session.startCalibration}
-          bleConnected={playsense.connectionStatus === 'connected'}
-          bleConnecting={ble.connecting}
-          bleError={ble.error}
-          onConnectBle={() => void connectBle()}
           preview={score ? <StaffRenderer score={score} trackIndex={0} currentMs={0} showCursor={false} autoFollow={false} compact layoutMode="paged" className="h-full" /> : null}
           meta={t('dashboard.classViewer.lessonMode.ready.meta', { bars: ex.measures, bpm: Math.round(ex.bpm) })}
           onStart={startFromReady}
@@ -861,7 +789,7 @@ function ScoreExerciseSession({
             countdownBeat={session.countdownBeat}
             eventResultsLength={session.eventResults.length}
             eventResults={session.eventResults}
-            dimAlpha={showAudioModePrompt || showPlaysenseTest ? 0.55 : 0}
+            dimAlpha={0}
             showThemePicker={!exerciseVideo}
             showHud={!preview}
             fill
@@ -893,52 +821,6 @@ function ScoreExerciseSession({
       )}
     </div>
   )
-
-  // Session prompts cover the whole workspace, not just the highway.
-  const overlays = showCanvas && session.exercise ? (
-    <>
-      <AnimatePresence>
-        {showAudioModePrompt && (
-          <motion.div
-            key="audio-mode-overlay"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="ps-lesson-overlay absolute inset-0 z-30 flex items-center justify-center bg-background/55 p-4 backdrop-blur-[2px]"
-          >
-            <div className="w-full max-w-md">
-              <AudioModePrompt
-                onSelect={session.setAudioMode}
-                instrument={session.exercise.instrument}
-              />
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      <AnimatePresence>
-        {showPlaysenseTest && (
-          <motion.div
-            key="playsense-overlay"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="ps-lesson-overlay absolute inset-0 z-30 flex items-center justify-center bg-background/55 p-4 backdrop-blur-[2px]"
-          >
-            <div className="w-full max-w-lg">
-              <PlaysenseTestPanel
-                instrument={session.exercise.instrument}
-                onReady={start}
-                onBack={session.clearAudioMode}
-              />
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
-  ) : null
 
   const tempoLocked = session.sessionState === 'playing' || session.sessionState === 'countdown'
   const metronomeSettings = <div className="space-y-3">
@@ -1046,7 +928,6 @@ function ScoreExerciseSession({
         )}
         music={hasStaff ? scoreEl : stageEl}
         highway={hasStaff ? stageEl : undefined}
-        overlay={overlays}
       />
       </ExerciseScoreWorkspaceBridge>
 
@@ -1075,6 +956,7 @@ function ScoreExerciseSession({
         }} />}
 
       {preview && isActive && <div role="toolbar" aria-label={st('Preview playback')} className="ps-lesson-preview-controls flex shrink-0 flex-wrap items-center gap-2 border-t border-border bg-card px-4 py-3">
+        {session.sessionState==='selecting' && <Button size="sm" variant="outline" onClick={()=>setPreviewSetup(true)}><Settings2 size={16}/>{locale==='es'?'Preparar instrumento':'Instrument setup'}</Button>}
         <Button size="sm" disabled={session.backingTrackLoading || session.sessionState === 'playing' || session.sessionState === 'countdown'} onClick={() => { if (session.sessionState === 'paused') { primeMedia(); session.resumeExercise() } else start() }} aria-label={st('Play')} title={st('Play')}><Play aria-hidden className="h-4 w-4" fill="currentColor" /></Button>
         <Button size="sm" variant="outline" disabled={session.sessionState !== 'playing'} onClick={session.pauseExercise} aria-label={st('Pause')} title={st('Pause')}><Pause aria-hidden className="h-4 w-4" fill="currentColor" /></Button>
         <Button size="sm" variant="outline" onClick={() => { cancelReady(); session.retry() }} aria-label={st('Stop')} title={st('Stop')}><Square aria-hidden className="h-4 w-4" fill="currentColor" /></Button>
@@ -1089,7 +971,7 @@ function ScoreExerciseSession({
         <span className="text-xs text-muted-foreground" role="status">{session.backingTrackLoading ? st('Loading audio…') : st('Preview · results are not saved')}</span>
       </div>}
 
-      {!preview && inLesson && session.exercise && isActive && !showAudioModePrompt && !showPlaysenseTest && (
+      {!preview && inLesson && session.exercise && isActive && (
         <LessonAction>
           {micCaptureStatus}
           <LessonTransport
@@ -1113,7 +995,7 @@ function ScoreExerciseSession({
         </LessonAction>
       )}
 
-      {!preview && !inLesson && session.exercise && isActive && !showAudioModePrompt && !showPlaysenseTest && (
+      {!preview && !inLesson && session.exercise && isActive && (
         <div className="ps-lesson-transport">
         {calibrationControl}
         <NowPlayingBar
@@ -1129,7 +1011,7 @@ function ScoreExerciseSession({
           backingTrackLoaded={session.backingTrackLoaded}
           audioMetronome={session.audioMetronome}
           audioMode={session.audioMode}
-          onAudioModeChange={session.setAudioMode}
+          onAudioModeChange={mode=>{session.setAudioMode(mode);setPreparedExercise(null)}}
           currentScore={session.currentScore}
           currentCombo={session.currentCombo}
           currentAccuracy={session.currentAccuracy}

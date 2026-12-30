@@ -1,5 +1,6 @@
 'use client'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
+import { AudioLines, SlidersHorizontal } from 'lucide-react'
 import { StageHighway } from '@/components/play-sense/stage-highway/StageHighway'
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
@@ -33,13 +34,14 @@ export function TimingStage({ onClose, setup }: { onClose: (confirmed?: boolean)
   const ms = presets[preset]
   const formatMs = (value: number) => value.toFixed(Number.isInteger(value * 10) ? 1 : 2)
   const nextPreset = presets.map((value, index) => ({ value, index })).filter(option => option.value > ms).sort((a, b) => a.value - b.value)[0]?.index
-  useEffect(() => {
+  const checkCountIn=useEffectEvent(()=>{
     if (!setup.calibrating || setup.calibrationVisual?.phase !== 'count-in' || (setup.getTimingElapsed?.() ?? 0) >= -.2) return
     // During count-in the student is instructed to stay silent. An onset here
     // may be speaker bleed or room noise, so it cannot validate a clap test.
     if ((setup.micSetup?.onsets ?? []).some(hit => hit.timestamp >= startedAt.current)) setLeak(true)
-  }, [setup.calibrating, setup.calibrationVisual?.phase, setup.micSetup?.onsets, setup.getTimingElapsed])
-  useEffect(()=>{if(setup.calibrating)setHasRun(true)},[setup.calibrating])
+  })
+  useEffect(()=>{checkCountIn()},[setup.calibrating,setup.calibrationVisual?.phase,setup.micSetup?.onsets])
+  if(setup.calibrating&&!hasRun)setHasRun(true)
   const hits = hasRun || setup.calibrating ? setup.timingHits ?? [] : []
   const last = hits.at(-1)
   const assessment = assessTiming(hits, ms)
@@ -61,28 +63,28 @@ export function TimingStage({ onClose, setup }: { onClose: (confirmed?: boolean)
   }, [finished])
   const results = Array.from(new Map(hits.map(hit => [hit.beat, {eventIndex:hit.beat,grade: Math.abs(hit.offsetMs - ms)<=50 ? 'perfect' as const : 'ok' as const}])).values())
   return <Dialog open onOpenChange={value=>{if(!value){setup.onCancelCalibration?.();onClose()}}}>
-    <DialogContent className="sm:max-w-5xl max-h-[95dvh] overflow-y-auto">
-      <DialogTitle>{es?'Sincronización · Timing 3D':'Synchronization · 3D Timing'}</DialogTitle>
-      <DialogDescription>{es?'Aplaude cuando la nota cruce la línea, siguiendo el clic. Primero escucha cuatro tiempos de preparación. Esta prueba no califica tu progreso.':'Clap as the note crosses the line, following the click. First listen to four count-in beats. This check does not grade your progress.'}</DialogDescription>
-      <section className="rounded-lg border p-3 space-y-2">
-        <h3 className="font-semibold">{es ? 'Compensación de latencia' : 'Latency compensation'}</h3>
-        <p className="text-sm text-muted-foreground">{es ? 'Primero prueba sin compensación. Sigue el clic sin anticiparte. Si hay un retraso constante, prueba el siguiente ajuste. Recomendamos dos tomas de 97–100 %, pero puedes guardar el ajuste que elijas con cualquier resultado.' : 'Start without compensation. Follow the click without anticipating it. For a consistent delay, try the next setting. We recommend two takes at 97–100%, but you can save your chosen setting with any result.'}</p>
+    <DialogContent className="z-[260] w-[min(96vw,940px)] max-h-[94dvh] overflow-y-auto rounded-[22px] p-4 sm:max-w-none sm:p-6">
+      <div className="flex items-center gap-2 text-sm font-bold text-primary"><AudioLines size={20}/>{es?'Prueba de sonido':'Soundcheck'} · {TIMING_BPM} BPM</div>
+      <DialogTitle className="text-2xl font-bold tracking-tight">{es?'Sigue el pulso':'Clap to the beat'}</DialogTitle>
+      <DialogDescription>{es?'Escucha cuatro clics. Luego aplaude con cada pulso cuando la nota cruce la línea. Esta prueba no se califica.':'Listen for four clicks. Then clap on each beat as the note crosses the line. This check is ungraded.'}</DialogDescription>
+      <details className="rounded-xl border bg-muted/30 p-3 text-sm">
+        <summary className="flex min-h-6 cursor-pointer flex-wrap items-center gap-2 font-semibold"><SlidersHorizontal size={16} className="text-primary"/>{es?'Compensación de latencia':'Latency compensation'} <span className="text-primary tabular-nums">{formatMs(ms)} ms</span></summary>
+        <p className="my-3 text-muted-foreground">{es?'Comienza sin compensación. Si notas un retraso constante, prueba otro ajuste. Te recomendamos dos tomas de 97–100 %. Puedes guardar cualquier ajuste.':'Start with no compensation. If the delay is consistent, try a different setting. Aim for two takes at 97–100%. You can save any setting.'}</p>
         <div role="group" aria-label={es ? 'Elegir compensación' : 'Choose compensation'} className="flex flex-wrap gap-2">{displayPresets.map(({ value, index }) => <button type="button" key={index} aria-pressed={preset === index} disabled={setup.calibrating} onClick={() => {
           if (preset === index) return
           setPreset(index); setVerifiedPreset(null); setHasRun(false); setStarted(false); setLeak(false); setSaveError(false)
-        }} className={`rounded border px-2 py-1 text-sm transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-primary disabled:opacity-50 ${preset === index ? 'border-primary text-primary bg-primary/10' : 'text-foreground'}`}>{labels[index]} · {formatMs(value)} ms</button>)}</div>
-        <p className="text-xs text-muted-foreground">{es ? 'Puedes elegir cualquier ajuste y volver a Sin compensación antes de guardar. Al cambiar, puedes probar de nuevo o guardar directamente.' : 'Choose any setting or return to No compensation before saving. After changing it, test again or save directly.'}</p>
-        <p className="text-xs text-muted-foreground">{TIMING_BPM} BPM · {setup.audioMode === 'speaker-safe' ? (es ? 'Altavoces: guarda silencio durante la cuenta para comprobar si el micrófono capta el clic. Si lo capta, baja el volumen o usa audífonos.' : 'Speakers: stay silent during count-in to check for click pickup. If detected, lower the volume or use headphones.') : (es ? 'Audífonos · el ajuste se guarda para este micrófono y modo.' : 'Headphones · the setting is saved for this microphone and mode.')}</p>
-      </section>
-      <div className="relative h-[min(52vh,460px)] min-h-60 overflow-hidden rounded-xl bg-black">
+        }} className={`min-h-10 rounded-lg border px-3 py-1.5 text-sm transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-primary disabled:opacity-50 ${preset === index ? 'border-primary text-primary bg-primary/10' : 'text-foreground'}`}>{labels[index]} · {formatMs(value)} ms</button>)}</div>
+      </details>
+      {setup.audioMode==='speaker-safe'&&<p className="text-xs text-muted-foreground">{es?'Si el micrófono capta los clics durante la cuenta, baja el volumen o usa audífonos.':'If the mic picks up clicks during the count-in, lower the volume or use headphones.'}</p>}
+      <div className="relative h-[min(43dvh,385px)] min-h-60 overflow-hidden rounded-2xl bg-black">
         <StageHighway exercise={TIMING_EXERCISE} sessionState={setup.calibrating ? (measuring?'playing':'countdown') : 'selecting'}
           getElapsedSeconds={setup.getTimingElapsed} playheadProgress={0} currentScore={0} currentCombo={0} currentAccuracy={0}
           metronomeBeat={setup.calibrationBeat} eventResultsLength={results.length} eventResults={results}
           showHud={false} hideCountdown showThemePicker={false} showStageControls={false} fill onStatus={status=>setReady(status==='ready')} />
         {setup.calibrating && !measuring && <div className="absolute inset-0 grid place-content-center text-center text-white pointer-events-none"><span>{es?'Prepárate · solo escucha':'Get ready · listen only'}</span><strong className="text-6xl">{setup.calibrationVisual?.countInBeat || '…'}</strong></div>}
-        {finished && <div ref={resultPanel} tabIndex={-1} role="status" aria-label={es ? 'Resultado de precisión' : 'Accuracy result'} className="absolute inset-0 flex flex-col items-center justify-center gap-3 overflow-y-auto bg-background p-5 text-center text-foreground outline-none">
+        {finished && <div ref={resultPanel} tabIndex={-1} role="status" aria-label={es ? 'Resultado de precisión' : 'Accuracy result'} className="absolute inset-0 flex flex-col items-center justify-center gap-2 overflow-y-auto bg-card/95 p-3 text-center text-foreground outline-none">
           <h3 className="text-lg font-semibold">{es ? 'Precisión de la prueba' : 'Test accuracy'}</h3>
-          <strong className="text-6xl font-bold tabular-nums text-primary">{assessment.score.toFixed(1)} %</strong>
+          <strong className="text-5xl font-bold tabular-nums text-primary">{assessment.score.toFixed(1)} %</strong>
           <p className="text-lg font-semibold">{resultStatus}</p>
           <p className="text-sm text-muted-foreground">{es ? 'Objetivo: 97–100 %' : 'Target: 97–100%'}</p>
           <p className="text-sm">{hits.length ? `${es ? 'Desfase después de compensar' : 'Offset after compensation'}: ${residualMs > 0 ? '+' : ''}${residualMs.toFixed(1)} ms` : (es ? 'No se detectaron aplausos.' : 'No claps detected.')}</p>
@@ -98,7 +100,7 @@ export function TimingStage({ onClose, setup }: { onClose: (confirmed?: boolean)
         <p>{leak ? (es ? 'Se detectó sonido durante la cuenta sin aplausos. No podemos confirmar que sean tus palmadas. Baja el volumen o usa audífonos y repite.' : 'Sound was detected during the silent count-in. We cannot confirm these are your claps. Lower the volume or use headphones and repeat.') : setup.calibrationError || (!assessment.stable ? (es ? 'Repite: necesitamos 16 palmadas regulares, sin golpes adicionales.' : 'Repeat: we need 16 steady claps without extra hits.') : passed ? (verifiedPreset === preset ? (es ? 'Segunda toma correcta. Puedes guardar el ajuste.' : 'Second successful take. You can save this setting.') : (es ? 'Buen resultado. Repite el mismo ajuste para confirmarlo.' : 'Good result. Repeat this setting to confirm it.')) : (es ? 'El resultado aún no alcanza el objetivo.' : 'The result has not reached the target yet.'))}</p>
       </div>}
       {saveError && <p role="alert" className="text-sm text-primary">{es ? 'No se pudo guardar: cambió el dispositivo o el navegador no permite guardar el ajuste. Repite con el micrófono activo.' : 'Could not save: the device changed or browser storage is unavailable. Repeat with the microphone active.'}</p>}
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-2 [&_button]:h-auto [&_button]:min-h-11 [&_button]:whitespace-normal">
         <Button disabled={!ready || setup.calibrating || !setup.micOpen} onClick={()=>{
           setVerifiedPreset(finished && passed ? preset : null)
           setStarted(true);setHasRun(false);setLeak(false);setSaveError(false)
@@ -117,6 +119,7 @@ export function TimingStage({ onClose, setup }: { onClose: (confirmed?: boolean)
           if (!saveTimingCompensation(live, setup.audioMode, ms)) { setSaveError(true); return }
           onClose(true)
         }}>{es?'Guardar compensación y continuar':'Save compensation and continue'}</Button>
+        {saveError&&<Button variant="ghost" disabled={!setup.micOpen||setup.calibrating} onClick={()=>onClose(true)}>{es?'Continuar sin guardar el ajuste':'Continue without saving this adjustment'}</Button>}
       </div>
     </DialogContent>
   </Dialog>

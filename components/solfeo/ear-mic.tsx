@@ -1,7 +1,10 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { Mic, Square } from 'lucide-react'
+import { VoiceDialogContent } from '@/components/audio-setup/voice-dialog'
+import { Dialog } from '@/components/ui/dialog'
+import {clearVoice,type VoiceProfile} from '@/lib/audio/voice-check'
+import { Mic, Square, SlidersHorizontal } from 'lucide-react'
 import { useTunerEngine, useTunerFrame, type EngineErrorKind } from '@/hooks/use-tuner-engine'
 import { BOOK_SOUND_STOP } from '@/lib/solfeo/book-playback'
 import { earName } from '@/lib/solfeo/ear-training'
@@ -29,7 +32,7 @@ function finish(best:{current:Stable|null}){
 }
 
 const tolerance=20
-function Singing({es,pitch}:Props){
+export function Singing({es,pitch,profile,recheck}:Props & {profile?:VoiceProfile;recheck?:()=>void}){
   const [lower,setLower]=useState(false)
   const name=lower?pitch.replace(/\d+$/,n=>String(Number(n)-1)):pitch
   const target=lessonNote(name)
@@ -39,8 +42,8 @@ function Singing({es,pitch}:Props){
   // from the target. Measure tuning separately against the requested octave.
   const {store,status,devices,deviceId,start,stop,setDevice,errorKind}=useTunerEngine({
     a4:440,holdMs:0,tolCents:50,sensitivity:'med',targetCourse:null,
-    onFrame(frame,clipped){
-      if(!frame.locked || frame.held || clipped) return
+    onBlock(frame,rms,clipped){
+      if(!frame||!clearVoice(frame,rms,profile?.noise??0,clipped))return
       const reading={name,hz:frame.hz,cents:centsBetween(frame.hz,target.frequency)}
       if(!best.current || Math.abs(reading.cents)<Math.abs(best.current.cents)) best.current=reading
       setLast(reading)
@@ -59,6 +62,11 @@ function Singing({es,pitch}:Props){
       finish(best)
     }
   },[stop])
+
+  useEffect(()=>{
+    if(!profile) return
+    void start(profile.deviceId||undefined)
+  },[profile,start])
 
   const active=status==='listening'||status==='starting'
   const live=status==='listening'&&frame&&!frame.held&&!clip?frame:null
@@ -103,6 +111,7 @@ function Singing({es,pitch}:Props){
         {active?(es?'Detener micrófono':'Stop microphone'):(es?'Activar micrófono':'Start microphone')}
       </button>
     </div>
+    {recheck&&<button type="button" className="inline-flex min-h-10 items-center justify-center gap-2 text-sm font-semibold" onClick={()=>{halt();recheck()}}><SlidersHorizontal size={16}/>{es?'Preparación vocal':'Voice setup'}</button>}
     <dl className={styles.readings}>
       <div><dt>{es?'Objetivo':'Target'}</dt><dd>{earName(name,es)} · {target.frequency.toFixed(2)} Hz</dd></div>
       <div><dt>{es?'Tu voz':'Your voice'}</dt><dd>{live?
@@ -123,8 +132,26 @@ function Singing({es,pitch}:Props){
 
 export function EarMic({es,pitch}:Props){
   const [open,setOpen]=useState(false)
-  return <details className={s.fold} onToggle={event=>setOpen(event.currentTarget.open)}>
+  const [profile,setProfile]=useState<VoiceProfile|null>(null)
+  const details=useRef<HTMLDetailsElement>(null)
+  function close(){
+    if(details.current){
+      details.current.open=false
+      details.current.querySelector('summary')?.focus()
+    }
+    setOpen(false)
+  }
+  return <details ref={details} className={s.fold+' '+styles.practice} onToggle={event=>{
+    const value=event.currentTarget.open
+    if(value)window.dispatchEvent(new Event(BOOK_SOUND_STOP))
+    setOpen(value)
+    if(!value)setProfile(null)
+  }}>
     <summary><Mic size={18}/>{es?'Practica tu afinación':'Practice your tuning'} · {earName(pitch,es)}</summary>
-    {open&&<Singing key={pitch} es={es} pitch={pitch}/>}
+    {open&&(profile
+      ? <Singing key={pitch} es={es} pitch={pitch} profile={profile} recheck={()=>setProfile(null)}/>
+      : <Dialog open onOpenChange={value=>{if(!value)close()}}>
+        <VoiceDialogContent es={es} onPractice={setProfile} onClose={close}/>
+      </Dialog>)}
   </details>
 }

@@ -6,9 +6,10 @@ import { matchesCatalog, presentedCourse, searchText } from '@/lib/dashboard/cat
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
-import { ArrowRight, LayoutGrid, List, Search, SearchX, X } from 'lucide-react'
+import { ArrowRight, LayoutGrid, List, LockKeyhole, Search, SearchX, X } from 'lucide-react'
 import { PageHeader } from '@/components/dashboard/page-header'
 import { EmptyState } from '@/components/dashboard/empty-state'
+import { AccessBadge, courseIsLocked, hasFreePreview } from '@/components/course/access-badge'
 import { CoursePoster, InstrumentGlyph, LevelDot, type PosterCourse } from '@/components/dashboard/course-poster'
 import { CourseThumb } from '@/components/dashboard/home/course-list'
 import { Button } from '@/components/ui/button'
@@ -179,7 +180,7 @@ function FilteredCourses({ courses: sourceCourses }: CoursesViewProps) {
 
       {/* Toolbar: level, style, teacher, country; count, sort and view on the right. */}
       <div className="mb-4 flex flex-wrap items-center gap-2.5">
-        <div role="group" aria-label={t(`${base}.facets.level`)} className="inline-flex rounded-lg bg-secondary p-1">
+        <div role="group" aria-label={t(`${base}.facets.level`)} className="grid w-full grid-cols-2 rounded-lg bg-secondary p-1 sm:inline-flex sm:w-auto">
           {([null, ...LEVELS] as (Level | null)[]).map((lv) => {
             const on = level === lv
             return (
@@ -189,7 +190,7 @@ function FilteredCourses({ courses: sourceCourses }: CoursesViewProps) {
                 aria-pressed={on}
                 onClick={() => setLevel(lv)}
                 className={cn(
-                  'inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-sm font-medium transition-colors',
+                  'inline-flex min-h-10 items-center justify-center gap-1.5 rounded-md px-2 text-sm font-medium transition-colors sm:min-h-8 sm:px-3',
                   on ? 'bg-card text-foreground shadow-card' : 'text-muted-foreground hover:text-foreground'
                 )}
               >
@@ -276,14 +277,17 @@ function FilteredCourses({ courses: sourceCourses }: CoursesViewProps) {
             <Link
               key={c.id}
               href={c.href ?? `/dashboard/course/${c.slug || c.id}`}
-              className="group -mx-3 flex items-center gap-4 rounded-lg px-3 py-3.5 transition-colors hover:bg-accent/40 sm:gap-5"
+              className="group -mx-3 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-1 rounded-lg px-3 py-3.5 transition-colors hover:bg-accent/40 sm:flex sm:gap-5"
             >
-              <CourseThumb src={c.thumbnailUrl} styleName={c.styleName} alt="" className="h-[60px] w-24" />
+              <span className="relative row-span-2 shrink-0 overflow-hidden rounded-lg">
+                <CourseThumb src={c.thumbnailUrl} styleName={c.styleName} alt="" className="h-[60px] w-20 sm:w-24" />
+                {courseIsLocked(c) && <span aria-hidden className="absolute inset-0 grid place-items-center bg-black/50 text-amber-100 backdrop-saturate-50"><LockKeyhole size={20}/></span>}
+              </span>
               <div className="min-w-0 flex-1">
                 <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-primary">
                   {[c.isFundamentals ? t(`${base}.fundamentals`) : c.styleName, c.instrument ? instrumentLabel(c.instrument, locale) : null, c.countryName].filter(Boolean).join(' · ')}
                 </p>
-                <h3 className="truncate font-heading text-base font-bold tracking-tight transition-colors group-hover:text-primary">{c.title}</h3>
+                <h3 className="text-balance font-heading text-base font-bold leading-snug tracking-tight transition-colors group-hover:text-primary">{c.title}</h3>
                 <p className="truncate text-sm text-muted-foreground">
                   {[c.teacherName, c.lessons > 0 ? t(`${base}.lessonCount`, { count: c.lessons }) : null].filter(Boolean).join(' · ')}
                 </p>
@@ -292,7 +296,9 @@ function FilteredCourses({ courses: sourceCourses }: CoursesViewProps) {
                 <LevelDot difficulty={c.difficulty} />
                 {c.difficulty ? levelLabel(c.difficulty as Level) : t(`${base}.allLevels`)}
               </span>
-              <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" aria-hidden />
+              {courseIsLocked(c) || hasFreePreview(c) ? (
+                <span className="col-start-2 justify-self-start"><AccessBadge preview={hasFreePreview(c)} /></span>
+              ) : <ArrowRight className="hidden h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 sm:block" aria-hidden />}
             </Link>
           ))}
         </div>

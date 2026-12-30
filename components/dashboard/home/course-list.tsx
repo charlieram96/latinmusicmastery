@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import Image from 'next/image'
+import { useState } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { Progress } from '@/components/ui/progress'
 import { SectionHeader } from '@/components/dashboard/section-header'
@@ -20,10 +21,11 @@ export function CourseThumb({
   alt: string
   className: string
 }) {
-  if (src) {
+  const [failed, setFailed] = useState<string | null>(null)
+  if (src && failed !== src) {
     return (
       <span className={`relative block shrink-0 overflow-hidden rounded-md bg-sunken ${className}`}>
-        <Image src={src} alt={alt} fill sizes="160px" className="object-cover" />
+        <Image src={src} unoptimized={src.startsWith('/local-course-assets/')} onError={() => setFailed(src)} alt={alt} fill sizes="160px" className="object-cover" />
       </span>
     )
   }

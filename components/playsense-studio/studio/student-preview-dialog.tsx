@@ -83,7 +83,7 @@ function StudentPreviewContent({
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         // A portaled settings panel owns Escape before the preview itself.
-        if (document.querySelector('[data-slot=popover-content][data-state=open]')) return;
+        if (document.querySelector('[data-slot=popover-content][data-state=open], [data-slot=dialog-content][data-state=open]')) return;
         e.stopPropagation();
         onClose();
       }

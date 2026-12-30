@@ -64,3 +64,6 @@
   background:var(--course-ink);
 }
 .feedback[data-tuned=true] {color:var(--notation-guide)}
+
+.practice {min-width:0;max-width:100%}
+.practice[open] {width:min(100%,760px)}

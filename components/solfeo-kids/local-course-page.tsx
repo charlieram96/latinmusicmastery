@@ -34,7 +34,10 @@ export async function KidsLocalCoursePage({searchParams,editor=false}:{searchPar
  const classId=query.module?sections.find(s=>s.id===query.module)?.classes[0]?.id:query.class??sections[0]?.classes[0]?.id
  const section=sections.find(s=>s.classes.some(c=>c.id===classId)),lesson=section?.classes.find(c=>c.id===classId)
  if(!classId||!section||!lesson)notFound()
- if (!viewer.full && !lesson.isFree) return <CourseLock solfeo title={lesson.title} />
+ if (!viewer.full && !lesson.isFree) {
+  const firstFree=sections.flatMap(s=>s.classes).find(c=>c.isFree)
+  return <CourseLock previewHref={firstFree?.href??route} title={lesson.title} />
+ }
  const [data,pulseScore]=await Promise.all([readKidsLesson(classId,locale),classId==='local-solfeo-kids-m02-c01'?getPulsePracticeScore().catch(()=>null):Promise.resolve(undefined)])
  if(!data)notFound()
  if(editor)data.book.nextHref=data.book.nextHref.replace(KIDS_ROUTE,route)

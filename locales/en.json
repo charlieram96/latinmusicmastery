@@ -30,6 +30,8 @@
     "open": "Open course",
     "unavailable": "This course is locked",
     "only": "Only Applied Solfege is available to purchase right now.",
+    "freeLessons": "{count} free lessons",
+    "lessonLocked": "Subscription lesson",
     "locked": "Locked",
     "pending": "Confirming your payment with Stripe. Access will open once payment is confirmed.",
     "retry": "Check again",

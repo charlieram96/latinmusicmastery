@@ -1,14 +1,15 @@
 'use client'
 
 import Image from 'next/image'
+import { useState } from 'react'
 import Link from 'next/link'
-import { ArrowUpRight, Lock } from 'lucide-react'
+import { ArrowUpRight, LockKeyhole } from 'lucide-react'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { useTranslation } from '@/components/language-provider'
 import { coverStyle, glyph } from '@/lib/course-covers'
 import { initialsFor } from '@/lib/dashboard/initials'
 import { instrumentLabel } from '@/lib/i18n/instruments'
-import { SOLFEO_ID } from '@/lib/solfeo/hybrid'
+import { courseIsLocked, hasFreePreview, AccessBadge } from '@/components/course/access-badge'
 import { cn } from '@/lib/utils'
 
 export interface PosterCourse {
@@ -77,6 +78,8 @@ export function LevelDot({ difficulty }: { difficulty: string | null }) {
  */
 export function CoursePoster({ course, priority = false, compact = false }: { course: PosterCourse; priority?: boolean; compact?: boolean }) {
   const { t, locale } = useTranslation()
+  const locked = courseIsLocked(course)
+  const [failedCover, setFailedCover] = useState<string | null>(null)
   const href = course.href ?? `/dashboard/course/${course.slug || course.id}`
   const level = course.difficulty
     ? t(`dashboard.pages.courses.difficulty.${course.difficulty}`)
@@ -89,11 +92,13 @@ export function CoursePoster({ course, priority = false, compact = false }: { co
   return (
     <Link
       href={href}
+      data-course-locked={locked || undefined}
       className={`group relative isolate flex ${compact ? 'min-h-[260px] aspect-square' : 'aspect-[3/4]'} flex-col justify-end overflow-hidden rounded-2xl bg-secondary p-4 text-white shadow-card transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-lift focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50`}
     >
-      {course.thumbnailUrl ? (
+      {course.thumbnailUrl && failedCover !== course.thumbnailUrl ? (
         <Image
           src={course.thumbnailUrl}
+          onError={() => setFailedCover(course.thumbnailUrl)}
           unoptimized={course.thumbnailUrl.startsWith('/local-course-assets/')}
           alt=""
           fill
@@ -112,9 +117,10 @@ export function CoursePoster({ course, priority = false, compact = false }: { co
         aria-hidden
       />
 
+      {locked && <span aria-hidden className="absolute inset-0 -z-10 bg-[#1c100b]/25 backdrop-saturate-50" />}
       <span className="absolute left-3 right-3 top-3 flex items-center justify-between gap-2">
-        {course.id !== SOLFEO_ID && !course.unlocked ? (
-          <GlassChip><Lock size={12} />{t('solfeoPlan.locked')}</GlassChip>
+        {locked || hasFreePreview(course) ? (
+          <AccessBadge overImage preview={!locked}/>
         ) : tag ? <GlassChip className="min-w-0"><span className="truncate">{tag}</span></GlassChip> : <span />}
         {course.difficulty ? (
           <GlassChip>
@@ -139,7 +145,7 @@ export function CoursePoster({ course, priority = false, compact = false }: { co
         <span className="mt-1 flex items-center justify-between text-xs text-white/65">
           <span>{course.lessons > 0 ? t('dashboard.pages.courses.lessonCount', { count: course.lessons }) : t('dashboard.pages.courses.comingSoon')}</span>
           <span className="grid h-[30px] w-[30px] place-items-center rounded-full border border-white/[0.28] bg-white/[0.14] text-white backdrop-blur-md transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+            {locked ? <LockKeyhole size={15} aria-hidden/> : <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />}
           </span>
         </span>
       </span>

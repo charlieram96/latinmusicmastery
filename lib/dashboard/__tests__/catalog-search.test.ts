@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { SOLFEO_ID, SOLFEO_ROUTE } from '@/lib/solfeo/hybrid'
 import { catalogEntries, findEntries, matchesCatalog, presentedCourse } from '../catalog-search'
-import { outlineEntries, searchDirectory } from '../course-catalog'
+import { courseCatalog, outlineEntries, searchDirectory } from '../course-catalog'
 
 const sample = vi.hoisted(() => ({
   outline: {sections: [
@@ -15,7 +15,7 @@ const sample = vi.hoisted(() => ({
   ]},
   plan: vi.fn(),
 }))
-vi.mock('@/lib/courses/local-solfeo-draft', () => ({usesLocalSolfeo: async () => true}))
+vi.mock('@/lib/courses/local-solfeo-draft', () => ({usesLocalSolfeo: async () => true, readLocalSolfeo: async () => ({sections: []})}))
 vi.mock('@/lib/solfeo-kids/local-course', () => ({readKidsOutline: async () => sample.outline}))
 vi.mock('@/lib/subscriptions', () => ({getSolfeoPlan: sample.plan}))
 
@@ -36,6 +36,12 @@ const client = (admin = false) => ({
 }) as unknown as Parameters<typeof searchDirectory>[0]
 
 describe('dashboard catalog and lesson access', () => {
+  it('shows the preview badge only to readers without Solfeo access', async () => {
+    for (const options of [{admin: false}, {admin: false, solfeoAccess: true}, {admin: true}]) {
+      const {courses} = await courseCatalog(client(), 'en', options)
+      expect(courses.find(c => c.id === SOLFEO_ID)?.unlocked).toBe(options.admin || !!options.solfeoAccess)
+    }
+  })
   it('finds the same course by title, category, teacher and bilingual aliases in both modes', () => {
     for (const locale of ['es','en'] as const) for (const kids of [true,false]) {
       const localized = presentedCourse(course, kids, locale)

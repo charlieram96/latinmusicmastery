@@ -124,7 +124,8 @@ main:has(> [data-course-preview]) { min-height:0; min-width:0; }
 }
 .cp-row[data-exam=true] .cp-node { color:var(--course-gold); background:var(--course-gold-tint); }
 .cp-row[data-state=locked] { color:var(--course-ink2); }
-.cp-row[data-state=locked] .cp-node { background:var(--course-sunken); border:1px solid var(--course-line); }
+.cp-row[data-state=locked] .cp-node { background:color-mix(in srgb,var(--course-primary) 9%,var(--course-surface)); border:1px solid color-mix(in srgb,var(--course-primary) 32%,var(--course-line)); color:var(--course-primary-text); }
+.cp-row[data-state=locked] .cp-meta b { color:var(--course-primary-text); font-weight:650; }
 .cp-row[data-state=completed] .cp-node { background:var(--course-success); color:var(--course-surface); }
 .cp-row[data-state=completed]::before { background:var(--course-success); }
 .cp-row[data-state=completed] b { color:var(--course-success); }

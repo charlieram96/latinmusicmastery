@@ -5,7 +5,8 @@ import './stage.css'
 import { useEffect, useRef, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { AnimatePresence, motion } from 'framer-motion'
+import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
+import { SessionSoundcheck, SoundcheckOnly } from '@/components/audio-setup/session-soundcheck'
 import {
   ArrowLeft,
   Bluetooth,
@@ -38,9 +39,6 @@ import { saveAttempt } from '@/app/actions/play-sense'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { StageHighway as GlassHighway } from '../stage-highway/StageHighway'
-import { AudioModePrompt } from '../audio-mode-prompt'
-import { PlaysenseTestPanel } from '../playsense-test-panel'
-import { CalibrationWizard } from '../calibration-wizard'
 import { useTranslation } from '@/components/language-provider'
 import { practicePlan, practiceExcerpt } from '@/lib/play-sense/practice'
 import { useCompletedTake } from '@/components/learning-progress/practice-log'
@@ -143,9 +141,12 @@ export function StagePlayer({ exercises, initialId, preview = false }: StagePlay
 
   // ── derived UI state ──
   const showCanvas = !!exercise && (isActive || session.sessionState === 'results')
-  const showAudioModePrompt = session.sessionState === 'selecting' && session.audioMode === null
-  const showPlaysenseTest =
-    session.sessionState === 'selecting' && session.audioMode === 'playsense' && !!exercise
+  const [soundcheck,setSoundcheck]=useState<'check'|'fresh'|null>(null)
+  const closeSetup=()=>{
+    if(session.isCalibrating)session.cancelCalibration()
+    session.stopTestMic()
+    setSoundcheck(null)
+  }
 
   // panel visual state
   let pstate: 'open' | 'rail' | 'hidden' = 'open'
@@ -186,13 +187,14 @@ export function StagePlayer({ exercises, initialId, preview = false }: StagePlay
       session.pauseExercise()
     } else if (session.sessionState === 'paused') {
       session.resumeExercise()
-    } else if (session.sessionState === 'selecting' && !showAudioModePrompt) {
+    } else if (session.sessionState === 'selecting' && !soundcheck) {
       setPinned(false)
-      session.startExercise()
+      if(preview)session.startExercise()
+      else setSoundcheck('check')
     }
   }
 
-  useSpacePlayback(!showAudioModePrompt && ['selecting', 'playing', 'paused'].includes(session.sessionState), onPlay)
+  useSpacePlayback(!soundcheck && ['selecting', 'playing', 'paused'].includes(session.sessionState), onPlay)
 
   const rootCls = cn(
     'sv-root stage-page',
@@ -240,7 +242,7 @@ export function StagePlayer({ exercises, initialId, preview = false }: StagePlay
               countdownBeat={session.countdownBeat}
               eventResultsLength={session.eventResults.length}
               eventResults={session.eventResults}
-              dimAlpha={showAudioModePrompt || showPlaysenseTest ? 0.55 : 0}
+              dimAlpha={soundcheck ? 0.55 : 0}
               showHud={session.sessionState !== 'results'}
               showFeedback={settings.callouts}
               showLaneGuide={settings.laneGuide}
@@ -279,9 +281,9 @@ export function StagePlayer({ exercises, initialId, preview = false }: StagePlay
                 <DevicePill audioMode={session.audioMode} isListening={session.isListening} />
               </span>
             )}
-            {!preview && session.sessionState === 'selecting' && session.audioMode !== 'playsense' && session.audioMode !== 'midi' && (
-              <button className="sv-pill accent" onClick={session.startCalibration}>
-                <Sliders size={15} /> {session.calibrationData ? 'Recalibrate' : 'Calibrate'}
+            {exercise && session.sessionState === 'selecting' && (
+              <button className="sv-pill accent" onClick={()=>setSoundcheck('fresh')}>
+                <Sliders size={15} /> {es?'Preparar instrumento':'Instrument setup'}
               </button>
             )}
             <SettingsMenu settings={settings} setSetting={setSetting} />
@@ -381,7 +383,7 @@ export function StagePlayer({ exercises, initialId, preview = false }: StagePlay
                 className="sv-play"
                 style={{ width: 46, height: 46 }}
                 onClick={onPlay}
-                disabled={session.sessionState === 'countdown' || showAudioModePrompt || session.backingTrackLoading}
+                disabled={session.sessionState === 'countdown' || !!soundcheck || session.backingTrackLoading}
                 aria-label={isPlaying ? 'Pause' : isPaused ? 'Resume' : 'Play'}
                 title={isPlaying ? 'Pause (Space)' : isPaused ? 'Resume (Space)' : 'Play'}
               >
@@ -438,44 +440,17 @@ export function StagePlayer({ exercises, initialId, preview = false }: StagePlay
           </div>
         )}
 
-        {/* ── re-homed flows (glass modals) ── */}
-        <AnimatePresence>
-          {showAudioModePrompt && exercise && (
-            <ModalHost key="audio-mode">
-              <div className="w-full max-w-md">
-                <AudioModePrompt onSelect={session.setAudioMode} instrument={exercise.instrument} />
-              </div>
-            </ModalHost>
-          )}
-          {showPlaysenseTest && exercise && (
-            <ModalHost key="playsense-test">
-              <div className="w-full max-w-lg">
-                <PlaysenseTestPanel
-                  instrument={exercise.instrument}
-                  onReady={session.startExercise}
-                  onBack={session.clearAudioMode}
-                />
-              </div>
-            </ModalHost>
-          )}
-          {session.sessionState === 'calibrating' && (
-            <ModalHost key="calibrating">
-              <div className="w-full max-w-lg">
-                <CalibrationWizard
-                  isCalibrating={session.isCalibrating}
-                  calibrationData={session.calibrationData}
-                  calibrationBeat={session.calibrationBeat}
-                  totalCalibrationBeats={session.totalCalibrationBeats}
-                  calibrationError={session.calibrationError}
-                  onStartCalibration={session.startCalibration}
-                  onSkip={() => session.startExercise()}
-                  onClearCalibration={() => session.startCalibration()}
-                  audioMode={session.audioMode}
-                />
-              </div>
-            </ModalHost>
-          )}
-        </AnimatePresence>
+        {soundcheck && exercise && (
+          <Dialog open onOpenChange={open=>{if(!open)closeSetup()}}>
+            <DialogContent showCloseButton={false} aria-describedby={undefined} className="max-h-[92dvh] w-[min(960px,96vw)] max-w-none overflow-y-auto rounded-[22px] border-none p-0 sm:max-w-none">
+              <DialogTitle className="sr-only">{es?'Preparar instrumento':'Instrument setup'}</DialogTitle>
+              {preview ? <SoundcheckOnly instrument={exercise.instrument} onClose={()=>setSoundcheck(null)}/> :
+              <SessionSoundcheck key={exercise.id} session={liveSession} instrument={exercise.instrument}
+                forceFresh={soundcheck==='fresh'} preview={null} meta="" onCancelSetup={closeSetup}
+                onStart={()=>{setSoundcheck(null);void session.startExercise()}}/>}
+            </DialogContent>
+          </Dialog>
+        )}
 
         {review && exercise && <PerformanceResultsDialog
           open={session.sessionState === 'results'} onClose={session.goToSelect}
@@ -760,19 +735,5 @@ function ToggleRow({ label, value, onChange }: { label: string; value: boolean; 
       <span style={{ fontSize: 12, color: 'var(--dim)' }}>{label}</span>
       <span className={cn('sv-sw', value && 'on')} />
     </button>
-  )
-}
-
-function ModalHost({ children }: { children: React.ReactNode }) {
-  return (
-    <motion.div
-      className="stage-modal"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.2 }}
-    >
-      {children}
-    </motion.div>
   )
 }
