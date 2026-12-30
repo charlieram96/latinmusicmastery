@@ -1,11 +1,12 @@
 'use client'
 
 import { useLearningMode } from '@/components/learning-mode/store'
-import { SOLFEO_ID, solfeoPresentation } from '@/lib/solfeo/hybrid'
+import { SOLFEO_ID } from '@/lib/solfeo/hybrid'
+import { matchesCatalog, presentedCourse, searchText } from '@/lib/dashboard/catalog-search'
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
-import { ArrowRight, LayoutGrid, List, Lock, Search, SearchX, X } from 'lucide-react'
+import { ArrowRight, LayoutGrid, List, Search, SearchX, X } from 'lucide-react'
 import { PageHeader } from '@/components/dashboard/page-header'
 import { EmptyState } from '@/components/dashboard/empty-state'
 import { CoursePoster, InstrumentGlyph, LevelDot, type PosterCourse } from '@/components/dashboard/course-poster'
@@ -33,9 +34,15 @@ interface CoursesViewProps {
 }
 
 export function CoursesView({ courses: sourceCourses }: CoursesViewProps) {
+  const params = useSearchParams()
+  // A header result can change the filter while already browsing this page.
+  return <FilteredCourses key={params.toString()} courses={sourceCourses} />
+}
+
+function FilteredCourses({ courses: sourceCourses }: CoursesViewProps) {
   const { t, locale } = useTranslation()
   const mode=useLearningMode()
-  const courses=useMemo(()=>sourceCourses.map(c=>c.id===SOLFEO_ID?{...c,...solfeoPresentation(mode==='kids',locale==='es')}:c),[sourceCourses,mode,locale])
+  const courses = useMemo(() => sourceCourses.map(c => presentedCourse(c, mode === 'kids', locale)), [sourceCourses, mode, locale])
   const params = useSearchParams()
   const base = 'dashboard.pages.courses'
 
@@ -45,8 +52,8 @@ export function CoursesView({ courses: sourceCourses }: CoursesViewProps) {
     return initial && courses.some((c) => c.instrument === initial) ? initial : null
   })
   const [level, setLevel] = useState<Level | null>(null)
-  const [style, setStyle] = useState<string>(ANY)
-  const [teacher, setTeacher] = useState<string>(ANY)
+  const [style, setStyle] = useState(() => courses.find(c => c.styleName === params.get('style'))?.styleName ?? ANY)
+  const [teacher, setTeacher] = useState(() => courses.find(c => c.teacherName === params.get('teacher'))?.teacherName ?? ANY)
   const [country, setCountry] = useState<string>(ANY)
   const [sort, setSort] = useState<Sort>('newest')
   const [view, setView] = useState<'grid' | 'list'>('grid')
@@ -72,22 +79,12 @@ export function CoursesView({ courses: sourceCourses }: CoursesViewProps) {
   const countries = unique((c) => c.countryName)
 
   // ── Filter and sort ──────────────────────────────────────────────
+  const passesFilters = (c: BrowseCourse) =>
+    (!instrument || c.instrument === instrument) && (!level || c.difficulty === level) &&
+    (style === ANY || c.styleName === style) && (teacher === ANY || c.teacherName === teacher) &&
+    (country === ANY || c.countryName === country)
   const filtered = courses
-    .filter((c) => {
-      if (instrument && c.instrument !== instrument) return false
-      if (level && c.difficulty !== level) return false
-      if (style !== ANY && c.styleName !== style) return false
-      if (teacher !== ANY && c.teacherName !== teacher) return false
-      if (country !== ANY && c.countryName !== country) return false
-      if (q) {
-        const hay = [c.title, c.styleName, c.instrument, instrumentLabel(c.instrument, locale), c.teacherName, c.countryName]
-          .filter(Boolean)
-          .join(' ')
-          .toLowerCase()
-        if (!hay.includes(q.toLowerCase())) return false
-      }
-      return true
-    })
+    .filter(c => passesFilters(c) && (!q || matchesCatalog(c, q, locale)))
     .sort((a, b) => {
       if (a.id === SOLFEO_ID || b.id === SOLFEO_ID) return Number(b.id === SOLFEO_ID) - Number(a.id === SOLFEO_ID)
       // Courses that already have lessons come before empty placeholders in every order.
@@ -107,12 +104,15 @@ export function CoursesView({ courses: sourceCourses }: CoursesViewProps) {
     country !== ANY ? { key: 'c', label: country, remove: () => setCountry(ANY) } : null,
     q ? { key: 'q', label: `“${q}”`, remove: () => setQ('') } : null,
   ].filter((c): c is { key: string; label: string; remove: () => void } => c !== null)
-  const clearAll = () => {
+  const clearFacets = () => {
     setInstrument(null)
     setLevel(null)
     setStyle(ANY)
     setTeacher(ANY)
     setCountry(ANY)
+  }
+  const clearAll = () => {
+    clearFacets()
     setQ('')
   }
 
@@ -130,7 +130,15 @@ export function CoursesView({ courses: sourceCourses }: CoursesViewProps) {
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
             <Input
               value={q}
-              onChange={(e) => setQ(e.target.value)}
+              onChange={(e) => {
+                const value = e.target.value
+                // An explicit course title must remain discoverable even if
+                // the previous instrument filter excluded it.
+                const term = searchText(value)
+                if (term.length >= 3 && !courses.some(c => passesFilters(c) && matchesCatalog(c, term, locale))
+                  && courses.some(c => searchText(c.title).startsWith(term) || (c.id === SOLFEO_ID && 'solfeo aplicado'.startsWith(term)))) clearFacets()
+                setQ(value)
+              }}
               placeholder={t(`${base}.searchPlaceholder`)}
               aria-label={t(`${base}.searchPlaceholder`)}
               className="h-10 pl-9"

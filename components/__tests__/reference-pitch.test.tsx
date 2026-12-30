@@ -23,8 +23,8 @@ it('unmounts the piano and the kids star on leaving a course for the catalog',as
 it.each(['classic','kids'])('plays and drags the reference in %s mode and follows fullscreen',async mode=>{
  document.documentElement.dataset.learningMode=mode
  vi.stubGlobal('React',React);vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT',true)
- const voices:any[]=[]
  const param=()=>({setValueAtTime:vi.fn(),linearRampToValueAtTime:vi.fn()})
+ const voices:{type:string;frequency:ReturnType<typeof param>;stop:ReturnType<typeof vi.fn>}[]=[]
  const close=vi.fn()
  vi.stubGlobal('AudioContext',class{
   currentTime=10;destination={};resume=vi.fn(async()=>{});close=close

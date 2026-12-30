@@ -91,8 +91,8 @@ function CourseReferencePitch({pathname}:{pathname:string}){
   const observer=new MutationObserver(measure);observer.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['data-paused','data-navigation-collapsed','data-learning-mode','data-student-fullscreen']})
   return()=>{cancelAnimationFrame(frame);window.removeEventListener('resize',measure);window.removeEventListener('scroll',measure,true);observer.disconnect()}
  },[pathname,target])
- useEffect(()=>{stop();setError(false)},[pathname,stop])
- useEffect(()=>()=>{stop();void context.current?.close();context.current=null},[stop])
+ useEffect(()=>()=>{stop();setError(false)},[pathname,stop])
+ useEffect(()=>()=>{void context.current?.close();context.current=null},[])
  async function play(){
   stop();setError(false);const request=version.current
   try{

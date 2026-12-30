@@ -1,306 +1,172 @@
 'use client'
 
-import { useEffect, useState, useCallback, useSyncExternalStore } from 'react'
+import { useEffect, useId, useRef, useState, useSyncExternalStore } from 'react'
 import { useRouter } from 'next/navigation'
-import { Search, BookOpen, Music, GraduationCap, Loader2, Disc3 } from 'lucide-react'
-import {
-  CommandDialog,
-  CommandGroup,
-  CommandItem,
-  CommandList,
-} from '@/components/ui/command'
-import { createClient } from '@/lib/supabase/client'
-import { SUBSCRIBABLE_INSTRUMENTS } from '@/lib/instruments'
+import { BookOpen, Disc3, GraduationCap, Layers, Loader2, Music, Search, X } from 'lucide-react'
 import { useTranslation } from '@/components/language-provider'
-import { pick, localizeTeacher } from '@/lib/i18n/localize'
-import { instrumentLabel } from '@/lib/i18n/instruments'
+import { useLearningMode } from '@/components/learning-mode/store'
+import { findEntries, type ResultKind, type SearchDirectory } from '@/lib/dashboard/catalog-search'
+import { cn } from '@/lib/utils'
 
-interface SearchResult {
-  id: string
-  title: string
-  type: 'course' | 'lesson' | 'teacher' | 'style' | 'instrument'
-  href: string
-  subtitle?: string
-}
+const icons = {course: BookOpen, module: Layers, lesson: Music, teacher: GraduationCap, style: Music, instrument: Disc3}
+const key = 'dashboard.header.search.'
 
 export function HeaderSearch() {
   const router = useRouter()
   const { t, locale } = useTranslation()
+  const mode = useLearningMode()
+  const es = locale === 'es'
+  const input = useRef<HTMLInputElement>(null)
+  const id = useId()
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
-  const [results, setResults] = useState<SearchResult[]>([])
-  const [isLoading, setIsLoading] = useState(false)
-  // Keyboard hint by platform; resolved on the client only.
+  const [active, setActive] = useState(0)
+  const [directory, setDirectory] = useState<SearchDirectory | 'error' | null>(null)
+  const [retry, setRetry] = useState(0)
   const isMac = useSyncExternalStore(
     () => () => {},
     () => /Mac|iPhone|iPad/.test(navigator.platform),
     () => true
   )
+  const results = directory && directory !== 'error' ? findEntries(directory.entries, query) : []
+  const labels: Record<ResultKind, string> = {
+    course: t(key + 'groups.courses'), module: es ? 'Módulos' : 'Modules',
+    lesson: t(key + 'groups.lessons'), teacher: t(key + 'groups.teachers'),
+    style: t(key + 'groups.styles'), instrument: t(key + 'groups.instruments'),
+  }
 
-  // Keyboard shortcut (Cmd+K / Ctrl+K)
   useEffect(() => {
-    const down = (e: KeyboardEvent) => {
-      if (e.key === 'k' && (e.metaKey || e.ctrlKey)) {
-        e.preventDefault()
-        setOpen((open) => !open)
+    const down = (event: KeyboardEvent) => {
+      if (event.key.toLowerCase() === 'k' && (event.metaKey || event.ctrlKey)) {
+        event.preventDefault()
+        input.current?.focus()
+        input.current?.select()
       }
     }
     document.addEventListener('keydown', down)
     return () => document.removeEventListener('keydown', down)
   }, [])
 
-  // Search function
-  const performSearch = useCallback(async (searchQuery: string) => {
-    if (!searchQuery.trim()) {
-      setResults([])
-      return
-    }
-
-    setIsLoading(true)
-    const supabase = createClient()
-    const searchResults: SearchResult[] = []
-    const q = searchQuery.trim().toLowerCase()
-
-    try {
-      // Run all queries in parallel
-      const [coursesRes, classesRes, teachersRes, stylesRes] = await Promise.allSettled([
-        supabase
-          .from('courses')
-          .select('id, title, title_es, slug, teacher_name, instrument')
-          .or(`title.ilike.%${searchQuery}%,title_es.ilike.%${searchQuery}%`)
-          .eq('is_published', true)
-          .limit(3),
-        supabase
-          .from('classes')
-          .select('id, title, title_es, section:course_sections(id, course:courses(id, slug, title, title_es))')
-          .or(`title.ilike.%${searchQuery}%,title_es.ilike.%${searchQuery}%`)
-          .limit(3),
-        supabase
-          .from('teachers')
-          .select('id, name, instrument, instrument_es')
-          .ilike('name', `%${searchQuery}%`)
-          .limit(3),
-        supabase
-          .from('musical_styles')
-          .select('id, name, name_es, slug, countries(name, name_es)')
-          .or(`name.ilike.%${searchQuery}%,name_es.ilike.%${searchQuery}%`)
-          .limit(3),
-      ])
-
-      // Process courses
-      if (coursesRes.status === 'fulfilled' && coursesRes.value.data) {
-        coursesRes.value.data.forEach((course: any) => {
-          searchResults.push({
-            id: course.id,
-            title: pick(locale, course.title, course.title_es) ?? course.title,
-            type: 'course',
-            href: `/dashboard/course/${course.slug}`,
-            subtitle:
-              [course.teacher_name, instrumentLabel(course.instrument, locale)].filter(Boolean).join(' · ') ||
-              undefined,
-          })
-        })
-      }
-
-      // Process classes (lessons)
-      if (classesRes.status === 'fulfilled' && classesRes.value.data) {
-        classesRes.value.data.forEach((cls: any) => {
-          const course = cls.section?.course
-          if (course) {
-            searchResults.push({
-              id: cls.id,
-              title: pick(locale, cls.title, cls.title_es) ?? cls.title,
-              type: 'lesson',
-              href: `/dashboard/course/${course.slug || course.id}`,
-              subtitle: (pick(locale, course.title, course.title_es) ?? course.title) || undefined,
-            })
-          }
-        })
-      }
-
-      // Process teachers
-      if (teachersRes.status === 'fulfilled' && teachersRes.value.data) {
-        teachersRes.value.data.forEach((teacher) => {
-          localizeTeacher(teacher as Record<string, unknown>, locale)
-          searchResults.push({
-            id: teacher.id,
-            title: teacher.name,
-            type: 'teacher',
-            href: `/dashboard/teachers`,
-            subtitle: teacher.instrument || undefined,
-          })
-        })
-      }
-
-      // Process musical styles
-      if (stylesRes.status === 'fulfilled' && stylesRes.value.data) {
-        stylesRes.value.data.forEach((style: any) => {
-          searchResults.push({
-            id: style.id,
-            title: pick(locale, style.name, style.name_es) ?? style.name,
-            type: 'style',
-            href: `/dashboard/courses?style=${style.slug}`,
-            subtitle: (pick(locale, style.countries?.name, style.countries?.name_es) ?? style.countries?.name) || undefined,
-          })
-        })
-      }
-
-      // Match instruments locally
-      const matchingInstruments = SUBSCRIBABLE_INSTRUMENTS.filter(
-        (inst) => inst.toLowerCase().includes(q) || instrumentLabel(inst, locale).toLowerCase().includes(q)
-      )
-      matchingInstruments.forEach((inst) => {
-        searchResults.push({
-          id: `instrument-${inst}`,
-          title: instrumentLabel(inst, locale),
-          type: 'instrument',
-          href: `/dashboard/courses?instrument=${inst}`,
-          subtitle: t('dashboard.nav.browseCourses'),
-        })
-      })
-
-      setResults(searchResults)
-    } catch (error) {
-      console.error('Search error:', error)
-    } finally {
-      setIsLoading(false)
-    }
-  }, [locale, t])
-
-  // Debounced search
+  // One account-scoped lookup per opening. Keystrokes are matched locally
+  // so a previous network answer cannot replace a more recent search.
   useEffect(() => {
-    const timer = setTimeout(() => {
-      performSearch(query)
-    }, 300)
-    return () => clearTimeout(timer)
-  }, [query, performSearch])
+    if (!open) return
+    const controller = new AbortController()
+    const {signal} = controller
+    fetch('/api/dashboard/search?mode=' + mode, {signal, cache: 'no-store'})
+      .then(response => {
+        if (!response.ok) throw new Error('Search unavailable')
+        return response.json()
+      })
+      .then(data => { if (!signal.aborted) setDirectory(Array.isArray(data?.entries) ? data : 'error') })
+      .catch(() => { if (!signal.aborted) setDirectory('error') })
+    return () => controller.abort()
+  }, [open, locale, mode, retry])
 
-  const handleSelect = (href: string) => {
+  function close() {
     setOpen(false)
+    setDirectory(null)
     setQuery('')
+    setActive(0)
+  }
+
+  function choose(href: string) {
+    input.current?.blur()
+    close()
     router.push(href)
   }
 
-  const getIcon = (type: SearchResult['type']) => {
-    switch (type) {
-      case 'course':
-        return <BookOpen className="h-4 w-4" />
-      case 'lesson':
-        return <Music className="h-4 w-4" />
-      case 'teacher':
-        return <GraduationCap className="h-4 w-4" />
-      case 'style':
-        return <Music className="h-4 w-4" />
-      case 'instrument':
-        return <Disc3 className="h-4 w-4" />
-    }
-  }
-
-  const getGroupLabel = (type: SearchResult['type']) => {
-    switch (type) {
-      case 'course':
-        return t('dashboard.header.search.groups.courses')
-      case 'lesson':
-        return t('dashboard.header.search.groups.lessons')
-      case 'teacher':
-        return t('dashboard.header.search.groups.teachers')
-      case 'style':
-        return t('dashboard.header.search.groups.styles')
-      case 'instrument':
-        return t('dashboard.header.search.groups.instruments')
-    }
+  function move(delta: number) {
+    const next = (active + delta + results.length) % results.length
+    setActive(next)
+    document.getElementById(id + '-' + next)?.scrollIntoView?.({block: 'nearest'})
   }
 
   return (
-    <>
-      <button
-        onClick={() => setOpen(true)}
-        aria-label={t('dashboard.header.search.placeholder')}
-        className="relative flex h-9 w-9 items-center justify-center rounded-lg border border-input bg-card text-muted-foreground transition-colors hover:border-foreground/25 hover:text-foreground md:w-56 md:justify-start md:px-3"
-      >
-        <Search className="h-4 w-4 md:mr-2" />
-        <span className="hidden text-sm md:inline-flex">
-          {t('dashboard.header.search.placeholderShort')}
-        </span>
-        <kbd
-          suppressHydrationWarning
-          className="pointer-events-none absolute right-2 top-1/2 hidden h-5 -translate-y-1/2 select-none items-center rounded border border-border bg-background px-1.5 text-[10px] font-medium text-muted-foreground md:inline-flex"
-        >
-          {isMac ? '⌘K' : 'Ctrl K'}
-        </kbd>
-      </button>
-
-      <CommandDialog open={open} onOpenChange={setOpen}>
-        <div className="flex items-center border-b border-border px-4 py-3">
-          <Search className="h-5 w-5 text-muted-foreground mr-3" />
-          <input
-            placeholder={t('dashboard.header.search.placeholder')}
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            className="flex-1 bg-transparent text-foreground placeholder:text-muted-foreground outline-none text-base"
-            autoFocus
-          />
-          {query && (
-            <button
-              onClick={() => setQuery('')}
-              className="text-muted-foreground hover:text-foreground text-sm"
-            >
-              {t('dashboard.header.search.clear')}
-            </button>
-          )}
+    <div role="search" className={cn('relative', open && 'max-md:absolute max-md:inset-x-2 max-md:top-2 max-md:z-50')}
+      onBlur={event => {if (!event.currentTarget.contains(event.relatedTarget)) close()}}>
+      <div className={cn('relative flex h-9 items-center overflow-hidden rounded-lg border bg-card text-sm',
+        open ? 'w-full border-primary ring-2 ring-primary/15 md:w-56' : 'w-9 border-input hover:border-foreground/25 md:w-56')}>
+        <Search aria-hidden className="pointer-events-none absolute left-2.5 size-4 text-muted-foreground" />
+        <input ref={input} role="combobox" autoComplete="off" spellCheck={false} maxLength={120}
+          aria-label={t(key + 'placeholder')} aria-autocomplete="list" aria-expanded={open}
+          aria-controls={open ? id : undefined} aria-activedescendant={results[active] ? id + '-' + active : undefined}
+          placeholder={open ? (es ? 'Cursos y clases' : 'Courses and lessons') : t(key + 'placeholderShort')}
+          value={query} onFocus={() => setOpen(true)}
+          onChange={event => {setQuery(event.target.value); setActive(0); setOpen(true)}}
+          onKeyDown={event => {
+            if (event.nativeEvent.isComposing) return
+            if (event.key === 'Escape') {event.preventDefault(); input.current?.blur(); close()}
+            if (!results.length) return
+            if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+              event.preventDefault()
+              move(event.key === 'ArrowDown' ? 1 : -1)
+            }
+            if (event.key === 'Enter' && results[active]) {event.preventDefault(); choose(results[active].href)}
+          }}
+          className={cn('h-full min-w-0 w-full bg-transparent pl-9 text-base text-foreground outline-none md:text-sm',
+            open ? 'pr-10' : 'md:pr-14 max-md:placeholder:text-transparent')} />
+        {open ? (
+          <button type="button" aria-label={query ? t(key + 'clear') : es ? 'Cerrar búsqueda' : 'Close search'}
+            onMouseDown={event => event.preventDefault()}
+            onClick={() => {
+              if (query) {setQuery(''); setActive(0); input.current?.focus()}
+              else {input.current?.blur(); close()}
+            }}
+            className="absolute right-0 grid size-9 place-items-center text-muted-foreground hover:text-primary">
+            <X className="size-4" aria-hidden />
+          </button>
+        ) : (
+          <kbd className="pointer-events-none absolute right-2 hidden rounded border bg-background px-1.5 text-[10px] text-muted-foreground md:inline-flex">
+            {isMac ? '⌘K' : 'Ctrl K'}
+          </kbd>
+        )}
+      </div>
+      {open && (
+        <div className="absolute right-0 top-full z-50 mt-2 max-h-[min(65dvh,30rem)] w-full overflow-y-auto overscroll-contain rounded-xl border border-border bg-popover p-1.5 text-sm text-popover-foreground shadow-xl md:w-[25rem]">
+          <p className="px-3 py-2 text-xs leading-relaxed text-muted-foreground">
+            {es ? 'Busca en todo el catálogo y en los módulos y clases a los que tienes acceso.' : 'Search the entire catalog and the modules and lessons you can access.'}
+          </p>
+          <div role="status" className="text-sm">
+            {directory === 'error' || directory?.incomplete ? (
+              <div className="px-3 py-2">
+                {es ? 'No se pudo cargar toda la búsqueda.' : 'Some results could not be loaded.'}{' '}
+                <button type="button" className="font-medium text-primary underline"
+                  onMouseDown={event => event.preventDefault()}
+                  onClick={() => {setDirectory(null); setRetry(x => x+1); input.current?.focus()}}>
+                  {es ? 'Reintentar' : 'Retry'}
+                </button>
+              </div>
+            ) : query.trim() && !directory ? (
+              <div className="flex items-center gap-2 px-3 py-3"><Loader2 className="size-4 animate-spin text-primary" />{t(key + 'searching')}</div>
+            ) : query.trim() && !results.length ? (
+              <p className="break-words px-3 py-3">{t(key + 'noResults', {query})}</p>
+            ) : null}
+          </div>
+          <div role="listbox" id={id} aria-label={es ? 'Resultados' : 'Results'}>
+            {results.map(({href, type, title, subtitle}, index) => {
+              const Icon = icons[type]
+              return (
+                <div key={href} role="presentation">
+                  {results[index - 1]?.type !== type && (
+                    <div role="presentation" className="px-3 pb-1 pt-2 text-xs font-semibold text-primary">{labels[type]}</div>
+                  )}
+                  <div role="option" id={id + '-' + index} aria-selected={active === index}
+                    onMouseDown={event => event.preventDefault()} onMouseMove={() => setActive(index)}
+                    onClick={() => choose(href)}
+                    className="flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 aria-selected:bg-primary/10">
+                    <Icon className="size-4 shrink-0 text-primary" aria-hidden />
+                    <div className="min-w-0">
+                      <div className="font-medium">{title}</div>
+                      {subtitle && <div className="text-xs text-muted-foreground">{subtitle}</div>}
+                    </div>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
         </div>
-        <CommandList className="max-h-[400px] p-2">
-          {isLoading && (
-            <div className="py-12 text-center">
-              <Loader2 className="h-6 w-6 animate-spin mx-auto mb-3 text-primary" />
-              <p className="text-sm text-muted-foreground">{t('dashboard.header.search.searching')}</p>
-            </div>
-          )}
-          {!isLoading && query && results.length === 0 && (
-            <div className="py-12 text-center">
-              <p className="text-sm text-muted-foreground">{t('dashboard.header.search.noResults', { query })}</p>
-            </div>
-          )}
-          {!isLoading && results.length > 0 && (
-            <>
-              {(['course', 'lesson', 'teacher', 'style', 'instrument'] as const).map((type) => {
-                const typeResults = results.filter((r) => r.type === type)
-                if (typeResults.length === 0) return null
-                return (
-                  <CommandGroup key={type} heading={getGroupLabel(type)} className="mb-2">
-                    {typeResults.map((result) => (
-                      <CommandItem
-                        key={result.id}
-                        value={result.title}
-                        onSelect={() => handleSelect(result.href)}
-                        className="cursor-pointer rounded-lg px-3 py-2.5 hover:bg-primary/10 data-[selected=true]:bg-primary/10"
-                      >
-                        <div className="flex items-center gap-3 w-full">
-                          <div className="flex-shrink-0 w-8 h-8 rounded-md bg-primary/10 flex items-center justify-center text-primary">
-                            {getIcon(result.type)}
-                          </div>
-                          <div className="flex-1 min-w-0">
-                            <p className="font-medium truncate">{result.title}</p>
-                            {result.subtitle && (
-                              <p className="text-xs text-muted-foreground truncate">{result.subtitle}</p>
-                            )}
-                          </div>
-                        </div>
-                      </CommandItem>
-                    ))}
-                  </CommandGroup>
-                )
-              })}
-            </>
-          )}
-          {!isLoading && !query && (
-            <div className="py-12 text-center">
-              <Search className="h-10 w-10 mx-auto mb-4 text-muted-foreground/50" />
-              <p className="text-sm text-muted-foreground">{t('dashboard.header.search.hint')}</p>
-            </div>
-          )}
-        </CommandList>
-      </CommandDialog>
-    </>
+      )}
+    </div>
   )
 }
