@@ -3,10 +3,35 @@ import React,{act} from 'react'
 import {createRoot} from 'react-dom/client'
 import {expect,it,vi} from 'vitest'
 import {lessonNote} from '@/lib/solfeo/notes'
-import {AppliedClefs} from '../applied-clefs'
+import {AppliedClefs,MiddleCPositions} from '../applied-clefs'
 const audio=vi.hoisted(()=>({play:vi.fn(),stop:vi.fn(),active:null as number|null,playing:false}))
 vi.mock('../use-note-demonstration',()=>({useNoteDemonstration:()=>audio}))
 vi.mock('../use-book-translation',()=>({useBookTranslation:()=>({es:true,t:(s:string)=>s})}))
+it('compares middle C on five lines with equally sized clefs and aligned guides',async()=>{
+ Object.assign(globalThis,{React,IS_REACT_ACT_ENVIRONMENT:true})
+ const host=document.createElement('div'),root=createRoot(host)
+ try{
+  await act(async()=>root.render(<MiddleCPositions settings={{}}/>))
+  const clefs=host.querySelectorAll('svg[data-standard-staff] text[font-family="AppliedBravura"]')
+  expect(clefs).toHaveLength(5)
+  for(const [i,clef] of Array.from(clefs).entries()){
+   const y=110-12*i
+   expect(clef.textContent).toBe('\uE05C')
+   expect(clef.getAttribute('font-size')).toBe('48')
+   expect(Number(clef.getAttribute('y'))).toBe(y)
+   if(i>0){
+    const previousTarget=clefs[i-1].parentElement!.querySelector('[role="button"] rect')!
+    expect(Number(previousTarget.getAttribute('x'))+Number(previousTarget.getAttribute('width'))).toBeLessThan(Number(clef.getAttribute('x')))
+   }
+   const group=clef.parentElement!
+   expect(group.querySelector('path[transform^="translate("]')?.getAttribute('transform'))
+    .toContain(`translate(${Number(clef.getAttribute('x'))+8} ${y})`)
+   await act(async()=>{group.querySelector('[role="button"]')!.dispatchEvent(new MouseEvent('click',{bubbles:true}))})
+   expect(audio.play.mock.lastCall![0][0].frequency).toBe(lessonNote('C4').frequency)
+  }
+ }finally{await act(async()=>root.unmount())}
+})
+
 it('preserves eight complete bars, independent releases, clef changes and playable black keys',async()=>{
  Object.assign(globalThis,{React,IS_REACT_ACT_ENVIRONMENT:true})
  const host=document.createElement('div'),root=createRoot(host)

@@ -64,12 +64,15 @@ export function MiddleCPositions({settings}:{settings:DemonstrationSettings}){
     <style>{"svg{--clef-reference:#268162}.dark svg{--clef-reference:#89d4b6}@font-face{font-family:AppliedBravura;src:url('/fonts/notation/bravura.woff2')}"}</style>
     {lines.map(line=><path key={line} d={`M8 ${110-(line-1)*12}H810`} stroke="currentColor" opacity=".65"/>)}
     {lines.map((line,i)=>{
-     const left=8+i*160, y=110-i*12, noteX=left+(i===0?101:75)
+     const left=8+i*160, y=110-i*12, noteX=left+(i===0?94:75)
+     // All five lines are the subject of the comparison. Leave room for a
+     // full-size C clef before each barline, including the clef's right curl.
+     const clefX=i===0?left+4:left-39
      const lit=player.active===0&&pitch==='C4'&&(selectedLine===null||selectedLine===line)
      return <g key={line}>
-      <text x={i===0?left+4:left-30} y={y} fontFamily="AppliedBravura" fontSize={i===0?48:36}>{glyphs.C}</text>
+      <text x={clefX} y={y} fontFamily="AppliedBravura" fontSize="48">{glyphs.C}</text>
       {i===0&&<TimeSignature x={left+53} top={62} meter="4/4"/>}
-      <Guide x={left+60} y={23} toX={i===0?left+12:left-23} toY={y} label={es?`Do · ${line}.ª línea`:`C · line ${line}`}/>
+      <Guide x={clefX+56} y={23} toX={clefX+8} toY={y} label={es?`Do · ${line}.ª línea`:`C · line ${line}`}/>
       {lit&&<Guide green active x={noteX} y={142} toX={noteX} toY={y+9} label={name('C4',es)}/>}
       <g role="button" tabIndex={0} className="cursor-pointer" aria-label={es?`Tocar do4 en la ${line}.ª línea`:`Play middle C on line ${line}`}
        onClick={()=>audition('C4',line)} onKeyDown={event=>{
