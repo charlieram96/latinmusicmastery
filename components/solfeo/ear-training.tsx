@@ -22,7 +22,7 @@ import {useNoteDemonstration,type DemonstrationSettings} from './use-note-demons
 import {PracticeCompletionButton,PracticeSkipContext,usePracticeRounds} from './practice-completion-button'
 import {earRoutines} from '@/lib/solfeo/ear-routines'
 import {BeatGame,FieldGame,KeyCard,MovingStaff} from './ear-games'
-import {drawRounds,guidedOptions,path,skills,type Skill,type Options,type Challenge} from '@/lib/solfeo/ear-path'
+import {blindFieldGame,drawRounds,guidedOptions,path,skills,type Skill,type Options,type Challenge} from '@/lib/solfeo/ear-path'
 import {remember} from './ear-progress'
 import studio from './ear-studio.module.css'
 import {SkillMark,familyStyle} from './ear-stage'
@@ -203,7 +203,7 @@ export function Workshop({number=0,index=2,skill,options=guidedOptions(number),o
       const batch=drawRounds(skill,options,number)
       if(skill==='name'&&number>=5&&number<=16){
         const ranked=duePitches(shuffled(options.notes).map(p=>p+'4'))
-        batch.forEach((c,i)=>{c.pitches=[ranked[i%ranked.length]]})
+        batch.forEach((c,i)=>{c.pitches=[ranked[i]]})
       }
       setRounds(batch)
       return
@@ -223,7 +223,7 @@ export function Workshop({number=0,index=2,skill,options=guidedOptions(number),o
   }
   const heading=special?title:title+' · '+(round+1)+' / '+rounds.length
   const last=round===rounds.length-1
-  const board=skill==='field'?<FieldGame done={finish} blind={number===19}/>:special?<BeatGame echo={skill==='rhythm'} done={finish}/>:<PracticeSkipContext.Provider value={number?skip:undefined}><progress aria-label={es?'Recorrido':'Progress'} className={studio.bar} value={round} max={rounds.length}/><EarRound octave={options.octave} skill={skill} key={round} cue={rounds[round]} practice={practice} last={last} next={advance}/></PracticeSkipContext.Provider>
+  const board=skill==='field'?<FieldGame done={finish} blind={blindFieldGame(number)}/>:special?<BeatGame echo={skill==='rhythm'} done={finish}/>:<PracticeSkipContext.Provider value={number?skip:undefined}><progress aria-label={es?'Recorrido':'Progress'} className={studio.bar} value={round} max={rounds.length}/><EarRound octave={options.octave} skill={skill} key={round} cue={rounds[round]} practice={practice} last={last} next={advance}/></PracticeSkipContext.Provider>
   return kids?<GardenFrame title={heading} detail={detail} mascotMessage={es?'Escucha y compara.':'Listen and compare.'}>{board}</GardenFrame>:
     <section className={s.sheet}><h2>{heading}</h2><p>{detail}</p>{board}</section>
 }
@@ -240,7 +240,7 @@ export function EarQuiz({questions,classId,nextHref}:{questions:QuizQuestion[];c
   const number=Number(classId.slice(-2))
   const [observer,setObserver]=useState(()=>tracker(number))
   const draw=()=>shuffled(questions).map((q,order_index)=>({...q,order_index}))
-  const [trial,setTrial]=useAchievementReturnState('ear-quiz:v3:'+classId+(es?'-es':'-en'),draw)
+  const [trial,setTrial]=useAchievementReturnState('ear-quiz:v4:'+classId+(es?'-es':'-en'),draw)
   return <EarTracker.Provider value={observer}>
     <p className="mb-3 text-center text-sm">{es?'Escucha el modelo antes de responder. Intenta hacerlo sin tocar el Do de referencia.':'Listen before answering. Try without playing the reference C.'}</p>
     <QuizRunner classItemId={classId+'-quiz'} questions={trial} nextHref={nextHref}

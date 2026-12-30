@@ -165,7 +165,7 @@ export const earRoutines:Routine[][]=[
   [
     repeat(['Guarda el Do','Keep C in memory'],
       'Escucha el Do hasta que se apague y continúa el sonido con tu voz en un registro cómodo.',
-      'Listen as C fades and carry the sound on with your voice in a comfortable register.','C4 C5 C4',{timbre:'random'}),
+      'Listen as C fades and carry the sound on with your voice in a comfortable register.','C4 C5',{timbre:'random'}),
     hear(['Regreso al centro','Return to the center'],
       'Canta el Do que abre y cierra cada grupo. Deja que la nota intermedia suene sola.',
       'Sing the C that opens and closes each group. Let the middle pitch sound on its own.',
@@ -180,7 +180,7 @@ export const earRoutines:Routine[][]=[
       'C4 C#4 B3 D4 C5'),
     recall(['Do sin ayuda','C without a cue'],
       'Imagina el Do indicado. Cántalo sin deslizar la voz desde otra altura, en una octava cómoda.',
-      'Imagine the indicated C. Sing it directly in a comfortable octave without sliding in from another pitch.','C4 C5 C4'),
+      'Imagine the indicated C. Sing it directly in a comfortable octave without sliding in from another pitch.','C4 C5'),
   ],
   // 5–9. Cumulative natural notes
   naturalGroup(['Do y Sol','C and G'],'C4 G4 C5',
@@ -423,7 +423,7 @@ export const earRoutines:Routine[][]=[
       'A3 C4 E4|D4 F#4 A4|E4 G4 B4|C4 Eb4 G4',{chord:true}),
     hear(['La tercera interior','The inner third'],'El Do y el Sol se mantienen. Aísla y canta la nota intermedia.',
       'C and G stay in place. Isolate and sing the middle pitch.',
-      'C4 E4 G4|C4 Eb4 G4|C4 E4 G4|C4 Eb4 G4',{chord:true,timbre:'random'}),
+      'C4 E4 G4|C4 Eb4 G4',{chord:true,timbre:'random'}),
     hear(['Tríada en inversiones','Triad inversions'],'Localiza el Do de cada acorde. Canta las tres notas comenzando por el bajo.',
       'Find C in each chord. Sing all three notes starting with the bass.',
       'C4 E4 G4|E4 G4 C5|G3 C4 E4',{chord:true}),

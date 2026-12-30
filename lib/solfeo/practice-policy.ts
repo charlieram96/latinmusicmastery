@@ -1,13 +1,49 @@
 import type {QuizQuestion} from '@/types/modules'
 import type {ManualPage} from '@/components/solfeo/manual-book-page'
 
+/** Compare what the learner sees and hears, independent of the ordering of distractors. */
+export function questionKey(q:QuizQuestion){
+ const prompt=(q.question_es||q.question).normalize('NFC').toLowerCase().replace(/[¿?.,]/g,'').replace(/\s+/g,' ').trim()
+ const options=(q.options_es??q.options??{}) as Record<string,unknown>
+ const {choices,...task}=options
+ const right=Array.isArray(choices)?choices.find(c=>c.id===q.correct_answer):undefined
+ const answer=right?.text??q.correct_answer
+ return JSON.stringify([prompt,q.question_type,q.audio_url,q.image_url,task,answer])
+}
+
 /** Exercises rehearse; all assessed questions belong to the single class quiz. */
 export function mergePracticeQuestions(quiz:QuizQuestion[],practice:QuizQuestion[]){
  const seen=new Set<string>()
  return [...quiz,...practice].filter(q=>{
-  const key=(q.question_es||q.question).normalize('NFD').replace(/[\u0300-\u036f¿?.,]/g,'').toLowerCase().replace(/\s+/g,' ').trim()
-  if(seen.has(key))return false;seen.add(key);return true
- }).map((q,i)=>({...q,order_index:i}))
+  const key=questionKey(q)
+  if(seen.has(key))return false
+  seen.add(key)
+  return true
+ }).map((q,i)=>q.order_index===i?q:{...q,order_index:i})
+}
+
+// The imported interval worksheets share a review bank. Assign each review
+// to its first class before localization, keeping different recordings intact.
+export function intervalReview(store:Record<string,QuizQuestion[]>,id:string){
+ const rows=store[id+'-exercise']??[]
+ const match=id.match(/^(.*-m03-c0)([789])$/)
+ if(!match)return rows
+ const prior=new Set<string>()
+ for(let n=6;n<Number(match[2]);n++){
+  for(const q of store[match[1]+n+'-exercise']??[])prior.add(questionKey(q))
+ }
+ return rows.filter(q=>!prior.has(questionKey(q)))
+}
+
+// Two identical eight-bar scores occur in both 7.4 and 7.5. Split them
+// between the lessons, retaining a model for each technique and the trace.
+export function practicePages(pages:ManualPage[],id:string,translate:(s:string)=>string){
+ const duplicate=id.endsWith('-m08-c04')?'Rutina 6 · Ligadura de articulación y ejecución legato':
+  id.endsWith('-m08-c05')?'Rutina 1 · Fraseo':undefined
+ if(!duplicate||pages.length!==9||!pages.some(p=>p.title===duplicate))return pages
+ return pages.filter(p=>p.title!==duplicate).map((page,i)=>({
+  ...page,title:translate(page.title).replace(/^(Rutina|Routine) \d+/,(_,label)=>label+' '+(i+1)),
+ }))
 }
 const routines:Record<string,[string,string]>={
  '12.8':['Repasa las partituras de integración: marca el pulso, lee las notas, entona cada frase y repítela lentamente. Practica por separado el ritmo y la afinación antes de reunirlos. Las preguntas de evaluación están en Quiz.','Review the integration scores: keep the pulse, read the notes, sing each phrase and repeat slowly. Practice rhythm and pitch separately before combining them. Assessment questions are in Quiz.'],

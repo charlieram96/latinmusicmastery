@@ -31,13 +31,23 @@ describe('ear training',()=>{
       }
     }
   })
+  it('does not reuse the same listening question across guided quizzes in either language',()=>{
+    for(const es of [true,false]){
+      const rows=earSection().classes.slice(0,31).flatMap(({id},i)=>earQuestions(id,i+1,es))
+      const keys=rows.map(q=>JSON.stringify([q.question,quizCue(q),q.correct_answer]))
+      expect(new Set(keys).size).toBe(rows.length)
+    }
+  })
   it('grades a unique correct choice in each quiz and in the final exam',()=>{
     for(const es of [true,false])earSection().classes.forEach(({id},i)=>{
       expect(hasVocalLesson(id)).toBe(true)
       const questions=earQuestions(id,i+1,es)
-      expect(questions.length).toBeGreaterThanOrEqual(8)
+      const reduced:Record<number,number>={4:5,5:4,6:3,7:5,8:7,9:7,15:4,19:17,31:20}
+      if(reduced[i+1])expect(questions).toHaveLength(reduced[i+1])
+      else expect(questions.length).toBeGreaterThanOrEqual(8)
+      expect(new Set(questions.map(q=>JSON.stringify(quizCue(q)))).size).toBe(questions.length)
+      expect(questions.map(q=>q.order_index)).toEqual(questions.map((_,j)=>j))
       if(i===2)expect(new Set(questions.map(q=>pitchClass(quizCue(q).pitches[0]))).size).toBe(12)
-      if(i===18)expect(questions).toHaveLength(20)
       if(i===31)expect(questions).toHaveLength(36)
       expect(shuffled(questions).map(q=>q.id).sort()).toEqual(questions.map(q=>q.id).sort())
       questions.forEach(q=>{

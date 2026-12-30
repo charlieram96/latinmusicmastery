@@ -26,7 +26,7 @@ import {ledgerPractices} from './ledger-practice'
 import {durationPractices} from './duration-practice'
 import {durationQuestions} from '@/lib/solfeo/duration-activities'
 import {rhythmPractices} from './rhythm-writing-practice'
-import {mergePracticeQuestions,routinePages,transferredPracticeQuestions} from '@/lib/solfeo/practice-policy'
+import {mergePracticeQuestions,practicePages,routinePages,transferredPracticeQuestions} from '@/lib/solfeo/practice-policy'
 import {StaffPractice} from './staff-practice'
 import {OctaveReferencePage,PianoReferences} from './octave-reference'
 import { RhythmHistory } from './rhythm-history'
@@ -47,7 +47,7 @@ import {bookText,bookQuestions} from '@/lib/solfeo/book-translation'
 import { LessonNarration } from '@/components/lesson-narration/lesson-narration'
 import styles from './first-document-lesson.module.css'
 import bookStyles from './manual-book-page.module.css'
-import { useContext, useEffect, useLayoutEffect, useRef, useState, type ComponentType } from 'react'
+import { useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentType } from 'react'
 import { CourseTool } from '@/components/course/course-tool'
 import { useBookTrail, useCourseNavigation } from '@/components/course/course-navigation'
 import { ActivityStrip, KindIcon } from '@/components/course/activity-strip'
@@ -73,9 +73,14 @@ import { LocalLessonCommunity } from './local-lesson-community'
 export type CourseBookLesson={chromaticPractice?:boolean;dictationPracticeOnly?:boolean;favorite?:{bpm:number;beats:number};courseFarewell?:boolean;noQuiz?:boolean;replaceLegacyQuiz?:boolean;sharedPlaybackControls?:boolean;assessmentIntroduction?:{es:string;en:string};id:string;module:number;displayModule?:number;chapterModule?:number;number:number;displayNumber?:number;title:string;pages:ManualPage[];practice:ManualPage[];vectors:Record<string,Vector>;nextHref:string;nextLessonTitle?:string;previousLesson?:{title:string;href:string};exam?:boolean;independentQuestions?:boolean;lessonOnly?:boolean;includeManualPractice?:boolean;practicePerTab?:boolean;questions?:import('@/lib/solfeo/course-assessment').CourseQuestion[];appendices?:ManualPage[]}
 
 /** Class 1 experiment: actual interactive pages, without any video transport. */
-export function FirstSolfeoDocumentLesson({resume,nextHref:nextHrefOverride,exercise=false,headerContext,lessonNumber=1,questions,book,initialTab,childFriendly=false,renderPage:PageRenderer,renderCover:CoverRenderer,renderPractice:PracticeRenderer,practiceRenderers,renderQuiz:QuizRenderer,exerciseQuestions=[],authoredActivities=false}:{resume?:{activity:string;page:number};authoredActivities?:boolean;nextHref?:string;practiceRenderers?:ComponentType<{onComplete:()=>void}>[];renderCover?:ComponentType<{complete:boolean}>;renderPractice?:ComponentType<{onComplete:()=>void}>;renderQuiz?:ComponentType<{questions:QuizQuestion[];classId:string;nextHref:string}>;childFriendly?:boolean;renderPage?:ComponentType<{page:ManualPage;settings:import('./use-note-demonstration').DemonstrationSettings&{volume?:number}}>;exerciseQuestions?:QuizQuestion[];exercise?:boolean;headerContext?:LessonHeaderContext;lessonNumber?:number;questions?:QuizQuestion[];book?:CourseBookLesson;initialTab?:number}) {
+export function FirstSolfeoDocumentLesson({resume,nextHref:nextHrefOverride,exercise=false,headerContext,lessonNumber=1,questions,book:sourceBook,initialTab,childFriendly=false,renderPage:PageRenderer,renderCover:CoverRenderer,renderPractice:PracticeRenderer,practiceRenderers,renderQuiz:QuizRenderer,exerciseQuestions=[],authoredActivities=false}:{resume?:{activity:string;page:number};authoredActivities?:boolean;nextHref?:string;practiceRenderers?:ComponentType<{onComplete:()=>void}>[];renderCover?:ComponentType<{complete:boolean}>;renderPractice?:ComponentType<{onComplete:()=>void}>;renderQuiz?:ComponentType<{questions:QuizQuestion[];classId:string;nextHref:string}>;childFriendly?:boolean;renderPage?:ComponentType<{page:ManualPage;settings:import('./use-note-demonstration').DemonstrationSettings&{volume?:number}}>;exerciseQuestions?:QuizQuestion[];exercise?:boolean;headerContext?:LessonHeaderContext;lessonNumber?:number;questions?:QuizQuestion[];book?:CourseBookLesson;initialTab?:number}) {
  const frame=useCourseNavigation()
  const {locale,t}=useTranslation(),es=locale==='es'
+ const book=useMemo(()=>{
+  if(!sourceBook?.practicePerTab)return sourceBook
+  const practice=practicePages(sourceBook.practice,sourceBook.id,title=>bookText(title,locale))
+  return practice===sourceBook.practice?sourceBook:{...sourceBook,practice}
+ },[sourceBook,locale])
  const courseSequence=useContext(CourseSequenceContext)
  const resolvedPractices=book?.chromaticPractice?[ChromaticPractice]:practiceRenderers??(((book?.module??1)===1&&(book?.number??lessonNumber)===3)?clefPractices:((book?.module??1)===1&&(book?.number??lessonNumber)===4)?ledgerPractices:((book?.module??1)===1&&(book?.number??lessonNumber)===5)?rhythmPractices:((book?.module??1)===1&&(book?.number??lessonNumber)===6)?durationPractices:undefined)
  const dictations=book?.courseFarewell?null:lessonDictations(book?.displayModule??book?.module??1,book?.displayNumber??book?.number??lessonNumber)
@@ -104,7 +109,8 @@ export function FirstSolfeoDocumentLesson({resume,nextHref:nextHrefOverride,exer
  const last=pageTitles.length-1
  const completionPage=continuous?-1:last
  const introPage=hasCover?0:-1
- const baseQuestions=book?.replaceLegacyQuiz?courseQuestions(book,locale):authoredActivities?(questions??[]):book?.module===2&&book.number===1?(questions??[]):((book?.module??1)===1&&(book?.number??lessonNumber)===6)?durationQuestions(es):mergePracticeQuestions(questions??(!book?bookQuestions(moduleOneQuiz(lessonNumber),locale):[]),[...exerciseQuestions,...transferredPracticeQuestions(book?.module??1,book?.number??lessonNumber,locale,classId)])
+ const bank=book?.replaceLegacyQuiz?courseQuestions(book,locale):authoredActivities?(questions??[]):book?.module===2&&book.number===1?(questions??[]):((book?.module??1)===1&&(book?.number??lessonNumber)===6)?durationQuestions(es):mergePracticeQuestions(questions??(!book?bookQuestions(moduleOneQuiz(lessonNumber),locale):[]),[...exerciseQuestions,...transferredPracticeQuestions(book?.module??1,book?.number??lessonNumber,locale,classId)])
+ const baseQuestions=mergePracticeQuestions(bank,[])
  const quizQuestions=dictations?.[3]&&!noQuiz&&!book?.dictationPracticeOnly?withPitchDictation(baseQuestions,classId,es,dictations[3]):baseQuestions
  const keys=sections.map(item=>item.tab===0?'lesson':item.tab===1?'practice:'+item.index:'quiz')
  const tracked=keys.filter((key,index)=>key==='quiz'?quizQuestions.length>0:key==='lesson'||isDictation(index-1)||!!resolvedPractices?.[index-1]||!!PracticeRenderer||hasStaffHistory||manual.practice.length>0)
@@ -112,8 +118,9 @@ export function FirstSolfeoDocumentLesson({resume,nextHref:nextHrefOverride,exer
  const startPage=start?.tab===0&&resume&&Number.isInteger(resume.page)&&resume.page>0&&resume.page<=last+1?resume.page-1:0
  const returnKey = `lesson:${book?.id??lessonNumber}`
  const [savedPage,setPage]=useAchievementReturnState(`${returnKey}:page`,startPage),[tab,setTab]=useAchievementReturnState(`${returnKey}:tab`,start?.tab??initialTab??(exercise?1:0)),[practiceComplete,setPracticeComplete]=useAchievementReturnState(`${returnKey}:complete`,false)
- const [practiceIndex,setPracticeIndex]=useAchievementReturnState(`${returnKey}:practice`,start?.index??0)
+ const [savedPracticeIndex,setPracticeIndex]=useAchievementReturnState(`${returnKey}:practice`,start?.index??0)
  const [sectionVisit,setSectionVisit]=useState(0)
+ const practiceIndex=Math.min(savedPracticeIndex,Math.max(0,practiceCount-1))
  const ActivePractice=resolvedPractices?.[practiceIndex]??(((book?.module??1)===1&&(book?.number??lessonNumber)===2)?StaffPractice:PracticeRenderer)
  const page=Math.min(savedPage,last)
  const sectionIndex=tab===0?0:tab===1?practiceIndex+1:practiceCount+tab-1

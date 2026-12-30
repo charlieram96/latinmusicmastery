@@ -84,6 +84,13 @@ export function quizCue(q:QuizQuestion){
 export function relativeMinor(scale:string[]){
   return scale.slice(5,7).map(p=>p.slice(0,-1)+(Number(p.slice(-1))-1)).concat(scale.slice(0,6))
 }
+// As the pitch set grows, change the sound of the whole quiz, never the
+// instrument for just the new note (which would give away the answer).
+const quizTimbre:Record<number,string>={
+  5:'vibraphone',6:'harp',7:'clarinet',8:'marimba',9:'marimba',10:'violin',11:'oboe',12:'soprano-sax',
+  13:'viola',14:'flute',16:'electric',17:'clarinet',18:'grand',19:'random',
+  22:'sine',23:'guitar',31:'random',
+}
 function quizItems(n:number):EarCue[]{
   if(n===32)return [
     ...quizItems(3),...quizItems(18).slice(0,4),...quizItems(19).slice(0,6),
@@ -92,27 +99,33 @@ function quizItems(n:number):EarCue[]{
   ]
   if(chords[n])return chords[n].map(pitches=>({pitches,chord:true}))
   if(phrases[n])return phrases[n].map(pitches=>({pitches,bpm:n===30?135:100}))
-  if(n===2)return [...quizItems(3).filter((_,i)=>i%3===0),...quizItems(1).slice(4)]
+  if(n===2)return [
+    ...['C5','D#4','F#4','A4'].map(p=>({pitches:[p],timbre:'organ',bpm:75})),
+    ...['E4 G4','A4 F4','G4 G4','B4 C5','F4 Eb4'].map(pair=>({pitches:pair.split(' ')})),
+  ]
   if(n===1)return ['C4 G4','E4 C4','F#4 F#4','Bb4 A4','D4 Eb4','C5 C5','Db4 C4','G4 Ab4','F4 F4'].map(pair=>({pitches:pair.split(' ')}))
   if(n===21)return [-25,0,25,15,-15,0,0,35,-35].map((cents,i)=>({pitches:Array(2).fill(['A4','E4','D4'][i%3]),cents,timbre:'sine'}))
   if(n===25)return ['C4','F#4','B4','Eb4','A4','D4','Bb4','E4'].map((p,i)=>({pitches:[p,'G4',i%2?pitchAt(lessonNote(p).midi+1):p],gap:3,interference:true}))
   const pool=earPool(n)
-  const count=n===19?20:n===31?24:n===4?8:n===18?12:Math.max(pool.length,8)
+  if(n===15)return [majorScale('C',0),relativeMinor(majorScale('E',-3)),relativeMinor(majorScale('F',-1)),majorScale('D',2)].map(pitches=>({pitches}))
+  const count=n===19?20:n===31?24:n===4?6:n===5?5:n===18?12:pool.length
   return Array.from({length:count},(_,i)=>{
-    if(n===15&&i<4){
-      const scales=[majorScale('C',0),relativeMinor(majorScale('E',-3)),relativeMinor(majorScale('F',-1)),majorScale('D',2)]
-      return {pitches:scales[i]}
-    }
-    const pc=n===4?['C','B','C','C#','C','D','C','B'][i]:pool[i%pool.length]
-    const octave=n===18?[3,4,5][i%3]:[17,19,31].includes(n)?[4,5,3,4,3][i%5]:[4,5,9].includes(n)&&i%3===1?5:4
+    const pc=n===4?['C','B','C','C#','C','D'][i]:pool[i%pool.length]
+    const octave=n===18?[3,4,5][i%3]:n===17?[3,5][i%2]:[19,31].includes(n)?[4,5,3,4,3][i%5]:n===9||([4,5].includes(n)&&i%3===1)?5:4
     const pitch=n===18?['C','E','G','A'][Math.floor(i/3)]+octave:pc+octave
     return {pitches:[pitch],octave:n===18,
-      timbre:n===18?'grand':n===19||n===31?'random':n===20?(i%2?'liam':'aurielle'):undefined,
+      timbre:n===20?(i%2?'liam':'aurielle'):quizTimbre[n],
       gain:n===31?[.13,.17,.20][i%3]:undefined,bpm:n===31?[75,100,135][i%3]:75}
   })
 }
 export function earQuestions(id:string,number:number,es:boolean):QuizQuestion[]{
-  return quizItems(number).map((cue,i)=>{
+  // Keep authored IDs for saved results, numbering only the surviving rows.
+  const seen=new Set<string>()
+  return quizItems(number).flatMap<QuizQuestion>((cue,i)=>{
+    const key=JSON.stringify(cue)
+    if(seen.has(key))return []
+    const order_index=seen.size
+    seen.add(key)
     const {pitches,cents,chord,interference,octave}=cue
     const pc=pitchClass(pitches[0])
     let choices=earPool(number).map(p=>({id:p,text:classNameAt(pitchClass(p+'4'),es)}))
@@ -152,7 +165,7 @@ export function earQuestions(id:string,number:number,es:boolean):QuizQuestion[]{
     }
     const result=choices.find(c=>c.id===answer)!.text
     const correction=cents!==undefined?result+' ('+(cents>0?'+':'')+cents+' cents)':named(pitches)
-    return {id:id+'-quiz-q'+(i+1),class_item_id:id+'-quiz',order_index:i,question_type:'audio_choice',
+    return {id:id+'-quiz-q'+(i+1),class_item_id:id+'-quiz',order_index,question_type:'audio_choice',
       options:{optionMode:'text',choices,earPitch:pitches[0],earCue:cue},question,correct_answer:answer,
       explanation:(es?'Modelo de referencia. ':'Reference model. ')+correction+'.',
       question_es:null,explanation_es:null,options_es:null,audio_url:null,image_url:null,created_at:null,updated_at:null}

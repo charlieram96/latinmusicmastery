@@ -43,17 +43,22 @@ export const skillIds=Object.keys(skills) as Skill[]
 // the source bank only. Unselected studies never create extra tabs or progress.
 export const path:[number,number,Skill][]=[
   [0,4,'field'],[0,3,'motion'],[1,3,'name'],[0,3,'recall'],
-  [0,2,'name'],[1,4,'interval'],[0,3,'pulse'],[1,4,'rhythm'],[3,4,'scale'],
+  [0,2,'name'],[1,4,'interval'],[0,3,'pulse'],[1,4,'rhythm'],[3,2,'scale'],
   [0,3,'name'],[1,3,'interval'],[2,4,'name'],[0,3,'target'],[2,4,'name'],
-  [0,1,'scale'],[0,4,'signature'],[0,3,'target'],[1,4,'name'],[0,3,'field'],[0,1,'recall'],
-  [0,4,'tuning'],[0,2,'target'],[1,4,'recall'],[0,4,'echo'],[1,3,'rhythm'],[0,3,'write'],
+  [0,1,'scale'],[1,4,'signature'],[0,3,'target'],[1,4,'name'],[0,2,'field'],[0,1,'recall'],
+  [0,4,'tuning'],[0,2,'target'],[1,4,'recall'],[0,4,'echo'],[1,3,'echo'],[0,3,'write'],
   [0,1,'voices'],[2,3,'quality'],[1,2,'inversion'],[0,2,'read'],[1,4,'voices'],
 ]
+export const blindFieldGame=(lesson:number)=>lesson===19
 export type Options={level:number;count:number;bpm:number;timbre:string;direction:'up'|'down'|'together'|'mix';octave:number;notes:string[]}
 export const defaults:Options={level:0,count:4,bpm:100,timbre:'grand',direction:'up',octave:4,notes:[]}
 export function guidedOptions(n:number):Options{
   const level=n<9?0:n<15?1:2
-  return {...defaults,level,notes:n===3?chromatic:n===4?['C']:earPool(n),octave:n===18||n===4?0:4,
+  // Use the new accidentals in lesson 14 and the two vocal models' pitches
+  // in lesson 20. The full chromatic sets belong to the diagnostic and recall.
+  const notes=n===4?['C']:n===14?chromatic.filter(p=>p.includes('#')):
+    n===20?['C','D','D#','F','F#','G','A','A#']:earPool(n)
+  return {...defaults,level,notes,octave:n===18||n===4?0:4,
     direction:n>=15?'mix':'up',timbre:n===19||n===31?'random':'grand'}
 }
 export const noteSet=(level:number)=>earPool([6,9,15][level])
@@ -103,6 +108,10 @@ export function buildRoundPool(id:Skill,options:Options,n?:number):Challenge[]{
     }
     case 'scale':return scaleModels(level,n)
     case 'echo':case 'read':case 'write':
+      // In the delayed recall lesson, hold the opening pitch in memory
+      // during a complete silent bar before singing back the whole motif.
+      if(n===25&&id==='echo')return ['D4 A4 D4','G4 C4 F4','B4 F#4 B4','E4 G4 F#4']
+        .map(model=>({pitches:model.split(' '),gap:2}))
       if(n===26&&id==='write')return earRoutines[25][4].cues
       return [...phrases[24],...phrases[26],...phrases[30]]
       .filter(ps=>ps.length<=[3,4,6][level]&&(id!=='write'||ps.every(p=>{const m=lessonNote(p).midi;return m>=60&&m<=72})))
@@ -113,15 +122,21 @@ export function buildRoundPool(id:Skill,options:Options,n?:number):Challenge[]{
   }
 }
 export function drawRounds(id:Skill,options:Options,n?:number){
-  const pool=buildRoundPool(id,options,n)
+  const models=buildRoundPool(id,options,n)
+  const pool=[...new Map(models.map(model=>[JSON.stringify(model),model])).values()]
+  // A course task ends when its distinct models run out. Free workshops
+  // still honor the number of rounds explicitly requested by the student.
+  const count=n?Math.min(options.count,pool.length):options.count
   let order=shuffled(pool)
+  let previous:Challenge|undefined
   const rounds:Challenge[]=[]
-  while(pool.length&&rounds.length<options.count){
+  while(pool.length&&rounds.length<count){
     if(!order.length){
       order=shuffled(pool)
-      if(order.length>1&&order[0]===rounds.at(-1))order.push(order.shift()!)
+      if(order.length>1&&order[0]===previous)order.push(order.shift()!)
     }
     const model=order.shift()!
+    previous=model
     const timbre=options.timbre==='random'?pickEarTimbre([...model.pitches,...(model.relative??[])].map(p=>lessonNote(p).midi),rounds.at(-1)?.timbre):options.timbre
     rounds.push({...model,timbre})
   }

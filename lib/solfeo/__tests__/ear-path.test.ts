@@ -1,5 +1,5 @@
 import {describe,expect,it} from 'vitest'
-import {buildRoundPool,defaults,drawRounds,guidedOptions,path,skillIds,skills,stages} from '../ear-path'
+import {blindFieldGame,buildRoundPool,defaults,drawRounds,guidedOptions,path,skillIds,skills,stages} from '../ear-path'
 import {earRoutines} from '../ear-routines'
 import {earQuestions,quizCue} from '../ear-training'
 import {lessonNote} from '../notes'
@@ -17,8 +17,24 @@ describe('Listening studio',()=>{
       for(const ix of [a,b])expect(earRoutines[i][ix].cues.length).toBeGreaterThan(0)
       expect([...skills[id].detail,...skills[id].title].every(Boolean)).toBe(true)
       if(['pulse','field','rhythm'].includes(id))return
-      expect(drawRounds(id,guidedOptions(i+1),i+1)).toHaveLength(4)
+      const rounds=drawRounds(id,guidedOptions(i+1),i+1)
+      const smallerPools:Record<number,number>={4:3,5:2,6:3,9:2,26:3}
+      expect(rounds).toHaveLength(smallerPools[i+1]??4)
+      expect(new Set(rounds.map(r=>JSON.stringify(r))).size).toBe(rounds.length)
     })
+  })
+  it('uses distinct routines for the same task across all guided lessons',()=>{
+    const unique=new Set<string>()
+    path.forEach(([a,b,skill],i)=>{
+      for(const n of [a,b]){
+        const {title,detail,...task}=earRoutines[i][n]
+        expect(new Set(task.cues.map(c=>JSON.stringify(c))).size,title[0]).toBe(task.cues.length)
+        unique.add(JSON.stringify(task))
+      }
+      const models=skill==='field'?blindFieldGame(i+1):buildRoundPool(skill,guidedOptions(i+1),i+1)
+      unique.add(JSON.stringify([skill,models]))
+    })
+    expect(unique.size).toBe(93)
   })
   it('provides playable prompts and valid register choices at every level',()=>{
     for(const id of skillIds)for(const level of [0,1,2]){

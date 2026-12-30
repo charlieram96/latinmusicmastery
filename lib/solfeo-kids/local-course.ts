@@ -6,7 +6,7 @@ import {readLocalSolfeo} from '@/lib/courses/local-solfeo-draft'
 import {localQuestions} from '@/lib/courses/local-solfeo-questions'
 import {localActivities} from '@/lib/courses/local-solfeo-activities'
 import {localizeRow} from '@/lib/i18n/localize'
-import { mergePracticeQuestions } from '@/lib/solfeo/practice-policy'
+import { intervalReview,mergePracticeQuestions } from '@/lib/solfeo/practice-policy'
 import { publishedContentEnabled } from '@/lib/release/content'
 import { readReleaseDocument, requireSolfeoLessonAccess } from '@/lib/release/documents'
 /** Independent file-backed course. No remote mutation or fallback is allowed. */
@@ -89,6 +89,6 @@ export async function readKidsLesson(id:string,locale:string) {
  let quiz=(moduleNumber===1?(number===8?moduleOneExam:moduleOneQuiz(number)):moduleNumber===2?(book.exam?moduleTwoExam(locale):moduleTwoQuiz(number,locale)):courseQuestions(book,locale))
  quiz=bookQuestions(quiz,locale)
  if(book.replaceLegacyQuiz)return {book,quiz:rekeyQuestions(quiz,id),exercise:[]}
- const exercise=bookQuestions(stored[id+'-exercise']??[],locale)
+ const exercise=bookQuestions(intervalReview(stored,id),locale)
  return {book,quiz:rekeyQuestions((moduleNumber===2&&number===1?quiz:mergePracticeQuestions(quiz,exercise)),id),exercise:[]}
 }
