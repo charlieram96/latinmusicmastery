@@ -1,15 +1,17 @@
 'use client'
 import {RhythmGlyph} from './rhythm-value-symbol'
+import {tupletArc} from '@/lib/solfeo/tuplet-arcs'
 import {useBookTranslation} from './use-book-translation'
 import surface from './notation-surface.module.css'
 const groups=[{n:2,m:3,es:'Dosillo',en:'Duplet'},{n:3,m:2,es:'Tresillo',en:'Triplet'},{n:4,m:3,es:'Cuatrosillo',en:'Quadruplet'},{n:5,m:4,es:'Quintillo',en:'Quintuplet'},{n:6,m:4,es:'Seisillo',en:'Sextuplet'},{n:7,m:4,es:'Septillo',en:'Septuplet'},{n:8,m:6,es:'Octosillo',en:'Octuplet'},{n:9,m:8,es:'Novesillo',en:'Nonuplet'}]
 const meters=['4/4','3/4','2/4','6/8']
 function Notes({count,y,bars,number}:{count:number;y:number;bars:number;number?:number}){
- const width=Math.max(48,(count-1)*22),a=210-width/2,b=210+width/2,size=24,stem=7.107*size/42,top=y-36.75*size/42
+ const width=Math.max(48,(count-1)*22),a=210-width/2,b=210+width/2,size=24,stem=.1545*size,top=y-36.75*size/42
+ const arc=tupletArc(a+stem,b+stem,top-8,10,7)
  return <g>
  {Array.from({length:count},(_,i)=><RhythmGlyph key={i} index={2} x={a+i*width/(count-1)} y={y} size={size} centerHead/>)}
  {Array.from({length:bars},(_,i)=><line key={i} x1={a+stem} x2={b+stem} y1={top+i*4} y2={top+i*4} stroke="currentColor" strokeWidth="2.5"/>)}
- {number&&<g fill="var(--notation-accent)" stroke="var(--notation-accent)"><path d={`M${a-4} ${top-8} Q${a+10} ${top-18} 204 ${top-18} M216 ${top-18} Q${b-10} ${top-18} ${b+4} ${top-8}`} fill="none" strokeWidth="1.2"/><text x="210" y={top-14} textAnchor="middle" fontSize="14" fontWeight="700" stroke="none">{number}</text></g>}
+ {number&&<g fill="var(--notation-accent)" stroke="var(--notation-accent)"><path d={arc.path} fill="none" strokeWidth="1.2"/><text x={arc.center} y={arc.top+4} textAnchor="middle" fontSize="14" fontWeight="700" stroke="none">{number}</text></g>}
  </g>
 }
 export function TupletEquivalence({kind='all'}:{kind?:string}){

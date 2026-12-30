@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { centerWholeNoteLedgers } from '@/lib/solfeo/ledger-alignment'
 import { withFinalBarlines } from '@/lib/solfeo/final-barline'
+import { centerTupletArcs } from '@/lib/solfeo/tuplet-arcs'
 import { engravedStaves, staffDisplayWidth, staffSize } from '@/lib/solfeo/staff-display'
 import { useCourseVoice } from '@/components/solfeo/aurielle-provider'
 import { assessmentHeads } from '@/lib/solfeo/assessment-heads'
@@ -34,7 +35,7 @@ function notationWidth(src: string) {
   if (!pending) {
     pending = fetch(src, {cache: 'no-store'}).then(async response => {
       if (!response.ok) return null
-      const doc = new DOMParser().parseFromString(await response.text(), 'image/svg+xml')
+      const doc = new DOMParser().parseFromString(centerTupletArcs(await response.text()), 'image/svg+xml')
       const svg = doc.documentElement
       const viewBox = svg.getAttribute('viewBox')?.trim().split(/[\s,]+/).map(Number)
       if (svg.localName !== 'svg' || !viewBox || !(viewBox[2] > 0)) return null

@@ -11,10 +11,9 @@ rr=ns['ns'];TAG='source-sextuplets-20261008'
 file=R/'local-artifacts/solfeo-course/book-audit/local-solfeo-m04-c07.json';book=json.loads(file.read_text())
 efile=R/'lib/solfeo/book-en.json';en=json.loads(efile.read_text())
 def text(es,eng):en[es]=eng;return {'type':'p','text':es}
-def event(dur,ratio=None,accent=False):
+def event(dur,ratio=None):
  e={'pitch':'B4','dur':dur}
  if ratio:e['tuplet']=ratio
- if accent:e['mark']='accent'
  return e
 def render_grid(cells,width,height):
  c=ns['SVGCanvas'](height);rr['c']=c;hits=[];rows=[]
@@ -53,7 +52,7 @@ def render_grid(cells,width,height):
  return block
 intro=text('El seisillo es un grupo de figuras irregulares, que provienen de una figura simple al igual que el tresillo, cuya división real es binaria.','The sextuplet is a group of irregular note values derived from a simple note value, like the triplet, whose normal division is binary.')
 construction=text('Para formar un seisillo, se toma la cuarta parte del valor de una figura simple y se escribe seis veces; luego se indica con un 6 y una línea o ligadura que abarca el grupo.','To form a sextuplet, take one quarter of a simple note value and write it six times; then indicate the group with a 6 and a bracket or slur encompassing it.')
-accent=text('En el seisillo la acentuación se debe producir en el I, III y V sonidos; en el doble tresillo se debe producir en el I y IV sonidos, es decir, que el doble tresillo es la división ternaria de un grupo binario y el seisillo es la división binaria de un grupo ternario:','In the sextuplet, accents fall on sounds I, III and V; in the double triplet they fall on I and IV. Thus the double triplet is the ternary division of a binary group, and the sextuplet is the binary division of a ternary group:')
+grouping=text('Observa cómo se divide la negra. En el <b>seisillo</b> puedes contar tres parejas de notas. En el <b>doble tresillo</b> cuentas dos grupos de tres. Sigue los arcos y las barras de unión. Toca las seis notas con la misma intensidad y deja que el silencio de negra complete el compás de 2/4.','Notice how the quarter note is divided. In the <b>sextuplet</b>, you can count three pairs of notes. In the <b>double triplet</b>, count two groups of three. Follow the arcs and beams. Play all six notes with the same intensity and let the quarter rest complete the 2/4 measure.')
 cells=[]
 for i,(dur,name) in enumerate([(1,'negras'),(2,'corcheas'),(4,'semicorcheas'),(8,'fusas'),(16,'semifusas')]):
  # The original reference figure, its quarter value, and the complete sextuplet.
@@ -75,16 +74,16 @@ for row in range(4):
   elif row==1:
    count=3 if col==0 else 2;events=[event(8,[3,2]if col==0 else None)for _ in range(count)];beams=[list(range(count))];groups=[{'indices':[0,1,2],'ratio':[3,2]}]if col==0 else []
   else:
-   events=[event(16,[6,4]if col==0 else [3,2],i in ([0,2,4]if col==0 else [0,3]))for i in range(6)]
+   events=[event(16,[6,4]if col==0 else [3,2])for i in range(6)]
    beams=([[0,1],[2,3],[4,5]]if col==0 else [[0,1,2],[3,4,5]])if row==2 else [list(range(6))]
    groups=[{'indices':list(range(6)),'ratio':[6,4]}]if col==0 else [{'indices':[0,1,2],'ratio':[3,2]},{'indices':[3,4,5],'ratio':[3,2]}]
   comparison.append({'x':x,'y':y,'label':labels[row][col],'events':events,'noteXs':[nx+i*22 for i in range(len(events))],'beams':beams,'groups':groups})
 comparison[4]['beamLevels']=[[[0,1,2,3,4,5]],[[0,1],[2,3],[4,5]]]
 chart=render_grid(comparison,980,445)
 # A text page followed by the full-width source table avoids shrinking this dense diagram.
-pages=[{'title':'El Seisillo','blocks':[intro,construction,formula]}, {'title':'Acentuación del seisillo y del doble tresillo','blocks':[accent,chart]}]
-for p in pages:p.update(supplementId=TAG,layout='full-width',sourceReference='usuario-seisillo'+('-acentuacion'if 'Acentuación'in p['title']else '')+'.png')
-en.update({'El Seisillo':'The sextuplet','Acentuación del seisillo y del doble tresillo':'Accentuation of the sextuplet and double triplet'})
+pages=[{'title':'El Seisillo','blocks':[intro,construction,formula]}, {'title':'El seisillo y los dos tresillos','blocks':[grouping,chart]}]
+for p in pages:p.update(supplementId=TAG,layout='full-width',sourceReference='usuario-seisillo'+('-acentuacion'if p['title']=='El seisillo y los dos tresillos'else '')+'.png')
+en.update({'El Seisillo':'The sextuplet','El seisillo y los dos tresillos':'The sextuplet and two triplets'})
 en.update({'Figura simple, la':'Simple note value, the', ', la cuarta parte, la':', one quarter of it, the', 'Figura simple, la Negra':'Simple note value, the quarter note', 'Figura simple, la negra:':'Simple note value, the quarter note:', 'División ternaria de una':'Ternary division of a', 'figura simple, el Tresillo:':'simple value: the triplet', 'División binaria de':'Binary division of', 'una figura simple:':'a simple note value:', 'División binaria de un':'Binary division of a', 'grupo ternario, el Seisillo:':'ternary group: the sextuplet', 'División ternaria de un grupo':'Ternary division of a group', 'binario, doble Tresillo:':'of two: the double triplet', '* Otra forma de escritura:':'* Alternative notation:', 'Otra forma de escritura:':'Alternative notation:'})
 for es,eng in [('negras','quarter notes'),('corcheas','eighth notes'),('semicorcheas','sixteenth notes'),('fusas','thirty-second notes'),('semifusas','sixty-fourth notes')]:en['= al seisillo de '+es]='= a sextuplet of '+eng
 book['pages']=[p for p in book['pages']if p.get('supplementId')!=TAG]+pages

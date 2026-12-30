@@ -1,4 +1,5 @@
 import {centerWholeNoteLedgers} from './ledger-alignment'
+import {centerTupletArcs} from './tuplet-arcs'
 // Semantic text roles for the lesson drawings. Never style music symbols,
 // time signatures, dynamic markings or Roman numerals as explanatory prose.
 function modelTextRole(tag: string, text: string) {
@@ -19,7 +20,7 @@ function modelTextRole(tag: string, text: string) {
 
 /** Normalize imported monochrome engraving without recoloring learning highlights. */
 export function notationInk(svg: string): string {
- return centerWholeNoteLedgers(svg).replace(/(<text\b[^>]*>)([^<]*)(<\/text>)/g,(_match,open,text,close)=>{
+ return centerWholeNoteLedgers(centerTupletArcs(svg)).replace(/(<text\b[^>]*>)([^<]*)(<\/text>)/g,(_match,open,text,close)=>{
   const degrees=text.replace(/(:\s*)i(?=\s*[·:–-])/g,'$1I')
   const role=modelTextRole(open,text)
   if(role==='body')open=open.replace('#65bca5','#265b4d')
