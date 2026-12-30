@@ -29,7 +29,7 @@ export function TempoSampleTable({html}:{html:string}){
    if(audio.playing&&selected===index){audio.stop();return}
    setSelected(index)
    void audio.play({bpm,authoredTempo:true,duration:8*60/bpm,events:[]},`tempo-sample-${index}`)
-  }} dangerouslySetInnerHTML={{__html:content}}/>
+  }} dangerouslySetInnerHTML={{__html:content.replaceAll('♩','<span data-agogic-symbol="quarter">♩</span>')}}/>
   <ExampleMetronome/>
   <p role="status" aria-live="polite">{audio.error?(es?'No se pudo iniciar el sonido. Inténtalo de nuevo.':'Sound could not start. Try again.'):audio.playing?(audio.count?(es?`Preparación: ${audio.count}`:`Count-in: ${audio.count}`):(es?'Escuchando ocho pulsos…':'Listening to eight beats…')):(es?'Prueba una velocidad representativa de cada rango. Cuatro pulsos de preparación y ocho de muestra. Pulsa de nuevo para detener.':'Try a representative speed from each range. Four count-in beats and eight sample beats. Press again to stop.')}</p>
  </div>

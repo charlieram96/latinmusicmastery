@@ -12,7 +12,10 @@ export function ListenExampleCard({playing,onClick,title='Escuchar ejemplo',deta
   :detail
  const card=<div className={styles.card}><button type="button" data-listen-example className={styles.play} aria-pressed={playing} onClick={onClick}>
   <span className={styles.icon} aria-hidden="true">{playing?<Square size={20}/>:<Crosshair size={24}/>}</span>
-  <span className={styles.copy}><span className={styles.eyebrow}>{es?'ESCUCHA · COMPRENDE':'LISTEN · UNDERSTAND'}</span><strong>{playing?(es?'Detener':'Stop'):t(title)}</strong><span className={styles.detail}>{info}</span></span>
+  <span className={styles.copy}><span className={styles.eyebrow}>{es?'ESCUCHA · COMPRENDE':'LISTEN · UNDERSTAND'}</span><strong>{playing?(es?'Detener':'Stop'):t(title)}</strong>
+   <span className={styles.detail}>{info.split(/([♩♪♫♬]\.?)/u).map((part,i)=>
+    i%2?<span className={styles.figure} key={i}>{part}</span>:part)}</span>
+  </span>
  </button></div>
  return <div className={styles.group}>{card}{children}<ExampleMetronome/></div>
 }

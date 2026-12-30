@@ -8,10 +8,18 @@ import {mixedExpressionSample,MIXED_REFERENCES} from '@/lib/solfeo/mixed-express
 import {agogicSample,AGOGIC_REFERENCES} from '@/lib/solfeo/agogic-samples'
 import {useBookAudio} from './use-book-audio'
 import {useBookTranslation} from './use-book-translation'
+import {SOLFEO_DEFAULT_BPM} from '@/lib/solfeo/course-tempo'
+import {tempoTitle} from '@/lib/solfeo/reading-tempo'
 
 function referenceSymbols(text:string){
  return text.split(/(𝄐|♩)/u).map((part,index)=>part==='𝄐'||part==='♩'
   ?<span key={index} data-agogic-symbol={part==='𝄐'?'fermata':'quarter'}>{part}</span>:part)
+}
+
+// Preserve the written shape of a tempo change (including a tempo and rubato)
+// when the learner changes its starting speed. Leave symbols like 8va intact.
+function tempoPath(text:string,ratio:number){
+ return text.replace(/\b\d+\b/g,value=>String(Math.round(Number(value)*ratio)))
 }
 
 export function AgogicSampleTable({html,mixed=false,articulation=false,ornaments=false}:{html:string;mixed?:boolean;articulation?:boolean;ornaments?:boolean}){
@@ -33,14 +41,17 @@ export function AgogicSampleTable({html,mixed=false,articulation=false,ornaments
     const active=audio.playing&&selected===index,pulse=active&&audio.count===0?audio.pulseIndex:null
     const sample=samples[sampleIndex]
     const key='agogic-'+index
-    const figureBpm=articulation||ornaments?undefined:sample.score.bpm
+    const fixedTempo=articulation||ornaments
+    const figureBpm=fixedTempo?SOLFEO_DEFAULT_BPM:sample.score.bpm
     const ratio=audio.tempoFor(sample.score.bpm,key,figureBpm)/sample.score.bpm
     const pulseTempo=Math.round((sample.tempos[pulse??0]??sample.score.bpm)*ratio)
+    const marking=fixedTempo?tempoTitle(reference[0],pulseTempo):tempoPath(reference[0],ratio)
+    const explanation=reference[es?1:2].replace(/\d+ → \d+ BPM/g,path=>tempoPath(path,ratio))
     return <tr key={index}>
      <th scope="row" dangerouslySetInnerHTML={{__html:row[1].replaceAll('𝄐','<span data-agogic-symbol="fermata">𝄐</span>')}}/>
      {ornaments&&<td><OrnamentRepresentation index={index} es={es}/></td>}
      <td dangerouslySetInnerHTML={{__html:row[2]}}/>
-     <td><div className="agogicReference">{referenceSymbols(reference[0])}</div><p className="agogicNote">{reference[es?1:2]}</p>
+     <td><div className="agogicReference">{referenceSymbols(marking)}</div><p className="agogicNote">{explanation}</p>
       <div className="sampleInlineControls">
       <button type="button" aria-pressed={active} aria-label={`${active?(es?'Detener':'Stop'):(es?'Escuchar':'Listen')} · ${row[1].replace(/<[^>]*>/g,' ').trim()}`} onClick={()=>{
        if(active){audio.stop();return}setSelected(index);void audio.play(sample.score,key,undefined,{key,bpm:sample.score.bpm,figureBpm})

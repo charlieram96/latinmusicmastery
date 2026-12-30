@@ -290,9 +290,9 @@
 .bookProse [data-agogic-samples] :global(.agogicProgress){min-height:22px;font-size:12px;margin-top:5px}
 
 /* Enlarge the musical signs, preserving the table text size and column layout. */
-.bookProse [data-agogic-samples] [data-agogic-symbol]{display:inline-block;line-height:1;vertical-align:-.08em;color:var(--notation-ink)}
+.bookProse [data-expression-table] [data-agogic-symbol]{display:inline-block;line-height:1;vertical-align:middle;color:var(--notation-ink)}
 .bookProse [data-agogic-samples] [data-agogic-symbol="fermata"]{font-size:2.3em;margin-inline:.12em;vertical-align:-.12em}
-.bookProse [data-agogic-samples] [data-agogic-symbol="quarter"]{font-size:1.3em;margin-right:.08em}
+.bookProse [data-expression-table] [data-agogic-symbol="quarter"]{font-size:32px;font-weight:400;margin-right:.08em}
 
 .bookProse [data-mixed-samples] tbody th{width:16%}
 .bookProse [data-mixed-samples] td:nth-child(2){width:43%}
@@ -304,10 +304,13 @@
 .bookProse :global(.articulationClick){display:inline-flex;align-items:center;gap:6px;margin-left:12px;font-size:13px;color:#f28a20}
 .bookProse :global(.articulationClick) input{accent-color:#f28a20}
 
-.bookProse [data-expression-accent]{display:block;width:24px;height:14px;margin:3px 0 7px;flex:none}
+.bookProse [data-expression-accent]{display:block;width:40px;height:24px;margin:3px 0 7px;flex:none}
 
 /* Written samples stay beside their names in every expression category. */
-.bookProse [data-expression-symbol]{display:block;width:40px;height:24px;max-width:100%;margin:0 0 4px;overflow:visible}
+.bookProse [data-expression-table] svg[data-expression-symbol]{
+ display:block;width:96px;height:auto;max-width:100%;margin:0 0 6px;overflow:visible;
+ color:color-mix(in srgb,var(--category-ink) 55%,var(--notation-ink))
+}
 .bookProse [data-expression-word]{display:block;font:italic 600 20px/1.4 Georgia,serif;overflow-wrap:anywhere;margin-bottom:4px}
 
 /* Sign-placement notes follow the same reading size as the surrounding explanation. */
@@ -357,8 +360,6 @@
 .bookProse :global(.sampleInlineControls) button{min-width:44px;flex-shrink:0}
 .bookProse :global(.sampleInlineControls .articulationClick){margin:0;font-size:12px}
 .bookProse :global(.sampleInlineControls .articulationClick) input{accent-color:#60a5fa}
-
-.bookProse [data-ornament-symbol]{width:40px;height:32px}
 
 .bookProse [data-expression-table="ornaments"] table{min-width:1060px;table-layout:fixed}
 .bookProse [data-expression-table="ornaments"] tbody th{width:12%}
