@@ -66,9 +66,10 @@ for i,(_,name) in enumerate([(1,'negras'),(2,'corcheas'),(4,'semicorcheas'),(8,'
  rr['label']('= al seisillo de '+name,492,415-(45+i*76),16,rr['INK'])
 v['svg']+=''.join(c.elements)
 comparison=[]
-labels=[(['Figura simple, la Negra'],['Figura simple, la negra:']),(['División ternaria de una','figura simple, el Tresillo:'],['División binaria de','una figura simple:']),(['División binaria de un','grupo ternario, el Seisillo:'],['División ternaria de un grupo','binario, doble Tresillo:']),(['* Otra forma de escritura:'],['Otra forma de escritura:'])]
-for row in range(4):
- for col in range(2):
+# The two subdivisions share one quarter-note reference.
+labels=[(['Figura simple, la Negra'],),(['División ternaria de una','figura simple, el Tresillo:'],['División binaria de','una figura simple:']),(['División binaria de un','grupo ternario, el Seisillo:'],['División ternaria de un grupo','binario, doble Tresillo:']),(['* Otra forma de escritura:'],['Otra forma de escritura:'])]
+for row,columns in enumerate(labels):
+ for col,label in enumerate(columns):
   x=20+col*480;nx=x+310;y=50+row*104
   if row==0:events=[event(4)];beams=[];groups=[]
   elif row==1:
@@ -77,8 +78,9 @@ for row in range(4):
    events=[event(16,[6,4]if col==0 else [3,2])for i in range(6)]
    beams=([[0,1],[2,3],[4,5]]if col==0 else [[0,1,2],[3,4,5]])if row==2 else [list(range(6))]
    groups=[{'indices':list(range(6)),'ratio':[6,4]}]if col==0 else [{'indices':[0,1,2],'ratio':[3,2]},{'indices':[3,4,5],'ratio':[3,2]}]
-  comparison.append({'x':x,'y':y,'label':labels[row][col],'events':events,'noteXs':[nx+i*22 for i in range(len(events))],'beams':beams,'groups':groups})
-comparison[4]['beamLevels']=[[[0,1,2,3,4,5]],[[0,1],[2,3],[4,5]]]
+  cell={'x':x,'y':y,'label':label,'events':events,'noteXs':[nx+i*22 for i in range(len(events))],'beams':beams,'groups':groups}
+  if row==2 and col==0:cell['beamLevels']=[[[0,1,2,3,4,5]],[[0,1],[2,3],[4,5]]]
+  comparison.append(cell)
 chart=render_grid(comparison,980,445)
 # A text page followed by the full-width source table avoids shrinking this dense diagram.
 pages=[{'title':'El Seisillo','blocks':[intro,construction,formula]}, {'title':'El seisillo y los dos tresillos','blocks':[grouping,chart]}]

@@ -10,11 +10,12 @@ it('preserves all five source reductions at six notes in the time of four',()=>{
 })
 it('retains both beaming alternatives at the same intensity',()=>{
  const d=pages[1].blocks.find((b:any)=>b.vector),v=book.vectors[d.vector]
- expect(d.rows[4].beams).toEqual([[0,1],[2,3],[4,5]])
- expect(d.rows[5].beams).toEqual([[0,1,2],[3,4,5]])
- expect(d.rows[6].beams).toEqual([[0,1,2,3,4,5]])
- expect(d.rows[7].tupletGroups.map((g:any)=>g.indices)).toEqual([[0,1,2],[3,4,5]])
+ expect(d.rows).toHaveLength(7)
+ expect(d.rows[3].beams).toEqual([[0,1],[2,3],[4,5]])
+ expect(d.rows[4].beams).toEqual([[0,1,2],[3,4,5]])
+ expect(d.rows[5].beams).toEqual([[0,1,2,3,4,5]])
+ expect(d.rows[6].tupletGroups.map((g:any)=>g.indices)).toEqual([[0,1,2],[3,4,5]])
  expect(new Set(v.audio.events.map((e:{gain:number})=>e.gain))).toEqual(new Set([.17]))
- for(let i=4;i<8;i++)expect(v.audio.stops[i]-v.audio.stops[i-1]).toBeCloseTo(60/v.audio.bpm)
- expect(v.audio.stops).toHaveLength(8)
+ expect(v.audio.stops).toHaveLength(7)
+ for(let i=0;i<7;i++)expect(v.audio.stops[i]).toBeCloseTo((i+1)*60/v.audio.bpm)
 })

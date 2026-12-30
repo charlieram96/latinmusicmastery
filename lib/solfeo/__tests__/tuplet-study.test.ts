@@ -5,6 +5,18 @@ import {tupletStudy} from '../tuplet-study'
 import type {CourseBookLesson} from '@/components/solfeo/first-document-lesson'
 
 for (const path of ['solfeo-course/book-audit/local-solfeo','solfeo-infantil-course/books/local-solfeo-kids']){
+  it('numbers 5.7 page 8 from one quarter note through seven matching recordings in '+path,()=>{
+    const book:CourseBookLesson=JSON.parse(readFileSync('local-artifacts/'+path+'-m04-c07.json','utf8'))
+    const block=book.pages[6].blocks.find(b=>b.vector)!
+    const score=book.vectors[block.vector!]
+    const examples=listeningExamples(score,block.vector!,block)
+    expect(examples.map(e=>e.index+1)).toEqual([1,2,3,4,5,6,7])
+    expect(examples.map(e=>e.audio.events.length)).toEqual([1,3,2,6,6,6,6])
+    const indices=examples.flatMap(e=>e.audio.events.map(note=>note.visualIndex))
+    expect(indices).toEqual(score.notes.map((_,i)=>i))
+    expect(indices).toEqual([...score.svg.matchAll(/--note-order:(\d+)/g)].map(m=>Number(m[1])))
+  })
+
   it('isolates every 5.7 title and fills each timed study in '+path,()=>{
     const book:CourseBookLesson=JSON.parse(readFileSync('local-artifacts/'+path+'-m04-c07.json','utf8'))
     let count=0
