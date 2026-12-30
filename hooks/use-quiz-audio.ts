@@ -2,13 +2,14 @@
 import {renderNamedPrompt} from '@/lib/solfeo/named-assessment'
 import {followTempo,type Singer} from '@/lib/solfeo/vocal-playback'
 import {useCallback,useEffect,useRef,useState} from 'react'
+import {pulseClicks, SUBDIVISION_PEAK} from '@/lib/solfeo/compound-subdivision'
 import {configureMetronomeClick,METRONOME_CLICK} from '@/lib/audio/metronome-click'
 import {BOOK_SOUND_STOP} from '@/lib/solfeo/book-playback'
 import {balancePrompt,renderPianoPrompt} from '@/lib/solfeo/assessment-score'
 import {quizClickGrid,type QuizClickSettings} from '@/lib/quiz/audio-metronome'
 
 /** One AudioContext schedules preparation, decoded music and click; no media-event handoff. */
-export function useQuizAudio(src:string,settings:QuizClickSettings,tempo:number,audible:boolean,singer?:Singer,playbackTempo?:number){
+export function useQuizAudio(src:string,settings:QuizClickSettings,tempo:number,audible:boolean,singer?:Singer,playbackTempo?:number,subdivide=false){
  const beatsPerBar=settings.beatsPerBar??4
  const [playing,setPlaying]=useState(false),[count,setCount]=useState(0),[duration,setDuration]=useState(NaN),[loading,setLoading]=useState(false),[error,setError]=useState(false)
  const [position,setPosition]=useState(0)
@@ -52,14 +53,24 @@ export function useQuizAudio(src:string,settings:QuizClickSettings,tempo:number,
    setDuration(duration*ratio)
    const begin=ctx.currentTime+.06,musicStart=begin+prep
    const bus=ctx.createGain();bus.gain.value=audible?1:0;bus.connect(ctx.destination);gains.current.push(bus);clickGain.current=bus
-   function click(at:number,accent=false,preparing=false){const osc=ctx.createOscillator(),gain=ctx.createGain();configureMetronomeClick(osc,gain,at,accent,.08);osc.connect(gain);gain.connect(preparing?ctx.destination:bus);osc.start(at);osc.stop(at+METRONOME_CLICK.duration);nodes.current.push(osc);gains.current.push(gain)}
-   if(prep)for(let i=0;i<beatsPerBar;i++)click(begin+i*beat,i===0,true)
-   for(const [i,t] of quizClickGrid(duration,sourceTempo,settings.beatTimes).entries())if(t>=from-1e-7)click(musicStart+(t-from)*ratio,i%beatsPerBar===0)
+   function click(at:number,accent=false,preparing=false,peak=.08){const osc=ctx.createOscillator(),gain=ctx.createGain();configureMetronomeClick(osc,gain,at,accent,peak);osc.connect(gain);gain.connect(preparing?ctx.destination:bus);osc.start(at);osc.stop(at+METRONOME_CLICK.duration);nodes.current.push(osc);gains.current.push(gain)}
+   if(prep)for(let i=0;i<beatsPerBar;i++){
+    for(const [part,time] of pulseClicks(i*beat,beat,subdivide).entries()){
+     click(begin+time,!i&&!part,true,part?SUBDIVISION_PEAK:.08)
+    }
+   }
+   const grid=quizClickGrid(duration,sourceTempo,settings.beatTimes)
+   for(const [i,t] of grid.entries()){
+    const seconds=grid[i+1]===undefined?60/sourceTempo:grid[i+1]-t
+    for(const [part,time] of pulseClicks(t,seconds,subdivide).entries()){
+     if(time>=from-1e-7&&time<duration-1e-7)click(musicStart+(time-from)*ratio,!part&&i%beatsPerBar===0,false,part?SUBDIVISION_PEAK:.08)
+    }
+   }
    const music=ctx.createBufferSource();music.buffer=rendered;music.connect(ctx.destination);music.start(musicStart,(from+embedded)*ratio);nodes.current.push(music)
    setPosition(prep?-1:from);clock.current={start:musicStart,offset:from,duration,ratio};setPlaying(true);setCount(prep?1:0)
    music.onended=()=>{if(token!==generation.current)return;offset.current=0;clock.current=null;clear()}
    timer.current=setInterval(()=>{if(token===generation.current){setPosition(ctx.currentTime<musicStart?-1:from+(ctx.currentTime-musicStart)/ratio);setCount(ctx.currentTime<musicStart&&prep?Math.min(beatsPerBar,Math.max(1,1+Math.floor((ctx.currentTime-begin)/beat))):0)}},25)
   }catch{if(token===generation.current){clear();setError(true)}}
- },[src,singer,settings.bpm,settings.beatTimes,settings.embeddedCountIn,beatsPerBar,tempo,playbackTempo,audible,clear])
+ },[src,singer,settings.bpm,settings.beatTimes,settings.embeddedCountIn,beatsPerBar,tempo,playbackTempo,audible,subdivide,clear])
  return {playing,count,duration,loading,error,position,play,pause}
 }

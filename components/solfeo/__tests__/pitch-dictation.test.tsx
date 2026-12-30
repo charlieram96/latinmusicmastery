@@ -150,7 +150,9 @@ it('starts a 6/8 exam with one two-beat pickup and hides the model and pitches d
   try{
     act(()=>root.render(<StaffNoteInput question={question} isGraded={false} answer={undefined} onChange={()=>{}}/>))
     expect(host.textContent).toContain('un compás de preparación de 2 pulsos')
-    expect(settings).toHaveBeenLastCalledWith({countInBars:1,bpm:100,beatsPerBar:2,volume:.7})
+    expect(settings).toHaveBeenLastCalledWith({countInBars:1,bpm:100,beatsPerBar:2,volume:.7,subdivide:false})
+    act(()=>host.querySelector<HTMLInputElement>('[data-subdivision] input')!.click())
+    expect(settings).toHaveBeenLastCalledWith(expect.objectContaining({subdivide:true,beatsPerBar:2,bpm:100}))
     expect(host.querySelectorAll('[data-dictation-staff]')).toHaveLength(1)
     expect(host.querySelectorAll('[data-dictation-measure]')).toHaveLength(plan.bars)
     listen()

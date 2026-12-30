@@ -3,6 +3,7 @@ import {act} from 'react'
 import {readFileSync} from 'node:fs'
 import {createRoot} from 'react-dom/client'
 import {afterEach,expect,it,vi} from 'vitest'
+import {METRONOME_CLICK} from '@/lib/audio/metronome-click'
 import {useBookAudio} from '../use-book-audio'
 import {BOOK_PLAYBACK_STATE,BOOK_SOUND_STOP,type BookPlaybackState} from '@/lib/solfeo/book-playback'
 ;(globalThis as unknown as {IS_REACT_ACT_ENVIRONMENT:boolean}).IS_REACT_ACT_ENVIRONMENT=true
@@ -56,6 +57,18 @@ it('counts one 3/4 measure, shares note/click timestamps, and stops both at the 
   expect(playback.playing).toBe(false)
   expect(playback.section).toBe((index+1)%3)
  }
+ // Three main beats in 9/8, with subdivisions in both the preparation and music.
+ act(()=>playback.stop())
+ const from=voices.length
+ const origin=time+.04
+ await act(async()=>playback.play(score,'compound',undefined,{key:'compound',bpm:80,subdivide:true}))
+ const clicks=voices.slice(from).filter(o=>[METRONOME_CLICK.beatHz,METRONOME_CLICK.accentHz].includes(o.frequency.value)).map(o=>o.start.mock.calls[0][0])
+ expect(clicks).toHaveLength(18)
+ clicks.forEach((at,i)=>expect(at).toBeCloseTo(origin+i*.25))
+ expect(playback.count).toBe(3)
+ expect(voices[from].start.mock.calls[0][0]).toBeCloseTo(origin+2.25)
+ time=origin+2.8;act(()=>vi.advanceTimersByTime(20))
+ expect(playback.pulseIndex).toBe(0)
  act(()=>root.unmount());window.removeEventListener(BOOK_PLAYBACK_STATE,listener)
 })
 

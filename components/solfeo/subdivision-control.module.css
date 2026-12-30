@@ -1,0 +1,27 @@
+.control {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 8px;
+  row-gap: 2px;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 4px;
+  text-align: left;
+  color: hsl(var(--foreground));
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  cursor: pointer;
+}
+.control input { width: 16px; height: 16px; margin: 0; accent-color: hsl(var(--primary)); }
+.control small { grid-column: 2; font-size: 13px; font-weight: 400; color: hsl(var(--muted-foreground)); }
+.control:has(:disabled) { cursor: default; }
+.control:focus-within { outline: 2px solid hsl(var(--primary)); border-radius: 6px; }
+.frame { container: subdivision / inline-size; width: 100%; min-width: 0; }
+.pair { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); align-items: center; }
+.music { min-width: 0; }
+@container subdivision (min-width: 1000px) {
+  .pair { grid-template-columns: 188px minmax(0, 1fr); gap: 12px; }
+}

@@ -1,4 +1,5 @@
 'use client'
+import {useSubdivision} from '@/components/solfeo/subdivision-control'
 import {TimeSignature} from './rhythm-staff'
 import {modelTypography} from './model-typography'
 import {useRef,useState} from 'react'
@@ -97,7 +98,8 @@ export function AppliedClefs({kind,settings}:{kind:string;settings:Demonstration
  if(reference)kind=selected
  const midBar=kind==='change-midbar'
  const dance=kind==='dance'
- const player=useNoteDemonstration({...settings,bpm:96,beatsPerBar:dance?2:4})
+ const subdivision=useSubdivision(es,dance)
+ const player=useNoteDemonstration({...settings,bpm:96,beatsPerBar:dance?2:4,subdivide:subdivision.subdivide})
  const [part,setPart]=useState(-1),[key,setKey]=useState('')
  const piano=useRef<HTMLDetailsElement>(null)
  const [previewNote,setPreviewNote]=useState<string|null>(null)
@@ -121,6 +123,7 @@ export function AppliedClefs({kind,settings}:{kind:string;settings:Demonstration
  {referenceClefs.map(c=>{const n=c[1],label=c[0]==='C'?(es?'Do':'C'):c[0]==='F'?(es?'Fa':'F'):(es?'Sol':'G')
  const position=c==='F4'?(es?'Primera línea adicional superior':'First ledger line above'):c==='G2'?(es?'Primera línea adicional inferior':'First ledger line below'):(es?'Línea ':'Line ')+(c==='F3'?'5':n)
  return <tr key={c} className="odd:bg-teal-600/10"><td className="p-2"><button className="rounded border border-orange-500 px-3 py-1" aria-pressed={c===selected} onClick={()=>{player.stop();setSelected(c)}}>{c===selected?'✓ ':''}{label} · {n}</button></td><td>{position}</td></tr>})}</tbody></table>}
+ {subdivision.control(player.playing)}
  {[0,4].map(start=><div key={start} data-staff-viewport tabIndex={0}><svg {...modelTypography} data-standard-staff role="group" aria-label={(es?'Compases ':'Measures ')+(start+1)+'–'+(start+4)} viewBox={`0 0 830 ${height}`} style={staffSize(staffDisplayWidth(830,12))}>
  <style>{"svg{--clef-reference:#268162}.dark svg{--clef-reference:#89d4b6}@font-face{font-family:AppliedBravura;src:url('/fonts/notation/bravura.woff2')}"}</style>
  {clefs.map((initial,v)=>{

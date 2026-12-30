@@ -1,4 +1,5 @@
 'use client'
+import {useSubdivision,SubdivisionStaff} from '@/components/solfeo/subdivision-control'
 import {useContext} from 'react'
 import {PracticeCompletionButton,PracticeSkipContext} from './practice-completion-button'
 import traceLayout from './trace-layout.module.css'
@@ -33,13 +34,14 @@ export function UnitRow({notes,meter,label,trace,onDone,onUndone}:{notes:UnitFig
  const {es}=useBookTranslation(),compound=meter[0]===6,unit=compound?1.5:1
  const [rests,setRests]=useState<Record<number,boolean>>({})
  const fullBar=completeUnitBar(notes,meter).map((n,i)=>({...n,rest:rests[i]??!!n.rest}))
- const demo=useNoteDemonstration({bpm:60/unit,beatsPerBar:compound?2:meter[0]})
+ const subdivision=useSubdivision(es,compound)
+ const demo=useNoteDemonstration({bpm:60/unit,beatsPerBar:compound?2:meter[0],subdivide:subdivision.subdivide})
  const [done,setDone]=useState<number[]>([]),[key,setKey]=useState(0)
  const visibleNotes=trace?fullBar.filter((_,i)=>done.includes(i)):fullBar
  const complete=!trace||done.length===fullBar.length
  return <section className="space-y-3 rounded-xl border bg-background/80 p-4"><h3 className="font-semibold">{label}</h3>
  {trace&&<><p>{unitRowDescription(notes,meter,es)}</p><p>{es?'Elige nota o silencio equivalente en cada cuadro. El silencio conserva la duración; durante él escucharás solo el metrónomo.':'Choose a note or equivalent rest in each box. A rest keeps its duration; only the metronome sounds during it.'}</p><div className={traceLayout.grid}>{fullBar.map((n,i)=><div key={`${key}-${i}`}><p className="font-medium">{es?'Figura':'Note'} {i+1} / {fullBar.length}</p><NoteRestChoice label={es?`Figura ${i+1}`:`Figure ${i+1}`} rest={!!n.rest} onChange={rest=>{demo.stop();setRests(v=>({...v,[i]:rest}));setDone(v=>v.filter(x=>x!==i));onUndone()}}/><MeterTraceBoard key={String(n.rest)} autoFinish label={es?`Traza figura ${i+1}${n.dot?' y puntillo':''}`:`Trace note ${i+1}${n.dot?' and dot':''}`} strokes={[...rhythmWritingStrokes(Math.log2(n.denominator),!!n.rest,165,175),...(n.dot?[strokeLine(207,170,209,170,9)]:[])]} onReset={()=>{demo.stop();setDone(d=>d.filter(x=>x!==i));onUndone()}} onFinish={()=>{const next=Array.from(new Set([...done,i]));setDone(next);if(next.length===fullBar.length)onDone()}}/>{done.includes(i)&&<p>{es?'Trazo completado. Puedes repetirlo.':'Drawing complete. You can repeat it.'}</p>}</div>)}</div><Button variant="outline" onClick={()=>{demo.stop();setDone([]);setKey(k=>k+1);onUndone()}}>{es?'Repetir estos trazos':'Repeat these drawings'}</Button></>}
- <div className="mx-auto w-full min-w-0"><MeterStaff meter={meter} bars={[visibleNotes]} activeNote={demo.active??undefined} onNote={i=>void demo.play([{frequency:visibleNotes[i].rest?undefined:lessonNote('G4').frequency,beats:unitValue(visibleNotes[i])/unit,index:i}],{preview:true})}/></div>
+ <SubdivisionStaff control={subdivision.control(demo.playing)}><div className="mx-auto w-full min-w-0"><MeterStaff meter={meter} bars={[visibleNotes]} activeNote={demo.active??undefined} onNote={i=>void demo.play([{frequency:visibleNotes[i].rest?undefined:lessonNote('G4').frequency,beats:unitValue(visibleNotes[i])/unit,index:i}],{preview:true})}/></div></SubdivisionStaff>
  <p role="status">{es?`${visibleNotes.length} de ${fullBar.length} figuras en el pentagrama`:`${visibleNotes.length} of ${fullBar.length} notes on the staff`}</p>
  {complete?<ListenExampleCard playing={demo.playing} onClick={()=>{if(demo.playing){demo.stop();return}void demo.play(fullBar.map((n,i)=>({frequency:n.rest?undefined:lessonNote('G4').frequency,beats:unitValue(n)/unit,index:i})),{onComplete:trace?undefined:onDone})}} detail={es?(compound?'Negra = 60 · Clic en los dos tiempos de negra con puntillo':'Negra = 60 · Sigue el metrónomo'):(compound?'Quarter = 60 · Click on both dotted-quarter beats':'Quarter = 60 · Follow the metronome')}/> :<p>{es?'Completa todas las figuras para escuchar el compás.':'Complete every note to hear the measure.'}</p>}
  </section>

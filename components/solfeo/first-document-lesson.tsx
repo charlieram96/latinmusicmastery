@@ -170,14 +170,15 @@ export function FirstSolfeoDocumentLesson({resume,nextHref:nextHrefOverride,exer
  const currentPage=pages[contentIndex]&&repertoire?{...pages[contentIndex],title:readingTitle}:pages[contentIndex]
  const [editedVolume,setEditedVolume]=useState(false)
  const practicePage=tab===1?manual.practice[book?.practicePerTab?practiceIndex:0]:undefined
- const firstId=(tab===0?currentPage:practicePage)?.blocks.find(b=>b.vector)?.vector??''
+ const firstBlock=(tab===0?currentPage:practicePage)?.blocks.find(b=>b.vector)
+ const firstId=firstBlock?.vector??''
  const scoredPractice=tab===1&&!!firstId
  const pageKey=[classId,tab,practiceIndex,sectionVisit,page].join(':')
  const threeTempos=tab===1&&book?.module===2&&book.number===1&&practiceIndex===2
  const [tempoPage,setTempoPage]=useState('')
  if(tempoPage!==pageKey){
   setTempoPage(pageKey)
-  setBpm(threeTempos?80:initialScoreTempo((book?.vectors??moduleOneVectors)[firstId],firstId))
+  setBpm(threeTempos?80:initialScoreTempo((book?.vectors??moduleOneVectors)[firstId],firstId,firstBlock))
  }
  const lesson=useLessonTempo(pageKey,firstId,setBpm,threeTempos?undefined:SOLFEO_DEFAULT_BPM)
  const changeTempo=tab===0||threeTempos||scoredPractice?lesson.edit:setBpm

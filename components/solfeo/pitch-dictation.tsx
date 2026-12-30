@@ -1,4 +1,5 @@
 'use client'
+import {useSubdivision} from '@/components/solfeo/subdivision-control'
 import {dictationTempo} from '@/lib/solfeo/course-tempo'
 
 import {useEffect, useRef, useState} from 'react'
@@ -64,7 +65,8 @@ function DictationPlayer({dictation,answer,update,quiz,graded=false,onNext,last,
   const [redo,setRedo] = useState<Snapshot[]>([])
   const [source,setSource] = useState<'prompt'|'written'|'bar'>('prompt')
   const [error,setError] = useState(false)
-  const sound = useNoteDemonstration({bpm,beatsPerBar:beats,countInBars:1,volume:mix.volume})
+  const subdivision = useSubdivision(es, !!plan.compound)
+  const sound = useNoteDemonstration({bpm,beatsPerBar:beats,countInBars:1,volume:mix.volume,subdivide:subdivision.subdivide})
   const {pitches,listens} = answer
   const latest=useRef(answer)
   useEffect(()=>{latest.current=answer},[answer])
@@ -187,6 +189,7 @@ function DictationPlayer({dictation,answer,update,quiz,graded=false,onNext,last,
         {error && <p role="alert">{es?'No se pudo iniciar el audio. Inténtalo de nuevo.':'Audio could not start. Try again.'}</p>}
       </div>}
       <div ref={scoreArea} className={styles.input}>
+        {subdivision.control(sound.playing)}
         {graded ? <>
           <DictationScore plan={plan} pitches={pitches} active={writing?sound.active:null} beamed={beamed}
             playingBar={writing&&sound.beatNumber?sound.measure:undefined}/>

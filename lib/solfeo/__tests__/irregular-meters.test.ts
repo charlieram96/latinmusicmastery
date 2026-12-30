@@ -12,8 +12,8 @@ it('keeps three full measures, metric count-ins, continuous tonic endings and co
  for(const bar of block.rows[0].bars)expect(bar.reduce((n:number,x:any)=>n+4/x.dur*(x.dot?1.5:1),0)).toBe(beats)
  expect(a.pulses).toHaveLength(beats*3)
  expect(a.events.at(-1).pitch).toBe('C4')
- expect(a.events.at(-1).duration).toBe(beats*.75)
- expect(a.events.at(-1).start+a.events.at(-1).duration).toBe(a.duration)
+ expect(a.events.at(-1).duration).toBeCloseTo(beats*60/a.bpm)
+ expect(a.events.at(-1).start+a.events.at(-1).duration).toBeCloseTo(a.duration)
  expect(bookAudioTimeline(a,80).precount).toBe(beats*.75)
  }
  }
@@ -28,7 +28,7 @@ it('places all unit demonstrations before conducting and preserves equivalent me
   for(const d of diagrams){
    expect(d.rows[0].bars[0].reduce((n:number,x:any)=>n+4/x.dur*(x.dot?1.5:1),0)).toBe(beats)
    const a=book.vectors[d.vector].audio
-   expect(a.duration).toBe(beats*.75)
+   expect(a.duration).toBeCloseTo(beats*60/a.bpm)
    expect(bookAudioTimeline(a,80).precount).toBe(beats*.75)
   }
  }
@@ -44,9 +44,9 @@ it('provides two melodic routines per meter with complete tonic endings and six 
   for(const bar of r.bars){expect(bar.reduce((n:number,x:any)=>n+4/x.dur*(x.dot?1.5:1),0)).toBe(beats);for(const n of bar){figures.add(n.dur);expect(n.accent).toBeUndefined();expect(n.dynamic).toBeUndefined()}}
   expect(new Set(r.bars[0].map((n:any)=>n.pitch)).size).toBeGreaterThan(2)
   expect(r.bars.at(-1).every((n:any)=>n.pitch==='C4')).toBe(true)
-  expect(v.audio.events.at(-1).duration).toBe(beats*.75)
+  expect(v.audio.events.at(-1).duration).toBeCloseTo(beats*60/v.audio.bpm)
   expect(v.audio.pulses).toHaveLength(beats*3)
-  expect(v.audio.events.at(-1).start+v.audio.events.at(-1).duration).toBe(v.audio.duration)
+  expect(v.audio.events.at(-1).start+v.audio.events.at(-1).duration).toBeCloseTo(v.audio.duration)
  }
  expect([...figures].sort((a:any,b:any)=>a-b)).toEqual([1,2,4,8,16])
  expect(book.questions).toHaveLength(6)

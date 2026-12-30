@@ -1,4 +1,5 @@
 'use client'
+import {useSubdivision} from '@/components/solfeo/subdivision-control'
 import graphics from '@/lib/solfeo/meter-comparison-graphics.json'
 import {lessonNote} from '@/lib/solfeo/notes'
 import {useBookTranslation} from './use-book-translation'
@@ -19,7 +20,8 @@ export function MeterComparisonInteractive({settings}:{settings:DemonstrationSet
 }
 function MeterCard({graphic:g,settings}:{graphic:typeof graphics[number];settings:DemonstrationSettings}){
  const {es}=useBookTranslation()
- const demo=useNoteDemonstration({...settings,bpm:80,beatsPerBar:g.beats,metronome:true})
+ const subdivision=useSubdivision(es,g.compound)
+ const demo=useNoteDemonstration({...settings,bpm:80,beatsPerBar:g.beats,metronome:true,subdivide:subdivision.subdivide})
  const parts=g.compound?3:2,active=demo.count?null:demo.active
  const beat=active===null?null:Math.floor(active/parts)
  const name=es?['binario','ternario','cuaternario'][g.beats-2]:['duple','triple','quadruple'][g.beats-2]
@@ -30,6 +32,7 @@ function MeterCard({graphic:g,settings}:{graphic:typeof graphics[number];setting
  const play=()=>void demo.play(Array.from({length:g.beats*parts},(_,i)=>({frequency:lessonNote('G4').frequency,beats:1/parts,index:i,gain:i===0?.23:i%parts===0?.19:.12})))
  return <section className={`${surface.surface} mt-3 rounded-xl border p-3`}>
   <h4 className="mb-2 text-orange-500">{title}</h4>
+  {subdivision.control(demo.playing)}
   <ListeningScore reserveBottom={206} viewBox="0 0 470 230" role="img" aria-label={title} style={{width:'100%',height:'auto',maxHeight:'none',maxWidth:'none'}}>
    <g dangerouslySetInnerHTML={{__html:(es?g.svg:g.svgEn).replaceAll('fill="#e77b13"','fill="#e77b13" style="color:#e77b13"')}}/>
    {active!==null&&<g fill="#ff8200" stroke="#ff8200" style={{color:'#ff8200'}} pointerEvents="none">

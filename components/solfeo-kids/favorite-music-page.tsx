@@ -1,4 +1,5 @@
 'use client'
+import {useSubdivision} from '@/components/solfeo/subdivision-control'
 
 import {useEffect,useMemo,useState} from 'react'
 import {useTranslation} from '@/components/language-provider'
@@ -51,7 +52,8 @@ function Song({number,editor,settings}:Props){
   const beatsPerBar=song.meter[0]===6?2:song.meter[0]
   const firstBeats=song.bars[0].split(' ').reduce((sum,t)=>sum+favoriteLength(t),0)/beatSize(song)
   const pickupBeats=firstBeats<beatsPerBar?firstBeats:0
-  const sound=useNoteDemonstration({...settings,bpm,beatsPerBar})
+  const subdivision=useSubdivision(es,song.meter[0]===6&&song.meter[1]===8)
+  const sound=useNoteDemonstration({...settings,bpm,beatsPerBar,subdivide:subdivision.subdivide})
   function pick(i:number){
     sound.stop()
     if(editing){setVersion({bars,selected:i});return}
@@ -138,6 +140,7 @@ function Song({number,editor,settings}:Props){
       <p role="status" className="text-center">{status}</p>
     </div>}
     <p className="my-1 font-semibold">{song.meter[1]===8?(song.meter[0]===6?'♩.':'♪'):'♩'} = {bpm}</p>
+    {subdivision.control(sound.playing)}
     <FavoriteSheet song={song} active={sound.active!==null&&steps[sound.active]?.pitch?sound.active:null} selected={editing?selected:null} pick={pick}/>
   </section>
 }

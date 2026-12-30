@@ -1,6 +1,6 @@
 import {readFileSync} from 'node:fs'
 import {expect,it} from 'vitest'
-import {assessmentTempo,dictationTempo,figureTempo,initialScoreTempo,scoreTempoDefault} from '../course-tempo'
+import {readingInfo,assessmentTempo,dictationTempo,figureTempo,initialScoreTempo,scoreTempoDefault} from '../course-tempo'
 import {bookAudioSections} from '../book-audio-timeline'
 import type {CourseBookLesson} from '@/components/solfeo/first-document-lesson'
 
@@ -27,12 +27,14 @@ for(const [folder,prefix] of [['solfeo-course/book-audit','local-solfeo-'],['sol
     const ids=book.pages[2].blocks.flatMap(b=>b.vector?[b.vector]:[])
     expect(ids.map(id=>initialScoreTempo(book.vectors[id],id))).toEqual([100,100,80])
   })
-  it('keeps the first three sections at 100 and slows only the last two in '+folder,()=>{
+  it('slows every sextuplet, even when no note is shorter than a sixteenth in '+folder,()=>{
     const book=read('m04-c07')
-    const id=book.pages[5].blocks.find(b=>b.vector&&book.vectors[b.vector].audio?.stops?.length===5)!.vector!
+    const block=book.pages[5].blocks.find(b=>b.vector&&book.vectors[b.vector].audio?.stops?.length===5)!
+    const id=block.vector!
     const score=book.vectors[id]
-    expect(initialScoreTempo(score,id)).toBe(100)
-    expect(bookAudioSections(score.audio!,id).map(section=>scoreTempoDefault(score,section))).toEqual([100,100,100,80,80])
+    expect(initialScoreTempo(score,id,block)).toBe(80)
+    const sections=bookAudioSections(score.audio!,id)
+    expect(sections.map((section,i)=>scoreTempoDefault(score,section,readingInfo(block,i,sections.length).irregular))).toEqual([80,80,80,80,80])
     const practice=read('m04-c02')
     const examples=practice.practice[2].blocks.flatMap(b=>b.vector?[b.vector]:[])
     expect(examples.map(key=>initialScoreTempo(practice.vectors[key],key))).toEqual([100,100,80])

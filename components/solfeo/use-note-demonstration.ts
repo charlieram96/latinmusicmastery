@@ -11,9 +11,10 @@ import {connectExampleClick} from '@/lib/solfeo/example-click'
 import {METRONOME_CLICK} from '@/lib/audio/metronome-click'
 import {BOOK_SOUND_STOP,publishBookPlayback} from '@/lib/solfeo/book-playback'
 import {useCallback,useEffect,useRef,useState} from 'react'
-export interface DemonstrationSettings {figureBpm?:number;exampleKey?:string;onBpmChange?:(tempo:number)=>void;bpm?:number;metronome?:boolean;countInBars?:0|1|2;onDemoStart?:()=>void;beatsPerBar?:number}
+import {pulseClicks, SUBDIVISION_PEAK} from '@/lib/solfeo/compound-subdivision'
+export interface DemonstrationSettings {subdivide?:boolean;figureBpm?:number;exampleKey?:string;onBpmChange?:(tempo:number)=>void;bpm?:number;metronome?:boolean;countInBars?:0|1|2;onDemoStart?:()=>void;beatsPerBar?:number}
 /** Notes and clicks are scheduled on one AudioContext clock, never separate intervals. */
-export function useNoteDemonstration({bpm=100,figureBpm,exampleKey,metronome=true,countInBars=1,onDemoStart,volume=.7,beatsPerBar=4}:DemonstrationSettings&{volume?:number}){
+export function useNoteDemonstration({subdivide=false,bpm=100,figureBpm,exampleKey,metronome=true,countInBars=1,onDemoStart,volume=.7,beatsPerBar=4}:DemonstrationSettings&{volume?:number}){
  const course=useCourseVoice()
  const {output,retime,current:settings,selectTempo,tempoFor,pending,centralized}=useLiveSound(bpm,volume)
  const audio=useRef<AudioContext|null>(null),voices=useRef<AudioScheduledSourceNode[]>([]),timers=useRef<ReturnType<typeof setTimeout>[]>([]),generation=useRef(0),ownsPlayback=useRef(false)
@@ -139,7 +140,11 @@ export function useNoteDemonstration({bpm=100,figureBpm,exampleKey,metronome=tru
     const preparing=i<precount
     const position=preparing?i:i-precount+phase
     const pulse=position%beatsPerBar+1
-    if(!options.preview&&(preparing||metronome))tone(pulse===1?METRONOME_CLICK.accentHz:METRONOME_CLICK.beatHz,start+i*beat,METRONOME_CLICK.duration,.08,'sine',!preparing)
+    if(!options.preview&&(preparing||metronome)){
+     for(const [part,time] of pulseClicks(i*beat,beat,subdivide).entries()){
+      if(time<cursor-1e-8)tone(!part&&pulse===1?METRONOME_CLICK.accentHz:METRONOME_CLICK.beatHz,start+time,METRONOME_CLICK.duration,part?SUBDIVISION_PEAK:.08,'sine',!preparing)
+     }
+    }
     if(!options.preview)later(()=>{
      if(preparing)setCount(precount-i)
      setBeatNumber(preparing?0:pulse)

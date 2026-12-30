@@ -1,4 +1,5 @@
 'use client'
+import {useSubdivision,SubdivisionStaff} from '@/components/solfeo/subdivision-control'
 import {staffDisplayWidth,staffSize} from '@/lib/solfeo/staff-display'
 import {useState} from 'react'
 import {useLearningMode} from '@/components/learning-mode/store'
@@ -13,7 +14,9 @@ import {conductingStrokes} from '@/lib/solfeo/meter-workshop'
 import {lessonNote} from '@/lib/solfeo/notes'
 import {RhythmHeader} from './rhythm-staff'
 export function ConductingModel({meter}:{meter:number[]}){
- const {es}=useBookTranslation(),beats=meter[0]===6?2:meter[0],paths=conductingStrokes(beats),audio=useNoteDemonstration({bpm:80,beatsPerBar:beats})
+ const {es}=useBookTranslation(),beats=meter[0]===6?2:meter[0],paths=conductingStrokes(beats)
+ const subdivision=useSubdivision(es,meter[0]===6)
+ const audio=useNoteDemonstration({bpm:80,beatsPerBar:beats,subdivide:subdivision.subdivide})
  const kids=useLearningMode()==='kids'
  const [showHand,setShowHand]=useState(true)
  const compound=meter[0]===6
@@ -26,7 +29,7 @@ export function ConductingModel({meter}:{meter:number[]}){
  </svg>
  <label className="flex justify-center items-center gap-2 text-sm"><input type="checkbox" checked={showHand} onChange={e=>setShowHand(e.target.checked)}/>{kids?(es?'Mostrar arañita directora':'Show spider conductor'):(es?'Mostrar mano del director':'Show conducting hand')}</label>
  {meter[0]===6&&<p>{es?'6/8: dos movimientos principales, abajo y arriba. Cuenta 1–2–3 al bajar y 1–2–3 al subir: tres corcheas en cada tiempo. Es binario por sus dos tiempos y de subdivisión ternaria por los tres valores dentro de cada uno.':'6/8 is normally compound duple: two beats, each containing three eighth notes. Six eighth notes do not make it triple meter. Here we conduct in two; subdivision is studied later.'}</p>}
- <MeterStaff conducting activeBeat={audio.playing&&audio.count===0&&audio.beatNumber>0?audio.beatNumber-1:undefined} meter={meter} bars={[Array.from({length:meter[0]},()=>({denominator:meter[1]}))]} activeNote={audio.active===null?undefined:audio.active%meter[0]}/>
+ <SubdivisionStaff control={subdivision.control(audio.playing)}><MeterStaff conducting activeBeat={audio.playing&&audio.count===0&&audio.beatNumber>0?audio.beatNumber-1:undefined} meter={meter} bars={[Array.from({length:meter[0]},()=>({denominator:meter[1]}))]} activeNote={audio.active===null?undefined:audio.active%meter[0]}/></SubdivisionStaff>
  <ListenExampleCard bpm={audio.tempo} playing={audio.playing} detail={audio.count?`${es?'Preparación':'Count-in'}: ${audio.count}`:(es?'Sigue el gesto durante cuatro compases.':'Follow the gesture for four measures.')} onClick={()=>audio.playing?audio.stop():void audio.play(Array.from({length:beats*4*(meter[0]===6?3:1)},(_,index)=>({beats:meter[0]===6?1/3:1,index,...(meter[0]===6?{frequency:lessonNote('G4').frequency}:{})})))}/>
  <style>{'.meter-conduct{display:block;width:100%!important;max-width:340px!important;height:auto!important;max-height:none!important;margin:0 auto}'}</style></section>
 }

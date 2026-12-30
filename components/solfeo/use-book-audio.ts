@@ -8,6 +8,7 @@ import {balanceRecording,expressiveScore} from '@/lib/solfeo/expressive-playback
 import {sungEvents} from '@/lib/solfeo/aurielle'
 import {connectExampleClick} from '@/lib/solfeo/example-click'
 import {SOLFEO_HUMAN_VOICE_ENABLED} from '@/lib/solfeo/voice-policy'
+import {pulseClicks, SUBDIVISION_PEAK} from '@/lib/solfeo/compound-subdivision'
 import {METRONOME_CLICK} from '@/lib/audio/metronome-click'
 import {bookAudioTimeline,bookAudioSections} from '@/lib/solfeo/book-audio-timeline'
 import {useEffect,useRef,useState,useCallback} from 'react'
@@ -33,7 +34,7 @@ export function useBookAudio(volume=.7,onStart?:()=>void,targetBpm?:number,indep
  const [playing,setPlaying]=useState(false),[active,setActive]=useState<number[]>([]),[continuations,setContinuations]=useState<number[]>([]),[error,setError]=useState(false),[count,setCount]=useState(0),[section,setSection]=useState(0),[sectionCount,setSectionCount]=useState(1)
  const stop=useCallback(()=>{retime.current=null;motionClock.current=null;const pending=completion.current;completion.current=null;if(pending&&context.current&&context.current.currentTime>=pending.at)pending.advance();generation.current++;clearSchedule();setPlaying(false);setHeard(old=>old.length?[]:old);setPulseIndex(null);setActive([]);setContinuations([]);setCount(0);if(ownsPlayback.current){ownsPlayback.current=false;publishBookPlayback({playing:false,beat:0,beatsPerBar:4,count:0})}},[clearSchedule,retime])
  useEffect(()=>{window.addEventListener(BOOK_SOUND_STOP,stop);return()=>{window.removeEventListener(BOOK_SOUND_STOP,stop);stop();const previous=context.current;context.current=null;if(previous&&previous.state!=='closed')void previous.close()?.catch(()=>{})}},[stop])
- async function play(source:BookAudio,vectorId:string,voiceSamples?:VoiceSamples,example?:{key:string;bpm:number;figureBpm?:number}){
+ async function play(source:BookAudio,vectorId:string,voiceSamples?:VoiceSamples,example?:{key:string;bpm:number;figureBpm?:number;subdivide?:boolean}){
   if(!SOLFEO_HUMAN_VOICE_ENABLED)voiceSamples=undefined
   if(selection.current.source!==source||selection.current.vectorId!==vectorId)selection.current={source,vectorId,index:0}
   const sections=bookAudioSections(source,vectorId),index=selection.current.index%Math.max(1,sections.length)
@@ -115,7 +116,13 @@ export function useBookAudio(volume=.7,onStart?:()=>void,targetBpm?:number,indep
      if(sample){e.duration=sample.duration;const node=ctx.createBufferSource(),gain=ctx.createGain();node.buffer=sample;gain.gain.value=1;node.connect(gain);gain.connect(output(ctx));const at=start+precount+e.start-origin;node.start(Math.max(now,at),Math.max(0,now-at));node.stop(at+sample.duration);voices.current.push(node);node.onended=()=>{node.disconnect();gain.disconnect()};continue}
      tone(click?(e.pitch==='click-accent'?METRONOME_CLICK.accentHz:METRONOME_CLICK.beatHz):e.frequency,Math.max(now,onset),click?METRONOME_CLICK.duration:e.duration-Math.max(0,now-onset),Number.isFinite(e.gain)?e.gain:.17,click?'sine':'triangle',click,click?undefined:e.visualIndex,e.gainAfterAttack,e.connected,e.endFrequency,Math.max(0,now-onset))}
 
-    for(const p of clicks)if(p.start>=offset)tone(p.beat===1?METRONOME_CLICK.accentHz:METRONOME_CLICK.beatHz,start+p.start,METRONOME_CLICK.duration,.08,'sine',p.count===0)
+    for(const [index,p] of clicks.entries()){
+     const seconds=clicks[index+1] ? clicks[index+1].start-p.start : score.pulses?.at(-1)?.beatSeconds??60/tempo
+     for(const [part,time] of pulseClicks(p.start,seconds,example?.subdivide).entries()){
+      if(time<offset||time>=precount+score.duration-origin-1e-8)continue
+      tone(!part&&p.beat===1?METRONOME_CLICK.accentHz:METRONOME_CLICK.beatHz,start+time,METRONOME_CLICK.duration,part?SUBDIVISION_PEAK:.08,'sine',p.count===0)
+     }
+    }
     // Audio completion must not depend on animation frames (hidden tabs throttle them).
     const end=start+precount+score.duration-origin
     completion.current={at:end,advance:()=>{selection.current.index=(index+1)%Math.max(1,sections.length);setSection(selection.current.index)}}

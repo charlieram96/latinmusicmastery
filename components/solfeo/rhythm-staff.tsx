@@ -6,7 +6,7 @@ export function RhythmHeader({left,top,space=STAFF_LINE_GAP_PX,meter,meterX=left
   left:number; top:number; space?:number; meter?:string; meterX?:number
 }){
   return <g data-rhythm-header="" fill="currentColor" stroke="none">
-    <text className={surface.music} x={left+7*space/6.8} y={top+3*space} fontSize={4*space} textAnchor="start">{'\uE050'}</text>
+    <text className={surface.music} style={{fontFamily:'Bravura',fontWeight:400}} x={left+7*space/6.8} y={top+3*space} fontSize={4*space} textAnchor="start">{'\uE050'}</text>
     {meter&&<TimeSignature top={top} space={space} meter={meter} x={meterX}/>}
   </g>
 }

@@ -25,7 +25,7 @@ export function clearNotationPaper(svg:Element,viewBox:number[]){
   ;(svg as SVGElement).style.removeProperty('background-color')
 }
 
-type Engraving={width:number;image:string;viewBox:string;heads:ReturnType<typeof assessmentHeads>}
+type Engraving={meter?:string;width:number;image:string;viewBox:string;heads:ReturnType<typeof assessmentHeads>}
 const widths = new Map<string, Promise<Engraving | null>>()
 
 /** Recognize an engraved five-line staff, without resizing ordinary illustrations. */
@@ -45,6 +45,8 @@ function notationWidth(src: string) {
       const gap = staves.length?Math.min(...staves.map(staff => staff.spacing)):12
       if (!(gap > 0) || !Number.isFinite(gap)) return null
       return {
+        meter: Array.from(svg.querySelectorAll('text'),node=>node.textContent?.trim())
+          .filter(label=>/^\d+$/.test(label??'')).slice(0,2).join('/'),
         width: staffDisplayWidth(viewBox[2], gap),
         heads:assessmentHeads(svg),viewBox:viewBox.join(' '),
         image: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(centerWholeNoteLedgers(withFinalBarlines(serialized))),
@@ -69,7 +71,7 @@ export function QuestionImage({ src, alt, className }: { src: string; alt: strin
   const {locale}=useTranslation()
   const course=useCourseVoice()
   const score=course.choose && assessmentScore(src)
-  return <>
+  const prompt=<>
     {score&&src.includes('/examen-modulo-8/')&&src.endsWith('.svg')&&<p className="text-xs">{locale==='es'?'Escucha los compases escritos en orden, sin repeticiones ni saltos.':'Listen in written order, without repeats or jumps.'}</p>}
   <div className={styles.frame} data-staff-viewport={width ? true : undefined} tabIndex={width ? 0 : undefined} data-standard-staff-image={width ? '' : undefined}>
     {score&&size?.src===src&&size.heads.length>0?
@@ -87,6 +89,7 @@ export function QuestionImage({ src, alt, className }: { src: string; alt: strin
       </div>:
       <img src={size?.src === src ? size.image : src} alt={alt} className={className} style={width ? staffSize(width) : undefined} />}
   </div>
-  {score && <AudioPrompt onHeads={setIndices} key={src} src={src} metronome={{bpm:score[0],beatsPerBar:score[1]}}/>}
   </>
+  return score ? <AudioPrompt onHeads={setIndices} key={src} src={src} staff={prompt}
+    metronome={{bpm:score[0],beatsPerBar:score[1],meter:size?.src===src?size.meter:undefined}}/> : prompt
 }

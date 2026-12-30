@@ -6,7 +6,14 @@ import {ListeningScore} from './listening-score'
 import {ExampleMetronome} from './example-metronome'
 import {AgogicSampleTable} from './agogic-sample-table'
 import {TempoSampleTable} from './tempo-sample-table'
-import {scoreTempoDefault} from '@/lib/solfeo/course-tempo'
+import {missingMeters} from '@/lib/solfeo/manual-meters'
+import {TimeSignature} from './rhythm-staff'
+import {RhythmGlyph} from './rhythm-value-symbol'
+import {TupletStudyStaff} from './tuplet-study-staff'
+import {tupletStudy} from '@/lib/solfeo/tuplet-study'
+import {hasTernaryBeats} from '@/lib/solfeo/compound-subdivision'
+import {SubdivisionControl,SubdivisionStaff} from './subdivision-control'
+import {scoreTempoDefault,readingInfo,type ReadingBlock} from '@/lib/solfeo/course-tempo'
 import {readingTempo,withReadingTempo,listeningTempo,tempoTitle,markedTempo} from '@/lib/solfeo/reading-tempo'
 import {GroupedConductingGuide} from './grouped-conducting-guide'
 import {durationLanguage} from '@/lib/solfeo/duration-language'
@@ -67,7 +74,7 @@ import {RepeatRouteModel} from './repeat-route-model'
 import type {RepeatRoute} from '@/lib/solfeo/repeat-routes'
 import {ManualValuesTable} from './manual-values-table'
 import {ManualWritingStaff} from './manual-writing-staff'
-export type ManualBlock={blocks?:ManualBlock[];type:string;text?:string;conceptHeading?:string;triadRoot?:string;kind?:string;vector?:string;step?:number;pdfPage?:number;animation?:string}
+export type ManualBlock=ReadingBlock&{blocks?:ManualBlock[];type:string;text?:string;conceptHeading?:string;triadRoot?:string;kind?:string;vector?:string;step?:number;pdfPage?:number;animation?:string}
 function LigatureDisclosure({block,settings}:{block:ManualBlock;settings:DemonstrationSettings}){
  const [open,setOpen]=useState(false)
  const {t}=useBookTranslation()
@@ -79,7 +86,7 @@ function LigatureDisclosure({block,settings}:{block:ManualBlock;settings:Demonst
   if(item.type==='p'&&groups.length)groups[groups.length-1].description=item.text??''
  }
  if(!block.blocks?.length)return <div className={styles.bookProse} dangerouslySetInnerHTML={{__html:t(block.text??'')}}/>
- return <details data-visual-table onToggle={e=>setOpen(e.currentTarget.open)}><summary>{t(block.text??'Comparar ligaduras')}</summary>{open&&<div className={styles.ligatureComparison}>{groups.map((group,i)=><div key={i} className={styles.ligatureComparisonRow}><div><h4>{t(group.title)}</h4><p>{t(group.description)}</p></div><Diagram id={group.diagram.vector!} settings={settings} compactComparison/></div>)}<p className={styles.ligatureComparisonNote}>{t('La prolongación suma duraciones; no es un signo de expresión. La curva de fraseo puede ir arriba o abajo y al lado contrario de las ligaduras cortas: debe distinguirse sin cruzarlas.')}</p></div>}</details>
+ return <details data-visual-table onToggle={e=>setOpen(e.currentTarget.open)}><summary>{t(block.text??'Comparar ligaduras')}</summary>{open&&<div className={styles.ligatureComparison}>{groups.map((group,i)=><div key={i} className={styles.ligatureComparisonRow}><div><h4>{t(group.title)}</h4><p>{t(group.description)}</p></div><Diagram block={group.diagram} id={group.diagram.vector!} settings={settings} compactComparison/></div>)}<p className={styles.ligatureComparisonNote}>{t('La prolongación suma duraciones; no es un signo de expresión. La curva de fraseo puede ir arriba o abajo y al lado contrario de las ligaduras cortas: debe distinguirse sin cruzarlas.')}</p></div>}</details>
 
 }
 export type ManualPage={title:string;blocks:ManualBlock[];layout?:'source-sections'|'full-width';world?:'classic'|'kids'}
@@ -117,7 +124,7 @@ function StaffMapLabels(){
   <text x="40" y="212" fill="currentColor" fontSize="10">{t('Numeración de abajo hacia arriba. Cada guía verde señala un espacio.')}</text>
  </g>
 }
-function Diagram({id,settings,prose,conductingSource,controlsAside,compactComparison=false}:{compactComparison?:boolean;controlsAside?:ReactNode;conductingSource?:string;id:string;settings:DemonstrationSettings&{volume?:number};prose?:ReactNode}){
+function Diagram({id,block,settings,prose,conductingSource,controlsAside,compactComparison=false}:{block?:ManualBlock;compactComparison?:boolean;controlsAside?:ReactNode;conductingSource?:string;id:string;settings:DemonstrationSettings&{volume?:number};prose?:ReactNode}){
  const conductingBeat=useConductingPulse(conductingSource)
  const kids=useLearningMode()==='kids'
  const {t,svg:translateSvg,es}=useBookTranslation()
@@ -137,9 +144,16 @@ function Diagram({id,settings,prose,conductingSource,controlsAside,compactCompar
   ...raw,svg:engraving?.svg??groupSubdivisionLabels(raw,es),
   audio:raw.audio?withReadingTempo({...raw.audio,repertoire:raw.repertoire},raw.notes):raw.audio,
  }),[raw,es,engraving])
+ const restoredMeters=useMemo(()=>missingMeters(block,v),[block,v])
  const staff=useMemo(()=>v.kind==='score'?manualStaffLayout(v):null,[v])
- const figureBpm=scoreTempoDefault(v)
- const demo=useNoteDemonstration({...settings,figureBpm,exampleKey:id,bpm:v.audio?.bpm??readingTempo(v.notes)}),performance=useBookAudio(settings.volume,()=>{demo.stop();settings.onDemoStart?.()},settings.bpm,!!v.staffAudioControls,!!engraving)
+ const reading=useMemo(()=>readingInfo(block),[block])
+ const figureBpm=scoreTempoDefault(v,undefined,reading.irregular)
+ const [subdivisions,setSubdivisions]=useState<Record<string,boolean>>({})
+ const isCompound=hasTernaryBeats(reading.meter,v.audio?.pulses?.[0]?.beatsPerBar)
+ const subdivide=isCompound&&!!subdivisions[id]
+ const subdivisionControl=(key:string,playing:boolean)=><SubdivisionControl es={es} playing={playing}
+  checked={!!subdivisions[key]} onChange={enabled=>setSubdivisions(previous=>({...previous,[key]:enabled}))}/>
+ const demo=useNoteDemonstration({...settings,subdivide,beatsPerBar:isCompound?Number(reading.meter?.split('/')[0])/3:settings.beatsPerBar,figureBpm,exampleKey:id,bpm:v.audio?.bpm??readingTempo(v.notes)}),performance=useBookAudio(settings.volume,()=>{demo.stop();settings.onDemoStart?.()},settings.bpm,!!v.staffAudioControls,!!engraving)
  const scoreTempo=performance.tempoFor(v.repertoire?settings.bpm??v.audio?.bpm??60:v.audio?.bpm??readingTempo(v.notes),id,figureBpm)
  const play=(i:number)=>{
   const note=v.notes[i]
@@ -184,6 +198,12 @@ function Diagram({id,settings,prose,conductingSource,controlsAside,compactCompar
   viewBox={viewBox} aria-label={`${es?"Diagrama del manual":"Manual diagram"}: ${v.kind}`} role="group"
   style={staff?{...staffSize(staff.preferred),...colors}:{width:'100%',minWidth:v.minDisplayWidth,maxHeight:v.kind==='values'?290:v.kind==='pyramid'?420:vectors!==defaultVectors?520:380}}>
    {v.kind==='staffmap'?<StaffMapLabels/>:row?<svg x={0} y={top} width={v.width} height={engravingBottom-top} viewBox={`0 ${top} ${v.width} ${engravingBottom-top}`} overflow="hidden"><EngravedScore finalBars={v.kind==='score'&&!v.continuousScale&&!v.authoredBarlines} svg={translateSvg(clip?.svg??v.svg)}/></svg>:clip?.engravingBottom?<svg x={0} y={clip.top} width={v.width} height={clip.engravingBottom-clip.top} viewBox={`0 ${clip.top} ${v.width} ${clip.engravingBottom-clip.top}`} overflow="hidden"><EngravedScore finalBars={v.kind==='score'&&!v.continuousScale&&!v.authoredBarlines} svg={translateSvg(clip?.svg??v.svg)}/></svg>:<EngravedScore finalBars={v.kind==='score'&&!v.continuousScale&&!v.authoredBarlines} svg={translateSvg(clip?.svg??v.svg)}/>}
+   {restoredMeters.map(({x,top,spacing,bars,rest,index})=>exampleIndex!==undefined&&index!==exampleIndex?null:
+    <g key={index} color="var(--notation-ink)" pointerEvents="none">
+     <TimeSignature meter="4/4" x={x} top={top} space={spacing}/>
+     {bars.map(at=><line key={at} x1={at} x2={at} y1={top} y2={top+4*spacing} stroke="currentColor" strokeWidth={.65}/>)}
+     {rest!==undefined&&<RhythmGlyph index={3} rest x={rest} y={top+2*spacing} size={spacing*4}/>}
+    </g>)}
    {v.staffAudioControls?.map((staff,index)=><foreignObject key={staff.kind} x={v.width-180} y={staff.y} width={145} height={28}><button type="button" aria-pressed={!mutedStaves.includes(index)} aria-label={`${es?'Sonido del valor':'Sound for'} ${staff.kind==='regular'?(es?'regular':'regular'):(es?'irregular':'tuplet')}`} style={{fontSize:8,padding:'4px 7px',border:mutedStaves.includes(index)?'1px solid var(--notation-border)':'1px solid #f58215',borderRadius:4,color:mutedStaves.includes(index)?'var(--manual-muted)':'#ff9500',background:mutedStaves.includes(index)?'var(--notation-paper)':'#f5821526',fontWeight:mutedStaves.includes(index)?400:700,cursor:'pointer'}} onClick={()=>{const next=mutedStaves.includes(index)?mutedStaves.filter(i=>i!==index):[...mutedStaves,index];setMutedStaves(next);performance.setMutedIndices(next.flatMap(i=>{const row=v.staffAudioControls![i];return Array.from({length:row.last-row.first+1},(_,j)=>row.first+j)}))}}>{mutedStaves.includes(index)?(es?'Sonido desactivado · Activar':'Sound off · Unmute'):(es?'Sonido activado · Silenciar':'Sound on · Mute')}</button></foreignObject>)}
    {guides.map((g,i)=><ConductingBeatGuide key={i} {...g} active={conductingBeat!==null?i===conductingBeat-1:performance.playing&&(exampleIndex===undefined||selectedExample===exampleIndex)&&performance.pulseIndex===i}/>)}
    {v.notes.map((n,i)=>!inFrame(n,i)?null:<g key={i} role={n.pitch==='rest'?"img":"button"} tabIndex={n.pitch==='rest'?-1:0} aria-label={n.pitch==='rest'?(es?"Silencio":"Rest"):n.label?t(n.label):keyModel?(es?"Escuchar ":"Listen to ")+practiceNoteName(n.pitch,es):`${es?"Escuchar":"Listen to"} ${names[n.pitch[0]]}${n.pitch.slice(1)}`} onPointerEnter={()=>{if(ledgerMap)setInspected(i)}} onPointerLeave={()=>{if(ledgerMap)setInspected(null)}} onFocus={()=>{if(ledgerMap)setInspected(i)}} onBlur={()=>{if(ledgerMap)setInspected(null)}} onClick={()=>play(i)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();play(i)}}} className={styles.note} data-sounding={sounding.includes(i)||(ledgerMap&&inspected===i)||undefined}>
@@ -213,7 +233,11 @@ function Diagram({id,settings,prose,conductingSource,controlsAside,compactCompar
  const graphic=noteRows?noteMap(noteRows):drawGraphic()
  const scoreGraphic=!staff&&v.minDisplayWidth?<div data-expanded-score tabIndex={0} role="region" aria-label={es?'Cuadro musical; desplázate horizontalmente para ver todas las columnas':'Music chart; scroll horizontally to see all columns'} style={{overflowX:'auto',maxWidth:'100%'}}>{graphic}</div>:graphic
  const caption=v.captionTitle&&<div className={styles.diagramCaption}><h3>{t(v.captionTitle)}</h3>{v.captionHtml&&<div className={styles.bookProse} dangerouslySetInnerHTML={{__html:t(v.captionHtml)}}/>}</div>
- const readableGraphic=<>{caption}{scoreGraphic}{v.conductingGroups&&<GroupedConductingGuide groups={v.conductingGroups} seconds={60/scoreTempo} getElapsed={performance.getElapsed} playing={performance.playing} pulseIndex={performance.pulseIndex}/ >}{v.scalePiano&&<ScalePianoReference directionLength={v.scaleDirectionLength} notes={v.notes} active={sounding} onNote={play} onListen={direction=>{if(!v.audio)return;const split=v.audio.events.find(e=>e.visualIndex===(v.scaleDirectionLength??8))?.start;if(split===undefined)return;const section=bookAudioSections({...v.audio,stops:[split,v.audio.duration]},id)[direction];if(section)void performance.play(section,id)}} onStop={()=>{demo.stop();performance.stop()}}/>}{v.pianoReference&&<AccidentalPianoReference kind={v.pianoReference} settings={settings}/>}</>
+ const examples=v.continuousScale||v.repertoire?[]:listeningExamples({...v,showPlaybackNames:playbackNames},id,block)
+ const staffWithCount=examples.length<=1&&isCompound&&v.notes.length&&!v.illustrationOnly
+  ? <SubdivisionStaff control={subdivisionControl(id,performance.playing||demo.playing)}>{scoreGraphic}</SubdivisionStaff>
+  : scoreGraphic
+ const readableGraphic=<>{caption}{staffWithCount}{v.conductingGroups&&<GroupedConductingGuide groups={v.conductingGroups} seconds={60/scoreTempo} getElapsed={performance.getElapsed} playing={performance.playing} pulseIndex={performance.pulseIndex}/ >}{v.scalePiano&&<ScalePianoReference directionLength={v.scaleDirectionLength} notes={v.notes} active={sounding} onNote={play} onListen={direction=>{if(!v.audio)return;const split=v.audio.events.find(e=>e.visualIndex===(v.scaleDirectionLength??8))?.start;if(split===undefined)return;const section=bookAudioSections({...v.audio,stops:[split,v.audio.duration]},id)[direction];if(section)void performance.play(section,id)}} onStop={()=>{demo.stop();performance.stop()}}/>}{v.pianoReference&&<AccidentalPianoReference kind={v.pianoReference} settings={settings}/>}</>
  if(compactComparison){
   const clean=v.svg.replace(/<g data-slur-guide="true">[\s\S]*?<\/g>/g,'').replace(/(<g data-phrase-guide="true">[\s\S]*?)<text[\s\S]*?<\/text>/g,'$1')
   const top=v.svg.includes('data-phrase-guide')?Math.min(...v.notes.map(n=>n.y))-85:Math.min(...v.notes.map(n=>n.y))-44
@@ -221,7 +245,6 @@ function Diagram({id,settings,prose,conductingSource,controlsAside,compactCompar
   const active=performance.playing
   return <div className={styles.ligatureCompactScore}><div className={styles.ligatureCompactGraphic}>{drawGraphic(undefined,{top,bottom,svg:clean})}</div><div className={styles.ligatureCompactControls}><button type="button" aria-label={es?(active?'Detener ejemplo':'Escuchar ejemplo'):(active?'Stop example':'Play example')} aria-pressed={active} onClick={()=>{if(active)performance.stop();else if(v.audio)void performance.play(v.audio,id,undefined,{key:id,bpm:scoreTempo,figureBpm})}}>{active?'■':'▶'}</button><ExampleMetronome/><span role="status">{performance.count?`${es?'Preparación':'Count-in'}: ${performance.count}`:`${scoreTempo} BPM`}</span></div>{performance.error&&<p role="alert">{t('No se pudo iniciar el sonido. Inténtalo de nuevo.')}</p>}</div>
  }
- const examples=v.continuousScale||v.repertoire?[]:listeningExamples({...v,showPlaybackNames:playbackNames},id)
  // Row maps carry their own cropping, note labels and hover targets. Pair
  // by visual index so reordered examples keep the matching recording.
  const rows=examples.map(example=>{
@@ -231,14 +254,20 @@ function Diagram({id,settings,prose,conductingSource,controlsAside,compactCompar
  const pairedRows=noteRows&&noteRows.length===examples.length&&!rows.includes(-1)&&new Set(rows).size===examples.length
  const cropExamples=!noteRows&&examples.every(e=>e.crop)
  if(examples.length>1){
-  const shared=!pairedRows&&!cropExamples
+  const studies=examples.map(example=>tupletStudy(block,example.index,example.audio))
+  const shared=!pairedRows&&!cropExamples&&!studies.every(Boolean)
   const compare=examples.length===2&&!shared?chordLesson(id,es):undefined
   const options=<>{!sharedNames?.centralized&&<HumanVoicePlaceholder/>}{nameToggle}</>
   const instruction=es?'Escucha este ejemplo con la cuenta previa y el clic de referencia. Puedes repetirlo cuando quieras.':'Listen to this example with a count-in and reference click. Replay whenever you like.'
   const items=[...examples].sort((a,b)=>(a.authored?.order??a.index)-(b.authored?.order??b.index)).map(example=>{
     const key=example.index===0?(compare?id+':triad-arpeggio':id):id+':'+example.index
-    const {audio:exampleAudio,bpm}=listeningTempo(example.audio,v.notes.filter((_,i)=>example.audio.events.some(e=>e.visualIndex===i)),example.authored?.title)
-    const sectionBpm=scoreTempoDefault(v,example.audio)
+    const study=studies[example.index]
+    const completeRest=restoredMeters.some(m=>m.index===example.index&&m.rest!==undefined)
+    const source=completeRest?{...example.audio,duration:example.audio.duration+30/example.audio.bpm}:example.audio
+    const {audio:exampleAudio,bpm}=listeningTempo(study?.audio??source,v.notes.filter((_,i)=>example.audio.events.some(e=>e.visualIndex===i)),example.authored?.title)
+    const section=readingInfo(block,example.index,examples.length)
+    const compound=hasTernaryBeats(section.meter,exampleAudio.pulses?.[0]?.beatsPerBar)
+    const sectionBpm=scoreTempoDefault(v,example.audio,section.irregular)
     const effective=performance.tempoFor(bpm,key,sectionBpm)
     const arpeggioTitle=example.index===0&&compare?(es?'Arpegio de '+compare.name:compare.name+' arpeggio'):(es?'Arpegio de séptima de dominante (V7)':'Dominant seventh arpeggio (V7)')
     const title=compare?(es?'Ejemplo ':'Example ')+(example.index*2+2)+' · '+arpeggioTitle:example.authored?tempoTitle(t(example.authored.title),effective):`${es?'Ejemplo':'Example'} ${example.index+1}`
@@ -254,14 +283,16 @@ function Diagram({id,settings,prose,conductingSource,controlsAside,compactCompar
      <h3>{title}</h3><p>{detail}</p>
      {explanation&&<div className={styles.bookProse} dangerouslySetInnerHTML={{__html:explanation}}/>}
     </div>
+    const control=compound?subdivisionControl(key,playing):null
     const playback=<div className={styles.examplePlayback} key={key}>
+     {shared&&control}
      {v.chordPiano&&<ScalePianoReference kind="arpeggio" notes={v.notes.slice(example.index*7,example.index*7+7)} active={sounding.filter(i=>i>=example.index*7&&i<example.index*7+7).map(i=>i-example.index*7)} onNote={i=>play(example.index*7+i)} onStop={()=>{demo.stop();performance.stop()}}/>}
-       <ListenExampleCard bpm={effective} playing={playing} title={es?'Reproducir':'Play'} detail={playing&&performance.count?`${es?'Cuenta previa':'Count-in'}: ${performance.count}`:title} onClick={()=>{if(playing){performance.stop();return}setSelectedExample(example.index);void performance.play(exampleAudio,id,undefined,{key,bpm,figureBpm:sectionBpm})}}>
+       <ListenExampleCard bpm={effective} playing={playing} title={es?'Reproducir':'Play'} detail={playing&&performance.count?`${es?'Cuenta previa':'Count-in'}: ${performance.count}`:title} onClick={()=>{if(playing){performance.stop();return}setSelectedExample(example.index);void performance.play(exampleAudio,id,undefined,{key,bpm,figureBpm:sectionBpm,subdivide:compound&&!!subdivisions[key]})}}>
        {example.index===0&&!compare&&options}
        </ListenExampleCard>
     </div>
     const chord=compare&&<LessonChord lesson={compare} arpeggio={exampleAudio} dominant={example.index===1} settings={settings} showNames={showNames}>{example.index===0&&options}</LessonChord>
-    return {key,title,heading,playback,chord,index:example.index,crop:example.crop}
+    return {key,control,study,title,heading,playback,chord,index:example.index,crop:example.crop}
   })
   // A shared engraving may contain simultaneous staves. Never slice or repeat it per clip.
   const groupTitle=es?`Ejemplos 1 a ${items.length}`:`Examples 1–${items.length}`
@@ -276,8 +307,10 @@ function Diagram({id,settings,prose,conductingSource,controlsAside,compactCompar
     {caption}
     {items.map(example=><Fragment key={example.key}>{example.chord}<section className={styles.listeningExample} aria-label={example.title}>
      {example.heading}
+     <SubdivisionStaff control={example.control}>
      {pairedRows&&noteMap(noteRows[rows[example.index]])}
-     {cropExamples&&example.crop&&drawGraphic(undefined,example.crop,example.index)}
+     {example.study?<TupletStudyStaff study={example.study} active={sounding} play={play} showNames={showNames}/>:cropExamples&&example.crop&&drawGraphic(undefined,example.crop,example.index)}
+     </SubdivisionStaff>
      {example.playback}
     </section></Fragment>)}
     {compare?.review&&vectors[compare.review]?.continuousScale&&
@@ -290,7 +323,7 @@ function Diagram({id,settings,prose,conductingSource,controlsAside,compactCompar
   return <div className={styles.listeningLayout}><div className={styles.bookProse}>{prose}</div><div className={`${styles.diagram} ${styles.expandedDiagram}`}>{independent}</div></div>
  }
  const options=<>{!sharedNames?.centralized&&<HumanVoicePlaceholder/>}{nameToggle}</>
- const controls=v.illustrationOnly?null:<>{!v.notes.length&&options}<div data-listening-controls={v.notes.length>0||undefined} className={controlsAside?styles.playbackReferenceRow:undefined} style={controlsAside?undefined:{display:'contents'}}>{v.notes.length>0&&<ListenExampleCard bpm={v.audio?scoreTempo:demo.tempo} playing={demo.playing||performance.playing} title={v.repertoire?(es?'Escuchar la lección':'Play lesson'):t('Escuchar ejemplo')} detail={(performance.sectionCount>1?`${es?"Pentagrama":"Staff"} ${performance.section+1}/${performance.sectionCount} · `:"")+((demo.count||performance.count)?`${es?"Cuenta previa":"Count-in"}: ${demo.count||performance.count}`:v.audio?.authoredTempo?`${scoreTempo} BPM`:t("Toca también las notas para escucharlas."))} onClick={()=>v.audio?(performance.playing?performance.stop():void performance.play(v.audio,id,undefined,{key:id,bpm:scoreTempo,figureBpm})):demo.playing?demo.stop():void demo.play(v.notes.map((n,index)=>({pitch:n.pitch,frequency:n.pitch==="rest"?undefined:lessonNote(n.pitch).frequency,beats:n.beats??4/n.dur,index})))}>{options}</ListenExampleCard>}
+ const controls=v.illustrationOnly?null:<>{!v.notes.length&&options}<div data-listening-controls={v.notes.length>0||undefined} className={controlsAside?styles.playbackReferenceRow:undefined} style={controlsAside?undefined:{display:'contents'}}>{v.notes.length>0&&<ListenExampleCard bpm={v.audio?scoreTempo:demo.tempo} playing={demo.playing||performance.playing} title={v.repertoire?(es?'Escuchar la lección':'Play lesson'):t('Escuchar ejemplo')} detail={(performance.sectionCount>1?`${es?"Pentagrama":"Staff"} ${performance.section+1}/${performance.sectionCount} · `:"")+((demo.count||performance.count)?`${es?"Cuenta previa":"Count-in"}: ${demo.count||performance.count}`:v.audio?.authoredTempo?`${scoreTempo} BPM`:t("Toca también las notas para escucharlas."))} onClick={()=>v.audio?(performance.playing?performance.stop():void performance.play(v.audio,id,undefined,{key:id,bpm:scoreTempo,figureBpm,subdivide})):demo.playing?demo.stop():void demo.play(v.notes.map((n,index)=>({pitch:n.pitch,frequency:n.pitch==="rest"?undefined:lessonNote(n.pitch).frequency,beats:n.beats??4/n.dur,index})))}>{options}</ListenExampleCard>}
 
  {controlsAside&&<div className={styles.playbackReference}>{controlsAside}</div>}</div>
  {performance.error&&<p role="alert">{t('No se pudo iniciar el sonido. Inténtalo de nuevo.')}</p>}</>
@@ -355,7 +388,7 @@ export function ManualBookPage({page:source,settings,practice=false}:{page:Manua
    <TupletEquivalence/>
   </details>:b.type==='meter-equivalent'?<MeterEquivalent key={i} cut={b.kind==='cut'} settings={settings}/>:
   b.type==='metric-units-chart'?<MetricUnitsChart key={i} meter={b.kind} collapsible={!b.kind&&page.blocks.some(block=>block.type==='meter-comparison-interactive')}/>:
-  b.type==='meter-comparison-interactive'?<MeterComparisonInteractive key={i} settings={settings}/>:b.type==='rhythmic-grouping-chart'?<RhythmicGroupingChart key={i}/>:b.type==='notation-writing'?<ManualWritingStaff key={i} settings={settings}/>:b.type==='interval-family'?<IntervalFamily key={i} family={b.kind??'seconds'} settings={settings}/>:b.type==='clarification'?<details key={i} className="my-5 rounded-xl border border-orange-200 bg-orange-50/40 p-5 dark:border-orange-900 dark:bg-orange-950/20"><summary className="cursor-pointer font-semibold text-orange-600 dark:text-orange-400">{t('Nota aclaratoria · Las partes y el todo')}</summary><div className="mt-4 space-y-4 leading-relaxed" dangerouslySetInnerHTML={{__html:t(b.text??'')}}/></details>:b.type==='metric-unit-example'?<MetricUnitExample key={i} kind={b.kind??'measure'} settings={settings}/>:b.type?.startsWith('meter-')?<MeterLesson key={i} kind={b.type} settings={settings}/>:b.type==='time-signature-explanation'?<TimeSignatureExplanation key={i} settings={settings}/>:b.kind==='neumes'?<p key={i}>{t(b.text??'')} <NeumesDetail/></p>:b.type==='diagram'&&b.vector?b.animation==='module-two-completion'?<ModuleTwoCompletion key={i} settings={settings}/>:b.animation==='module-two-conduct'?<ModuleTwoConducting key={i} id={b.vector} vector={vectors[b.vector]} settings={settings}/>:b.kind==='values'?<ManualValuesTable key={i} svg={vectors[b.vector].svg} settings={settings}/>:b.kind==='blank'&&vectors===defaultVectors?<ManualWritingStaff key={i} settings={settings}/>:<Diagram key={i} id={b.vector} settings={settings} conductingSource={b.kind==='score'?page.blocks.slice(0,i).findLast(block=>block.animation==='module-two-conduct')?.vector:undefined}/>:b.type==='h'?b.text===page.title&&!practice?null:<h3 key={i}>{inlineMeterTitle(t(b.text??''))}</h3>:<div data-lesson-prose={b.type==='p'||b.type==='small'||undefined} className={b.type==='small'?styles.small:undefined} key={i} dangerouslySetInnerHTML={{__html:emphasize(t(b.text??'')).replaceAll('𝄵',`<span class="${styles.cutTimeSign}">𝄵</span>`)}}/>
+  b.type==='meter-comparison-interactive'?<MeterComparisonInteractive key={i} settings={settings}/>:b.type==='rhythmic-grouping-chart'?<RhythmicGroupingChart key={i}/>:b.type==='notation-writing'?<ManualWritingStaff key={i} settings={settings}/>:b.type==='interval-family'?<IntervalFamily key={i} family={b.kind??'seconds'} settings={settings}/>:b.type==='clarification'?<details key={i} className="my-5 rounded-xl border border-orange-200 bg-orange-50/40 p-5 dark:border-orange-900 dark:bg-orange-950/20"><summary className="cursor-pointer font-semibold text-orange-600 dark:text-orange-400">{t('Nota aclaratoria · Las partes y el todo')}</summary><div className="mt-4 space-y-4 leading-relaxed" dangerouslySetInnerHTML={{__html:t(b.text??'')}}/></details>:b.type==='metric-unit-example'?<MetricUnitExample key={i} kind={b.kind??'measure'} settings={settings}/>:b.type?.startsWith('meter-')?<MeterLesson key={i} kind={b.type} settings={settings}/>:b.type==='time-signature-explanation'?<TimeSignatureExplanation key={i} settings={settings}/>:b.kind==='neumes'?<p key={i}>{t(b.text??'')} <NeumesDetail/></p>:b.type==='diagram'&&b.vector?b.animation==='module-two-completion'?<ModuleTwoCompletion key={i} settings={settings}/>:b.animation==='module-two-conduct'?<ModuleTwoConducting key={i} id={b.vector} vector={vectors[b.vector]} settings={settings}/>:b.kind==='values'?<ManualValuesTable key={i} svg={vectors[b.vector].svg} settings={settings}/>:b.kind==='blank'&&vectors===defaultVectors?<ManualWritingStaff key={i} settings={settings}/>:<Diagram key={i} block={b} id={b.vector} settings={settings} conductingSource={b.kind==='score'?page.blocks.slice(0,i).findLast(block=>block.animation==='module-two-conduct')?.vector:undefined}/>:b.type==='h'?b.text===page.title&&!practice?null:<h3 key={i}>{inlineMeterTitle(t(b.text??''))}</h3>:<div data-lesson-prose={b.type==='p'||b.type==='small'||undefined} className={b.type==='small'?styles.small:undefined} key={i} dangerouslySetInnerHTML={{__html:emphasize(t(b.text??'')).replaceAll('𝄵',`<span class="${styles.cutTimeSign}">𝄵</span>`)}}/>
  const valuesBlock=page.blocks.find(b=>b.type==='diagram'&&b.kind==='values'&&b.vector)
  const currentNotation=!practice&&Boolean(valuesBlock)&&page.title==='Figuras musicales y silencios'
  const staffDemo=!practice&&page.blocks.some(b=>b.kind==='staffmap')&&page.title==='Pentagrama, líneas y espacios'
@@ -368,7 +401,7 @@ export function ManualBookPage({page:source,settings,practice=false}:{page:Manua
  return <section data-duration-intro={classicDuration||undefined} data-book={vectors!==defaultVectors||undefined} className={`${styles.sheet} ${staffDemo?styles.staffPage:''} ${page.blocks.some(b=>b.animation==='module-two-conduct')?styles.conductPage:''} ${page.blocks.some(b=>b.animation==='module-two-completion')?styles.completionPage:''} ${page.blocks.some(b=>b.kind==='values')?styles.valuesPage:''} ${/^(Solucionario|Referencias)/.test(page.title)?styles.answerPage:''}`}>
   {!practice&&<div className={styles.heading}><span>{es?"SOLFEO APLICADO":"APPLIED SOLFEGE"}{page.blocks[0]?.pdfPage?` · ${es?"PÁGINA":"MANUAL PAGE"} ${page.blocks[0].pdfPage}${es?" DEL MANUAL":""}`:''}</span><h2>{currentNotation?(es?'Figuras y silencios de la notación actual':'Note values and rests in modern notation'):inlineMeterTitle(t(page.title))}</h2><i/></div>}
   {currentNotation&&<CurrentNotationIntro/>}
-  {page.layout==='source-sections'?<div className={styles.sourceSections}>{sourceSections.map((blocks,i)=>{const diagram=blocks.find(b=>b.type==='diagram'&&b.vector);return diagram?.vector?<div key={i}><Diagram id={diagram.vector} settings={settings} controlsAside={blocks.some(b=>b.type==='diagram-reference')?<div className={styles.bookProse}>{blocks.filter(b=>b.type==='diagram-reference').map(renderBlock)}</div>:undefined} prose={<div className={styles.bookProse}>{blocks.filter(b=>b.type!=='diagram'&&b.type!=='diagram-reference'&&b.type!=='disclosure').map(renderBlock)}</div>}/><div className={styles.bookProse}>{blocks.filter(b=>b.type==='disclosure').map(renderBlock)}</div></div>:<div key={i} className={styles.bookProse}>{blocks.map(renderBlock)}</div>})}</div>:expandedDiagram?.vector?<Diagram id={expandedDiagram.vector} settings={settings} prose={<div className={styles.bookProse}>{page.blocks.filter(b=>b.type!=='diagram').map(renderBlock)}</div>}/>:valuesBlock?.vector?<ManualValuesTable svg={vectors[valuesBlock.vector].svg} settings={settings} prose={<div className={styles.blocks}>{page.blocks.filter(b=>b.type!=='diagram').map(renderBlock)}</div>}/>:page.title.startsWith('Aprendizaje progresivo')?<LearningOverview blocks={page.blocks}/>:<div className={`${styles.blocks} ${bookColumns?styles.bookIllustrated:illustrated?styles.illustrated:''}`}>
+  {page.layout==='source-sections'?<div className={styles.sourceSections}>{sourceSections.map((blocks,i)=>{const diagram=blocks.find(b=>b.type==='diagram'&&b.vector);return diagram?.vector?<div key={i}><Diagram block={diagram} id={diagram.vector} settings={settings} controlsAside={blocks.some(b=>b.type==='diagram-reference')?<div className={styles.bookProse}>{blocks.filter(b=>b.type==='diagram-reference').map(renderBlock)}</div>:undefined} prose={<div className={styles.bookProse}>{blocks.filter(b=>b.type!=='diagram'&&b.type!=='diagram-reference'&&b.type!=='disclosure').map(renderBlock)}</div>}/><div className={styles.bookProse}>{blocks.filter(b=>b.type==='disclosure').map(renderBlock)}</div></div>:<div key={i} className={styles.bookProse}>{blocks.map(renderBlock)}</div>})}</div>:expandedDiagram?.vector?<Diagram block={expandedDiagram} id={expandedDiagram.vector} settings={settings} prose={<div className={styles.bookProse}>{page.blocks.filter(b=>b.type!=='diagram').map(renderBlock)}</div>}/>:valuesBlock?.vector?<ManualValuesTable svg={vectors[valuesBlock.vector].svg} settings={settings} prose={<div className={styles.blocks}>{page.blocks.filter(b=>b.type!=='diagram').map(renderBlock)}</div>}/>:page.title.startsWith('Aprendizaje progresivo')?<LearningOverview blocks={page.blocks}/>:<div className={`${styles.blocks} ${bookColumns?styles.bookIllustrated:illustrated?styles.illustrated:''}`}>
    {bookColumns?<><div className={styles.bookProse}>{page.blocks.filter(b=>b.type!=='diagram').map(renderBlock)}</div><div className={styles.bookFigures}>{page.blocks.map((b,i)=>b.type==='diagram'?renderBlock(b,i):null)}</div></>:page.blocks.map(renderBlock)}
   </div>}
   {currentNotation&&<NotePartsDetail settings={settings}/>}
