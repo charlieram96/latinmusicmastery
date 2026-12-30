@@ -32,8 +32,9 @@ export function IntervalSummary({family,settings}:{family:string;settings:Demons
  const {es}=useBookTranslation()
  const [selected,setSelected]=useState<string|null>(null)
  return <details data-table-family="intervals" className={s.summary}>
-  <summary>{es?'Tabla de intervalos y su descripción':'Interval table and descriptions'}<span>{es?'Todos los ejemplos · tonos y semitonos':'All examples · whole and half steps'}</span></summary>
+  <summary>{es?'Tabla de intervalos y su descripción':'Interval table and descriptions'}</summary>
   <div className={`${s.summaryBody} ${v.body}`}><header className={v.heading}><strong>{es?'Intervalos · guía visual':'Intervals · visual guide'}</strong><span>{es?'ALTURAS, DISTANCIAS Y SEMITONOS':'PITCHES, DISTANCES AND HALF STEPS'}</span></header>
+   <p><strong>{es?'Todos los ejemplos · tonos y semitonos':'All examples · whole and half steps'}</strong></p>
    <p>{es?'Compara la distancia total de cada intervalo. Las filas resaltadas corresponden a esta página.':'Compare the total distance of each interval. Highlighted rows belong to this page.'}</p>
    <p className={s.summaryNote}>{es?'Los recuentos de semitonos cromáticos y diatónicos describen el recorrido escrito debajo de cada ejemplo, dividido en pasos de un semitono. No son una propiedad fija del intervalo: pueden cambiar si usamos otras escrituras enarmónicas. Al recorrer estas mismas notas en sentido descendente, los recuentos se conservan.':'Chromatic and diatonic half-step counts describe the written path below each example, divided into half steps. They are not a fixed property of the interval: other enharmonic spellings can change them. Reversing the same written path preserves these counts.'}</p>
    <div className={s.tableScroll} role="region" tabIndex={0} aria-label={es?'Tabla comparativa de intervalos':'Interval comparison table'}>

@@ -180,7 +180,6 @@
 .playbackReferenceRow:has([data-scale-pattern])>button{min-height:94px}
 .playbackReference:has([data-scale-pattern]) .bookProse{display:grid;gap:6px}
 .playbackReference:has([data-scale-pattern]) .bookProse>div{padding:0;margin:0;border-radius:10px}
-.playbackReference:has([data-scale-pattern]) summary{min-height:42px;padding:8px 12px!important;box-sizing:border-box;font-size:14px;font-weight:700;line-height:1.3;color:var(--orange,#f28c18);cursor:pointer;align-content:center}
 .playbackReference:has([data-scale-pattern]) details>div,.playbackReference:has([data-scale-pattern]) details>p{margin:12px!important}
 .playbackReference [data-degree-flow]{display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:8px;padding:0;margin:16px 0;list-style:none}
 .playbackReference [data-degree-flow] li{display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 6px;border:1px solid currentColor;border-radius:10px;text-align:center;background:hsl(var(--muted)/.4)}
@@ -199,16 +198,11 @@
 
 /* Compact key-signature references, shared by lesson and preview surfaces. */
 .bookProse>div:has(>[data-key-signature-reference]){padding:0;border:0;background:transparent;overflow:visible}
-.bookProse [data-key-signature-reference]{border:1px solid hsl(var(--primary)/.35);border-radius:12px;background:hsl(var(--muted)/.2);overflow:hidden}
-.bookProse [data-key-signature-reference]>summary{padding:15px 18px;min-height:48px;box-sizing:border-box;color:var(--orange,#f28c18);font-weight:700;font-size:17px;line-height:1.45;cursor:pointer}
-.bookProse [data-key-signature-reference]>summary:hover{background:hsl(var(--primary)/.07)}
-.bookProse [data-key-signature-reference]>summary:focus-visible{outline:2px solid var(--orange,#f28c18);outline-offset:-4px;border-radius:10px}
-.bookProse [data-key-signature-reference][open]>summary{border-bottom:1px solid hsl(var(--primary)/.2)}
 .bookProse [data-key-signature-content]{padding:18px;line-height:1.65}
 .bookProse [data-key-signature-content]>*+*{margin-top:16px}
 .bookProse [data-reference-table]{overflow-x:auto}
 .bookProse [data-reference-table] table{min-width:480px}
-@media(max-width:639px){.bookProse [data-key-signature-reference]>summary{padding:12px;font-size:16px}.bookProse [data-key-signature-content]{padding:12px}}
+@media(max-width:639px){.bookProse [data-key-signature-content]{padding:12px}}
 
 /* Shared discoverability for lesson listening actions and expandable tabs. */
 .sheet :is(button,summary,[role=tab]){border:1px solid var(--notation-accent,hsl(var(--primary)));border-radius:10px}
@@ -301,11 +295,7 @@
 .bookProse [data-expression-placement] th{width:27%;color:#c37c87}
 .bookProse [data-expression-placement] small{display:block;margin-top:8px;font-size:12px;line-height:1.45}
 
-.ligatureDisclosure{margin:14px 0;border:1px solid #f28a20;border-radius:12px;padding:12px;background:color-mix(in srgb,#f28a20 5%,var(--notation-paper))}
-.ligatureDisclosure>summary{cursor:pointer;color:#f28a20;font-weight:700;padding:8px;min-height:44px}
-.ligatureDisclosure>summary:focus-visible{outline:2px solid #f28a20;outline-offset:3px;border-radius:6px}
-
-.ligatureComparison{display:grid;gap:4px}
+.ligatureComparison{display:grid;gap:4px;margin-top:12px}
 .ligatureComparisonRow{display:grid;grid-template-columns:190px minmax(0,1fr);align-items:center;gap:14px;padding:8px 0;border-bottom:1px solid var(--notation-border)}
 .ligatureComparisonRow h4{color:#f28a20;font-size:14px;margin:0 0 6px}
 .ligatureComparisonRow p{font-size:12px;line-height:1.4;margin:0}
@@ -396,11 +386,42 @@
 .sheet [data-table-family="grouping"]{
  --table-header:#624a78; --table-accent:#ab8ac8;
 }
-.sheet details.metricChart > summary,
-.sheet details:has(table) > summary{
- background:var(--table-header,#245b52); color:#fff7e7;
- border:1px solid var(--notation-accent); border-radius:8px;
- padding:10px 15px; font:700 clamp(19px,2vw,25px)/1.25 Georgia,serif;
+
+/* Reference tables and visual charts share one disclosure, including the
+   tables supplied as HTML by the manual. Keep chapter colors inside the table. */
+.sheet details:is(:has(table),:has(> [data-scale-pattern]),[data-visual-table]) {
+ min-width:0; max-width:100%;
+ --table-padding:10px 15px;
+ --expand-table:"Desplegar";
+ --close-table:"Cerrar";
+ &:lang(en) { --expand-table:"Expand"; --close-table:"Close"; }
+ & > summary {
+  display:grid; grid-template-columns:10px minmax(0,1fr) auto; align-items:center; gap:9px;
+  min-height:44px; width:100%; box-sizing:border-box; padding:var(--table-padding);
+  border:1px solid var(--notation-accent); border-radius:8px;
+  background:#245b52; color:#fff7e7; cursor:pointer; list-style:none;
+  font-family:inherit; font-weight:700; font-size:17px; line-height:1.25;
+  text-align:left; text-transform:none; overflow-wrap:anywhere;
+ }
+ /* The imported scale-degree chart sets orange text and padding inline. */
+ & > summary[style] { color:#fff7e7!important; padding:var(--table-padding)!important; }
+ & > summary:hover { background:#28675c; }
+ & > summary:focus-visible { outline:2px solid var(--notation-accent); outline-offset:2px; }
+ & > summary::-webkit-details-marker { display:none; }
+ & > summary::before {
+  content:""; width:10px; height:12px; background:currentColor;
+  clip-path:polygon(0 0,100% 50%,0 100%);
+ }
+ & > summary::after {
+  content:var(--expand-table) / ""; min-width:5.2em; text-align:right;
+  font-size:14px; font-weight:600; white-space:nowrap;
+ }
+ &[open] > summary::before { transform:rotate(90deg); }
+ &[open] > summary::after { content:var(--close-table) / ""; }
+ @container (max-width:420px) {
+  & > summary { --table-padding:9px; gap:6px; font-size:15px; }
+  & > summary::after { font-size:12px; }
+ }
 }
 
 /* A fixed inline box keeps the cut-time stroke clear of adjacent parentheses. */
@@ -479,12 +500,7 @@
 }
 .sheet .bookProse > * + h3.conceptHeading { margin-top:20px; }
 
-.metricChart,.triadTypes { min-width:0; max-width:100%; margin-block:12px; }
-.metricChart[open] > summary > span > :first-child,
-.metricChart:not([open]) > summary > span > :last-child { display:none; }
-.sheet details.metricChart > summary,
-.sheet details.syncopation > summary,
-.sheet details.triadTypes > summary { font-family:inherit; font-size:17px; min-height:44px; }
+.sheet [data-visual-table],.triadTypes { margin-block:12px; }
 .triadTypes > div { overflow-x:auto; }
 .triadTypes table { text-align:left; }
 .triadTypes td:last-child { white-space:nowrap; }

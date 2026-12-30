@@ -42,7 +42,7 @@ export function IntervalExampleView({item,settings,playback,standaloneFirst=fals
  <text x={(firstKey.x+lastKey.x)/2} y="348" textAnchor="middle" fontSize="18" fill="var(--notation-accent)">{[Math.floor(item.semitones/2)>0?`${Math.floor(item.semitones/2)>1?Math.floor(item.semitones/2)+' ':''}T`:'',item.semitones%2?'ST':''].filter(Boolean).join(' + ')}</text>
  </g>}
  </g></svg></div>
- {!assessment&&showSemitonePath&&item.semitones>0&&<details className={s.semitones}><summary>{es?'Recorridos del semitono · STd: diatónico · STc: cromático':'Half steps in this path · STd: diatonic · STc: chromatic'}</summary>
+ {!assessment&&showSemitonePath&&item.semitones>0&&<details data-visual-table className={s.semitones}><summary>{es?'Recorridos del semitono · STd: diatónico · STc: cromático':'Half steps in this path · STd: diatonic · STc: chromatic'}</summary>
  <p className={s.legend}>{es?'Diatónico: cambia el nombre básico. Cromático: conserva el nombre básico y cambia la alteración.':'Diatonic: the letter name changes. Chromatic: the letter name stays the same and the accidental changes.'}</p>
  <SemitonePath item={item} descending={staffMode==='down'} es={es}/></details>}
 

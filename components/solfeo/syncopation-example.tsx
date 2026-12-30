@@ -141,7 +141,7 @@ export function SyncopationExample({block,settings}:{block:ManualBlock; settings
   const [open,setOpen] = useState(false)
   const strengths = es ? ['Fuerte','Débil','Semifuerte','Débil'] : ['Strong','Weak','Secondary accent','Weak']
   return <details className={styles.syncopation} onToggle={event=>setOpen(event.currentTarget.open)}>
-    <summary className="cursor-pointer text-center uppercase">{t(block.text!)}</summary>
+    <summary>{t(block.text!)}</summary>
     <div className="mt-3 min-w-0 space-y-3 rounded-lg border p-2 sm:p-4">
       <Score strengths={strengths} es={es} tied/>
       {block.blocks?.map(({type,text},i)=>{

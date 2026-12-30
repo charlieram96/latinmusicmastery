@@ -39,14 +39,8 @@ export function MetricUnitsChart({meter,collapsible=false}:{meter?:string;collap
   <h3>{title}</h3>
   {figures}
  </section>
- return <details className={bookStyles.metricChart}>
-  <summary>
-   {title}
-   <span className="float-right text-sm font-semibold" aria-hidden="true">
-    <span>{es?'Desplegar':'Expand'}</span>
-    <span>{es?'Cerrar':'Close'}</span>
-   </span>
-  </summary>
+ return <details data-visual-table>
+  <summary>{title}</summary>
   <div className="mt-4 min-w-0 space-y-5">{figures}</div>
  </details>
 }
