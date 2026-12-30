@@ -4,8 +4,7 @@ import {scaleFor,practiceScale} from '@/lib/solfeo/scale-lessons'
 import {prepareScaleSigns,scaleSignColors} from '@/lib/solfeo/scale-accidentals'
 import {ListeningScore} from './listening-score'
 import {ExampleMetronome} from './example-metronome'
-import {AgogicSampleTable} from './agogic-sample-table'
-import {TempoSampleTable} from './tempo-sample-table'
+import {ExpressionChart} from './expression-chart'
 import {missingMeters} from '@/lib/solfeo/manual-meters'
 import {TimeSignature} from './rhythm-staff'
 import {RhythmGlyph} from './rhythm-value-symbol'
@@ -74,7 +73,7 @@ import {RepeatRouteModel} from './repeat-route-model'
 import type {RepeatRoute} from '@/lib/solfeo/repeat-routes'
 import {ManualValuesTable} from './manual-values-table'
 import {ManualWritingStaff} from './manual-writing-staff'
-export type ManualBlock=ReadingBlock&{blocks?:ManualBlock[];type:string;text?:string;conceptHeading?:string;triadRoot?:string;kind?:string;vector?:string;step?:number;pdfPage?:number;animation?:string}
+export type ManualBlock=ReadingBlock&{blocks?:ManualBlock[];type:string;text?:string;expressionTerm?:string;conceptHeading?:string;triadRoot?:string;kind?:string;vector?:string;step?:number;pdfPage?:number;animation?:string}
 function LigatureDisclosure({block,settings}:{block:ManualBlock;settings:DemonstrationSettings}){
  const [open,setOpen]=useState(false)
  const {t}=useBookTranslation()
@@ -86,7 +85,7 @@ function LigatureDisclosure({block,settings}:{block:ManualBlock;settings:Demonst
   if(item.type==='p'&&groups.length)groups[groups.length-1].description=item.text??''
  }
  if(!block.blocks?.length)return <div className={styles.bookProse} dangerouslySetInnerHTML={{__html:t(block.text??'')}}/>
- return <details data-visual-table onToggle={e=>setOpen(e.currentTarget.open)}><summary>{t(block.text??'Comparar ligaduras')}</summary>{open&&<div className={styles.ligatureComparison}>{groups.map((group,i)=><div key={i} className={styles.ligatureComparisonRow}><div><h4>{t(group.title)}</h4><p>{t(group.description)}</p></div><Diagram block={group.diagram} id={group.diagram.vector!} settings={settings} compactComparison/></div>)}<p className={styles.ligatureComparisonNote}>{t('La prolongación suma duraciones; no es un signo de expresión. La curva de fraseo puede ir arriba o abajo y al lado contrario de las ligaduras cortas: debe distinguirse sin cruzarlas.')}</p></div>}</details>
+ return <details data-visual-table data-expression-chart="ligatures" onToggle={e=>setOpen(e.currentTarget.open)}><summary>{t(block.text??'Comparar ligaduras')}</summary>{open&&<div className={styles.ligatureComparison}>{groups.map((group,i)=><div key={i} className={styles.ligatureComparisonRow}><div><h4>{t(group.title)}</h4><p>{t(group.description)}</p></div><Diagram block={group.diagram} id={group.diagram.vector!} settings={settings} compactComparison/></div>)}<p className={styles.ligatureComparisonNote}>{t('La prolongación suma duraciones; no es un signo de expresión. La curva de fraseo puede ir arriba o abajo y al lado contrario de las ligaduras cortas: debe distinguirse sin cruzarlas.')}</p></div>}</details>
 
 }
 export type ManualPage={title:string;blocks:ManualBlock[];layout?:'source-sections'|'full-width';world?:'classic'|'kids'}
@@ -147,7 +146,7 @@ function Diagram({id,block,settings,prose,conductingSource,controlsAside,compact
  const restoredMeters=useMemo(()=>missingMeters(block,v),[block,v])
  const staff=useMemo(()=>v.kind==='score'?manualStaffLayout(v):null,[v])
  const reading=useMemo(()=>readingInfo(block),[block])
- const figureBpm=scoreTempoDefault(v,undefined,reading.irregular)
+ const figureBpm=scoreTempoDefault(v,undefined,reading.irregular,reading.tempo)
  const [subdivisions,setSubdivisions]=useState<Record<string,boolean>>({})
  const isCompound=hasTernaryBeats(reading.meter,v.audio?.pulses?.[0]?.beatsPerBar)
  const subdivide=isCompound&&!!subdivisions[id]
@@ -267,7 +266,7 @@ function Diagram({id,block,settings,prose,conductingSource,controlsAside,compact
     const {audio:exampleAudio,bpm}=listeningTempo(study?.audio??source,v.notes.filter((_,i)=>example.audio.events.some(e=>e.visualIndex===i)),example.authored?.title)
     const section=readingInfo(block,example.index,examples.length)
     const compound=hasTernaryBeats(section.meter,exampleAudio.pulses?.[0]?.beatsPerBar)
-    const sectionBpm=scoreTempoDefault(v,example.audio,section.irregular)
+    const sectionBpm=scoreTempoDefault(v,example.audio,section.irregular,section.tempo)
     const effective=performance.tempoFor(bpm,key,sectionBpm)
     const arpeggioTitle=example.index===0&&compare?(es?'Arpegio de '+compare.name:compare.name+' arpeggio'):(es?'Arpegio de séptima de dominante (V7)':'Dominant seventh arpeggio (V7)')
     const title=compare?(es?'Ejemplo ':'Example ')+(example.index*2+2)+' · '+arpeggioTitle:example.authored?tempoTitle(t(example.authored.title),effective):`${es?'Ejemplo':'Example'} ${example.index+1}`
@@ -333,15 +332,6 @@ function Diagram({id,block,settings,prose,conductingSource,controlsAside,compact
 }
 const highlights=['lectura, escritura, audición, entonación y análisis','comprender, leer, escribir y analizar','de lo simple a lo complejo','audición interior','dificultad gradual','sin exigir formación vocal previa','se retoman y amplían','objetivos definidos','cinco líneas y cuatro espacios','Cada figura dura la mitad de la anterior','reading, writing, listening, singing and analysis','understand, read, write and analyze','from simple to complex','inner hearing','gradual difficulty','without requiring prior vocal training','are revisited and expanded','defined objectives','five lines and four spaces','Each note value lasts half as long as the previous one']
 function emphasize(text:string){text=text.replaceAll('<link href=','<a target="_blank" rel="noreferrer" href=').replaceAll('</link>','</a>');return highlights.reduce((html,phrase)=>html.replace(phrase,`<mark>${phrase}</mark>`),text)}
-function DynamicsTable({html}:{html:string}){
- // The authored heading and table are translated together. Use the heading once, as the toggle.
- const heading=html.match(/<header>\s*<strong>([^<]+)<\/strong>\s*<span>([^<]+)<\/span>\s*<\/header>/)
- if(!heading)return <div dangerouslySetInnerHTML={{__html:html}}/>
- return <details data-visual-table>
-  <summary><span>{heading[1]} · {heading[2]}</span></summary>
-  <div dangerouslySetInnerHTML={{__html:html.replace(heading[0],'')}}/>
- </details>
-}
 function LearningOverview({blocks}:{blocks:ManualBlock[]}){
  const {t}=useBookTranslation()
  const groups:{title?:string;paragraphs:ManualBlock[]}[]=[{paragraphs:[]}]
@@ -387,12 +377,13 @@ export function ManualBookPage({page:source,settings,practice=false}:{page:Manua
   {renderContent(b,i)}
   {b.triadRoot&&<TriadTypes key={b.triadRoot} tonic={b.triadRoot} es={es}/>}
  </Fragment>:renderContent(b,i)
- const renderContent=(b:ManualBlock,i:number)=>b.text?.includes('data-expression-table="dynamics"')?
-  <DynamicsTable key={i} html={t(b.text)}/>:b.type==='syncopation-example'?
+ const renderContent=(b:ManualBlock,i:number)=>b.text?.includes('data-expression-table=')||b.text?.includes('data-expression-placement=')?
+  <ExpressionChart key={page.title+':'+i} html={t(b.text)} term={page.blocks[page.blocks.indexOf(b)-1]?.expressionTerm}/>:
+  b.type==='syncopation-example'?
   <SyncopationExample key={i} block={b} settings={settings}/>:b.kind==='course-note'?<aside key={i} role="note" className={styles.courseNote}>
   <strong className={styles.courseNoteHeading}>{es?'Nota aclaratoria':'Course note'}</strong>
   {t(b.text??'').split('\n\n').map((paragraph,index)=><p key={index}>{paragraph}</p>)}
- </aside>:b.type==='applied-clefs'&&b.kind==='middle-c-positions'?<MiddleCPositions key={i} settings={settings}/>:b.type==='applied-clefs'?<AppliedClefs key={i} kind={b.kind!} settings={settings}/>:b.type==='octave-comparison'?<OctaveComparison key={i} low={b.kind==='low'} settings={settings}/>:b.type==='tremolo-visual'?<TremoloVisual key={i} kind={b.kind!} settings={settings}/>:b.type==='tremolo-example'?<TremoloExample key={i} kind={b.kind!} settings={settings}/>:b.type==='measure-shorthand'?<MeasureShorthand key={i} rests={b.kind==='rests'} settings={settings}/>:b.type==='jump-reference'?<JumpReference key={i}/>:b.type==='jump-example'?<JumpExample key={i} kind={b.kind!}/>:b.type==='repeat-sign-guide'?<RepeatSignGuide key={i}/>:b.type==='repeat-route'?<RepeatRouteModel key={i} kind={b.kind as RepeatRoute}/>:b.type==='disclosure'?<LigatureDisclosure key={i} block={b} settings={settings}/>:b.text?.includes('data-expression-table="ornaments"')?<AgogicSampleTable key={i} html={t(b.text)} ornaments/>:b.text?.includes('data-expression-table="articulation"')?<AgogicSampleTable key={i} html={t(b.text)} articulation/>:b.text?.includes('data-expression-table="mixed"')?<AgogicSampleTable key={i} html={t(b.text)} mixed/>:b.text?.includes('data-expression-table="agogics"')?<AgogicSampleTable key={i} html={t(b.text)}/>:b.text?.includes('data-expression-table="tempo"')?<TempoSampleTable key={i} html={t(b.text)}/>:b.type==='tuplet-equivalence'?<TupletEquivalence key={i} kind={b.kind}/>:b.type==='tuplet-equivalence-table'?
+ </aside>:b.type==='applied-clefs'&&b.kind==='middle-c-positions'?<MiddleCPositions key={i} settings={settings}/>:b.type==='applied-clefs'?<AppliedClefs key={i} kind={b.kind!} settings={settings}/>:b.type==='octave-comparison'?<OctaveComparison key={i} low={b.kind==='low'} settings={settings}/>:b.type==='tremolo-visual'?<TremoloVisual key={i} kind={b.kind!} settings={settings}/>:b.type==='tremolo-example'?<TremoloExample key={i} kind={b.kind!} settings={settings}/>:b.type==='measure-shorthand'?<MeasureShorthand key={i} rests={b.kind==='rests'} settings={settings}/>:b.type==='jump-reference'?<JumpReference key={i}/>:b.type==='jump-example'?<JumpExample key={i} kind={b.kind!}/>:b.type==='repeat-sign-guide'?<RepeatSignGuide key={i}/>:b.type==='repeat-route'?<RepeatRouteModel key={i} kind={b.kind as RepeatRoute}/>:b.type==='disclosure'?<LigatureDisclosure key={i} block={b} settings={settings}/>:b.type==='tuplet-equivalence'?<TupletEquivalence key={i} kind={b.kind}/>:b.type==='tuplet-equivalence-table'?
   <details key={i} data-visual-table>
    <summary>{es?'Cuadro visual de equivalencias':'Visual equivalences'}</summary>
    <TupletEquivalence/>

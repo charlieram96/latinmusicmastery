@@ -1,4 +1,5 @@
 'use client'
+import {TraceKeyboardHint,traceKeyboard,traceSpace} from './trace-keyboard'
 import {PracticeCompletionButton} from './practice-completion-button'
 import traceLayout from './trace-layout.module.css'
 import {useLearningMode} from '@/components/learning-mode/store'
@@ -48,7 +49,11 @@ export function MeterTraceBoard({strokes,children,onFinish,onSkip,height=230,wid
   const next=advanceTrace(current.points,progress.current,p,15)
   if(next===null){pointer.current=null;setHint(es?'Retoma desde el punto naranja, sin saltar el recorrido.':'Resume at the orange dot without skipping the path.');return}setHint('');advance(next,true)
  }
- const drawing= <svg data-standard-staff={readingStaff||undefined} viewBox={`0 0 ${width} ${height}`} style={{touchAction:readingStaff?'pan-x pan-y':'none',userSelect:'none',WebkitUserSelect:'none',width:'100%',height:'auto',maxHeight:'none',maxWidth:width>400?width:undefined,...(readingStaff?staffSize(width):{})}} className={`meter-trace mx-auto max-w-xl rounded-xl bg-background ${readingStaff?'inset-ring inset-ring-border':'border'}`} role="group" aria-label={label} onMouseDown={e=>e.preventDefault()} onDragStart={e=>e.preventDefault()} onPointerDown={e=>move(e,true)} onPointerMove={e=>move(e)} onPointerUp={release} onPointerCancel={release} onLostPointerCapture={release}>
+ const keyboardStroke=()=>{
+  if(!current||pointer.current!==null||pendingFinish.current)return
+  setHint('');advance(current.points.length-1)
+ }
+ const drawing= <svg {...traceKeyboard(done?undefined:keyboardStroke)} data-standard-staff={readingStaff||undefined} viewBox={`0 0 ${width} ${height}`} style={{touchAction:readingStaff?'pan-x pan-y':'none',userSelect:'none',WebkitUserSelect:'none',width:'100%',height:'auto',maxHeight:'none',maxWidth:width>400?width:undefined,...(readingStaff?staffSize(width):{})}} className={`meter-trace mx-auto max-w-xl rounded-xl bg-background ${readingStaff?'inset-ring inset-ring-border':'border'}`} role="group" aria-label={label} onMouseDown={e=>e.preventDefault()} onDragStart={e=>e.preventDefault()} onPointerDown={e=>move(e,true)} onPointerMove={e=>move(e)} onPointerUp={release} onPointerCancel={release} onLostPointerCapture={release}>
  {kids&&<SpiderWebBackdrop width={width} height={height}/>}
  {children}{strokes.map((st,i)=><polyline key={i} points={st.points.map(p=>`${p.x},${p.y}`).join(' ')} fill={st.fill&&i<stage?completedColor:'none'} stroke={i<stage?completedColor:'currentColor'} strokeWidth={st.width} strokeLinecap={lineCap} strokeLinejoin="round" opacity={i<stage?1:readingStaff?.34:.16}/>)}
  {arrows&&strokes.map((st,i)=><g key={i} opacity={i<stage?1:.35}><StrokeArrow stroke={st}/></g>)}
@@ -57,9 +62,9 @@ export function MeterTraceBoard({strokes,children,onFinish,onSkip,height=230,wid
  {renderProgress?.(stage)}
  {readingStaff&&current&&<circle cx={current.points[at].x} cy={current.points[at].y} r={kids?30:20} fill="transparent" style={{touchAction:'none'}}/>}
  </svg>
- return <div className={traceLayout.board} style={width>400||readingStaff?{maxWidth:width}:undefined}>{kids&&<ConductingInvitation es={es}/>}<p className="text-sm">{autoFinish?(es?'Sigue los trazos con mouse o dedo desde el punto naranja. Al completar el dibujo se guarda automáticamente.':'Trace with your mouse or finger from the orange dot. The completed drawing is saved automatically.'):(es?'Sigue los trazos con mouse o dedo. Puedes soltar y retomar; después pulsa Terminar.':'Follow the strokes with your mouse or finger. Release and resume as needed, then press Finish.')}</p>
- {readingStaff?<div ref={viewport} data-staff-viewport tabIndex={0} role="region" aria-label={label}>{drawing}</div>:drawing}
+ return <div className={traceLayout.board} style={width>400||readingStaff?{maxWidth:width}:undefined}>{kids&&<ConductingInvitation es={es}/>}<p className="text-sm">{autoFinish?(es?'Sigue los trazos con mouse o dedo desde el punto naranja. Al completar el dibujo se guarda automáticamente.':'Trace with your mouse or finger from the orange dot. The completed drawing is saved automatically.'):(es?'Sigue los trazos con mouse o dedo. Puedes soltar y retomar; después pulsa Terminar.':'Follow the strokes with your mouse or finger. Release and resume as needed, then press Finish.')}<TraceKeyboardHint es={es}/></p>
+ {readingStaff?<div ref={viewport} data-staff-viewport role="region" aria-label={label}>{drawing}</div>:drawing}
  <style>{'.meter-trace{height:auto!important;max-height:none!important}'}</style>
  <p role="status">{hint||`${stage} / ${strokes.length} ${es?'trazos':'strokes'}`}</p>
- <div className={traceLayout.actions}><Button variant="outline" onClick={()=>{pointer.current=null;progress.current=0;setStage(0);setAt(0);setHint('');onReset?.()}}>{es?'Borrar y repetir':'Clear and repeat'}</Button><Button variant="outline" disabled={done} onClick={()=>advance(Math.min(current.points.length-1,progress.current+24))}>{es?'Avanzar trazo con teclado':'Advance trace with keyboard'}</Button>{!autoFinish&&<PracticeCompletionButton onSkip={onSkip} disabled={!done} onClick={onFinish}>{es?'Terminar':'Finish'}</PracticeCompletionButton>}</div></div>
+ <div className={traceLayout.actions}><Button variant="outline" onClick={()=>{pointer.current=null;progress.current=0;setStage(0);setAt(0);setHint('');onReset?.()}}>{es?'Borrar y repetir':'Clear and repeat'}</Button><Button variant="outline" disabled={done} onKeyDown={traceSpace(keyboardStroke)} onClick={()=>advance(Math.min(current.points.length-1,progress.current+24))}>{es?'Avanzar trazo con teclado':'Advance trace with keyboard'}</Button>{!autoFinish&&<PracticeCompletionButton onSkip={onSkip} disabled={!done} onClick={onFinish}>{es?'Terminar':'Finish'}</PracticeCompletionButton>}</div></div>
 }

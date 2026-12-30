@@ -228,11 +228,18 @@
 /* Shared category cards: author/student and both worlds use the same markup. */
 .sheet{--table-band:#a64b32}
 .bookProse [data-expression-table]{--category:var(--table-band);--category-ink:#e77850;border:1px solid color-mix(in srgb,var(--category) 45%,transparent);border-radius:15px;padding:10px;background:var(--notation-paper);overflow-x:auto}
-.bookProse [data-expression-table="tempo"]{--category:#245b52;--category-ink:#399384}
-.bookProse [data-expression-table="agogics"]{--category:#315b74;--category-ink:#5999bd}
-.bookProse [data-expression-table="articulation"]{--category:#79454d;--category-ink:#c37c87}
-.bookProse [data-expression-table="character"]{--category:#624a78;--category-ink:#ab8ac8}
-.bookProse [data-expression-table="mixed"]{--category:#656036;--category-ink:#a49b51}
+.bookProse :is([data-expression-chart="tempo"],[data-expression-table="tempo"]){--table-band:#245b52;--category-ink:#399384}
+.bookProse :is([data-expression-chart="agogics"],[data-expression-table="agogics"]){--table-band:#315b74;--category-ink:#5999bd}
+.bookProse :is([data-expression-chart="articulation"],[data-expression-table="articulation"]){--table-band:#79454d;--category-ink:#c37c87}
+.bookProse :is([data-expression-chart="character"],[data-expression-table="character"]){--table-band:#624a78;--category-ink:#ab8ac8}
+.bookProse :is([data-expression-chart="mixed"],[data-expression-table="mixed"]){--table-band:#656036;--category-ink:#a49b51}
+.bookProse :is([data-expression-chart="accents"],[data-expression-table="accents"]){--table-band:#895209;--category-ink:#dc9838}
+.bookProse :is([data-expression-chart="ornaments"],[data-expression-table="ornaments"]){--table-band:#424c89;--category-ink:#929cea}
+.bookProse [data-expression-chart="tempo-character"]{--table-band:#49575c}
+.bookProse [data-expression-chart="ligatures"]{--table-band:#783a63}
+.bookProse [data-expression-chart] [data-expression-table]{margin-top:8px}
+.bookProse [data-expression-chart] [data-expression-table] > table:first-child{margin-top:0}
+.bookProse [data-expression-chart] [data-expression-table] tbody th{color:color-mix(in srgb,var(--category-ink) 65%,var(--notation-ink))}
 .bookProse [data-expression-table] header{position:static;background:var(--category);color:#fff7e7;padding:14px 17px;border-radius:10px;display:flex;flex-direction:column;gap:4px}
 .bookProse [data-expression-table] header strong{font:700 25.5px/1.2 Georgia,serif}
 .bookProse [data-expression-table] header span{font-size:11px;letter-spacing:.07em;text-transform:uppercase}
@@ -243,18 +250,19 @@
 .bookProse [data-expression-table] tbody th span{display:block}
 .bookProse [data-dynamic-symbol]{font:bold italic 25.5px/1.3 Georgia,serif}
 .bookProse [data-expression-hairpin]{display:block;width:102px;height:27px;margin:3px 0 7px}
-.bookProse [data-expression-table="dynamics"]{margin-top:8px}
-.bookProse [data-expression-table="dynamics"] table{margin-top:0;min-width:0;overflow-wrap:anywhere}
-@container (max-width:420px){
- .bookProse [data-expression-table="dynamics"]{padding:4px}
- .bookProse [data-expression-table="dynamics"] :is(th,td){padding:8px 6px}
- .bookProse [data-expression-table="dynamics"] tbody th{width:42%;font-size:14px;overflow-wrap:normal}
- .bookProse [data-expression-hairpin]{max-width:100%}
-}
-@container (max-width:280px){
- .bookProse [data-expression-table="dynamics"] thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
- .bookProse [data-expression-table="dynamics"] tbody tr{display:grid;grid-template-columns:minmax(0,1fr)}
- .bookProse [data-expression-table="dynamics"] tbody th{width:100%;padding-bottom:0}
+.bookProse [data-expression-chart] :is([data-expression-table="dynamics"],[data-expression-table="accents"],[data-expression-table="character"]){
+ & table{min-width:0;overflow-wrap:anywhere}
+ @container (max-width:420px){
+  padding:4px;
+  & :is(th,td){padding:8px 6px}
+  & tbody th{width:42%;font-size:14px;overflow-wrap:normal}
+  & [data-expression-hairpin]{max-width:100%}
+ }
+ @container (max-width:280px){
+  & thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  & tbody tr{display:grid;grid-template-columns:minmax(0,1fr)}
+  & tbody th{width:100%;padding-bottom:0}
+ }
 }
 @media(prefers-reduced-motion:reduce){.bookProse [data-expression-table]{scroll-behavior:auto}}
 
@@ -303,15 +311,18 @@
 .bookProse [data-expression-word]{display:block;font:italic 600 20px/1.4 Georgia,serif;overflow-wrap:anywhere;margin-bottom:4px}
 
 /* Sign-placement notes follow the same reading size as the surrounding explanation. */
+.bookProse [data-expression-chart="placement"]{max-width:58em;margin-inline:auto}
+.bookProse [data-expression-chart="placement"] [data-expression-placement]{margin-bottom:0}
 .bookProse [data-expression-placement]{
  margin:8px auto 20px;padding:14px 16px;max-width:58em;overflow-wrap:anywhere;
- border:1px solid color-mix(in srgb,#c37c87 45%,transparent);border-left:3px solid #c37c87;
- border-radius:12px;background:color-mix(in srgb,#c37c87 7%,var(--notation-paper));color:var(--notation-ink);
+ border:1px solid color-mix(in srgb,var(--table-band) 45%,var(--notation-border));border-left:3px solid var(--table-band);
+ border-radius:12px;background:color-mix(in srgb,var(--table-band) 7%,var(--notation-paper));color:var(--notation-ink);
+ --table-accent:var(--table-band);--table-header:var(--table-band);
 }
-.bookProse [data-expression-placement]>strong{display:block;color:color-mix(in srgb,#c37c87 65%,var(--notation-ink));font-size:1.1em;line-height:1.4;margin-bottom:8px}
 .bookProse [data-expression-placement] table{width:100%;min-width:0;margin:0;font-size:inherit;line-height:inherit;border-collapse:collapse}
-.bookProse [data-expression-placement] :is(th,td){padding:8px 12px;text-align:left;vertical-align:top;line-height:inherit;border:0;border-bottom:1px solid color-mix(in srgb,#c37c87 18%,transparent)}
-.bookProse [data-expression-placement] th{width:27%;color:#c37c87}
+.bookProse [data-expression-placement] :is(th,td){padding:8px 12px;text-align:left;vertical-align:top;line-height:inherit;border:0;border-bottom:1px solid var(--notation-border)}
+.bookProse [data-expression-placement] th{width:27%}
+.sheet .bookProse [data-expression-placement] table tbody th:first-child{color:color-mix(in srgb,var(--table-band) 25%,var(--notation-ink))}
 .bookProse [data-expression-placement] small{display:block;margin-top:10px;font-size:inherit;line-height:inherit}
 @container (max-width:600px){
  .bookProse [data-expression-placement]{padding:12px 10px}
@@ -535,6 +546,7 @@
 
 /* Match instructional copy across manual and practice models. */
 .sheet [data-lesson-prose=true],
+.sheet .bookProse [data-expression-placement],
 .sheet .exampleHeader > p,
 .sheet .exampleHeader > .bookProse,
 .sheet .diagramCaption .bookProse {

@@ -1,4 +1,5 @@
 'use client'
+import {TraceKeyboardHint,traceKeyboard,traceSpace} from './trace-keyboard'
 import {useState} from 'react'
 import { HumanVoicePlaceholder } from './human-voice-placeholder'
 import {Spider} from '@/components/course/illustrations/garden'
@@ -36,7 +37,8 @@ export function StaffPractice({onComplete}:{onComplete:()=>void}){
  const board=<div className={s.practice}>
 
   <h3>{titles[step]}</h3><p>{instructions[step]}</p>
-  <div className={s.board} aria-label={es?'Pentagrama de práctica':'Practice staff'}>
+  {step===0&&<TraceKeyboardHint es={es}/>}
+  <div {...traceKeyboard(step===0&&drawn<5?draw:undefined)} className={s.board} aria-label={es?'Pentagrama de práctica':'Practice staff'}>
    {step===2&&Array.from({length:4},(_,i)=><button key={`space-${i}`} className={s.space} style={{bottom:`${18+i*16}%`,background:painted.includes(i)?colors[i]:'transparent'}} aria-label={es?`Colorear espacio ${i+1}`:`Color space ${i+1}`} aria-pressed={painted.includes(i)} onClick={()=>setPainted(v=>v.includes(i)?v:[...v,i])}><span>{i+1}</span></button>)}
    {Array.from({length:5},(_,i)=><div key={i} className={s.lineRow} style={{bottom:`${18+i*16}%`}}>
     {(step!==1||marked.includes(i))&&<span className={s.number}>{i+1}</span>}
@@ -45,7 +47,7 @@ export function StaffPractice({onComplete}:{onComplete:()=>void}){
    {step===0&&drawn<5&&<div className={s.trace} style={{bottom:`calc(${18+drawn*16}% - 20px)`}} aria-hidden="true" onPointerDown={e=>{if(e.clientX-e.currentTarget.getBoundingClientRect().left>e.currentTarget.clientWidth*.2)return;e.currentTarget.setPointerCapture(e.pointerId);e.currentTarget.dataset.tracing='true'}} onPointerMove={e=>{if(kids&&e.currentTarget.dataset.tracing==='true')setSpiderX(Math.max(0,Math.min(e.currentTarget.clientWidth-32,e.clientX-e.currentTarget.getBoundingClientRect().left)))}} onPointerUp={e=>{const target=e.currentTarget;if(target.dataset.tracing==='true'&&e.clientX-target.getBoundingClientRect().left>target.clientWidth*.8)draw();delete target.dataset.tracing}} onPointerCancel={e=>{delete e.currentTarget.dataset.tracing}}><span style={kids?{transform:`translateX(${spiderX}px)`,background:'transparent'}:undefined}>{kids?<Spider width="36" height="36"/>:'→'}</span></div>}
   </div>
   <p className={s.status} role="status">{step===0?(es?`${drawn} de 5 líneas dibujadas`:`${drawn} of 5 lines drawn`):step===1?(es?`${marked.length} líneas iluminadas`:`${marked.length} highlighted lines`):(es?`${painted.length} de 4 espacios coloreados`:`${painted.length} of 4 spaces colored`)}</p>
-  <div className={s.actions}>{step===0&&<Button onClick={draw} disabled={drawn===5}>{es?(drawn===5?'Cinco líneas dibujadas':`Dibujar línea ${drawn+1}`):(drawn===5?'Five lines drawn':`Draw line ${drawn+1}`)}</Button>}<Button variant="outline" onClick={reset}>{es?'Limpiar dibujos':'Clear drawings'}</Button></div>
+  <div className={s.actions}>{step===0&&<Button onKeyDown={traceSpace(draw)} onClick={draw} disabled={drawn===5}>{es?(drawn===5?'Cinco líneas dibujadas':`Dibujar línea ${drawn+1}`):(drawn===5?'Five lines drawn':`Draw line ${drawn+1}`)}</Button>}<Button variant="outline" onClick={reset}>{es?'Limpiar dibujos':'Clear drawings'}</Button></div>
   {kids&&guidance}
 
  </div>

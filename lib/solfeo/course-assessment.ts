@@ -1,4 +1,5 @@
 import type {QuizQuestion} from '@/types/modules'
+import {markedTempoBpm} from './course-tempo'
 type Localized={es:string;en:string}
 export type CourseQuestion={pairs?:{left:Localized;right:Localized}[];sequence?:Localized[];traceSymbol?:string;question_es:string;question_en:string;explanation_es:string;explanation_en:string;choices:{es:string;en:string}[];correct:number;writing?:{meter:string;pitch:string;dur:number;mark?:'staccato'|'tenuto'|'accent';label_es:string;label_en:string};metronome?:{meter?:string;irregular?:boolean;bpm:number;readingDurations?:number[];beatsPerBar?:number;beatTimes?:number[]};audio_url?:string;image_url?:string;sourcePage?:number|null;evidence?:string}
 function namedMeter(prompt:string){
@@ -7,6 +8,10 @@ function namedMeter(prompt:string){
 }
 function options(q:CourseQuestion,language:'es'|'en'){
  const meter=q.metronome?.meter??(q.metronome?namedMeter(q.question_es):undefined)
+ // In tempo identification clips the authored term is stored in the answer
+ // rather than a score row. Keep the source BPM and recorded beat times intact.
+ const playbackBpm=q.audio_url?.includes('/solfeo/reading-expression/')
+   ?markedTempoBpm(q.choices?.[q.correct]?.es):undefined
  if(q.pairs)return {pairs:q.pairs.map((pair,i)=>({id:String(i),left:pair.left[language],right:pair.right[language]}))}
  if(q.sequence)return {items:q.sequence.map((step,i)=>({id:String(i),text:step[language],correctPosition:i}))}
  return {
@@ -14,6 +19,7 @@ function options(q:CourseQuestion,language:'es'|'en'){
   ...(q.writing?{presentation:'staff-note-drawing',meter:q.writing.meter,withArticulation:!!q.writing.mark,answerLabel:language==='es'?q.writing.label_es:q.writing.label_en}:{}),
   ...(q.metronome?{metronome:{
     ...q.metronome,
+    ...(playbackBpm ? {playbackBpm} : {}),
     // Older recordings specify only the number of beats. Use only a single
     // explicitly stated meter, never the answers to a recognition question.
     ...(meter ? {meter} : {}),

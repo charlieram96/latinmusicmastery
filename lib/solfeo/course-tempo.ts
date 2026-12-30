@@ -5,11 +5,30 @@ import {bookAudioSections} from './book-audio-timeline'
 export const SOLFEO_DEFAULT_BPM = 100
 export const SOLFEO_SHORT_BPM = 80
 
+// Quarter-note ranges from the Tempo chart in 7.3. Match only a written
+// indication, never words in prose such as "registro grave".
+const tempoRanges = new Map<string, [number, number?]>([
+  ['grave',[20,40]], ['largo',[40,60]], ['larghetto',[60,66]], ['lento',[45,60]],
+  ['adagio',[66,76]], ['adagietto',[70,80]], ['andante',[76,108]], ['andantino',[80,108]],
+  ['moderato',[108,120]], ['allegretto',[112,120]], ['allegro',[120,168]],
+  ['vivace',[156,176]], ['presto',[168,200]], ['prestissimo',[200]],
+])
+
+export function representativeTempo(min:number,max=min){
+  return Math.round((min+max)/2)
+}
+
+export function markedTempoBpm(mark?:string){
+  const range=mark && tempoRanges.get(mark.trim().toLowerCase())
+  return range ? representativeTempo(...range) : undefined
+}
+
 // An irregular group is identified in the written score, never by the length
 // of a sounding note (staccato, rubato and rests can all shorten an attack).
 type WrittenNote = {dur?: number; mark?: string | null; tuplet?: readonly number[] | null}
 export type ReadingRow = {
   title?: string
+  tempo?: string
   key?: number
   meter?: string
   durationEquivalence?: boolean
@@ -31,7 +50,9 @@ export function readingInfo(block?: ReadingBlock, section?: number, sections = 1
   const irregular = selected.some(row=>row?.tupletGroups?.length ||
     row?.events?.some(n=>n.tuplet?.length) ||
     row?.bars?.some(bar=>Array.isArray(bar) && bar.some(n=>n?.tuplet?.length)))
-  return {meter, irregular}
+  const tempo=selected.find(row=>row?.tempo)?.tempo ??
+    (split ? rows.slice(0, section).findLast(row=>row?.tempo)?.tempo : undefined)
+  return {meter, irregular, tempo}
 }
 
 export function figureTempo(durations:readonly number[]){
@@ -45,7 +66,9 @@ type Score = {
   repertoire?:boolean
 }
 
-export function scoreTempoDefault(score:Score,section?:BookAudio,irregular=false){
+export function scoreTempoDefault(score:Score,section?:BookAudio,irregular=false,tempo?:string){
+  const marked=markedTempoBpm(tempo)
+  if(marked)return marked
   if(irregular)return SOLFEO_SHORT_BPM
   if(!section){
     return figureTempo(score.notes.map(n=>n.dur).concat(score.audio?.readingDurations??[]))
@@ -60,7 +83,8 @@ export function initialScoreTempo(score:Score|undefined,id:string,block?:Reading
   if(!score)return SOLFEO_DEFAULT_BPM
   const sections=score.audio?.stops?.length&&!score.continuousScale&&!score.repertoire
     ?bookAudioSections(score.audio,id):[]
-  return scoreTempoDefault(score,sections.length>1?sections[0]:undefined,readingInfo(block,0,sections.length).irregular)
+  const reading=readingInfo(block,0,sections.length)
+  return scoreTempoDefault(score,sections.length>1?sections[0]:undefined,reading.irregular,reading.tempo)
 }
 
 export function dictationTempo(tokens:readonly string[]){

@@ -21,7 +21,6 @@ export function AgogicSampleTable({html,mixed=false,articulation=false,ornaments
  const references=ornaments?ORNAMENT_REFERENCES:articulation?ARTICULATION_REFERENCES:mixed?MIXED_REFERENCES:AGOGIC_REFERENCES
  const samples=useMemo(()=>ornaments?ORNAMENT_REFERENCES.map((_,i)=>ornamentSample(i)):articulation?ARTICULATION_REFERENCES.map((_,i)=>articulationSample(i)):mixed?MIXED_REFERENCES.map((_,i)=>mixedExpressionSample(i)):AGOGIC_REFERENCES.map((_,i)=>agogicSample(i)),[mixed,articulation,ornaments])
  return <section data-expression-table={ornaments?'ornaments':articulation?'articulation':mixed?'mixed':'agogics'} data-agogic-samples data-mixed-samples={(mixed||articulation||ornaments)||undefined}>
-  <header><strong>{ornaments?(es?'Ornamentos':'Ornaments'):articulation?(es?'Articulación':'Articulation'):mixed?(es?'Indicaciones mixtas y modificadores':'Mixed indications and modifiers'):(es?'Agógica':'Agogics')}</strong><span>{ornaments?(es?'Notas auxiliares y ornamentación':'Auxiliary notes and ornamentation'):articulation?(es?'Ataque, duración y conexión de las notas':'Attack, duration and connection'):mixed?(es?'Intensidad, movimiento y grado de la indicación':'Intensity, motion and degree'):(es?'Cambios de tempo, suspensión y respiración':'Tempo changes, suspension and breathing')}</span></header>
   <p>{es?'Modelos de cuatro compases de 4/4, con cuatro clics de preparación. Las cifras son ejemplos elegidos para escuchar el efecto, no valores obligatorios de cada término. El pulso iluminado sigue al audio.':'Four-measure 4/4 models with four count-in clicks. Numbers are chosen examples, not prescribed values for each term. The highlighted beat follows the audio.'}</p>
   {articulation&&<p>{es?'La misma melodía combina negras, corcheas y blancas. Compara la conexión y el ataque sin cambiar el tempo. Las separaciones son modelos pedagógicos, no proporciones obligatorias. Puedes quitar el clic para escuchar mejor la articulación.':'The same melody combines quarters, eighths and halves. Compare connection and attack without changing tempo. Separations are teaching models, not prescribed ratios. Turn off the click to hear the articulation more clearly.'}</p>}
   {mixed&&<p>{es?'Morendo, smorzando y perdendosi pueden producir efectos muy próximos; no hay una curva de volumen o tempo exclusiva de cada palabra. Compara la misma melodía y escucha qué cambia.':'Morendo, smorzando and perdendosi can produce very similar effects; no volume or tempo curve belongs exclusively to each word. Compare the same melody and listen for the changes.'}</p>}
@@ -33,7 +32,9 @@ export function AgogicSampleTable({html,mixed=false,articulation=false,ornaments
     const gains=mixed?(samples[index] as ReturnType<typeof mixedExpressionSample>).gains:undefined
     const active=audio.playing&&selected===index,pulse=active&&audio.count===0?audio.pulseIndex:null
     const sample=samples[sampleIndex]
-    const ratio=audio.tempoFor(sample.score.bpm,'agogic-'+index)/sample.score.bpm
+    const key='agogic-'+index
+    const figureBpm=articulation||ornaments?undefined:sample.score.bpm
+    const ratio=audio.tempoFor(sample.score.bpm,key,figureBpm)/sample.score.bpm
     const pulseTempo=Math.round((sample.tempos[pulse??0]??sample.score.bpm)*ratio)
     return <tr key={index}>
      <th scope="row" dangerouslySetInnerHTML={{__html:row[1].replaceAll('𝄐','<span data-agogic-symbol="fermata">𝄐</span>')}}/>
@@ -42,7 +43,7 @@ export function AgogicSampleTable({html,mixed=false,articulation=false,ornaments
      <td><div className="agogicReference">{referenceSymbols(reference[0])}</div><p className="agogicNote">{reference[es?1:2]}</p>
       <div className="sampleInlineControls">
       <button type="button" aria-pressed={active} aria-label={`${active?(es?'Detener':'Stop'):(es?'Escuchar':'Listen')} · ${row[1].replace(/<[^>]*>/g,' ').trim()}`} onClick={()=>{
-       if(active){audio.stop();return}setSelected(index);void audio.play(samples[sampleIndex].score,`agogic-${index}`)
+       if(active){audio.stop();return}setSelected(index);void audio.play(sample.score,key,undefined,{key,bpm:sample.score.bpm,figureBpm})
       }}>{active?'■':'▶'}</button>
       <span>{pulseTempo} BPM</span>
       <ExampleMetronome/>

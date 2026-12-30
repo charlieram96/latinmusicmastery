@@ -1,4 +1,5 @@
 'use client'
+import {TraceKeyboardHint,traceKeyboard,traceSpace} from './trace-keyboard'
 import {PracticeCompletionButton,usePracticeSegments} from './practice-completion-button'
 import {SpiderTraceLayer} from '@/components/solfeo-kids/spider-trace-layer'
 import {useEffect,useRef,useState,type PointerEvent} from 'react'
@@ -63,6 +64,12 @@ function ClefRoutine({routine,onComplete}:{routine:number;onComplete:()=>void}){
   if(next===samples.current.length-1&&progress.current!==next)setReaction({result:'correct',id:Date.now()});progress.current=next;setDrawn(next);setHint('')
  }
  const traceDone=drawn>0&&drawn>=samples.current.length-1
+ const keyboardStroke=()=>{
+  if(drag.current||done||routine!==0)return
+  if(traceDone){placeDot(dots);return}
+  const end=samples.current.length-1
+  if(end>0){progress.current=end;setDrawn(end);setHint('')}
+ }
  const target=samples.current[drawn]??{x:268,y:240}
  const notes=[['E4','Mi4',270],['G4','Sol4',240],['B4','Si4',210],['D5','Re5',180],['F5','Fa5',150],['F4','Fa4',255],['A4','La4',225],['C5','Do5',195],['E5','Mi5',165],['C4','Do4',300],['D4','Re4',285],['E4','Mi4',270],['F4','Fa4',255],['G4','Sol4',240],['A4','La4',225],['B4','Si4',210],['C5','Do5',195]] as const
  const group=count<5?notes.slice(0,5):count<9?notes.slice(5,9):notes.slice(9)
@@ -71,7 +78,8 @@ function ClefRoutine({routine,onComplete}:{routine:number;onComplete:()=>void}){
  const board=<div className={s.body}>
   {routine===0&&<strong aria-live="polite">{es?`Trazo ${round} de ${traceRounds}`:`Tracing ${round} of ${traceRounds}`}</strong>}
   <p>{routine===0?(es?'Traza las tres claves de izquierda a derecha. Empieza en el punto naranja y sigue la guía. Al terminar cada clave, toca sus dos puntos de referencia.':'Trace all three clefs from left to right. Start at the orange dot and follow the guide. Tap the two reference dots after each clef.'):routine===1?(es?'Señala la segunda línea; coloca los dos puntos de referencia y luego la nota Sol4 en esa línea. Sigue las zonas naranjas.':'Mark the second line, place its two reference dots, then place G4 on that line. Follow the orange areas.'):(es?'Toca y nombra las notas de izquierda a derecha: primero las líneas, después los espacios y finalmente de Do4 a Do5. La siguiente nota está señalada.':'Tap and name notes from left to right: lines, spaces, then C4 to C5. The next note is highlighted.')}</p>
-  <svg role="group" className={s.board} viewBox={routine===0?'138 80 700 270':'100 80 700 270'} aria-label={titles[routine]} onPointerDown={e=>pointer(e,true)} onPointerMove={e=>pointer(e)} onPointerUp={()=>{drag.current=false}} onPointerCancel={()=>{drag.current=false}}><SpiderTraceLayer background width={routine===0?838:800} height={350}/>
+  {routine===0&&<TraceKeyboardHint es={es}/>}
+  <svg {...traceKeyboard(routine===0&&!done?keyboardStroke:undefined)} role="group" className={s.board} viewBox={routine===0?'138 80 700 270':'100 80 700 270'} aria-label={titles[routine]} onPointerDown={e=>pointer(e,true)} onPointerMove={e=>pointer(e)} onPointerUp={()=>{drag.current=false}} onPointerCancel={()=>{drag.current=false}}><SpiderTraceLayer background width={routine===0?838:800} height={350}/>
    {[150,180,210,240,270].map(y=><line key={y} x1={routine===0?158:120} x2={routine===0?818:780} y1={y} y2={y} stroke={routine===1&&y===240&&count>0?'#f58213':'currentColor'} strokeWidth="1.5"/>)}
    {routine!==0?<path d={TREBLE_CLEF_PATH} fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round"/>:
     Array.from({length:traceRounds},(_,index)=>{
@@ -105,7 +113,7 @@ function ClefRoutine({routine,onComplete}:{routine:number;onComplete:()=>void}){
    :done?(es?'Rutina completada. Puedes repetirla a tu ritmo.':'Routine complete. Repeat at your own pace.'):(routine===0?`${Math.round(drawn/Math.max(1,samples.current.length-1)*100)}%`:routine===2?`${count} / 17`:''))}</p>
   {routine<2&&<p className={s.caption}>{es?'Los dos puntos son guías de la segunda línea; no forman parte de la clave de Sol convencional.':'The two dots guide you to the second line; they are not part of the conventional treble clef.'}</p>}
   <div className={s.actions}>
-   {routine===0&&!traceDone&&<Button variant="outline" onClick={()=>{const n=Math.min(samples.current.length-1,progress.current+20);progress.current=n;setHint('');setDrawn(n)}}>{es?'Avanzar trazo con teclado':'Advance trace with keyboard'}</Button>}
+   {routine===0&&!traceDone&&<Button variant="outline" onKeyDown={traceSpace(keyboardStroke)} onClick={()=>{const n=Math.min(samples.current.length-1,progress.current+20);progress.current=n;setHint('');setDrawn(n)}}>{es?'Avanzar trazo con teclado':'Advance trace with keyboard'}</Button>}
    {routine===1&&count<3&&<Button onClick={()=>{setCount(n=>n+1);if(count===2)play('G4')}}>{(es?['Señalar segunda línea','Colocar los dos puntos','Colocar y escuchar Sol4']:['Mark second line','Place the two dots','Place and hear G4'])[count]}</Button>}
    <Button variant="outline" onClick={reset}>{es?'Limpiar y repetir':'Clear and repeat'}</Button><PracticeCompletionButton disabled={!done} onClick={route.finish} onSkip={route.skip} reminder={reminder}>{es?'Continuar':'Continue'} →</PracticeCompletionButton>
   </div>

@@ -3,6 +3,7 @@ import {ExampleMetronome} from './example-metronome'
 import {useState} from 'react'
 import {useBookAudio} from './use-book-audio'
 import {useBookTranslation} from './use-book-translation'
+import {representativeTempo} from '@/lib/solfeo/course-tempo'
 
 export function TempoSampleTable({html}:{html:string}){
  const {es}=useBookTranslation()
@@ -13,7 +14,7 @@ export function TempoSampleTable({html}:{html:string}){
  const content=html.replace('</tr></thead>',`<th scope="col">${es?'Escucha el tempo':'Hear the tempo'}</th></tr></thead>`).replace(/<tr><th scope="row">([\s\S]*?)<\/tr>/g,(match)=>{
   const range=match.match(/data-tempo-bpm="true">♩ = (\d+)(?:–(\d+))?/)
   if(!range)return match
-  const base=range[2]?Math.round((Number(range[1])+Number(range[2]))/2):Number(range[1])
+  const base=representativeTempo(Number(range[1]),range[2]?Number(range[2]):undefined)
   const index=row++;samples.push(base)
   const bpm=audio.tempoFor(base,'tempo-sample-'+index)
   const active=audio.playing&&selected===index

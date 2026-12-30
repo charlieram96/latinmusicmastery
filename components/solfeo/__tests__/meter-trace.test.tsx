@@ -7,6 +7,42 @@ import {strokeLine} from '@/lib/solfeo/meter-workshop'
 const mode=vi.hoisted(()=>({value:'classic'}))
 vi.mock('@/components/learning-mode/store',()=>({useLearningMode:()=>mode.value}))
 vi.mock('../use-book-translation',()=>({useBookTranslation:()=>({es:true})}))
+for(const world of ['classic','kids'])it('advances only the focused 7.3 drawing once per Space and saves at the last stroke in '+world,async()=>{
+ const {SymbolTraceCard}=await import('../symbol-trace-practice')
+ const {symbolModel}=await import('@/lib/solfeo/symbol-tracing')
+ vi.stubGlobal('React',React);vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT',true)
+ mode.value=world
+ const host=document.createElement('div'),root=createRoot(host),finish=vi.fn(),other=vi.fn()
+ document.body.append(host)
+ const press=(el:Element,init:KeyboardEventInit={})=>{
+  const e=new KeyboardEvent('keydown',{key:' ',code:'Space',bubbles:true,cancelable:true,...init})
+  act(()=>{el.dispatchEvent(e)})
+  return e.defaultPrevented
+ }
+ try{
+  act(()=>root.render(<><SymbolTraceCard model={symbolModel('Grave')} onDone={finish} onReset={()=>{}}/>
+   <SymbolTraceCard model={symbolModel('Largo')} onDone={other} onReset={()=>{}}/></>))
+  const [first,second]=host.querySelectorAll('article')
+  const board=first.querySelector<SVGSVGElement>('svg[aria-keyshortcuts="Space"]')!
+  expect(first.textContent).toContain('barra espaciadora')
+  board.focus()
+  expect(document.activeElement).toBe(board)
+  expect(press(board)).toBe(true)
+  expect(press(board,{repeat:true})).toBe(true)
+  expect(press(board,{altKey:true})).toBe(false)
+  expect(press(first.querySelector('button')!)).toBe(false)
+  expect(first.textContent).toContain('1 / 8 trazos')
+  const button=[...first.querySelectorAll('button')].find(b=>b.textContent==='Avanzar trazo con teclado')!
+  button.focus()
+  for(let i=1;i<8;i++)expect(press(button)).toBe(true)
+  expect(first.textContent).toContain('8 / 8 trazos')
+  expect(second.textContent).toContain('0 / ')
+  expect(finish).toHaveBeenCalledOnce()
+  expect(other).not.toHaveBeenCalled()
+  act(()=>first.querySelector('button')!.click())
+  expect(first.textContent).toContain('0 / 8 trazos')
+ }finally{act(()=>root.unmount());host.remove();vi.unstubAllGlobals();mode.value='classic'}
+})
 it('requires continuous pointer tracing before Finish, and resets completion on erase',()=>{
  vi.stubGlobal('React',React);vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT',true)
  vi.stubGlobal('DOMPoint',class{constructor(public x:number,public y:number){}matrixTransform(){return this}})

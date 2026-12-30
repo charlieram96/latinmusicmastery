@@ -1,4 +1,5 @@
 'use client'
+import {TraceKeyboardHint,traceKeyboard,traceSpace} from './trace-keyboard'
 import {staffDisplayWidth,staffSize} from '@/lib/solfeo/staff-display'
 import {PracticeCompletionButton,usePracticeRounds} from './practice-completion-button'
 import {SpiderTraceLayer} from '@/components/solfeo-kids/spider-trace-layer'
@@ -48,13 +49,15 @@ export function LedgerRoutine({routine,onComplete}:{routine:number;onComplete:()
   if(next===null){drag.current=null;setHint(es?'Retoma el punto naranja y sigue la guía despacio.':'Return to the orange dot and slowly follow the guide.');setReaction({result:'wrong',id:++serial.current});return}
   setHint('');advance(next)
  }
+ const keyboardStroke=()=>{if(drag.current===null&&!done&&(!free||placed))finish()}
  const board=<div className={s.body}>
   {routine===2&&<div className={s.actions}><Button variant={free?'outline':'default'} onClick={()=>{reset();setFree(false)}}>{es?'Secuencia guiada':'Guided sequence'}</Button><Button variant={free?'default':'outline'} onClick={()=>{reset();setFree(true);setPlaced(false)}}>{es?'Escritura libre':'Free writing'}</Button></div>}
   <p>{free?(es?'Toca cualquier línea o espacio para elegir la posición. Después dibuja sus líneas adicionales y la cabeza de la nota siguiendo la guía.':'Tap any line or space to choose a position. Then trace its ledger lines and notehead.'):routine===2?(es?'Sigue la secuencia: dibuja cada línea corta desde el borde del pentagrama hacia afuera; después traza la cabeza de la nota.':'Follow the sequence: draw each short ledger line outward from the staff, then trace the notehead.'):(es?`Traza ${routine===0?'dos':'tres'} líneas cortas, de izquierda a derecha. Empieza por la más cercana al pentagrama y sigue el punto naranja.`:`Draw ${routine===0?'two':'three'} short lines from left to right. Start nearest the staff and follow the orange dot.`)}</p>
   {routine===2&&(!free||placed)&&<h3>{es?`Escribe ${note.label}`:`Write ${note.pitch}`} {!free&&<small>{target+1} / {LEDGER_PRACTICE_NOTES.length}</small>}</h3>}
   {free&&!placed&&<label className={s.freeSelect}>{es?'O elige una nota:':'Or choose a note:'} <select aria-label={es?'Elegir nota libre':'Choose free note'} defaultValue="" onChange={e=>{setPosition({x:350,step:Number(e.target.value)});setPlaced(true)}}><option value="" disabled>{es?'Seleccionar':'Select'}</option>{Array.from({length:20},(_,i)=>ledgerNoteAt(i-5)).map(n=><option key={n.pitch} value={n.step}>{es?n.label:n.pitch}</option>)}</select></label>}
   <p className={s.task}>{free&&!placed?(es?'Elige dónde escribir tu nota':'Choose where to write your note'):done?(es?'¡Trazo completado!':'Drawing complete!'):drawingHead?(es?`Traza la redonda de ${note.label}`:`Trace the whole note ${note.pitch}`):label(stage)}</p>
-  <div data-staff-viewport className={s.viewport} tabIndex={0} role="region" aria-label={es?'Pentagrama para dibujar; desliza horizontalmente si es necesario':'Drawing staff; scroll horizontally if needed'}>
+  {(!free||placed)&&<TraceKeyboardHint es={es}/>}
+  <div data-staff-viewport className={s.viewport} tabIndex={0} {...traceKeyboard(!done&&(!free||placed)?keyboardStroke:undefined)} role="region" aria-label={es?'Pentagrama para dibujar; desliza horizontalmente si es necesario':'Drawing staff; scroll horizontally if needed'}>
    <svg data-standard-staff className={s.board} style={{...staffSize(staffDisplayWidth(640,20)),minWidth:staffDisplayWidth(640,20)}} viewBox="0 0 640 365" role="group" aria-label={titles[routine]} onPointerDown={e=>pointer(e,true)} onPointerMove={e=>pointer(e)} onPointerUp={()=>{drag.current=null}} onPointerCancel={()=>{drag.current=null}} onLostPointerCapture={()=>{drag.current=null}}><SpiderTraceLayer background width={640} height={365}/>
     {[140,160,180,200,220].map(y=><line key={y} x1="30" x2="610" y1={y} y2={y} stroke="currentColor" strokeOpacity=".45" strokeWidth="1.3"/>)}
     <RhythmHeader left={30} top={140} space={20}/>
@@ -66,7 +69,7 @@ export function LedgerRoutine({routine,onComplete}:{routine:number;onComplete:()
   <p role="status">{hint||(done?(es?'Puedes repetir el dibujo o continuar.':'Repeat the drawing or continue.'):(es?'Mantén presionado y arrastra. Puedes levantar el dedo o el mouse y retomar el punto naranja.':'Press and drag. You can lift your finger or mouse and resume at the orange dot.'))}</p>
   <p className={s.detail}>{routine===2&&note.step%2!==0&&(note.step<0||note.step>8)?(es?'Esta nota va en un espacio adicional: la cabeza queda entre las líneas, no atravesada por ellas.':'This note belongs in an additional space: its head sits between the lines.'):(es?'Las líneas adicionales son cortas y mantienen la misma separación que las cinco líneas del pentagrama.':'Ledger lines are short and keep the same spacing as the five staff lines.')}</p>
   <div className={s.actions}>
-   {!done&&(!free||placed)&&<Button variant="outline" onClick={()=>advance(Math.min(points.length-1,progress.current+6))}>{es?'Avanzar trazo con teclado':'Advance trace with keyboard'}</Button>}
+   {!done&&(!free||placed)&&<Button variant="outline" onKeyDown={traceSpace(keyboardStroke)} onClick={()=>advance(Math.min(points.length-1,progress.current+6))}>{es?'Avanzar trazo con teclado':'Advance trace with keyboard'}</Button>}
    <Button variant="outline" onClick={()=>{reset();if(free)setPlaced(false)}}>{es?'Limpiar dibujo':'Clear drawing'}</Button>
    {free?<Button disabled={!placed||!done} onClick={()=>{reset();setPlaced(false)}}>{es?'Escribir otra nota':'Write another note'}</Button>:<PracticeCompletionButton disabled={!done} onClick={nextNote} onSkip={skip}>{routine===2&&target<LEDGER_PRACTICE_NOTES.length-1?(es?'Siguiente nota':'Next note'):(es?'Continuar':'Continue')} →</PracticeCompletionButton>}
   </div>

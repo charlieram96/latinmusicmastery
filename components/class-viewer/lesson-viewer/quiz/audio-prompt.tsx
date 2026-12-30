@@ -55,7 +55,7 @@ function ClipPlayer({src,metronome={},onHeads,staff}:AudioPromptProps) {
   const shared=useContext(LessonSoundSettings)
   const solfeo=shared.bpm!==undefined||!!course.choose||src.includes('/solfeo/')
   const [tempo, setTempo] = useState<number>(()=>solfeo
-    ?assessmentTempo(clipSettings.readingDurations,assessmentClip(src)?.[1],clipSettings.bpm??90,clipSettings.irregular||src.includes('/solfeo/tuplets/'))
+    ?clipSettings.playbackBpm??assessmentTempo(clipSettings.readingDurations,assessmentClip(src)?.[1],clipSettings.bpm??90,clipSettings.irregular||src.includes('/solfeo/tuplets/'))
     :clipSettings.bpm??90)
   const playbackTempo=solfeo?tempo:clipSettings.bpm??tempo
   const sourceTempo=clipSettings.bpm??(solfeo?90:tempo)
