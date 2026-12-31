@@ -3,20 +3,30 @@ import React,{act} from 'react'
 import {createRoot} from 'react-dom/client'
 import {it,expect,vi} from 'vitest'
 import {ReferencePitch} from '../reference-pitch'
-const route=vi.hoisted(()=>({path:'/dashboard/course/solfeo-aplicado'}))
-vi.mock('next/navigation',()=>({usePathname:()=>route.path}))
+const route=vi.hoisted(()=>({path:'/dashboard/course/solfeo-aplicado',query:'class=first'}))
+vi.mock('next/navigation',()=>({usePathname:()=>route.path,useSearchParams:()=>new URLSearchParams(route.query)}))
 vi.mock('@/components/language-provider',()=>({useTranslation:()=>({locale:'es'})}))
-it('unmounts the piano and the kids star on leaving a course for the catalog',async()=>{
+it.each(['classic','kids'])('keeps the reference in lessons and off course covers in %s mode',async mode=>{
+ document.documentElement.dataset.learningMode=mode
  vi.stubGlobal('React',React);vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT',true)
  const root=createRoot(document.createElement('div'))
+ const solfeo='/dashboard/course/solfeo-aplicado'
  try{
-  for(const path of ['/dashboard/course/solfeo-aplicado','/dashboard/courses','/admin/courses/solfeo-aplicado','/admin/courses/','/dashboard/course/timbal/class/1','/dashboard']){
-   route.path=path
+  for(const [url,visible] of [
+   [solfeo,false],[solfeo+'?class=first',true],[solfeo+'?class=first&activity=quiz',true],
+   [solfeo,false],[solfeo+'?class=',false],[solfeo+'?module=intro',false],
+   ['/dashboard/course/solfeo-infantil-aplicado',false],['/dashboard/courses',false],
+   ['/admin/courses/solfeo-aplicado',true],['/admin/courses/',false],
+   ['/dashboard/course/timbal/class/1',true],['/dashboard/course/timbal',false],['/dashboard',false],
+  ] as const){
+   const [path,query='']=url.split('?')
+   Object.assign(route,{path,query})
    await act(async()=>root.render(<ReferencePitch/>))
-   expect(!!document.querySelector('[data-reference-pitch]'),path).toBe(/solfeo-aplicado|timbal/.test(path))
+   expect(!!document.querySelector('[data-reference-pitch]'),url).toBe(visible)
   }
  }finally{
-  route.path='/dashboard/course/solfeo-aplicado'
+  Object.assign(route,{path:solfeo,query:'class=first'})
+  delete document.documentElement.dataset.learningMode
   act(()=>root.unmount());vi.unstubAllGlobals()
  }
 })

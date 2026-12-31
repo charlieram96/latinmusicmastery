@@ -2,17 +2,28 @@
 import {preparePiano,pianoKey} from '@/lib/solfeo/acoustic-piano'
 
 import {Star} from 'lucide-react'
-import {useCallback,useEffect,useRef,useState,type PointerEvent} from 'react'
+import {Suspense,useCallback,useEffect,useRef,useState,type PointerEvent} from 'react'
 import {createPortal} from 'react-dom'
-import {usePathname} from 'next/navigation'
+import {usePathname,useSearchParams} from 'next/navigation'
 import {useTranslation} from '@/components/language-provider'
 import {lessonNote} from '@/lib/solfeo/notes'
 import styles from './reference-pitch.module.css'
 
-/** One reference for every course shell, including fullscreen lesson surfaces. */
+/** Solfeo uses the same pathname for its overview and its interactive reader. */
+function SolfeoReference({pathname}:{pathname:string}){
+ const query=useSearchParams()
+ return query.get('class')?.trim() && !query.get('module') ? <CourseReferencePitch pathname={pathname}/> : null
+}
+
 export function ReferencePitch(){
  const pathname=usePathname()
- if(!pathname||!(pathname==='/solfeo-preview'||/^\/(dashboard|admin)\/(courses?\/[^/]+|playsense)(\/|$)/.test(pathname)))return null
+ if(!pathname)return null
+ if(/^\/dashboard\/course\/solfeo-(?:infantil-)?aplicado\/?$/.test(pathname)){
+  return <Suspense fallback={null}><SolfeoReference pathname={pathname}/></Suspense>
+ }
+ const lesson=/^\/dashboard\/course\/[^/]+\/class\/[^/]+(?:\/|$)/.test(pathname)
+ const editor=/^\/admin\/courses\/[^/]+(?:\/|$)/.test(pathname)
+ if(!lesson&&!editor&&pathname!=='/solfeo-preview'&&!/^\/(dashboard|admin)\/playsense(\/|$)/.test(pathname))return null
  return <CourseReferencePitch pathname={pathname}/>
 }
 
