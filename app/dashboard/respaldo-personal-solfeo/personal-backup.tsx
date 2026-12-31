@@ -29,13 +29,15 @@ export function PersonalBackup({userId, expires}:{userId:string;expires:number})
     a.click()
     setTimeout(()=>URL.revokeObjectURL(url),30000)
   }
-  async function verify(file:File|undefined) {
+  async function verify(checksum:string) {
     setVerified('')
+    if(!snapshot || !/^[0-9a-f]{64}$/.test(checksum)) return
     try {
       check()
-      if(!file||!snapshot||file.size>8000000) throw Error()
-      const text=await file.text()
-      if(text!==exportFile(snapshot)||text!==exportFile(capture(localStorage,userId,location.origin))) throw Error()
+      const text=exportFile(snapshot)
+      const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text))
+      const expected=Array.from(new Uint8Array(digest),byte=>byte.toString(16).padStart(2,'0')).join('')
+      if(expected!==checksum || text!==exportFile(capture(localStorage,userId,location.origin))) throw Error()
       setVerified(text)
       setStatus('Respaldo verificado. Coinciden todos los registros.')
     } catch {setStatus('La copia no coincide. Vuelve a comprobar los registros.')}
@@ -56,8 +58,8 @@ export function PersonalBackup({userId, expires}:{userId:string;expires:number})
     {snapshot && <p>{snapshot.origin} · {snapshot.entries.length} registros</p>}
     {snapshot && snapshot.entries.length>0 && <>
       <button className={button} onClick={()=>download(snapshot)}>Descargar mi respaldo</button>
-      <label>Verificar el archivo descargado
-        <input type="file" accept=".json" className="mt-3 block w-full" onChange={e=>void verify(e.currentTarget.files?.[0])}/>
+      <label>Huella SHA-256 del respaldo descargado
+        <input type="text" autoComplete="off" spellCheck={false} className="mt-3 block w-full rounded border bg-background p-2" onChange={e=>void verify(e.currentTarget.value.trim())}/>
       </label>
       <button className={button} disabled={!verified} onClick={execute}>Reiniciar solo mi progreso de Solfeo</button>
     </>}
