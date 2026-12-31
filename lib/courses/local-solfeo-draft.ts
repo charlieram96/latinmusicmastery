@@ -1,3 +1,4 @@
+import { labelRepertoireFinale } from '@/lib/solfeo/hybrid'
 import { publishedContentEnabled } from '@/lib/release/content'
 import { readReleaseDocument, writeReleaseDocument } from '@/lib/release/documents'
 /** File-backed outline for the local Solfeo editorial pass. Never writes to Supabase. */
@@ -24,6 +25,7 @@ export async function usesLocalSolfeo(id: string): Promise<boolean> {
 export async function readLocalSolfeo() {
   const draft = JSON.parse(publishedContentEnabled() ? await readReleaseDocument('local-artifacts/solfeo-course/structure.json') : await readFile(file, 'utf8')) as { courseId: string; thumbnail_url?: string; description?: string; description_es?: string; sections: SectionWithClasses[] }
   if (draft.courseId !== LOCAL_SOLFEO_COURSE_ID) throw new Error('Unexpected local course')
+  labelRepertoireFinale(draft.sections)
   return draft
 }
 

@@ -2,7 +2,7 @@
 import {useSubdivision} from '@/components/solfeo/subdivision-control'
 import {dictationTempo} from '@/lib/solfeo/course-tempo'
 
-import {useEffect, useRef, useState} from 'react'
+import {useEffect, useRef, useState, type ReactNode} from 'react'
 import {LessonSoundSettings} from './use-live-sound'
 import {DictationToolbar,type DictationMix} from './dictation-toolbar'
 import {LessonPageMenu} from './lesson-page-menu'
@@ -36,6 +36,7 @@ type BoardProps = {
   graded?: boolean
   mix:DictationMix
   changeMix:(edit:Partial<DictationMix>)=>void
+  lessonControls?:ReactNode
   navigation?:{page:number;titles:string[];go:(page:number)=>void;canFinish:boolean;reviewed:boolean;review:(value:boolean)=>void}
   onNext?: () => void
   last?: boolean
@@ -52,7 +53,7 @@ function DictationBoard(props:BoardProps){
   </ActivitySound>
 }
 
-function DictationPlayer({dictation,answer,update,quiz,graded=false,onNext,last,hasQuiz,mix,changeMix,navigation,bpm}: BoardProps & {bpm:number}) {
+function DictationPlayer({dictation,answer,update,quiz,graded=false,onNext,last,hasQuiz,mix,changeMix,lessonControls,navigation,bpm}: BoardProps & {bpm:number}) {
   const es = useTranslation().locale === 'es'
   const {notes:target,plan}=dictation
   const {beats,bars,rhythm}=plan
@@ -221,6 +222,7 @@ function DictationPlayer({dictation,answer,update,quiz,graded=false,onNext,last,
     </div>
     {!graded && <DictationToolbar target={instructions} beats={beats} bpm={Number(bpm.toFixed(2))}
       playing={sound.playing} beat={sound.count?beats-sound.count+1:sound.beatNumber} volume={mix.volume} change={changeMix}>
+      {lessonControls}
       {navigation && <nav className="cf-pages" data-lesson-page-controls aria-label={es?'Páginas del dictado':'Dictation pages'}>
         <Button type="button" variant="outline" aria-label={es?'Página anterior':'Previous page'}
           onClick={()=>navigation.go(navigation.page-1)}><ChevronLeft size={18}/><span>{es?'Anterior':'Previous'}</span></Button>
@@ -241,9 +243,15 @@ export function DictationQuizInput({question,answer,onChange,isGraded}: Question
 }
 
 const firstRounds = initialRounds
-export function PitchDictationPractice({onComplete,rounds=firstRounds,hasQuiz=true}:{onComplete:()=>void;rounds?:Dictation[];hasQuiz?:boolean}) {
+type LessonPages = {page:number; controls:ReactNode; farewell:ReactNode}
+export function PitchDictationPractice({onComplete,rounds=firstRounds,hasQuiz=true,lessonPages}:{
+  onComplete:()=>void;rounds?:Dictation[];hasQuiz?:boolean;lessonPages?:LessonPages
+}) {
   const es = useTranslation().locale==='es', kids = useLearningMode()==='kids'
-  const [round,setRound] = useState(-1)
+  const [practiceRound,setRound] = useState(-1)
+  // In 10.61 the reader owns the current page. Keep this component mounted
+  // on the farewell so returning to any dictation restores the student's work.
+  const round=lessonPages?.page??practiceRound
   const [volume,setVolume]=useState(.7)
   const [tempos,setTempos]=useState<Record<number,number>>({})
   const [attempts,setAttempts]=useState(()=>rounds.map(()=>({answer:{pitches:[],listens:0} as DictationAnswer,reviewed:false})))
@@ -259,10 +267,11 @@ export function PitchDictationPractice({onComplete,rounds=firstRounds,hasQuiz=tr
   const bars=Math.max(...rounds.map(r=>r.plan.bars))
   const keys=Array.from(new Set(rounds.map(r=>keyLabel(r.plan.key,es)))).join(' · ')
   const detail = es?'Escucha la melodía y escribe cada compás con sus notas y silencios. Compara tu versión con el modelo.':'Listen to the melody and write each measure with its notes and rests. Compare your version with the model.'
+  if (lessonPages && round>=rounds.length) return lessonPages.farewell
   if (round<0) return <LessonStartCard inFlow title={title} label={es?'Entrenamiento auditivo':'Ear training'}
     detail={detail} pills={[keys,rounds.length+(es?' dictados':' dictations'),...(bars>1?[(es?'Hasta '+bars+' compases':'Up to '+bars+' measures')]:[])]} action={es?'Comenzar':'Start'} onStart={()=>setRound(0)}/>
   const heading = `${title} · ${round+1} / ${rounds.length}`
-  const {beats,bars:count}=rounds[round].plan
+  const {bars:count}=rounds[round].plan
   const meter=meterName(rounds[round].plan)
   const whole=rounds[round].notes.length===1 && rounds[round].notes[0].endsWith('/1')
   const instruction = whole
@@ -276,7 +285,8 @@ export function PitchDictationPractice({onComplete,rounds=firstRounds,hasQuiz=tr
         if(volume!==undefined)setVolume(volume)
         if(tempo!==undefined)setTempos(prev=>({...prev,[round]:tempo}))
       }}
-      navigation={{page:round,titles,go:setRound,reviewed:attempts[round].reviewed,review:reviewed=>save({reviewed}),
+      lessonControls={lessonPages?.controls}
+      navigation={lessonPages?undefined:{page:round,titles,go:setRound,reviewed:attempts[round].reviewed,review:reviewed=>save({reviewed}),
         canFinish:attempts.every(item=>item.reviewed)}}/>
   </PracticeSkipContext.Provider>
   return <div ref={stage} className="scroll-mt-56">{kids ? <GardenFrame title={heading} detail={instruction} mascotMessage={es?'Sigue el pulso y escucha cómo se mueve la melodía.':'Follow the beat and listen to how the melody moves.'}>{routine}</GardenFrame>

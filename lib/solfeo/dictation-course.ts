@@ -55,7 +55,17 @@ export function makeDictation(module:number,lesson:number,version:number,exam=fa
   return {notes,plan:{key:key as DictationPlan['key'],beats:compound?2:Number(meter[0]) as 2|3|4,
     compound,bars:music.split('|').length,bpm,rhythm:true,introductory,excerpt,advanced:module>=5}}
 }
+// Keep the original catalog and take IDs intact for recordings and backups.
+// [former study, one-based practice round]. No quiz draws or overlapping bars.
+const finalSelection = [
+  [53,3], [29,3], [55,3], [49,3], [54,3],
+  [37,3], [50,1], [21,3], [39,3], [60,2],
+] as const
+
 export function lessonDictations(module:number,lesson:number) {
+  if(module===10) return lesson===61
+    ? finalSelection.map(([study,round])=>makeDictation(10,study,round-1))
+    : null
   const rounds=catalog[module+'.'+lesson]
   return rounds?.map((_,version)=>makeDictation(module,lesson,version))??null
 }

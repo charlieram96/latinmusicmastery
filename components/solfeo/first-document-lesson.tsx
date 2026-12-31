@@ -1,7 +1,7 @@
 'use client'
-import { repertoireTitle } from '@/lib/solfeo/hybrid'
+import { finaleTitle, repertoireTitle } from '@/lib/solfeo/hybrid'
 import {ActivitySound} from './aurielle-provider'
-import {lessonDictations} from '@/lib/solfeo/dictation-course'
+import {lessonDictations,meterName} from '@/lib/solfeo/dictation-course'
 import {withPitchDictation} from '@/lib/solfeo/pitch-dictation'
 import {PitchDictationPractice} from './pitch-dictation'
 import { MotionToggle, ReaderMotion } from '../solfeo-kids/garden-backdrop'
@@ -48,7 +48,7 @@ import {bookText,bookQuestions} from '@/lib/solfeo/book-translation'
 import { LessonNarration } from '@/components/lesson-narration/lesson-narration'
 import styles from './first-document-lesson.module.css'
 import bookStyles from './manual-book-page.module.css'
-import { useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentType } from 'react'
+import { useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from 'react'
 import { CourseTool } from '@/components/course/course-tool'
 import { useBookTrail, useCourseNavigation } from '@/components/course/course-navigation'
 import { ActivityStrip, KindIcon } from '@/components/course/activity-strip'
@@ -90,6 +90,8 @@ export function DocumentLesson({resume,nextHref:nextHrefOverride,exercise=false,
  },[sourceBook,locale])
  const courseSequence=useContext(CourseSequenceContext)
  const resolvedPractices=book?.chromaticPractice?[ChromaticPractice]:practiceRenderers??(((book?.module??1)===1&&(book?.number??lessonNumber)===3)?clefPractices:((book?.module??1)===1&&(book?.number??lessonNumber)===4)?ledgerPractices:((book?.module??1)===1&&(book?.number??lessonNumber)===5)?rhythmPractices:((book?.module??1)===1&&(book?.number??lessonNumber)===6)?durationPractices:undefined)
+ const finalRounds=book?.courseFarewell&&book.displayModule===10
+  ? lessonDictations(10,book.displayNumber??61) : null
  const dictations=book?.courseFarewell?null:lessonDictations(book?.displayModule??book?.module??1,book?.displayNumber??book?.number??lessonNumber)
  const earExam=book?.module===14&&book.number===32
  const noQuiz=book?.lessonOnly||book?.noQuiz
@@ -113,7 +115,9 @@ export function DocumentLesson({resume,nextHref:nextHrefOverride,exercise=false,
  const writingIndex=hasClefHistory?pages.findIndex(p=>p.blocks.some(b=>b.type==='treble-writing')):-1
  const pageOrder=lessonPageOrder(pages.map(p=>bookText(p.title,locale)),book?.module??1,book?.number??lessonNumber,es,writingIndex)
  if(continuous){pageOrder.pop();if(!hasCover)pageOrder.shift()}
- const pageTitles=pageOrder.map(entry=>entry.title)
+ const dictationTitles=finalRounds?.map(({plan},i)=>
+  (es?'Dictado ':'Dictation ')+(i+1)+' · '+meterName(plan)+' · '+plan.bars+(es?' compases':' measures'))??[]
+ const pageTitles=[...dictationTitles,...pageOrder.map(entry=>entry.title)]
  const last=pageTitles.length-1
  const completionPage=continuous?-1:last
  const introPage=hasCover?0:-1
@@ -125,12 +129,14 @@ export function DocumentLesson({resume,nextHref:nextHrefOverride,exercise=false,
  const start=resume&&tracked.includes(resume.activity)?sections[keys.indexOf(resume.activity)]:undefined
  const startPage=start?.tab===0&&resume&&Number.isInteger(resume.page)&&resume.page>0&&resume.page<=last+1?resume.page-1:0
  const returnKey = `lesson:${book?.id??lessonNumber}`
- const [savedPage,setPage]=useAchievementReturnState(`${returnKey}:page`,startPage),[tab,setTab]=useAchievementReturnState(`${returnKey}:tab`,start?.tab??initialTab??(exercise?1:0)),[practiceComplete,setPracticeComplete]=useAchievementReturnState(`${returnKey}:complete`,false)
+ const [savedPage,setPage]=useAchievementReturnState(`${returnKey}:page`,startPage),[savedTab,setTab]=useAchievementReturnState(`${returnKey}:tab`,start?.tab??initialTab??(exercise?1:0)),[practiceComplete,setPracticeComplete]=useAchievementReturnState(`${returnKey}:complete`,false)
  const [savedPracticeIndex,setPracticeIndex]=useAchievementReturnState(`${returnKey}:practice`,start?.index??0)
  const [sectionVisit,setSectionVisit]=useState(0)
  const practiceIndex=Math.min(savedPracticeIndex,Math.max(0,practiceCount-1))
  const ActivePractice=resolvedPractices?.[practiceIndex]??(((book?.module??1)===1&&(book?.number??lessonNumber)===2)?StaffPractice:PracticeRenderer)
  const page=Math.min(savedPage,last)
+ // A stored visit may still refer to a retired practice tab.
+ const tab=book?.displayModule===10&&sections.length===1?0:savedTab
  const sectionIndex=tab===0?0:tab===1?practiceIndex+1:practiceCount+tab-1
  const current=keys[sectionIndex]
  const record=useLearningSession(tracked.includes(current)?{course:SOLFEO_ID,lesson:classId,title:headerContext?.title??bookText(manual.title,locale),items:tracked,current,page,pages:last+1}:null)
@@ -173,11 +179,13 @@ export function DocumentLesson({resume,nextHref:nextHrefOverride,exercise=false,
    if(panel&&target)panel.scrollTo({top:panel.scrollTop+target.getBoundingClientRect().top-panel.getBoundingClientRect().top,behavior:'instant'})
   }else lessonTop.current?.scrollIntoView({block:'start',behavior:'instant'})
  },[classId,page,tab,practiceIndex,sectionVisit,childFriendly])
- const contentIndex=pageOrder[page]?.contentIndex??-1
- const octavePage=pageOrder[page]?.kind==='octave'
+ const dictationPage=page<dictationTitles.length
+ const entry=pageOrder[page-dictationTitles.length]
+ const contentIndex=entry?.contentIndex??-1
+ const octavePage=entry?.kind==='octave'
  const clefLocationPage=hasClefHistory&&contentIndex===0
  const lessonTitle=(value:string)=>repertoire?repertoireTitle(bookText(value,locale),childFriendly):bookText(value,locale)
- const title=lessonTitle(manual.title)
+ const title=finalRounds?(es?finaleTitle.title_es:finaleTitle.title):lessonTitle(manual.title)
  // Keep the original lesson ID for audio, dictation, practice and saved progress.
  const firstModuleIndex=moduleOneSequence.indexOf(book?.number??lessonNumber)
  const coverCode=(book?.module??1)===1 && firstModuleIndex>=0
@@ -222,12 +230,24 @@ export function DocumentLesson({resume,nextHref:nextHrefOverride,exercise=false,
  // The note staircase and closing scale have their own controls beside Play.
  const inlineSound=tab===0&&(book?.module??1)===1&&(book?.number??lessonNumber)===1&&
    (page===completionPage||currentPage?.blocks.some(b=>b.type==='interactive'&&b.step===2))
- const showChoices=tab<2&&!inlineSound&&!(tab===1&&isDictation(practiceIndex))
+ const showChoices=tab<2&&!dictationPage&&!inlineSound&&!(tab===1&&isDictation(practiceIndex))
  const showNames=book?.sharedPlaybackControls&&((tab===1&&!isDictation(practiceIndex))||(tab===0&&page!==introPage&&page!==completionPage))
  const namesControl=showNames&&<label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={showPlaybackNames} onChange={e=>setShowPlaybackNames(e.target.checked)}/>{es?'Mostrar nombres al sonar':'Show names during playback'}</label>
  const soundControls=(showChoices||showNames)&&<div className="flex flex-wrap items-center gap-3">
    {showChoices?<LessonSoundChoice digital={isEarTraining(classId)} names={namesControl}/>:namesControl}
  </div>
+ const nextAfterFarewell=book?.courseFarewell&&childFriendly&&courseSequence.next?.href?courseSequence.next.title:null
+ const pageControls=<nav aria-label={es?'Páginas de la lección':'Lesson pages'} className="cf-pages">
+    <Button variant="outline" asChild={page===0&&!!previousDestination?.href} disabled={page===0&&!previousDestination} onClick={page===0?previousDestination?.onClick:()=>go(page-1)} aria-label={page===0?(es?'Anterior: ':'Previous: ')+(previousDestination?.title??''):(es?'Página anterior':'Previous page')}>{page===0&&previousDestination?.href?<Link href={previousDestination.href}><ChevronLeft size={18}/><span className="ml-1 hidden sm:inline">{es?'Anterior':'Previous'}</span></Link>:<><ChevronLeft size={18}/><span className="ml-1 hidden sm:inline">{es?'Anterior':'Previous'}</span></>}</Button>
+    {isRepertoire?<span className="self-center font-medium">{readingTitle}</span>:<LessonPageMenu page={page} titles={pageTitles} onSelect={go} es={es}/>}
+    {dictationPage?<Button data-advance onClick={()=>go(page+1)}>
+      {page+1===dictationTitles.length?(es?'Despedida':'Farewell'):<>{es?'Siguiente':'Next'}<span className="sr-only sm:not-sr-only">{es?' dictado':' dictation'}</span></>}<ChevronRight size={18}/>
+    </Button>:page===last&&dictations&&basePracticeCount===0?<Button data-advance onClick={()=>selectSection(1)}>{es?'Dictado musical':'Music dictation'}<ChevronRight size={18}/></Button>:continuous&&page===last?<Button data-advance asChild><Link aria-label={nextAfterFarewell??undefined} href={book?.courseFarewell?nextHref:courseSequence.next?.href??nextHref}>{book?.favorite&&!courseSequence.next?(es?'Finalizar curso':'Finish course'):nextAfterFarewell?<><span className="hidden sm:inline">{nextAfterFarewell}</span><span className="sm:hidden">{es?'Siguiente':'Next'}</span></>:book?.courseFarewell?(es?'Finalizar curso':'Finish course'):(isRepertoire?(es?'Siguiente':'Next'):(es?'Página siguiente':'Next page'))}<ChevronRight size={18} className="ml-1"/></Link></Button>:<Button data-advance data-cover={page===introPage||undefined} onClick={()=>page===last?(book?.lessonOnly?window.location.assign(nextHref):selectSection(1)):go(page+1)}>{page===last?(book?.lessonOnly?(es?'Siguiente clase':'Next lesson'):(es?'Siguiente: ejercicio':'Next: exercise')):(es?'Página siguiente':'Next page')}<ChevronRight size={18} className="ml-1"/></Button>}
+   </nav>
+ const renderLesson=(reader:ReactNode)=>finalRounds
+  ? <PitchDictationPractice rounds={finalRounds} hasQuiz={false} onComplete={()=>go(last)}
+      lessonPages={{page,controls:<div data-lesson-page-controls>{pageControls}</div>,farewell:reader}}/>
+  : reader
  const soundTools=<>
    <div className="cf-book-tools">
     <LessonSoundButtons playing={metronomeOn} toggleMetronome={toggleMetronome}
@@ -255,9 +275,9 @@ export function DocumentLesson({resume,nextHref:nextHrefOverride,exercise=false,
   </ActivityStrip>}/>
   {!frame&&soundControls}
   <PracticeSkipContext.Provider value={tab===1?skipPractice:undefined}>
-  <LessonSoundInHeader.Provider value={tab<2}>
+  <LessonSoundInHeader.Provider value={tab<2&&!dictationPage}>
   <SoundPickerForPlayers enabled={!!frame && tab===1 && !isDictation(practiceIndex)}>
-  {tab===0?<SplitWorkspace className="cf-reader" controller={workspace} initialHeight={680} sizing="content" music={
+  {tab===0?renderLesson(<SplitWorkspace className="cf-reader" controller={workspace} initialHeight={680} sizing="content" music={
    <LessonSoundSettings.Provider value={{bpm,lesson,volume:editedVolume?volume:undefined}}>
    <article data-multiline-title={title.includes('\n')||undefined} data-paused={childFriendly && paused || undefined} data-book-page data-opening={page===introPage || undefined} data-flow-page={pages[contentIndex]?.blocks.some(b=>b.kind==='pyramid')||(hasRhythmHistory&&(page===1||page===2||page===3))||(hasHistory&&page===1)||octavePage||clefLocationPage||(page===completionPage&&!CoverRenderer&&(book?.module??1)===1&&(book?.number??lessonNumber)===1)||(book&&book.module>=3&&page!==introPage&&page!==completionPage)||undefined} ref={narrationTarget} lang={locale} aria-label={es?'Lección por páginas':'Paged lesson'} className={`${styles.page} ${pages[contentIndex]?.blocks[0]?.type==='manual-cover'?styles.greenPage:''}`} aria-live="polite">
     <div key={`${page}:${locale}`} tabIndex={0} role="region" data-reader-content aria-label={es?'Contenido de la página':'Page content'} className={styles.content}><ReaderMotion.Provider value={childFriendly ? paused : null}><ReaderPosition.Provider value={{page:page+1,pages:last+1}}>
@@ -292,13 +312,9 @@ export function DocumentLesson({resume,nextHref:nextHrefOverride,exercise=false,
    </LessonSoundSettings.Provider>
   } footer={<div data-book-controls className="cf-book-bar">
    {soundTools}
-   <div data-lesson-page-controls><nav aria-label={es?'Páginas de la lección':'Lesson pages'} className="cf-pages">
-    <Button variant="outline" asChild={page===0&&!!previousDestination?.href} disabled={page===0&&!previousDestination} onClick={page===0?previousDestination?.onClick:()=>go(page-1)} aria-label={page===0?(es?'Anterior: ':'Previous: ')+(previousDestination?.title??''):(es?'Página anterior':'Previous page')}>{page===0&&previousDestination?.href?<Link href={previousDestination.href}><ChevronLeft size={18}/><span className="ml-1 hidden sm:inline">{es?'Anterior':'Previous'}</span></Link>:<><ChevronLeft size={18}/><span className="ml-1 hidden sm:inline">{es?'Anterior':'Previous'}</span></>}</Button>
-    {isRepertoire?<span className="self-center font-medium">{readingTitle}</span>:<LessonPageMenu page={page} titles={pageTitles} onSelect={go} es={es}/>}
-    {page===last&&dictations&&basePracticeCount===0?<Button data-advance onClick={()=>selectSection(1)}>{es?'Dictado musical':'Music dictation'}<ChevronRight size={18}/></Button>:continuous&&page===last?<Button data-advance asChild><Link href={book?.courseFarewell?nextHref:courseSequence.next?.href??nextHref}>{book?.favorite&&!courseSequence.next?(es?'Finalizar curso':'Finish course'):book?.courseFarewell&&childFriendly&&courseSequence.next?.href?courseSequence.next.title:book?.courseFarewell?(es?'Finalizar curso':'Finish course'):(isRepertoire?(es?'Siguiente':'Next'):(es?'Página siguiente':'Next page'))}<ChevronRight size={18} className="ml-1"/></Link></Button>:<Button data-advance data-cover={page===introPage||undefined} onClick={()=>page===last?(book?.lessonOnly?window.location.assign(nextHref):selectSection(1)):go(page+1)}>{page===last?(book?.lessonOnly?(es?'Siguiente clase':'Next lesson'):(es?'Siguiente: ejercicio':'Next: exercise')):(es?'Página siguiente':'Next page')}<ChevronRight size={18} className="ml-1"/></Button>}
-   </nav>
+   <div data-lesson-page-controls>{pageControls}
 </div>
-  </div>}/>:tab===1&&practiceComplete&&noQuiz?<div className="rounded-xl border p-8 text-center"><p>{es?"Práctica completada.":"Practice complete."}</p><Button className="mt-4" onClick={()=>selectSection(1)}>{es?"Repetir práctica":"Repeat practice"}</Button><Button asChild variant="outline" className="ml-3 mt-4"><a href={nextHref}>{es?"Siguiente clase":"Next class"}</a></Button></div>:tab===1&&dictations&&isDictation(practiceIndex)?<PitchDictationPractice key={`${classId}:dictation:${sectionVisit}`} rounds={dictations.slice(0,3)} hasQuiz={!noQuiz} onComplete={finishPractice}/>:tab===1?
+  </div>}/>):tab===1&&practiceComplete&&noQuiz?<div className="rounded-xl border p-8 text-center"><p>{es?"Práctica completada.":"Practice complete."}</p><Button className="mt-4" onClick={()=>selectSection(1)}>{es?"Repetir práctica":"Repeat practice"}</Button><Button asChild variant="outline" className="ml-3 mt-4"><a href={nextHref}>{es?"Siguiente clase":"Next class"}</a></Button></div>:tab===1&&dictations&&isDictation(practiceIndex)?<PitchDictationPractice key={`${classId}:dictation:${sectionVisit}`} rounds={dictations.slice(0,3)} hasQuiz={!noQuiz} onComplete={finishPractice}/>:tab===1?
    <LessonSoundSettings.Provider value={{bpm,lesson:threeTempos||scoredPractice?lesson:undefined,volume}}>
     <section ref={narrationTarget} className={[
      !isEarTraining(classId)&&bookStyles.lessonSections,

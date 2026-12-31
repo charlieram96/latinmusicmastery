@@ -1,6 +1,6 @@
 import {earSection,earLessons,isEarTraining,earQuestions} from '../solfeo/ear-training'
 import {favoriteSection} from './favorite-section'
-import {isFavorite} from '../solfeo/hybrid'
+import {isFavorite,labelRepertoireFinale} from '../solfeo/hybrid'
 import {favorites} from './favorites'
 import {readLocalSolfeo} from '@/lib/courses/local-solfeo-draft'
 import {localQuestions} from '@/lib/courses/local-solfeo-questions'
@@ -39,6 +39,7 @@ export async function readKidsOutline() {
  const sections=outline.sections.filter(section => activeSections.has(section.id.replace('local-solfeo-kids-', 'local-solfeo-')))
  if(!sections.some(section=>isFavorite(section.id)))sections.push(favoriteSection())
  if(!sections.some(section=>isEarTraining(section.id)))sections.push(earSection())
+ labelRepertoireFinale(sections)
  return {...outline,sections}
 }
 export function rekeyQuestions(questions:QuizQuestion[],classId:string,kind='quiz') {

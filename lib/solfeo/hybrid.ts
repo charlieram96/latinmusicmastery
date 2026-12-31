@@ -24,6 +24,18 @@ export function repertoireTitle(title:string,kids:boolean,code?:string) {
  return tonal?number+' · '+key:number
 }
 
+export const finaleTitle = {
+  title_es:'10.61 · Dictados finales y despedida',
+  title:'10.61 · Final dictations and farewell',
+}
+
+// The stable ID for the farewell predates the insertion and reordering of studies.
+export function labelRepertoireFinale(sections:{id:string;classes:{id:string;title:string|null;title_es?:string|null}[]}[]) {
+  const section=sections.find(s=>/^local-solfeo-(?:kids-)?m11$/.test(s.id))
+  const finale=section?.classes.find(c=>c.id===section.id+'-c42')
+  if(finale) Object.assign(finale,finaleTitle)
+}
+
 export function visibleSolfeoSections<T extends {id:string;classes?:{title:string|null}[]}>(sections:T[],kids:boolean):T[] {
  if(kids)return sections
  return sections.filter(s=>!isFavorite(s.id)).map(s=>{

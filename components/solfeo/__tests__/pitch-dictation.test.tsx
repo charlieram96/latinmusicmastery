@@ -2,7 +2,7 @@
 import React,{act,useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import {afterEach,expect,it,vi} from 'vitest'
-import {makeDictation} from '@/lib/solfeo/dictation-course'
+import {lessonDictations,makeDictation} from '@/lib/solfeo/dictation-course'
 import {withExamDictation,withPitchDictation} from '@/lib/solfeo/pitch-dictation'
 import {StaffNoteInput} from '@/components/class-viewer/lesson-viewer/quiz/staff-note-input'
 import {PitchDictationPractice} from '../pitch-dictation'
@@ -492,4 +492,30 @@ it('uses the written target for the default tempo in both practice and graded di
     act(()=>root.render(<StaffNoteInput question={question} isGraded={false} answer={undefined} onChange={()=>{}}/>))
     expect(settings).toHaveBeenLastCalledWith(expect.objectContaining({bpm:80,countInBars:1}))
   }finally{act(()=>root.unmount())}
+})
+
+it('displays one final dictation per lesson page and restores notes after the farewell',()=>{
+  const {host,root,click}=setup()
+  const rounds=lessonDictations(10,61)!
+  const renderPage=(page:number)=>act(()=>root.render(<PitchDictationPractice
+    rounds={rounds} hasQuiz={false} onComplete={vi.fn()}
+    lessonPages={{page,controls:<nav>Página {page+1} / 11</nav>,farewell:<p>Despedida</p>}}/>))
+  const written=()=>host.querySelector('[aria-label="Mi dictado"] [aria-label="Compás 1 · Sol4 negra"]')
+  try {
+    renderPage(0)
+    click('Sol4',1)
+    click('negra')
+    expect(written()).toBeTruthy()
+    for(let page=1;page<10;page++){
+      renderPage(page)
+      expect(host.querySelectorAll('[data-pitch-dictation]')).toHaveLength(1)
+      expect(host.querySelectorAll('nav')).toHaveLength(1)
+      expect(host.textContent).toContain('Página '+(page+1)+' / 11')
+      expect(written()).toBeNull()
+    }
+    renderPage(10)
+    expect(host.textContent).toBe('Despedida')
+    renderPage(0)
+    expect(written()).toBeTruthy()
+  } finally {act(()=>root.unmount())}
 })

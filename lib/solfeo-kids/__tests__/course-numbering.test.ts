@@ -12,6 +12,11 @@ it('keeps the numbered lessons in sequence without changing practice or quiz IDs
     const kids = await readKidsOutline()
     const classic = await readLocalSolfeo()
     for (const sections of [classic.sections, visibleSolfeoSections(kids.sections,false), kids.sections]) {
+      const repertoire=sections.find(s=>s.id.endsWith('-m11'))!
+      expect(repertoire.classes).toHaveLength(61)
+      expect(repertoire.classes.at(-1)).toMatchObject({
+        title_es:'10.61 · Dictados finales y despedida',title:'10.61 · Final dictations and farewell',
+      })
       for (const [i,section] of sections.entries()) {
         for (const [j,lesson] of section.classes.entries()) {
           expect(lesson.order_index).toBe(j)

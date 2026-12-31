@@ -23,13 +23,36 @@ describe('Progressive dictations in the displayed course order',()=>{
     expect(lessonDictations(1,5)!.map(r=>r.notes)).toEqual([['C4/1'],['G4/1'],['A4/4','B4/4'],['B4/4','A4/4']])
     expect(makeDictation(1,6,0).plan.rhythm).toBe(true)
     expect([2,3,4].map(n=>makeDictation(4,n,0).plan.key)).toEqual(['C','G','D'])
-    expect(lessonDictations(10,61)).toBeNull()
     expect([1,21,41,60].map(n=>makeDictation(10,n,2).plan.bars)).toEqual([4,6,6,6])
     expect(audioSteps(['F#4/8','R/16','C#5/16'])).toEqual([
       {index:0,pitch:'F#4',beats:.5,frequency:expect.closeTo(369.994,2)},
       {index:1,beats:.25},
       {index:2,pitch:'C#5',beats:.25,frequency:expect.closeTo(554.365,2)},
     ])
+  })
+
+  it('moves the ten distinct advanced practice excerpts to the end of the 60 studies',()=>{
+    for(let n=1;n<=60;n++)expect(lessonDictations(10,n)).toBeNull()
+    const finale=lessonDictations(10,61)!
+    expect(finale).toHaveLength(10)
+    expect(new Set(finale.map(d=>d.plan.excerpt!.source)).size).toBe(10)
+    expect(new Set(finale.map(d=>d.plan.key))).toEqual(new Set(['C','G','D']))
+    expect(new Set(finale.map(d=>d.plan.compound?'6/8':d.plan.beats+'/4'))).toEqual(new Set(['2/4','3/4','4/4','6/8']))
+    const used=new Set<string>()
+    const practice=Array.from({length:60},(_,i)=>catalog[('10.'+(i+1)) as keyof typeof catalog].slice(0,3)).flat()
+    for(const {notes,plan} of finale){
+      expect(plan.excerpt!.source).toMatch(/^10\./)
+      expect(practice.some(entry=>entry.music===notes.join(' ')&&entry.take===plan.excerpt!.take)).toBe(true)
+      expect(plan.bars).toBeGreaterThanOrEqual(4)
+      expect(completeDictation({pitches:notes,listens:1},plan)).toBe(true)
+      expect(audioSteps(notes,plan).reduce((total,step)=>total+step.beats,0)).toBeCloseTo(plan.bars*plan.beats)
+      const bars=measures(notes)
+      for(const bar of bars){
+        expect(beatsUsed(bar)).toBe(capacity(plan))
+        expect(used.has(bar.join(' '))).toBe(false)
+      }
+      for(const bar of bars)used.add(bar.join(' '))
+    }
   })
 
   it('never repeats a melody and gives at least 80% of dictations their own rhythm',()=>{
@@ -61,7 +84,7 @@ describe('Progressive dictations in the displayed course order',()=>{
 
   it('checks three training rounds per lesson and the assessment wherever there is a quiz',()=>{
     let total=0
-    for(const [m,count] of [6,6,11,16,8,2,6,4,3,60].entries()) {
+    for(const [m,count] of [6,6,11,16,8,2,6,4,3].entries()) {
       for(let n=1;n<=count;n++){
         const rounds=lessonDictations(m+1,n)
         if(!rounds) continue
@@ -95,7 +118,7 @@ describe('Progressive dictations in the displayed course order',()=>{
         if (plan.rhythm) expect(gradeQuestionScore(q,{...answer,pitches:notes.map(t=>t.replace(/^[^/]+\//,'R/'))})).toBe(0)
       }
     }
-    expect(total).toBe(120)
+    expect(total).toBe(60)
   })
 
   it('points to the current pages of the original seventh and octave recordings',()=>{
