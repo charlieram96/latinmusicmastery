@@ -58,7 +58,7 @@ function StoryArt({index,es}:{index:number;es:boolean}){
   </div>}
   <div className={s.legend}>
    <span>{showDocument&&record?record:index===5?(es?'Toca cada cesta para escuchar la nota o el acorde.':'Tap each basket to hear the note or chord.'):
-    index===6?(es?'Ejemplo con la negra como unidad de pulso.':'Example with the quarter note as one beat.'):
+    index===6?(es?'Toca cada piedra y cuenta los pulsos. En el silencio, solo oirás el metrónomo si está activo.':'Tap each stone and count the beats. During the rest, you’ll only hear the metronome if it’s on.'):
     index===4?(es?'Toca una manzana para escuchar su nota.':'Tap an apple to hear its pitch.'):
     eras[index]?.[es?0:1]+' · '+(es?'Ilustración didáctica recreada':'Recreated teaching illustration')}</span>
    {record&&<button type="button" aria-pressed={showDocument} onClick={()=>setDocument(!showDocument)}>
@@ -70,21 +70,22 @@ function StoryArt({index,es}:{index:number;es:boolean}){
   </div>
  </>
 }
-export function OriginStory({page,onPreviousPage}:{page:ManualPage;onPreviousPage?:()=>void}){
+export function OriginStory({page,onPreviousPage,onNextPage}:{page:ManualPage;onPreviousPage?:()=>void;onNextPage?:()=>void}){
  const {es,t}=useBookTranslation(),scenes=originStoryScenes(page)
  const [index,setIndex]=useState(0)
  const readingRef=useRef<HTMLDivElement>(null)
  const move=(delta:number)=>{setIndex(i=>i+delta);readingRef.current?.scrollIntoView?.({block:'center',behavior:'instant'})}
  const scene=scenes[Math.min(index,scenes.length-1)]
  if(!scene)return null
+ const lastScene=index===scenes.length-1
  const text=t(scene.text)
  const question=index===0?text.search(/Pero ¿|But how /i):-1
  return <GardenFrame hideMascot withControls={lever=>
    <nav className={s.controls} aria-label={es?'Escenas de la historia':'Story scenes'}>
     <button type="button" disabled={index===0&&!onPreviousPage} onClick={index===0?onPreviousPage:()=>move(-1)}><ArrowLeft size={18}/>{es?'Anterior':'Previous'}</button>
-    <span>{index===scenes.length-1?(es?'¡Historia completa!':'Story complete!'):(es?'Explora a tu ritmo':'Explore at your pace')}</span>
+    <span>{lastScene?(es?'¡Historia completa!':'Story complete!'):(es?'Explora a tu ritmo':'Explore at your pace')}</span>
     {lever}
-    <button disabled={index===scenes.length-1} onClick={()=>move(1)}>{es?'Continuar':'Continue'}<ArrowRight size={18}/></button>
+    <button type="button" disabled={lastScene&&!onNextPage} onClick={lastScene?onNextPage:()=>move(1)}>{es?'Continuar':'Continue'}<ArrowRight size={18}/></button>
    </nav>
   } title={es?'La historia de las notas':'The story of notes'} detail={es?'Lee, mira y viaja con Corcheíta. Tú decides cuándo seguir.':'Read, watch and travel with Corcheita. You decide when to continue.'}>
   <div data-history-book="" data-scene={index+1} className={s.story}>

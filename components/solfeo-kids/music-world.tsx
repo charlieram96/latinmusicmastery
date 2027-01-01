@@ -4,6 +4,7 @@ import { createContext, useContext, type CSSProperties, type ReactNode } from 'r
 import s from './music-world.module.css'
 import { expeditionTheme } from './adventure-theme'
 import m from './expedition.module.css'
+import './reader-console.css'
 
 // The index is the module's position in the reader, independent of book imports.
 const destinations = [

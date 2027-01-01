@@ -1,4 +1,4 @@
-import { useId, type CSSProperties } from 'react'
+import { useId, useState, type CSSProperties } from 'react'
 import { Play } from 'lucide-react'
 import { C_MAJOR_OCTAVE, lessonNote } from '@/lib/solfeo/notes'
 import { useNoteDemonstration } from '@/components/solfeo/use-note-demonstration'
@@ -62,27 +62,83 @@ function MovingChime({ id, active }: { id: string; active: number }) {
   </g>
 }
 
-function PulseStones({es}: {es: boolean}) {
+// Keep the original conductor, pivoting the baton at the glove. The feet in
+// the source are centred on (236, 470) in the same viewBox as the stones.
+function StoneConductor({id, stone, jump, beat}: {id:string; stone:number; jump:number; beat:number}) {
+  return <g aria-hidden="true">
+    <defs>
+      <image id={id} width="1536" height="1024" href="/solfeo-kids/worlds/piedras-pulso.webp"/>
+      <clipPath id={id+'-figure'}>
+        <path d="M131 311 Q143 215 254 236 L247 190 Q246 164 264 176 Q280 194 306 201
+          C354 221 333 274 314 271 Q306 269 314 254 C321 227 294 236 275 221 L280 254
+          Q297 269 304 286 Q317 287 322 301 Q338 321 318 345 L314 365 L326 359
+          Q326 350 334 348 Q349 325 376 341 L384 353 Q382 364 374 365 Q368 376 349 376
+          L342 374 Q338 384 332 377 L311 383 Q304 404 274 414 L275 421 Q278 426 275 431
+          Q300 433 301 458 Q296 475 245 466 L234 461 L236 443 L242 436 Q234 434 241 424
+          L242 417 L224 417 L222 427 Q231 432 221 439 Q231 449 225 465 Q208 482 176 471
+          Q162 464 178 445 L194 435 Q185 429 197 426 L198 414 L178 405 L170 409
+          Q166 431 150 434 Q142 432 149 420 L124 432 Q119 435 117 430 Q106 432 109 425
+          Q99 421 115 413 Q104 410 113 406 L153 398 L171 384 L149 378 Q118 378 111 353
+          Q107 325 125 323 Q122 313 131 311Z"/>
+      </clipPath>
+      <clipPath id={id+'-stick'}>
+        <path d="M367 346 L461 308 Q472 295 477 307 Q478 318 464 316 L374 353Z"/>
+      </clipPath>
+    </defs>
+    <g className={s.travel} style={{transform:'translateX('+stones[stone].x+'px)'}} data-landing={stone}>
+      <g key={jump} className={jump ? s.hopping : undefined}>
+        <ellipse className={s.shadow} cx="0" cy="469" rx="81" ry="12" fill="#6c351b" opacity=".34"/>
+        <g className={s.leap}>
+          <g transform={stone < 2 ? 'translate(-236 0)' : 'scale(-1 1) translate(-236 0)'}>
+            <use href={'#'+id} clipPath={'url(#'+id+'-figure)'}/>
+            <g key={beat} className={beat ? s.conduct : undefined}>
+              <use href={'#'+id} clipPath={'url(#'+id+'-stick)'}/>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+}
+
+function PulseStones({es, sound, onJump}: {
+  es: boolean
+  sound: ReturnType<typeof useNoteDemonstration>
+  onJump: (index:number) => void
+}) {
+  function playFigure(index:number) {
+    onJump(index)
+    const {beats} = stones[index]
+    const {name, frequency} = lessonNote('C4')
+    const step = index === 3 ? {index, beats} : {index, beats, pitch:name, frequency}
+    void sound.play([step], {preview:'pulse', holdNamed:true})
+  }
   return stones.map(({ x, beats, glyph, color, name }, i) => {
     const unit = beats === 1 ? (es ? 'pulso' : 'beat') : (es ? 'pulsos' : 'beats')
     const caption = i === 3 ? (es ? 'Silencio' : 'Rest') : (es ? 'Misma altura' : 'Same pitch')
-    return <div className={s.stone} key={x} style={{left: width(x)}}>
-      <span className="sr-only">{name[es ? 0 : 1]} · </span>
+    const active = sound.active === i
+    return <button type="button" className={s.stone} key={x} style={{left: width(x)}}
+      aria-label={name[es ? 0 : 1]+' · '+beats+' '+unit}
+      aria-pressed={active} onClick={()=>playFigure(i)}>
       <svg aria-hidden="true" viewBox="0 0 265 142" className={notation.music}>
         <text x="132.5" y={[82,119,119,74][i]} textAnchor="middle" fill="currentColor" fontSize="123">{glyph}</text>
       </svg>
       <span>{caption}</span>
-      <span className={s.meter} aria-hidden="true"><i style={{width: beats*25+'%', backgroundColor: color}}/></span>
+      <span className={s.meter} aria-hidden="true">
+        <i style={{width: beats*25+'%', backgroundColor: color}}/>
+        {active && <b style={{left: (sound.beatNumber - .5)*25+'%'}}/>}
+      </span>
       <strong>{beats} {unit}</strong>
-    </div>
+    </button>
   })
 }
 
-const artwork = ['notas-colgantes', 'cestas-acordes', 'piedras-pulso']
+const artwork = ['notas-colgantes', 'cestas-acordes', 'piedras-pulso-fondo']
 
 export function StoryOrchard({ scene, es, description }: { scene: number; es: boolean; description: string }) {
   const id = useId()
-  const sound = useNoteDemonstration({bpm: 60, metronome: false, countInBars: 0})
+  const sound = useNoteDemonstration({bpm: 60, metronome: scene === 7, countInBars: 0})
+  const [landing, setLanding] = useState({stone:0, jump:0})
   const playNote = (index: number) => {
     const { name, frequency } = C_MAJOR_OCTAVE[index]
     void sound.play([{ pitch: name, frequency, beats: 1, index }], {preview: true})
@@ -100,6 +156,7 @@ export function StoryOrchard({ scene, es, description }: { scene: number; es: bo
         <image id={id+'-meadow'} width="1536" height="1024" href="/solfeo-kids/worlds/notas-colgantes-fondo.webp"/>
       </defs>}
       {scene === 5 && sound.active !== null && <MovingChime key={sound.active} active={sound.active} id={id}/>}
+      {scene === 7 && <StoneConductor id={id+'-conductor'} {...landing} beat={sound.beatNumber}/>}
     </svg>
     {scene === 5 && chimes.map(({ label, x, y, w, h }, i) =>
       <button type="button" key={label} className={s.chime}
@@ -117,6 +174,6 @@ export function StoryOrchard({ scene, es, description }: { scene: number; es: bo
         </span>
       </button>
     )}
-    {scene === 7 && <PulseStones es={es}/>}
+    {scene === 7 && <PulseStones es={es} sound={sound} onJump={stone=>setLanding(prev=>({stone, jump:prev.jump+1}))}/>}
   </div>
 }

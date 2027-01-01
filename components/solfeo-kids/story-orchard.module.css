@@ -96,7 +96,7 @@
   background: #fff69cb5;
   box-shadow: inset 0 0 0 .47cqw #ed7500, 0 0 1.4cqw #ffe518;
 }
-.stone {
+.orchard .stone {
   position: absolute;
   width: 19%;
   left: 0;
@@ -111,11 +111,59 @@
   font: 850 2.92cqw/1.03 var(--story-body);
   letter-spacing: -.025em;
   text-align: center;
+  border-radius: 21%;
   text-shadow: 0 .18cqw #fff9cb;
+}
+.stone::before {
+  content: '';
+  position: absolute;
+  inset: -13% -6%;
+  border-radius: 35%;
+}
+@media (hover:hover) {
+  .stone:hover::before {box-shadow: inset 0 0 1.6cqw #ff9e3088}
+}
+.stone[aria-pressed=true]::before {
+  box-shadow: inset 0 0 0 .55cqw #ff9d26, inset 0 0 2cqw #ffd657, 0 0 1.3cqw #fff9b8;
+}
+.stone[aria-pressed=true] svg {color: #d65500}
+.shadow {filter: blur(5px); transform-origin: 0 469px}
+.leap {transform-origin: 0 470px}
+.conduct {transform-origin: 370px 348px}
+@media (prefers-reduced-motion: no-preference) {
+  [data-paused=false] .travel {transition: transform 360ms cubic-bezier(.32,0,.68,1)}
+  [data-paused=false] .hopping .leap {animation: hop 420ms both}
+  [data-paused=false] .hopping .shadow {animation: contact 420ms ease-out both}
+  [data-paused=false] .conduct {animation: downbeat 300ms ease-out both}
+}
+@keyframes hop {
+  0% {transform: translateY(0); animation-timing-function: ease-out}
+  43% {transform: translateY(-94px) rotate(-5deg); animation-timing-function: ease-in}
+  86% {transform: translateY(0) rotate(2deg)}
+  100% {transform: rotate(0deg)}
+}
+@keyframes contact {
+  0%,86%,100% {opacity:.34}
+  43% {opacity:.1;transform:scaleX(.58)}
+}
+@keyframes downbeat {
+  0% {transform:rotate(-9deg)}
+  35% {transform:rotate(32deg)}
+  100% {transform:rotate(0)}
 }
 .orchard .stone svg {height: 9cqw !important; width: 100% !important; overflow: visible; flex: none}
 .stone strong {font: 680 3.45cqw/1 var(--display)}
-.meter {width: 88%; height: 1.4cqw; background: #9f5d312a; border-radius: 1em}
+.meter {position:relative; width: 88%; height: 1.4cqw; background: #9f5d312a; border-radius: 1em}
+.meter b {
+  position:absolute;
+  top:50%;
+  width:1.8cqw;
+  aspect-ratio:1;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  background:#fff;
+  box-shadow:0 0 0 .3cqw #4a295a,0 .3cqw .45cqw #58292680;
+}
 .meter i {
   display: block;
   height: 100%;
@@ -126,7 +174,7 @@
   .orchard .landscape {mask-image: linear-gradient(transparent,black 9%,black 91%,transparent)}
 }
 @container (max-width: 445px) {
-  .stone {font-size: 3.4cqw; top: 48.5%; height: 34%; gap: .48cqw}
+  .orchard .stone {font-size: 3.4cqw; top: 48.5%; height: 34%; gap: .48cqw}
   .stone strong {font-size: 3.8cqw}
   .meter {height: 1.2cqw}
   .plaque {font-size: 3.25cqw}

@@ -174,3 +174,38 @@ it.each([2,3,4])('keeps the %i-beat pickup on every replay with the ongoing clic
   act(()=>result.current.stop())
  }
 })
+
+it('plays an immediate measured figure or rest, with the same beat clock and no overlapping sound',async()=>{
+ vi.useFakeTimers()
+ const voices:Array<{frequency:{value:number};start:ReturnType<typeof vi.fn>;stop:ReturnType<typeof vi.fn>}>=[]
+ class FigureAudio {
+  currentTime=0;destination={};resume=vi.fn().mockResolvedValue(undefined);close=vi.fn()
+  createOscillator(){const o={frequency:{value:0},connect:vi.fn(),disconnect:vi.fn(),start:vi.fn(),stop:vi.fn()};voices.push(o);return o}
+  createGain(){return {gain:{setValueAtTime:vi.fn(),linearRampToValueAtTime:vi.fn()},connect:vi.fn(),disconnect:vi.fn()}}
+ }
+ vi.stubGlobal('AudioContext',FigureAudio)
+ const {result}=renderHook(()=>useNoteDemonstration({bpm:80,metronome:true,countInBars:0}))
+ for(const [index,beats] of [4,2,1].entries()){
+  voices.length=0
+  await act(async()=>result.current.play([{pitch:'C4',frequency:261.63,beats,index}],{preview:'pulse'}))
+  expect(voices).toHaveLength(1+beats)
+  expect(voices[0].start).toHaveBeenCalledWith(.03)
+  for(let b=0;b<beats;b++){
+   expect(voices[b+1].start.mock.calls[0][0]).toBeCloseTo(.03+b*.75)
+   act(()=>vi.advanceTimersByTime(b?750:40))
+   expect(result.current.beatNumber).toBe(b+1)
+   expect(result.current.active).toBe(index)
+  }
+  const note=voices[0]
+  voices.length=0
+  await act(async()=>result.current.play([{index:3,beats:1}],{preview:'pulse'}))
+  expect(note.stop).toHaveBeenCalledTimes(2)
+  expect(voices).toHaveLength(1)
+  expect(voices[0].frequency.value).toBeGreaterThan(1000)
+  act(()=>vi.advanceTimersByTime(760))
+  expect(result.current.active).toBe(3)
+  act(()=>vi.advanceTimersByTime(30))
+  expect(result.current.active).toBeNull()
+  expect(result.current.beatNumber).toBe(0)
+ }
+})

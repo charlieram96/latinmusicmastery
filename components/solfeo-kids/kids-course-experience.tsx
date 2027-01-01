@@ -17,7 +17,7 @@ import {WorldFrame} from './music-world'
 import { createContext, useContext, useMemo } from 'react'
 import { useTranslation } from '@/components/language-provider'
 import { useLearningMode } from '@/components/learning-mode/store'
-import { FirstSolfeoDocumentLesson, type CourseBookLesson } from '@/components/solfeo/first-document-lesson'
+import { FirstSolfeoDocumentLesson, type CourseBookLesson, type LessonPageProps } from '@/components/solfeo/first-document-lesson'
 import { ManualBookPage, type ManualPage } from '@/components/solfeo/manual-book-page'
 import type { DemonstrationSettings } from '@/components/solfeo/use-note-demonstration'
 import type { LessonHeaderContext } from '@/components/solfeo/lesson-header'
@@ -61,7 +61,7 @@ function KidsLessonCover({complete}:{complete:boolean}) {
 }
 
 /** Keep the original playable scenes; attach the complete source at its matching step. */
-function SharedLessonPage({page,settings}:{page:ManualPage;settings:DemonstrationSettings&{volume?:number}}) {
+function SharedLessonPage({page,settings,onPreviousPage,onNextPage}:LessonPageProps) {
  const kids=useLearningMode()==='kids'
  const book=useContext(LessonContext)
  if(page.blocks[0]?.type==='ear-training')return <EarPage number={book.number} step={page.blocks[0].step??0} title={page.title} settings={settings}/>
@@ -74,7 +74,7 @@ function SharedLessonPage({page,settings}:{page:ManualPage;settings:Demonstratio
   const kind=step===1?'history':step===2?'notes':step===3?'letters':step===4?'sounds':undefined
   if(kind==='notes')return <GardenPage page={{...page,blocks:[{type:'garden-notes'}]}} settings={settings} chest={<LessonContentChest page={page} settings={settings}/>}/>
   if(kind)scene=<GardenPage page={{...page,blocks:[{type:'garden-'+kind}]}} settings={settings}/>
-  else if(page.blocks.some(b=>b.kind==='neumes'))return <OriginStory page={page}/>
+  else if(page.blocks.some(b=>b.kind==='neumes'))return <OriginStory page={page} onPreviousPage={onPreviousPage} onNextPage={onNextPage}/>
  }else if(book.module===1&&book.number===2){
   scene=<><StaffBuilder/><StaffBuilder fruits/></>
  }else if(book.module===1&&book.number===3&&page.blocks[0]?.type!=='treble-writing')scene=<ClefIntroduction/>

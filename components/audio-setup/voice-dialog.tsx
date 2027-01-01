@@ -23,7 +23,7 @@ export function VoiceSetupButton({ es, onOpen }: { es: boolean; onOpen?: () => v
       }}
     >
       <DialogTrigger asChild>
-        <Button variant="outline" size="icon" title={title} aria-label={title}>
+        <Button data-console-key="voice" variant="outline" size="icon" title={title} aria-label={title}>
           <Mic size={17} />
           <span className="cf-tool-name">{title}</span>
         </Button>

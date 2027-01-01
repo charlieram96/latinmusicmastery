@@ -1,0 +1,215 @@
+/* Solfeo Infantil. Keep the reader's buttons, page menu and audio transport live. */
+[data-kids-course] .cf-book-bar[data-book-controls]:has(.cf-book-tools) {
+  --shell: #20164b;
+  --pearl: linear-gradient(#fffcf2, #f8edd7 52%, #f1dcb5);
+  --bevel: inset 0 2px 2px white, inset 0 -2px 2px #fff8e2, 0 2px #c69e65, 0 4px 5px #59340b55;
+  --key-height: clamp(59px, 5.2cqi, 70px);
+  --symbol-size: calc(var(--key-height) - 16px);
+  color: var(--shell);
+  margin: 4px auto 8px;
+  width: calc(100% - 12px);
+  min-width: 0;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  padding: 7px clamp(10px, 1.45cqi, 23px) 10px;
+  gap: 8px clamp(10px, 1.6cqi, 24px);
+  border: 6px solid transparent;
+  border-radius: 38px;
+  background:
+    linear-gradient(#fffbec, #fff6dc 52%, #eedcbc) padding-box,
+    linear-gradient(#c6a5fe, #7755b7 5%, #362067 18%, #231747 76%, #6950a8 95%, #382661) border-box;
+  box-shadow: inset 0 0 0 1px #152145, inset 0 0 0 3px #39e9de, inset 0 0 0 5px #fffdf2,
+    inset 0 0 9px 4px #a4752555, 0 0 0 1px #41276e, 0 4px var(--shell), 0 6px 6px #19103042;
+
+  &:not(:has(.cf-pages)) { max-width: 670px; }
+  & .cf-book-tools {
+    flex: 1 1 47%;
+    reading-flow: flex-visual;
+    position: relative;
+    min-width: 0;
+    justify-content: center;
+    gap: 5px;
+  }
+  & .cf-book-tools [data-narration-state] { display: contents; }
+  & .cf-book-tools button[data-console-key] {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    flex: 1 1 auto;
+    gap: 0;
+    height: var(--key-height);
+    min-width: 44px;
+    width: auto;
+    padding: 0 4px 3px;
+    background: var(--pearl);
+    border: 1px solid #e2bc82;
+    border-radius: 16px;
+    box-shadow: var(--bevel);
+    color: var(--shell);
+    font: 700 clamp(12px, 1.1cqi, 15px)/1 var(--display, var(--course-fredoka, "Solfeo Fredoka"), sans-serif);
+    white-space: normal;
+    text-align: center;
+    text-shadow: 0 1px white;
+    cursor: pointer;
+    transition: transform .12s, filter .12s;
+
+    & > :is(svg,.st-chrono) { display: none; }
+    & .cf-tool-name { display: block; }
+    &::before {
+      content: '';
+      flex: none;
+      width: var(--symbol-size);
+      height: var(--symbol-size);
+      background: url("/solfeo-kids/worlds/consola-corcheita.webp") var(--cell) / 300% 200% no-repeat;
+      filter: drop-shadow(0 2px 1px #58361642);
+    }
+    &[data-console-key=metronome] { --cell: 0 0; order: 0; }
+    &[data-console-key=voice] { --cell: 50% 0; order: 1; }
+    &[data-console-key=narration] { --cell: 100% 0; order: 2; }
+    &[data-console-key=sound] { --cell: 50% 100%; order: 3; }
+    &[data-console-key=settings] { --cell: 100% 100%; order: 4; }
+    &[data-console-key=voice] .cf-tool-name { max-width: 6.5em; }
+    &[data-console-key=voice]::before { margin-block: -.32em; }
+    &:is([aria-pressed=true],[data-state=open]) {
+      background: linear-gradient(#f0ffeb,#b8f4d4);
+      border-color: #078976;
+    }
+    &[data-console-key=metronome][aria-pressed=true]::after {
+      content: '';
+      position: absolute;
+      top: calc(var(--symbol-size) * .79);
+      left: calc(50% + var(--symbol-size) * .042);
+      transform: translate(-50%, -50%);
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: white;
+      box-shadow: 0 0 2px 2px #6fff00, 0 0 7px 4px #00ff66;
+    }
+  }
+  /* Keep playback controls accessible while reading aloud. */
+  & .cf-book-tools [data-narration-state]:not([data-narration-state=idle]) [data-console-key=narration] {
+    &::before { display: none; }
+    & > svg { display: block; height: var(--symbol-size); width: 26px; color: #7539c9; fill: currentColor; }
+  }
+  & .cf-book-tools [data-narration-state=playing] button[data-console-key=narration] { background: #c8ffe1; border-color: #078976; }
+  /* Keep Stop and seeking together on a single row below the keys. */
+  & .cf-book-tools:has([data-narration-state] input[type=range])::after {
+    content: '';
+    flex-basis: 100%;
+    order: 5;
+    margin-block: -2px;
+  }
+  & [data-narration-state] > :is(button:not([data-console-key]),div) {
+    order: 6;
+    color: var(--shell);
+  }
+  & [data-narration-state] > div span { color: inherit; }
+  & [data-narration-state] > button:not([data-console-key]) {
+    background: var(--pearl);
+    border: 1px solid #d5ac75;
+    box-shadow: var(--bevel);
+    color: #9a2828;
+    min-width: 44px;
+    min-height: 44px;
+    & svg { fill: currentColor; }
+  }
+  & .cf-book-tools [role=alert] { order: 7; flex-basis: 100%; color: #8e2210; text-align: center; }
+  & .cf-book-tools > .tabular-nums {
+    position: absolute;
+    left: 4px;
+    top: -14px;
+    padding: 2px 7px;
+    border-radius: 10px;
+    background: var(--shell);
+    color: white;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  & > [data-lesson-page-controls] {
+    flex: 1 1 45%;
+    min-width: 0;
+    position: relative;
+    padding-left: clamp(10px, 1.6cqi, 24px);
+    background: transparent;
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 5%;
+      height: 90%;
+      width: 4px;
+      border-radius: 4px;
+      background: linear-gradient(90deg,#a26513,#ffe77a,#a26513);
+      box-shadow: 0 2px 3px #5a32074d;
+    }
+  }
+  & .cf-pages {
+    width: 100%;
+    gap: 6px;
+    color: var(--shell);
+    & > span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; min-width: 0; }
+    & > :is(a,button) {
+      flex: 1 1 auto;
+      min-width: 44px;
+      height: auto;
+      min-height: clamp(44px, 3.8cqi, 54px);
+      padding: 4px clamp(5px, .7cqi, 12px);
+      gap: 4px;
+      background: var(--pearl);
+      box-shadow: var(--bevel);
+      border-radius: 26px;
+      border: 1px solid #d5ac75;
+      color: var(--shell);
+      font: 700 clamp(13px, 1.32cqi, 18px)/1.1 var(--display, var(--course-fredoka, "Solfeo Fredoka"), sans-serif);
+      white-space: normal;
+      text-align: center;
+      & svg { margin: 0; width: 1.2em; height: 1.2em; stroke-width: 3; color: inherit; }
+      &:first-child span { display: inline; margin: 0; }
+      &[aria-haspopup=menu] {
+        background: linear-gradient(#593881, #321956);
+        color: white;
+        border-color: #392359;
+        box-shadow: inset 0 2px 1px #ceacff, inset 0 -2px #77559c, 0 2px #241640, 0 4px 5px #2710454d;
+      }
+      &[data-advance] {
+        background: linear-gradient(#ffdf42,#ffbd09 55%,#ff9510);
+        color: #2d1330;
+        border-color: #f89207;
+        box-shadow: inset 0 2px #fffab0, inset 0 -2px #ffc749, 0 3px #d15b05, 0 5px 6px #91450659;
+      }
+    }
+  }
+  & :is(button,a):focus-visible { outline: 3px solid #2165c7; outline-offset: 1px; }
+  & :is(button,a):not(:disabled):hover { filter: brightness(1.055) saturate(1.22); }
+  & :is(button,a):not(:disabled):active { transform: translateY(2px); }
+
+  @container book-bar (max-width: 785px) {
+    & { border-radius: 26px; padding: 7px 10px 10px; gap: 9px; }
+    & .cf-book-tools, & > [data-lesson-page-controls] { flex-basis: 100%; padding-left: 0; }
+    & > [data-lesson-page-controls]::before { display: none; }
+  }
+  @container book-bar (max-width: 445px) {
+    & { --key-height: 44px; --symbol-size: 39px; border-width: 4px; padding-inline: 7px; }
+    & .cf-book-tools { gap: 3px; }
+    & .cf-book-tools button[data-console-key] {
+      flex: 1 1 0;
+      min-width: min(44px, 18%);
+      border-radius: 12px;
+      padding: 0;
+      & .cf-tool-name { display: none; }
+    }
+    & .cf-pages { gap: 4px; }
+    & .cf-pages > :is(a,button) { font-size: 12px; padding-inline: 4px; gap: 2px; }
+    & .cf-pages > [aria-haspopup=menu] { white-space: nowrap; }
+  }
+  @container book-bar (max-width: 320px) {
+    & .cf-pages > :first-child span { display: none; }
+    & .cf-pages > [data-advance] { overflow-wrap: anywhere; }
+    & { --symbol-size: 33px; }
+  }
+}

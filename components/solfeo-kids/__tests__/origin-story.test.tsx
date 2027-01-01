@@ -19,7 +19,8 @@ it('keeps all seven canonical paragraphs, matched scenes, Corcheita and reversib
  expect(scenes.map(s=>s.text)).toEqual(page.blocks.filter(b=>b.type!=='h').map(b=>'text' in b?b.text:undefined))
  expect(scenes).toHaveLength(7)
  const host=document.createElement('div'),root=createRoot(host)
- await act(async()=>root.render(<OriginStory page={page}/>))
+ const advance=vi.fn()
+ await act(async()=>root.render(<OriginStory page={page} onNextPage={advance}/>))
  const button=(label:string)=>[...host.querySelectorAll('button')].find(b=>b.textContent===label)!
  expect(button('Anterior').disabled).toBe(true)
  for(let i=0;i<scenes.length;i++){
@@ -29,7 +30,7 @@ it('keeps all seven canonical paragraphs, matched scenes, Corcheita and reversib
   expect(host.querySelector('svg desc')?.textContent).toBeTruthy()
   expect(!!button('Ver los signos y símbolos')).toBe(i===1)
   const art=host.querySelector('[data-story-scene] image')!
-  expect(art.getAttribute('href')).toBe('/solfeo-kids/worlds/'+['canto','pergamino','guido','53','notas-colgantes','cestas-acordes','piedras-pulso'][i]+'.webp')
+  expect(art.getAttribute('href')).toBe('/solfeo-kids/worlds/'+['canto','pergamino','guido','53','notas-colgantes','cestas-acordes','piedras-pulso-fondo'][i]+'.webp')
   if(i===1){
    await act(async()=>button('Ver documento').click())
    expect(host.querySelector('[data-story-scene] image')).toBe(art)
@@ -74,9 +75,23 @@ it('keeps all seven canonical paragraphs, matched scenes, Corcheita and reversib
   }
   if(i===6){
    expect([...host.querySelectorAll('[data-story-scene] strong')].map(e=>e.textContent)).toEqual(['4 pulsos','2 pulsos','1 pulso','1 pulso'])
+   expect(advance).not.toHaveBeenCalled()
+   expect(button('Continuar').disabled).toBe(false)
+   const stones=host.querySelectorAll<HTMLButtonElement>('[data-story-scene] button')
+   expect(stones).toHaveLength(4)
+   for(const index of [2,2,1,0,3]){
+    const beats=[4,2,1,1][index]
+    await act(async()=>stones[index].click())
+    expect(host.querySelector('[data-landing]')?.getAttribute('data-landing')).toBe(String(index))
+    const step=index===3?{index,beats}:{index,beats,pitch:'C4',frequency:lessonNote('C4').frequency}
+    expect(play).toHaveBeenLastCalledWith([step],{preview:'pulse',holdNamed:true})
+   }
   }
   if(i<scenes.length-1)await act(async()=>button('Continuar').click())
  }
+ await act(async()=>button('Continuar').click())
+ expect(advance).toHaveBeenCalledOnce()
+ await act(async()=>root.render(<OriginStory page={page}/>))
  expect(button('Continuar').disabled).toBe(true)
  expect(host.textContent).toContain('¡Historia completa!')
  await act(async()=>button('Anterior').click())
