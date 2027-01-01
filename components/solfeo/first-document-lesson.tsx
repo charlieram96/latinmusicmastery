@@ -1,4 +1,5 @@
 'use client'
+import {activityScene,useActivityStage} from '@/components/solfeo-kids/activity-stage'
 import { finaleTitle, repertoireTitle } from '@/lib/solfeo/hybrid'
 import {ActivitySound} from './aurielle-provider'
 import {lessonDictations,meterName} from '@/lib/solfeo/dictation-course'
@@ -180,6 +181,7 @@ export function DocumentLesson({resume,nextHref:nextHrefOverride,exercise=false,
   }else lessonTop.current?.scrollIntoView({block:'start',behavior:'instant'})
  },[classId,page,tab,practiceIndex,sectionVisit,childFriendly])
  const dictationPage=page<dictationTitles.length
+ const stageArt=useActivityStage(activityScene(tab,dictationPage||(tab===1&&isDictation(practiceIndex))), sections[sectionIndex]?.label)
  const entry=pageOrder[page-dictationTitles.length]
  const contentIndex=entry?.contentIndex??-1
  const octavePage=entry?.kind==='octave'
@@ -260,7 +262,7 @@ export function DocumentLesson({resume,nextHref:nextHrefOverride,exercise=false,
    {error&&<p role="alert" className="text-sm">{es?'No se pudo iniciar el sonido. Vuelve a intentarlo.':'Audio could not start. Please try again.'}</p>}
  </>
  return <Recorder.Provider value={record}><ActivitySound scope={tab===0?undefined:`${classId}:${sectionIndex}:${sectionVisit}`}><PlaybackNamesContext.Provider value={{showNames:showPlaybackNames,setShowNames:setShowPlaybackNames,centralized:book?.sharedPlaybackControls,controlId:book?.sharedPlaybackControls?undefined:pages[contentIndex]?.blocks.find(b=>b.vector)?.vector}}><ManualVectorContext.Provider value={manual.vectors}><div data-course-frame ref={lessonTop} className="scroll-mt-3 space-y-5">
- <div data-lesson-first-frame className="space-y-5 [&>header~*]:mx-3 [&>header~*]:max-w-[calc(100%-24px)] md:[&>header~*]:mx-6 md:[&>header~*]:max-w-[calc(100%-48px)]">
+ <div data-lesson-first-frame data-music-scene={stageArt.props["data-music-scene"]} className={['space-y-5 [&>header~*]:mx-3 [&>header~*]:max-w-[calc(100%-24px)] md:[&>header~*]:mx-6 md:[&>header~*]:max-w-[calc(100%-48px)]',stageArt.props.className].filter(Boolean).join(" ")}>
   <LessonHeader settings={frame&&soundControls?<CourseTool label={t('courseFrame.noteSound')} icon={<Piano size={18}/>}>
     {soundControls}
   </CourseTool>:undefined} title={page===introPage?title:readingTitle} context={headerContext&&repertoire&&page!==introPage?{...headerContext,title:readingTitle}:headerContext} tabs={<ActivityStrip count={sections.length} active={sectionIndex} label={es?'Elementos de la clase':'Class elements'}>
@@ -273,6 +275,7 @@ export function DocumentLesson({resume,nextHref:nextHrefOverride,exercise=false,
       </button>
     })}
   </ActivityStrip>}/>
+  {stageArt.banner}
   {!frame&&soundControls}
   <PracticeSkipContext.Provider value={tab===1?skipPractice:undefined}>
   <LessonSoundInHeader.Provider value={tab<2&&!dictationPage}>

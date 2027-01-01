@@ -1,4 +1,5 @@
 'use client'
+import {useIllustratedNotation} from '../solfeo-kids/activity-stage'
 import {useSubdivision} from '@/components/solfeo/subdivision-control'
 import {dictationTempo} from '@/lib/solfeo/course-tempo'
 
@@ -110,7 +111,8 @@ function DictationPlayer({dictation,answer,update,quiz,graded=false,onNext,last,
   const instruction = review
     ? (es?'Compara el modelo con tu escritura. Las voces cantan el nombre de cada nota.':'Compare the model with your notes. Both voices sing the note names.')
     : (es?'Escucha el piano y completa todos los compases. Si eliges una voz, cantará «la» hasta que compruebes el resultado.':'Listen to the piano and complete every measure. If you choose a voice, it will sing “la” until you check your work.')
-  const hint = es?'Toca una nota gris y elige su figura. Para escribir un silencio, toca el compás y elige el silencio. Para corregir una nota, selecciónala y usa ↑ y ↓ en la pantalla o en el teclado. Cada pulsación cambia un semitono.':'Tap a gray note and choose its value. To enter a rest, tap the measure and choose the rest. To change a note, select it and use ↑ and ↓ on screen or on your keyboard. Each press moves one semitone.'
+  const drag=useIllustratedNotation()
+  const hint = drag?(es?'Arrastra cada figura o silencio al compás. Para corregir una altura, toca la nota y usa ↑ o ↓.':'Drag a note or rest to the measure. To correct a pitch, tap the note and use ↑ or ↓.'):es?'Toca una nota gris y elige su figura. Para escribir un silencio, toca el compás y elige el silencio. Para corregir una nota, selecciónala y usa ↑ y ↓ en la pantalla o en el teclado. Cada pulsación cambia un semitono.':'Tap a gray note and choose its value. To enter a rest, tap the measure and choose the rest. To change a note, select it and use ↑ and ↓ on screen or on your keyboard. Each press moves one semitone.'
   const exhausted = quiz && listens >= dictationLimit
   const hearing = sound.playing && source==='prompt'
   const writing = sound.playing && source==='written'
@@ -168,13 +170,19 @@ function DictationPlayer({dictation,answer,update,quiz,graded=false,onNext,last,
   const settings = [keyLabel(plan.key,es),meterName(plan),Number(bpm.toFixed(2))+' BPM'].filter(Boolean).join(' · ')
   const playingBar = singleBar ? bar : sound.measure
   const detail = settings+(hearing && sound.beatNumber && bars>1 ? (es?' · Compás ':' · Measure ')+(playingBar+1)+' / '+bars : '')
-  return <section data-pitch-dictation={quiz?'quiz':'practice'} className={styles.board} data-rhythmic={rhythm}>
-    <div className={styles.layout}>
-      {(!graded || review) && <div className="space-y-2">
-        <div ref={instructions} className={styles.instructions}>
+  const help=<>
           <p className="font-semibold">{instruction}</p>
           <p>{es?`Primero oirás un compás de preparación de ${beats} pulsos.`:`First, listen for one count-in measure of ${beats} beats.`}</p>
           {!graded && <><p className="text-sm">{hint}</p><DictationGuide/></>}
+  </>
+  return <section data-pitch-dictation={quiz?'quiz':'practice'} className={styles.board} data-rhythmic={rhythm}>
+    <div className={styles.layout}>
+      {(!graded || review) && <div data-dictation-sound="" className="space-y-2">
+        <div data-dictation-instructions="" ref={instructions} className={styles.instructions}>
+          {drag&&!quiz&&!review?<details>
+            <summary>{es?'Guía de escucha y escritura':'Listening and writing guide'}</summary>
+            {help}
+          </details>:help}
         </div>
         <div className="flex flex-wrap items-center justify-center gap-3">
           <LessonSoundChoice/>

@@ -2,6 +2,7 @@
 
 import { createContext, useContext, type CSSProperties, type ReactNode } from 'react'
 import s from './music-world.module.css'
+import {IllustratedView} from './activity-stage'
 
 // The index is the module's position in the reader, independent of book imports.
 const destinations = [
@@ -35,10 +36,12 @@ export function WorldFrame({world, children, className, kids}:{
 }) {
   const scene = world?.finale ? 11 : world?.number
   return <MusicWorld.Provider value={world}>
+    <IllustratedView moduleNumber={kids && !world?.welcome ? world?.number : undefined}>
     <div className={world ? className+' '+s.world : className}
       data-kids-course={kids || undefined} data-world={scene && destinations[scene - 1]?.[0]}
       style={scene ? worldStyle(scene) : undefined}>
       {children}
     </div>
+    </IllustratedView>
   </MusicWorld.Provider>
 }

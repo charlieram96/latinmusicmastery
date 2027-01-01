@@ -1,0 +1,465 @@
+/* Each quarter of the panorama is an unlettered 6:1 painting. All text,
+   notation, and controls remain live in the reader. */
+.stage[data-music-scene] {
+  container:musicScene / inline-size;
+  --scenery:url('/solfeo-kids/worlds/paisajes-tierra.webp');
+  --sprites:url('/solfeo-kids/worlds/viajeros-tierra.webp');
+  --land:0.12%;
+  --lacquer:#007f72;
+  --shade:#01473f;
+  --grass:#77b73a;
+  --inlay:#fbbd4f;
+  --wood:linear-gradient(#fff1ad,#ffcb64 10%,#c77421 39%,#ac5215 72%,#fdb347 94%,#72340e);
+  --gold:linear-gradient(#fff6ae,#ffbc38 36%,#e4831a 72%,#ffe06d);
+  --ink:#1d2049;
+  --heading:var(--display,'Solfeo Fredoka',sans-serif);
+  --rise:clamp(108px,10vw,153px);
+  min-width:0;
+  background:linear-gradient(var(--grass),color-mix(in srgb,var(--grass),#122820 42%));
+  isolation:isolate;
+}
+.stage[data-music-scene=tree]{--land:33.38%;--lacquer:#078758;--shade:#144b39;--grass:#70a835}
+.stage[data-music-scene=piano]{--land:66.62%;--lacquer:#742756;--shade:#39102d;--grass:#521934}
+.stage[data-music-scene=river]{--land:99.88%;--lacquer:#008889;--shade:#024d62;--grass:#117f80}
+.stage[data-music-scene=exam]{--land:33.38%;--lacquer:#7635a4;--shade:#341f69;--grass:#4c327c}
+.stage[data-music-scene] > [data-world-banner]{display:none!important}
+.stage[data-music-scene] > .hero,
+.plain[data-music-scene-header] {
+  position:relative;display:flex;align-items:center;justify-content:center;
+  margin:0!important;width:100%;max-width:100%!important;padding:0!important;
+  background:none;box-shadow:none;border:none;border-radius:0;
+}
+.stage[data-music-scene] > .hero {
+  height:var(--rise);
+  background:var(--scenery) center var(--land)/100% 402% no-repeat!important;
+  box-shadow:inset 0 -5px 8px #26102b26;
+}
+.plain[data-music-scene-header] {justify-content:flex-end;min-height:48px}
+.hero .pilot,.ensemble i {
+  pointer-events:none;display:block;background:var(--sprites) 0 0/200% 200% no-repeat;
+  aspect-ratio:1;filter:drop-shadow(0 4px 3px #23203945);
+}
+.hero .pilot {position:absolute;height:97%;bottom:1%;left:10%;z-index:1}
+.hero .sign {
+  position:relative;isolation:isolate;display:grid;justify-items:center;
+  width:fit-content;max-width:54%;min-width:33%;
+  padding:12px clamp(20px,2.4cqw,46px) 9px;
+  color:#fff1a2;border:2px solid #783308;border-radius:44px;
+  background:var(--wood);box-shadow:inset 0 2px 1px #fff8c9,0 4px 0 #69330e,0 7px 8px #33210062;
+  text-align:center;font-family:var(--heading);line-height:1.1;
+}
+.sign::before{
+  content:"";position:absolute;inset:6px;z-index:-1;border-radius:37px;
+  border:1px solid #7b360e;background:linear-gradient(var(--lacquer),var(--shade));
+  box-shadow:inset 0 2px 5px #0515268a,0 1px 0 #ffdd80;
+}
+.sign strong {font:700 clamp(21px,2.8cqw,42px)/1.14 var(--heading);text-shadow:0 2px #b96212,0 4px 1px #2f1226,0 5px 5px #0006;letter-spacing:-.01em;padding-bottom:5px}
+.sign small {
+  margin-top:-23px;margin-bottom:3px;padding:3px 19px;
+  background:linear-gradient(#ffffec,#ffe2a1);color:var(--ink);font:700 clamp(13px,1.2cqw,18px)/1.15 var(--heading);
+  border-radius:30px;border:2px solid #cb791c;box-shadow:0 2px 0 #663611,inset 0 2px white;
+}
+.hero .switcher,.plain .switcher {
+  display:inline-flex;gap:6px;min-height:38px;align-items:center;justify-content:center;
+  padding:6px 13px;border-radius:25px;border:2px solid #502584;
+  font:700 clamp(13px,1.18cqw,17px)/1.1 var(--display,'Solfeo Fredoka',sans-serif);
+  cursor:pointer;color:#231641;background:linear-gradient(#fffff8,#ffe3a3);
+  box-shadow:inset 0 2px 2px #fff,inset 0 -2px 1px #ebad55,0 3px #351759,0 5px 7px #28143e50;
+}
+.hero .switcher {position:absolute;top:10px;right:1.2%;z-index:2}
+.plain .switcher {color:white;background:linear-gradient(#996aea,#6028a5);box-shadow:inset 0 2px 1px #efdfff99,0 3px #351759;margin-inline:10px}
+.switcher:hover{filter:brightness(1.07)}
+.switcher:active{transform:translateY(2px)}
+.switcher:focus-visible{outline:3px solid #fd8207;outline-offset:3px}
+.ensemble {display:flex;align-items:end;position:absolute;right:2%;bottom:2%;height:56%}
+.ensemble i {height:96%;background-position:0 100%}
+.ensemble i:nth-child(2){background-position:100% 0}
+.ensemble i:last-child{background-position:100% 100%}
+.stage[data-music-scene=exam] > .hero{background-image:linear-gradient(90deg,transparent 65%,#27113b78),var(--scenery)!important}
+.stage[data-music-scene] > .hero ~ :not(style,script,[hidden]) {
+  margin-block:0!important;margin-inline:clamp(6px,1.2cqw,22px)!important;
+  max-width:calc(100% - 2 * clamp(6px,1.2cqw,22px))!important;
+  background:var(--sheet);border-radius:15px;
+  box-shadow:0 2px 0 3px #903e16,0 0 0 3px #ffcc60,0 7px 9px #2a121960;
+  color:var(--kid-ink);
+}
+.stage[data-music-scene] > .hero ~ :not([data-lesson-audio],[data-practice-tools]){padding:clamp(8px,1.1cqw,16px)}
+.stage[data-music-scene] > .hero ~ :global(.cf-reader.ws-frame) {padding:0}
+/* Only the book layout scrolls the page inside a fixed grid. Content-sized
+   readers grow with the scene, its navigation and the separate book toolbar. */
+[data-course-layout=book] .stage[data-music-scene] > .hero ~ :global(.cf-reader.ws-frame) {
+  height:max(345px,calc(100cqh - var(--rise) - 10px));
+}
+.stage[data-music-scene] > .hero ~ [data-lesson-audio]{padding:6px 14px;border-radius:14px 14px 0 0;box-shadow:none}
+.stage[data-music-scene] > .hero ~ [data-practice-tools]{box-shadow:none}
+.stage[data-music-scene] [data-reader-content]:not(:has([data-history-book],[data-flowering-history])),
+.stage[data-music-scene] :is([data-quiz-root],[data-illustrated-practice],[data-quiz-garden],[data-dictation-sheet],[data-pitch-dictation]) {
+  background:linear-gradient(92deg,color-mix(in srgb,var(--wash) 65%,transparent),var(--sheet) 18% 82%,color-mix(in srgb,var(--wash) 65%,transparent)),var(--story-view) center/cover;
+}
+.stage[data-music-scene] :is([data-lesson-start],[data-dictation-sheet],[data-quiz-root]){border-radius:16px}
+.stage[data-music-scene] :is([data-quiz-root],[data-pitch-dictation]){max-width:100%;min-width:0}
+.stage[data-music-scene] [data-first-garden]:not(:has([data-history-book],[data-adventure-book])) {
+  border:2px solid var(--inlay);box-shadow:0 3px 0 var(--shade),inset 0 0 0 2px #ffffde65;
+}
+.stage[data-music-scene] :is([data-lesson-start],[data-illustrated-practice],[data-quiz-garden],[data-dictation-sheet],[data-reader-content]) :is(h2,h3) {
+  font-family:var(--heading);text-wrap:balance;
+}
+.stage[data-music-scene] :is([data-reader-content],[data-illustrated-practice]) details:not([data-book-controls])>summary {
+  border-radius:14px;border-color:#eea339;box-shadow:inset 0 2px 2px #fff6,0 2px #9a591c45;
+}
+.stage[data-music-scene] :is([data-lesson-start] button,[data-listen],[data-listen-example],[data-dictation-review] button,[data-head-toggle]) {
+  border:1px solid #cf7516;border-radius:14px;font-family:var(--heading);font-weight:650;
+  box-shadow:inset 0 2px 2px #fff8,0 3px #b55514,0 5px 7px #53240424;
+}
+.stage[data-music-scene] :is([data-listen],[data-listen-example],[data-lesson-start] button):not(:disabled):not([aria-pressed=true]) {
+  color:#271a32;background:linear-gradient(#ffed85 0%,#ffc235 35%,#ff971b);
+}
+.stage[data-music-scene] [data-listen-example] :is(small,span,strong){color:inherit}
+/* Real staves keep their own scale, engraving, clipping and pitch hit areas. */
+.stage[data-music-scene] [data-staff-viewport]:has(svg) {
+  border-radius:14px;background-color:var(--notation-paper);color:var(--notation-ink);
+  box-shadow:inset 0 1px 9px #8b460e26,0 2px 0 #9c5316;
+  border:2px solid var(--inlay);
+}
+.stage[data-music-scene=fence] [data-staff-viewport]:has(svg){
+  border-inline:clamp(6px,1.3cqw,19px) solid #bc701d;
+  border-image:linear-gradient(#f9bf42,#aa5219 7%,#21ebe4 7% 10%,#98511c 10%,#efaf48 49%,#aa591e 90%,#21ebe4 90% 93%,#ab511a 93%,#f4b736) 1;
+  box-shadow:0 0 0 2px #e89d2b,0 4px 0 #683711,0 6px 8px #41221240;
+}
+.stage[data-music-scene=fence] [data-book-controls]{
+  background:linear-gradient(var(--leaves),var(--sheet));border-top:3px solid #dc9b44
+}
+.stage[data-music-scene=tree] :is([data-illustrated-practice],.hero ~ section):not([data-narration-ignore]) {
+  border-inline:5px solid #b36322;
+  background:linear-gradient(100deg,var(--sheet),color-mix(in srgb,var(--sheet),transparent 10%)),var(--story-view) center/cover;
+}
+.stage[data-music-scene=tree] [data-staff-viewport]:has(svg){
+  border-block:5px ridge #ebaf58;box-shadow:0 6px 0 #915322,0 8px 6px #67301050;
+}
+.stage[data-music-scene=tree] [data-book-controls] {border-block-start:5px ridge #f2b84f;background:var(--wash)}
+.stage:is([data-music-scene=river],[data-music-scene=exam]) [data-quiz-root] {
+  border:4px solid #be7023;box-shadow:inset 0 0 0 2px #ffdc76,0 3px var(--shade);
+}
+.stage:is([data-music-scene=river],[data-music-scene=exam]) [data-quiz-root] [role=radiogroup]>button{
+  border-radius:18px;border:2px solid #d89631;box-shadow:0 3px 0 #874319,inset 0 2px 2px #fff9;
+}
+.stage[data-music-scene=river] [data-quiz-root] [data-staff-viewport] {border:5px ridge #e6a456;box-shadow:0 0 0 3px #0a8175}
+.stage.land[data-music-scene=exam] :is([data-quiz-root],[data-quiz-garden]){--story-view:url('/solfeo-kids/worlds/pradera.webp')}
+.stage.land[data-music-scene=exam]:has([data-habitat="1"],[data-habitat="5"]){--land:0.12%;--grass:#589228}
+.stage.land[data-music-scene=exam]:has([data-habitat="2"],[data-pitch-dictation]){--land:66.62%;--grass:#521934}
+.stage.land[data-music-scene=exam]:has([data-habitat="3"]){--land:99.88%;--grass:#117f80}
+@container musicScene (max-width:920px) {
+  .hero .pilot {left:5%;height:min(90%,19cqw)}
+  .hero .sign{padding:10px 16px 7px}
+  .hero .switcher{top:7px;padding:5px 9px}
+  .ensemble i{height:6cqw}
+}
+@container musicScene (max-width:650px) {
+  .stage[data-music-scene] > .hero{background-size:145% 403%!important;background-position-x:32%!important}
+  .hero .pilot{left:1%;height:21cqw;max-height:90%}
+  .hero .sign{margin-top:32px;max-width:73%;margin-left:17%;padding:8px 15px 5px}
+  .sign small{margin-top:-17px;font-size:11px;padding:2px 10px}
+  .sign strong{font-size:clamp(15px,4.8cqw,21px)}
+  .hero .switcher{right:6px;top:3px;min-height:32px;font-size:12px;padding:3px 9px}
+  .hero .switcher svg{width:14px}
+  .ensemble{left:1%;right:auto;top:1px;height:25%}
+  .stage[data-music-scene] > .hero ~ :not(style,script,[hidden]){padding-inline:5px}
+  .stage[data-music-scene] [data-staff-viewport]:has(svg){border-width:2px}
+}
+
+/* Ivory keys sit on a lacquered piano case. Keep all original SMuFL glyphs. */
+.stage[data-music-scene] [data-drag-notes] [data-staff-viewport] {
+  border:5px ridge #ffc254;box-shadow:0 0 0 3px #551232,0 5px 0 #320c25;
+  margin:5px 4px 12px;
+}
+.stage[data-music-scene] [data-drag-notes] [data-notation-tools] {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;max-width:none;
+  padding:10px;border-radius:22px;background:linear-gradient(#79324f,#410c2a 55%,#251128);
+  border:3px ridge #ffbd4f;box-shadow:0 3px #351021,inset 0 2px #f8adc37a;
+  color:#fff7df;align-items:start;
+}
+.stage[data-music-scene] [data-drag-notes] [data-notation-tools]>[role=group] {
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;
+  border:1px solid #f6bd66;box-shadow:inset 0 1px 6px #190e1b;
+  padding:4px 8px 10px;border-radius:15px;background:linear-gradient(#651640,#902840 17%,#271029);
+}
+.stage[data-music-scene] [data-drag-notes] [role=group]>strong {
+  grid-column:1/-1;color:#ffe599;text-align:center;font:650 16px/1.12 var(--heading);text-shadow:0 2px #5e1c1c
+}
+.stage[data-music-scene] [data-drag-notes] [role=group]>button {
+  color:var(--notation-ink);background:linear-gradient(160deg,transparent 70%,#c4782626),var(--notation-paper);
+  width:100%;min-width:0;min-height:46px;padding:0;border-radius:6px 6px 12px 12px;
+  border:1px solid #c07828;box-shadow:inset 0 2px #fff7,0 4px #b37733,0 6px 3px #16071a;
+}
+.stage[data-music-scene] [data-drag-notes] button:has([data-rhythm-value]) {
+  cursor:grab;touch-action:none;user-select:none;-webkit-touch-callout:none;
+}
+.stage[data-music-scene] [data-drag-notes] [role=group]>button:disabled{opacity:.62;cursor:default}
+.stage[data-music-scene] [data-drag-notes] [role=group]>button:is([aria-pressed=true],:enabled:hover,:focus-visible){
+  outline:3px solid #ffc236;outline-offset:0;box-shadow:0 0 11px #ffd460;
+}
+.stage[data-music-scene] [data-drag-notes] [role=group]>button:enabled:active{transform:translateY(2px);cursor:grabbing}
+.stage[data-music-scene] [data-drag-notes] [data-notation-tools]>:is(p,[data-modifiers]){
+  grid-column:1/-1;justify-content:center;text-align:center;color:inherit;margin:0;
+}
+.stage[data-music-scene] [data-drag-notes] [data-notation-tools]>p{font-size:14px}
+.stage[data-music-scene] [data-drag-notes] [data-modifiers]>button{background:var(--sheet);color:var(--kid-ink);border-color:#eb9428}
+.stage[data-music-scene] [data-drag-notes] [data-modifiers]>button[aria-pressed=true]{background:#ffcb50;color:#321632}
+@container (max-width:850px){
+  .stage[data-music-scene] [data-drag-notes] [data-notation-tools]{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stage[data-music-scene] [data-drag-notes] [role=group]:nth-child(3){grid-column:1/-1}
+}
+@container (max-width:575px){
+  .stage[data-music-scene] [data-drag-notes] [data-notation-tools]{grid-template-columns:minmax(0,1fr);padding:6px;gap:6px}
+}
+.stage[data-music-scene] [data-writing-tips] {grid-column:1/-1;font-size:14px;color:#fff9e3}
+.stage[data-music-scene] [data-writing-tips] summary {cursor:pointer;color:#ffe29b;font-weight:700;width:fit-content;margin:auto}
+.stage[data-music-scene] [data-writing-tips] p{color:inherit;margin:5px auto;max-width:74ch}
+.stage[data-music-scene] [data-drag-notes]>[role=status] {text-align:center;font-size:14px;line-height:1.35}
+.stage[data-music-scene] [data-drag-notes] [data-staff-viewport] {
+  background:linear-gradient(90deg,#d4882526,transparent 16% 84%,#d4882526),linear-gradient(0deg,#f3b13220,#eca62c0b),var(--notation-paper);
+  border-radius:32px 32px 14px 14px;
+}
+.stage[data-music-scene] [data-drag-notes] [role=group]>strong {
+  background:linear-gradient(#452153,#271435);border:1px solid #ffbd52;
+  margin:-11px auto 2px;padding:2px 16px;border-radius:20px;box-shadow:0 2px #1b0d27;
+}
+.stage[data-music-scene] [data-drag-notes] [data-notation-tools]{padding-top:14px}
+.stage[data-music-scene=piano] [data-first-garden]:has([data-drag-notes]) {
+  padding:10px 5px 4px;background:var(--sheet);
+}
+.stage[data-music-scene=piano] [data-world-content]:has([data-drag-notes])>div:first-child {display:none}
+.stage[data-music-scene=piano] [data-world-content]:has([data-drag-notes])>h2 {
+  font-size:23px;margin:2px 0;
+}
+.stage[data-music-scene=piano] [data-world-content]:has([data-drag-notes])>p {
+  max-width:90ch;font-size:17px;line-height:1.35;margin:4px auto 8px;
+}
+.stage[data-music-scene=piano] [data-pitch-dictation=practice] {background:transparent}
+.stage[data-music-scene=piano] [data-dictation-sound]{
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
+  gap:5px 12px;padding:6px 10px;background:var(--leaves);border:2px solid #f4ab51;
+  box-shadow:inset 0 2px #fff5,0 2px #8a480f;border-radius:18px;
+}
+.stage[data-music-scene=piano] [data-dictation-sound]>*{margin:0}
+.stage[data-music-scene=piano] [data-dictation-instructions]{
+  display:flex;justify-content:center;align-items:center;flex-wrap:wrap;
+  gap:4px 11px;max-width:none;font-size:14px;line-height:1.2;
+}
+.stage[data-music-scene=piano] [data-dictation-instructions]>:is(p,details){margin:0}
+.stage[data-music-scene=piano] [data-dictation-instructions]>details[open]{flex-basis:100%;line-height:1.45}
+.stage[data-music-scene=piano] [data-dictation-instructions]>details[open] li {margin-block:8px}
+.stage[data-music-scene=piano] [data-dictation-sound]>p{font-size:14px}
+.stage[data-music-scene=piano] [data-notation-tools] [role=group] button:enabled{
+  background:linear-gradient(0deg,#ecab463b,transparent 70%),var(--notation-paper);
+}
+.stage[data-music-scene=piano] [data-dictation-writer] {scroll-margin-block-start:70px}
+.stage[data-music-scene=piano] [data-dictation-writer] + div {padding:4px}
+@container (max-width:575px){
+  .stage[data-music-scene] [data-drag-notes] [data-notation-tools]{gap:10px}
+  .stage[data-music-scene] [data-drag-notes] [role=group]>strong{font-size:13px}
+  .stage[data-music-scene] [data-drag-notes] [data-notation-tools]>[role=group]{padding:3px 5px 6px}
+  .stage[data-music-scene] [data-drag-notes] [data-staff-viewport]{border-width:2px}
+  .stage[data-music-scene] [data-drag-notes]>[role=status]{font-size:13px}
+}
+
+/* Continue the landscape into the activity, outside the reading and writing areas. */
+.stage[data-music-scene] .hero + :is([data-illustrated-practice],[data-lesson-start]),
+.stage[data-music-scene] [data-illustrated-practice] [data-first-garden],
+.stage[data-music-scene] [data-habitat][data-tree-open] {
+  background:
+    linear-gradient(180deg,var(--sheet),color-mix(in srgb,var(--sheet),transparent 7%) 60%,color-mix(in srgb,var(--sheet),transparent 27%)),
+    var(--scenery) center var(--land)/100% 402% no-repeat,var(--sheet);
+}
+.stage[data-music-scene] [data-habitat][data-tree-open] {
+  min-height:max(400px,calc(100cqh - var(--rise) - 60px));
+  padding-top:16px;
+  --edge:color-mix(in srgb,var(--shade) 44%,var(--sheet));
+  --paper:var(--sheet);
+}
+.stage[data-music-scene] [data-habitat] > header {padding-inline-start:0}
+.stage[data-music-scene] [data-habitat]>div:has(>[data-grown]) {
+  margin-inline-start:0;border:3px ridge #f6bc57;
+  background:linear-gradient(#fffef151,#e39b2824),var(--sheet);
+}
+.stage[data-music-scene] [data-habitat]>[data-retry] {
+  border:5px ridge #ecac45;justify-content:flex-start;
+  box-shadow:0 3px 0 2px var(--shade),inset 0 1px 6px #b44a091c;
+}
+.stage[data-music-scene] [data-habitat]>[data-retry]>div:first-child {
+  color:var(--kid-ink);padding-block:6px;border-bottom:3px double #d19349;
+}
+.stage[data-music-scene] [data-habitat]>[data-retry]>div:first-child>span:first-child {
+  background:var(--sprites) 100% 100%/200% 200% no-repeat;
+  width:clamp(46px,6cqw,80px);height:auto;aspect-ratio:1;
+}
+.stage[data-music-scene] [data-habitat]>[data-retry]>div:first-child>span:first-child>svg {visibility:hidden}
+.stage[data-music-scene=exam] [data-habitat] [data-retry]>div:first-child>span:first-child {background-position:0 100%}
+.stage[data-music-scene=exam] [data-habitat]:is([data-habitat="0"],[data-habitat="4"]) [data-retry]>div:first-child>span:first-child {background-position:100% 0}
+.stage[data-music-scene=exam] [data-habitat="3"] [data-retry]>div:first-child>span:first-child {background-position:100% 100%}
+.stage[data-music-scene=tree] [data-world-content] > h2,
+.stage[data-music-scene=fence] [data-world-content]:not(:has([data-history-book],[data-flowering-history])) > h2 {
+  display:flex;justify-content:center;align-items:center;gap:10px;
+}
+.stage[data-music-scene=tree] [data-world-content] > h2::before,
+.stage[data-music-scene=fence] [data-world-content]:not(:has([data-history-book],[data-flowering-history])) > h2::before {
+  content:"";width:clamp(48px,6cqw,78px);aspect-ratio:1;flex-shrink:0;
+  background:var(--sprites) 0 100%/200% 200% no-repeat;filter:drop-shadow(0 3px 2px #38172c33)
+}
+.stage[data-music-scene=tree] [data-world-content]>h2::before {background-position:100% 0}
+.stage[data-music-scene=fence] [data-world-content] [data-story-staff] {
+  border-inline:10px ridge #ecad4f;
+  background:var(--notation-paper);color:var(--notation-ink);border-radius:14px;
+}
+@container musicScene (min-width:651px){
+  .stage[data-music-scene] .hero .switcher {top:calc(50% - 19px)}
+  .stage[data-music-scene=exam] .hero .switcher {top:7px}
+  .stage[data-music-scene=exam] .ensemble {height:50%}
+}
+
+/* Underwater destinations use the same score and timing as the meadow. */
+.stage:is(.reef,.depths)[data-music-scene]{
+  --scenery:url('/solfeo-kids/worlds/paisajes-oceano.webp');
+  --sprites:url('/solfeo-kids/worlds/viajeros-oceano.webp');
+  --grass:#058795;--inlay:#57dbea;--lacquer:#8f254f;--shade:#4b1332;
+  --wood:linear-gradient(#fff4b5,#ffcb62 12%,#a6551a 48%,#e69724 75%,#ffe17b 94%,#763408);
+  --land:0.22%;
+  --pearl:linear-gradient(105deg,#ffbc9b5e,transparent 27% 74%,#5cddf846);
+  --marine-edge:#048e9d;
+}
+.stage.depths[data-music-scene],
+.stage.reef[data-music-scene=exam]:has([data-habitat="2"],[data-habitat="5"]) {
+  --land:66.55%;--grass:#122b67;--inlay:#e1b6ff;--lacquer:#412991;--shade:#191959;
+  --marine-edge:#433594;
+  --pearl:linear-gradient(105deg,#827de937,transparent 29% 73%,#557eff38);
+}
+.stage.reef[data-music-scene=tree],
+.stage.reef[data-music-scene=exam]:has([data-habitat="1"],[data-habitat="4"]){
+  --land:33.2%;--grass:#0a9089;--lacquer:#119886;--shade:#094151;
+}
+.stage.depths[data-music-scene=river],
+.stage.reef[data-music-scene=exam]:has([data-habitat="3"]){
+  --land:99.8%;--grass:#04235c;--lacquer:#124493;--shade:#210f56;
+}
+.stage:is(.reef,.depths)[data-music-scene] .hero{
+  background-size:100% 406%!important;
+  box-shadow:inset 0 -4px 0 #50ecff80;
+}
+.stage:is(.reef,.depths)[data-music-scene] .hero .pilot{left:9%;height:105%;bottom:-2%}
+.stage:is(.reef,.depths)[data-music-scene] .hero .sign{
+  border-radius:44px 44px 28px 28px;box-shadow:inset 0 2px #fffac2,0 3px #682712,0 6px 0 #2dcdd8,0 9px 8px #040e5575;
+}
+.stage:is(.reef,.depths)[data-music-scene] .sign::before {border-radius:38px 38px 22px 22px}
+.hero .octopus{
+  position:absolute;bottom:0;right:17%;height:95%;max-height:16cqw;aspect-ratio:1;
+  background:var(--sprites) 100% 0/200% 200% no-repeat;pointer-events:none;
+  filter:drop-shadow(0 3px 4px #06224980);
+}
+.stage:is(.reef,.depths)[data-music-scene] .hero ~ :not(style,script,[hidden]) {
+  box-shadow:0 2px 0 2px var(--marine-edge),0 0 0 3px #74ebf7,0 7px 10px #03164154;
+}
+.stage:is(.reef,.depths)[data-music-scene] [data-staff-viewport]:has(svg){
+  border:4px ridge #fac75e;
+  border-image:none;border-radius:22px;
+  background:var(--pearl),var(--notation-paper);
+  box-shadow:inset 0 0 12px #3a9ed933,0 0 0 2px var(--marine-edge),0 4px 0 #305184;
+}
+.stage:is(.reef,.depths)[data-music-scene] [data-drag-notes] [data-notation-tools]{
+  background:linear-gradient(#106486,#064767 52%,#083456);border-color:#ffd576;
+  box-shadow:0 3px #213854,inset 0 0 8px #7dfff9;
+}
+.stage.depths[data-music-scene] [data-drag-notes] [data-notation-tools]{
+  background:linear-gradient(#273675,#13325b 52%,#171243);
+  border-color:#59deff;box-shadow:0 4px #152768,inset 0 0 11px #d55bff;
+}
+.stage:is(.reef,.depths)[data-music-scene] [data-drag-notes] [data-notation-tools]>[role=group]{
+  background:linear-gradient(#41eae2,#08778f 22%,#004d67);border:2px solid #ffc25a;
+  box-shadow:inset 0 2px 6px #d1fff9,0 3px 0 #0c2655;border-radius:20px;padding-inline:7px;
+}
+.stage.depths[data-music-scene] [data-drag-notes] [data-notation-tools]>[role=group]{
+  background:linear-gradient(#c48afe,#663eaa 42%,#203267);border-color:#92dcff;
+}
+.stage:is(.reef,.depths)[data-music-scene] [data-drag-notes] [role=group] button{
+  border-radius:13px;
+}
+.stage:is(.reef,.depths)[data-music-scene] [data-illustrated-practice]{
+  border-color:var(--marine-edge);border-radius:16px;
+}
+.stage:is(.reef,.depths)[data-music-scene] [data-world-content]>h2::before{background-position:0 100%}
+.stage.depths[data-music-scene] [data-world-content]>h2::before{background-position:100% 100%}
+.stage:is(.reef,.depths)[data-music-scene] [data-quiz-root] {border:4px ridge var(--inlay)}
+.stage.reef[data-music-scene] [data-quiz-root] [data-habitat] [data-retry]>div:first-child>span:first-child{background-position:0 100%}
+.stage.depths[data-music-scene] [data-quiz-root] [data-habitat] [data-retry]>div:first-child>span:first-child{background-position:100% 100%}
+.stage:is(.reef,.depths)[data-music-scene=exam] [data-habitat]:has([data-drag-notes]) [data-retry]>div:first-child>span:first-child{background-position:100% 0}
+.stage:is(.reef,.depths)[data-music-scene] [data-book-controls]{
+  border-top:3px ridge var(--inlay);background:var(--leaves)
+}
+@container musicScene (max-width:950px){
+  .stage:is(.reef,.depths)[data-music-scene] .hero .pilot {left:1%;height:min(95%,20cqw)}
+  .stage:is(.reef,.depths)[data-music-scene] .hero .switcher{top:5px}
+  .hero .octopus{right:3%;height:58%}
+}
+@container musicScene (max-width:650px){
+  .stage:is(.reef,.depths)[data-music-scene] .hero{background-size:132% 408%!important;background-position-x:62%!important}
+  .stage:is(.reef,.depths)[data-music-scene] .hero .pilot{height:23cqw;max-height:84%;bottom:4%;left:0}
+  .stage:is(.reef,.depths)[data-music-scene] .hero .sign{padding:8px 11px 5px}
+  .stage:is(.reef,.depths)[data-music-scene] .sign strong{font-size:clamp(15px,4.1cqw,20px)}
+  .stage:is(.reef,.depths)[data-music-scene=piano] .hero .sign{margin-left:4%;max-width:58%}
+  .hero .octopus{right:1%;height:55%}
+}
+
+/* Bioluminescent bookends reserve their own gutters beside the piano.
+   Never position an illustration over a clef or a pitch target. */
+.stage:is(.reef,.depths)[data-music-scene] [data-drag-notes] [data-notation-tools]{
+  --fish-size:clamp(54px,7.5cqw,96px);position:relative;
+  padding-inline:calc(var(--fish-size) + 11px);
+  background:
+    radial-gradient(ellipse 10% 56% at 7% 26%,#ffe78675,transparent),
+    radial-gradient(ellipse 10% 56% at 93% 26%,#ffe78675,transparent),
+    linear-gradient(#173b6e,#0c2856 60%,#161441);
+}
+.stage:is(.reef,.depths) [data-drag-notes] [data-notation-tools]::before,
+.stage:is(.reef,.depths) [data-drag-notes] [data-notation-tools]::after{
+  content:"";pointer-events:none;position:absolute;top:6px;
+  width:var(--fish-size);aspect-ratio:1;
+  background:url('/solfeo-kids/worlds/pez-luz.webp') center/contain no-repeat;
+  filter:drop-shadow(0 4px 3px #0808309c);
+}
+.stage:is(.reef,.depths) [data-drag-notes] [data-notation-tools]::before{left:5px}
+.stage:is(.reef,.depths) [data-drag-notes] [data-notation-tools]::after{right:5px;transform:scaleX(-1)}
+@container (max-width:850px){
+  .stage:is(.reef,.depths)[data-music-scene] [data-drag-notes] [data-notation-tools] {
+    --fish-size:clamp(60px,21cqw,100px);
+    padding:calc(var(--fish-size) / 2 + 12px) 6px 7px;
+  }
+  .stage:is(.reef,.depths) [data-drag-notes] [data-notation-tools]::before{left:12%;top:4px;aspect-ratio:2}
+  .stage:is(.reef,.depths) [data-drag-notes] [data-notation-tools]::after{right:12%;top:4px;aspect-ratio:2}
+}
+.stage[data-music-scene] [data-drag-notes] [data-staff-viewport]{width:calc(100% - 8px)}
+.stage[data-music-scene=piano] [data-dictation-instructions]>details>summary {
+  cursor:pointer;font-family:var(--heading);font-size:15px;color:var(--kid-ink);
+  border:1px solid #e98826;border-radius:22px;padding:9px 12px;background:var(--sheet);
+}
+.stage[data-music-scene=piano] [data-dictation-instructions]:has(>details[open]){flex-basis:100%}
+.stage[data-music-scene=piano] [data-dictation-instructions]>details[open]>summary {width:fit-content;margin:0 auto 9px}
+.stage[data-music-scene=piano] [data-dictation-sound]>[role=status]{flex-basis:100%}
+.stage[data-music-scene=piano] [data-dictation-sound] {line-height:1.2}
+.stage[data-music-scene=piano] [data-first-garden] [data-world-content]>div:first-child:has(+h2){display:none}
+.stage[data-music-scene=piano] [data-world-content]>h2{font-size:23px}
+.stage:is(.reef,.depths)[data-music-scene] [data-presentation=adventure] [data-world-friend]>button {
+  display:grid;place-items:center;
+}
+.stage:is(.reef,.depths)[data-music-scene] [data-world-friend]>button>i {
+  background:var(--sprites) 0 0/200% 200% no-repeat!important;
+  height:auto;aspect-ratio:1;width:min(100%,32cqw);
+}
+.stage:is(.reef,.depths)[data-music-scene] [data-world-friend][data-visitor="1"]>button>i {
+  background-position:100% 0!important
+}
+.stage.reef[data-music-scene] [data-world-friend][data-visitor="2"]>button>i{background-position:0 100%!important}
+.stage.depths[data-music-scene] [data-world-friend][data-visitor="2"]>button>i{background-position:100% 100%!important}
+.stage[data-music-scene] [data-presentation=adventure] [data-world-content]>h2{justify-content:flex-start}
+@container musicScene (max-width:670px) {
+  .stage:is(.reef,.depths)[data-music-scene] [data-world-friend]>button>i{width:156px}
+  .stage[data-music-scene] [data-presentation=adventure] [data-world-content]>h2{justify-content:center}
+}
