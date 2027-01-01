@@ -1,0 +1,28 @@
+.head button {
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border-radius:24px;padding:9px 15px;font-size:14px;font-weight:800;
+  background:linear-gradient(#ffcf5e,#ff9516);color:#231647;
+  box-shadow:inset 0 2px #fff6,0 3px #ce610e,0 6px 12px #30164625;cursor:pointer;
+}
+.head button:hover{filter:brightness(1.08)}
+.head button:active{transform:translateY(2px)}
+.head button:focus-visible{outline:3px solid #37cde7;outline-offset:3px}
+.cinema[role=dialog]{
+  width:min(94vw,1060px,129dvh);max-width:none;max-height:96dvh;overflow-y:auto;
+  padding:0;gap:0;background:#241b49;color:#fff;border:3px solid #53448a;
+  border-radius:24px;box-shadow:0 7px #120d30,0 20px 75px #07012395;
+}
+.head{font-family:"Solfeo Nunito",system-ui,sans-serif}
+.head{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;gap:10px}
+.head small{display:flex;align-items:center;gap:6px;letter-spacing:.11em;font-size:11px;font-weight:850;text-transform:uppercase;color:#ffd654}
+.head .title{font-family:"Solfeo Fredoka",system-ui,sans-serif;font-size:clamp(16px,2.2vw,24px);line-height:1.2;margin:4px 0 0;font-weight:850;text-align:left;overflow-wrap:anywhere}
+.head button{flex:none;min-height:40px}
+.picture{min-height:130px;background:#151031}
+.picture p{padding:20px}
+.picture [data-lesson-video]:not(:fullscreen) video{aspect-ratio:8/5;max-height:min(66dvh,660px)!important;object-fit:contain}
+.picture :fullscreen video{max-height:100%!important}
+@media(max-width:620px),(max-height:550px){
+ .head{padding:9px 10px}
+ .head button{font-size:12px;padding:6px 10px;gap:2px}
+ .head .title{font-size:15px}
+}

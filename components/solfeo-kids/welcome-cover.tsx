@@ -5,6 +5,7 @@ import {useTranslation} from '@/components/language-provider'
 import {VideoWatermark} from '@/components/playsense-studio/shared/video-watermark'
 import {adventureThemes} from './adventure-theme'
 import {GardenFrame} from './first-garden'
+import {JourneyButton} from './journey-film'
 import s from './welcome-cover.module.css'
 
 export function WelcomeCover({onStart}:{onStart:()=>void}){
@@ -20,6 +21,7 @@ export function WelcomeCover({onStart}:{onStart:()=>void}){
    </div>
    <div className={s.begin}>
     <span>{es?adventureThemes[0].es:adventureThemes[0].en}</span>
+    <JourneyButton/>
     <button type="button" onClick={onStart}><Play size={21} fill="currentColor" aria-hidden="true"/>{es?'Comenzar':'Begin'}</button>
    </div>
    <div className={s.details}>

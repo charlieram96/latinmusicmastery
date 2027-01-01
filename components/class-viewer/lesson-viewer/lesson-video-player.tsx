@@ -59,6 +59,7 @@ import { useDubbedAudio } from './use-dubbed-audio'
 interface LessonVideoPlayerProps {
   audioSourceItemId?: string
   onEnded?: () => void
+  autoPlay?: boolean
   src: string
   metronome?: LessonMetronome
   poster?: string
@@ -99,6 +100,7 @@ export function LessonVideoPlayer({
   trimInSeconds,
   trimOutSeconds,
   onEnded,
+  autoPlay,
 }: LessonVideoPlayerProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null)
   const containerRef = useRef<HTMLDivElement | null>(null)
@@ -337,6 +339,8 @@ export function LessonVideoPlayer({
       <video controlsList="nodownload noremoteplayback" disablePictureInPicture disableRemotePlayback onContextMenu={event => event.preventDefault()}
         ref={videoRef}
         onEnded={onEnded}
+        autoPlay={autoPlay}
+        onPlaying={autoPlay ? () => setHasPlayed(true) : undefined}
         src={src}
         poster={hasPlayed ? undefined : presentation?.poster ?? poster}
         onSeeking={()=>setHasPlayed(true)}
