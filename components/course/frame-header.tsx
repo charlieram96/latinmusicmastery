@@ -1,7 +1,9 @@
 'use client'
 
+import { IllustratedReader, useReaderPanel } from '@/components/course/illustrated-reader'
+
 import Link from 'next/link'
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
+import { useContext, useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { Ellipsis, ListMusic, Music2, Pencil, Rainbow, X } from 'lucide-react'
 import { useTranslation } from '@/components/language-provider'
 import { useLearningMode, setLearningMode } from '@/components/learning-mode/store'
@@ -16,6 +18,9 @@ export function FrameHeader({ title, courseTitle, courseHref, moduleTitle, modul
   children?: ReactNode; editorLinks?: ReactNode; settings?: ReactNode; tabs?: ReactNode; book?: boolean
 }) {
   const { t } = useTranslation()
+  const world = useContext(IllustratedReader)
+  const editorPanel = useReaderPanel('editor')
+  const morePanel = useReaderPanel('more')
   const current = useCourseNavigation()
   const mode = useLearningMode()
   const [open, setOpen] = useState(false)
@@ -37,7 +42,7 @@ export function FrameHeader({ title, courseTitle, courseHref, moduleTitle, modul
     document.addEventListener('pointerdown', outside)
     return () => { document.removeEventListener('keydown', key); document.removeEventListener('pointerdown', outside) }
   }, [open])
-  return <header className="cf-header" data-lesson-top-bar={!book || undefined} data-course-lesson-header={book || undefined}>
+  return <header className="cf-header" data-reader-world={world} data-lesson-top-bar={!book || undefined} data-course-lesson-header={book || undefined}>
     <div className="cf-heading">
       {current && <button type="button" className="cf-icon cf-list" onClick={current.open} aria-label={t('courseFrame.menu')}><ListMusic size={20}/></button>}
       <div className="cf-heading-copy">
@@ -53,7 +58,7 @@ export function FrameHeader({ title, courseTitle, courseHref, moduleTitle, modul
       <div data-pitch-slot/>
       <button type="button" className="cf-icon cf-more" ref={more} aria-controls={toolsId} aria-expanded={open}
         aria-label={t('courseFrame.options')} onClick={() => setOpen(v => !v)}><Ellipsis size={21}/></button>
-      <div id={toolsId} ref={controls} className="cf-tools" data-open={open}>
+      <div id={toolsId} ref={controls} className="cf-tools" data-open={open} {...(open ? morePanel : undefined)}>
         <div className="cf-world" role="group" aria-label={t('courseFrame.world')}>
           <button type="button" aria-pressed={mode === 'classic'} onClick={() => setLearningMode('classic')}><Music2 size={15}/>{t('courseFrame.classic')}</button>
           <button type="button" aria-pressed={mode === 'kids'} onClick={() => setLearningMode('kids')}><Rainbow size={15}/>{t('courseFrame.kids')}</button>
@@ -65,7 +70,7 @@ export function FrameHeader({ title, courseTitle, courseHref, moduleTitle, modul
         {settings}
         {editorLinks && <details className="cf-editor">
           <summary><Pencil size={14}/>{t('courseFrame.editor')}</summary>
-          <nav aria-label={t('courseFrame.editor')}>{editorLinks}</nav>
+          <nav {...editorPanel} aria-label={t('courseFrame.editor')}>{editorLinks}</nav>
         </details>}
         <Link href={courseHref} data-close-lesson className="cf-icon cf-close" aria-label={t('dashboard.classViewer.lessonMode.closeLesson')}
           title={t('dashboard.classViewer.lessonMode.closeLesson')}><X size={17}/></Link>

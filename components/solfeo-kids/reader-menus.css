@@ -1,0 +1,234 @@
+/* Reader menus share the console materials, including when Radix portals to fullscreen. */
+[data-reader-panel] {
+  --reader-face: var(--course-fredoka, "Solfeo Fredoka"), "Arial Rounded MT Bold", system-ui, sans-serif;
+  --reader-gold: linear-gradient(#ffe779, #ffbf1b 58%, #ff9a21);
+  --reader-deep: linear-gradient(#614092, #392060);
+}
+[data-reader-panel]:is([role=menu],[role=dialog],nav,.cf-tools[data-open=true]) {
+  border: 5px solid transparent;
+  border-radius: 24px;
+  background: var(--console-paper);
+  box-shadow: var(--console-rim), 0 12px 24px #23144742;
+  color: var(--shell);
+  padding: 14px;
+  scrollbar-width: thin;
+  scrollbar-color: #66519f #fffbec;
+  overscroll-behavior: contain;
+}
+[data-reader-panel][role=menu] {
+  width: min(354px, 100vw - 24px);
+  max-height: min(76dvh, 30rem, var(--radix-dropdown-menu-content-available-height, 76dvh));
+  position: relative;
+  z-index: 320;
+  padding: 10px 12px 14px;
+  scroll-padding-block: 10px;
+  & .cf-page-heading {
+    display: flex;
+    gap: 9px;
+    justify-content: center;
+    align-items: center;
+    min-height: 36px;
+    margin-bottom: 9px;
+    border-radius: 15px;
+    font: 650 17px/1.25 var(--reader-face);
+    color: #fff9d7;
+    text-shadow: 0 2px #28144d;
+    background:
+      radial-gradient(circle at 16px 50%, #fffada 1px, #ffbf1b 3px, #7f4e22 4px, transparent 5px),
+      radial-gradient(circle at calc(100% - 16px) 50%, #fffada 1px, #ffbf1b 3px, #7f4e22 4px, transparent 5px),
+      var(--reader-deep);
+    box-shadow: inset 0 2px 2px #cca6fa, 0 2px #221743;
+    & svg { color: #ffdc58; stroke-width: 2.5; }
+  }
+  & [role=menuitem] {
+    display: flex;
+    align-items: center;
+    min-height: 43px;
+    gap: 11px;
+    padding: 5px 9px 6px 7px;
+    margin-top: 6px;
+    border: 1px solid #e7c48c;
+    border-radius: 15px;
+    color: var(--shell);
+    background: linear-gradient(#fffefa,#fff4dc);
+    font: 550 15px/1.23 var(--reader-face);
+    box-shadow: var(--bevel);
+    white-space: normal;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    scroll-margin-block: 4px;
+    &:nth-of-type(7n+2) { --gem: #ff93a5; }
+    &:nth-of-type(7n+3) { --gem: #ffb265; }
+    &:nth-of-type(7n+4) { --gem: #ffdf55; }
+    &:nth-of-type(7n+5) { --gem: #99e879; }
+    &:nth-of-type(7n+6) { --gem: #54e2cf; }
+    &:nth-of-type(7n)   { --gem: #86bfff; }
+    &:nth-of-type(7n+1) { --gem: #c7a6ff; }
+    & .cf-page-number {
+      display: grid;
+      place-items: center;
+      width: auto;
+      min-width: 30px;
+      height: 30px;
+      padding-inline: 4px;
+      font: 700 16px/1 var(--reader-face);
+      text-shadow: 0 1px #ffffff94;
+      border-radius: 20px;
+      background: linear-gradient(#ffffff80, transparent 60%), var(--gem);
+      border: 1px solid color-mix(in srgb, var(--gem), #241442 22%);
+      box-shadow: inset 0 2px #ffffffae, inset 0 -2px #4a276c18, 0 1px 1px #472c664a;
+    }
+    &[aria-current=page] {
+      background: var(--reader-gold);
+      color: #301638;
+      border-color: #f08a07;
+      font-weight: 700;
+      box-shadow: inset 0 2px #fff8b4, inset 0 -2px #ffc94c, 0 2px #bd5202, 0 3px 5px #91450648;
+      & > svg {
+        width: 23px;
+        height: 23px;
+        color: white;
+        stroke-width: 3.3;
+        padding: 3px;
+        border-radius: 50%;
+        background: linear-gradient(#16b59b, #007562);
+        box-shadow: inset 0 1px 2px white, 0 2px #005b54;
+      }
+    }
+    &[data-highlighted]:not([aria-current]) { background: linear-gradient(#e8fffc,#a1efea); border-color: #169a9b; }
+    &:focus-visible { outline: 3px solid #5332ab; outline-offset: 1px; }
+    &:active { transform: translateY(2px); }
+  }
+}
+[data-kids-course] .cf-book-bar .cf-pages [aria-haspopup=menu][aria-expanded=true] {
+  box-shadow: inset 0 2px 5px #1b0f40, 0 0 0 2px #15bab8;
+  & svg { transform: rotate(180deg); }
+}
+@media (max-height: 480px) {
+  [data-reader-panel][role=menu] .cf-page-heading { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-reader-panel][data-state] { animation: none; }
+}
+
+/* The real player, search, editing links and device pickers keep their native controls. */
+[data-reader-panel][role=dialog]:not([data-reader-panel=voice]) {
+  max-height: min(90dvh, var(--radix-popover-content-available-height, 90dvh));
+  overflow-y: auto;
+  & :is(h2,h3,[data-slot=dialog-title]) {
+    font: 650 19px/1.2 var(--reader-face);
+    color: #35205f;
+  }
+  & :is(p,small,[data-slot=dialog-description]) { color: #534564; line-height: 1.45; }
+  & label { font: 550 15px/1.23 var(--reader-face); flex-wrap: wrap; }
+  & :is([type=number],[type=search]) {
+    background: #fffffa;
+    border: 1px solid #e48b23;
+    border-radius: 12px;
+    min-height: 40px;
+    color: var(--shell);
+    box-shadow: inset 0 2px 4px #6f461a25;
+  }
+  & [type=range] { accent-color: #763abe; }
+}
+[data-reader-panel][data-reader-panel=voice] { padding: 5px; }
+[data-reader-panel][data-reader-panel=sound] { padding: 20px; }
+[data-reader-panel][data-reader-panel=narration] { padding: 18px; }
+[data-reader-panel]:is([data-reader-panel=sound],[data-reader-panel=narration]) :is(h3,[data-slot=dialog-title]) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-right: 20px;
+  &::before {
+    content: '';
+    flex: none;
+    width: 38px;
+    height: 38px;
+    background: url("/solfeo-kids/worlds/consola-corcheita.webp") 100% 0 / 300% 200% no-repeat;
+  }
+}
+[data-reader-panel][data-reader-panel=sound] [data-slot=dialog-title]::before { background-position: 0 0; }
+[data-reader-panel=tool][data-course-tool] fieldset {
+  display: grid;
+  gap: 6px;
+  border: none;
+  background: transparent;
+  padding: 0;
+}
+[data-reader-panel]:is([data-course-tool],nav) :is(a,fieldset label,[data-compact-sound] button) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  min-height: 43px;
+  border-radius: 14px;
+  color: var(--shell);
+  background: var(--pearl);
+  box-shadow: var(--bevel);
+  border: 1px solid #e2bc82;
+  font: 550 15px/1.25 var(--reader-face);
+  overflow-wrap: anywhere;
+  &:is(:hover,:focus-visible) { background: #d1fcf7; border-color: #008e89; }
+  &:is(:has(:checked),[aria-pressed=true]) { background: var(--reader-gold); color: var(--shell); }
+}
+[data-reader-panel=tool][data-course-tool] [role=search] a { display: block; margin: 2px 3px 7px; }
+[data-reader-panel=tool][data-course-tool] [role=search] small { color: #51436a; }
+[data-reader-panel=tool][data-course-tool] [role=search] a:is(:hover,:focus-visible) { background: #d1fcf7; }
+
+/* Retain the system picker on touch devices and older browsers. */
+:is([data-kids-course],[data-reader-panel]) select:not([multiple],[size]) {
+  max-width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 6px 10px;
+  color: #221745;
+  border-radius: 13px;
+  background: linear-gradient(#fffef8, #fff2d6);
+  border: 1px solid #e58a26;
+  box-shadow: inset 0 2px 1px white, 0 2px #be9057;
+  font: 550 15px/1.25 var(--course-fredoka, "Solfeo Fredoka"), system-ui, sans-serif;
+  color-scheme: light;
+  cursor: pointer;
+  &:focus-visible { outline: 3px solid #5950af; outline-offset: 2px; }
+  &:disabled { opacity: .6; cursor: default; }
+}
+@supports (appearance: base-select) {
+  @media (pointer: fine) {
+    :is([data-kids-course],[data-reader-panel]) select:not([multiple],[size]) {
+      appearance: base-select;
+      align-items: center;
+      &::picker(select) {
+        appearance: base-select;
+        max-height: min(55dvh, 370px);
+        padding: 6px;
+        margin-block: 5px;
+        border-radius: 16px;
+        border: 3px solid #4a327e;
+        color: #20164b;
+        background: #fff7e3;
+        box-shadow: inset 0 0 0 2px #47d6d4, 0 4px #20164b, 0 10px 20px #20164b35;
+      }
+      & option { padding: 9px 10px; border-radius: 10px; white-space: normal; }
+      & option:is(:focus-visible,:hover) { background: #c3f9ee; }
+      & option:checked { background: linear-gradient(#ffe470,#ffac17); font-weight: 700; }
+    }
+  }
+}
+
+/* Inline expandable lessons retain their illustrations and world accent. */
+[data-kids-course] :is([data-first-garden],[data-reader-content],[data-illustrated-practice],[data-pitch-dictation],[data-quiz-root]) details > summary:not(:has(small, strong, img, [aria-hidden="true"]:not(svg))) {
+  cursor: pointer;
+  min-height: 42px;
+  align-content: center;
+  border: 1px solid #df942c;
+  border-radius: 14px;
+  padding: 9px 13px;
+  background: linear-gradient(#ffffff36, transparent 64%), var(--vein, var(--depth, #432965));
+  box-shadow: inset 0 2px 0 #ffffff42, inset 0 -2px 0 #180e4229, 0 2px 0 #301c5191;
+  color: #fffef1;
+  font-family: var(--display, var(--course-fredoka,"Solfeo Fredoka"), sans-serif);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  &::marker { color: #ffda64; }
+  &:focus-visible { outline: 3px solid #ffa923; outline-offset: -3px; }
+}

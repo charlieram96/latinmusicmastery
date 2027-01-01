@@ -1,5 +1,7 @@
 'use client'
 
+import { useReaderPanel } from '@/components/course/illustrated-reader'
+
 import { useState } from 'react'
 import { Mic } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -43,8 +45,9 @@ export function VoiceDialogContent({
   onPractice?: (profile: VoiceProfile) => void
 }) {
   const title = es ? 'Preparación vocal' : 'Voice setup'
+  const panel = useReaderPanel('voice')
   return (
-    <DialogContent
+    <DialogContent {...panel}
       showCloseButton={false}
       aria-describedby={undefined}
       className="max-h-[92dvh] w-[min(940px,96vw)] max-w-none gap-0 overflow-y-auto rounded-[22px] border-none p-0 sm:max-w-none"

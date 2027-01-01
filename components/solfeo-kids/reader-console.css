@@ -1,8 +1,18 @@
-/* Solfeo Infantil. Keep the reader's buttons, page menu and audio transport live. */
-[data-kids-course] .cf-book-bar[data-book-controls]:has(.cf-book-tools) {
+@import "./reader-menus.css";
+
+:is([data-kids-course] .cf-book-bar[data-book-controls], [data-reader-panel]) {
   --shell: #20164b;
   --pearl: linear-gradient(#fffcf2, #f8edd7 52%, #f1dcb5);
   --bevel: inset 0 2px 2px white, inset 0 -2px 2px #fff8e2, 0 2px #c69e65, 0 4px 5px #59340b55;
+  --console-paper:
+    linear-gradient(#fffbec, #fff6dc 52%, #eedcbc) padding-box,
+    linear-gradient(#c6a5fe, #7755b7 5%, #362067 18%, #231747 76%, #6950a8 95%, #382661) border-box;
+  --console-rim: inset 0 0 0 1px #152145, inset 0 0 0 3px #39e9de, inset 0 0 0 5px #fffdf2,
+    inset 0 0 9px 4px #a4752555, 0 0 0 1px #41276e, 0 4px var(--shell), 0 6px 6px #19103042;
+}
+
+/* Solfeo Infantil. Keep the reader's buttons, page menu and audio transport live. */
+[data-kids-course] .cf-book-bar[data-book-controls]:has(.cf-book-tools) {
   --key-height: clamp(59px, 5.2cqi, 70px);
   --symbol-size: calc(var(--key-height) - 16px);
   color: var(--shell);
@@ -16,11 +26,8 @@
   gap: 8px clamp(10px, 1.6cqi, 24px);
   border: 6px solid transparent;
   border-radius: 38px;
-  background:
-    linear-gradient(#fffbec, #fff6dc 52%, #eedcbc) padding-box,
-    linear-gradient(#c6a5fe, #7755b7 5%, #362067 18%, #231747 76%, #6950a8 95%, #382661) border-box;
-  box-shadow: inset 0 0 0 1px #152145, inset 0 0 0 3px #39e9de, inset 0 0 0 5px #fffdf2,
-    inset 0 0 9px 4px #a4752555, 0 0 0 1px #41276e, 0 4px var(--shell), 0 6px 6px #19103042;
+  background: var(--console-paper);
+  box-shadow: var(--console-rim);
 
   &:not(:has(.cf-pages)) { max-width: 670px; }
   & .cf-book-tools {

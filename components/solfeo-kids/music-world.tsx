@@ -4,7 +4,9 @@ import { createContext, useContext, type CSSProperties, type ReactNode } from 'r
 import s from './music-world.module.css'
 import { expeditionTheme } from './adventure-theme'
 import m from './expedition.module.css'
+import { IllustratedReader } from '@/components/course/illustrated-reader'
 import './reader-console.css'
+import './reader-theme.css'
 
 // The index is the module's position in the reader, independent of book imports.
 const destinations = [
@@ -37,12 +39,13 @@ export function WorldFrame({world, children, className, kids}:{
   world: World | null; children: ReactNode; className?: string; kids:boolean
 }) {
   const scene = world?.finale ? 11 : world?.number
+  const readerWorld = kids ? (scene && destinations[scene - 1]?.[0]) || 'home' : undefined
   const illustrated=kids && scene && expeditionTheme(scene)
   return <MusicWorld.Provider value={world}>
     <div className={world ? className+' '+s.world+(illustrated?' '+m.expedition:world.finale && kids?' '+m.homecoming:'') : className}
-      data-kids-course={kids || undefined} data-world={scene && destinations[scene - 1]?.[0]}
+      data-kids-course={kids || undefined} data-reader-world={readerWorld} data-world={scene && destinations[scene - 1]?.[0]}
       style={scene ? worldStyle(scene) : undefined}>
-      {children}
+      <IllustratedReader.Provider value={readerWorld}>{children}</IllustratedReader.Provider>
     </div>
   </MusicWorld.Provider>
 }

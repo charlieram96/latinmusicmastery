@@ -1,0 +1,338 @@
+/* The reader, its portalled header and its popovers share one set of materials. */
+[data-reader-world] {
+  --trip-face: var(--course-fredoka, "Solfeo Fredoka"), "Arial Rounded MT Bold", system-ui, sans-serif;
+  --trip-ink: #123f36;
+  --trip-copy: #60320e;
+  --trip-rail: #964a18;
+  --trip-cap: #ffe5a5;
+  --trip-metal: repeating-linear-gradient(177deg,#ffffff17 0,transparent 2px 5px,#963c131c 6px,transparent 7px 9px),
+    linear-gradient(#ffd884,#f8b554 51%,#efa349);
+  --trip-key: linear-gradient(#29b896,#01846c 48%,#035b51);
+  --trip-shadow: #004338;
+  --trip-lit: #89f5c6;
+  --trip-label: #fff5ce;
+  --trip-accent: #ffde59;
+  --trip-paper: linear-gradient(#fffefa,#fff5db 72%,#ffebbd);
+  --trip-gold: linear-gradient(#ffec8a,#ffbd29 56%,#ff9722);
+  --trip-bevel: inset 0 2px #fff,inset 0 -2px #ecae5433,0 2px #9b5927,0 4px 5px #37170d36;
+  --trip-depth: inset 0 2px 2px var(--trip-lit),0 3px var(--trip-shadow),0 5px 5px #2613493b;
+  --trip-casing: inset 0 2px 2px var(--trip-cap),inset 0 -2px #33132b29,0 3px var(--trip-rail),0 5px 8px #1c0f3440;
+  --trip-title: var(--trip-ink);
+  --trip-tab: #00694e;
+  --trip-strip: linear-gradient(#fffefa,#fff9ec);
+}
+[data-reader-world]:is([data-reader-world=reef],[data-reader-world=depths]) {
+  --trip-metal: radial-gradient(ellipse at 5% 25%,#caffff55,transparent 40%),linear-gradient(#a6f3f0,#5fd5dc 54%,#3ab6c3);
+  --trip-ink:#123861; --trip-copy:#144962; --trip-rail:#13567b; --trip-cap:#dbffff;
+  --trip-key:linear-gradient(#277fb2,#095485 55%,#093766); --trip-lit:#7eeaff; --trip-shadow:#0b2a55;
+  --trip-accent:#ffe472; --trip-tab:#005981; --trip-strip:linear-gradient(#fffefa,#defbf9);
+}
+[data-reader-world]:is([data-reader-world=core],[data-reader-world=crystals]) {
+  --trip-metal: linear-gradient(135deg,transparent 30%,#ffedef24 32%,transparent 38%),linear-gradient(#e89052,#ffc980 32%,#db8850);
+  --trip-ink:#462035; --trip-copy:#5a2518; --trip-rail:#622635; --trip-cap:#fff4bc;
+  --trip-key:linear-gradient(#a74039,#802539,#421937); --trip-lit:#ff9163; --trip-shadow:#2b1335;
+  --trip-tab:#922238; --trip-strip:linear-gradient(#fffbef,#ffe9cc);
+}
+[data-reader-world=sky] {
+  --trip-metal: radial-gradient(ellipse at 22% 110%,#fff9efc2,transparent 48%),linear-gradient(#e9f8ff,#a6e4ff 60%,#83c8ed);
+  --trip-ink:#23265a; --trip-copy:#204577; --trip-rail:#3b699f; --trip-cap:white;
+  --trip-key:linear-gradient(#447cc8,#325aa9 54%,#253475); --trip-lit:#a8eafa; --trip-shadow:#1d2d6a;
+  --trip-tab:#284881; --trip-strip:linear-gradient(white,#eaf6ff);
+}
+[data-reader-world]:is([data-reader-world=depths],[data-reader-world=planets],[data-reader-world=galaxy]),
+.dark [data-reader-world] {
+  --trip-metal: radial-gradient(ellipse at 0 0,#227c82,transparent 65%),linear-gradient(#405985,#202d5b 55%,#1a1d41);
+  --trip-title:#fff; --trip-copy:#bafff6; --trip-ink:#14254d; --trip-rail:#1b1b47;
+  --trip-cap:#66ffed; --trip-lit:#97f7ff; --trip-shadow:#091a42; --trip-label:#f5ffff;
+  --trip-key:linear-gradient(#30788c,#1f4770 45%,#1b2b55); --trip-tab:#154f7b;
+  --trip-accent:#60ffef; --trip-strip:linear-gradient(white,#dff9f9);
+}
+[data-reader-world]:is([data-reader-world=planets],[data-reader-world=galaxy]) {
+  --trip-metal: radial-gradient(ellipse at 25% 10%,#874ba3,transparent 58%),linear-gradient(#57458e,#352563 58%,#211b55);
+  --trip-key:linear-gradient(#7354b2,#49328b 50%,#2d205c);
+  --trip-tab:#442d83; --trip-shadow:#1b123f; --trip-strip:linear-gradient(white,#efe6ff);
+}
+
+/* Preserve the shared header's collapse, keyboard navigation and fullscreen behavior. */
+.cf-header[data-reader-world] {
+  & .cf-heading {
+    background:var(--trip-metal);
+    border:3px solid var(--trip-rail);
+    box-shadow:inset 0 2px 2px var(--trip-cap),inset 0 -2px #38171024;
+    border-radius:22px 22px 0 0;
+    padding:8px clamp(6px,1cqw,16px);
+    min-height:68px;
+    color:var(--trip-title);
+    z-index:2;
+  }
+  &:not(:has(.cf-tabs)) .cf-heading { border-radius:22px; }
+  & .cf-heading .cf-heading-copy:has(.cf-number) {
+    display:grid;
+    grid-template-columns:auto minmax(0,1fr);
+    align-items:center;
+    column-gap:11px;
+    & .cf-class {display:contents}
+    & .cf-crumb {grid-column:2}
+    & .cf-number {grid-area:1/1/3/2}
+  }
+  & .cf-heading .cf-crumb {color:var(--trip-copy);background:none;font-weight:800;margin:0;line-height:1.3}
+  & .cf-heading .cf-crumb a {color:inherit}
+  & .cf-heading .cf-class h1 {
+    color:var(--trip-title);
+    font:700 clamp(17px,2.2cqw,23px)/1.16 var(--trip-face);
+    letter-spacing:-.015em;
+  }
+  & .cf-heading .cf-number {
+    padding:4px 8px;
+    min-width:45px;
+    min-height:41px;
+    display:grid;
+    place-items:center;
+    color:var(--trip-label);
+    font:700 19px/1 var(--trip-face);
+    background:var(--trip-key);
+    border:1px solid var(--trip-shadow);
+    border-radius:16px;
+    box-shadow:var(--trip-depth);
+    text-shadow:0 2px var(--trip-shadow);
+    transform:rotate(-4deg);
+  }
+  & .cf-heading :is(.cf-icon,.cf-editor summary,.cf-pitch button,.cf-prefs button,.student-screen-controls>button) {
+    border-radius:13px;
+    border:1px solid #b37738;
+    color:var(--trip-ink);
+    background:var(--trip-paper);
+    box-shadow:var(--trip-bevel);
+    font:600 14px/1.25 var(--trip-face);
+  }
+  & .cf-heading .cf-pitch button {padding:0 10px 0 5px;gap:4px}
+  & .cf-heading .cf-pitch button svg {color:#f6b321;filter:drop-shadow(0 2px 0 #b36812);width:24px;height:24px}
+  & .cf-heading .cf-world {
+    gap:3px;padding:4px 5px 5px;border-radius:19px;background:var(--trip-key);box-shadow:var(--trip-depth);
+  }
+  & .cf-heading .cf-world button {font:600 14px/1.2 var(--trip-face);color:var(--trip-label);border-radius:15px}
+  & .cf-heading :is(.cf-world button[aria-pressed=true],.cf-pitch button[data-playing=true],.cf-icon[aria-expanded=true],.cf-editor[open] summary) {
+    color:#271b42;background:var(--trip-gold);border-color:#ec960a;
+    box-shadow:inset 0 2px 2px #fff7b6,0 2px #c45f05,0 3px 4px #10052247;
+  }
+  & .cf-heading :is(button,summary,a):hover {filter:brightness(1.06)}
+  & .cf-heading :is(button,summary,a):focus-visible {outline:3px solid #f80;outline-offset:2px}
+  & .cf-tabs[data-lesson-tabs] {
+    border:0;border-radius:0;box-shadow:0 2px 4px #25173729;background:var(--trip-strip);
+    & > nav {
+      border:solid var(--trip-rail);border-width:0 3px 2px;border-radius:0;background:var(--trip-strip);
+      scrollbar-width:thin;
+      grid-auto-columns:minmax(143px,1fr);
+    }
+    & > nav > :is(button,a) {
+      font:600 clamp(14px,1.5cqw,16px)/1.2 var(--trip-face);
+      color:var(--trip-ink);
+      padding-inline:9px;
+      white-space:normal;
+      gap:5px;
+      & .cf-tab-name {max-width:100%;white-space:normal;text-wrap:balance;gap:5px}
+      & .cf-tab-name svg {margin-inline:0}
+      --course-primary-text:var(--trip-tab);
+      --course-primary:var(--trip-tab);
+      &:is([aria-current],:hover) {color:var(--trip-tab)!important}
+      &:nth-child(4n+2) {--note:#8542cb}
+      &:nth-child(4n+3) {--note:#09799b}
+      &:nth-child(4n) {--note:#23845c}
+      &:nth-child(4n+1) {--note:#c73e79}
+    }
+    & :is(.cf-tab-indicator,button[aria-current]:not(:has(.cf-tab-indicator))::before) {
+      height:5px;border-radius:6px;background:var(--trip-key);
+    }
+    & nav :is(button,a) svg {
+      width:21px;height:21px;margin:0;flex:none;stroke-width:2.25;
+      filter:drop-shadow(0 1px 1px #2f133044);
+    }
+    & nav .lucide-book-open {color:#c45b04;fill:#ffebae;transform:rotate(-6deg)}
+    & nav .lucide-music2 {color:var(--note);fill:currentColor;transform:rotate(9deg)}
+    & nav .lucide-list-checks {color:white;padding:3px;background:linear-gradient(#a76fe7,#5b34a3);border-radius:6px;transform:rotate(6deg)}
+  }
+}
+@media (max-width:800px) {
+  .cf-header[data-reader-world] .cf-heading {
+    gap:5px;padding:6px 5px;
+    & .cf-heading-copy:has(.cf-number){column-gap:6px}
+    & .cf-number{font-size:15px;min-width:34px;min-height:34px;padding:4px;border-radius:12px}
+    & .cf-class h1{font-size:16px}
+    & .cf-crumb{font-size:11px}
+    & .cf-tools[data-reader-panel=more][data-open=true] {color:var(--trip-ink);background:var(--console-paper);border:5px solid transparent;box-shadow:var(--console-rim)}
+  }
+}
+@container tabs (max-width:920px) {
+  .cf-header[data-reader-world] .cf-tabs[data-lesson-tabs] > nav {grid-auto-columns:minmax(116px,1fr)}
+  .cf-header[data-reader-world] .cf-tabs[data-lesson-tabs] > nav > :is(button,a) {
+    font-size:13px;
+    & svg {width:16px;height:16px}
+  }
+}
+
+/* Paint the existing sound choices; keep their original audio and selection state. */
+[data-reader-world] [data-reader-timbre] {padding:12px 0 13px;min-width:0;position:relative}
+[data-reader-world] fieldset:is([data-compact-sound],[data-note-sound]) {
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
+  width:fit-content;min-width:0;max-width:100%;margin:0;
+  padding:6px 7px 8px;gap:7px;border-radius:19px;
+  color:var(--trip-title);border:2px solid var(--trip-rail);background:var(--trip-metal);
+  box-shadow:var(--trip-casing);
+  & > :is(button,label) {
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    font:600 16px/1.15 var(--trip-face);color:var(--trip-ink);
+    border:1px solid #bd8542;border-radius:13px;
+    margin:0;min-height:38px;padding:6px 13px;
+    background:var(--trip-paper);box-shadow:var(--trip-bevel);
+    cursor:pointer;
+    &:is([aria-pressed=true],:has(:checked)) {
+      background:var(--trip-key);color:var(--trip-label);border-color:var(--trip-shadow);
+      box-shadow:var(--trip-depth);text-shadow:0 2px var(--trip-shadow);
+    }
+    &:is(:disabled,:has(:disabled)) {opacity:.68;cursor:default}
+    &:is(:focus-visible,:has(:focus-visible)) {outline:3px solid #ff9000;outline-offset:2px}
+    &:hover {filter:brightness(1.06)}
+  }
+  & > button {flex:1 1 auto}
+  & > button::before {
+    content:'';flex:none;width:26px;height:20px;
+    background:
+      linear-gradient(#332d59,#16132e) 14% 0/15% 59% no-repeat,
+      linear-gradient(#332d59,#16132e) 38% 0/15% 59% no-repeat,
+      linear-gradient(#332d59,#16132e) 86% 0/15% 59% no-repeat,
+      repeating-linear-gradient(to right,transparent 0 calc(20% - 1px),#49425d calc(20% - 1px) 20%),
+      linear-gradient(#dcd6f7,#fff);
+    border:2px solid #352f57;border-radius:5px;box-shadow:0 2px #161330,0 3px 4px #17092957;
+  }
+  & > button:nth-of-type(2)::before {
+    width:32px;height:32px;margin:-5px -3px;
+    background:url("/solfeo-kids/worlds/consola-corcheita.webp") 50% 0/300% 200% no-repeat;
+    filter:hue-rotate(280deg) drop-shadow(0 1px 1px #3e126444);
+    border:none;box-shadow:none;transform:rotate(15deg);
+  }
+  & > select {min-height:38px;max-width:100%;color:#252044;background-color:#fff9e8}
+  & [role=status] {flex-basis:100%;font-size:14px}
+}
+[data-reader-world] [data-reader-timbre] [data-compact-sound] > button {min-width:clamp(114px,14cqw,167px)}
+[data-reader-world] [data-reader-timbre] [data-compact-sound] {position:relative}
+[data-reader-world] [data-reader-timbre] [data-compact-sound]:not(:has(select)) {
+  &::before,&::after {
+    content:'';position:absolute;top:calc(50% - 14px);right:calc(100% + 9px);
+    width:41px;height:30px;pointer-events:none;
+    background:var(--trip-decor,linear-gradient(24deg,#2e8535 32%,#d1f867 36%,#73c42e 40%,#dfff83));
+    clip-path:var(--trip-shape,polygon(0 38%,35% 43%,75% 76%,42% 38%,35% 0,73% 23%,100% 100%,36% 86%,12% 68%));
+    filter:drop-shadow(0 1px 2px #1138226b);
+  }
+  &::after {left:calc(100% + 9px);right:auto;transform:scaleX(-1)}
+}
+[data-reader-world]:is([data-reader-world=reef],[data-reader-world=depths]) {
+  --trip-decor:radial-gradient(circle at 74% 60%,#fff 2px,#61f5ee77 4px,#adfffd 8px,transparent 9px),
+    radial-gradient(circle at 30% 24%,white 1px,#55e0ee88 4px,#dcffff 6px,transparent 7px),
+    radial-gradient(circle at 31% 75%,white 1px,#7af5ff88 3px,#ecffff 4px,transparent 5px);
+  --trip-shape:none;
+}
+[data-reader-world]:is([data-reader-world=core],[data-reader-world=crystals]) {
+  --trip-decor:linear-gradient(50deg,#e95513,#ffe631 50%,#fa7534 55%,#ffa638);
+  --trip-shape:polygon(0 28%,52% 65%,39% 0,89% 44%,100% 100%,33% 92%);
+}
+[data-reader-world]:is([data-reader-world=sky],[data-reader-world=planets],[data-reader-world=galaxy]) {
+  --trip-decor:repeating-linear-gradient(transparent 0 6px,var(--trip-cap) 6px 9px);
+  --trip-shape:polygon(36% 0,100% 0,100% 100%,33% 100%,0 50%);
+}
+@media (max-width:660px) {
+  [data-reader-world] fieldset:is([data-compact-sound],[data-note-sound]) {
+    gap:5px;padding:5px 5px 7px;
+    & > :is(button,label){padding:6px 8px;font-size:14px;gap:5px;min-height:41px}
+  }
+  [data-reader-world] [data-reader-timbre] [data-compact-sound] > button{min-width:0}
+  [data-reader-world] [data-reader-timbre] fieldset::before,
+  [data-reader-world] [data-reader-timbre] fieldset::after{display:none}
+}
+@media (max-width:360px) {
+  [data-reader-world] [data-reader-timbre] fieldset button::before{display:none}
+}
+
+/* Page jumps and floating tools are portalled. Keep the console's bevel and vary its finish. */
+[data-reader-panel][data-reader-world] {
+  --reader-deep:var(--trip-key);
+  --shell:var(--trip-ink);
+  --console-paper: linear-gradient(#fffef7,#fff5d9 67%,#f4e0bf) padding-box,var(--trip-metal) border-box;
+  --console-rim:inset 0 0 0 1px var(--trip-rail),inset 0 0 0 3px var(--trip-cap),
+    inset 0 0 9px 4px #a4752533,0 0 0 1px var(--trip-rail),0 4px var(--trip-rail),0 6px 6px #19103042;
+}
+[data-reader-panel=pages][data-reader-world] .cf-page-heading {
+  box-shadow:var(--trip-depth);text-shadow:0 2px var(--trip-shadow)
+}
+[data-reader-world] .cf-book-bar[data-book-controls]:has(.cf-book-tools) {
+  --console-paper:linear-gradient(#fffdf4,#fff3d6 52%,#f4dfbe) padding-box,var(--trip-metal) border-box;
+  --console-rim:inset 0 0 0 1px var(--trip-rail),inset 0 0 0 3px var(--trip-cap),
+    inset 0 0 8px 3px #aa67302e,0 0 0 1px var(--trip-rail),0 4px var(--trip-rail),0 6px 6px #14102938;
+}
+
+/* The sound selector and the illustrated keyboard share the same orchard backdrop. */
+[data-kids-course][data-reader-world] [data-reader-content]:has([data-presentation=sounds]) {
+  background:linear-gradient(to bottom,transparent clamp(300px,36cqw,480px),var(--clearing) clamp(405px,46cqw,625px)),
+    linear-gradient(#12362968,#10362a11),var(--vista) center 63% / cover;
+  border-radius:18px;
+  & [data-first-garden][data-presentation=sounds] {
+    background:transparent!important;box-shadow:none;border:0;overflow:visible;
+  }
+  & [data-first-garden][data-presentation=sounds] [data-world-content] {
+    padding-top:15px;max-width:none;
+    &::before{content:none}
+    & > div:first-child{
+      min-height:34px;border-radius:10px 16px;transform:rotate(-.8deg);position:relative;
+      --sign-padding:clamp(16px,8cqw,79px);
+      --rope-inset:calc(var(--sign-padding) - 17px);
+      padding:6px var(--sign-padding);
+      border:2px solid #ffda71;box-shadow:var(--trip-depth);background:var(--trip-key);
+      color:#fff19a;text-shadow:0 2px var(--trip-shadow);font:700 clamp(11px,1.3cqw,15px)/1.28 var(--trip-face);
+      letter-spacing:.045em;max-width:100%;text-wrap:balance;
+      &::before,&::after{
+        content:'';position:absolute;bottom:50%;left:var(--rope-inset);width:6px;height:54px;
+        border-radius:6px;transform-origin:bottom;transform:rotate(29deg);
+        background:repeating-linear-gradient(40deg,#ae5618 0,#ffda83 2px,#eea346 4px);
+        box-shadow:0 -2px 0 1px #7a3f1d,0 2px 0 1px #e5a13a,0 3px 0 2px #743f13;
+      }
+      &::after{left:auto;right:var(--rope-inset);transform:rotate(-29deg);height:49px}
+    }
+    & > h2{
+      margin:10px auto 13px;font:700 clamp(26px,4.2cqw,48px)/1.16 var(--trip-face);color:white;
+      -webkit-text-stroke:.096em #15342f;paint-order:stroke fill;letter-spacing:-.02em;
+      text-shadow:0 .075em #15342f,0 .14em .19em #13082c92;
+      & span{color:var(--trip-accent)}
+    }
+    & > h2+p{
+      display:flex;align-items:center;gap:9px;max-width:min(98%,930px);width:fit-content;
+      color:var(--trip-ink);background:var(--trip-paper);box-shadow:0 3px #8f4919,0 5px 8px #43220c55;
+      border:3px solid #dd9435;border-radius:15px;padding:8px 16px;
+      font:800 clamp(15px,1.55cqw,18px)/1.36 var(--story-body,system-ui);
+      & svg {flex:none;color:#008063}
+    }
+    & [data-sound-friends] {
+      margin:clamp(40px,4.5cqw,58px) auto 26px;
+      border:2px solid var(--trip-rail);background:var(--trip-metal);box-shadow:var(--trip-casing);
+      & button {box-shadow:inset 0 3px #fff7,inset 0 -5px #49270326,0 3px #844b23}
+    }
+  }
+}
+[data-kids-course][data-reader-world] [data-world-banner] > div > span:has([data-vehicle]):not(:has([data-vehicle=plane])) {
+  background:var(--trip-key);box-shadow:var(--trip-depth);border-color:#ffdb75;color:#fff19c;
+}
+[data-kids-course][data-reader-world] .cf-book-bar[data-book-controls]:has(.cf-book-tools) .cf-pages > [aria-haspopup=menu] {
+  color:white;background:var(--trip-key);border-color:var(--trip-shadow);box-shadow:var(--trip-depth);
+}
+@container (max-width:700px) {
+  [data-reader-world][data-kids-course] [data-reader-content]:has([data-presentation=sounds]) [data-first-garden][data-presentation=sounds] [data-world-content]>div:first-child {
+    transform:none;padding-inline:12px;
+    &::before,&::after {display:none}
+  }
+}
+
+[data-kids-course][data-reader-world] [data-first-garden]:is([data-presentation=adventure],[data-presentation=module]) [data-world-content] > div:first-child {
+  background:var(--trip-key);
+  border:2px solid #ffda77;
+  box-shadow:var(--trip-depth);
+  color:var(--trip-label);
+  text-shadow:0 1px var(--trip-shadow);
+}

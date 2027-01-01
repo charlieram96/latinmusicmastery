@@ -1,5 +1,7 @@
 'use client'
 
+import { useReaderPanel } from '@/components/course/illustrated-reader'
+
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react'
 import { Headphones, Pause, Play, Square, Settings2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -29,6 +31,7 @@ export function LessonNarration({target, resetKey, language, onStart, showToolNa
   target?: RefObject<HTMLElement | null>; resetKey: string | number; language?: string; onStart?: () => void
 }) {
   const {locale} = useTranslation(), es = locale === 'es', lang = language ?? locale
+  const panel = useReaderPanel('narration')
   const anchor = useRef<HTMLDivElement>(null)
   const [voices,setVoices] = useState<SpeechSynthesisVoice[]>([])
   const [selected,setSelected] = useState(''), [rate,setRate] = useState(1)
@@ -147,7 +150,7 @@ export function LessonNarration({target, resetKey, language, onStart, showToolNa
       <span className="w-9 text-xs tabular-nums text-muted-foreground" aria-hidden="true">{progress}%</span>
     </div>}
     <Popover><PopoverTrigger asChild><Button data-console-key="settings" type="button" size="icon" variant="ghost" aria-label={es?'Ajustes de narración':'Narration settings'} title={es?'Ajustes de narración':'Narration settings'}><Settings2 size={15}/>{showToolNames && <span className="cf-tool-name">{es?'Ajustes':'Settings'}</span>}</Button></PopoverTrigger>
-      <PopoverContent side="top" align="start" className="z-[250] w-80 max-w-[90vw] space-y-3">
+      <PopoverContent {...panel} collisionPadding={panel ? 12 : undefined} side="top" align="start" className="z-[250] w-80 max-w-[90vw] space-y-3">
         <h3 className="font-semibold">{es?'Escuchar la lección':'Listen to lesson'}</h3>
         {voice&&<p className="text-xs text-muted-foreground">{voice.name} · {voice.lang}</p>}
         <label className="flex items-center gap-2 text-sm">{es?'Velocidad':'Speed'}<select value={rate} onChange={e=>{stop();setRate(Number(e.target.value));savePreference(voice?.voiceURI || "male",Number(e.target.value))}} className="rounded border bg-background p-1">{[.8,.9,1,1.1,1.2].map(r=><option key={r} value={r}>{r}×</option>)}</select></label>

@@ -2,6 +2,7 @@
 import {createContext, useContext, useId, useCallback, useState, type ReactNode} from 'react'
 import {useTranslation} from '@/components/language-provider'
 import type { CourseSound } from '@/lib/solfeo/vocal-playback'
+import {IllustratedReader} from '@/components/course/illustrated-reader'
 import {useCourseVoice} from './aurielle-provider'
 import {RegisterLessonPlayer} from './use-live-sound'
 import {earTimbres} from '@/lib/solfeo/ear-timbres'
@@ -27,7 +28,21 @@ export function LessonSoundChoice({names,sound:override, onChange:change, maleAv
  const sound=locked?'piano':override??(course.voice?course.singer:'piano')
  const onChange=override===undefined?course.choose:change
  const name=useId()
- const picker=<fieldset data-narration-ignore className="flex min-w-0 max-w-full flex-wrap items-center gap-1 rounded-xl border border-primary/70 bg-background p-1 text-sm text-foreground">
+ const compact=!!useContext(IllustratedReader) && !override && !course.enableVoices
+ // Keep the two primary timbres in the activity bar, with the singer beside the active voice.
+ if(compact&&!digital)return <><fieldset data-compact-sound="" data-narration-ignore>
+  <legend className="sr-only">{es?'Sonido de las notas':'Note sound'}</legend>
+  <button type="button" aria-pressed={sound==='piano'} onClick={()=>onChange?.('piano')}>{es?'Piano digital':'Digital piano'}</button>
+  <button type="button" aria-pressed={sound!=='piano'} disabled={locked||!onChange} onClick={()=>onChange?.(course.singer)}>{es?'Voz humana':'Human voice'}</button>
+  {sound!=='piano'&&<select aria-label={es?'Voz cantada':'Singing voice'} value={sound} onChange={e=>onChange?.(e.target.value==='liam'?'liam':'aurielle')}>
+    <option value="aurielle">{es?'Femenina':'Female'}</option>
+    {maleAvailable&&<option value="liam">{es?'Masculina':'Male'}</option>}
+  </select>}
+  {sound!=='piano'&&course.unavailable&&<span role="status">{es?'No se pudo cargar la voz. Inténtalo de nuevo o elige Piano.':'Could not load the voice. Try again or choose Piano.'}</span>}
+ </fieldset>
+ {names}
+ </>
+ const picker=<fieldset data-note-sound="" data-narration-ignore className="flex min-w-0 max-w-full flex-wrap items-center gap-1 rounded-xl border border-primary/70 bg-background p-1 text-sm text-foreground">
   <legend className="sr-only">{es?'Sonido de las notas':'Note sound'}</legend>
   {choices.map(([value,spanish,english])=>{
    const singing=value!=='piano'
@@ -80,7 +95,7 @@ export function SoundPickerForPlayers({enabled,children}:{enabled:boolean;childr
  },[])
  const active=enabled && !!choose
  return <RegisterLessonPlayer.Provider value={active?register:null}>
-   {active && players>0 && <div className="flex flex-wrap items-center justify-center gap-3 py-2"><LessonSoundChoice/></div>}
+   {active && players>0 && <div data-reader-timbre="" className="flex flex-wrap items-center justify-center gap-3 py-2"><LessonSoundChoice/></div>}
    {children}
  </RegisterLessonPlayer.Provider>
 }
