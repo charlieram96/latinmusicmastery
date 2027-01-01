@@ -1,0 +1,371 @@
+/* A single landscape owns the entire activity, including its listening controls.
+   Keep the separate paper of scores, facsimiles and drawing surfaces intact. */
+[data-kids-course][data-reader-world] {
+  --field-view:var(--landscape,var(--story-view,var(--vista,url('/solfeo-kids/worlds/pradera.webp'))));
+  --paper-light:color-mix(in srgb,var(--clearing,#faffee) 93%,transparent);
+  --paper-edge:color-mix(in srgb,var(--clearing,#faffee) 45%,transparent);
+  --reader-view:linear-gradient(90deg,var(--paper-edge),var(--paper-light) 23% 77%,var(--paper-edge)),
+    var(--field-view) center/cover no-repeat;
+  & [data-expedition-activity] {
+    --field-view:var(--landscape,var(--story-view,var(--vista,url('/solfeo-kids/worlds/pradera.webp'))));
+    --reader-view:linear-gradient(90deg,var(--paper-edge),var(--paper-light) 23% 77%,var(--paper-edge)),
+      var(--field-view) center/cover no-repeat;
+    --edge:0px;
+    --pad:0px;
+  }
+  /* The class and activity already appear in the persistent header. */
+  & [data-expedition-activity] > [data-world-banner] {display:none}
+  & [data-expedition-activity] > [data-world-banner] ~ :not(style,script,[hidden],[data-practice-tools]) {
+    --rim:0px;--rim-top:0px;--rim-bottom:0px;--rim-base:0px;
+    border-radius:0;box-shadow:none;margin-top:0!important;
+    &::before,&::after {content:none}
+  }
+  & [data-expedition-activity] > [data-lesson-workspace],
+  & [data-expedition-activity] [data-lesson-workspace] article:has(>[data-reader-content]) {
+    padding:0!important;border-radius:0;box-shadow:none;border:0;
+  }
+  & [data-expedition-activity] [data-reader-content]>div:has([data-first-garden]) {
+    background:transparent!important;border:0;box-shadow:none;border-radius:0;
+  }
+  & :is([data-reader-content],[data-illustrated-practice],[data-quiz-root],[data-pitch-dictation]) {
+    background:var(--reader-view);
+    border:0;box-shadow:none;border-radius:0;
+  }
+  & [data-reader-content] {scroll-padding-block:14px 34px}
+  /* Practice can mount a sound picker before the exercise or start card.
+     Paint the parent so the join stays invisible when the picker appears. */
+  & [data-expedition-activity]:is([data-expedition-activity=exercise],[data-expedition-activity=quiz],[data-expedition-activity=dictation],[data-expedition-activity=exam]) {
+    background:var(--reader-view);
+    & > :is(section,[data-quiz-root],[data-illustrated-practice],[data-lesson-start],[data-pitch-dictation],div:has(>[data-compact-sound])) {
+      background:transparent!important;border:0;box-shadow:none;border-radius:0;margin-top:0;
+    }
+    & [data-lesson-start] {
+      background:transparent!important;border:0;border-radius:0;box-shadow:none;
+      min-height:clamp(380px,calc(100cqh - 114px),860px);
+    }
+    & > [data-lesson-start] {min-height:clamp(380px,calc(100cqh - 12px),900px)}
+    & [data-lesson-start] :is(h2,p) {color:var(--kid-ink)}
+    & [data-first-garden]:not([data-history]), & [data-manual-practice], & [data-world-game] {
+      background:transparent!important;border:none;box-shadow:none;
+    }
+    & > :is([data-practice-tools],div:has(>[data-book-controls])) {
+      margin:0!important;max-width:100%!important;
+      background:linear-gradient(transparent,var(--paper-light) 35%);
+    }
+    &:has(>section [data-lesson-start]),&:has(>[data-lesson-start]) {
+      display:flex;flex-direction:column;
+      & > section:has([data-lesson-start]) {display:flex;flex-direction:column;flex:1 0 auto}
+      & [data-lesson-start] {flex:1 0 auto;width:100%}
+    }
+  }
+  & [data-expedition-activity] [data-lesson-start]>div {
+    background:transparent;box-shadow:none;border:0;
+  }
+  & [data-expedition-activity=exam] {
+    & > div:has([data-quiz-root]),& [data-quiz-root] {
+      background:transparent!important;box-shadow:none;border:none;
+    }
+    & > div:has([data-quiz-root]) > p {color:var(--kid-ink);text-shadow:0 0 8px var(--clearing)}
+  }
+  & [data-reader-content] [data-lesson-start][data-book-cover] {
+    & > div :is(h2,p,dl) {color:var(--kid-ink)}
+    & > figure {
+      background:radial-gradient(ellipse at center,#1c2c5c 10%,#1c2c5ce0 39%,transparent 71%);
+      margin:0;box-shadow:none;border:none;
+      &::before,&::after {content:none}
+    }
+    & figcaption h3 {text-shadow:0 2px 4px #101635,0 0 10px #101635}
+  }
+  &[data-world=galaxy] [data-expedition-activity] [data-reader-content] [data-book]>div:first-child:has(>h2) {
+    border:0;background:none;box-shadow:none;
+    & > :is(h2,span) {color:var(--paint);text-shadow:none}
+  }
+  & [data-lesson-first-frame] [data-reader-content]:has([data-presentation=adventure]) {
+    padding:0;
+    background:linear-gradient(95deg,var(--clearing) 3%,var(--sunlight) 39%,transparent 72%),
+      var(--field-view) 65% center/cover no-repeat;
+    & [data-first-garden][data-presentation=adventure],& [data-presentation=adventure] [data-world-content] {
+      background:transparent!important;
+    }
+    & [data-presentation=adventure] [data-world-content] {
+      min-height:clamp(390px,48cqw,660px);
+    }
+    @container (max-width:670px) {
+      background:linear-gradient(var(--clearing),var(--sunlight) 27%,transparent 58%,var(--paper-edge) 85%),
+        var(--field-view) 62% center/cover no-repeat;
+    }
+  }
+  & :is([data-reader-content],[data-illustrated-practice],[data-quiz-root]) :is([data-pitch-dictation],[data-quiz-root],[data-adventure-book],[data-manual-practice],[data-world-game]),
+  & [data-first-garden][data-presentation=activity]:not([data-history]):not(:has([data-history-book])) {
+    background:transparent!important;border:0;box-shadow:none;border-radius:0;
+  }
+  & [data-first-garden][data-presentation]:not([data-history]) {
+    border-radius:0;box-shadow:none;border:0;
+  }
+  & :is([data-reader-content],[data-illustrated-practice],[data-quiz-root]):has([data-lesson-start]) {
+    background:var(--reader-view);
+    & [data-lesson-start] {background:transparent!important;box-shadow:none;border:none;border-radius:0}
+  }
+  & [data-lesson-first-frame] [data-reader-content]:has([data-presentation=sounds]) {
+    padding:0;border-radius:0;
+    background:linear-gradient(#15382e48,transparent 42%,var(--paper-edge) 77%,var(--clearing)),
+      var(--field-view) center/cover no-repeat;
+    & [data-world-content] section:has(>[data-sound-friends]) {
+      background:transparent!important;box-shadow:none;border:none;
+      max-width:none;padding:0;margin:18px auto 8px;justify-items:center;gap:10px;
+      & > [role=group] {justify-content:center;max-width:100%}
+      & > [role=group] > button {background:var(--trip-paper);color:var(--trip-ink);box-shadow:var(--trip-depth)}
+      & > [role=group] > button:first-of-type {background:var(--trip-gold)}
+      & > p {
+        text-align:center;color:#1e1946;font-weight:750;
+        padding:2px 6%;background:linear-gradient(90deg,transparent,#fff9dfeb 10% 90%,transparent);
+      }
+      & > [data-sound-friends] {width:100%;margin:clamp(25px,4cqw,60px) auto 10px}
+    }
+  }
+  & [data-lesson-first-frame] [data-reader-content]:has([data-flowering-history],[data-history-book],[data-meadow-scale],[data-bloom-row],[data-meadow-choices]) {
+    padding:0;background:var(--leaves);
+  }
+  & [data-expedition-activity]:has([data-flowering-history],[data-history-book],[data-meadow-scale],[data-bloom-row],[data-meadow-choices]) {
+    & > [data-world-banner]+:not(style,script,[hidden]) {width:100%;max-width:100%!important;margin:0!important;padding:0}
+    & [data-lesson-workspace],& article[data-book-page] {padding:0;min-height:0}
+    & [data-first-garden]:has([data-bloom-row],[data-meadow-choices]) {
+      padding:0;min-height:0;height:auto;background:transparent;
+      & [data-world-content] {width:100%;max-width:none;margin:0;padding:0;display:block}
+      & [data-world-content]>div:first-child {display:none}
+      & > [data-motion-toggle] {position:relative;left:auto;bottom:4px;transform:none;display:block;margin:0 auto}
+    }
+  }
+}
+
+/* The wooden signs are in the meadow painting, so they and their actual radio
+   buttons share a coordinate system. The player and teacher tools stay in flow. */
+[data-kids-course][data-reader-world] [data-first-garden]:has([data-meadow-scale]) {
+  & [data-world-content]>h2 {display:none}
+  & [data-meadow-scale] {
+    --garden-view:url('/solfeo-kids/worlds/jardin-silabas.webp');
+    position:relative;isolation:isolate;container-type:inline-size;
+    background:var(--garden-view) top center / 100% auto no-repeat,var(--leaves);
+    text-align:left;color:#221e42;
+    &::before {content:'';display:block;padding-top:51.3%}
+    & > details {position:relative;inset:auto;width:96%;margin:8px auto;color:var(--kid-ink)}
+  }
+  & [data-meadow-heading] {
+    position:absolute;left:6%;top:1.9cqw;width:76%;text-align:left;
+    text-shadow:0 0 .4em white,0 0 .55em #fffce9;
+    & h2 {font:700 4.45cqw/1.08 var(--trip-face);color:#074d37;text-shadow:0 .06em #fff4bc;letter-spacing:-.02em;margin:0}
+    & p {font:800 1.63cqw/1.24 var(--story-body);color:#221e42;margin:.55cqw 0 0}
+  }
+  & [data-meadow-guide] {
+    position:absolute;top:24cqw;left:1.3%;width:20%;height:21cqw;cursor:pointer;
+    background:transparent;box-shadow:none;border:0;border-radius:40%;
+    & span {
+      position:absolute;bottom:99%;left:12%;width:108%;border-radius:50% / 43%;
+      padding:1cqw 1.5cqw;font:640 1.55cqw/1.14 var(--trip-face);
+      background:linear-gradient(white,#fff3c4);box-shadow:0 .25cqw .35cqw #31210450;
+      text-align:center;text-wrap:balance;color:#221d40;
+      &::before {content:'';position:absolute;bottom:-.7cqw;left:34%;width:1.45cqw;height:1cqw;background:#fff3c4;clip-path:polygon(0 100%,25% 0,100% 0)}
+    }
+  }
+  & [data-meadow-listen] {
+    display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
+    padding:10px 12px 6px;gap:10px;color:var(--kid-ink);background:var(--leaves);
+    & > button {
+      height:auto;min-height:44px;white-space:normal;line-height:1.2;
+      padding:8px 20px;border-radius:16px;color:#321944;font:640 clamp(15px,1.58cqw,22px)/1.17 var(--trip-face);
+      border:1px solid #ee960b;background:var(--trip-gold);box-shadow:inset 0 2px #fff8,0 3px #a85519;
+    }
+    & fieldset[data-note-sound] {
+      position:absolute;left:27.95%;top:16.45cqw;width:39.75%;height:5.36cqw;
+      display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+      border:0;border-radius:0;padding:0;gap:1.05cqw;box-shadow:none;background:none;
+      & label {
+        min-height:0;min-width:0;width:100%;height:100%;text-align:center;text-wrap:balance;
+        color:#241838;text-shadow:0 1px #fff7cd;
+        background:transparent;box-shadow:none;border:0;border-radius:4cqw;padding:.2cqw .7cqw;
+        font:670 1.43cqw/1.04 var(--trip-face);gap:0;
+        & svg {display:none}
+        &:has(input:checked) {box-shadow:inset 0 0 0 .22cqw #f80,0 0 0 .16cqw #fff8aa,0 0 1cqw .42cqw #ffea00;background:#fff38b55}
+        &:has(input:disabled) {flex-direction:column;opacity:1;color:#634627;cursor:default}
+        & span {font-size:.78em;line-height:1}
+        &:hover {background-color:#ffffc944}
+        &:has(:focus-visible) {outline:3px solid #4a3086}
+      }
+    }
+  }
+  & [data-meadow-tip] {
+    margin:0;padding:7px 4% 2px;background:var(--leaves);color:var(--kid-ink);text-align:center;
+    font:610 clamp(14px,1.45cqw,20px)/1.3 var(--trip-face);
+  }
+  & [data-bloom-row] {position:absolute;right:2%;top:26cqw;width:76%;height:23cqw}
+}
+
+/* The first six petals and their stems use the hand-placed centers of Guido's
+   flowers. Si and the octave share the blue flower's stem with new centers. */
+[data-kids-course] [data-world-content] [data-bloom-row] {
+  display:grid;grid-template-columns:repeat(8,1fr);align-items:end;
+  container-type:inline-size;filter:drop-shadow(0 .4cqw .29cqw #23450063);
+  &::before {
+    content:'';pointer-events:none;position:absolute;bottom:0;left:0;width:75%;
+    aspect-ratio:3;background:url('/solfeo-kids/worlds/flores-guido.webp') center/100% 100% no-repeat;
+  }
+  & button {
+    position:relative;isolation:isolate;display:block;aspect-ratio:1/2;width:100%;min-width:0;
+    cursor:pointer;color:#211944;background:transparent;box-shadow:none;
+    border:none;padding:0;margin:0;border-radius:44%;text-align:center;
+    & strong {
+      position:absolute;display:grid;place-items:center;left:var(--petal-x,50%);top:var(--petal-y);
+      transform:translate(-50%,-50%);width:73%;aspect-ratio:1;
+      font:690 4.18cqw/1 var(--trip-face);letter-spacing:-.03em;
+      text-shadow:0 .05em #fff9;border-radius:50%;
+    }
+    &:nth-child(1){--petal-y:50%;--petal-x:54%}
+    &:nth-child(2){--petal-y:45%;--petal-x:52%}
+    &:nth-child(3){--petal-y:40%}
+    &:nth-child(4){--petal-y:35.5%;--petal-x:48%}
+    &:nth-child(5){--petal-y:31%;--petal-x:47%}
+    &:nth-child(6){--petal-y:27.5%;--petal-x:46%}
+    &:nth-child(n+7) {
+      --petal-x:45%;--petal-y:27.5%;--petal:#b36cf4;--base:#6a2aa2;
+      background:url('/solfeo-kids/worlds/flores-guido.webp') right bottom/614.3% 100% no-repeat;
+      border-radius:0;aspect-ratio:1/2.16;
+      & strong {background:radial-gradient(circle at 26% 14%,white 1%,var(--petal) 17% 52%,var(--base));box-shadow:inset 0 -.1em .21em var(--base)}
+    }
+    &:nth-child(8){aspect-ratio:1/2.32;--petal:#ff6472;--base:#c31329}
+    &:is([aria-pressed=true],:hover,:focus-visible) strong {
+      outline:solid .39cqw #fffde0;box-shadow:0 0 .55cqw .55cqw #ff9a19,0 0 1.7cqw 1cqw #fffb77;
+    }
+    &[aria-pressed=true] strong {background:var(--trip-gold);color:#3c1852}
+    &:focus-visible {outline:3px solid #5d357d}
+  }
+  &[data-bloom-row=letters] {
+    grid-template-columns:repeat(7,1fr);
+    &::before {width:85.714%}
+    & button strong {font-size:4.82cqw}
+  }
+}
+
+/* The neighbouring two discoveries use the same meadow all the way from
+   the instrument selector to the grass beneath the flowers. */
+[data-kids-course][data-reader-world] [data-lesson-first-frame] [data-reader-content]:has([data-bloom-row=letters],[data-meadow-choices]) {
+  --view-height:clamp(474px,54cqw,860px);
+  background:linear-gradient(transparent calc(var(--view-height) - 72px),var(--leaves) var(--view-height)),
+    url('/solfeo-kids/worlds/pradera.webp') 67% 0 / cover no-repeat,var(--leaves);
+  color:#211e46;
+  & [data-first-garden][data-presentation=activity] [data-world-content] {
+    position:relative;padding:1.2cqw 4.8% 0;
+    text-align:left;color:#211e46;
+    & > h2 {
+      font:700 clamp(26px,3.85cqw,62px)/1.1 var(--trip-face);letter-spacing:-.023em;
+      color:#084c3c;text-shadow:0 .045em #fff4bc,0 0 .4em #fff7c1;
+      margin:0;max-width:70%;text-wrap:balance;
+    }
+    & > h2+p {
+      text-align:left;width:fit-content;max-width:65%;
+      color:#211e46;font:800 clamp(15px,1.68cqw,24px)/1.3 var(--story-body);
+      margin:.65cqw 0 0;text-shadow:0 0 .3em #fff,0 0 .65em #fff;
+    }
+    & > aside {
+      position:absolute;left:2%;top:11.6cqw;width:21%;margin:0;max-width:none;
+      flex-direction:column-reverse;align-items:center;gap:0;
+      & > button:has([data-expression]) {width:76%;height:16cqw;animation:none}
+      & > button [data-expression] {width:100%;height:100%;filter:drop-shadow(0 .55cqw .25cqw #31410050)}
+      & > p[data-travel-note] {
+        display:block;max-width:100%;margin:0;padding:1.05cqw 1.2cqw!important;
+        text-wrap:balance;text-align:center;font:600 1.36cqw/1.16 var(--trip-face);
+        color:var(--kid-ink);background:linear-gradient(white,#fff2bf);border:2px solid #ffedbb;
+        border-radius:3cqw;box-shadow:0 .23cqw .3cqw #4023154d;
+        & > [aria-hidden],&::before,&::after {display:none}
+      }
+    }
+    & [data-bloom-row=letters] {position:relative;margin:3.8cqw 0 1.2cqw auto;width:80%}
+    & > p[role=status],& [data-sound]+p {
+      text-align:center;margin:.6cqw auto 0;max-width:100%;width:fit-content;
+      color:#173933;font:650 clamp(16px,1.65cqw,24px)/1.3 var(--trip-face);
+      background:transparent;min-height:0;box-shadow:none;padding:.3em;
+      text-shadow:0 0 .24em white,0 0 .6em white,0 .02em #fff;
+    }
+    & [data-sound]+p {color:#20183d;background:linear-gradient(90deg,transparent,#fff8daee 9% 91%,transparent);padding:.5em 4%;margin-left:20%}
+    &:has([data-meadow-choices])>p[role=status] {width:80%;margin-left:auto;margin-right:0}
+    & [data-sound] {height:4.8cqw;margin:1.5cqw 0 1.2cqw 20%;padding:0;gap:.35cqw}
+  }
+  & [data-meadow-choices] {
+    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.1cqw;width:80%;margin:7cqw 0 0 auto;
+    & button {
+      position:relative;isolation:isolate;background:none;border:0;box-shadow:none;
+      display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:.7cqw;
+      color:#421e0a;font:650 1.65cqw/1.1 var(--trip-face);cursor:pointer;
+      min-width:0;padding:0 0 5.1cqw;
+      & > span {margin:0;font-size:4.8cqw;line-height:1.2;filter:drop-shadow(0 .23cqw .09cqw #4213005c)}
+      &::before {
+        content:'';position:absolute;top:5.45cqw;left:0;right:0;height:4.1cqw;z-index:-1;
+        background:var(--trip-metal);box-shadow:var(--trip-casing);border:2px solid #b76f28;border-radius:2.2cqw;
+      }
+      &::after {
+        content:'';position:absolute;left:17%;right:17%;bottom:0;height:4.65cqw;z-index:-2;
+        background:radial-gradient(ellipse at 30% 93%,#aee941 3%,#4c9515 19%,transparent 21%),
+          radial-gradient(ellipse at 65% 99%,#59a90f 14%,#306812 27%,transparent 29%),
+          linear-gradient(90deg,#864214,#d79238 52%,#9b5219) center/25% 100% no-repeat;
+        filter:drop-shadow(.25cqw .21cqw .12cqw #25430069);
+      }
+      &:is([aria-pressed=true],:focus-visible)::before {outline:.35cqw solid #ffec65;box-shadow:0 0 1.6cqw #fff345;background:var(--trip-gold)}
+    }
+  }
+  & details {color:var(--kid-ink)}
+}
+
+@container (max-width:760px) {
+  [data-kids-course][data-reader-world] [data-first-garden] [data-world-content] [data-meadow-scale] {
+    --rise-top:max(33cqw,132px);
+    background:linear-gradient(#fffbe6 0%,#f4fbd1 50%,#b9e97e);
+    &::before {
+      padding-top:calc(var(--rise-top) + 54cqw);
+      background:var(--garden-view) bottom center/100% auto no-repeat;
+      mask-image:linear-gradient(transparent var(--rise-top),black calc(var(--rise-top) + 6cqw));
+    }
+    & [data-meadow-heading] {
+      top:0;left:0;width:100%;text-align:center;padding:3cqw 3% 0;
+      & h2 {font-size:clamp(23px,5.6cqw,38px)}
+      & p {font-size:clamp(14px,3.1cqw,20px);margin:1.3cqw 0 0}
+    }
+    & [data-meadow-guide] {
+      left:0;width:22%;height:23cqw;top:calc(var(--rise-top) + 21.5cqw);z-index:1;
+      & span {
+        top:calc(-21.5cqw - 35px);bottom:auto;left:4cqw;width:92cqw;border-radius:4cqw;
+        padding:.85cqw 1.5cqw;font-size:clamp(12px,3cqw,17px);line-height:1.2;
+        &::before {display:none}
+      }
+    }
+    & [data-bloom-row] {top:calc(var(--rise-top) + 23cqw);height:28cqw;width:78%;right:1%}
+    & [data-meadow-listen] fieldset[data-note-sound] {
+      left:0;top:var(--rise-top);width:100%;height:33cqw;
+      padding:8.4cqw 5.9% 12.5cqw;gap:2.2cqw;
+      background:var(--garden-view) 46.5% 29% / 222% auto no-repeat;
+      mask-image:linear-gradient(transparent,black 10%,black 87%,transparent);
+      & label {font-size:clamp(11px,3.12cqw,19px);line-height:1.02;border-radius:7cqw}
+    }
+  }
+  [data-kids-course][data-reader-world] [data-lesson-first-frame] [data-reader-content]:has([data-bloom-row=letters],[data-meadow-choices]) {
+    --view-height:680px;
+    background-position:center,54% bottom;
+    & [data-first-garden][data-presentation=activity] [data-world-content] {
+      padding:2cqw 2%;
+      & > h2, & > h2+p {max-width:100%;margin:0 auto 2cqw;text-align:center}
+      & > h2 {font-size:clamp(25px,5.6cqw,40px);text-shadow:0 2px #fffbc5,0 0 .3em #ffffb9}
+      & > aside {position:relative;inset:auto;flex-direction:row;width:95%;margin:2cqw auto}
+      & > aside > button:has([data-expression]) {width:23%;height:25cqw}
+      & > aside > p[data-travel-note] {font-size:clamp(14px,3.5cqw,19px);padding:2cqw 3cqw!important;border-radius:7cqw}
+      & [data-bloom-row=letters] {width:100%;margin:9cqw auto 5cqw}
+      & [data-meadow-choices] {
+        width:100%;gap:.8cqw;margin-top:8cqw;
+        & button {font-size:clamp(12px,3cqw,20px);line-height:1.07;padding-bottom:10cqw;gap:1.9cqw}
+        & button::before {top:9cqw;height:10cqw;border-radius:4cqw}
+        & button::after {height:8cqw}
+        & button>span {font-size:8cqw}
+      }
+      & [data-sound] {height:11cqw;margin:3cqw 0 0}
+      & [data-sound]+p {font-size:15px;margin-left:0}
+      &:has([data-meadow-choices])>p[role=status] {width:100%}
+    }
+  }
+}
