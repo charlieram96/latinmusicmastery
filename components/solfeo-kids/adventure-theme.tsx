@@ -14,6 +14,25 @@ export const adventureThemes = [
  {id:'stage',icon:'🎭',friends:['🎤','🎻','🥁'],decor:['⭐','🎵','🎺'],sky:'#fff0e5',ground:'#f4def0',es:'El teatro de las canciones',en:'The song theatre',missionEs:'Ensaya por frases. Une la música cuando estés preparado.',missionEn:'Rehearse in phrases. Join the music when you feel ready.'},
  {id:'detective',icon:'🔎',friends:['🦉','🐾','🔎'],decor:['🫧','🐠','🐚'],sky:'#e1f5f8',ground:'#e4edff',es:'Detectives del sonido',en:'Sound detectives',missionEs:'Escucha, recuerda y comprueba. Puedes escuchar otra vez.',missionEn:'Listen, remember and check. You can listen again.'},
 ] as const
-export type AdventureTheme = typeof adventureThemes[number]
+
+// These two stops follow the module displayed to the student, not its import ID.
+const crater = {
+  moduleEs:'El volcán del ritmo',moduleEn:'Rhythm volcano',
+  id:'core', icon:'🌋', friends:['🫧','🥁','🌋'], decor:['🔸','🔥','💎'],
+  sky:'#d9f6ff', ground:'#fff2d9', es:'El pulso del cráter', en:'The pulse of the crater',
+  missionEs:'Sigue el pulso con Corcheíta. Cuenta los tiempos y observa cómo se agrupan las figuras.',
+  missionEn:'Follow the beat with Corcheíta. Count the beats and see how the notes are grouped.'
+} as const
+const cavern = {
+  moduleEs:'El manto freático y la cueva de las melodías',moduleEn:'The aquifer and the melody cavern',
+  id:'crystals', icon:'💎', friends:['💎','🫧','🌋'], decor:['💧','🔥','🔶'],
+  sky:'#e4ebff', ground:'#f4ecff', es:'La cueva de los cristales', en:'The crystal cave',
+  missionEs:'Sigue el pulso y escucha cómo cambia la altura de los sonidos.',
+  missionEn:'Keep the beat and listen to the changes in pitch.'
+} as const
+export function mantleTheme(displayModule:number){
+  return displayModule===5 ? crater : displayModule===6 ? cavern : undefined
+}
+export type AdventureTheme = typeof adventureThemes[number] | typeof crater | typeof cavern
 export const AdventureThemeContext=createContext<AdventureTheme>(adventureThemes[0])
 export function useAdventureTheme(){return useContext(AdventureThemeContext)}

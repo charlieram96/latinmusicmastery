@@ -13,7 +13,7 @@ import { LessonNarration } from '@/components/lesson-narration/lesson-narration'
 import { CourseSequenceNavigation } from '@/components/solfeo/course-sequence-navigation'
 import {NoteStar} from './note-star'
 import { GardenFrame } from './first-garden'
-import { AdventureThemeContext, adventureThemes } from './adventure-theme'
+import { AdventureThemeContext, adventureThemes, mantleTheme } from './adventure-theme'
 import s from './module-welcome.module.css'
 import {bookText} from '@/lib/solfeo/book-translation'
 
@@ -28,8 +28,11 @@ export function ModuleWelcome({moduleNumber,displayModule=moduleNumber,startHref
  const music=useNoteDemonstration({bpm:140,metronome:false,countInBars:0,volume:.3})
  const playEntrance=()=>{void music.play([523.25,659.25,783.99,659.25,698.46,880,783.99,1046.5].map((frequency,index)=>({frequency,index,beats:index===7?1.5:.5})),{preview:true}).catch(()=>{})}
  const narration=useRef<HTMLDivElement>(null)
- const theme=adventureThemes[moduleNumber-1]??adventureThemes[0]
- const name=favorites?(es?'Escucha, lee y canta':'Listen, read and sing'):(es?theme.es:theme.en)
+ const moduleTheme=adventureThemes[moduleNumber-1]??adventureThemes[0]
+ const mantle=mantleTheme(displayModule)
+ const theme=mantle??moduleTheme
+ const sceneName=mantle?(es?mantle.moduleEs:mantle.moduleEn):(es?moduleTheme.es:moduleTheme.en)
+ const name=favorites?(es?'Escucha, lee y canta':'Listen, read and sing'):sceneName
  const officialTitle=bookText(headerContext.module,locale)
  const discoveries=favorites?[
   {icon:'🎵',title:es?'Tus lecciones favoritas':'Your favorite songs',text:es?'Elige una de las 50 partituras. Toca una nota para descubrir cómo suena.':'Pick one of the 50 scores. Tap a note to hear it.'},

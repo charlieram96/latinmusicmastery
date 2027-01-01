@@ -30,9 +30,21 @@ it('reserves the course cover and door story for module one; all later modules s
    expect(host.textContent).not.toContain('Historia de la puerta')
    expect(host.textContent).not.toContain('Portada del curso')
    expect(host.querySelector('h2')?.textContent).toBe(title)
-   expect(host.textContent).toContain(adventureThemes[moduleNumber-1].es)
+   const name=moduleNumber===5?'El volcán del ritmo':moduleNumber===6?'El manto freático y la cueva de las melodías':adventureThemes[moduleNumber-1].es
+   expect(host.textContent).toContain(name)
    expect(host.querySelector(`a[href="${href}"]`)).not.toBeNull()
   }
  }
  await act(async()=>root.unmount())
 })
+
+it.each([[4,5,'El volcán del ritmo'],[2,6,'El manto freático y la cueva de las melodías']] as const)(
+ 'follows displayed module %i → %i for imported lessons',async(moduleNumber,displayModule,name)=>{
+  const host=document.createElement('div'),root=createRoot(host)
+  const title='Módulo '+displayModule,href='?class=first'
+  await act(async()=>root.render(<ModuleWelcome moduleNumber={moduleNumber} displayModule={displayModule} startHref={href} lessons={['Primera clase']} headerContext={{courseTitle:'Solfeo',title,module:title}}/>))
+  expect(host.querySelector('h2')?.textContent).toBe(title)
+  expect(host.textContent).toContain(name)
+  expect(host.querySelector('a[href="?class=first"]')).not.toBeNull()
+  await act(async()=>root.unmount())
+ })

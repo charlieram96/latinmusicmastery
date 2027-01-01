@@ -2,6 +2,7 @@
 
 import { createContext, useContext, type CSSProperties, type ReactNode } from 'react'
 import s from './music-world.module.css'
+import m from './mantle.module.css'
 
 // The index is the module's position in the reader, independent of book imports.
 const destinations = [
@@ -34,8 +35,9 @@ export function WorldFrame({world, children, className, kids}:{
   world: World | null; children: ReactNode; className?: string; kids:boolean
 }) {
   const scene = world?.finale ? 11 : world?.number
+  const mantle=kids && (scene===5 || scene===6)
   return <MusicWorld.Provider value={world}>
-    <div className={world ? className+' '+s.world : className}
+    <div className={world ? className+' '+s.world+(mantle?' '+m.expedition:'') : className}
       data-kids-course={kids || undefined} data-world={scene && destinations[scene - 1]?.[0]}
       style={scene ? worldStyle(scene) : undefined}>
       {children}
