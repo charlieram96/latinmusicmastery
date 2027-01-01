@@ -27,7 +27,7 @@ export function StaffStory(){
  <div className={s.story}>
  <div className={s.picture} key={step}>
  <span className={s.roof} aria-hidden="true">🏡</span>
- <svg data-story-staff="" viewBox="0 0 640 260" role="img" aria-label={es?'Un pentagrama con cinco líneas y cuatro espacios interiores':'A staff with five lines and four interior spaces'}>
+ <svg viewBox="0 0 640 260" role="img" aria-label={es?'Un pentagrama con cinco líneas y cuatro espacios interiores':'A staff with five lines and four interior spaces'}>
  {step>=2&&Array.from({length:4},(_,i)=><g key={'space'+i}><rect x="100" y={180-i*40} width="440" height="40" fill={['#ffdb82','#a7ddd3','#b9cef5','#dcc1ed'][i]} opacity=".4"/>{step>=3&&<text x="570" y={205-i*40}>{i+1}</text>}</g>)}
  {Array.from({length:5},(_,i)=><g key={i}><path d={`M100 ${220-i*40}H540`} stroke="currentColor" strokeWidth="3"/>{step>=3&&<text x="65" y={225-i*40}>{i+1}</text>}</g>)}
  {step>=3&&<><text x="38" y="30">{es?'Líneas':'Lines'}</text><text x="545" y="30">{es?'Espacios':'Spaces'}</text></>}

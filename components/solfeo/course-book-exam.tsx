@@ -1,5 +1,4 @@
 'use client'
-import {useActivityStage} from '@/components/solfeo-kids/activity-stage'
 import {withExamDictation} from '@/lib/solfeo/pitch-dictation'
 import {CourseSequenceNavigation} from './course-sequence-navigation'
 import {useState} from 'react'
@@ -11,13 +10,12 @@ import {courseQuestions} from '@/lib/solfeo/course-assessment'
 import type {CourseBookLesson} from './first-document-lesson'
 export function CourseBookExam({book,headerContext}:{book:CourseBookLesson;headerContext?:LessonHeaderContext}){
  const {es,locale,t}=useBookTranslation(),[reference,setReference]=useState(0)
- const stageArt=useActivityStage('exam')
  const moduleNumber=book.displayModule??book.module
  const questions=withExamDictation(courseQuestions(book,locale),book.id,es,moduleNumber)
  const introduction=book.assessmentIntroduction?.[es?'es':'en']
    .replace(/Son 20 preguntas de 5 puntos cada una\. |There are 20 questions worth 5 points each\. | Cada respuesta vale cinco puntos\.| Each answer is worth five points\./g,'')
    .replace(/^20 /,questions.length-1+' ')
- return <div data-course-frame data-music-scene={stageArt.props["data-music-scene"]} className={["space-y-5",stageArt.props.className].filter(Boolean).join(" ")}><LessonHeader title={es?book.title:`Final exam · Module ${book.displayModule??book.module}`} context={headerContext} tabs={null}/>{stageArt.banner}<div className="space-y-6 px-3 md:px-6">
+ return <div data-course-frame className="space-y-5"><LessonHeader title={es?book.title:`Final exam · Module ${book.displayModule??book.module}`} context={headerContext} tabs={null}/><div className="space-y-6 px-3 md:px-6">
  <p>{introduction??(book.independentQuestions
    ? (es?'Responde una pregunta a la vez. Observa o escucha cada modelo antes de responder.':'Answer one question at a time. Look at or listen to each example before answering.')
    : (es?'Entrega el examen para ver tu resultado. Las respuestas evalúan comprensión. Tu voz no se califica automáticamente.':'Submit the exam to see your result. Answers assess understanding. Your voice is not graded automatically.'))}</p>

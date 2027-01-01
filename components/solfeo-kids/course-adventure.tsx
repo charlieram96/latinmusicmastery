@@ -13,7 +13,6 @@ import s from './course-adventure.module.css'
 import { TrebleClefWriting } from '@/components/solfeo/treble-clef-writing'
 import { ClefExplanation } from './clef-explanation'
 import { useOutcomeSound } from './use-celebration-sound'
-import { useIllustratedNotation } from './activity-stage'
 import { StaffBuilder } from './staff-builder'
 import { Eye, Headphones, Music2 } from 'lucide-react'
 import { lessonNote } from '@/lib/solfeo/notes'
@@ -22,9 +21,8 @@ export function AdventureCover({complete,title}:{complete:boolean;title:string})
  const {locale}=useTranslation(),es=locale==='es',theme=useAdventureTheme()
  const {t}=useBookTranslation()
  const [friend,setFriend]=useState(0)
- const illustrated=useIllustratedNotation()
- return <GardenFrame presentation="adventure" hideMascot label={complete?(es?'CIERRE DE LA LECCIÓN':'LESSON WRAP-UP'):(es?'PARA EMPEZAR':'GET STARTED')} title={complete?(es?'¡Un descubrimiento más!':'One more discovery!'):illustrated?t(title):(es?theme.es:theme.en)} detail={complete?(es?'Ahora vamos a practicar lo que descubriste.':'Now let’s practise what you discovered.'):(es?theme.missionEs:theme.missionEn)}>
- <div data-world-friend="" data-visitor={friend} className={s.welcome} aria-label={t(title)}>
+ return <GardenFrame presentation="adventure" hideMascot label={complete?(es?'CIERRE DE LA LECCIÓN':'LESSON WRAP-UP'):(es?'PARA EMPEZAR':'GET STARTED')} title={complete?(es?'¡Un descubrimiento más!':'One more discovery!'):(es?theme.es:theme.en)} detail={complete?(es?'Ahora vamos a practicar lo que descubriste.':'Now let’s practise what you discovered.'):(es?theme.missionEs:theme.missionEn)}>
+ <div data-world-friend="" className={s.welcome} aria-label={t(title)}>
   <button type="button" onClick={()=>setFriend(i=>(i+1)%3)} aria-label={es?'Saludar a un amigo':'Greet a friend'}>
    <i aria-hidden="true" style={{backgroundImage:'url(/solfeo-kids/worlds/'+[23,20,21][(friend+(complete?2:0))%3]+'.webp)'}}/>
   </button>

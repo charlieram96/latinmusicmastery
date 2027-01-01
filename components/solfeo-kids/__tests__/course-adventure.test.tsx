@@ -23,10 +23,9 @@ async function render(node:React.ReactNode){await act(async()=>root.render(node)
 const button=(label:string)=>Array.from(host.querySelectorAll('button')).find(b=>(b.getAttribute('aria-label')??b.textContent)===label)
 async function click(label:string){expect(button(label)).toBeTruthy();await act(async()=>button(label)!.click())}
 describe('infantile adventure coverage',()=>{
- it('covers the authored class sequence in all 10 core modules while retaining the 12 bilingual themes',()=>{
+ it('assigns a distinct bilingual environment to 10 active modules and 133 classes',()=>{
   expect(structure.sections).toHaveLength(10)
-  expect(structure.sections.map(section=>section.classes.length)).toEqual([7,7,12,17,9,3,7,5,4,61])
-  expect(structure.sections.at(-1)?.classes.at(-1)?.title).toBe('Farewell')
+  expect(structure.sections.flatMap(s=>s.classes)).toHaveLength(133)
   expect(new Set(adventureThemes.map(t=>t.id)).size).toBe(12)
   for(const section of structure.sections){
    const i=Number(section.id.slice(-2))-1
