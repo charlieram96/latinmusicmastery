@@ -1,3 +1,60 @@
 .dialog{width:calc(100vw - 32px);max-width:1200px!important}.columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px}.control{display:inline-flex;align-items:center;gap:6px;border:1px solid #b97832;border-radius:12px;padding:10px 14px;min-height:44px;background:#fff3d9;color:#88451d;font-weight:600;font-size:14px}.control:hover{background:#ffdeb0}.control:focus-visible{outline:3px solid #ee8210;outline-offset:3px}@media(max-width:760px){.columns{grid-template-columns:minmax(0,1fr)}.dialog{padding:18px}}
 .transport{position:sticky;top:-24px;z-index:2;background:#fff3d9;padding:8px 26px 12px 0;border-bottom:1px solid #b78a4940}@media(max-width:760px){.transport{top:-18px}.control{font-size:12px;padding:8px}}
 .close{position:absolute;right:0;top:2px;display:flex;align-items:center;justify-content:center;width:28px;height:32px;color:#794620;border-radius:8px}.close:hover{background:#ffdeb0}.close:focus-visible{outline:3px solid #ee8210}
+
+/* Only the frame is textured. The documentary image keeps its original ink and paper. */
+.dialog[data-parchment] {
+  background: radial-gradient(ellipse at top,#fff8df 10%,#f7e6bf 76%,#edcf98);
+  border-color: #bf8b4a;
+  box-shadow: inset 0 0 12px #984c151f, 0 6px #a57948, 0 16px 36px #32201250;
+}
+.dialog[data-parchment] .transport {
+  background: linear-gradient(90deg,#faebc9,#fff8df,#faebc9);
+}
+.dialog[data-parchment] .columns > *, .scroll {
+  border: 1px solid #b77e39;
+  border-radius: 9px 5px 11px 6px / 6px 12px 6px 10px;
+  background:
+    url('/solfeo-kids/worlds/borde-pergamino.svg') center/100% 100% no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.56 .23' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath fill='%23865327' filter='url(%23n)' opacity='.135' d='M0 0h160v160H0z'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 0 2%,#b6631640,transparent 16%),
+    radial-gradient(ellipse at 95% 100%,#c6792035,transparent 16%),
+    radial-gradient(ellipse at 33% 37%,#fff9e2 10%,#faebc8 66%,#f3d6a0);
+  box-shadow: inset 0 0 4px #8e430e87,inset 0 0 19px #a05f214f,0 2px #f9e2a1,0 3px #a56b33,0 5px #ffedbd,0 6px #ac743c,0 10px 10px #70431d36;
+}
+/* Punch through the paper only at its outer margins. Each leaf has a different silhouette.
+   The same silhouette beneath the mask makes a thin scorched rim around each opening. */
+.dialog[data-parchment] .columns {
+  filter: drop-shadow(0 1px 0 #87501f) drop-shadow(0 2px 0 #e5b868) drop-shadow(0 4px 4px #5c280e50);
+}
+.dialog[data-parchment] .columns > :first-child { --wear: url('/solfeo-kids/worlds/himno-izquierda.svg'); }
+.dialog[data-parchment] .columns > :last-child { --wear: url('/solfeo-kids/worlds/himno-derecha.svg'); }
+@supports (mask-composite: subtract) {
+  .dialog[data-parchment] .columns > :first-child { border-radius: 0 6px; }
+  .dialog[data-parchment] .columns > :last-child { border-radius: 6px 0; }
+  .dialog[data-parchment] .columns > * {
+    position: relative;
+    mask-image: linear-gradient(black,black),var(--wear);
+    mask-size: 100% 100%;
+    mask-repeat: no-repeat;
+    mask-composite: subtract;
+  }
+  .dialog[data-parchment] .columns > *::before {
+    content: ""; pointer-events: none; position: absolute; inset: -1px;
+    background: var(--wear) center/100% 100% no-repeat;
+    filter: drop-shadow(0 0 1px #3f1803) drop-shadow(0 0 2px #78360e) drop-shadow(0 0 5px #bd6922);
+  }
+}
+.scroll {
+  position: relative; z-index: 1;
+  margin: 0 0 10px; padding: clamp(12px,1.4cqw,22px) clamp(7px,1cqw,16px);
+}
+.scroll > img { display:block; width:100%; max-width:none; height:auto; border-radius:3px }
+.scroll::before, .scroll::after {
+  content:""; position:absolute; left:-.6%; right:-.6%; height:clamp(10px,1.2cqw,18px);
+  background: linear-gradient(90deg,#994710,#e2ad53 .8%,transparent 3% 97%,#e2ad53 99.2%,#994710),
+    linear-gradient(#cc8735,#ffedb7 24%,#ffe0a0 48%,#e5ab5a 80%,#a55a20);
+  border-radius: 20px; border:1px solid #b3732f; box-shadow:0 3px 4px #612a1052;
+}
+.scroll::before { top:-4px }
+.scroll::after { bottom:-4px }

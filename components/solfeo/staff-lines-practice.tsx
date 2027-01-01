@@ -1,4 +1,6 @@
 'use client'
+import {AppleNote} from '../solfeo-kids/apple-note'
+import {useMusicWorld} from '../solfeo-kids/music-world'
 import {staffDisplayWidth,staffSize} from '@/lib/solfeo/staff-display'
 import {useNoteDemonstration,type DemonstrationSettings} from './use-note-demonstration'
 import {RhythmHeader} from './rhythm-staff'
@@ -7,6 +9,7 @@ import {useTranslation} from '@/components/language-provider'
 import {Play,Square} from 'lucide-react'
 import styles from './staff-lines-practice.module.css'
 function SoundStaff({spaces,settings}:{spaces:boolean;settings:DemonstrationSettings&{volume?:number}}){
+ const world=useMusicWorld()
  const {locale}=useTranslation(),es=locale==='es',demo=useNoteDemonstration(settings)
  const pitches=spaces?['F4','A4','C5','E5']:['E4','G4','B4','D5','F5'],names=spaces?['Fa','La','Do','Mi']:['Mi','Sol','Si','Re','Fa']
  const notes=pitches.map((pitch,index)=>({pitch,frequency:lessonNote(pitch).frequency,beats:1,index}))
@@ -19,7 +22,7 @@ function SoundStaff({spaces,settings}:{spaces:boolean;settings:DemonstrationSett
    {notes.map((n,i)=>{const x=110+i*(spaces?106:82),y=81-i*14-(spaces?7:0),active=demo.active===i;return <g key={i} role="button" tabIndex={0} aria-label={`${es?'Escuchar':'Play'} ${names[i]} · ${title} ${i+1}`} onClick={()=>void demo.play([n],{preview:true})} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();void demo.play([n],{preview:true})}}} className={styles.note}>
     <rect x={x-22} y="16" width="44" height="100" rx="8" fill={active?'#f5821528':'transparent'}/>
     {active&&spaces&&<rect x="80" y={y-7} width="385" height="14" fill="#265b4d18"/>}
-    <ellipse cx={x} cy={y} rx="9" ry="6" fill={active?'#f58215':'currentColor'} transform={`rotate(-15 ${x} ${y})`}/>
+    {world?<AppleNote x={x} y={y} size={spaces?12:14} active={active} variant={spaces?1:0}/>:<ellipse cx={x} cy={y} rx="9" ry="6" fill={active?'#f58215':'currentColor'} transform={`rotate(-15 ${x} ${y})`}/>}
     <text x={x} y="105" textAnchor="middle" fontSize="13" fill={active?'#f58215':'currentColor'}>{i+1} · {names[i]}</text>
    </g>})}
   </svg></div>

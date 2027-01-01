@@ -7,8 +7,11 @@ import { GardenFrame } from './first-garden'
 import { KidsCorcheita } from './answer-reaction'
 import { useAdventureTheme } from './adventure-theme'
 import s from './staff-builder.module.css'
-function Fruit({x,y,index,notes}:{x:number;y:number;index:number;notes:boolean}){
- return <g transform={`translate(${x} ${y})`} aria-hidden="true"><ellipse data-kids-notehead={notes?'svg':undefined} rx={notes?15:14} ry={notes?10:13} transform={notes?'rotate(-15)':undefined} fill={notes?'#253653':['#ef7068','#f5bc42','#b7cf60','#f4a56d','#c698dc'][index%5]} stroke={notes?'#253653':'#8d6741'} strokeWidth="1.5"/>{!notes&&<><path d="M0-12q-2-3 3-5" stroke="#795735" strokeWidth="2" fill="none"/><path d="M2-15q8-4 10 0q-6 4-10 0" fill="#65a95a"/><ellipse cx="-5" cy="-4" rx="3" ry="5" fill="#ffffff66"/></>}</g>
+import { AppleNote } from './apple-note'
+function Fruit({x,y,index,notes,active}:{x:number;y:number;index:number;notes:boolean;active:boolean}){
+ if(!notes)return <AppleNote x={x} y={y} size={36} active={active} variant={index}/>
+ return <g aria-hidden="true" transform={`translate(${x} ${y})`}><ellipse data-kids-notehead="svg" rx="15" ry="10" transform="rotate(-15)" fill={active?'#f58213':'currentColor'}/></g>
+
 }
 export function StaffBuilder({fruits=false}:{fruits?:boolean}){
  const {locale}=useTranslation(),es=locale==='es',theme=useAdventureTheme()
@@ -34,8 +37,8 @@ export function StaffBuilder({fruits=false}:{fruits?:boolean}){
  <div className={s.stage} data-fruits={fruits} data-busy={busy} data-painting={actorStep>=5} data-complete={complete}>
  <svg className={s.staff} viewBox="0 0 800 320" preserveAspectRatio="none" role="img" aria-label={es?`${Math.min(step,5)} líneas y ${Math.max(step-5,0)} espacios construidos`:`${Math.min(step,5)} lines and ${Math.max(step-5,0)} spaces built`}>
  {Array.from({length:Math.max(0,step-5)},(_,i)=><g key={'space'+i}><rect className={s.paint} x="150" y={210-i*40} width="610" height="40" fill={['#ffe6a3','#bcebdc','#d5c6f5','#ffcbd5'][i]}/><text x={fruits?700:455} y={235-i*40} textAnchor="middle" className={s.spaceNumber}>{es?'Espacio':'Space'} {i+1}</text></g>)}
- {fruits&&Array.from({length:Math.min(step+(busy?0:1),5)},(_,i)=><Fruit key={'fruit-line'+i} x={320} y={250-i*40} index={i} notes={showNotes}/>)}
- {fruits&&Array.from({length:Math.max(0,step-5)},(_,i)=><Fruit key={'fruit-space'+i} x={580} y={230-i*40} index={i+1} notes={showNotes}/>)}
+ {fruits&&Array.from({length:Math.min(step+(busy?0:1),5)},(_,i)=><Fruit key={'fruit-line'+i} x={320} y={250-i*40} index={i} notes={showNotes} active={sound.active===i}/>)}
+ {fruits&&Array.from({length:Math.max(0,step-5)},(_,i)=><Fruit key={'fruit-space'+i} x={580} y={230-i*40} index={i+1} notes={showNotes} active={sound.active===i+5}/>)}
  {Array.from({length:Math.min(step,5)},(_,i)=><g key={'line'+i}><path className={s.draw} d={`M150 ${250-i*40}H760`} pathLength="1"/><text x="135" y={255-i*40} textAnchor="end" className={s.number}>{i+1}</text>{fruits&&<text x="355" y={255-i*40} className={s.lineLabel}>{es?'Línea':'Line'} {i+1}</text>}{busy&&step===i+1&&<g className={s.arrow}><path d={`M730 ${250-i*40}h30m-10 -8l10 8-10 8`} fill="none" stroke="#f18a13" strokeWidth="4"/></g>}</g>)}
  {!step&&<text x="455" y="260" textAnchor="middle" className={s.spaceNumber}>{es?'Aquí comienza la primera línea…':'The first line starts here…'}</text>}
  </svg>

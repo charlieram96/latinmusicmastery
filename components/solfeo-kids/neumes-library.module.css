@@ -1,0 +1,189 @@
+.dialog[role=dialog], .record[role=dialog] {
+  --display: 'Solfeo Fredoka', EarFredoka, system-ui, sans-serif;
+  --body: 'Solfeo Nunito', EarNunito, system-ui, sans-serif;
+  color: #262348;
+  font: 650 16px/1.38 var(--body);
+  color-scheme: light;
+  border: 3px solid #493272;
+  border-radius: 24px;
+  max-height: 96dvh;
+  max-width: none;
+  overflow: hidden;
+}
+.dialog[role=dialog] {
+  width: min(1326px,97vw,max(850px,151dvh));
+  background: url('/solfeo-kids/worlds/pradera.webp') center/cover;
+  display: block;
+  padding: 0;
+  container-type: inline-size;
+}
+.toolbar { position: absolute; top: 8px; right: 8px; z-index: 5; }
+.toolbar button {
+  width: 42px; height: 42px; color: #261a48;
+  background: #fffbe7; border: 2px solid #f9bb40; border-radius: 50%;
+  box-shadow: 0 3px 0 #43306d, 0 6px 8px #35183142;
+}
+.dialog button, .record button {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 8px; cursor: pointer;
+}
+.dialog button:hover, .record button:hover { filter: brightness(1.05); }
+.dialog button:active, .record button:active { transform: translateY(2px); }
+.dialog :focus-visible, .record :focus-visible { outline: 3px solid #ab4800; outline-offset: 3px; }
+.library {
+  display: flex; flex-direction: column; align-items: center;
+  gap: max(32px,2.95cqw); padding: 2.6cqw 0 3.1cqw;
+  max-height: calc(96dvh - 6px); overflow-y: auto; overscroll-behavior: contain;
+}
+.book {
+  position: relative; flex: none; display: grid; grid-template-columns: 1fr 1fr;
+  width: 89%; padding: 0 .68cqw 15px;
+  filter: drop-shadow(0 12px 12px #35183156);
+}
+.spine {
+  position: absolute; inset: 10px -6px -9px; border-radius: 27px;
+  background: linear-gradient(90deg,#7858a3,#462877 3%,#4d357b 46%,#8462b5 48%,#31185b 50%,#9372c2 52%,#543485 54%,#5b3b8a 97%,#3b2059);
+  box-shadow: 0 5px #311b52,0 9px #201335,inset 0 0 0 3px #301853,inset 0 0 0 5px #ffe196;
+}
+.page {
+  min-width: 0; position: relative; overflow: hidden;
+  border-radius: 21px 50% 3% 18px / 14px 20px 9px 16px;
+  background: radial-gradient(ellipse at 45% 45%,#fffef1,#fff6d7);
+  box-shadow: 0 2px #b98656,0 5px #ffe6a8,0 7px #dab274,0 10px #fff3bc,0 12px #c79961,0 14px #ffe5a2,0 16px #815032,0 -1px #ffc468;
+}
+.page::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg,#f3af3b40,transparent 2%,transparent 82%,#c2853512 91%,#7e410c4d 99.7%,#522e13aa);
+  box-shadow: inset 0 1px 3px #fffcdd;
+}
+.left { text-align: center; display: flex; flex-direction: column; justify-content: space-between; }
+.scene {
+  flex: none; width: 100%; aspect-ratio: 1.45; margin-top: -7.8cqw;
+  background: url('/solfeo-kids/worlds/biblioteca.webp') center bottom/cover;
+  mask-image: linear-gradient(transparent 12%,#000 30%);
+}
+.copy { padding: 2.35cqw 2cqw 0; position: relative; z-index: 1; }
+.label {
+  display: inline-flex; align-items: center; gap: 9px; padding: 7px 16px;
+  background: linear-gradient(#198066,#14604a); color: #fff9c8;
+  font: 600 max(11px,1.14cqw)/1.2 var(--display); letter-spacing: .08em;
+  border-radius: 28px; box-shadow: 0 2px #094533;
+}
+.left .copy h2 {
+  font: 650 max(27px,3.48cqw)/1.1 var(--display); color: #144e40;
+  letter-spacing: -.03em; margin: .92cqw 0 .68cqw; text-shadow: 0 2px #ffd794;
+}
+.copy strong { font-weight: 900; color: #116447; }
+.copy p { max-width: 36cqw; margin: auto; text-wrap: pretty; font-size: max(16px,1.59cqw); font-weight: 690; }
+.right {
+  border-radius: 50% 21px 18px 3% / 20px 16px 16px 9px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 2.15cqw 0 1.35cqw;
+}
+.right::after { transform: scaleX(-1); }
+.right h3.rubric {
+  display: flex; align-items: center; justify-content: center; gap: .8cqw;
+  color: #80401c; font: 600 max(17px,1.74cqw)/1.15 var(--display); margin-bottom: max(13px,1.25cqw);
+}
+.rubric::before,.rubric::after {
+  content: ''; width: 4cqw; height: 2px; background: linear-gradient(90deg,transparent,#d09142);
+}
+.rubric::after { transform: rotate(180deg); }
+.ribbon {
+  position: absolute; top: -3px; right: 4cqw; width: 3.64cqw; height: 5.35cqw;
+  filter: drop-shadow(1px 3px 2px #50231850); z-index: 2; pointer-events: none;
+}
+.ribbon i {
+  display: block; text-align: center; color: #ffeb9a; font: 600 2.6cqw/4.2cqw var(--display); height: 100%;
+  clip-path: polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);
+  background: linear-gradient(90deg,#981c29,#df222d 10%,#ff524b 55%,#bf1228 96%,#891821);
+  box-shadow: inset 0 0 0 3px #ae1d2d,inset 0 0 0 5px #ffaf3d; text-shadow: 0 2px #8e2923;
+}
+.photo {
+  position: relative; width: 86.6%; container-type: inline-size; user-select: none;
+  outline: 2px solid #ca984e; outline-offset: 5px; box-shadow: 0 3px 7px #622c0e60; z-index: 1;
+}
+.photo[data-loupe=true] { cursor: crosshair; touch-action: none; }
+.photo > img { display: block; width: 100%; height: auto; }
+.lens {
+  position: absolute; width: 36.3%; aspect-ratio: 1; border-radius: 50%;
+  top: var(--y); left: var(--x); transform: translate(-50%,-50%); pointer-events: none;
+  background: linear-gradient(145deg,#ec7b10 4%,#fffbb5 23%,#fdb82a 35%,#a14e07 60%,#ffcc4b 80%,#fff4a0);
+  box-shadow: 0 0 0 2px #8d4218,0 4px 0 1px #763800,3px 10px 13px #240d0066;
+}
+.lens::before {
+  content: ''; width: 15%; height: 59%; position: absolute; left: 42.5%; top: 99%;
+  transform-origin: 50% -83%; transform: rotate(var(--tilt)); border-radius: 6px 6px 14px 14px;
+  background: linear-gradient(to bottom,#955526 0%,#ffc748 6%,#fff27e 9%,#da7f18 13%,#ffe065 16%,transparent 17% 87%,#ffed8b 88%,#e07c13 94%,#fecd3a),linear-gradient(90deg,#281044,#754191 28%,#8d73bb 40%,#502780 62%,#29114f);
+  box-shadow: 0 0 0 2px #622809,0 6px 9px #2c110461;
+}
+.glass {
+  position: absolute; inset: 7%; border-radius: 50%; overflow: hidden;
+  background: #f4e4b5; box-shadow: 0 0 0 2px #73360c,0 0 0 3px #ffd45e;
+}
+/* The same fractional point on the enlarged copy sits at the centre of the lens. */
+.glass img {
+  position: absolute; top: 50%; left: 50%; width: 219cqw; max-width: none; height: auto;
+  transform: translate(calc(-1 * var(--x)),calc(-1 * var(--y)));
+}
+.glass::after {
+  content: ''; position: absolute; inset: 0; border-radius: 50%;
+  background: linear-gradient(145deg,#fffd,transparent 30% 76%,#fff5); box-shadow: inset 0 0 13px #44270a80;
+}
+.meta {
+  margin-top: max(16px,1.5cqw); display: flex; justify-content: center; flex-wrap: wrap;
+  align-items: center; gap: 8px; z-index: 2; padding-inline: 10px;
+}
+.meta small { font-size: max(13px,1.08cqw); color: #774928; }
+.dialog .meta button {
+  padding: 6px max(8px,.75cqw); border: 1px solid #e6992a; border-radius: 12px;
+  background: #fffdf2; box-shadow: 0 2px #e5c17f; font: 600 max(14px,1.18cqw)/1.2 var(--display);
+  color: #533721; min-height: 37px; gap: 4px;
+}
+.action {
+  position: relative; width: 88%; padding: 1.5cqw 2.15cqw 1.5cqw 2.55cqw;
+  background: linear-gradient(#ffffef,#fcffdf); display: flex; align-items: center;
+  gap: 14px; justify-content: space-between; border: 4px solid #4a2d76; border-radius: 29px;
+  box-shadow: inset 0 0 0 3px #ffcb64,0 5px #301c54,0 12px 15px #19351152;
+}
+.library .action h3 { color: #134f42; font: 650 max(21px,2.13cqw)/1.12 var(--display); margin-bottom: 5px; }
+.action p { font-size: max(15px,1.36cqw); font-weight: 750; }
+.dialog .cta, .record .cta {
+  flex: none; padding: 12px 18px; border-radius: 17px;
+  background: linear-gradient(#ffdc68,#ff9d1b); border: 2px solid #f79419;
+  box-shadow: inset 0 2px #fff7ad,0 4px #c85a07,0 7px 7px #bc520526;
+  color: #2a1645; font: 600 max(17px,1.58cqw)/1.2 var(--display); min-width: 17.2cqw;
+}
+.record[role=dialog] { width: min(94vw,640px); overflow-y: auto; background: #fff9df; }
+.record[role=dialog] h2 { color: #144e40; font: 650 27px/1.15 var(--display); }
+.record[role=dialog] p { color: #262348; font-size: 16px; }
+.record a { color: #116447; text-decoration: underline; }
+.record img { width: auto; max-width: 100%; max-height: 48dvh; margin: auto; }
+.record .cta { margin: 0 auto 6px; font-size: 17px; }
+@container (max-width: 1000px) {
+  .copy p { max-width: 39cqw; }
+  .meta small { width: 100%; text-align: center; }
+  .library { padding-top: 4cqw; }
+}
+@container (max-width: 760px) {
+  .library { padding: 48px 14px 26px; gap: 30px; }
+  .book { width: 100%; grid-template-columns: 1fr; gap: 20px; padding: 0 2px 12px; }
+  .page { border-radius: 13px; }
+  .copy { padding: 19px 13px 0; }
+  .label { font-size: clamp(10px,2.8cqw,13px); padding: 6px 10px; gap: 6px; }
+  .left .copy h2 { font-size: clamp(24px,7.5cqw,40px); margin: 10px 0 8px; }
+  .copy p { max-width: 95%; font-size: clamp(16px,4.35cqw,21px); }
+  .scene { margin-top: -9cqw; }
+  .right { padding: 19px 0 15px; }
+  .right h3.rubric { font-size: 20px; }
+  .ribbon { width: 29px; height: 48px; right: 7px; }
+  .ribbon i { font-size: 22px; line-height: 35px; }
+  .photo { width: 89%; }
+  .meta button { min-height: 42px; }
+  .action { width: 100%; padding: 17px 13px; flex-direction: column; gap: 10px; text-align: center; }
+  .toolbar { top: 4px; right: 12px; }
+  .toolbar button { width: 38px; height: 38px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dialog[role=dialog], .record[role=dialog] { animation: none; }
+}

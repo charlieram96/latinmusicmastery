@@ -2,8 +2,11 @@ import { Cloud, Flower, Moon, Sun } from '@/components/course/illustrations/gard
 import { Pause, Play } from 'lucide-react'
 import { createContext } from 'react'
 import { useTranslation } from '@/components/language-provider'
+import { useMusicWorld } from './music-world'
+import { HabitatScenery } from './habitat-scenery'
 import s from './garden-backdrop.module.css'
 
+export const SetReaderMotion = createContext<((paused:boolean)=>void) | null>(null)
 export const ReaderMotion = createContext<boolean | null>(null)
 
 export function MotionToggle({paused, toggle, compact}: {paused:boolean; toggle:()=>void; compact?:boolean}) {
@@ -17,6 +20,7 @@ export function MotionToggle({paused, toggle, compact}: {paused:boolean; toggle:
 }
 
 export function GardenBackdrop({right, flowers, complete}: {right?:boolean; flowers?:boolean; complete?:boolean}) {
+  if(useMusicWorld())return <HabitatScenery/>
   return <div className={s.sky} aria-hidden="true" data-right={right} data-grown={complete}>
     <div className={s.stars}>{Array.from({length:38}, (_,i)=>
       <i key={i} style={{left:(i*47+3)%100+'%',top:(i*29+4)%94+'%',opacity:.4+(i%4)*.18}}/>

@@ -206,3 +206,12 @@
   }
   :global([data-classroom-dock]) .actions { gap:4px; }
 }
+
+/* Keep the question grid and the official quiz controls in their own slots. */
+:global([data-kids-course][data-world]) .game {
+ background:linear-gradient(100deg,var(--sunlight) 7%,var(--haze) 64%,color-mix(in srgb,var(--clearing) 42%, transparent)),var(--vista) center/cover;
+}
+:global([data-kids-course][data-world]) .game .discoveryScene {
+ background:var(--sheet);
+ box-shadow:inset 0 2px 1px #fff5,0 4px 0 color-mix(in srgb,var(--depth) 50%,transparent);
+}

@@ -1,0 +1,145 @@
+.world[data-world] {
+ --sheet: color-mix(in srgb,var(--mist) 39%,#fffff5);
+ --kid-ink:#202345;
+ --display:'LMM Label Accidentals',var(--course-fredoka, "Solfeo Fredoka"),var(--font-montserrat,system-ui),sans-serif;
+ --story-body:'LMM Label Accidentals',var(--course-nunito, "Solfeo Nunito"),var(--font-inter,system-ui),sans-serif;
+ --clearing:color-mix(in srgb,var(--mist) 53%,#fffef9);
+ --leaves:color-mix(in srgb,var(--terrain) 21%,var(--sheet));
+ --story-view:var(--vista);
+
+ --paint: var(--depth);
+ --wash: var(--mist);
+ --edge: clamp(10px, 7.3cqw, 114px);
+ --pad: clamp(10px, 1.4cqw, 20px);
+ --speck: radial-gradient(ellipse at center, #ffffff67 1px, transparent 2px);
+ --garden-accent:var(--terrain);
+ --garden-line:color-mix(in srgb, var(--terrain) 22%, var(--sheet));
+ --garden-card:var(--sheet);
+ --garden-ink:var(--kid-ink);
+ --garden-grass:var(--wash);
+}
+:global(.dark) .world[data-world] {
+ --kid-ink:#eff2ff;
+ --sheet:#1b2036;
+ --wash:color-mix(in srgb, var(--terrain) 25%, #151830);
+ --paint:var(--mist);
+ --clearing:color-mix(in srgb,var(--terrain) 15%,#161c31);
+ --leaves:color-mix(in srgb,var(--terrain) 30%,#191b35);
+}
+.world[data-world=orchard],.world[data-world=valley],.world[data-world=grove],.world[data-world=home]{
+ --story-view:url('/solfeo-kids/worlds/pradera.webp');
+}
+:global(html:not(.dark)) .world:is([data-world=orchard],[data-world=valley],[data-world=grove],[data-world=home]){
+ --sheet:#fffce3;--clearing:#fffbdf;--leaves:#e3f6ba;
+}
+.world [data-world-content] {max-width:1120px}
+.world [data-world-content]>h2,.world [data-world-content] h3,.world [data-world-content] summary{font-family:var(--display)}
+.world [data-world-content]:has(>[data-history-book]){container-type:inline-size}
+
+.world[data-world] [data-world-content]:has(>[data-adventure-book])>h2{font-size:clamp(24px,3cqw,40px);letter-spacing:-.015em}
+.world[data-world] [data-world-content]>[data-adventure-book]{
+ background:transparent;padding:0;max-width:none;color:var(--kid-ink);
+}
+.world [data-world-content]>h2{margin:5px 0 6px;font-size:clamp(22px,2.5cqw,34px)}
+.world [data-world-content]>h2+p{margin-bottom:10px}
+.world [data-world-content] [data-musical-stairs]{gap:8px}
+.world [data-world-content] [data-musical-stairs]>p{text-align:center}
+.world [data-first-garden] h2 {color:var(--paint)}
+.world [data-world-content]:has(>[data-history-book]) > :is(h2,div:first-child,p) {
+ position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);
+}
+.world [data-world-content]:has(>[data-history-book]) {max-width:none}
+.world [data-history-book]{margin-top:0}
+.rewardSun {display:none}
+.world [data-kids-reaction=correct] .rewardSun{
+ position:absolute;display:block;right:6px;top:8px;width:60px;aspect-ratio:1;border-radius:50%;
+ background:radial-gradient(circle at 36% 26%,#fff 1%,#fff597 18%,#ffbd0c 50%,#f26e08 77%);
+ box-shadow:0 0 19px #ffe433,0 0 46px #ff9113;pointer-events:none
+}
+@media(prefers-reduced-motion:no-preference){
+ .world:not(:has([data-paused=true])) [data-kids-reaction=correct] .rewardSun{animation:ray .55s ease-in-out 3 alternate}
+}
+@keyframes ray{to{transform:scale(1.15);box-shadow:0 0 30px #fffa51,0 0 64px #ffab26}}
+
+.world[data-world] [data-first-garden]:is([data-presentation=front],[data-presentation=conversation]){
+  min-height:0;padding:0;background:#241d45;border-radius:24px;
+}
+.world[data-world]:is([data-world=reef],[data-world=depths]) .rewardSun{
+ background:radial-gradient(circle at 28% 24%,white,#91fffa 25%,#13b9e7 60%,#625bfc);
+ box-shadow:0 0 16px #4bffff,0 0 34px #269fff;
+}
+.world[data-world]:is([data-world=planets],[data-world=galaxy]) .rewardSun{
+ background:radial-gradient(circle at 28% 24%,white,#ffe578 25%,#ffaf53 55%,#dc54f7);
+ box-shadow:0 0 16px #ffce38,0 0 35px #c28cff;
+}
+.world[data-world] {
+ --sunlight:color-mix(in srgb,var(--clearing) 96%,transparent);
+ --haze:color-mix(in srgb,var(--clearing) 83%,transparent);
+
+
+}
+.world[data-world] [data-first-garden][data-presentation=activity]:not([data-history]):not(:has([data-history-book])){
+ background:linear-gradient(to bottom,transparent,var(--clearing) 340px,var(--clearing) calc(100% - 230px),var(--haze)),
+   linear-gradient(90deg,transparent -22%,var(--sunlight) 23%,var(--sunlight) 77%,transparent 122%),
+   var(--story-view) top center/auto clamp(310px,40cqw,520px) no-repeat,var(--wash)!important;
+ border-color:var(--garden-line);
+}
+.world[data-world] [data-world-content]>aside>button:has([data-expression]){
+ width:clamp(102px,12cqw,164px);flex:none;
+}
+.world[data-world] [data-world-content]>aside>button [data-expression]{
+ width:100%;height:auto;filter:drop-shadow(0 7px 4px #1b0f4125)
+}
+.world[data-world] [data-world-content]>h2{font-weight:700;line-height:1.12}
+.world [data-first-garden]:has([data-history-book]) [data-world-content]{max-width:none;}
+.world[data-world] [data-first-garden][data-presentation]:has([data-history-book]){
+ padding:0;border:0;background:transparent;min-height:0;
+}
+
+/* Only paint inside the existing course surfaces. No layout rules on the shell. */
+.world[data-world] [data-first-garden] {
+ font-family:var(--story-body);
+ --garden-sky:var(--wash);--garden-ground:var(--sheet);
+}
+.world[data-world] [data-first-garden][data-presentation]:has([data-history-book]) {
+ background:linear-gradient(90deg,var(--clearing) 0%,var(--sunlight) 39%,transparent 58%),var(--story-view) center/cover;
+}
+.world[data-world] [data-reader-content]:not(:has([data-history-book],[data-flowering-history])) {
+ background:linear-gradient(90deg,var(--haze),var(--sunlight) 23% 77%,var(--haze)),var(--story-view) center/cover;
+}
+.world[data-world] [data-reader-content]:has([data-history-book],[data-flowering-history]) {
+ background:linear-gradient(var(--haze),var(--haze)),var(--story-view) center/cover;
+}
+.world[data-world] [data-first-garden][data-quiz-garden],
+.world[data-world] :is([data-quiz-root],[data-illustrated-practice],[data-pitch-dictation]) {
+ background:linear-gradient(var(--haze),var(--sunlight) 29% 75%,var(--haze)),var(--vista) center/cover;
+}
+.world[data-world] [data-first-garden]:not([data-scene=routine]) {
+ border-color:color-mix(in srgb,var(--depth),#8062ba 75%);
+ box-shadow:inset 0 2px 1px #ffffff6b,inset 0 -4px 1px #24124329,0 3px 0 #35285c;
+}
+.world[data-world] [data-world-content] [data-kids=true] [data-star] {
+ display:block;background:center/contain no-repeat;aspect-ratio:1;width:38px;max-width:100%
+}
+
+/* Size the artwork to the book viewport while leaving long paragraphs scrollable. */
+@container book-page (min-width:881px) {
+ .world[data-world] [data-flowering-history] {
+   max-width:max(900px,calc(177cqh - 163px));
+   margin-inline:auto;
+ }
+ .world[data-world] [data-first-garden]:has([data-history-book]) {
+   max-width:max(895px,calc(244cqh - 525px));
+   margin-inline:auto;
+ }
+}
+.world[data-world] [data-first-garden]:has([data-history-book]) [data-world-content] {width:100%}
+.world[data-world] [data-first-garden][data-presentation=front]:has([data-hymn-book]){background:var(--leaves)}
+.world[data-world] [data-first-garden][data-scene=routine] [data-motion-toggle] {
+ position:relative;bottom:auto;left:auto;transform:none;margin:0 auto;
+}
+.world[data-world] [data-first-garden][data-scene=routine] {padding-bottom:0}
+.world[data-world] [data-first-garden] [data-expression] {max-height:none!important}
+.world[data-world] [data-illustrated-practice] [data-lesson-start] {
+ background:linear-gradient(100deg,var(--sunlight) 25%,var(--haze) 72%,transparent),var(--vista) center/cover!important;
+}

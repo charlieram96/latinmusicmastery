@@ -3,10 +3,6 @@ import {SolfegeVoiceSample} from '@/components/solfeo/solfege-voice-sample'
 import {NoteNameStaircase} from '@/components/solfeo/note-name-staircase'
 import {NeumesDetail} from '@/components/solfeo/neumes-detail'
 import {bookText} from '@/lib/solfeo/book-translation'
-import { Corcheita } from '@/components/course/illustrations/guides'
-import { NoteFace } from '@/components/course/illustrations/garden'
-import { Ear, Flower2, Puzzle, Volume2 } from 'lucide-react'
-import { GardenBackdrop, ReaderMotion, MotionToggle } from './garden-backdrop'
 import { useContext, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { useTranslation } from '@/components/language-provider'
 import { useNoteDemonstration } from '@/components/solfeo/use-note-demonstration'
@@ -17,6 +13,14 @@ import type { QuizQuestion } from '@/types/modules'
 import type { ManualPage } from '@/components/solfeo/manual-book-page'
 import type { DemonstrationSettings } from '@/components/solfeo/use-note-demonstration'
 import s from './first-garden.module.css'
+import { Headphones, Compass, Gamepad2 } from 'lucide-react'
+import { TravelNote } from './travel-sign'
+import sign from './travel-sign.module.css'
+import { useMusicWorld } from './music-world'
+import { ReaderMotion, SetReaderMotion } from './garden-backdrop'
+import { MotionLever } from './motion-lever'
+import { NoteStar } from './note-star'
+import a from './illustrated-pages.module.css'
 import { HabitatScenery } from './habitat-scenery'
 import { useAdventureTheme } from './adventure-theme'
 import { useOutcomeSound } from './use-celebration-sound'
@@ -33,19 +37,18 @@ function useGardenSound(settings?:DemonstrationSettings&{volume?:number}) {
 }
 function Corchea({message,footnote,surprised=false,onReplay,dreamOpen}:{message?:string;footnote?:string;surprised?:boolean;onReplay?:()=>void;dreamOpen?:boolean}) {
  const {locale}=useTranslation(),es=locale==='es',[hint,setHint]=useState(0)
+ const world=useMusicWorld()
  const theme=useAdventureTheme()
  const tips=es?['¡Psst! Soy Corcheita. ¿Qué nota viene después de Re?','Mi viene después de Re. ¡Toca Mi y escúchala!','¿Sabías que Do también tiene una letra? Es C.']:['Psst! I’m Corcheita. Which note comes after Re?','Mi comes after Re. Tap Mi and listen!','Did you know Do has a letter name too? It is C.']
- return <aside className={`${s.mascot} ${surprised?s.surprised:''}`}><button onClick={()=>onReplay?onReplay():setHint((hint+1)%tips.length)} aria-expanded={dreamOpen} aria-label={dreamOpen!==undefined?(es?`Corcheita: ${dreamOpen?'ocultar':'mostrar'} sueño`:`Corcheita: ${dreamOpen?'hide':'show'} dream`):onReplay?(es?'Corcheita: volver a soñar':'Corcheita: dream again'):es?'Corcheita: otra pista':'Corcheita: another hint'}><Corcheita pose={surprised?'senala':'hola'}/></button>{dreamOpen!==false&&<p tabIndex={onReplay?0:undefined}><strong>Corcheita</strong>{message?(hint===0?message:hint===1?(es?theme.missionEs:theme.missionEn):(es?'Escucha otra vez y busca un detalle. Tu profe también puede ayudarte.':'Listen again and look for one detail. Your teacher can help too.')):tips[hint]}{footnote&&<small className={s.mysteryHint}>{footnote}</small>}</p>}</aside>
+ return <aside className={`${s.mascot} ${surprised?s.surprised:''}`}><button onClick={()=>onReplay?onReplay():setHint((hint+1)%tips.length)} aria-expanded={dreamOpen} aria-label={dreamOpen!==undefined?(es?`Corcheita: ${dreamOpen?'ocultar':'mostrar'} sueño`:`Corcheita: ${dreamOpen?'hide':'show'} dream`):onReplay?(es?'Corcheita: volver a soñar':'Corcheita: dream again'):es?'Corcheita: otra pista':'Corcheita: another hint'}><KidsCorcheita lookingUp={surprised}/></button>{dreamOpen!==false&&<TravelNote moduleNumber={dreamOpen===undefined?world?.number:undefined} aria-live={onReplay?"polite":undefined} tabIndex={onReplay?0:undefined}>{message?(hint===0?message:hint===1?(es?theme.missionEs:theme.missionEn):(es?'Escucha otra vez y busca un detalle. Tu profe también puede ayudarte.':'Listen again and look for one detail. Your teacher can help too.')):tips[hint]}{footnote&&<small className={s.mysteryHint}>{footnote}</small>}</TravelNote>}</aside>
 }
-function Landscape({growth,scene}:{growth?:number;scene?:string}){
- const theme=useAdventureTheme()
- if(theme.id==='garden')return <GardenBackdrop right={scene==='notes'||scene==='routine'} flowers={scene==='opening'} complete={growth===8}/>
- return <div className={s.landscape} aria-hidden="true"><HabitatScenery/><div className={s.nightStars}>{Array.from({length:18},(_,i)=><span key={i} style={{left:`${10+(i*29)%75}%`,top:`${3+i*5}%`,fontSize:`${8+i%3*4}px`,animationDelay:`${-i*.47}s`}}>{i%3===0?'✧':'✦'}</span>)}</div><div className={`${s.cornerSun} ${s.daySun}`} data-complete={growth===8}><svg viewBox="0 0 180 180"><g className={s.sunRays}>{Array.from({length:12},(_,i)=><g key={i} transform={`rotate(${i*30} 90 90)`}><path className={s.sunRay} d="M90 23V7" stroke="#ffbf36" strokeWidth="8" strokeLinecap="round"/></g>)}</g><g className={s.sunFace}><circle cx="90" cy="90" r="52" fill="#ffda62"/><circle cx="73" cy="82" r="4" fill="#684a35"/><circle cx="107" cy="82" r="4" fill="#684a35"/><ellipse cx="65" cy="96" rx="8" ry="5" fill="#ffaf72"/><ellipse cx="115" cy="96" rx="8" ry="5" fill="#ffaf72"/><path d="M77 101Q90 116 104 100" fill="none" stroke="#684a35" strokeWidth="4" strokeLinecap="round"/></g></svg></div><div className={`${s.cornerSun} ${s.nightMoon}`} data-complete={growth===8}><svg viewBox="0 0 180 180"><g className={s.moonFace}><circle cx="90" cy="90" r="52" fill="#e2eaff"/><circle cx="65" cy="65" r="10" fill="#becce8"/><circle cx="117" cy="109" r="12" fill="#c5d2ed"/><circle cx="71" cy="113" r="6" fill="#c5d2ed"/><path className={s.moonRest} d="M76 86q5 5 10 0m15 0q5 5 10 0M83 101q10 10 20 0" fill="none" stroke="#54618d" strokeWidth="3" strokeLinecap="round"/><g className={s.moonHappy}><ellipse cx="81" cy="85" rx="5" ry="7" fill="#405079"/><ellipse cx="106" cy="85" rx="5" ry="7" fill="#405079"/><circle cx="82" cy="82" r="2" fill="white"/><circle cx="107" cy="82" r="2" fill="white"/><path d="M80 100Q94 124 108 100Z" fill="#586391"/><path d="M86 109q8-5 16 0" stroke="#f5a9bd" strokeWidth="4"/></g></g><g className={s.moonStars} fill="#f9e6a6"><path d="m150 34 3 8 8 3-8 3-3 8-3-8-8-3 8-3Z"/><path d="m154 126 2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/></g></svg></div>{<div className={s.environment} data-environment={theme.id}>{Array.from({length:12},(_,i)=><span key={i} style={{left:`${(i*31)%96}%`,top:`${(i*17)%85}%`,'--delay':`${i*.7}s`} as CSSProperties}>{theme.id==='ocean'||theme.id==='detective'?(i%3?'🫧':theme.decor[i%3]):theme.id==='space'?(i%3?'✦':theme.decor[i%3]):theme.decor[i%3]}</span>)}</div>}<span className={s.cloud}>{theme.id==='space'?'🪐':theme.id==='ocean'?'🫧':'☁'}</span><span className={s.butterfly}>{theme.friends[0]}</span><span className={s.flowers}>{theme.decor.join(' ')}</span><span className={s.rabbit}>{theme.friends[1]}</span></div>}
-export function GardenFrame({scene,tools,title,detail,children,label,mascotMessage,mascotFootnote,dreamKey=0,onDreamReplay,history=false,dreamOpen,growth,hideMascot=false,quiz=false,reaction}:{scene?:'opening'|'notes'|'welcome'|'routine';tools?:ReactNode;reaction?:{result:'correct'|'wrong';id:number};quiz?:boolean;hideMascot?:boolean;growth?:number;dreamOpen?:boolean;history?:boolean;dreamKey?:number;onDreamReplay?:()=>void;title:string;detail:string;children:ReactNode;label?:string;mascotMessage?:string;mascotFootnote?:string}) {
+export function GardenFrame({scene,tools,withControls,presentation="activity",title,detail,children,label,mascotMessage,mascotFootnote,dreamKey=0,onDreamReplay,history=false,dreamOpen,growth,hideMascot=false,quiz=false,reaction}:{scene?:string;tools?:ReactNode;withControls?:(lever:ReactNode)=>ReactNode;presentation?:'activity'|'front'|'conversation'|'sounds'|'module'|'adventure';reaction?:{result:'correct'|'wrong';id:number};quiz?:boolean;hideMascot?:boolean;growth?:number;dreamOpen?:boolean;history?:boolean;dreamKey?:number;onDreamReplay?:()=>void;title:ReactNode;detail?:string;children:ReactNode;label?:ReactNode;mascotMessage?:string;mascotFootnote?:string}) {
  const {locale}=useTranslation(),es=locale==='es'
  const theme=useAdventureTheme()
- const [paused,setPaused]=useState(false)
- const readerPaused=useContext(ReaderMotion)
+ const world=useMusicWorld()
+ const [ownPause,setOwnPause]=useState(false)
+ const paused=useContext(ReaderMotion)??ownPause
+ const setPaused=useContext(SetReaderMotion)??setOwnPause
  const [expiredReaction,setExpiredReaction]=useState<typeof reaction>()
  const activeReaction=reaction!==expiredReaction?reaction:undefined
  useOutcomeSound(reaction?.result==='wrong'?'bad':reaction?.result==='correct'?(growth===8?'fanfare':'ok'):undefined,reaction?.id)
@@ -54,7 +57,7 @@ export function GardenFrame({scene,tools,title,detail,children,label,mascotMessa
  useEffect(()=>{
   if(!quiz)return
   const frame=sceneRef.current
-  const header=document.querySelector('header[aria-label="Cabecera de la clase"], [aria-label="Cabecera de la clase"]')
+  const header=frame?.closest('[data-lesson-first-frame]')?.querySelector('[data-course-lesson-header]')
   const update=()=>frame?.style.setProperty('--garden-header-height',`${header?.getBoundingClientRect().height??100}px`)
   update()
   const observer=new ResizeObserver(update)
@@ -62,22 +65,32 @@ export function GardenFrame({scene,tools,title,detail,children,label,mascotMessa
   const raf=requestAnimationFrame(()=>frame?.scrollIntoView({block:'start',behavior:'instant'}))
   return()=>{observer.disconnect();cancelAnimationFrame(raf)}
  },[quiz,reaction])
- return <section style={{'--garden-sky':theme.sky,'--garden-ground':theme.ground} as CSSProperties} data-environment={theme.id} ref={sceneRef} data-quiz-garden={quiz||undefined} data-kids-reaction={activeReaction?.result} className={`${s.scene} ${history?s.historyScene:''}`} data-history={history||undefined} data-scene={scene} data-paused={readerPaused??paused} data-first-garden>
-  <Landscape growth={growth} scene={scene}/><div className={s.reactionWeather} aria-hidden="true">☁️<span>💧　💧　💧　💧　💧</span></div>{activeReaction?.result==='correct'&&<AnswerFireworks sound={false} key={activeReaction.id}/>}<div className={s.sceneContent}><div className={s.eyebrow}>{label??(es?'DESCUBRE JUGANDO':'DISCOVER THROUGH PLAY')}</div><h2>{title}</h2><p className={s.instruction}>{detail}</p>{children}{!hideMascot&&(activeReaction?<aside className={s.mascot}><KidsCorcheita sad={activeReaction.result==='wrong'}/><p><strong>Corcheita</strong>{mascotMessage}</p></aside>:<Corchea key={dreamKey} message={mascotMessage} footnote={mascotFootnote} surprised={dreamKey>0&&dreamOpen!==false} onReplay={onDreamReplay} dreamOpen={dreamOpen}/>)}</div>
-  {readerPaused===null&&<div className={s.motion}><MotionToggle paused={paused} toggle={()=>setPaused(!paused)}/>{tools}</div>}
+ const lever=<MotionLever enabled={!paused} onChange={enabled=>setPaused(!enabled)}/>
+ return <section style={{'--garden-sky':theme.sky,'--garden-ground':theme.ground} as CSSProperties} data-scene={scene} data-presentation={presentation} data-environment={theme.id} ref={sceneRef} data-quiz-garden={quiz||undefined} data-kids-reaction={activeReaction?.result} className={`${s.scene} ${a.page} ${history?s.historyScene:''}`} data-history={history||undefined} data-paused={paused} data-first-garden>
+  <HabitatScenery/><div className={s.reactionWeather} aria-hidden="true">☁️<span>💧　💧　💧　💧　💧</span></div>{activeReaction?.result==='correct'&&<AnswerFireworks sound={false} key={activeReaction.id}/>}<div data-world-content="" className={s.sceneContent}><div className={s.eyebrow}>{label??(es?'DESCUBRE JUGANDO':'DISCOVER THROUGH PLAY')}</div><h2 className={presentation==='conversation'?sign.storyTitle:undefined}>{title}</h2>{detail&&<p className={s.instruction}>{detail}</p>}{children}{!hideMascot&&(activeReaction?<aside className={s.mascot}><KidsCorcheita sad={activeReaction.result==='wrong'} cheering={activeReaction.result==='correct'}/><TravelNote cue={activeReaction.result==='correct'?'cheer':'try'} role="status" moduleNumber={world?.number}>{mascotMessage}</TravelNote></aside>:<Corchea key={dreamKey} message={mascotMessage} footnote={mascotFootnote} surprised={dreamKey>0&&dreamOpen!==false} onReplay={onDreamReplay} dreamOpen={dreamOpen}/>)}</div>
+  {withControls?withControls(lever):lever}
+  {tools&&<div className={s.motion}>{tools}</div>}
  </section>
 }
-function Friends({onPlay,active,compact=false,mystery=false}:{onPlay:(i:number)=>void;active:number|null;compact?:boolean;mystery?:boolean}) {
+function Friends({onPlay,active,mystery=false}:{onPlay:(i:number)=>void;active:number|null;mystery?:boolean}) {
  const {locale}=useTranslation(),es=locale==='es'
- return <div className={`${s.friends} ${compact?s.compact:''}`}>{names.map((name,i)=><button key={i} style={{background:colors[i],'--tile':colors[i],marginBottom:compact?0:i*5} as CSSProperties} className={`${s.friend} ${mystery?s.mysteryFriend:''}`} onClick={()=>onPlay(i)} aria-label={mystery?(es?`Escuchar sonido misterioso ${i+1}`:`Listen to mystery sound ${i+1}`):`${name} ${pitches[i]}`} aria-pressed={active===i}><NoteFace width="32"/>{active===i&&<Volume2 className={s.speaker} size={26} aria-hidden/>}<strong aria-hidden={mystery||undefined}>{mystery?'?':name}</strong>{!mystery&&<small>{letters[i]}{i===7?' ↑':''}</small>}</button>)}</div>
+ return <div data-sound-friends="" className={a.keys}>
+  {names.map((name,i)=><button type="button" key={i} style={{'--key':colors[i]} as CSSProperties}
+    onClick={()=>onPlay(i)} aria-pressed={active===i}
+    aria-label={mystery?(es?`Escuchar sonido misterioso ${i+1}`:`Listen to mystery sound ${i+1}`):`${name} ${pitches[i]}`}>
+    <NoteStar index={i} className={a.star}/>
+    <strong aria-hidden="true">{mystery?'?':name}</strong>
+    {!mystery&&<small>{letters[i]}{i===7?' ↑':''}</small>}
+  </button>)}
+ </div>
 }
 export function GardenCover({complete}:{complete:boolean}){
  useOutcomeSound(complete?'fanfare':undefined,complete?'lesson-complete':undefined)
  const {locale}=useTranslation(),es=locale==='es',sound=useGardenSound()
- return <GardenFrame scene="opening" title={complete?(es?'¡Tu jardín ya tiene música!':'Your garden has music!'):(es?'¡La música empieza contigo!':'Music starts with you!')} detail={complete?(es?'Conociste las notas, sus letras y su historia. Ahora vamos a jugar.':'You explored notes, letters and their story. Now let’s play.'):(es?'Toca un sonido misterioso y escucha. Durante la lección descubrirás su nombre.':'Tap a mystery sound and listen. Discover its name during the lesson.')} label={es?'ORIGEN Y NOMBRES DE LAS NOTAS':'ORIGINS AND NOTE NAMES'} mascotFootnote={!complete?(es?'¿Todavía no sabes cuál es? Sigue el recorrido hasta «¡Conoce a las notas!» y te enseño.':'Not sure which one it is yet? Follow the path to “Meet the notes!” and I’ll show you.'):undefined}>
- {complete?<SolfegeVoiceSample renderNotes={({onPlay,active})=><Friends onPlay={onPlay} active={active} compact/>}/>:<Friends onPlay={i=>sound.play(i)} active={sound.active} compact mystery/>}
- <div className={s.trail}><span><Ear size={18}/> {es?'Escucha':'Listen'}</span><span><Flower2 size={18}/> {es?'Explora':'Explore'}</span><span><Puzzle size={18}/> {es?'Juega':'Play'}</span></div>
- <p className={s.feedback} role="status">{sound.error?(es?'Toca otra vez para iniciar el sonido.':'Tap again to start audio.'):complete?(es?'Un paso más. ¡Puedes seguir practicando!':'Another step! Keep exploring.'):(es?'Con tu instructor · Raffy Pérez':'With your instructor · Raffy Pérez')}</p>
+ return <GardenFrame presentation="sounds" scene="opening" title={complete?(es?'¡Tu jardín ya tiene música!':'Your garden has music!'):(es?'¡La música empieza contigo!':'Music starts with you!')} detail={complete?(es?'Conociste las notas, sus letras y su historia. Ahora vamos a jugar.':'You explored notes, letters and their story. Now let’s play.'):(es?'Toca un sonido misterioso y escucha. Durante la lección descubrirás su nombre.':'Tap a mystery sound and listen. Discover its name during the lesson.')} label={complete?(es?'LA ESCALA DE DO':'THE C SCALE'):(es?'7 SONIDOS MISTERIOSOS Y UNO QUE SE REPITE':'7 MYSTERY SOUNDS AND ONE THAT REPEATS')} mascotFootnote={!complete?(es?'¿Todavía no sabes cuál es? Sigue el recorrido hasta «¡Conoce a las notas!» y te enseño.':'Not sure which one it is yet? Follow the path to “Meet the notes!” and I’ll show you.'):undefined}>
+ {complete?<SolfegeVoiceSample renderNotes={({onPlay,active})=><Friends onPlay={onPlay} active={active}/>}/>:<Friends onPlay={i=>sound.play(i)} active={sound.active} mystery/>}
+ <div className={a.trail}><span><Headphones size={17} aria-hidden/>{es?'Escucha':'Listen'}</span><span><Compass size={17} aria-hidden/>{es?'Explora':'Explore'}</span><span><Gamepad2 size={17} aria-hidden/>{es?'Juega':'Play'}</span></div>
+ {(sound.error||complete)&&<p className={a.credit} role="status">{sound.error?(es?'Toca otra vez para iniciar el sonido.':'Tap again to start audio.'):(es?'Un paso más. ¡Puedes seguir practicando!':'Another step! Keep exploring.')}</p>}
  </GardenFrame>
 }
 function GardenHistory(){
@@ -164,6 +177,6 @@ export function GardenPractice({onComplete}:{onComplete:()=>void}) {
   {complete&&<div className={s.gardenCelebration} aria-hidden="true"><div className={s.flowerShower}>{Array.from({length:18},(_,i)=><span key={i} style={{left:`${(i*37)%100}%`,animationDelay:`${i*75}ms`,'--flower-color':colors[i%7]} as CSSProperties}>{['🌻','🌼','🌸','🌷'][i%4]}</span>)}</div>{[20,50,80].map((left,j)=><div key={left} className={s.firework} style={{left:`${left}%`,top:`${20+j%2*30}%`}}>{Array.from({length:12},(_,i)=><i key={i} style={{'--angle':`${i*30}deg`,'--spark':colors[i%7],animationDelay:`${j*.25}s`} as CSSProperties}>✦</i>)}</div>)}</div>}
  </div>
  <p role="status" className={s.growthStatus}>{sound.error?(es?'Toca otra vez para iniciar el sonido.':'Tap again to start audio.'):feedback||(es?'Ocho notas, una flor. ¡Vamos a darle vida!':'Eight notes, one flower. Let’s bring it to life!')} <span>{step} / 8</span></p>
- {!complete?<Friends compact active={sound.active} onPlay={play}/>:<div><button className={s.primary} onClick={onComplete}>{es?'Ir al quiz':'Go to quiz'} →</button><button className={s.secondary} onClick={()=>{sound.stop();setStep(0);setFeedback('');setReaction(undefined)}}>{es?'Volver a plantar':'Plant again'}</button></div>}
+ {!complete?<Friends active={sound.active} onPlay={play}/>:<div><button className={s.primary} onClick={onComplete}>{es?'Ir al quiz':'Go to quiz'} →</button><button className={s.secondary} onClick={()=>{sound.stop();setStep(0);setFeedback('');setReaction(undefined)}}>{es?'Volver a plantar':'Plant again'}</button></div>}
  </GardenFrame>
 }

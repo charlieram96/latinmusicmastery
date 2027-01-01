@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 600" preserveAspectRatio="none">
+  <defs>
+    <filter id="wear" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".085" numOctaves="4" seed="12" result="wear"/>
+      <feDisplacementMap in="SourceGraphic" in2="wear" scale="19" xChannelSelector="R" yChannelSelector="B"/>
+    </filter>
+    <radialGradient id="stain">
+      <stop stop-color="#8d4111" stop-opacity=".48"/>
+      <stop offset="1" stop-color="#d79341" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g filter="url(#wear)">
+    <path fill="none" stroke="#ae651a" stroke-width="9" opacity=".46" d="M0 0H500V600H0Z"/>
+    <path fill="#9e581b" opacity=".43" d="M0 25V0H44L23 3L18 6L9 8L4 17ZM459 0H500V22L492 8ZM0 566L6 581L5 587L14 594L28 600H0ZM500 555V600H455L486 592L493 583Z"/>
+    <g fill="url(#stain)">
+      <ellipse rx="48" ry="65"/><ellipse cx="500" cy="600" rx="55" ry="63"/>
+      <ellipse cy="410" rx="21" ry="62"/><ellipse cx="495" cy="110" rx="19" ry="60"/>
+      <ellipse cx="95" cy="601" rx="66" ry="21"/><ellipse cx="371" cy="1" rx="70" ry="13"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,148 @@
+/* The learning area keeps its own paper and notation tokens inside the landscape. */
+.page[data-first-garden] {
+  --night-blue:#241b50;
+  --glow:color-mix(in srgb,var(--wash,#e6fbff) 68%, var(--sheet,#fff));
+  --type:var(--display,system-ui,sans-serif);
+  container-type:inline-size;
+}
+.page[data-first-garden][data-presentation=activity]:not([data-quiz-garden],[data-history]):not(:has([data-history-book])) {
+  background:linear-gradient(155deg,var(--glow),var(--sheet,#fff) 45%,var(--glow))!important;
+  border:1px solid var(--garden-line);
+  min-height:0;
+}
+.page[data-presentation=activity]:not([data-quiz-garden],[data-history]) [data-world-content]:not(:has([data-history-book]))>div:first-child {
+  display:inline-block;border-radius:24px;padding:6px 14px;letter-spacing:.09em;
+  color:white;background:var(--terrain,#245783);font:800 11px/1.25 var(--type);
+}
+.page[data-first-garden] [data-world-content]>aside p {box-shadow:0 4px 0 #16094512}
+.page[data-first-garden] [data-world-content]>aside p strong {color:var(--paint,#17564c)}
+.page[data-presentation]:is([data-presentation=sounds],[data-presentation=adventure],[data-presentation=module]) {
+  --garden-ink:var(--kid-ink,#252443);
+  min-height:0;overflow:hidden;
+  background:linear-gradient(150deg,var(--sheet,#fff),var(--wash,#dbf5ef))!important;
+  padding:0 0 58px;
+  border-radius:22px;
+  box-shadow:0 4px 14px #1a114025;
+}
+.page[data-first-garden]:is([data-presentation=sounds],[data-presentation=adventure],[data-presentation=module]) [data-world-content]{
+  --story-art:var(--vista,url('/solfeo-kids/worlds/1.webp'));
+  position:relative;isolation:isolate;
+  max-width:none;padding:clamp(20px,3cqw,40px) 3% 0;
+}
+.page[data-first-garden]:is([data-presentation=sounds],[data-presentation=adventure],[data-presentation=module]) [data-world-content]:before{
+  content:"";position:absolute;inset:0 0 auto;z-index:-1;
+  height:clamp(235px,31cqw,390px);
+  background:linear-gradient(#141441ab,transparent),var(--story-art) center/cover;
+  border-radius:0 0 52% 52% / 0 0 10% 10%;
+}
+.page:is([data-presentation=sounds],[data-presentation=adventure],[data-presentation=module]) [data-world-content]>div:first-child{
+  display:inline-block;max-width:100%;padding:7px 16px;background:var(--night-blue);
+  color:#ffe670;letter-spacing:.06em;font:850 clamp(10px,1.2cqw,14px)/1.25 var(--type);
+  border-radius:30px;text-wrap:balance;
+}
+.page[data-first-garden]:is([data-presentation=sounds],[data-presentation=adventure],[data-presentation=module]) [data-world-content]>h2{
+  color:#fff;letter-spacing:-.035em;font:950 clamp(24px,3.9cqw,52px)/1.12 var(--type);
+  -webkit-text-stroke:.095em #21194b;paint-order:stroke fill;text-shadow:0 .065em #21194b,0 .1em .22em #120f42b0;
+  text-wrap:balance;margin:12px auto;
+}
+.page[data-first-garden]:is([data-presentation=sounds],[data-presentation=adventure],[data-presentation=module]) [data-world-content]>h2+p{
+  color:white;background:#16153aca;
+  border-radius:20px;width:fit-content;max-width:min(94%,780px);text-wrap:balance;
+  font-size:clamp(15px,1.58cqw,21px);font-weight:600;line-height:1.4;
+  padding:8px 18px;margin:0 auto;
+}
+.page[data-first-garden][data-presentation=sounds] [data-world-content] {--story-art:url('/solfeo-kids/worlds/62.webp')}
+.page[data-first-garden][data-presentation=sounds] [data-world-content]:before{
+  background-position:center,center 57%;height:clamp(255px,28cqw,360px);
+}
+.page[data-presentation=sounds] [data-world-content]>section{
+  background:var(--sheet,#fff);color:var(--kid-ink,#252443);padding:14px;border-radius:22px;
+}
+.keys {
+  display:grid;grid-template-columns:repeat(8,minmax(0,1fr));
+  align-items:stretch;gap:clamp(4px,.7cqw,10px);padding:clamp(7px,1cqw,14px);
+  margin:clamp(55px,7cqw,94px) auto 26px;
+  background:linear-gradient(#574587,#2a205c);
+  box-shadow:0 6px 0 #170e43,0 12px 22px #15124b45,inset 0 3px #ffffff40;
+  border-radius:clamp(14px,2.5cqw,34px);
+  max-width:1020px;
+}
+.keys button{
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;position:relative;min-width:0;
+  background:linear-gradient(color-mix(in srgb,var(--key) 70%,white),var(--key));
+  border:2px solid #fff8;border-radius:clamp(10px,1.7cqw,22px);color:#251c52;
+  box-shadow:inset 0 4px 3px #ffffff8f,inset 0 -7px 2px #39175d2b,0 3px 0 #181135;
+  padding:0 0 clamp(11px,1.5cqw,19px);
+}
+.star {
+  width:112%;flex:none;aspect-ratio:1;background:center/contain no-repeat;
+  margin-top:-44%;filter:drop-shadow(0 5px 3px #3110574d);
+}
+.keys button strong{font:900 clamp(19px,2.5cqw,32px)/1.14 var(--type);margin-top:2px}
+.keys button small{font-size:14px;font-weight:750}
+.keys button[aria-pressed=true] {
+  background:#ffbd53;outline:4px solid #ff8c1a;box-shadow:0 0 25px #ffbf36,inset 0 -4px #8f3a065e;
+}
+.page[data-paused=false] .keys button[aria-pressed=true] .star {animation:rise .42s ease both}
+@keyframes rise{40%{transform:translateY(-13%) rotate(7deg)}100%{transform:translateY(-4%)}}
+.page .trail,.page [data-world-friend]>div{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:12px 0}
+.page .trail span,.page [data-world-friend] span{
+  display:inline-flex;align-items:center;gap:6px;padding:6px 12px;
+  font:750 clamp(12px,1.2cqw,15px)/1.25 var(--type);border-radius:30px;
+  background:#e3e1ff;color:#4a3096;
+}
+.page :is(.trail,[data-world-friend]) span:nth-child(2){background:#d2f8ea;color:#095348}
+.page :is(.trail,[data-world-friend]) span:nth-child(3){background:#ffe9b6;color:#803612}
+.page .credit{font-size:14px;color:var(--paint,#154e49);font-weight:700;margin:6px auto}
+.page[data-presentation=sounds] aside{max-width:760px;justify-content:center;margin:12px auto 0}
+.page[data-presentation=sounds] aside p{border-color:#9fb6f0;background:var(--sheet,#fff)}
+.page[data-presentation=sounds] aside button svg{width:100%;height:auto}
+.page[data-presentation=sounds] aside button{width:clamp(64px,10.5cqw,122px)}
+.page[data-first-garden][data-presentation=adventure]{padding-bottom:0}
+.page[data-first-garden][data-presentation=adventure] [data-world-content]{
+  text-align:left;padding:clamp(32px,5cqw,68px) 44% 84px 5%;
+  min-height:clamp(335px,36cqw,500px);
+  background:linear-gradient(95deg,var(--clearing) 4%,var(--sunlight) 44%,transparent 72%),var(--story-view) center/cover;
+  color:var(--kid-ink);
+}
+.page[data-first-garden][data-presentation=adventure] [data-world-content]>h2{
+  color:var(--paint);-webkit-text-stroke:0;text-shadow:0 .055em 0 var(--garden-line);
+  letter-spacing:-.02em;font-weight:700;
+}
+.page[data-first-garden][data-presentation=adventure] [data-world-content]:before{content:none}
+.page[data-first-garden][data-presentation=adventure] [data-world-content]>h2+p{
+  background:none;color:var(--kid-ink);text-shadow:none;margin-left:0;padding:0;font-family:var(--story-body);
+}
+.page[data-first-garden] [data-world-friend]{padding:0}
+.page[data-first-garden] [data-world-friend]>button{
+  position:absolute;inset:8% 5% 10% auto;width:36%;border-radius:50%;
+  background:radial-gradient(closest-side,#fff9a677,transparent);
+}
+.page [data-world-friend] i{display:block;width:100%;height:100%;background:center/contain no-repeat;filter:drop-shadow(0 8px 5px #1713484a)}
+.page [data-world-friend]>div{justify-content:flex-start}
+.page [data-world-friend] p{color:var(--paint);line-height:1.4;margin:16px 0;font-size:clamp(15px,1.5cqw,19px);font-weight:750}
+.page[data-presentation=adventure] [data-motion-toggle]{left:5%;transform:none}
+@container(max-width:670px){
+  .keys{grid-template-columns:repeat(4,minmax(0,1fr));margin:42px auto 20px;row-gap:10px;padding:8px;max-width:420px;gap:8px}
+  .keys button .star{width:89%;margin-top:-5%}
+  .page .trail span,.page [data-world-friend] span{padding:6px 8px}
+  .page .trail,.page [data-world-friend]>div{gap:4px}
+  .page[data-first-garden][data-presentation=adventure] [data-world-content]{
+    padding:20px 10px 84px;text-align:center;
+    background:linear-gradient(var(--clearing),var(--sunlight) 27%,transparent 54%,var(--clearing) 78%), var(--story-view) 62% center/cover;
+  }
+  .page[data-first-garden][data-presentation=adventure] [data-world-content]>h2+p{margin:auto;background:var(--haze);padding:8px 12px}
+  .page[data-first-garden] [data-world-friend]>button{position:static;width:100%;height:165px}
+  .page [data-world-friend]>div{justify-content:center}
+  .page[data-presentation=adventure] [data-motion-toggle]{left:50%;transform:translateX(-50%)}
+  .page[data-first-garden][data-presentation=module] [data-world-content]>h2{font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){
+  .page[data-paused=false] .keys button[aria-pressed=true] .star{animation:none}
+  .page [data-world-friend]>button:hover{transform:none}
+}
+
+.page[data-presentation=module] [data-world-content] {display:flex;align-items:center;flex-direction:column}
+.page[data-presentation=module] [role=group] {width:100%}
+.page[data-presentation=module] [data-world-content]>aside {order:1}
+.page[data-presentation=module] [role=group]~p,.page[data-presentation=module] [data-world-content]>div:last-of-type {order:2}

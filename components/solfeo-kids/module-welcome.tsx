@@ -11,6 +11,7 @@ import { useTranslation } from '@/components/language-provider'
 import { LessonHeader, type LessonHeaderContext } from '@/components/solfeo/lesson-header'
 import { LessonNarration } from '@/components/lesson-narration/lesson-narration'
 import { CourseSequenceNavigation } from '@/components/solfeo/course-sequence-navigation'
+import {NoteStar} from './note-star'
 import { GardenFrame } from './first-garden'
 import { AdventureThemeContext, adventureThemes } from './adventure-theme'
 import s from './module-welcome.module.css'
@@ -48,11 +49,11 @@ export function ModuleWelcome({moduleNumber,displayModule=moduleNumber,startHref
   <LessonHeader title={officialTitle} context={{...headerContext,title:officialTitle}} tabs={null}/>
   {moduleNumber===1&&!started?<WelcomeCover onStart={()=>setStarted(true)}/>:moduleNumber===1?<MascotEntrance onMusic={playEntrance} onEnter={()=>router.push(startHref)}/>:<>
   <div ref={narration} className={s.welcome}>
-   <GardenFrame label={es?`SOLFEO INFANTIL APLICADO · BIENVENIDA AL MÓDULO ${displayModule}`:`APPLIED SOLFEGE FOR KIDS · WELCOME TO MODULE ${displayModule}`} title={officialTitle} detail={name} mascotMessage={selected?.text??(es?theme.missionEs:theme.missionEn)} onDreamReplay={()=>setDiscovery(i=>(i+1)%discoveries.length)}>
+   <GardenFrame presentation="module" label={es?`SOLFEO INFANTIL APLICADO · BIENVENIDA AL MÓDULO ${displayModule}`:`APPLIED SOLFEGE FOR KIDS · WELCOME TO MODULE ${displayModule}`} title={officialTitle} detail={name} mascotMessage={selected?.text??(es?theme.missionEs:theme.missionEn)} onDreamReplay={()=>setDiscovery(i=>(i+1)%discoveries.length)}>
     {discovery<0&&<div className={s.publication}><p>{es?'MANUAL DE ESTUDIO':'STUDY MANUAL'}</p><p>{es?'Teoría · lectura · escritura · entonación':'Theory · reading · writing · singing'}</p><p>{es?'Dirección pedagógica: Raffy Pérez':'Pedagogical direction: Raffy Pérez'}</p><small>{es?'Edición de trabajo 0.3 · Octubre 2026':'Working edition 0.3 · October 2026'}</small></div>}
     {discovery>=0&&<>
     <p className={s.promise}>{es?'Toca una sorpresa para conocer lo que aprenderemos. Toca a Corcheíta para seguir descubriendo.':'Tap a surprise to discover what we will learn. Tap Corcheita to keep exploring.'}</p>
-    <div className={s.path} role="group" aria-label={es?'Descubre el módulo':'Discover the module'}>{discoveries.map((item,i)=><button key={item.title} onClick={()=>setDiscovery(i)} aria-pressed={discovery===i} className={s.stop}><span aria-hidden="true">{item.icon}</span><strong>{item.title}</strong></button>)}</div>
+    <div className={s.path} role="group" aria-label={es?'Descubre el módulo':'Discover the module'}>{discoveries.map((item,i)=><button key={item.title} onClick={()=>setDiscovery(i)} aria-pressed={discovery===i} className={s.stop}><NoteStar className={s.discoveryStar} index={((displayModule-1)+i*3)%8}/><strong>{item.title}</strong></button>)}</div>
     <p className={s.promise} aria-live="polite">{selected?.text}</p></>}
     {!favorites&&<p className={s.promise}>{es?'Primero te enseñamos. Después practicamos. Y al final, ¡jugamos a descubrir!':'First we teach you. Then we practise. Finally, we play and discover!'}</p>}
     <div className={s.actions}><button className={s.explore} onClick={()=>setDiscovery(discovery<0?0:-1)}>{discovery<0?(es?'🌱 Descubrir el módulo':'🌱 Discover the module'):(es?'Volver a la bienvenida':'Back to welcome')}</button><Link className={s.start} href={startHref}>{es?'Empezar':'Start'} <span aria-hidden="true">→</span><small>{lessons[0]}</small></Link></div>

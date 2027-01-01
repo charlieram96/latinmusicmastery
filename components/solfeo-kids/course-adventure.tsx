@@ -14,14 +14,23 @@ import { TrebleClefWriting } from '@/components/solfeo/treble-clef-writing'
 import { ClefExplanation } from './clef-explanation'
 import { useOutcomeSound } from './use-celebration-sound'
 import { StaffBuilder } from './staff-builder'
+import { Eye, Headphones, Music2 } from 'lucide-react'
 import { lessonNote } from '@/lib/solfeo/notes'
 export function AdventureCover({complete,title}:{complete:boolean;title:string}){
  useOutcomeSound(complete?'fanfare':undefined,complete?'lesson-complete':undefined)
  const {locale}=useTranslation(),es=locale==='es',theme=useAdventureTheme()
  const {t}=useBookTranslation()
  const [friend,setFriend]=useState(0)
- return <GardenFrame title={complete?(es?'¡Un descubrimiento más!':'One more discovery!'):t(title)} detail={complete?(es?'Ahora vamos a practicar lo que descubriste.':'Now let’s practise what you discovered.'):(es?theme.missionEs:theme.missionEn)} mascotMessage={es?'Estoy contigo. Explora a tu ritmo y pregunta cuando lo necesites.':'I’m with you. Explore at your pace and ask when you need help.'}>
- <div className={s.welcome}><button onClick={()=>setFriend(i=>(i+1)%theme.friends.length)} aria-label={es?'Saludar a un amigo':'Greet a friend'}>{theme.friends[friend]}</button><p>{es?'Toca a tu amigo. ¡La aventura empieza contigo!':'Tap your friend. The adventure starts with you!'}</p><div>{[es?'👀 Mira':'👀 Look',es?'👂 Escucha':'👂 Listen',es?'🎵 Prueba':'🎵 Try'].map(t=><span key={t}>{t}</span>)}</div></div>
+ return <GardenFrame presentation="adventure" hideMascot label={complete?(es?'CIERRE DE LA LECCIÓN':'LESSON WRAP-UP'):(es?'PARA EMPEZAR':'GET STARTED')} title={complete?(es?'¡Un descubrimiento más!':'One more discovery!'):(es?theme.es:theme.en)} detail={complete?(es?'Ahora vamos a practicar lo que descubriste.':'Now let’s practise what you discovered.'):(es?theme.missionEs:theme.missionEn)}>
+ <div data-world-friend="" className={s.welcome} aria-label={t(title)}>
+  <button type="button" onClick={()=>setFriend(i=>(i+1)%3)} aria-label={es?'Saludar a un amigo':'Greet a friend'}>
+   <i aria-hidden="true" style={{backgroundImage:'url(/solfeo-kids/worlds/'+[23,20,21][(friend+(complete?2:0))%3]+'.webp)'}}/>
+  </button>
+  <p aria-live="polite">{friend===0?(es?'Toca a Corcheíta para saludarla.':'Tap Corcheita to say hello.'):
+   friend===1?(es?'Estoy contigo. Explora a tu ritmo y pregunta cuando lo necesites.':'I’m with you. Explore at your pace and ask when you need help.'):
+   (es?'¡Ahora te toca a ti!':'Your turn!')}</p>
+  <div><span><Eye aria-hidden size={17}/>{es?'Mira':'Look'}</span><span><Headphones aria-hidden size={17}/>{es?'Escucha':'Listen'}</span><span><Music2 aria-hidden size={17}/>{es?'Prueba':'Try'}</span></div>
+ </div>
  </GardenFrame>
 }
 export function AdventurePage({page,settings}:{page:ManualPage;settings:DemonstrationSettings&{volume?:number}}){
@@ -34,7 +43,7 @@ export function AdventurePage({page,settings}:{page:ManualPage;settings:Demonstr
  if(kind==='kids-staff-builder')return <StaffBuilder/>
  if(kind==='manual-cover')return <AdventureCover complete={false} title={t(page.title)}/>
  return <GardenFrame title={t(page.title)} detail={es?theme.missionEs:theme.missionEn} mascotMessage={es?'Mira un detalle a la vez. En las partituras, toca las notas o escucha el ejemplo.':'Look at one detail at a time. On scores, tap the notes or listen to the example.'}>
- <div className={s.content}>{kind?.startsWith('kids-')?<KidsDiscovery kind={kind.slice(5) as 'notes'|'staff'|'clef'}/>:<ManualBookPage page={page} settings={settings}/>}</div>
+ <div data-adventure-book="" className={s.content}>{kind?.startsWith('kids-')?<KidsDiscovery kind={kind.slice(5) as 'notes'|'staff'|'clef'}/>:<ManualBookPage page={page} settings={settings}/>}</div>
  </GardenFrame>
 }
 export function AdventureQuiz({questions,classId,nextHref}:{questions:QuizQuestion[];classId:string;nextHref:string}){
@@ -46,7 +55,7 @@ export function AdventurePractice({pages,questions,classId,onComplete}:{pages:Ma
  const [page,setPage]=useState(0)
  const checking=page>=pages.length
  return <GardenFrame quiz={checking} hideMascot={checking&&questions.length>0} title={es?'¡Vamos a probar!':'Let’s try it!'} detail={es?theme.missionEs:theme.missionEn} mascotMessage={es?'Escucha el modelo y prueba por partes. Avanza cuando hayas practicado.':'Listen to the model and try it in parts. Continue when you have practised.'}>
- {!checking?<><div className={s.content}><ManualBookPage page={pages[page]} practice settings={{bpm:80,volume:.5,metronome:false,countInBars:0}}/></div><nav className={s.actions} aria-label={es?'Pasos de la práctica':'Practice steps'}><button disabled={page===0} onClick={()=>setPage(p=>p-1)}>{es?'Atrás':'Back'}</button><span>{page+1} / {pages.length}</span><button onClick={()=>setPage(p=>p+1)}>{es?'Ya lo practiqué →':'I practised it →'}</button></nav></>:<>{questions.length>0?<QuizRunner key={classId} kind="Exercise" classItemId={classId+'-practice'} questions={questions}/>:<p>{es?'¡Terminaste el recorrido de práctica! Ahora prueba el reto.':'You finished the practice path! Now try the challenge.'}</p>}<div className={s.actions}>{pages.length>0&&<button onClick={()=>setPage(0)}>{es?'Volver a practicar':'Practise again'}</button>}<button onClick={onComplete}>{es?'Ir al quiz →':'Go to quiz →'}</button></div></>}
+ {!checking?<><div data-adventure-book="" className={s.content}><ManualBookPage page={pages[page]} practice settings={{bpm:80,volume:.5,metronome:false,countInBars:0}}/></div><nav className={s.actions} aria-label={es?'Pasos de la práctica':'Practice steps'}><button disabled={page===0} onClick={()=>setPage(p=>p-1)}>{es?'Atrás':'Back'}</button><span>{page+1} / {pages.length}</span><button onClick={()=>setPage(p=>p+1)}>{es?'Ya lo practiqué →':'I practised it →'}</button></nav></>:<>{questions.length>0?<QuizRunner key={classId} kind="Exercise" classItemId={classId+'-practice'} questions={questions}/>:<p>{es?'¡Terminaste el recorrido de práctica! Ahora prueba el reto.':'You finished the practice path! Now try the challenge.'}</p>}<div className={s.actions}>{pages.length>0&&<button onClick={()=>setPage(0)}>{es?'Volver a practicar':'Practise again'}</button>}<button onClick={onComplete}>{es?'Ir al quiz →':'Go to quiz →'}</button></div></>}
  </GardenFrame>
 }
 export function StaffAdventure({onComplete}:{onComplete:()=>void}){

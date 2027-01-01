@@ -1,12 +1,235 @@
-.intro{position:relative}.intro [data-first-garden]{padding-top:22px}.intro h2{margin:8px auto}.stage{position:relative;max-width:920px;margin:26px auto 0;padding-top:1px;height:390px}.speech{position:relative;z-index:5;width:72%;min-height:155px;margin:0 auto 0 2%;padding:20px 26px;text-align:left;border:2px solid var(--garden-line,#dbe9e4);border-radius:30px;background:var(--garden-card,#fffdf7);color:var(--garden-ink,#253653);font-size:18px;line-height:1.6;box-shadow:0 8px 0 #25365305}.speech:after{content:'';position:absolute;bottom:-17px;left:21%;width:30px;height:30px;background:var(--garden-card,#fffdf7);border-right:2px solid var(--garden-line,#dbe9e4);border-bottom:2px solid var(--garden-line,#dbe9e4);transform:skewY(-18deg) rotate(45deg)}.speech[data-speaker=owl]{margin-left:26%;border-color:#d7b785}.speech[data-speaker=owl]:after{left:49%;border-color:#d7b785;transform:skewY(18deg) rotate(45deg)}.speech h3{font-size:15px;font-weight:800;color:var(--garden-accent,#8254bb);margin-bottom:5px}.speech[data-speaker=owl] h3{color:var(--garden-ink,#79512e)}.bubbleText{animation:bubbleIn .4s ease-out both}.mascot{position:absolute;left:14%;bottom:30px;width:140px;height:165px;z-index:3;transform-origin:bottom center;animation:listen 3s ease-in-out infinite}.mascot svg{width:100%;height:100%;overflow:visible}.owlActor{position:absolute;left:60%;bottom:26px;width:135px;z-index:4;touch-action:none;cursor:grab;background:none;border:0;animation:owlArrives .7s ease-out both}.owlActor:disabled{opacity:1;cursor:default}.owlActor:active{cursor:grabbing}.owlPortrait{width:118px;height:138px;margin:auto;overflow:visible;transform-origin:bottom center;animation:listen 3s ease-in-out infinite}.owlActor strong{display:block;font-size:13px;font-weight:700;margin-top:5px;color:var(--garden-ink,#253653)}.owlActor:not(:disabled) strong{background:var(--garden-card,#fffdf7);border:1px solid #f5820b;border-radius:12px;padding:7px}.movieStage[data-speaker=corcheita] .mascot{animation:speak 1.8s ease-in-out infinite;filter:drop-shadow(0 0 10px #bba1eb55)}.movieStage[data-speaker=owl] .owlPortrait{animation:speak 1.8s ease-in-out infinite;filter:drop-shadow(0 0 10px #ffb52a55)}.door{position:absolute;right:0;bottom:28px;width:76px;height:112px;border:6px solid #9e6630;border-radius:40px 40px 8px 8px;background:#ffdb78;perspective:500px;box-shadow:0 0 24px #ffb52a33;z-index:2}.door:disabled{cursor:default}.doorLeaf{display:grid;place-items:center;position:absolute;inset:0;border-radius:32px 32px 3px 3px;background:linear-gradient(120deg,#ffa22b,#ea7d13);transform-origin:left;transition:transform .6s}.doorLeaf b{font-size:40px;color:#6d3f16}.doorLeaf i{position:absolute;right:7px;top:57%;width:11px;height:11px;background:#ffedaf;border-radius:50%}.door>strong{position:absolute;top:calc(100% + 8px);left:-15px;right:-15px;font-size:12px;line-height:1.3}.trail{position:absolute;bottom:25px;left:12%;right:3%;border-bottom:5px dotted #f6b95270}.decor{position:absolute;inset:200px 10% auto;display:flex;justify-content:space-between;font-size:24px;color:#d6a3ef;pointer-events:none}.decor span{color:#ffbf48}.tangled{position:absolute;left:34%;bottom:58px;width:29%;height:100px;opacity:.4}.tangled>i{display:block;border-top:2px solid var(--garden-line,#72899e);margin-top:17px}.tangled>b{position:absolute;left:calc(4% + var(--piece)*18%);top:calc(5px + var(--piece)*11px);font-size:26px;font-weight:400;color:var(--garden-accent,#8254bb);transform:rotate(calc(var(--piece)*11deg - 20deg))}.entryActions{min-height:70px;margin:16px auto 0;text-align:center}.entryActions button{border-radius:14px;padding:11px 22px;background:#ff991f;color:#302215;font-weight:700}.entryActions p{font-size:13px;margin-top:8px}.storyControls{display:flex;gap:6px;justify-content:flex-start;margin:0 0 22px;position:relative;z-index:6}.storyControls button{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--garden-line,#dbe9e4);border-radius:12px;background:var(--garden-card,#fffdf7);color:var(--garden-accent,#8254bb)}.storyControls button[aria-pressed=true]{border-color:#f5820b;background:#ff991f;color:#302215}.storyControls button:disabled{opacity:.4}.intro button:focus-visible{outline:3px solid #f5820b;outline-offset:4px}.sources{font-size:13px;padding:14px;margin-top:12px;border:1px solid hsl(var(--border));border-radius:12px}.sources p{margin:12px 0;max-width:850px;line-height:1.6}.sources a{text-decoration:underline}.sources li{margin:5px 0}.stage[data-walking=true] .doorLeaf{transform:rotateY(-105deg)}.movieStage[data-walking=true] .owlActor{animation:owlToDoor 1.8s ease-in-out forwards}.movieStage[data-walking=true] .mascot{animation:walkToDoor 1.8s ease-in-out forwards}.intro[data-conversation-paused=true] *{animation-play-state:paused!important}
-@keyframes bubbleIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}@keyframes speak{50%{transform:translateY(-5px) rotate(3deg)}}@keyframes listen{50%{transform:rotate(-2deg)}}@keyframes owlArrives{from{opacity:0;transform:translate(35px,-30px)}to{opacity:1;transform:none}}@keyframes owlToDoor{70%{left:84%;transform:translateY(-12px) scale(.8);opacity:1}100%{left:89%;transform:scale(.15);opacity:0}}@keyframes walkToDoor{70%{left:80%;transform:translateY(-8px) scale(.8);opacity:1}100%{left:89%;transform:scale(.15);opacity:0}}
-@media(max-width:600px){.stage{height:430px;margin-top:20px}.speech,.speech[data-speaker=owl]{width:100%;margin-left:0;min-height:220px;font-size:16px;line-height:1.55;padding:16px 18px;border-radius:24px}.speech:after{left:13%}.speech[data-speaker=owl]:after{left:58%}.mascot{left:2%;width:95px;height:130px;bottom:37px}.owlActor{left:46%;width:100px;bottom:34px}.owlPortrait{width:90px;height:114px}.owlActor strong{font-size:11px}.door{width:53px;height:87px;bottom:31px;border-width:5px}.door>strong{font-size:10px;left:-7px;right:-7px}.doorLeaf b{font-size:30px}.doorLeaf i{width:8px;height:8px;right:4px}.tangled{left:22%;width:45%;bottom:57px}.tangled>b{font-size:22px}.decor{top:250px}.storyControls button{width:44px;height:44px}.entryActions{min-height:74px}.storyControls{margin-bottom:26px}.intro h2{font-size:27px}}
-@media(prefers-reduced-motion:reduce){.intro *, .movieStage[data-walking=true] .owlActor,.movieStage[data-walking=true] .mascot,.movieStage[data-speaker=owl] .owlPortrait,.movieStage[data-speaker=corcheita] .mascot{animation:none!important;transition:none!important}}
-/* In this conversation Corcheita looks toward Owl on her right. */
-.movieStage .mascot svg>circle{transform:translateX(4px)}
-.nextLine{display:flex;align-items:center;gap:7px;margin:12px 0 0 auto;padding:7px 13px;border:1px solid #f5820b;border-radius:12px;background:var(--garden-card,#fffdf7);color:var(--garden-ink,#253653);font-size:14px;font-weight:700;min-height:40px}.owlPortrait{display:flex;align-items:center;justify-content:center;font-size:56px;line-height:1;white-space:nowrap}.movieStage[data-speaker=corcheita] .owlPortrait{opacity:.65}.movieStage[data-speaker=owl] .mascot{opacity:.65}.speech{min-height:195px}.stage{height:430px}.decor{top:245px}@media(max-width:600px){.speech{min-height:270px}.stage{height:490px}.decor{top:310px}.owlPortrait{font-size:40px}}
+.intro{position:relative;container:story / inline-size}
+.intro [data-presentation=conversation] [data-world-content]{
+  max-width:none;padding:clamp(18px,2.5cqw,34px) 3% 0;
+  background:linear-gradient(#161846b0,transparent 36%),url('/solfeo-kids/worlds/61.webp') center/cover;
+}
+.intro [data-world-content]>div:first-child {
+  display:inline-flex;align-items:center;gap:8px;padding:6px 15px;
+  font:800 clamp(11px,1.1cqw,14px)/1.3 var(--display);letter-spacing:.06em;
+  background:#251e52;color:#ffe069;border-radius:22px;
+}
+.stage{
+ position:relative;min-height:clamp(350px,32cqw,460px);
+ --height:clamp(92px,10cqw,142px);
+ padding-top:calc(var(--height) + 8px);padding-bottom:clamp(120px,14cqw,210px)
+}
+.speech{
+ position:relative;z-index:2;margin:auto;width:60%;border-radius:28px;
+ color:var(--kid-ink,#232449);text-align:left;
+ padding:clamp(16px,2cqw,27px);border:5px solid #372569;
+ background:linear-gradient(165deg,var(--sheet,#fff) 35%,var(--wash,#f2fff6)) padding-box;
+ box-shadow:inset 0 0 0 3px #ffbe42,inset 0 6px 0 #ffe6a8,inset 0 -7px 0 #54449b23,
+   0 3px 0 #7959be,0 9px 0 #251a4b,0 17px 20px #1d0c4873;
+}
+.flightRig{position:absolute;inset:auto 3% calc(100% + 4px);height:var(--height);display:flex;justify-content:center;pointer-events:none}
+.flightRig svg[data-vehicle]{height:100%;width:auto;position:relative}
+.flightRig .ties{width:100%;height:55%;position:absolute;bottom:-6px;overflow:visible}
+.speech{container:speech / inline-size}
+.speech[data-illustrated]{
+ width:72%;margin-left:3%;background:radial-gradient(ellipse at 16% 75%,#ffc58352,transparent 48%),linear-gradient(150deg,var(--sheet,#fff) 44%,var(--wash,#f2fff6))
+}
+.speech[data-illustrated] .bubbleText{
+ display:grid;grid-template-columns:min(36%,280px) 1fr;align-items:center;gap:clamp(10px,2cqw,26px)
+}
+.composer{display:block;width:100%;height:auto;filter:drop-shadow(0 5px 4px #64382d29)}
+.speech[data-illustrated] .bubbleText p{min-height:0;margin:0;font-size:clamp(16px,2.65cqw,23px)}
+@container speech (max-width:500px){
+ .speech[data-illustrated] .bubbleText{display:flex;flex-direction:column;gap:7px}
+ .art{width:clamp(120px,50cqw,185px)}
+}
+.bubbleText h3{color:var(--paint,#125448);font-size:clamp(16px,1.5cqw,21px);font-weight:850}
+.bubbleText p{margin-top:4px;line-height:1.45;font-size:clamp(16px,3cqw,23px);min-height:4.35em}
+.dialogueNavigation{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0 5px}
+.buttons{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;margin-left:auto}
+@container(max-width:525px){
+ .dialogueNavigation{flex-direction:column;gap:13px}
+ .buttons{margin:0;gap:6px}
+}
+.dialogueNavigation button,.door strong,.owl strong,.storyControls button{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  color:#27183b;background:linear-gradient(#ffd356,#ff921d);border:1px solid #ffbc53;
+  box-shadow:0 4px #b75709;border-radius:14px;padding:9px 14px;font-weight:800;min-height:42px;
+}
+.dialogueNavigation button:first-child{background:var(--sheet,#fff);color:inherit;box-shadow:0 3px #22223a1f}
+.dialogueNavigation button[hidden]{display:none}
+.dialogueNavigation button:disabled{opacity:.53}
+.dialogueNavigation button:enabled:hover,.door:hover,.owl:enabled:hover{filter:brightness(1.08)}
+.mascot,.owl,.door{position:absolute;bottom:7%;width:22%;z-index:3;filter:drop-shadow(0 9px 6px #1b16473d)}
+.mascot{left:-.7%;aspect-ratio:.85;background:center/contain no-repeat;bottom:18%}
+.owl,.door{display:flex;align-items:center;flex-direction:column;background:none;padding:0;border:0}
+.door{right:-.5%}
+.owl{width:19%;left:40%;bottom:1%;touch-action:none;user-select:none}
+.owl:enabled{cursor:grab}
+.owl[data-dragging=true]{cursor:grabbing}
+.owl[data-dragging=true],.stage[data-walking=true] :is(.owl,.mascot){z-index:4}
+.owl[data-dragging=true] strong,.stage[data-walking=true] .owl strong{visibility:hidden}
+.owl:disabled,.door:disabled{opacity:1}
+.owl[hidden]{display:none}
+.doorLeaf,.owlPortrait{display:block;width:100%;aspect-ratio:1;background:center/contain no-repeat}
+.doorLeaf{
+ --art:url('/solfeo-kids/worlds/78.webp');
+ position:relative;background-image:var(--art);pointer-events:none;
+ perspective:clamp(250px,43cqw,690px);
+}
+/* Reuse the original 448px illustration. Only the wood inside the arch swings. */
+.doorway,.panel,.trim{position:absolute;inset:0}
+.doorway,.panel{clip-path:inset(19.6% 24.2% 11.1% round 25.8% 25.8% 0 0 / 26% 26% 0 0)}
+.doorway{
+ background:linear-gradient(#39137b66,transparent 51%,#ffeb8c99),
+   url('/solfeo-kids/worlds/61.webp') 52% 55%/auto 83% no-repeat,#8ae2ff;
+}
+.light{
+ position:absolute;inset:19% 24% 10%;border-radius:50% 50% 0 0 / 38% 38% 0 0;
+ background:radial-gradient(ellipse at 50% 55%,#fffde5 0%,#fff19f99 22%,transparent 60%);
+ box-shadow:inset 0 0 1.3em .25em #ffdb67,inset 0 0 .65em .1em white;
+}
+.panel{background:var(--art) center/contain no-repeat;transform-origin:24.2% center}
+/* Keep the star and flowers in front of the threshold. */
+.trim::before,.trim::after{content:'';position:absolute;inset:0;background:var(--art) center/contain no-repeat}
+.trim::before{clip-path:polygon(36% 0,64% 0,59% 25%,50% 22%,41% 25%)}
+.trim::after{clip-path:polygon(18% 72%,26% 70%,31% 75%,28% 82%,28% 89%,69% 89%,69% 83%,72% 78%,71% 74%,73% 69%,82% 68%,82% 94%,18% 94%)}
+.door[data-open=true] .panel{transform:rotateY(-85deg);filter:brightness(.84)}
+.door[data-open=true] .doorLeaf{filter:drop-shadow(0 0 12px #ffeb6b)}
+.owlPortrait{width:68%;background-image:url('/solfeo-kids/worlds/79.webp')}
+.door strong,.owl strong{margin-top:-9px;position:relative;text-align:center;color:#fff;background:#251d4f;box-shadow:0 3px #181037;font-size:clamp(12px,1.3cqw,17px);border-radius:20px;min-height:32px;padding:5px 14px;line-height:1.2}
+.door strong{color:#ffe16d}
+.trail{position:absolute;bottom:10%;left:15%;width:69%;transform:rotate(-4deg);display:flex;justify-content:space-around;color:white;font-size:clamp(24px,3cqw,44px);text-shadow:1px 2px #53258f,0 0 9px #63249e}
+.trail i{font-style:normal}
+.trail i:nth-child(even){transform:translateY(-36%);color:#ffdf60}
 
-.dialogueNavigation{display:flex;justify-content:flex-end;gap:10px;margin-top:14px;flex-wrap:wrap}.dialogueNavigation .nextLine{margin:0;border:2px solid #a76a29;border-radius:17px;background:linear-gradient(145deg,#ffbf47,#ff941a);color:#4c2d13;box-shadow:0 3px 0 #a76a29,inset 0 1px 0 #ffe5a2;min-height:44px;padding:8px 15px}.dialogueNavigation .nextLine:disabled{opacity:.4;box-shadow:none;cursor:default}.dialogueNavigation .nextLine:not(:disabled):active{transform:translateY(2px);box-shadow:0 1px 0 #a76a29}.owlFacing{display:inline-block;transform:scaleX(-1) scale(1.14);transform-origin:50% 65%}
-@media(max-width:600px){.dialogueNavigation{gap:8px}.dialogueNavigation .nextLine{padding:8px 12px}}
+.stage:has(.owl) .trail i:nth-child(3){visibility:hidden}
+.art{position:relative;display:grid;place-items:center;pointer-events:none}
+.sprite{
+ display:block;width:min(100%,17cqw);min-width:min(100%,154px);aspect-ratio:1;
+ background:url('/solfeo-kids/worlds/conversacion.png') 0 0 / 300% 300% no-repeat;
+}
+[data-scene=star] .sprite{background-position:50% 0}
+[data-scene=bell] .sprite{background-position:100% 0}
+[data-scene=drum] .sprite{background-position:0 50%}
+[data-scene=quiet] .sprite{background-position:50% 50%}
+/* Compensate for the standalone portrait's transparent margin. */
+[data-scene=beats] .sprite{background:url('/solfeo-kids/worlds/lechuza-pausa-cuadrada.png') center/110% no-repeat}
+[data-scene=sing] .sprite{background-position:0 100%}
+[data-scene=conduct] .sprite{background-position:50% 100%}
+[data-scene=quiet] .shine{display:none}
+.shine{position:absolute;top:15%;left:6%;width:10%;aspect-ratio:1;background:linear-gradient(140deg,#ffe734,#ff8319);clip-path:polygon(50% 0,62% 36%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 36%)}
+.pulses{display:flex;gap:9px;align-items:center;justify-content:center;margin-top:5px}
+.pulses i{width:14px;height:14px;border-radius:50%;background:#ffc329;box-shadow:0 2px 0 #c35a08;border:2px solid #743348}
+.pulses i:nth-child(3){background:transparent;border:2px dashed #7356b3;box-shadow:none}
 
-.doorHover{display:none}.door:has(.doorHover):not(:disabled):hover .doorRest,.door:has(.doorHover):not(:disabled):focus-visible .doorRest{display:none}.door:not(:disabled):hover .doorHover,.door:not(:disabled):focus-visible .doorHover{display:inline}.door:not(:disabled):hover .doorLeaf,.door:not(:disabled):focus-visible .doorLeaf{transform:rotateY(-22deg)}.stage[data-walking=true] .door .doorLeaf{transform:rotateY(-105deg)}
+
+.stage:has(.speech[data-illustrated]){padding-bottom:clamp(130px,13cqw,187px)}
+/* Keep the original door footprint. Both illustrated layouts share the same sign. */
+.speech[data-duet] .bubbleText{grid-template-columns:min(32%,235px) minmax(0,1fr);padding-right:19%}
+.speech[data-duet] .dialogueNavigation{margin:6px 16% 5px 0}
+.speech[data-duet] .buttons{margin:auto}
+.speech[data-duet] .words{align-self:center}
+.partner,.listener{display:grid;place-items:center}
+.listener{background:url('/solfeo-kids/worlds/20.webp') center/contain no-repeat;aspect-ratio:1;width:min(93%,170px)}
+.partner{position:absolute;width:min(23cqw,218px);left:92%;top:61%;transform:translate(-50%,-50%);pointer-events:none;z-index:2}
+.partner .sprite,.partner .owlPortrait{width:100%;min-width:0;filter:drop-shadow(0 7px 4px #2b174940)}
+.partner .sprite{scale:-1 1}
+/* Both portraits already face Corcheíta. Keep the printed music upright. */
+.partner .owlPortrait,[data-scene=book] .partner .sprite{
+ background:url('/solfeo-kids/worlds/lechuza-dialogo.png') left center/200% auto no-repeat;
+ scale:1
+}
+.partner .owlPortrait{width:91%}
+[data-scene=book] .partner .sprite{background-position:right center}
+@media(prefers-reduced-motion:no-preference){
+ .listener{animation:wave 4s ease-in-out infinite}
+ .speech[data-scene=star] .partner{animation:meet .58s cubic-bezier(.2,.8,.35,1.12) both}
+}
+@keyframes meet{from{opacity:0;translate:8% -14%}to{opacity:1;translate:0}}
+@container story (max-width:760px){
+ .stage:has(.speech[data-illustrated]){padding-bottom:clamp(160px,calc(30cqw + 53px),238px)}
+ .stage .speech[data-duet]{width:90%;margin-left:0}
+ .speech[data-duet] .bubbleText{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8px;padding:0}
+ .speech[data-duet] .words{grid-column:1 / -1;grid-row:2}
+ .speech[data-duet] .art{grid-column:1;grid-row:1;width:100%;max-width:175px;justify-self:center}
+ .speech[data-duet] .partner{grid-column:2;grid-row:1;position:relative;top:auto;left:auto;width:min(100%,143px);transform:translate(10%,4%);justify-self:center}
+ .speech[data-duet] .sprite{width:100%;min-width:0;max-width:145px}
+ .speech[data-duet] .dialogueNavigation{margin:14px 0 2px}
+ .speech[data-duet] .listener{width:min(100%,130px)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .sprite{animation:wave 3.6s ease-in-out infinite;transform-origin:50% 92%}
+ [data-scene=quiet] .sprite{animation:none}
+ [data-scene=bell] .sprite,[data-scene=conduct] .sprite{animation:chime 1.45s ease-in-out 2}
+ [data-scene=drum] .sprite,[data-scene=sing] .sprite{animation:nod .72s ease-in-out 4}
+ [data-scene=star] .composer{animation:listen .58s ease-out}
+ .shine{animation:spark 2.4s ease-in-out infinite}
+ .pulses i{animation:pulse 3.2s ease-out infinite}
+ .pulses i:nth-child(2){animation-delay:.8s}
+ .pulses i:nth-child(3){animation-delay:1.6s}
+ .pulses i:nth-child(4){animation-delay:2.4s}
+ .stage:not([data-walking=true]) .owlPortrait{animation:wave 4s ease-in-out infinite}
+}
+.intro [data-paused=true] .stage *{animation-play-state:paused!important}
+.intro [data-paused=true] .partner,.intro [data-paused=true] .words{animation:none!important}
+@keyframes chime{20%,60%{transform:rotate(-6deg)}40%,80%{transform:rotate(5deg)}}
+@keyframes nod{50%{transform:translateY(-4%)}}
+@keyframes listen{from{translate:0 3%}to{translate:0 0}}
+@keyframes spark{50%{transform:scale(.45) rotate(65deg);opacity:.45}}
+@keyframes pulse{0%,25%{transform:translateY(0)}10%{transform:translateY(-7px)}}
+
+.storyControls{display:flex;align-items:center;min-height:88px;gap:8px;padding:12px 2%;margin:0 -3.2%;background:#231b48ed}
+.storyControls button{padding:9px;color:white;background:#ffffff14;box-shadow:none;border:1px solid #ffffff61}
+.storyControls button[aria-pressed=true]{color:#ffdf71}
+.error{background:#251d4f;color:#fff;padding:8px 5% 92px}
+.sources{margin:10px auto 0;border-radius:18px;background:var(--sheet,#fff);color:var(--kid-ink,#1b1a42);padding:12px 20px;line-height:1.55}
+.sources summary{cursor:pointer;font-weight:700}
+@media(prefers-reduced-motion:no-preference){
+ .stage:not([data-walking=true]) .mascot{animation:wave 4s ease-in-out infinite}
+
+ .intro [data-paused=false] .panel{transition:transform .55s cubic-bezier(.2,.7,.24,1),filter .45s}
+ .stage[data-walking=true] .mascot{animation:travel 1.6s .08s ease-in-out both}
+ .stage[data-walking=true] .owl{animation:travel 1.1s ease-in-out both}
+ .bubbleText>.words{animation:appear .28s ease-out}
+}
+@keyframes wave{50%{transform:translateY(-5%) rotate(-4deg)}}
+@keyframes travel{
+ from{transform:translate(var(--from-x),var(--from-y))}
+ 57%{transform:translate(var(--to-x),var(--to-y)) scale(.8)}
+ 73%{opacity:1}
+ to{opacity:0;transform:translate(var(--to-x),var(--to-y)) scale(.15)}
+}
+@keyframes appear{from{opacity:.5;transform:translateY(4px)}}
+@container story (max-width:760px){
+  .stage{min-height:0;padding-bottom:clamp(155px,27cqw,200px)}
+  .speech,.speech[data-illustrated]{width:97%;margin:auto;padding:14px 16px 24px;border-radius:20px}
+  .bubbleText p{min-height:0}
+  .dialogueNavigation{justify-content:center}
+  .dialogueNavigation button{padding:8px;gap:4px;font-size:14px}
+  .door,.mascot{width:30%;max-width:175px;bottom:3%}
+  .owl{left:33%;width:34%;bottom:1%}
+  .owlPortrait{max-width:124px}
+  .door strong,.owl strong{padding:4px 7px;gap:2px}
+  .intro [data-presentation=conversation] [data-world-content]{background-position:40% center}
+  .storyControls{padding:9px 3% 94px}
+  .intro [data-motion-toggle]{bottom:10px;left:3%;transform:none}
+}
+
+@container(max-width:328px){
+  .storyControls{padding-bottom:118px}
+  .intro [data-motion-toggle]{bottom:34px}
+}
+
+@font-face{font-family:StoryBravura;src:url('/fonts/notation/bravura.woff2') format('woff2');font-display:swap}
+.drop,.tangle{pointer-events:none;color:#0c0b10}
+.drop{position:absolute;width:clamp(38px,8cqw,78px)}
+.drop[data-corner=top]{top:4%;right:7%;transform:rotate(17deg)}
+.speech>.drop[data-corner=side]{top:2%;left:38%;transform:rotate(-22deg) scale(.72)}
+.tangle{position:relative;display:flex;flex:1;justify-content:center;min-width:185px}
+.inkMusic{display:block;width:100%;max-width:450px;max-height:75px;overflow:visible;filter:none}
+.tangle .drop{top:52%;left:43%;width:12%;transform:rotate(-12deg)}
+@container speech (max-width:525px){
+ .tangle{width:96%}
+ .speech>.drop[data-corner=side]{left:0}
+}
+@media(prefers-reduced-motion:no-preference){
+ .inkMusic [data-ink-symbol]{animation:inkIn .44s ease-out backwards}
+ .inkMusic text:nth-child(2n){animation-delay:.12s}
+ .inkMusic text:nth-child(3n){animation-delay:.22s}
+}
+@keyframes inkIn{from{opacity:0;translate:0 -8px}}

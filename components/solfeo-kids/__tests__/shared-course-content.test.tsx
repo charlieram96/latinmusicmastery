@@ -8,7 +8,7 @@ vi.mock('@/components/learning-mode/store',()=>({useLearningMode:()=>mode.value}
 vi.mock('@/components/language-provider',()=>({useTranslation:()=>({locale:'es'})}))
 vi.mock('@/components/solfeo/use-book-translation',()=>({useBookTranslation:()=>({es:true,t:(s:string)=>s})}))
 vi.mock('@/components/solfeo/manual-book-page',()=>({ManualBookPage:({page}:any)=><div>{page.blocks.map((b:any,i:number)=><p key={i}>{b.text}</p>)}</div>}))
-vi.mock('../first-garden',()=>({GardenFrame:({children}:any)=><section>{children}</section>,GardenCover:()=>null,GardenPage:()=> <div data-garden-scene/>}))
+vi.mock('../first-garden',()=>({GardenFrame:({children,withControls}:React.ComponentProps<typeof import('../first-garden').GardenFrame>)=><section>{children}{withControls?.(null)}</section>,GardenCover:()=>null,GardenPage:()=> <div data-garden-scene/>}))
 vi.mock('../course-adventure',()=>({AdventureCover:()=>null,AdventurePage:({page}:any)=><section data-theme="kids">{page.blocks.map((b:any,i:number)=><p key={i}>{b.text}</p>)}</section>}))
 vi.mock('../module-welcome',()=>({ModuleWelcome:()=>null}))
 vi.mock('../staff-story',()=>({StaffStory:()=>null}))

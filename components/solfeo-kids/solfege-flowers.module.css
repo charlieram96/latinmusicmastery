@@ -1,0 +1,52 @@
+.row {
+  position:relative;
+  display:flex;
+  align-items:flex-end;
+  width:100%;
+  color:#211944;
+  filter:drop-shadow(0 .55cqw .32cqw #23460052);
+  text-shadow:0 .06em .08em #fff9;
+  pointer-events:none;
+}
+.six,.seventh {
+  background:url('/solfeo-kids/worlds/flores-guido.webp') center / 100% 100% no-repeat;
+  aspect-ratio:3;
+  width:100%;
+  position:relative;
+  container-type:inline-size;
+}
+.six span,.seventh span {
+  position:absolute;
+  transform:translate(-50%,-50%);
+  font:680 5.85cqw/1 var(--display);
+  letter-spacing:-.03em;
+}
+.row:has(.seventh) .six {width:86%}
+.seventh {
+  aspect-ratio: .49;
+  width:14%;
+  background-size:614.3% 100%;
+  background-position:right;
+  background-image:none;
+  transform-origin:bottom;
+}
+.seventh::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:url('/solfeo-kids/worlds/flores-guido.webp') right / 614.3% 100% no-repeat;
+}
+.seventh::after {
+  content:"";
+  position:absolute;inset:9% 16% 54.7% 7%;
+  border-radius:50%;
+  background:radial-gradient(circle at 25% 17%,white 1%,#d48aff 11%,#b66bf2 49%,#a14ade 79%,#7123bf);
+  box-shadow:inset 0 -.14em .24em #6921a9;
+}
+.seventh span {font-size:36cqw;left:45%;top:27.5%;z-index:1}
+@media(prefers-reduced-motion:no-preference) {
+  [data-paused=false] .seventh {animation:bloom .45s ease-out}
+  [data-paused=false] .row[data-syllables="2"] .six span:first-child {animation:turn .45s ease-out}
+}
+@keyframes bloom {from{transform:scale(.25)}70%{transform:scale(1.07)}}
+@keyframes turn {from{transform:translate(-50%,-50%) rotateY(90deg)}}

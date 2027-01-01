@@ -1,0 +1,44 @@
+'use client'
+
+import { createContext, useContext, type CSSProperties, type ReactNode } from 'react'
+import s from './music-world.module.css'
+
+// The index is the module's position in the reader, independent of book imports.
+const destinations = [
+  ['orchard', '197854', '14493d', 'e1f6e7'],
+  ['valley', '0b7871', '114959', 'e1f7e7'],
+  ['reef', '007a9c', '123f78', 'dcf6ff'],
+  ['depths', '3856a0', '1b245b', 'e9edff'],
+  ['core', 'aa3d32', '682046', 'ffece0'],
+  ['crystals', '6745b1', '392072', 'eee8fe'],
+  ['grove', 'a55019', '663429', 'fff0db'],
+  ['sky', '3267a2', '233e79', 'e3f5ff'],
+  ['planets', '5440a7', '2d1e64', 'ece9ff'],
+  ['galaxy', '723999', '371d65', 'f4e5ff'],
+  ['home', '99491c', '57325e', 'fff2dc'],
+] as const
+
+export function worldStyle(scene: number) {
+  const [,colour,deep,tint] = destinations[scene - 1] ?? destinations[0]
+  return {
+    '--vista': 'url("/solfeo-kids/worlds/' + scene + '.webp")',
+    '--terrain': '#' + colour, '--depth': '#' + deep, '--mist': '#' + tint,
+  } as CSSProperties
+}
+
+type World = { number: number; exam?: boolean; welcome?: boolean; finale?: boolean }
+const MusicWorld = createContext<World | null>(null)
+export const useMusicWorld = () => useContext(MusicWorld)
+
+export function WorldFrame({world, children, className, kids}:{
+  world: World | null; children: ReactNode; className?: string; kids:boolean
+}) {
+  const scene = world?.finale ? 11 : world?.number
+  return <MusicWorld.Provider value={world}>
+    <div className={world ? className+' '+s.world : className}
+      data-kids-course={kids || undefined} data-world={scene && destinations[scene - 1]?.[0]}
+      style={scene ? worldStyle(scene) : undefined}>
+      {children}
+    </div>
+  </MusicWorld.Provider>
+}

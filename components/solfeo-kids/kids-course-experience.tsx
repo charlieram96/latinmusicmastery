@@ -11,7 +11,9 @@ import { LearningSession } from '@/components/learning-progress/session'
 import { SOLFEO_ID } from '@/lib/solfeo/hybrid'
 import {AuthoredPractice} from '@/components/solfeo/authored-practice'
 import type {PracticeActivity} from '@/lib/solfeo/activity-catalog'
-import {Chest} from '@/components/course/illustrations/garden'
+import {KnowledgeChestIcon} from './knowledge-chest-icon'
+import {FloweringHistory} from './flowering-history'
+import {WorldFrame} from './music-world'
 import { createContext, useContext, useMemo } from 'react'
 import { useTranslation } from '@/components/language-provider'
 import { useLearningMode } from '@/components/learning-mode/store'
@@ -45,7 +47,7 @@ const LessonContext=createContext<Pick<CourseBookLesson,'module'|'number'|'title
 function LessonContentChest({page,settings}:{page:ManualPage;settings:DemonstrationSettings&{volume?:number}}) {
  const {es}=useBookTranslation()
  return <details className={chestStyles.chest}>
-  <summary><span className={chestStyles.icon} aria-hidden="true"><Chest width={40}/></span><span><strong>{es?'El cofre del conocimiento':'The knowledge chest'}</strong><small>{es?'Abre para explorar la explicación completa, imágenes y ejemplos de esta página.':'Open to explore this page’s full explanation, images and examples.'}</small></span><span className={chestStyles.plus} aria-hidden="true">＋</span></summary>
+  <summary><span className={chestStyles.icon} aria-hidden="true"><KnowledgeChestIcon/></span><span><strong>{es?'El cofre del conocimiento':'The knowledge chest'}</strong><small>{es?'Abre para explorar la explicación completa, imágenes y ejemplos de esta página.':'Open to explore this page’s full explanation, images and examples.'}</small></span><span className={chestStyles.plus} aria-hidden="true">＋</span></summary>
   <div className={chestStyles.contents}><ManualBookPage page={page} settings={settings}/></div>
  </details>
 }
@@ -68,6 +70,7 @@ function SharedLessonPage({page,settings}:{page:ManualPage;settings:Demonstratio
  const step=page.blocks.find(b=>b.type==='interactive')?.step
  let scene
  if(book.module===1&&book.number===1){
+  if(step===1&&page.blocks.length===1)return <FloweringHistory/>
   const kind=step===1?'history':step===2?'notes':step===3?'letters':step===4?'sounds':undefined
   if(kind==='notes')return <GardenPage page={{...page,blocks:[{type:'garden-notes'}]}} settings={settings} chest={<LessonContentChest page={page} settings={settings}/>}/>
   if(kind)scene=<GardenPage page={{...page,blocks:[{type:'garden-'+kind}]}} settings={settings}/>
@@ -89,16 +92,18 @@ export function KidsCourseExperience({resume,book,quiz,exercise,headerContext,we
   else headerContext={...headerContext,title:repertoireTitle(headerContext.title,false)}
  }
  const welcomeNumber=ear?(kids?12:11):book.chapterModule??book.module
+ const destination=book.displayModule??welcomeNumber
+ const world=kids&&!ear&&destination<=11?{number:destination,welcome:!!welcome,finale:book.courseFarewell}:null
  const theme=adventureThemes[ear?11:welcomeNumber-1]??adventureThemes[0]
  const context={...headerContext,earMap:ear&&!welcome?'?module='+earId:undefined,title:ear&&!welcome?welcomeNumber+'.'+book.number+' · '+book.title:headerContext.title,courseTitle:es?`Solfeo Aplicado · Mundo ${kids?'infantil':'clásico'}`:`Applied Solfege · ${kids?'Kids':'Classic'} world`}
  // Keep the reader at the same React position across mode changes: page, activity,
  // tempo and practice progress belong to the lesson, not to its decoration.
- return <AurielleProvider id={book.id}><ActivitySound scope={book.exam?book.id:undefined}><PulseScoreContext.Provider value={pulseScore}><LessonContext.Provider value={book.favorite?{...book,editor}:book}><AdventureThemeContext.Provider value={theme}><div className={ear?[kids&&styles.course,earStyles.frame].filter(Boolean).join(' '):kids?styles.course:undefined} data-kids-course={kids||undefined}>
+ return <AurielleProvider id={book.id}><ActivitySound scope={book.exam?book.id:undefined}><PulseScoreContext.Provider value={pulseScore}><LessonContext.Provider value={book.favorite?{...book,editor}:book}><AdventureThemeContext.Provider value={theme}><WorldFrame world={world} kids={kids} className={ear?[kids&&styles.course,earStyles.frame].filter(Boolean).join(' '):kids?styles.course:undefined}>
  {welcome&&ear?<EarStudio moduleNumber={welcomeNumber} startHref={welcome.startHref} headerContext={context}/>:welcome?(kids?<ModuleWelcome displayModule={book.displayModule} moduleNumber={welcomeNumber} favorites={!!book.favorite} {...welcome} headerContext={context}/>:<ClassicModuleWelcome displayModule={book.displayModule} moduleNumber={welcomeNumber} {...welcome} headerContext={context}/>):book.exam?
   <LearningSession position={{course:SOLFEO_ID,lesson:book.id,title:headerContext.title,items:['exam'],current:'exam'}}>
   {book.module===1?<ModuleOneExperience questions={quiz} number={8} nextHref={book.nextHref} headerContext={context}/>:
   book.module===2?<ModuleTwoExam book={book} headerContext={context}/>:<CourseBookExam book={book} headerContext={context}/>}
   </LearningSession>:
   <FirstSolfeoDocumentLesson resume={resume} renderQuiz={ear?EarQuiz:undefined} book={ear?{...book,displayModule:welcomeNumber}:book} lessonNumber={book.number} questions={quiz} authoredActivities={ear||activities!==undefined||(book.module===3&&(book.number===2||book.number===16))} exerciseQuestions={(book.module===1||book.module===2)&&book.number===1?[]:exercise} childFriendly={kids} headerContext={context} renderPage={SharedLessonPage} renderCover={kids?KidsLessonCover:undefined} practiceRenderers={ear?earPractices[book.number-1]:authored??(book.module===2&&book.number===1?pulsePractices:book.module===1&&book.number===1?noteNamesPractices:undefined)}/>}
- </div></AdventureThemeContext.Provider></LessonContext.Provider></PulseScoreContext.Provider></ActivitySound></AurielleProvider>
+ </WorldFrame></AdventureThemeContext.Provider></LessonContext.Provider></PulseScoreContext.Provider></ActivitySound></AurielleProvider>
 }
