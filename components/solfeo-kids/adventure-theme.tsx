@@ -15,7 +15,7 @@ export const adventureThemes = [
  {id:'detective',icon:'🔎',friends:['🦉','🐾','🔎'],decor:['🫧','🐠','🐚'],sky:'#e1f5f8',ground:'#e4edff',es:'Detectives del sonido',en:'Sound detectives',missionEs:'Escucha, recuerda y comprueba. Puedes escuchar otra vez.',missionEn:'Listen, remember and check. You can listen again.'},
 ] as const
 
-// These two stops follow the module displayed to the student, not its import ID.
+// The illustrated stops follow the module displayed to the student, not its import ID.
 const crater = {
   moduleEs:'El volcán del ritmo',moduleEn:'Rhythm volcano',
   id:'core', icon:'🌋', friends:['🫧','🥁','🌋'], decor:['🔸','🔥','💎'],
@@ -30,9 +30,32 @@ const cavern = {
   missionEs:'Sigue el pulso y escucha cómo cambia la altura de los sonidos.',
   missionEn:'Keep the beat and listen to the changes in pitch.'
 } as const
-export function mantleTheme(displayModule:number){
-  return displayModule===5 ? crater : displayModule===6 ? cavern : undefined
+const sky = {
+  moduleEs:'El cielo de las señales', moduleEn:'Sky of signs',
+  id:'sky', icon:'✈️', friends:['🐦','🌦️','🌈'], decor:['☁️','🎈','🪁'],
+  sky:'#d5f6ff',ground:'#fff5da',es:'El vuelo de las golondrinas',en:'Flight of the swallows',
+  missionEs:'Sigue las señales de la partitura. Fíjate en dónde debes repetir o saltar.',
+  missionEn:'Follow the signs in the score. Notice where to repeat or jump.'
+} as const
+const moon = {
+  moduleEs:'La galaxia de las claves',moduleEn:'The clef galaxy',
+  id:'space',icon:'🌒',friends:['🌎','🚀','🌙'],decor:['⭐','🛰️','🌠'],
+  sky:'#deedff',ground:'#e9e7ff',es:'El eco de la Luna',en:'Echo of the Moon',
+  missionEs:'Mira la clave al principio del pentagrama. ¿Qué nota señala y en qué línea está?',
+  missionEn:'Look at the clef at the start of the staff. Which note does it mark, and on which line?'
+} as const
+const comets = {
+  moduleEs:'La órbita del canto',moduleEn:'Singing in orbit',
+  id:'orbit',icon:'🪐',friends:['☄️','🪐','🚀'],decor:['✨','🌟','🌌'],
+  sky:'#eee5ff',ground:'#ffe9f7',es:'La ruta de los cometas',en:'The comet trail',
+  missionEs:'Escucha y canta una frase a la vez. Sigue el movimiento de la melodía.',
+  missionEn:'Listen and sing one phrase at a time. Follow the direction of the melody.'
+} as const
+const expeditions={5:crater,6:cavern,8:sky,9:moon,10:comets} as const
+type Expedition = typeof expeditions[keyof typeof expeditions]
+export function expeditionTheme(displayModule:number): Expedition | undefined {
+  return expeditions[displayModule as keyof typeof expeditions]
 }
-export type AdventureTheme = typeof adventureThemes[number] | typeof crater | typeof cavern
+export type AdventureTheme = typeof adventureThemes[number] | Expedition
 export const AdventureThemeContext=createContext<AdventureTheme>(adventureThemes[0])
 export function useAdventureTheme(){return useContext(AdventureThemeContext)}

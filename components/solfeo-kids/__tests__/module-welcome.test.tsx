@@ -30,7 +30,8 @@ it('reserves the course cover and door story for module one; all later modules s
    expect(host.textContent).not.toContain('Historia de la puerta')
    expect(host.textContent).not.toContain('Portada del curso')
    expect(host.querySelector('h2')?.textContent).toBe(title)
-   const name=moduleNumber===5?'El volcán del ritmo':moduleNumber===6?'El manto freático y la cueva de las melodías':adventureThemes[moduleNumber-1].es
+   const names:Record<number,string>={5:'El volcán del ritmo',6:'El manto freático y la cueva de las melodías',8:'El cielo de las señales',9:'La galaxia de las claves',10:'La órbita del canto'}
+   const name=names[moduleNumber]??adventureThemes[moduleNumber-1].es
    expect(host.textContent).toContain(name)
    expect(host.querySelector(`a[href="${href}"]`)).not.toBeNull()
   }
@@ -38,7 +39,7 @@ it('reserves the course cover and door story for module one; all later modules s
  await act(async()=>root.unmount())
 })
 
-it.each([[4,5,'El volcán del ritmo'],[2,6,'El manto freático y la cueva de las melodías']] as const)(
+it.each([[4,5,'El volcán del ritmo'],[2,6,'El manto freático y la cueva de las melodías'],[9,8,'El cielo de las señales'],[10,9,'La galaxia de las claves'],[11,10,'La órbita del canto']] as const)(
  'follows displayed module %i → %i for imported lessons',async(moduleNumber,displayModule,name)=>{
   const host=document.createElement('div'),root=createRoot(host)
   const title='Módulo '+displayModule,href='?class=first'

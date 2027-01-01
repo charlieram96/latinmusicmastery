@@ -30,7 +30,7 @@ import {PulseScoreContext,pulsePractices} from '@/components/solfeo/pulse-practi
 import { noteNamesPractices } from '@/components/solfeo/note-names-practice'
 import {noteNamesQuiz} from '@/lib/solfeo/note-names-activities'
 import type { QuizQuestion } from '@/types/modules'
-import { AdventureThemeContext, adventureThemes, mantleTheme } from './adventure-theme'
+import { AdventureThemeContext, adventureThemes, expeditionTheme } from './adventure-theme'
 import { GardenCover, GardenPage } from './first-garden'
 import { AdventureCover, AdventurePage } from './course-adventure'
 import { ModuleWelcome } from './module-welcome'
@@ -94,7 +94,7 @@ export function KidsCourseExperience({resume,book,quiz,exercise,headerContext,we
  const welcomeNumber=ear?(kids?12:11):book.chapterModule??book.module
  const destination=book.displayModule??welcomeNumber
  const world=kids&&!ear&&destination<=11?{number:destination,welcome:!!welcome,finale:book.courseFarewell}:null
- const theme=(world && !world.finale ? mantleTheme(destination) : undefined)??adventureThemes[ear?11:welcomeNumber-1]??adventureThemes[0]
+ const theme=(world && !world.finale ? expeditionTheme(destination) : undefined)??adventureThemes[ear?11:welcomeNumber-1]??adventureThemes[0]
  const context={...headerContext,earMap:ear&&!welcome?'?module='+earId:undefined,title:ear&&!welcome?welcomeNumber+'.'+book.number+' · '+book.title:headerContext.title,courseTitle:es?`Solfeo Aplicado · Mundo ${kids?'infantil':'clásico'}`:`Applied Solfege · ${kids?'Kids':'Classic'} world`}
  // Keep the reader at the same React position across mode changes: page, activity,
  // tempo and practice progress belong to the lesson, not to its decoration.
