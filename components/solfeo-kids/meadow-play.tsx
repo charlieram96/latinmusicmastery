@@ -21,6 +21,7 @@ export function MeadowFlowers({active, onPlay, alphabet=false}:{
       const selected=active===i
       const label=alphabet?name+': '+letters[i]:es?'Escuchar '+name+(high?', más agudo':''):'Play '+name+(high?', higher':'')
       return <button key={i} type="button" aria-label={label} aria-pressed={selected} onClick={()=>onPlay(i)}>
+        {i>=6&&<i data-petal-ring="" aria-hidden="true"/>}
         <strong>{alphabet&&selected?letters[i]:name}</strong>
       </button>
     })}

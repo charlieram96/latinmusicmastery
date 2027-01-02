@@ -1,4 +1,6 @@
 'use client'
+
+import {VoyageScene} from '@/components/solfeo-kids/voyage-scene'
 import Link from 'next/link'
 import {useEffect,useRef,useState} from 'react'
 import {ArrowRight,AudioLines,LayoutGrid,ChartNoAxesColumn,Check,ChevronLeft,ChevronRight,Compass,Ear,Layers,Mic,Music2,Piano,Sparkles,Trophy,Waves} from 'lucide-react'
@@ -83,7 +85,8 @@ export function EarStudio({moduleNumber,startHref,headerContext}:{moduleNumber:n
   </div>
   return <div>
     <LessonHeader context={{...headerContext,title:courseTitle}} title={courseTitle} tabs={null}/>
-    <main className={s.home} data-kids={kids}>
+    <main className={s.home} data-kids={kids} data-expedition-activity={kids?"exercise":undefined}>
+      {kids && <VoyageScene stop="exercise"/>}
       <div ref={shell} className={[s.shell,gallery?stage.room:''].join(' ')} data-gallery={gallery}>
       {run==='choose'&&<section className={[s.hero,!gallery?stage.room:''].join(' ')}>
         <div className={s.intro}>

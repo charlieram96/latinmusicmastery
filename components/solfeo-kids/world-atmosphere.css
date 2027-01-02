@@ -1,0 +1,624 @@
+/* The stage owns the landscape. Changing a question or unfolding the manual
+   must not start a second copy of the horizon under the first one. */
+[data-kids-course][data-reader-world] [data-expedition-activity] {
+  --gold-line: #ffbb37;
+  --medallion: inset 0 2px 1px #fff9ba, inset 0 -4px 5px #6b240932, 0 0 0 2px #a9561e,
+     0 4px 0 2px #743717,0 8px 10px #250f2960;
+  --ivory: radial-gradient(ellipse at 50% 15%,#fffefa,#fff2cc 75%,#ffd384);
+  --gloss: linear-gradient(#ffffff50,transparent 33%,#0001 80%,#54132130);
+  --turf: url('/solfeo-kids/worlds/paisajes-tierra.webp');
+  --reef: url('/solfeo-kids/worlds/paisajes-oceano.webp');
+  --outdoors:var(--turf) 50% 0%/var(--panorama-width, 168%) 404% no-repeat;
+  --board: linear-gradient(115deg,#fffbea 0%,#fff4d3fa 73%,#ffdfa3f5);
+  --copy: #211c43;
+  &:has([data-painting=arbol]) {--outdoors:var(--turf) left 33.33%/var(--panorama-width, 166%) 405% no-repeat}
+  &:has([data-painting=piano]) {--outdoors:var(--turf) 50% 66.66%/var(--panorama-width, 180%) 405% no-repeat}
+  &:has([data-painting=guitarra]) {--outdoors:var(--turf) 88% 100%/var(--panorama-width, 190%) 404% no-repeat}
+  &:has([data-painting=conchas]) {--outdoors:var(--reef) center 0%/var(--panorama-width, 145%) 405% no-repeat}
+  &:has([data-painting=tortugas]) {--outdoors:var(--reef) center 33.333%/var(--panorama-width, 154%) 406% no-repeat}
+  &:has([data-painting=medusas]) {--outdoors:var(--reef) right 66.66%/var(--panorama-width, 160%) 405% no-repeat}
+  &:has([data-painting=pulpo]) {--outdoors:var(--reef) left 100%/var(--panorama-width, 175%) 402% no-repeat}
+  &:has([data-painting=crater]) {--outdoors:url('/solfeo-kids/worlds/manto-crater.webp') center/cover no-repeat}
+  &:has([data-painting=basalto]) {--outdoors:url('/solfeo-kids/worlds/manto-basalto.webp') center/cover no-repeat}
+  &:has([data-painting=lava]) {--outdoors:url('/solfeo-kids/worlds/manto-lava.webp') center/cover no-repeat}
+  &:has([data-painting=volcan]) {--outdoors:url('/solfeo-kids/worlds/manto-volcan.webp') center/cover no-repeat}
+  &:has([data-painting=golondrinas]) {--outdoors:url('/solfeo-kids/worlds/cielo-golondrinas.webp') center/cover no-repeat}
+  &:has([data-painting=lluvia]) {--outdoors:url('/solfeo-kids/worlds/cielo-lluvia.webp') center/cover no-repeat}
+  &:has([data-painting=luna]) {--outdoors:url('/solfeo-kids/worlds/cosmos-luna.webp') center/cover no-repeat}
+  &:has([data-painting=cometas]) {--outdoors:url('/solfeo-kids/worlds/cosmos-cometas.webp') center/cover no-repeat}
+  &:has([data-zone=ocean]){
+    --board:radial-gradient(ellipse at center,#fffdf6 20%,#ffe5d6f7 69%,#d5c5fa 98%);
+    --copy:#152253;
+  }
+  &:has([data-zone=volcano]) {--board:linear-gradient(170deg,#fff5de,#ffddabf7);--copy:#422032}
+  &:has([data-zone=sky],[data-zone=space]) {--board:linear-gradient(145deg,#fff,#def5ff 74%,#ccb8ff);--copy:#1e1648}
+  &:has([data-voyage]) {
+    --reader-view:var(--outdoors);
+    background:var(--outdoors)!important;
+    & > [data-voyage] ~ :is([data-reader-timbre],section[data-illustrated-practice],[data-quiz-root]),
+    & [data-quiz-root]>section:is([data-habitat],[data-quiz-outcome]),
+    & [data-illustrated-practice]>section,
+    & > div:has(>[data-book-controls]) {
+      background:none!important;box-shadow:none;border:0
+    }
+    & [data-reader-timbre] {margin-block:0!important;position:relative;z-index:2}
+    & [data-reader-timbre] label:has(input[type=checkbox]) {
+      font-family:var(--trip-face);color:var(--copy);background:var(--ivory);
+      padding:7px 12px;border:1px solid #af5410;box-shadow:var(--trip-bevel);border-radius:20px
+    }
+  }
+  & [data-reader-content]:has(>[data-voyage]):not(:has([data-presentation=sounds],[data-presentation=adventure],[data-meadow-choices],[data-bloom-row],[data-flowering-history],[data-history-book],[data-meadow-scale],[data-hymn-book])) {
+    background:var(--outdoors)!important;
+    & > div:has([data-first-garden]){background:none!important}
+  }
+  & [data-voyage]:not([data-voyage=dictation]) {
+    min-height:0;justify-content:center;padding:5px 0 6px!important;
+    &::before {content:none}
+    & [data-crest] {width:min(40%,420px);max-width:65%}
+    & :is([data-pilot],[data-companion]){width:min(13%,147px);top:5%;z-index:0}
+  }
+  & [data-voyage][data-carved-title] [data-crest] {
+    container-type:inline-size;filter:drop-shadow(0 4px 2px #27081375);
+    & > [data-live-title] {position:absolute;width:1px!important;height:1px!important;clip-path:inset(50%)}
+    & > strong {display:none}
+    & [data-title-art] {
+      display:block;position:relative;
+      & svg {width:100%;height:auto;display:block;overflow:hidden;
+        clip-path:polygon(1% 49%,7% 29%,19% 22%,30% 21%,35% 0,65% 0,70% 21%,82% 23%,94% 27%,99% 43%,100% 80%,95% 100%,5% 100%,0 82%)}
+      & b {position:absolute;top:0;left:50%;transform:translateX(-50%);width:39%;height:39%;
+        display:grid;place-items:center;font:650 5.1cqw/1 var(--trip-face);
+        color:#171233;white-space:nowrap;border-radius:3em;background:var(--ivory);
+        box-shadow:inset 0 1px #fff,0 0 0 1px #c47820,0 2px 2px #34192f91}
+    }
+  }
+  & [data-voyage]:is([data-painting=conchas],[data-painting=tortugas],[data-painting=pulpo],[data-painting=piano],[data-painting=medusas]) [data-crest] [data-title-art] {
+    & svg {clip-path:polygon(0 78%,6% 49%,17% 31%,29% 20%,39% 15%,45% 0,56% 0,62% 16%,77% 23%,91% 37%,99% 66%,99% 99%,2% 99%)}
+    & b {top:65%;height:31%;width:47%;background:linear-gradient(#902579,#3e0b42);color:#fff7c7;
+      box-shadow:0 0 0 2px #ffa917,inset 0 2px 4px #1d094d;font-size:5.35cqw}
+  }
+  & [data-painting=medusas] [data-companion] {background-position:100% 100%}
+  & [data-painting=tortugas] [data-pilot] {left:auto;right:6%}
+  & [data-painting=tortugas] [data-companion] {left:6%;right:auto}
+  & [data-voyage]:is([data-zone=volcano],[data-zone=space],[data-zone=sky]) [data-crest] [data-title-art] {
+    & svg {clip-path:polygon(1% 42%,8% 25%,28% 25%,35% 0,65% 0,71% 25%,92% 25%,99% 42%,99% 83%,95% 100%,5% 100%,1% 83%)}
+    & b {height:34%;width:43%;font-size:4.5cqw}
+  }
+  &:has([data-voyage]) [data-lesson-start]:not([data-book-cover]) {
+    &::before,&::after{content:none!important}
+    min-height:min(435px,60vh)!important;
+    & :is(h2,p) {color:var(--copy)!important;text-shadow:0 1px #fff6}
+    &>div:has(h2) {background:var(--board)!important;border:3px solid var(--gold-line)!important;
+      border-radius:50px 25px;box-shadow:var(--medallion)!important;padding:clamp(14px,3%,36px)}
+  }
+  @media (max-width:860px){
+    & [data-voyage]:not([data-voyage=dictation]) [data-crest] {width:62%}
+    & [data-voyage]:not([data-voyage=dictation]) [data-pilot] {left:0;right:auto;width:18%}
+    & [data-voyage]:not([data-voyage=dictation]) [data-companion] {right:0;left:auto;width:18%}
+  }
+}
+
+/* River stage, instrument and hanging parts. Do not style the editor or
+   change position/transform on a sortable node: dnd-kit owns its movement. */
+[data-kids-course][data-reader-world] [data-expedition-activity] {
+  &:has([data-zone=land] ~ [data-quiz-root] [data-pulley-piece]) {
+    --outdoors:var(--turf) 0 33.4%/var(--panorama-width, 188%) 405% no-repeat;
+    & [data-voyage] [data-pilot] {left:19%;width:min(12%,136px)}
+  }
+  & [data-quiz-root] {
+    margin:0!important;
+    & section[data-habitat] {
+      --edge:var(--trip-rail);
+      padding:6px 3% 0;min-height:0;gap:12px 2%;overflow:visible;
+      & > header {display:none}
+      &>[data-trail-map] {grid-area:1/2;align-self:center;justify-self:center}
+      &>[data-challenge-path] {
+        grid-area:1/1;margin:0 auto!important;width:fit-content;max-width:98%;padding:5px 17px;
+        height:auto;min-height:42px;gap:12px;border-radius:3em;color:var(--trip-label);
+        background:var(--trip-key)!important;box-shadow:var(--medallion);border:2px solid var(--gold-line);
+        & strong {color:white;font:600 16px/1.1 var(--trip-face)}
+        & strong small,&>span>span {display:none}
+        &>span {min-width:32px;width:32px;display:grid;place-items:center}
+        &>span::before {bottom:13px;width:calc(100% + 12px);border-top:2px solid #ffd888}
+        &>span>small {display:grid;place-items:center;width:28px;height:28px;font-size:15px;
+          color:#172047;background:var(--ivory);border-radius:50%;box-shadow:0 2px 2px #240926}
+        & [data-current=true]>small {background:var(--trip-gold);box-shadow:0 0 0 2px #ffe885,0 0 8px #ffff66}
+        & [data-grown=true]:not([data-current=true])>small{background:#98f1ac}
+      }
+      & [data-challenge-scene] {
+        grid-area:2/1/4/2;display:flex;flex-direction:column;justify-content:flex-start;gap:13px;
+        padding:6px;margin:0;background:none!important;border:none!important;box-shadow:none!important;min-height:0
+      }
+      & [data-listen-prompt] {
+        position:relative;isolation:isolate;background:var(--board);color:var(--copy);border-radius:40px 20px;
+        border:3px solid #ffc353;box-shadow:var(--medallion);padding:10px 18px;min-width:0;
+        &>span[aria-hidden],&>div>small:first-child:not(:only-child){display:none}
+        & h3 {font:630 clamp(18px,2.1cqw,29px)/1.12 var(--trip-face);color:var(--copy);background:none;margin:0}
+        & small {font:600 12px/1.15 var(--trip-face);color:#805015}
+        & button {background:var(--trip-gold)!important;color:#351b22!important;box-shadow:var(--trip-bevel)!important;
+          padding:8px 13px;border-radius:28px;font:600 16px var(--trip-face);border:1px solid #c4720f}
+      }
+      & [data-owl-help] {grid-area:2/2;background:var(--ivory);color:var(--copy);box-shadow:var(--medallion);border-color:#ffc358;
+        border-radius:25px 43px;align-self:start}
+      & [data-owl-art] {
+        background:url('/solfeo-kids/worlds/lechuza-dialogo.png') right center/200% 100% no-repeat;
+        width:clamp(68px,9cqw,120px);height:auto;aspect-ratio:1;flex:none;color:transparent;font-size:0;
+        filter:drop-shadow(0 5px 3px #31104433);
+        &>* {display:none}
+      }
+      & [data-success] {
+        grid-area:3/2;background:transparent!important;box-shadow:none!important;border:0;align-self:center;
+        &>div {background:var(--ivory);border-radius:28px 22px 26px 12px;border:2px solid #feae37;
+          color:var(--copy);box-shadow:var(--medallion);font-family:var(--trip-face)}
+        & button {background:var(--trip-key);border:1px solid #ffa732;color:white;box-shadow:var(--trip-depth)}
+        & button svg {color:inherit}
+      }
+      & [data-challenge-scene]:has([data-staff-viewport]) {grid-area:2/1/3/-1}
+      &:has([data-staff-viewport]) [data-owl-help] {grid-area:3/1}
+    }
+    & [data-quiz-actions] {
+      position:relative!important;inset:auto!important;grid-column:1/-1;align-self:end;max-width:100%;
+      margin:5px 0 12px!important;padding:8px 13px!important;min-height:0;gap:9px;
+      background:var(--trip-metal)!important;box-shadow:var(--medallion);border:2px solid #ffca50!important;
+      border-radius:28px!important;color:var(--trip-title);
+      & :is(a,button) {font-family:var(--trip-face);box-shadow:var(--trip-bevel);border-radius:26px}
+    }
+    & [data-trail-map]>button {border:2px solid #ffc862;box-shadow:var(--medallion);background:var(--trip-metal);color:var(--trip-title)}
+    & [data-trail-map] #kids-question-tree {background:var(--board);color:var(--copy);border:3px solid #ffd368;border-radius:27px;box-shadow:var(--medallion)}
+    & [data-challenge-scene]>div:has(>section [data-pulley-piece]) {overflow:visible}
+    & section:has(>div>[data-pulley-piece]) {
+      background:none!important;padding:0 2%;border:0;color:var(--copy);
+      &>header {position:relative;gap:8px;isolation:isolate;margin-bottom:9px;--pulley-width:96px}
+      &>header::before {content:"";position:absolute;left:8%;right:-3%;top:16%;height:29%;z-index:-1;
+        background:var(--trip-metal);box-shadow:var(--medallion);border:2px solid #ffb430;border-radius:35% 15px 18px 40%}
+      &>header>span {display:none}
+      &>header>svg {filter:drop-shadow(0 4px 3px #34162a99)}
+      &>header>div {margin-left:3%;padding:7px 18px;background:var(--trip-key);color:white;border:2px solid #ffd257;
+        box-shadow:var(--trip-depth);border-radius:22px 34px 24px 28px}
+      &>header strong {color:#ffe285;font:640 18px/1.1 var(--trip-face)}
+      &>header p {font:500 15px/1.2 var(--trip-face);color:white;margin:2px 0}
+      &>div:has(>[data-pulley-piece]) {gap:12px;padding-block:4px 10px}
+      &>div>div[aria-hidden] {filter:drop-shadow(0 2px 1px #442318);top:-38px}
+      &>p[role=status] {margin:10px auto 0;width:fit-content;color:var(--copy);background:var(--ivory);padding:6px 16px;
+        border-radius:30px;font:550 15px var(--trip-face);box-shadow:var(--trip-bevel)}
+      --pulley-width:96px;
+    }
+    & [data-pulley-piece] {
+      background:var(--stud) 2px center/11px 11px no-repeat,var(--trip-metal)!important;
+      padding:5px 12px 5px 17px!important;min-height:53px;gap:10px;border-radius:22px 17px;
+      border:2px solid var(--trip-cap)!important;box-shadow:var(--medallion);
+      color:var(--trip-title)!important;
+      &>span:nth-of-type(1) {font:620 17px/1 var(--trip-face);color:white;background:var(--trip-key);
+        border:1px solid #fff7c6;box-shadow:var(--trip-depth);width:31px;height:31px;border-radius:50%}
+      &>span:nth-of-type(2) {font:640 clamp(17px,2cqw,23px)/1 var(--trip-face);color:inherit}
+      & button {min-height:39px;height:auto;border-radius:14px!important;background:var(--ivory)!important;
+        color:var(--copy)!important;box-shadow:var(--trip-bevel)!important;border:1px solid #be741e;font-family:var(--trip-face)}
+      & button:not(:disabled):active {background:var(--trip-gold)!important}
+      & button:disabled {opacity:.55}
+      &>button {touch-action:none;width:33px;background:var(--trip-key)!important;color:white!important}
+      &[data-result=correct]{border-color:#00ae75!important}
+      &[data-result=wrong]{border-color:#f06b30!important}
+    }
+    & section[data-habitat]:has([data-pulley-piece]) {
+      grid-template-columns:minmax(0,1fr) minmax(210px,24%);padding-inline:clamp(12px,13%,210px) 4%;
+      & [data-success] {align-self:center}
+      & [data-challenge-scene] {gap:6px;padding-top:0}
+    }
+  }
+  @media(max-width:960px){
+    & [data-quiz-root] section[data-habitat],& [data-quiz-root] section[data-habitat]:has([data-pulley-piece]){
+      display:flex;flex-direction:column;gap:12px;padding:7px 10px;align-items:stretch;
+      & [data-listen-prompt] {flex-wrap:wrap;justify-content:center;padding:12px}
+      & [data-success],& [data-owl-help] {align-self:center;width:min(100%,550px)}
+      & [data-quiz-actions] {align-self:stretch;justify-content:center}
+      & section:has(>div>[data-pulley-piece]) {padding:0;--pulley-width:64px}
+      & section:has(>div>[data-pulley-piece])>header {--pulley-width:64px}
+      & [data-pulley-piece] {padding-inline:5px!important;gap:4px;grid-template-columns:31px 29px 1fr auto}
+      & [data-pulley-piece] button {width:34px}
+    }
+  }
+}
+
+[data-kids-course][data-reader-world] [data-expedition-activity] {
+  & > [data-voyage][data-zone] {background:none!important;box-shadow:none!important}
+  & [data-quiz-root] section[data-habitat] {
+    & [data-challenge-scene]>div:has([data-pulley-piece]) {background:transparent!important;box-shadow:none!important;border:0!important;padding:0}
+    & [data-listen-prompt] > div > small {display:none}
+    & [data-trail-map] > button {font:650 16px var(--trip-face);padding:9px 14px;border-radius:25px}
+    & [data-quiz-actions] {padding:5px 11px!important}
+    & [data-quiz-actions] button:not(:disabled) {opacity:1}
+    & [data-quiz-actions] button:not(:last-child){background:var(--ivory);color:var(--copy);border:1px solid #b85a11;padding:9px 13px}
+    & [data-quiz-actions] button:last-child {background:var(--trip-key);box-shadow:var(--trip-depth);color:white;border:2px solid #ffd05f}
+  }
+  @media(min-width:961px) {
+    & [data-quiz-root] section[data-habitat]:has([data-pulley-piece]) {
+      gap:7px 2%;padding-top:0;
+      & [data-challenge-scene] {gap:3px}
+      & [data-pulley-piece] {min-height:48px;padding-block:3px!important}
+      & [data-listen-prompt] {padding-block:6px}
+      & section:has(> div>[data-pulley-piece]) {--pulley-width:83px}
+      & section:has(> div>[data-pulley-piece])>header {--pulley-width:83px;margin-bottom:6px}
+      & [data-quiz-actions] {margin:0 auto 10px!important;width:100%}
+    }
+    & [data-quiz-root] section[data-world-game][data-habitat] {
+      display:grid!important;width:100%;max-width:none!important;grid-template-columns:minmax(0,1fr) minmax(260px,27%)!important;
+      grid-template-rows:auto auto auto auto;align-items:start;
+      & > div.flex.justify-end {grid-area:1/2;justify-content:center}
+      & [data-trail-map] {position:relative;inset:auto;grid-area:4/1;justify-self:start;margin-left:12px;z-index:3}
+      & [data-quiz-actions] {grid-area:4/1/5/-1;justify-content:flex-end;width:100%;padding-left:237px!important}
+      & [data-success] {width:100%!important;display:flex;flex-direction:column!important}
+      & [data-success]>div {padding:10px;width:100%}
+      & [data-success] [data-travel-note] {width:100%;padding-inline:10px;background:none;box-shadow:none}
+      & [data-challenge-scene] [data-listen-prompt] {display:flex;align-items:center;justify-content:space-between;gap:8px}
+      & [data-challenge-scene] [data-listen-prompt]>div {display:none}
+      & [data-challenge-scene] [data-listen-prompt] h3 {order:-1}
+    }
+  }
+}
+
+/* Rebuild the entire ivory corolla around the new pitches. A narrow slice
+   from the last flower only supplies the stem and never clips a petal. */
+[data-kids-course] [data-petal-ring] {
+  display:block;position:absolute;left:45%;top:27.5%;width:109%;aspect-ratio:1;
+  transform:translate(-50%,-50%);pointer-events:none;
+  --pearl: radial-gradient(circle closest-side at 46% 44%,#fffef8 12%,#fff8eb 64%,#eedac8 91%,#c69b85 111%,transparent 114%);
+  background:
+    var(--pearl) 100% 50%/36% 36% no-repeat,
+    var(--pearl) 85% 85%/36% 36% no-repeat,
+    var(--pearl) 50% 100%/36% 36% no-repeat,
+    var(--pearl) 15% 85%/36% 36% no-repeat,
+    var(--pearl) 0% 50%/36% 36% no-repeat,
+    var(--pearl) 15% 15%/36% 36% no-repeat,
+    var(--pearl) 50% 0%/36% 36% no-repeat,
+    var(--pearl) 85% 15%/36% 36% no-repeat;
+  filter:drop-shadow(0 1px 1px #8b6747);
+}
+[data-kids-course][data-reader-world] [data-expedition-activity] {
+  & [data-world-content] [data-bloom-row] button:nth-child(n+7) {
+    background:none!important;
+    & strong {width:78%;z-index:1}
+  }
+  & [data-reader-content] [data-knowledge-chest][open] {
+    & > div:has([data-origin-step]) {background:none!important;padding:12px 0 20px;box-shadow:none!important}
+    & [data-origin-step], & [data-origin-step] .solfeo-step, & .cf-pairs, & .cf-listen,
+    & .cf-page-text, & .cf-page-tip {
+      background:none!important;border:none!important;box-shadow:none!important;min-height:0!important;
+    }
+    & [data-origin-step] .solfeo-step {padding:12px 2%}
+    & [data-origin-step="2"] .solfeo-step>h3 {display:none}
+    & [data-origin-step="2"] [data-meadow-scale] {margin:0 auto}
+    & [data-origin-step="3"] .cf-pairs {align-items:center;gap:20px;padding-block:16px}
+    & [data-origin-step="3"] :is(.cf-page-text,.cf-listen){padding:clamp(10px,2cqw,22px);margin:0}
+    & [data-origin-step="3"] :is(.cf-page-text, .solfeo-step>p) {
+      position:relative;isolation:isolate;
+      &::before {content:"";position:absolute;inset:-20% -18%;pointer-events:none;z-index:-1;background:radial-gradient(ellipse,#fffadd 45%,#fffadedd 56%,transparent 72%)}
+      color:var(--copy);font-weight:650;text-shadow:0 0 6px #fff;
+      & h3 {font:650 clamp(25px,3cqw,39px)/1 var(--trip-face);color:#044837;background:none!important}
+      & aside {background:var(--ivory)!important;border:2px solid #f4a527;border-radius:36px 14px;box-shadow:var(--trip-bevel)}
+    }
+    & [data-origin-step="3"] .cf-listen>div:first-child {width:100%;height:auto;gap:6px;flex-wrap:wrap;
+      color:#fff4c6;background:var(--trip-key);padding:10px 18px;border-radius:25px;box-shadow:var(--medallion);
+      & :is(span,strong) {color:#fff8cb!important}}
+    & [data-note-pairs] {
+      display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:19px 12px;background:none!important;
+      margin:14px auto 22px;padding:5px;width:100%!important;max-width:min(540px,100%)!important;justify-self:stretch;justify-items:center;
+      & button {position:relative;isolation:isolate;width:100%!important;max-width:118px;height:auto;min-height:86px;
+        background:var(--gloss),var(--fruit,#ff767d)!important;border:3px solid #fff5d1!important;
+        padding:10px 2px;border-radius:50% 50% 43% 43%;color:#170f36!important;
+        box-shadow:inset 3px 5px 5px #fffc,inset -3px -6px 7px #881e124d,0 5px 0 #995222,0 8px 8px #3d200f61!important;
+        &::before {content:'';position:absolute;top:-11px;left:45%;width:28%;height:15px;
+          border-radius:100% 0;background:linear-gradient(150deg,#c8ee22 18%,#52ac0e 55%,#306111 65%,#7dc320);transform:rotate(-10deg)}
+        &>* {display:block;width:fit-content;margin:2px auto;font:650 clamp(17px,2.2cqw,26px)/1 var(--trip-face);color:inherit!important}
+        &>*:last-child {background:#fffcdd!important;border-radius:16px;padding:4px 12px;font-size:16px;box-shadow:var(--trip-bevel)}
+        &:is([aria-pressed=true],:focus-visible) {outline:4px solid #ffad09;filter:brightness(1.15);transform:translateY(-4px)}
+      }
+    }
+    & [data-sound-properties]>section>h4 {font:620 clamp(17px,2.1cqw,22px)/1.18 var(--trip-face)!important}
+    & [data-sound-properties]>section:has([data-high]) {
+      position:relative;isolation:isolate;padding-bottom:44px;
+      &::after {content:"";position:absolute;z-index:-1;bottom:0;left:0;width:100%;height:65px;pointer-events:none;
+        background:var(--turf) 43% 98%/264% 1090% no-repeat;
+        mask-image:radial-gradient(ellipse closest-side,#000 58%,transparent 100%);border-radius:45%}
+      & [data-high] {position:relative}
+      & [data-high]::before,& [data-high]::after{
+        content:"";position:absolute;left:8%;top:10%;width:18px;height:18px;border:1px solid #e0fff9;border-radius:64% 5% 64% 55%;
+        transform:rotate(-45deg);background:radial-gradient(at 30% 35%,white 6%,#78ecff 16%,#1a94e6 80%);
+        box-shadow:2px 2px 5px #2350ad59;pointer-events:none
+      }
+      & [data-high]::after{left:87%;top:38%;width:13px;height:13px}
+    }
+  }
+  & :is([data-note-pairs],[data-echo-keys])>button {
+    &:nth-child(2){--fruit:#ffa23d} &:nth-child(3){--fruit:#ffd819} &:nth-child(4){--fruit:#98df19}
+    &:nth-child(5){--fruit:#24e2cb} &:nth-child(6){--fruit:#5ab3ff} &:nth-child(7){--fruit:#ce88ff}
+  }
+  & [data-lesson-tip],& :is([data-reader-content],[data-illustrated-practice]) button[data-listen-example]:not([data-dictation-sheet] *) {
+    position:relative;max-width:100%;padding:14px 23px!important;margin:10px auto 18px;
+    background:var(--stud) left 5px center/12px 12px no-repeat,var(--stud) right 5px center/12px 12px no-repeat,var(--trip-metal)!important;
+    border:2px solid var(--trip-cap)!important;border-radius:36px 22px 30px 22px!important;box-shadow:var(--medallion)!important;
+    color:var(--trip-title)!important;white-space:normal;font-family:var(--trip-face);text-align:left;
+    & > span:first-child {background:var(--trip-key)!important;color:#fff!important;box-shadow:var(--trip-depth);border-radius:50%;flex-shrink:0}
+    & :is(h3,p,strong,span:not(:first-child)) {color:inherit!important;background:none!important;padding:0!important;margin:2px 0!important}
+    & :is(h3,strong) {font:650 clamp(18px,2cqw,24px)/1.12 var(--trip-face)!important}
+    & p {font:500 16px/1.25 var(--trip-face)}
+    & p:first-child {font-size:12px;letter-spacing:.09em}
+    &[aria-pressed=true] {background:var(--trip-key)!important;color:white!important}
+  }
+  & [data-world-content]:has([data-time-trail],[data-time-figures],[data-echo-practice],[data-adventure-book]) {
+    &>h2 {font:640 clamp(22px,3cqw,40px)/1.1 var(--trip-face);
+      color:white!important;text-shadow:0 3px #12152a,0 0 6px #100a2e!important;-webkit-text-stroke:4px #1a2241;paint-order:stroke fill}
+    &>h2+p {width:fit-content;max-width:min(95%,70ch);background:var(--ivory);padding:8px 20px;
+      color:var(--copy)!important;border-radius:40px;box-shadow:var(--trip-bevel);margin:8px auto 16px;font-weight:700}
+    &>div:first-child:not([data-adventure-book]) {display:none}
+  }
+  & [data-time-trail],& [data-time-figures] {
+    display:flex;justify-content:center;flex-wrap:wrap;gap:20px 3%;padding:22px 2% 29px;
+    & > :is(div,button) {flex:1 1 145px;max-width:320px;display:grid;justify-items:center;position:relative;
+      background:var(--stud) 6px 50%/15px 15px no-repeat,var(--stud) calc(100% - 6px) 50%/15px 15px no-repeat,var(--trip-metal)!important;
+      color:var(--trip-title)!important;box-shadow:var(--medallion);border:3px solid var(--trip-cap)!important;
+      border-radius:31px 19px;padding:13px 24px 16px;
+      &>span {background:var(--trip-key);color:white;padding:4px 17px;box-shadow:var(--trip-depth);border-radius:22px}
+      & strong {font:630 clamp(18px,2cqw,25px)/1.15 var(--trip-face);color:inherit;text-align:center;margin-top:9px}
+      &::after {content:"";position:absolute;bottom:-26px;width:22px;height:22px;border-radius:2px 2px 11px 11px;
+        background:linear-gradient(90deg,#672305,#e9a04e 28%,#9b5122 74%,#5f2902);box-shadow:0 3px 2px #38190577}
+      &[aria-pressed=true]{outline:5px solid #fff783;filter:brightness(1.11)}
+    }
+  }
+  & [data-illustrated-practice]:has([data-echo-practice]) {
+    & > section > div.text-center:first-child {display:none}
+    & [data-first-garden][data-presentation=activity] {padding-top:6px;min-height:0}
+    & [data-echo-practice] {margin:auto;display:flex;flex-direction:column;align-items:center;gap:10px;width:min(93%,970px);
+      & h3 {background:var(--trip-key);color:white;border-radius:26px;box-shadow:var(--medallion);padding:6px 20px}
+      & [role=status] {background:var(--ivory);color:var(--copy);box-shadow:var(--trip-bevel);padding:6px 16px;border-radius:20px}
+      & [data-slot=button] {background:var(--trip-gold);color:var(--copy);border:1px solid #a64c0d;border-radius:22px;
+        box-shadow:var(--medallion);min-height:40px;font:600 16px var(--trip-face)}
+      & [data-slot=button]:disabled {background:var(--ivory);opacity:.86}
+    }
+    & [data-echo-keys] {width:100%;gap:14px;display:flex;flex-wrap:wrap;justify-content:center;padding:14px 3px 27px;
+      border-bottom:6px double #934109;box-shadow:0 4px 0 #ffdb95,0 7px 0 #7f3009;
+      & button {flex:1 1 73px;max-width:162px;min-height:102px;position:relative;display:grid;justify-items:center;
+        background:var(--gloss),var(--fruit,#ff7281);border:3px solid #ffcf56;color:#211836;box-shadow:var(--medallion);
+        border-radius:44px 44px 21px 21px;gap:3px;padding:7px;
+        & small {font:670 14px/1 var(--trip-face)}
+        & strong {padding:6px 14px;border-radius:26px;box-shadow:var(--trip-bevel);background:var(--ivory);font:670 26px/1 var(--trip-face)}
+        &::before,&::after {content:"";position:absolute;width:27px;height:27px;border-radius:50%;bottom:-29px;
+          background:radial-gradient(circle at 46% 45%,#fff7bc 5%,#f49528 17% 23%,#00504d 29%,#18b8aa 52%,#06223b 59% 76%,transparent 78%);
+          box-shadow:0 2px 1px #401010;left:9%}
+        &::after {left:auto;right:9%}
+        &[aria-pressed=true]{outline:5px solid #fff783;transform:translateY(-4px);filter:brightness(1.12)}
+      }
+    }
+  }
+}
+@media(prefers-reduced-motion:no-preference){
+  [data-kids-course] [data-paused=false] [data-sound-properties] [data-high][aria-pressed=true]::before,
+  [data-kids-course] [data-paused=false] [data-sound-properties] [data-high][aria-pressed=true]::after {animation:solfeo-rain .86s ease-in infinite}
+}
+@keyframes solfeo-rain {to {translate:0 65px;opacity:0}}
+
+/* The question is the soundboard. Picks, pearls, basalt and orbiting jewels
+   render from the same answer bank and keep the original radio semantics. */
+[data-kids-course][data-reader-world] [data-expedition-activity] {
+  & [data-quiz-root] section[data-habitat] {
+    & [data-answer-bank] {
+      display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(172px,100%),1fr))!important;
+      gap:18px!important;width:100%;padding:13px 4px;background:none;border:none;overflow:visible;
+      & button[role=radio] {
+        --jewel:#f45565;
+        position:relative;display:flex!important;align-items:center;justify-content:flex-start;flex-direction:column;
+        gap:9px;width:100%;min-width:0;min-height:148px;height:auto;white-space:normal;
+        background:radial-gradient(ellipse at top,#ffffffc9,transparent 55%),var(--board)!important;
+        color:var(--copy)!important;border:3px solid #f5bd54!important;border-radius:64px 64px 26px 26px!important;
+        box-shadow:inset 0 -6px 10px #d3781d39,0 0 0 2px #ab590e,0 6px 0 2px var(--trip-shadow),0 12px 13px #16143773!important;
+        padding:13px 11px 18px;font:630 clamp(17px,1.9cqw,24px)/1.15 var(--trip-face)!important;text-align:center;
+        &:nth-child(2n){--jewel:#ff9b18}
+        &:nth-child(3n){--jewel:#04b587}
+        &:nth-child(4n){--jewel:#8053eb}
+        & strong {font:inherit!important;color:inherit!important;text-align:center;white-space:normal}
+        & span:last-child {top:18px;right:16px;color:var(--trip-shadow)}
+        & [data-answer-jewel] {
+          display:grid!important;place-items:center;position:relative;border-radius:50% 50% 50% 14px;
+          transform:rotate(-45deg);height:54px;width:54px;font-size:0;animation:none;
+          background:radial-gradient(circle at 67% 20%,white 1%,transparent 22%),radial-gradient(circle at 50% 34%,var(--jewel) 35%,#1c1144 140%);
+          border:2px solid #ffef9f;box-shadow:0 0 0 2px #98410d,inset -1px -3px 5px #3c0b224d,-3px 4px 5px #281b464a;
+          &>* {display:none}
+          &::before {content:"♪";font:700 30px/1 var(--trip-face);color:white;transform:rotate(45deg);text-shadow:0 2px 1px #151335}
+        }
+        &:nth-child(2) [data-answer-jewel]::before {content:"♫"}
+        &:nth-child(3) [data-answer-jewel]::before {content:"♬"}
+        &:nth-child(4) [data-answer-jewel]::before {content:"♩"}
+        &[aria-checked=true],&[data-model=true] {outline:4px solid #fff479;outline-offset:2px;
+          background:linear-gradient(155deg,#fff5a1,#ffbd30)!important;border-color:#fff7b7!important;}
+        &[aria-checked=true] [data-answer-jewel]::before {content:"✓"}
+        &:focus-visible {outline:4px solid #00ecff!important}
+      }
+    }
+    & [data-quiz-audio] {margin:4px auto 2px;width:100%;background:none!important;border:none!important;padding:0}
+    & [data-listening-desk] {
+      background:var(--trip-metal)!important;color:var(--trip-title);border:2px solid #ffe49c!important;
+      box-shadow:var(--medallion);border-radius:28px;padding:12px 17px;
+      & > button {background:var(--trip-gold);box-shadow:var(--trip-bevel);color:var(--copy);border-radius:50%}
+      & > div[aria-hidden] {padding:7px 15px;height:42px;border-radius:22px;background:linear-gradient(#070e36,#1d3964);
+        box-shadow:inset 0 3px 6px #080822,0 1px #fffdc9;border:1px solid #0d154b}
+      & > div[aria-hidden]>* {background:linear-gradient(#f6ff88,#4bffe3 42%,#0a8dcd);border-radius:6px;box-shadow:0 0 6px #22f4ee6b}
+      & > :is(p,span) {color:inherit;font-size:14px}
+      & > div>label {background:var(--ivory);color:var(--copy);border:1px solid #c9720e;border-radius:27px;box-shadow:var(--trip-bevel);padding:7px 10px}
+    }
+    & [data-owl-help] :is(p,strong,small) {color:var(--copy);font-family:var(--trip-face)}
+    & [data-owl-help] button {background:var(--trip-key);color:white;border-radius:22px;box-shadow:var(--trip-depth)}
+    & [data-owl-help] button svg {color:white}
+    & [data-success]>[data-expression] {width:clamp(96px,14cqw,184px)!important;height:auto;filter:drop-shadow(0 8px 4px #1a133b42)}
+  }
+  &:has([data-zone=ocean]) [data-answer-bank] button[role=radio] [data-answer-jewel]{
+    border-radius:50%!important;background:radial-gradient(ellipse at 40% 16%,white,transparent 22%),
+      radial-gradient(ellipse at 50% 30%,#72ecf5,#0747b2 60%,#eb95f5)!important}
+  &:has([data-zone=volcano]) [data-challenge-scene] [data-answer-bank] button[role=radio] {
+    border-radius:20px 32px 18px 29px!important;box-shadow:0 0 0 5px #532940,0 5px 0 6px #29112e,0 11px 10px #ee530a!important;
+    & [data-answer-jewel]{border-radius:22%;box-shadow:0 0 9px #ff8200}
+  }
+  &:has([data-zone=space],[data-zone=sky]) [data-challenge-scene] [data-answer-bank] button[role=radio] {
+    border-radius:50px 50px 32px 32px!important;box-shadow:0 0 0 3px #322575,0 5px 0 4px #3cf7fc,0 11px 12px #131351!important;
+    & [data-answer-jewel]{border-radius:50%;box-shadow:0 2px 6px #44146d}
+  }
+  & [data-quiz-root] [data-quiz-outcome] {
+    min-height:0;padding:2% 5%;align-items:center;isolation:isolate;
+    & > :is(h2,p) {margin:auto;text-align:center;color:#fff!important;font-family:var(--trip-face);font-weight:650;
+      text-shadow:0 2px #151238,0 0 6px #0c0f38;-webkit-text-stroke:4px #191333;paint-order:stroke fill}
+    & > h2 {font-size:clamp(26px,3.6cqw,47px)!important}
+    & > p {font-size:19px}
+    & [data-result-art] {align-self:center;display:grid;justify-items:center}
+    & [data-result-art]>div {display:none}
+    & [data-expression] {width:min(25cqw,260px)!important;min-width:125px;filter:drop-shadow(0 10px 6px #170d5188)}
+    & [data-result-card] {color:var(--copy)!important;background:var(--board);font-family:var(--trip-face);border:4px solid #ffd273;
+      border-radius:56px 30px;box-shadow:var(--medallion);padding:clamp(16px,2.5cqw,30px);text-align:left;margin:18px auto}
+    & [data-result-card] h3 {font:650 19px/1.2 var(--trip-face);color:#3d2265}
+    & [data-result-card] a {background:var(--trip-key);color:white;font:bold 16px var(--trip-face);border-radius:22px;box-shadow:var(--trip-depth)}
+    & [data-result-medal] {width:130px;height:130px;display:grid;place-content:center;text-align:center;color:#351947;background:radial-gradient(ellipse at 45% 30%,#fff3b0,#ffb516 74%,#bd5204);
+      border:5px solid #ffec88;box-shadow:var(--medallion);border-radius:50%;font-family:var(--trip-face)}
+    &[data-quiz-outcome=retry] [data-result-medal] {background:radial-gradient(at 50% 25%,#f0f6ff,#93c8ff);border-color:#c9efff}
+    &[data-quiz-outcome=retry]::before,&[data-quiz-outcome=pass]::before {
+      content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+      background:radial-gradient(ellipse at 18% 53%,#fffdf7aa,transparent 36%),linear-gradient(#37478473,transparent)
+    }
+    &[data-quiz-outcome=pass]::before {background:radial-gradient(ellipse at 19% 56%,#ffff95,transparent 38%),
+      repeating-conic-gradient(from 0deg at 19% 56%,transparent 0deg 12deg,#fffb9f3d 13deg 24deg)}
+    & [data-quiz-actions] {grid-column:1/-1;width:100%;margin:10px auto!important}
+  }
+  @media(max-width:760px) {
+    & [data-quiz-root] section[data-habitat] [data-answer-bank] {grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;
+      & button[role=radio]{min-height:119px;font-size:16px!important;padding:10px 5px}
+      & button[role=radio] [data-answer-jewel] {width:39px;height:39px}}
+    & [data-quiz-root] section[data-habitat] [data-answer-bank]:has(>button:nth-child(3):last-child) button:last-child {grid-column:1/-1}
+    & [data-quiz-root] [data-result-card] {display:flex;flex-direction:column;align-items:center}
+    & [data-quiz-root] [data-listening-desk] {min-width:0;max-width:100%;overflow:auto}
+  }
+}
+
+/* Keep the lower garden and its touch targets on the same painted ground. */
+[data-kids-course][data-reader-world] [data-expedition-activity] {
+  & [data-reader-content] [data-knowledge-chest][open]:has([data-origin-step="2"]) {
+    width:100%!important;max-width:none!important;margin-inline:0;
+    &>summary {max-width:min(96%,1140px);margin:auto;z-index:1;position:relative}
+    &>div:has([data-origin-step]), & [data-origin-step],& [data-origin-step] .solfeo-step{
+      width:100%!important;max-width:none!important;padding:0!important;margin:0!important
+    }
+    & [data-origin-step] [data-meadow-scale] {
+      max-width:none!important;width:100%!important;
+      background:var(--garden-view) center top/100% auto no-repeat!important;
+      mask-image:linear-gradient(transparent,#000 2%,#000 96%,transparent)
+    }
+  }
+  & [data-reader-content] [data-knowledge-chest][open] [data-origin-step="3"] .cf-pairs {overflow:visible}
+  & [data-reader-content] [data-knowledge-chest][open] [data-note-pairs] {
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    &>button {aspect-ratio:1.05;min-width:0;max-height:112px}
+  }
+  & [data-reader-content] [data-book]>div:first-child:has(>h2)>h2,
+  & [data-illustrated-practice]>:is(section,div)>h2,
+  & [data-illustrated-practice]>h2,
+  & [data-first-garden][data-presentation=module] [data-world-content]>h2 {
+    color:#fffcdf!important;font-family:var(--trip-face)!important;font-weight:670;
+    text-shadow:0 3px #171139,0 4px 7px #150a33;-webkit-text-stroke:4px #1a1438;paint-order:stroke fill;
+    text-wrap:balance;line-height:1.2;padding:5px .4em;letter-spacing:.01em
+  }
+  & [data-reader-content] [data-book]>div:first-child:has(>h2)>span,
+  & [data-illustrated-practice]>:is(section,div)>p:not(:empty),
+  & [data-illustrated-practice]>p:not(:empty),
+  & [data-first-garden][data-presentation=module] [data-world-content]>:is(p,div:has(>p)) {
+    color:var(--copy)!important;background:var(--board)!important;
+    display:block;width:fit-content;max-width:min(94%,70ch);font-weight:700;
+    border-radius:2em;margin:9px auto;padding:.48em 1.3em;text-align:center;text-wrap:pretty;
+    border:2px solid #ffb345;box-shadow:var(--trip-bevel);text-shadow:0 1px #fff7
+  }
+  & [data-illustrated-practice] [data-symbol-trace] {
+    border-radius:38px 22px;border:4px solid #fcbe61;box-shadow:var(--medallion);
+    &>h3 {font-family:var(--trip-face);color:var(--notation-ink)}
+  }
+  &:has(>[data-voyage]) [data-first-garden][data-presentation=module] {
+    background:none!important;box-shadow:none!important;
+    &::before,&::after,& [data-world-content]::before{content:none!important}
+    & [data-world-content]{background:none!important}
+  }
+  & [data-dictation-sheet] [data-pitch-dictation=practice] [data-score-layout] {
+    background:linear-gradient(transparent, color-mix(in srgb,var(--velvet) 67%,transparent) 30%, var(--ebony) 94%),var(--outdoors);
+    & [data-notation-tools]>[role=group] {
+      background:radial-gradient(ellipse at 50% 100%,var(--glint),transparent 79%) padding-box,
+        linear-gradient(var(--velvet),var(--lacquer)) padding-box,var(--brass) border-box;
+      box-shadow:inset 0 5px 8px #23062395,inset 0 -5px 6px #ffd6943f,0 5px 0 var(--ebony),0 8px 10px #13042391
+    }
+    & [data-notation-tools]>[role=group]>button {
+      box-shadow:inset 0 2px #fff9,inset 0 -3px 5px #8d331530,0 4px 0 #a35d2f,0 7px 5px #190b277d;
+      &:enabled:active{transform:translateY(2px);box-shadow:inset 0 2px 4px #51122a38}
+    }
+  }
+}
+
+/* Keep the themed backdrop in the training room, with all its live instruments. */
+[data-kids-course][data-reader-world] main[data-kids=true][data-expedition-activity]:has(>[data-voyage]) {
+  max-width:none;border:0;
+  & > [data-gallery] {
+    max-width:1450px;margin:auto;background:none;border:0;
+    &>section {background:linear-gradient(105deg,#141336ef,transparent);border-radius:26px}
+    &>div:has(nav) {background:var(--board);border-radius:27px;border:4px solid var(--gold-line);box-shadow:var(--medallion);color:var(--copy)}
+    & nav button {font-family:var(--trip-face);color:var(--copy);border-color:#ac521e}
+    & nav button[aria-selected=true] {background:var(--trip-key);color:white;border-radius:26px;box-shadow:var(--trip-depth)}
+  }
+}
+[data-kids-course][data-reader-world] [data-expedition-activity=exam] {
+  &:has([data-zone=land]) {
+    &:has([data-habitat="0"],[data-habitat="4"]) {--outdoors:var(--turf) center 0/var(--panorama-width,175%) 404% no-repeat}
+    &:has([data-habitat="1"],[data-habitat="5"]) {--outdoors:var(--turf) left 33.33%/var(--panorama-width,178%) 405% no-repeat}
+    &:has([data-habitat="2"],[data-pitch-dictation]) {--outdoors:var(--turf) 50% 66.66%/var(--panorama-width,180%) 405% no-repeat}
+  }
+  &:has([data-zone=ocean]) {
+    &:has([data-habitat="0"],[data-habitat="4"]) {--outdoors:var(--reef) center 0/var(--panorama-width,165%) 404% no-repeat}
+    &:has([data-habitat="1"],[data-habitat="5"]) {--outdoors:var(--reef) center 33.33%/var(--panorama-width,160%) 405% no-repeat}
+    &:has([data-habitat="3"]) {--outdoors:var(--reef) right 66.66%/var(--panorama-width,162%) 405% no-repeat}
+  }
+  &:has([data-zone=volcano]) {
+    &:has([data-habitat="0"],[data-habitat="4"]) {--outdoors:url('/solfeo-kids/worlds/manto-crater.webp') center/cover}
+    &:has([data-habitat="1"],[data-habitat="5"]) {--outdoors:url('/solfeo-kids/worlds/manto-basalto.webp') center/cover}
+    &:has([data-habitat="2"],[data-pitch-dictation]) {--outdoors:url('/solfeo-kids/worlds/manto-lava.webp') center/cover}
+  }
+  &:has([data-zone=sky],[data-zone=space]) {
+    &:has([data-habitat="0"],[data-habitat="4"]) {--outdoors:url('/solfeo-kids/worlds/cielo-golondrinas.webp') center/cover}
+    &:has([data-habitat="1"],[data-habitat="5"]) {--outdoors:url('/solfeo-kids/worlds/cielo-lluvia.webp') center/cover}
+    &:has([data-habitat="2"],[data-pitch-dictation]) {--outdoors:url('/solfeo-kids/worlds/cosmos-luna.webp') center/cover}
+    &:has([data-habitat="3"]) {--outdoors:url('/solfeo-kids/worlds/cosmos-cometas.webp') center/cover}
+  }
+}
+@container (max-width:760px) {
+  [data-kids-course][data-reader-world] [data-expedition-activity] {
+    --panorama-width:auto;
+    & [data-reader-content] [data-knowledge-chest][open]:has([data-origin-step="2"]) [data-origin-step] [data-meadow-scale] {
+      background:linear-gradient(#fffbe6 0%,#f4fbd1 43%,#a6da45 72%,#96c731)!important;
+    }
+    & [data-reader-content] [data-knowledge-chest][open] [data-origin-step="3"] .cf-page-text {
+      display:flex!important;flex-direction:column;gap:12px;background:var(--board)!important;box-shadow:var(--medallion)!important;
+      border-radius:35px 14px;padding:18px!important;max-width:96%;margin:auto;
+      &::before {content:none}
+    }
+    & [data-reader-content] [data-knowledge-chest][open] [data-note-pairs] {
+      gap:15px 6px;
+      &>button {aspect-ratio:auto;min-height:70px;padding:7px 1px}
+    }
+  }
+}
+[data-reader-panel=pages][data-reader-world] [role=menuitem] {
+  border-radius:16px;box-shadow:inset 0 2px #fff8,0 2px #683d2129;margin-block:3px;
+  background:linear-gradient(#fffdf4,#f9e9c6);color:#251842;
+  &:is([aria-current=page],:focus-visible,:hover){background:var(--trip-key);color:white;box-shadow:var(--trip-depth)}
+}
+
+[data-kids-course][data-reader-world] [data-expedition-activity=exam] > div:has(>[data-voyage=exam]) {
+  &>p, &>details, &>div:has(>[data-book]) {
+    border-radius:30px 18px;padding:12px clamp(12px,2.6%,30px);
+    background:var(--board)!important;border:2px solid #fbad41!important;
+    color:var(--copy)!important;box-shadow:var(--medallion);max-width:min(95%,1250px);
+    margin:14px auto 20px;line-height:1.52
+  }
+  &>p {width:fit-content;max-width:min(94%,85ch);font-weight:710;margin:9px auto;padding:7px 20px;text-wrap:balance}
+  &>[data-voyage] {margin-bottom:clamp(15px,3vw,55px)}
+  &>div>[data-book] {background:transparent!important;padding:4px}
+  &>details>summary {color:white;font:620 18px var(--trip-face);cursor:pointer;
+    background:var(--trip-key);box-shadow:var(--trip-depth);border-radius:18px;padding:10px 16px}
+}

@@ -12,6 +12,6 @@ export function SolfegeFlowers({step = 0}: {step?: number}) {
         {i === 0 && step === 2 ? 'Do' : name}
       </span>)}
     </div>
-    {step > 0 && <div className={s.seventh}><span>Si</span></div>}
+    {step > 0 && <div className={s.seventh}><i data-petal-ring="" aria-hidden="true"/><span>Si</span></div>}
   </div>
 }

@@ -280,8 +280,8 @@ export function PitchDictationPractice({onComplete,rounds=firstRounds,hasQuiz=tr
   const keys=Array.from(new Set(rounds.map(r=>keyLabel(r.plan.key,es)))).join(' · ')
   const detail = es?'Escucha la melodía y escribe cada compás con sus notas y silencios. Compara tu versión con el modelo.':'Listen to the melody and write each measure with its notes and rests. Compare your version with the model.'
   if (lessonPages && round>=rounds.length) return lessonPages.farewell
-  if (round<0) return <LessonStartCard inFlow title={title} label={es?'Entrenamiento auditivo':'Ear training'}
-    detail={detail} pills={[keys,rounds.length+(es?' dictados':' dictations'),...(bars>1?[(es?'Hasta '+bars+' compases':'Up to '+bars+' measures')]:[])]} action={es?'Comenzar':'Start'} onStart={()=>setRound(0)}/>
+  if (round<0) return <>{kids && <VoyageScene stop="dictation"/>}<LessonStartCard inFlow title={title} label={es?'Entrenamiento auditivo':'Ear training'}
+    detail={detail} pills={[keys,rounds.length+(es?' dictados':' dictations'),...(bars>1?[(es?'Hasta '+bars+' compases':'Up to '+bars+' measures')]:[])]} action={es?'Comenzar':'Start'} onStart={()=>setRound(0)}/></>
   const heading = `${title} · ${round+1} / ${rounds.length}`
   const {bars:count}=rounds[round].plan
   const meter=meterName(rounds[round].plan)

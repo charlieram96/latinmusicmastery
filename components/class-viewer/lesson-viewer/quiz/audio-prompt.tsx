@@ -78,7 +78,7 @@ function ClipPlayer({src,metronome={},onHeads,staff}:AudioPromptProps) {
         {notes.map(n=>intervalLabel(n.pitch,locale==='es')).join(' · ')}
       </span>}
     </div>}
-    <div data-quiz-clip className="grid grid-cols-[auto_1fr_auto] items-center gap-3.5 rounded-[14px] border border-border bg-sunken px-3.5 py-3">
+    <div data-listening-desk="" data-quiz-clip className="grid grid-cols-[auto_1fr_auto] items-center gap-3.5 rounded-[14px] border border-border bg-sunken px-3.5 py-3">
       {interval&&<details key={src} className="group col-span-3 min-w-0 rounded-xl border border-primary/80">
         <summary className="min-h-11 cursor-pointer px-4 py-3 text-sm font-semibold text-primary focus-visible:outline-2 focus-visible:outline-primary">
           <span className="group-open:hidden">{locale==='es'?'Pista: mostrar piano y pentagrama':'Hint: show piano and staff'}</span>

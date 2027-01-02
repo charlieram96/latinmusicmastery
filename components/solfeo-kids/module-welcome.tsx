@@ -12,6 +12,7 @@ import { LessonHeader, type LessonHeaderContext } from '@/components/solfeo/less
 import { LessonNarration } from '@/components/lesson-narration/lesson-narration'
 import { CourseSequenceNavigation } from '@/components/solfeo/course-sequence-navigation'
 import {NoteStar} from './note-star'
+import { VoyageScene } from './voyage-scene'
 import { GardenFrame } from './first-garden'
 import { AdventureThemeContext, adventureThemes, expeditionTheme } from './adventure-theme'
 import s from './module-welcome.module.css'
@@ -51,7 +52,8 @@ export function ModuleWelcome({moduleNumber,displayModule=moduleNumber,startHref
  return <AdventureThemeContext.Provider value={theme}><div ref={welcomeTop} className={s.stage} data-kids-course>
   <LessonHeader title={officialTitle} context={{...headerContext,title:officialTitle}} tabs={null}/>
   {moduleNumber===1&&!started?<WelcomeCover onStart={()=>setStarted(true)}/>:moduleNumber===1?<MascotEntrance onMusic={playEntrance} onEnter={()=>router.push(startHref)}/>:<>
-  <div ref={narration} className={s.welcome}>
+  <div ref={narration} className={s.welcome} data-expedition-activity="lesson">
+   <VoyageScene stop="lesson"/>
    <GardenFrame presentation="module" label={es?`SOLFEO INFANTIL APLICADO · BIENVENIDA AL MÓDULO ${displayModule}`:`APPLIED SOLFEGE FOR KIDS · WELCOME TO MODULE ${displayModule}`} title={officialTitle} detail={name} mascotMessage={selected?.text??(es?theme.missionEs:theme.missionEn)} onDreamReplay={()=>setDiscovery(i=>(i+1)%discoveries.length)}>
     {discovery<0&&<div className={s.publication}><p>{es?'MANUAL DE ESTUDIO':'STUDY MANUAL'}</p><p>{es?'Teoría · lectura · escritura · entonación':'Theory · reading · writing · singing'}</p><p>{es?'Dirección pedagógica: Raffy Pérez':'Pedagogical direction: Raffy Pérez'}</p><small>{es?'Edición de trabajo 0.3 · Octubre 2026':'Working edition 0.3 · October 2026'}</small></div>}
     {discovery>=0&&<>
