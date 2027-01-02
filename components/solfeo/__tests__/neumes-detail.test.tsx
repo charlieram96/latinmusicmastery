@@ -54,3 +54,45 @@ it.each(['es','en'])('shows the manuscript alone, restores book focus and resets
   host.remove()
  }
 })
+
+it.each(['es','en'])('keeps the interactive library, full source and zoom together in kids mode (%s)',async locale=>{
+ Object.assign(globalThis,{React,IS_REACT_ACT_ENVIRONMENT:true})
+ language.locale=locale
+ const es=locale==='es'
+ const host=document.body.appendChild(document.createElement('div'))
+ const root=createRoot(host)
+ const click=async (name:string)=>act(async()=>[...document.querySelectorAll('button')].find(b=>b.textContent===name)!.click())
+ const lens=()=>document.querySelector<HTMLElement>('[data-loupe=true] [data-lens]')!
+ const key='lmm-learning-mode'
+ const previous=localStorage.getItem(key)
+ localStorage.setItem(key,'kids')
+ try{
+  await act(async()=>root.render(<NeumesDetail/>))
+  await click(es?'Ver los signos y símbolos':'View the signs and symbols')
+  const photo=document.querySelector<HTMLElement>('[data-loupe=true]')!
+  expect(photo.querySelector('img')!.src).toBe(lens().querySelector('img')!.src)
+  expect(lens().querySelector('h2')?.textContent).toBe(es?'La memoria del canto':'The memory of song')
+  expect(lens().closest('[inert][aria-hidden=true]')).not.toBeNull()
+  expect(lens().querySelector('[id]')).toBeNull()
+  const before=parseFloat(lens().style.getPropertyValue('--x'))
+  await act(async()=>photo.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true})))
+  expect(parseFloat(lens().style.getPropertyValue('--x'))).toBeCloseTo(before+2.5)
+  await click(es?'Guardar la lupa':'Put magnifier away')
+  expect(photo.tabIndex).toBe(-1)
+  expect(lens()).toBeNull()
+  await click(es?'Usar la lupa':'Use magnifier')
+  expect(photo.tabIndex).toBe(0)
+  await click(es?'Ficha y créditos':'Record and credits')
+  expect(document.querySelector('[role=dialog] img[src$="neumas-st-gallen-359-p5.jpg"]')).not.toBeNull()
+  await click(es?'Volver al libro':'Return to the book')
+  await click(es?'Ampliar los signos':'Enlarge the signs')
+  expect(document.querySelector('[role=region] img')!.getAttribute('src')).toBe('/local-course-assets/neumas-st-gallen-detail.png')
+  await click(es?'Volver al libro':'Return to the book')
+  expect(lens()).not.toBeNull()
+ }finally{
+  await act(async()=>root.unmount())
+  host.remove()
+  if(previous===null)localStorage.removeItem(key)
+  else localStorage.setItem(key,previous)
+ }
+})

@@ -31,9 +31,12 @@
 .dialog button:active, .record button:active { transform: translateY(2px); }
 .dialog :focus-visible, .record :focus-visible { outline: 3px solid #ab4800; outline-offset: 3px; }
 .library {
+  max-height: calc(96dvh - 6px); overflow-y: auto; overscroll-behavior: contain;
+}
+.spread { position: relative; isolation: isolate; container-type: inline-size; }
+.pages {
   display: flex; flex-direction: column; align-items: center;
   gap: max(32px,2.95cqw); padding: 2.6cqw 0 3.1cqw;
-  max-height: calc(96dvh - 6px); overflow-y: auto; overscroll-behavior: contain;
 }
 .book {
   position: relative; flex: none; display: grid; grid-template-columns: 1fr 1fr;
@@ -103,10 +106,16 @@
   position: relative; width: 86.6%; container-type: inline-size; user-select: none;
   outline: 2px solid #ca984e; outline-offset: 5px; box-shadow: 0 3px 7px #622c0e60; z-index: 1;
 }
-.photo[data-loupe=true] { cursor: crosshair; touch-action: none; }
+.spread[data-loupe=true], .spread[data-loupe=true] .pages :not(button,button *,a,a *) {
+  cursor: none; user-select: none;
+}
+.spread[data-loupe=true] :is(.scene,.photo) { touch-action: none; }
+.layer { position: absolute; inset: 0; pointer-events: none; overflow: clip; z-index: 4; }
+.layer * { pointer-events: none !important; }
+.spread:has(button:hover,a:hover) .layer { visibility: hidden; }
 .photo > img { display: block; width: 100%; height: auto; }
 .lens {
-  position: absolute; width: 36.3%; aspect-ratio: 1; border-radius: 50%;
+  position: absolute; width: clamp(116px,14cqw,205px); aspect-ratio: 1; border-radius: 50%;
   top: var(--y); left: var(--x); transform: translate(-50%,-50%); pointer-events: none;
   background: linear-gradient(145deg,#ec7b10 4%,#fffbb5 23%,#fdb82a 35%,#a14e07 60%,#ffcc4b 80%,#fff4a0);
   box-shadow: 0 0 0 2px #8d4218,0 4px 0 1px #763800,3px 10px 13px #240d0066;
@@ -122,9 +131,10 @@
   background: #f4e4b5; box-shadow: 0 0 0 2px #73360c,0 0 0 3px #ffd45e;
 }
 /* The same fractional point on the enlarged copy sits at the centre of the lens. */
-.glass img {
-  position: absolute; top: 50%; left: 50%; width: 219cqw; max-width: none; height: auto;
-  transform: translate(calc(-1 * var(--x)),calc(-1 * var(--y)));
+.glass > .pages {
+  position: absolute; top: 50%; left: 50%; width: 100cqw;
+  transform-origin: 0 0;
+  transform: scale(2.19) translate(calc(-1 * var(--x)),calc(-1 * var(--y)));
 }
 .glass::after {
   content: ''; position: absolute; inset: 0; border-radius: 50%;
@@ -163,10 +173,10 @@
 @container (max-width: 1000px) {
   .copy p { max-width: 39cqw; }
   .meta small { width: 100%; text-align: center; }
-  .library { padding-top: 4cqw; }
+  .pages { padding-top: 4cqw; }
 }
 @container (max-width: 760px) {
-  .library { padding: 48px 14px 26px; gap: 30px; }
+  .pages { padding: 48px 14px 26px; gap: 30px; }
   .book { width: 100%; grid-template-columns: 1fr; gap: 20px; padding: 0 2px 12px; }
   .page { border-radius: 13px; }
   .copy { padding: 19px 13px 0; }
