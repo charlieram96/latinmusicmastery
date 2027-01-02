@@ -153,3 +153,86 @@
   background: var(--course-surface, hsl(var(--background)));
   color: var(--course-ink, hsl(var(--foreground)));
 }
+
+/* The keyboard is part of the instrument casing, outside the writable SVG.
+   Both the full dictation and embedded quiz keep their original hit targets. */
+:global([data-kids-course][data-reader-world]) .board[data-pitch-dictation] {
+  & .layout{padding:4px clamp(8px,1.7cqw,24px) 14px}
+  & .instructions{font-weight:600;color:var(--kid-ink);text-wrap:pretty}
+  & .guide>summary{
+    width:fit-content;margin:9px auto 11px;min-height:38px;padding:8px 18px;
+    background:var(--trip-key);box-shadow:var(--trip-depth);color:var(--trip-label);
+    border:1px solid #fd9c14;border-radius:18px;font:600 16px/1.25 var(--trip-face);
+  }
+  & .guide[open]{border-radius:20px;padding:10px 19px;background:var(--folio);box-shadow:var(--page-shine)}
+  & [data-dictation-writer]{
+    position:relative;min-width:0;
+    &>[data-staff-viewport]{
+      background:var(--notation-paper);color:var(--notation-ink);
+      box-shadow:0 0 0 3px var(--trip-cap),0 0 0 6px var(--trip-rail),0 6px 0 5px var(--trip-shadow),0 9px 9px #3d161844;
+      border-radius:16px;max-width:100%;margin:10px auto 18px;
+    }
+    &>p[role=status]{
+      width:fit-content;margin:8px auto 13px;padding:7px 14px;line-height:1.4;
+      background:var(--trip-key);border-radius:21px;box-shadow:var(--trip-depth);color:var(--trip-label);font-weight:600;
+      & strong{color:#fff6b9}
+    }
+  }
+  & .tools{
+    display:grid;grid-template-columns:minmax(0,1fr);width:100%;max-width:560px;
+    gap:12px;margin:10px auto 16px;padding:0;background:none;box-shadow:none;border:none;
+    &>p{grid-column:1/-1;font-size:14px;line-height:1.45;color:var(--kid-ink);font-weight:600}
+  }
+  & .values{
+    position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-self:start;
+    border:2px solid var(--trip-rail);border-radius:20px;gap:5px;
+    background:var(--stud) 12px 10px/11px 11px no-repeat,var(--stud) right 12px top 10px/11px 11px no-repeat,var(--trip-metal);
+    color:var(--trip-title);padding:6px 9px 11px;box-shadow:var(--trip-casing);
+    & strong{font:650 17px/1.05 var(--trip-face);grid-column:1/-1;text-align:center}
+    & button{
+      height:50px;min-width:0;border-radius:14px;border:1px solid #b35f15;
+      color:var(--notation-ink);background:linear-gradient(#fff2,transparent 44%,#e6a02618 91%,#99520438),var(--notation-paper);
+      box-shadow:inset 0 2px 1px #fff9,inset 0 -2px #75411933,0 3px #713a1e,0 5px 4px #35211062;
+      & svg{filter:drop-shadow(0 2px 1px #3f151d25)}
+      &:disabled{opacity:.69}
+      &:not(:disabled):hover{outline:2px solid var(--trip-accent)}
+      &:not(:disabled):active,&[aria-pressed=true]{box-shadow:inset 0 3px 5px #4227144d;outline:2px solid #f80}
+    }
+  }
+  & :is(.modifiers,.actions,.input>:global(.flex)) button:not([aria-pressed=true],[data-listen-example],[data-compact-sound] *) {
+    background:var(--trip-paper);color:var(--trip-ink);border:1px solid #e6992a;border-radius:14px;
+    font-weight:650;box-shadow:var(--trip-bevel)
+  }
+  & .modifiers{gap:8px;grid-column:1/-1}
+  & .modifiers button[aria-pressed=true]{background:var(--trip-key);color:white;box-shadow:var(--trip-depth)}
+  @container (min-width:860px){
+    & .tools{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none;gap:14px 12px}
+  }
+}
+
+:global([data-kids-course][data-reader-world]) .board[data-pitch-dictation=practice] {
+  & .toolbar{background:linear-gradient(transparent 0,var(--paper-light) 36%)}
+  & .layout :is(.instructions,.tools>p){text-shadow:0 1px 3px var(--clearing),0 0 8px var(--clearing)}
+  & .instructions summary{text-shadow:none}
+  & .instructions{position:relative}
+  @container (min-width:840px){
+    & .instructions:not(:has(summary:only-child)):not(:has(>details:first-child)){
+      width:100%;max-width:1100px;padding:4px 7% 3px 16%;min-height:144px;
+      &::before{
+        content:"";position:absolute;top:50%;left:0;width:16%;aspect-ratio:1;
+        transform:translateY(-50%) scaleX(-1);background:var(--dictation-pilot,url('/solfeo-kids/worlds/piloto.webp')) var(--position,center)/var(--pilot-size,contain) no-repeat;
+        filter:drop-shadow(0 6px 3px #28124240);pointer-events:none
+      }
+    }
+  }
+  & [data-dictation-writer]::before{
+    content:"";display:block;position:relative;z-index:1;pointer-events:none;
+    width:min(78%,350px);height:24px;margin:3px auto -7px;
+    border:4px solid var(--trip-rail);border-radius:7px;
+    background:
+      repeating-linear-gradient(to right,transparent 0 11px,#272136 11px 17px,transparent 17px 25px,#272136 25px 31px,
+       transparent 31px 53px,#272136 53px 59px,transparent 59px 67px,#272136 67px 73px,transparent 73px 81px,#272136 81px 87px,transparent 87px 98px) center top/98px 65% repeat-x,
+      repeating-linear-gradient(to right,#fffdf1 0 12px,#bfb4ae 12px,#50435a 13px 14px) center top/14px 100% repeat-x;
+    box-shadow:0 2px 0 var(--trip-shadow),inset 0 2px 3px #22203965,0 3px 4px #3416283b
+  }
+}

@@ -55,3 +55,13 @@
  .stepAcross,.stepDiagonal{display:none}
  .stepDown{display:block;position:absolute;left:calc(50% - 10px);top:100%;width:20px;height:32px;pointer-events:none}
 }
+
+:global([data-kids-course][data-reader-world]) {
+  & .card,& .summary {
+    background:linear-gradient(120deg,#ffffff10,#fdb64a14),var(--notation-paper);
+    border-color:var(--trip-rail);box-shadow:var(--trip-casing);
+    & h3{font-family:var(--trip-face);color:var(--notation-ink)}
+  }
+  & .modelHeading{font-family:var(--trip-face)}
+  & .actions button{box-shadow:var(--page-shine)}
+}

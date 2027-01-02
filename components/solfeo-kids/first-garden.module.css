@@ -225,7 +225,56 @@
 .moonHappy{display:none}.scene[data-kids-reaction=correct] .moonRest,.nightMoon[data-complete=true] .moonRest{display:none}.scene[data-kids-reaction=correct] .moonHappy,.nightMoon[data-complete=true] .moonHappy{display:block}
 .mysteryHint{display:block;margin-top:9px;font-size:13px;line-height:1.5;color:var(--garden-ink,#253653)}.mysteryFriend strong{font-size:42px;line-height:1.15}.mysteryFriend[aria-pressed=true]{box-shadow:0 0 0 4px #fff2b1,0 0 28px #ffbe4dcc;filter:brightness(1.12);transform:translateY(-12px) scale(1.05)}.mysteryFriend[aria-pressed=true] strong{animation:mysteryPop .45s ease-out;color:#75451d}@keyframes mysteryPop{50%{transform:scale(1.35) rotate(10deg)}}@media(prefers-reduced-motion:reduce){.mysteryFriend[aria-pressed=true]{transform:none}.mysteryFriend[aria-pressed=true] strong{animation:none}}
 
-.soundWave{height:100px;gap:7px}.soundWave>span{display:grid;place-items:center;width:12px;flex-shrink:0;opacity:1;filter:blur(0);transform:translateY(0);transition:transform .45s ease,opacity .55s ease,filter .55s ease}.soundWave i{display:block;transition:height .15s ease}.soundWave[data-sound=low]>span{transform:translateY(var(--arc))}.soundWave[data-sound=high]>span{transform:translateY(calc(-1 * var(--arc)))}.soundWave[data-playing=true][data-sound=low] i,.soundWave[data-playing=true][data-sound=high] i{animation:pitchDot .35s ease-in-out infinite alternate;animation-delay:var(--delay)}.soundWave[data-playing=true][data-sound=short]>span:nth-child(-n+5) i,.soundWave[data-playing=true][data-sound=long] i{animation:durationDot .25s ease-in-out infinite alternate;animation-delay:var(--delay)}.soundWave[data-sound=rest]>span{opacity:0;filter:blur(5px);transform:scale(.4);transition-delay:var(--delay)}@keyframes pitchDot{to{transform:scale(1.35);filter:brightness(1.15)}}@keyframes durationDot{to{height:40px;filter:brightness(1.15)}}@media(prefers-reduced-motion:reduce){.soundWave>span,.soundWave i{transition:none!important;animation:none!important}.soundWave[data-playing=true][data-sound=short]>span:nth-child(-n+5) i,.soundWave[data-playing=true][data-sound=long] i{height:28px}}
+.soundWave {
+  --dot:clamp(12px,2.36cqw,36px);
+  --lift:clamp(16px,2.75cqw,40px);
+  --offset:0px;
+  position:relative;isolation:isolate;
+  height:calc(var(--lift) * 2 + var(--dot) + 12px);
+  gap:calc(var(--dot) * .29);
+}
+.soundWave[data-sound=low]{--offset:var(--lift)}
+.soundWave[data-sound=high]{--offset:calc(-1 * var(--lift))}
+.soundWave:is([data-sound=low],[data-sound=high])::before {
+  content:'';position:absolute;width:min(98%,calc(19.3 * var(--dot)));
+  border-top:clamp(2px,.23cqw,3px) dashed #503574a1;
+  filter:drop-shadow(0 1px 0 #fffbd8);
+}
+.soundWave>span {
+  width:min(4.9%,var(--dot));flex:none;aspect-ratio:1;
+  transform:translateY(calc(var(--curve) * var(--offset)));
+}
+.soundWave i {
+  display:block;width:100%;height:100%;border-radius:50%;
+  border:clamp(1px,.15cqw,2.5px) solid #fffce4;
+  background:
+    radial-gradient(ellipse 22% 15% at 32% 20%,white 18%,#fff9 60%,transparent 87%),
+    radial-gradient(circle at 38% 28%,#ffffff50,transparent 39%,#2e06372b 67%,#29062c96 96%),
+    var(--tone);
+  box-shadow:0 .14em .14em #40204266,0 0 0 1px #39174566,inset 0 -.11em .08em #45113940;
+}
+.soundWave>span[data-lit=false] i {
+  background:#fef8ec70;border:clamp(2px,.22cqw,3px) solid #625879;
+  box-shadow:0 0 0 1px #fffce1,inset 0 0 0 1px #fffce1;
+  transform:scale(.78);
+}
+.soundWave>svg {
+  position:absolute;width:calc(var(--dot) * 1.8);height:auto;
+  box-sizing:content-box;padding:calc(var(--dot) * .27);
+  background:linear-gradient(#664695,#291d4c);color:white;border:2px solid #ffdd86;
+  border-radius:50%;box-shadow:0 3px 0 #372558,0 5px 8px #2e0f3645;
+}
+.soundWave[data-playing=true]>span[data-lit=true] i {
+  transform:scale(1.13);
+  box-shadow:0 0 0 2px #fc9c00,0 0 .56em .17em #fff882,0 .15em .12em #43204766;
+}
+@media(prefers-reduced-motion:no-preference){
+  .scene:not([data-paused=true]) .soundWave>span{transition:transform .24s ease-out}
+  .scene:not([data-paused=true]) .soundWave i{transition:transform .13s ease,box-shadow .15s ease}
+}
+@container(max-width:760px){
+  .soundWave{--dot:3.92cqw;--lift:5.2cqw}
+}
 /* Keep the entire sun/moon attached inside the scene, including its rays. */
 .scene .cornerSun{left:4px;top:4px;width:105px;height:105px}.scene .landscape{border-radius:inherit}.scene{width:100%;box-sizing:border-box}@media(max-width:600px){.scene .cornerSun{left:3px;top:3px;width:62px;height:62px}}
 

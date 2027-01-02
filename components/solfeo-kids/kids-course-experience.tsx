@@ -46,7 +46,7 @@ const LessonContext=createContext<Pick<CourseBookLesson,'module'|'number'|'title
 
 function LessonContentChest({page,settings}:{page:ManualPage;settings:DemonstrationSettings&{volume?:number}}) {
  const {es}=useBookTranslation()
- return <details className={chestStyles.chest}>
+ return <details data-knowledge-chest className={chestStyles.chest}>
   <summary><span className={chestStyles.icon} aria-hidden="true"><KnowledgeChestIcon/></span><span><strong>{es?'El cofre del conocimiento':'The knowledge chest'}</strong><small>{es?'Abre para explorar la explicación completa, imágenes y ejemplos de esta página.':'Open to explore this page’s full explanation, images and examples.'}</small></span><span className={chestStyles.plus} aria-hidden="true">＋</span></summary>
   <div className={chestStyles.contents}><ManualBookPage page={page} settings={settings}/></div>
  </details>

@@ -1,0 +1,264 @@
+/* One landscape behind the manual and its tools. The palette is defined by reader-theme
+   on the enclosing world, including overlays used in the author preview. */
+[data-kids-course][data-reader-world] {
+  --page-shine:inset 0 2px #fff9,inset 0 -2px #73411825,0 3px #33223954,0 5px 7px #1a18292b;
+  --folio:linear-gradient(115deg,#ffffff29,transparent 45%,#ffae1412),var(--paper-light);
+  --stud:radial-gradient(circle at 36% 28%,#fffdeb 2%,#ffd665 24%,#e89519 45%,#8a4214 62%,#593712 68%,transparent 72%);
+  --engraving:inset 0 1px 8px #6732061a,0 0 0 2px var(--trip-cap),0 0 0 4px var(--trip-rail),0 5px 0 3px var(--trip-rail),0 9px 12px #21234338;
+
+  & [data-world-content]:has(>[data-adventure-book]) {
+    &>div:first-child:not([data-adventure-book]) {
+      background:var(--trip-key);border:1px solid var(--trip-shadow);
+      box-shadow:var(--trip-depth);color:var(--trip-label);letter-spacing:.06em;
+    }
+    &>h2{font-family:var(--trip-face);color:var(--kid-ink);text-shadow:0 2px var(--clearing),0 4px 6px #12292417}
+    &>p{font-weight:700;color:var(--kid-ink);text-shadow:0 1px var(--clearing)}
+  }
+  & :is([data-adventure-book],[data-knowledge-chest]>div,[data-manual-practice])>section {
+    min-width:0;background:none;border:none;box-shadow:none;
+    &>div:first-child:has(>i) {
+      margin:4px auto 18px;text-align:center;
+      &>span:first-child{display:inline-block;font:600 13px/1.25 var(--trip-face);padding:7px 18px;letter-spacing:.055em;
+        color:var(--trip-title);background:var(--trip-metal);border:1px solid var(--trip-rail);
+        border-radius:22px;box-shadow:var(--trip-casing)}
+      &>h2{font:700 clamp(23px,2.4cqw,34px)/1.16 var(--trip-face);margin:14px auto 6px;
+        text-shadow:0 2px var(--clearing),0 3px 3px #27123021;color:var(--kid-ink)}
+      &>i{display:none}
+    }
+  }
+  & :is([data-book],[data-adventure-book],[data-manual-practice],[data-knowledge-chest]) [data-lesson-prose=true] {
+    color:var(--kid-ink);background:var(--folio);border-radius:20px;
+    border:1px solid color-mix(in srgb,var(--trip-rail) 40%,transparent);
+    box-shadow:var(--page-shine);line-height:1.6;
+  }
+  & details[data-knowledge-chest] {
+    max-width:1140px;width:96%;margin:20px auto 18px;min-width:0;
+    background:none;border:none;border-radius:24px;overflow:visible;box-shadow:none;text-align:left;
+    &>summary{
+      display:flex;position:relative;z-index:1;align-items:center;justify-content:flex-start;
+      gap:clamp(10px,1.4cqw,22px);padding:12px clamp(14px,3cqw,38px);
+      border:2px solid var(--trip-rail);border-radius:24px;
+      background:var(--stud) 8px center/11px 11px no-repeat,var(--stud) right 8px center/11px 11px no-repeat,var(--trip-metal);
+      color:var(--trip-title);box-shadow:var(--trip-casing);
+      &>span:first-child{display:grid;place-items:center;flex:0 0 auto}
+      & svg{width:clamp(48px,6.6cqw,78px);height:auto;filter:drop-shadow(0 4px 3px #46241548)}
+      & strong{font:700 clamp(18px,2cqw,25px)/1.14 var(--trip-face);color:inherit}
+      & small{font-size:clamp(14px,1.25cqw,17px);font-weight:650;line-height:1.26;margin-top:4px;color:var(--trip-copy)}
+      &>span:last-child{flex:none;margin-left:auto;display:grid;place-items:center;
+        border:1px solid var(--trip-shadow);width:40px;height:40px;font:bold 25px/1 sans-serif;
+        border-radius:50%;background:var(--trip-key);color:var(--trip-label);box-shadow:var(--trip-depth);transform:none}
+    }
+    &[open]>summary>span:last-child{
+      font-size:0;background:var(--trip-gold);color:#422515;box-shadow:var(--trip-bevel);border-color:#ab5316;
+      &::after{content:"×" / "";font-size:26px}
+    }
+    &>div{
+      padding:clamp(12px,1.4cqw,22px) 0;background:none;color:var(--kid-ink);
+      overflow-x:auto;border:0;
+      &>section{padding:8px clamp(6px,1.6cqw,22px)}
+      & :is(p,li,td) strong{display:inline;font:inherit;font-weight:800}
+    }
+    &:has([data-sound-properties])>div>section{padding-inline:0}
+  }
+  /* Keep native opening, table translations, and keyboard behaviour. */
+  & :is([data-adventure-book],[data-reader-content],[data-illustrated-practice],[data-quiz-root],[data-manual-practice],[data-pitch-dictation]) {
+    & details:not([data-knowledge-chest],[data-duration-garden] details,[data-history-book] details,[data-story-book] details) {
+      border:0;border-radius:18px;background:none;box-shadow:none;min-width:0;
+      &>summary {
+        font-family:var(--trip-face);font-weight:600;border-radius:16px;min-height:44px;align-content:center;
+        color:var(--trip-label);border:1px solid #ee920e;background:var(--trip-key);box-shadow:var(--trip-depth);
+        text-shadow:0 1px 2px #1921297a;margin:2px 1px 7px;max-width:calc(100% - 2px);
+        &::marker{color:var(--trip-accent)}
+      }
+      &[open]>summary{margin-bottom:14px}
+    }
+    & details:is([data-visual-table],:has(table),:has(>[data-scale-pattern]))>summary::after{
+      color:var(--trip-ink);background:var(--trip-paper);box-shadow:var(--trip-bevel);padding:6px 10px;
+      border-radius:18px;text-align:center;text-shadow:none;
+    }
+    & :is([data-reference-table],table):not([role=grid]) {
+      border-radius:15px;box-shadow:var(--page-shine);background:var(--folio);border:1px solid var(--trip-rail);
+      & th{background:var(--trip-key);color:var(--trip-label);font-family:var(--trip-face);
+        text-shadow:0 1px 2px #0003;box-shadow:inset 0 2px #ffffff61,inset 0 -2px #0003}
+      & td{box-shadow:inset 0 1px #fff5,inset 0 -1px #87410525}
+      & tbody tr:nth-child(even){background:color-mix(in srgb,var(--trip-cap) 13%,transparent)}
+    }
+    & :is(button[data-listen-example],[data-listening-controls] button,button[aria-haspopup=listbox],select) {
+      border:1px solid #ec891b;border-radius:15px;background:var(--trip-paper);color:var(--trip-ink);box-shadow:var(--trip-bevel);
+      & option{color:var(--trip-ink);background:#fff9e5}
+      &[aria-pressed=true]{background:var(--trip-gold);color:#281d16}
+    }
+    & :is(summary,[data-listen-example],select):hover{filter:brightness(1.055)}
+    & :is(summary,button,select,[role=radio]):focus-visible{outline:3px solid #ff8817;outline-offset:2px}
+    & :is([role=radio],[role=tab],button[class*="border"],button[class*="rounded"]):not([aria-checked=true],[aria-selected=true],[aria-pressed=true],[data-correct],[data-wrong],[data-key],[data-note],[data-sounding],[data-staff-viewport] *,[data-compact-sound] *,[data-book-controls] *,[data-duration-garden] *,[data-sound-properties] *) {
+      box-shadow:var(--page-shine)
+    }
+    & :is([data-listen-example],[data-listening-controls] button,select):not(:disabled):active{box-shadow:inset 0 2px 4px #30211759}
+  }
+  & :is([data-staff-viewport],[data-symbol-trace],[data-drawing-board],div:has(>svg[aria-keyshortcuts=Space])) {
+    background:linear-gradient(135deg,transparent,#ffffff07 60%,#eab14911),var(--notation-paper);
+    color:var(--notation-ink);border-color:var(--notation-border);border-radius:18px;
+    box-shadow:var(--engraving);
+  }
+  & [data-trace-hint] {
+    display:block;margin:12px auto 17px;max-width:fit-content;padding:9px 18px;
+    background:var(--trip-metal);border:1px solid var(--trip-rail);box-shadow:var(--trip-casing);
+    border-radius:19px;color:var(--trip-title);font-weight:650;line-height:1.9;
+    & kbd{display:inline-block;background:var(--trip-paper);color:var(--trip-ink);padding:0 8px;border-radius:8px;box-shadow:var(--trip-bevel);font:600 .95em/1.6 var(--trip-face)}
+  }
+  & [data-drawing-board] {
+    width:min(100%,760px);margin:10px auto 16px;
+    background:linear-gradient(90deg,var(--notation-paper) 0%,color-mix(in srgb,var(--notation-paper) 92%,transparent) 15% 85%,var(--notation-paper)),
+      var(--field-view) center/cover no-repeat;
+    &>svg{background:transparent;box-shadow:none}
+    &>svg>g>g:has(>rect[fill="var(--web-bg)"]){--web-bg:transparent;--web-thread:var(--trip-rail);--web-leaf:var(--trip-lit)}
+    &>svg>polyline[stroke="#a2aab0"]{stroke:var(--notation-ink);opacity:.23}
+    &>svg>polyline[stroke-width="11"]{stroke:var(--notation-accent);opacity:.42}
+    &>svg>g>text{font-family:var(--trip-face);font-weight:650}
+    @media(max-width:720px){
+      &>svg{min-width:0;width:100%;height:auto}
+    }
+  }
+  & [data-reader-content]:has([data-duration-garden]){
+    background:
+      linear-gradient(to bottom,var(--paper-light),transparent 35%,transparent 85%,var(--paper-edge)) 0 0/100% 100%,
+      radial-gradient(ellipse at 50% 24%,var(--paper-light) 2%,transparent 62%),
+      var(--field-view) 65% center/cover no-repeat;
+    & [data-world-content] {min-width:0}
+    & [data-world-content] > h2{color:var(--kid-ink)}
+    & [data-adventure-book] > section > div:first-child:has(>span + h2) >h2{display:none}
+    & [data-duration-garden] header>h3{font:700 clamp(23px,2.5cqw,34px)/1.15 var(--trip-face);color:var(--kid-ink)}
+    & [data-adventure-book]{max-width:none;padding-inline:clamp(5px,1.5cqw,24px)}
+    & [data-adventure-book]>section{padding-inline:0}
+    & :has(>[data-duration-garden]){background:none;border:0;box-shadow:none;padding:0}
+  }
+  @media(max-width:640px){
+    & details[data-knowledge-chest]>summary {
+      background:var(--trip-metal);padding:12px 10px;gap:7px;
+      &>span:last-child{width:32px;height:32px}
+      & svg{width:36px}
+    }
+    & details[data-knowledge-chest]>div>section{padding:6px 2px}
+  }
+}
+
+/* A continuous work area rather than an extra white page around the instruments. */
+[data-kids-course][data-reader-world] {
+  & [data-reader-content]:has([data-knowledge-chest][open]) [data-knowledge-chest] {
+    &>div>section :is(h2,h3):not([data-staff-viewport] *) {
+      font:700 clamp(22px,2.35cqw,34px)/1.2 var(--trip-face);
+      color:var(--kid-ink);text-shadow:0 .07em var(--clearing);
+      width:fit-content;padding:6px 14px;border-radius:16px;
+      background:var(--paper-light);
+    }
+    & [data-sound-properties]{padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+    & :has(>[data-sound-properties]){padding-inline:0;background:none;border:none}
+  }
+
+  & :is([data-adventure-book],[data-knowledge-chest],[data-illustrated-practice],[data-manual-practice],[data-quiz-root]) {
+    & div:has(>button[data-listen-example]){
+      border:0;background:none;box-shadow:none;padding:0;
+      & button[data-listen-example]{
+        padding:9px 14px;border-radius:20px;box-shadow:var(--trip-casing);
+        background:var(--trip-metal);color:var(--trip-title);border:1px solid var(--trip-rail);
+        &>span:first-child{background:var(--trip-key);color:#fff;box-shadow:var(--trip-depth);border-radius:50%;flex:none}
+        &>span:nth-child(2)>*{color:inherit}
+        &>span:nth-child(2)>span:first-child{font-size:11px;letter-spacing:.095em}
+        &[aria-pressed=true]{background:var(--trip-gold);color:#332010}
+      }
+    }
+    & :is(aside[role=note],[data-expression-placement],[data-scale-rule],[data-jump-reference],div.rounded-xl.bg-background,div.rounded-xl.space-y-4){
+      background:var(--folio);border-radius:18px;box-shadow:var(--page-shine);border-color:var(--trip-cap)
+    }
+    & [data-trace-hint] ~ div:has(>button)>button:not([aria-pressed=true]) {
+      font-family:var(--trip-face);font-weight:600;color:var(--trip-ink);
+      background:var(--trip-paper);box-shadow:var(--trip-bevel);border:1px solid #d78520;border-radius:16px;
+    }
+    & [data-trace-hint] ~ div:has(>button)>button:last-child:not(:first-child){
+      color:#492c0a;background:var(--trip-gold)
+    }
+  }
+  & [data-lesson-start]:not([data-book-cover])>div {
+    &>h2{font-family:var(--trip-face);font-weight:700;color:var(--kid-ink);text-shadow:0 2px var(--clearing),0 4px 6px #2b162126}
+    &>button{border:1px solid #b36619;border-radius:22px;background:var(--trip-gold);color:#341f16;
+      font-family:var(--trip-face);font-weight:650;box-shadow:var(--trip-bevel)}
+  }
+  & :is([data-quiz-root],[data-expedition-activity]) [data-habitat] {
+    & [aria-controls=kids-question-tree],& #kids-question-tree button {
+      border:1px solid var(--trip-rail);background:var(--trip-metal);color:var(--trip-title);
+      box-shadow:var(--trip-casing);font-family:var(--trip-face)
+    }
+    & #kids-question-tree button[aria-current]{background:var(--trip-key);color:var(--trip-label)}
+    & [data-challenge-path],&>div:has(+[data-retry]) {
+      border-radius:20px;border:1px solid var(--trip-rail);background:var(--trip-metal);
+      box-shadow:var(--trip-casing);color:var(--trip-title)
+    }
+    & [data-challenge-path] strong,&>div:has(+[data-retry])>strong{color:var(--trip-title)}
+    & [data-retry]{border-radius:23px;background:var(--folio);border:1px solid var(--trip-rail);box-shadow:var(--trip-casing)}
+    & [data-retry] [role=radio]:not([aria-checked=true],:disabled) {
+      background:linear-gradient(#fff9,transparent 45%,#54290c0c 91%,#3e11051a),color-mix(in srgb,var(--friend,#ffe6be) 21%,var(--notation-paper));
+      color:var(--notation-ink);box-shadow:var(--page-shine)
+    }
+    & [data-retry] [role=radio][aria-checked=true]{box-shadow:inset 0 2px 5px #46270942,0 0 0 3px #ffaf1f}
+    & [data-retry] [role=radio] span[aria-hidden]{filter:drop-shadow(0 3px 2px #34192e33)}
+    & [data-retry] button:not([role=radio],[aria-pressed=true],[data-note],:disabled){box-shadow:var(--page-shine)}
+    & [role=status][data-success=false]{background:var(--folio);box-shadow:var(--page-shine);border-color:var(--trip-cap)}
+  }
+  & [data-pitch-dictation] {
+    & :is([data-dictation-review],[data-dictation-sound],[data-lesson-page-controls]) button:not([aria-pressed=true],[data-advance],[data-compact-sound] *) {
+      font-family:var(--trip-face);border-radius:16px;border:1px solid #ec9725;box-shadow:var(--trip-bevel);
+      color:var(--trip-ink);background:var(--trip-paper)
+    }
+    & [data-advance]{box-shadow:var(--trip-bevel);color:#362011;background:var(--trip-gold)}
+  }
+}
+
+[data-kids-course][data-reader-world] [data-expedition-activity]:has([data-pitch-dictation=practice]) {
+  background:linear-gradient(90deg,transparent,var(--paper-light) 22% 78%,transparent),
+    var(--field-view) center/cover no-repeat;
+  & [data-pitch-dictation=practice],& [data-reader-content],& [data-illustrated-practice]{
+    background:transparent!important;border:0;box-shadow:none
+  }
+  & [data-pitch-dictation] div:has(>button[data-listen-example]) {
+    padding:0;background:none;box-shadow:none;border:none
+  }
+  & button[data-listen-example]{
+    padding:10px 20px;background:var(--trip-gold);box-shadow:var(--trip-bevel);border:1px solid #b7681d;
+    color:#3a1d11;border-radius:20px;
+    &>span:first-child{background:var(--trip-key);box-shadow:var(--trip-depth);color:white;border-radius:50%}
+    &>span:nth-child(2)>*{color:#3a1d11}
+  }
+  & [data-pitch-dictation] label:has(input[type=checkbox]){
+    background:var(--trip-paper);color:var(--trip-ink);border-radius:15px;border:1px solid #dc8e25;
+    box-shadow:var(--trip-bevel);font-weight:650;padding:6px 14px;
+    & input{accent-color:var(--trip-tab)}
+  }
+  @media(max-width:720px){
+    background:linear-gradient(var(--paper-light),var(--paper-light)),var(--field-view) center/cover no-repeat
+  }
+}
+
+[data-kids-course][data-reader-world] {
+  &:is([data-reader-world=core],[data-reader-world=crystals],[data-reader-world=sky],[data-reader-world=planets],[data-reader-world=galaxy]) [data-expedition-activity]{
+    --dictation-pilot:var(--pilot);--pilot-size:200% 200%;
+  }
+  &:is([data-reader-world=reef],[data-reader-world=depths]){
+    --dictation-pilot:url('/solfeo-kids/worlds/23.webp');
+  }
+  & [data-dictation-sheet]>p{
+    background:var(--folio);border-radius:16px;box-shadow:var(--page-shine);
+    padding:9px 16px;width:fit-content;margin:10px auto;max-width:98%;color:var(--kid-ink)
+  }
+  & [data-dictation-sheet]>div:first-child{
+    background:var(--trip-key);border-radius:20px;padding:9px 16px;margin-inline:1%;
+    box-shadow:var(--trip-depth);color:var(--trip-label);
+    & :is(h2,strong,span){color:inherit}
+  }
+  & :is([data-illustrated-practice],[data-adventure-book],[data-knowledge-chest]) section[aria-label]:has([data-staff-viewport]):not([data-pitch-dictation],[data-lesson-start],[data-first-garden]) {
+    background:var(--folio);border-color:var(--trip-cap);box-shadow:var(--page-shine)
+  }
+  & [data-illustrated-practice] :has(>[data-drawing-board]) {
+    &>h3{font:650 clamp(21px,2.1cqw,30px)/1.2 var(--trip-face);color:var(--kid-ink)}
+    &>p{font-weight:650;text-shadow:0 0 5px var(--clearing)}
+  }
+}

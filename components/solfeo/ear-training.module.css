@@ -189,3 +189,18 @@
 }
 .frame [data-lesson-tabs] button:not([aria-current]) {color:var(--course-ink2)}
 .frame [data-lesson-tabs] > nav button {font-family:var(--course-body)}
+
+/* Keep native piano key colours, microphone state and round progress. */
+:global([data-kids-course][data-reader-world]) {
+  & .sheet,& .round {
+    background:linear-gradient(90deg,transparent,var(--paper-light) 15% 85%,transparent);
+    color:var(--kid-ink);
+    & h2{font-family:var(--trip-face);text-shadow:0 2px var(--clearing)}
+    & .label{font-family:var(--trip-face);background:var(--trip-metal);box-shadow:var(--trip-casing);
+      border:1px solid var(--trip-rail);border-radius:20px;color:var(--trip-title);
+      padding:7px 14px;width:fit-content;max-width:100%;margin:auto}
+    & .fold{background:var(--folio);border:1px solid var(--trip-rail);border-radius:17px;box-shadow:var(--page-shine)}
+    & .fold>summary{background:var(--trip-key);color:var(--trip-label);font-family:var(--trip-face);box-shadow:var(--trip-depth)}
+    & button:not(.keyboard *,[aria-pressed=true],[data-sounding]){box-shadow:var(--page-shine)}
+  }
+}

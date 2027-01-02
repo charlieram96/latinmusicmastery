@@ -8,6 +8,7 @@ import { IllustratedReader } from '@/components/course/illustrated-reader'
 import './reader-console.css'
 import './reader-theme.css'
 import './continuous-scene.css'
+import './learning-surfaces.css'
 
 // The index is the module's position in the reader, independent of book imports.
 const destinations = [

@@ -30,7 +30,7 @@ export function traceSpace(advance:()=>void){
 }
 
 export function TraceKeyboardHint({es}:{es:boolean}){
-  return <span className={layout.keyboardHint}>{es?
+  return <span data-trace-hint className={layout.keyboardHint}>{es?
     <>Selecciona el dibujo con un clic o con <kbd>Tab</kbd> y pulsa la <kbd>barra espaciadora</kbd> una vez por trazo.</>:
     <>Select the drawing with a click or <kbd>Tab</kbd> and press the <kbd>spacebar</kbd> once per stroke.</>}
   </span>

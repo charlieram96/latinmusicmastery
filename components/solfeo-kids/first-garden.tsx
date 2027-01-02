@@ -14,7 +14,7 @@ import type { QuizQuestion } from '@/types/modules'
 import type { ManualPage } from '@/components/solfeo/manual-book-page'
 import type { DemonstrationSettings } from '@/components/solfeo/use-note-demonstration'
 import s from './first-garden.module.css'
-import { Headphones, Compass, Gamepad2 } from 'lucide-react'
+import { Headphones, Compass, Gamepad2, VolumeX } from 'lucide-react'
 import { TravelNote } from './travel-sign'
 import sign from './travel-sign.module.css'
 import { useMusicWorld } from './music-world'
@@ -120,6 +120,22 @@ function GardenHistory(){
  {chapter&&dreamOpen&&<p className={s.dreamCaption} role="status">{es?'Toca a Corcheita para ocultar el sueño y su explicación.':'Tap Corcheita to hide the dream and its explanation.'}</p>}
  </GardenFrame>
 }
+// Eight lights per pulse mirror the one- and two-pulse examples below.
+const dotColors=['#ff3859','#ff8910','#ffd416','#85d71c','#05d4b2','#329dff','#895dfa','#f055ba']
+function SoundDots({selected,playing}:{selected:number|null;playing:boolean}) {
+ const kind=selected===null?'idle':['low','high','short','long','rest'][selected]
+ const count=dotColors.length*2
+ return <div className={s.soundWave} data-sound={kind} data-playing={playing} aria-hidden="true">
+  {Array.from({length:count},(_,i)=>(
+   <span key={i} data-lit={kind!=='rest'&&(kind!=='short'||i<dotColors.length)}
+    style={{'--curve':Math.sin(i*Math.PI/(count-1)),'--tone':dotColors[i%dotColors.length]} as CSSProperties}>
+    <i/>
+   </span>
+  ))}
+  {kind==='rest'&&<VolumeX strokeWidth={2.7}/>}
+ </div>
+}
+
 export function GardenPage({page,settings,chest}:{chest?:ReactNode;page:ManualPage;settings:DemonstrationSettings&{volume?:number}}){
  const {locale}=useTranslation(),es=locale==='es'
  const sound=useGardenSound(settings)
@@ -131,7 +147,7 @@ export function GardenPage({page,settings,chest}:{chest?:ReactNode;page:ManualPa
  if(kind==='garden-history')return <GardenHistory/>
  if(kind==='garden-notes')return <GardenFrame presentation="front" title={title} hideMascot><NoteNameStaircase kids meadow settings={settings} chest={chest}/></GardenFrame>
  return <GardenFrame title={title} detail={detail} mascotMessage={kind==='garden-history'?(es?'¡Psst! Ut es el nombre antiguo que estamos descubriendo.':'Psst! Ut is the older name we are discovering.'):kind==='garden-letters'?(es?'La flor cambia de aspecto, pero su nota sigue siendo la misma.':'The flower changes appearance, but its note stays the same.'):kind==='garden-sounds'?(es?'El Do corto dura menos y el Do largo dura más: cambia la duración. Entre Do grave y Do agudo cambia la altura.':'Short Do lasts less time and long Do lasts more: their duration changes. Low and high Do differ in pitch.'):undefined}>
- {kind==='garden-letters'?<MeadowFlowers alphabet active={selected} onPlay={i=>{setSelected(i);sound.play(i)}}/>:<><div data-meadow-choices="" className={s.soundChoices}>{(es?['Do grave','Do agudo','Do corto','Do largo','Silencio']:['Low Do','High Do','Short Do','Long Do','Rest']).map((label,i)=><button key={label} aria-pressed={selected===i} onClick={()=>{setSelected(i);if(i===4)sound.stop();else sound.play(i===1?7:0,i===3?2:1)}}><span aria-hidden="true">{['🐻','🐦','🌱','🌳','🤫'][i]}</span>{label}</button>)}</div><div className={s.soundWave} data-playing={sound.playing} data-sound={selected===null?'idle':['low','high','short','long','rest'][selected]} aria-hidden="true">{Array.from({length:15},(_,i)=><span key={i} style={{'--arc':`${Math.sin(i/14*Math.PI)*30}px`,'--delay':`${i*.025}s`} as CSSProperties}><i style={{background:colors[i%7]}}/></span>)}</div><p className={s.story}>{es?'Grave y agudo: cambia la altura. Corto y largo: cambia la duración. El silencio es tiempo sin sonido.':'Low and high: pitch changes. Short and long: duration changes. A rest is time without sound.'}</p></>}
+ {kind==='garden-letters'?<MeadowFlowers alphabet active={selected} onPlay={i=>{setSelected(i);sound.play(i)}}/>:<><div data-meadow-choices="" className={s.soundChoices}>{(es?['Do grave','Do agudo','Do corto','Do largo','Silencio']:['Low Do','High Do','Short Do','Long Do','Rest']).map((label,i)=><button key={label} aria-pressed={selected===i} onClick={()=>{setSelected(i);if(i===4)sound.stop();else sound.play(i===1?7:0,i===3?2:1)}}><span aria-hidden="true">{['🐻','🐦','🌱','🌳','🤫'][i]}</span>{label}</button>)}</div><SoundDots selected={selected} playing={sound.active!==null}/><p className={s.story}>{es?'Grave y agudo: cambia la altura. Corto y largo: cambia la duración. El silencio es tiempo sin sonido.':'Low and high: pitch changes. Short and long: duration changes. A rest is time without sound.'}</p></>}
  <p className={s.feedback} role="status">{sound.error?(es?'No se pudo iniciar el sonido. Vuelve a tocar.':'Audio could not start. Try tapping again.'):kind==='garden-letters'&&selected!==null?`${names[selected]} = ${letters[selected]}`:es?'Tómate tu tiempo. ¡Puedes explorar otra vez!':'Take your time. You can explore again!'}</p>
  </GardenFrame>
 }
