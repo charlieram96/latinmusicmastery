@@ -1,4 +1,5 @@
 'use client'
+import {VoyageScene} from '@/components/solfeo-kids/voyage-scene'
 import {withExamDictation} from '@/lib/solfeo/pitch-dictation'
 import {CourseSequenceNavigation} from './course-sequence-navigation'
 import {useState} from 'react'
@@ -16,6 +17,7 @@ export function CourseBookExam({book,headerContext}:{book:CourseBookLesson;heade
    .replace(/Son 20 preguntas de 5 puntos cada una\. |There are 20 questions worth 5 points each\. | Cada respuesta vale cinco puntos\.| Each answer is worth five points\./g,'')
    .replace(/^20 /,questions.length-1+' ')
  return <div data-expedition-activity="exam" data-course-frame className="space-y-5"><LessonHeader title={es?book.title:`Final exam · Module ${book.displayModule??book.module}`} context={headerContext} tabs={null}/><div className="space-y-6 px-3 md:px-6">
+ <VoyageScene stop="exam"/>
  <p>{introduction??(book.independentQuestions
    ? (es?'Responde una pregunta a la vez. Observa o escucha cada modelo antes de responder.':'Answer one question at a time. Look at or listen to each example before answering.')
    : (es?'Entrega el examen para ver tu resultado. Las respuestas evalúan comprensión. Tu voz no se califica automáticamente.':'Submit the exam to see your result. Answers assess understanding. Your voice is not graded automatically.'))}</p>

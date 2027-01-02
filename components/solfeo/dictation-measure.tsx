@@ -12,10 +12,13 @@ import {beatsUsed,dictationLabel,noteBeats} from '@/lib/solfeo/pitch-dictation'
 import {capacity,pulseSize,type DictationPlan} from '@/lib/solfeo/dictation-course'
 import catalog from '@/lib/solfeo/rhythm-symbols.json'
 import {RhythmGlyph} from './rhythm-value-symbol'
+import type {Target} from './dictation-drop'
 import surface from './notation-surface.module.css'
 import styles from './pitch-dictation.module.css'
 
 type Editor = {
+  drag?:boolean
+  hover?:Target & {rest:boolean;value:number}
   current:number
   slot?:number
   pitch?:string
@@ -124,24 +127,25 @@ function WrittenNotes({bar,plan,start,width,active,editor,index,beamed,previousX
 export function DictationStaff({plan,bars,label,active,playingBar,editor,beamed}:Props) {
   const es=useTranslation().locale==='es'
   const viewport=useRef<HTMLDivElement>(null)
-  const readingWidth=useReadingWidth(viewport)
+  const readingWidth=useReadingWidth(viewport,true,editor?.drag ? Infinity : undefined)
   const keyCount={C:0,G:1,D:2}[plan.key]
   const prefix=staffPrefixLayout({clefX:10,space:14,keyCount})
   const start=prefix.meterX+28
   const count=availablePitches(plan).length
   const max=capacity(plan)
   const heights=bars.flat().filter(t=>!t.startsWith('R/')).map(t=>pitchY(t.split('/')[0]))
-  const rise=Math.max(0,53-Math.min(53,...heights))
-  const bottom=Math.max(0,Math.max(115,...heights)-115)
+  const rise=Math.max(editor?.drag?16:0,53-Math.min(53,...heights))
+  const bottom=Math.max(editor?.drag?14:0,Math.max(115,...heights)-115)
   const parts=bars.map((bar,i)=>{
-    const guides=editor && (beatsUsed(bar)<max || (editor.current===i && editor.slot!==undefined))
+    const guides=editor && !editor.drag && (beatsUsed(bar)<max || (editor.current===i && editor.slot!==undefined))
     const minNotes=bar.length*(writtenAccidentals(bar,plan.key).some(Boolean)?64:beamed?32:40)
     const minGuides=guides?count*24:0
     const minWidth=Math.max(98,16+minNotes+minGuides)
     return {bar,minWidth,minNotes,minGuides}
   })
   const minimum=parts.reduce((sum,p)=>sum+p.minWidth,0)
-  const room=Math.max(minimum,Math.floor(readingWidth*14/STAFF_LINE_GAP_PX)-start-12)
+  const gap=editor?.drag ? Math.max(STAFF_LINE_GAP_PX,Math.min(15,readingWidth / 76)) : STAFF_LINE_GAP_PX
+  const room=Math.max(minimum,Math.floor(readingWidth*14/gap)-start-12)
   // Keep barlines still as notes are entered, unless a dense bar needs
   // more space than an equal share of the available width.
   const even=parts.every(p=>p.minWidth<=room/bars.length)
@@ -157,6 +161,8 @@ export function DictationStaff({plan,bars,label,active,playingBar,editor,beamed}
     return {bar,size,guideWidth,writtenWidth,endOffset:lastX-size}
   })
   const width=start+room+12
+  const displayWidth=staffDisplayWidth(width,14*STAFF_LINE_GAP_PX/gap)
+  const hover=editor?.hover
   const focusBar=playingBar??editor?.current
   useEffect(()=>{
     const area=viewport.current
@@ -168,7 +174,7 @@ export function DictationStaff({plan,bars,label,active,playingBar,editor,beamed}
   },[focusBar,width])
   return <div ref={viewport} data-staff-viewport tabIndex={0} className={surface.surface+' '+styles.score} data-count={bars.length}>
     <svg data-dictation-staff="" role={editor?'group':'img'} aria-label={label}
-      viewBox={`0 ${-rise} ${width} ${145+rise+bottom}`} style={{...staffSize(staffDisplayWidth(width,14)),minWidth:staffDisplayWidth(width,14)}}>
+      viewBox={`0 ${-rise} ${width} ${145+rise+bottom}`} style={{...staffSize(displayWidth),minWidth:displayWidth}}>
       {[45,59,73,87,101].map(y=><line key={y} x1="8" x2={width-12} y1={y} y2={y} stroke="currentColor" opacity=".63"/>)}
       <text x="10" y="87" fontFamily="Bravura" fontSize="56" fill="currentColor">{'\uE050'}</text>
       {[45,66].slice(0,keyCount).map((y,i)=><text key={y} x={prefix.keyX-6+i*prefix.keyStep} y={y} fontFamily="Bravura" fontSize="56" fill="currentColor">{'\uE262'}</text>)}
@@ -180,7 +186,7 @@ export function DictationStaff({plan,bars,label,active,playingBar,editor,beamed}
         const name=(es?'Compás ':'Measure ')+(i+1)
         const last=i===bars.length-1
         return <g key={i} transform={`translate(${left} 0)`} data-dictation-measure={i+1}
-          role="group" aria-label={name+(bar.length?' · '+dictationLabel(bar,es):'')}
+          role="group" data-width={size} data-entries={bar.length} aria-label={name+(bar.length?' · '+dictationLabel(bar,es):'')}
           data-editing={current} data-playing={i===playingBar}>
           <g {...(editor?activate(()=>editor.chooseBar(i)):{})}
             aria-label={editor?name:undefined} aria-pressed={editor?current:undefined}
@@ -193,6 +199,13 @@ export function DictationStaff({plan,bars,label,active,playingBar,editor,beamed}
             active={active===null?null:active-offset}/>
           {editor&&guideWidth>0&&<PitchGuides plan={plan} start={6+writtenWidth} width={guideWidth}
             selected={current?editor.pitch:undefined} onPick={pitch=>editor.pick(i,pitch)}/>}
+          {hover?.bar===i&&<g data-drop-preview="" aria-hidden="true" pointerEvents="none" color="var(--notation-accent)">
+            <rect x="2" y="36" width={size-4} height="75" rx="6" fill="currentColor" opacity=".08"/>
+            {!hover.rest&&[115,129,31,17].filter(y=>y>=115?y<=hover.y:y>=hover.y).map(y=>
+              <path key={y} d={'M'+(hover.x-14)+' '+y+'h28'} stroke="currentColor" strokeWidth="1.5"/>)}
+            <RhythmGlyph rest={hover.rest} centerHead={!hover.rest} index={Math.log2(hover.value)}
+              x={hover.x-(hover.rest?8:0)} y={hover.rest&&hover.value===1?59:hover.y} size={56}/>
+          </g>}
           <path d={`M${size} 45v56`} stroke="currentColor" strokeWidth={last?4:1.4}/>
           {last&&<path d={`M${size-6} 45v56`} stroke="currentColor" strokeWidth="1.25"/>}
         </g>

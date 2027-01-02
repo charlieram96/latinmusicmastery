@@ -1,4 +1,7 @@
 'use client'
+import {VoyageScene} from '@/components/solfeo-kids/voyage-scene'
+import {useContext as useReaderContext} from 'react'
+import {IllustratedReader} from '@/components/course/illustrated-reader'
 import {useSubdivision} from '@/components/solfeo/subdivision-control'
 import {dictationTempo} from '@/lib/solfeo/course-tempo'
 
@@ -10,7 +13,6 @@ import {ChevronLeft,ChevronRight} from 'lucide-react'
 import {Eraser, Redo2, Undo2, Volume2} from 'lucide-react'
 import {useTranslation} from '@/components/language-provider'
 import {useLearningMode} from '@/components/learning-mode/store'
-import {GardenFrame} from '@/components/solfeo-kids/first-garden'
 import {LessonStartCard} from '@/components/playsense-studio/shared/lesson-start-card'
 import {Button} from '@/components/ui/button'
 import type {QuestionInputProps} from '@/components/class-viewer/lesson-viewer/quiz/input-props'
@@ -110,7 +112,8 @@ function DictationPlayer({dictation,answer,update,quiz,graded=false,onNext,last,
   const instruction = review
     ? (es?'Compara el modelo con tu escritura. Las voces cantan el nombre de cada nota.':'Compare the model with your notes. Both voices sing the note names.')
     : (es?'Escucha el piano y completa todos los compases. Si eliges una voz, cantará «la» hasta que compruebes el resultado.':'Listen to the piano and complete every measure. If you choose a voice, it will sing “la” until you check your work.')
-  const hint = es?'Toca una nota gris y elige su figura. Para escribir un silencio, toca el compás y elige el silencio. Para corregir una nota, selecciónala y usa ↑ y ↓ en la pantalla o en el teclado. Cada pulsación cambia un semitono.':'Tap a gray note and choose its value. To enter a rest, tap the measure and choose the rest. To change a note, select it and use ↑ and ↓ on screen or on your keyboard. Each press moves one semitone.'
+  const drag=!!useReaderContext(IllustratedReader)
+  const hint = drag?(es?'Arrastra cada figura o silencio al compás. Para corregir una altura, toca la nota y usa ↑ o ↓.':'Drag a note or rest to the measure. To correct a pitch, tap the note and use ↑ or ↓.'):es?'Toca una nota gris y elige su figura. Para escribir un silencio, toca el compás y elige el silencio. Para corregir una nota, selecciónala y usa ↑ y ↓ en la pantalla o en el teclado. Cada pulsación cambia un semitono.':'Tap a gray note and choose its value. To enter a rest, tap the measure and choose the rest. To change a note, select it and use ↑ and ↓ on screen or on your keyboard. Each press moves one semitone.'
   const exhausted = quiz && listens >= dictationLimit
   const hearing = sound.playing && source==='prompt'
   const writing = sound.playing && source==='written'
@@ -131,6 +134,9 @@ function DictationPlayer({dictation,answer,update,quiz,graded=false,onNext,last,
     }).catch(()=>{sound.stop();setError(true)})
   }
   function edit(next:Snapshot, action: 'write'|'undo'|'redo'='write') {
+    if(action!=='write' && scoreArea.current?.querySelector('[data-drag-notes]')){
+      scoreArea.current.querySelector('[data-staff-viewport]')?.scrollIntoView?.({block:'nearest'})
+    }
     if(review||!hearing)sound.stop()
     setDraft({})
     setRevealed(false)
@@ -168,13 +174,19 @@ function DictationPlayer({dictation,answer,update,quiz,graded=false,onNext,last,
   const settings = [keyLabel(plan.key,es),meterName(plan),Number(bpm.toFixed(2))+' BPM'].filter(Boolean).join(' · ')
   const playingBar = singleBar ? bar : sound.measure
   const detail = settings+(hearing && sound.beatNumber && bars>1 ? (es?' · Compás ':' · Measure ')+(playingBar+1)+' / '+bars : '')
-  return <section data-pitch-dictation={quiz?'quiz':'practice'} className={styles.board} data-rhythmic={rhythm}>
-    <div className={styles.layout}>
-      {(!graded || review) && <div className="space-y-2">
-        <div ref={instructions} className={styles.instructions}>
+  const help=<>
           <p className="font-semibold">{instruction}</p>
           <p>{es?`Primero oirás un compás de preparación de ${beats} pulsos.`:`First, listen for one count-in measure of ${beats} beats.`}</p>
           {!graded && <><p className="text-sm">{hint}</p><DictationGuide/></>}
+  </>
+  return <section data-pitch-dictation={quiz?'quiz':'practice'} className={styles.board} data-rhythmic={rhythm}>
+    <div data-score-layout="" className={styles.layout}>
+      {(!graded || review) && <div data-dictation-sound="" className="space-y-2">
+        <div data-dictation-instructions="" ref={instructions} className={styles.instructions}>
+          {drag&&!quiz&&!review?<details>
+            <summary>{es?'Guía de escucha y escritura':'Listening and writing guide'}</summary>
+            {help}
+          </details>:help}
         </div>
         <div className="flex flex-wrap items-center justify-center gap-3">
           <LessonSoundChoice/>
@@ -189,7 +201,7 @@ function DictationPlayer({dictation,answer,update,quiz,graded=false,onNext,last,
         </p>
         {error && <p role="alert">{es?'No se pudo iniciar el audio. Inténtalo de nuevo.':'Audio could not start. Try again.'}</p>}
       </div>}
-      <div ref={scoreArea} className={styles.input}>
+      <div data-score-input="" ref={scoreArea} className={styles.input}>
         {subdivision.control(sound.playing)}
         {graded ? <>
           <DictationScore plan={plan} pitches={pitches} active={writing?sound.active:null} beamed={beamed}
@@ -199,13 +211,13 @@ function DictationPlayer({dictation,answer,update,quiz,graded=false,onNext,last,
           <DictationPhrase comparison={comparison} beamed={beamed} setBeamed={setBeamed} plan={plan} pitches={pitches} barIndex={bar} changeBar={setBar} stop={()=>{if(!hearing)stop()}}
             draft={draft} setDraft={setDraft} edit={(next,index)=>edit({pitches:next,bar:index})}
             active={writing?sound.active:null} playingBar={sound.playing&&!sound.count&&sound.beatNumber?playingBar:undefined}/>}
-        {!graded && <div className="flex flex-wrap justify-center gap-2">
+        {!graded && <div data-dictation-history="" className="flex flex-wrap justify-center gap-2">
           <Button type="button" variant="outline" size="sm" disabled={!undo.length} onClick={()=>edit(undo[undo.length-1],'undo')}><Undo2/>{es?'Deshacer':'Undo'}</Button>
           <Button type="button" variant="outline" size="sm" disabled={!redo.length} onClick={()=>edit(redo[redo.length-1],'redo')}><Redo2/>{es?'Rehacer':'Redo'}</Button>
           <Button type="button" variant="outline" size="sm" disabled={!pitches.some(p=>p!=='|')&&!draft.pitch&&!draft.dotted} onClick={()=>pitches.some(p=>p!=='|')?edit({pitches:[],bar:0}):setDraft({})}><Eraser/>{es?'Borrar':'Clear'}</Button>
         </div>}
       </div>
-      {(!quiz || review) && <div className={styles.actions}>
+      {(!quiz || review) && <div data-dictation-review="" className={styles.actions}>
         {!quiz && bars>1 && <Button type="button" variant="outline" className="border-primary/70" aria-pressed={singleBar}
           onClick={()=>singleBar?stop():listen('bar')}><Volume2/>
           {singleBar?(es?'Detener':'Stop'):(es?'Escuchar compás ':'Listen to measure ')+(bar+1)}
@@ -261,8 +273,8 @@ export function PitchDictationPractice({onComplete,rounds=firstRounds,hasQuiz=tr
   const {skip,advance}=usePracticeRounds(round<rounds.length-1?()=>setRound(round+1):undefined,onComplete)
   const stage=useRef<HTMLDivElement>(null)
   useEffect(()=>{
-    if(round>0) stage.current?.scrollIntoView?.({block:'start'})
-  },[round])
+    if(round>0 || (kids && round===0)) stage.current?.scrollIntoView?.({block:'start'})
+  },[round,kids])
   const title = es?'Dictado musical':'Music dictation'
   const bars=Math.max(...rounds.map(r=>r.plan.bars))
   const keys=Array.from(new Set(rounds.map(r=>keyLabel(r.plan.key,es)))).join(' · ')
@@ -289,8 +301,19 @@ export function PitchDictationPractice({onComplete,rounds=firstRounds,hasQuiz=tr
       navigation={lessonPages?undefined:{page:round,titles,go:setRound,reviewed:attempts[round].reviewed,review:reviewed=>save({reviewed}),
         canFinish:attempts.every(item=>item.reviewed)}}/>
   </PracticeSkipContext.Provider>
-  return <div ref={stage} className="scroll-mt-56">{kids ? <GardenFrame title={heading} detail={instruction} mascotMessage={es?'Sigue el pulso y escucha cómo se mueve la melodía.':'Follow the beat and listen to how the melody moves.'}>{routine}</GardenFrame>
-    : <section className="space-y-4 rounded-2xl border px-2 py-5 text-center sm:p-6">
+  if(kids) {
+    const beats=rounds[round].plan.beats
+    return <section ref={stage} data-dictation-sheet="" className="scroll-mt-56">
+      <VoyageScene stop="dictation" badge={<>{es?'Dictado':'Dictation'} {round+1} {es?'de':'of'} {rounds.length}</>}>
+        <h2>{whole
+          ? es?'Escucha y arrastra la redonda al pentagrama.':'Listen and drag the whole note to the staff.'
+          : es?'Escucha y arrastra las figuras y los silencios.':'Listen and drag the notes and rests.'}</h2>
+      </VoyageScene>
+      <p data-dictation-meter="">{count} {count===1?(es?'compás de':'measure of'):(es?'compases de':'measures of')} {meter} · {beats} {es?'pulsos por compás':'beats per measure'}</p>
+      {routine}
+    </section>
+  }
+  return <div ref={stage} className="scroll-mt-56"><section className="space-y-4 rounded-2xl border px-2 py-5 text-center sm:p-6">
         <h2 className="font-heading text-xl font-bold">{heading}</h2><p>{instruction}</p>{routine}
-      </section>}</div>
+      </section></div>
 }

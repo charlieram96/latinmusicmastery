@@ -1,0 +1,180 @@
+/* The music desk, key bed and movable pieces share one instrument. */
+[data-kids-course][data-reader-world] [data-expedition-activity]:has([data-dictation-sheet]) {
+  & [data-dictation-sheet] {
+    --lacquer:#7a0c2b;--glint:#d9484e;--velvet:#580421;--ebony:#260a20;
+    --brass:linear-gradient(#fff7b1,#f89d16 27%,#a74e0b 52%,#ffda6e 78%,#a9530c);
+    --enamel:linear-gradient(#fffae2,#ffda8d);
+    --enamel-ink:#29172e;
+    --key-shadow:inset 0 2px #fffc,inset 0 -3px #b765182f,0 3px #9c5019,0 6px 4px #20082188;
+    width:100%;margin:0!important;max-width:none!important;padding:0;isolation:isolate;
+    background:linear-gradient(transparent 85px,var(--ebony) 340px),var(--field-view) center top/100% auto no-repeat;
+    &:has([data-zone=ocean]) {--lacquer:#045c83;--velvet:#063159;--ebony:#041933;--glint:#04dbcb}
+    &:has([data-zone=volcano]) {--lacquer:#843423;--velvet:#491329;--ebony:#271227;--glint:#ff8c21}
+    &:has(:is([data-zone=sky],[data-zone=space])) {--lacquer:#413288;--velvet:#251559;--ebony:#151235;--glint:#938dff}
+    & [data-voyage] {
+      z-index:1;padding:3px 0 0;pointer-events:none;
+      &::before {inset:0 0 -18%;mask-image:linear-gradient(black 75%,transparent)}
+      & [data-crest] {width:clamp(288px,32%,380px)}
+      & h2 {
+        font:700 clamp(15px,1.7cqw,24px)/1.18 var(--trip-face);text-align:center;
+        max-width:72%;padding:.24em 1.2em;border-radius:2em;color:var(--enamel-ink);
+        border:3px solid #f3a227;background:var(--enamel);box-shadow:var(--key-shadow);
+        margin:-1px 0 0;position:relative;text-wrap:balance;text-shadow:0 1px white;
+      }
+      @container (width < 660px) {
+        & [data-crest] {width:70%;max-width:70%}
+        & strong {font-size:2.4cqw;bottom:0}
+        & h2 {max-width:94%;margin-top:3px;padding:.3em .7em}
+      }
+    }
+    & [data-dictation-meter] {
+      position:relative;z-index:2;width:fit-content;max-width:100%;margin:6px auto -18px;
+      font:650 clamp(14px,1.1vw,18px)/1.2 var(--trip-face);color:var(--enamel-ink);
+      background:var(--enamel);padding:4px 18px;border-radius:22px;border:2px solid #cf7118;box-shadow:0 2px 3px #39130059
+    }
+    & [data-pitch-dictation] {
+      position:relative;width:100%!important;max-width:none!important;padding:0!important;margin:0!important;
+      background:transparent!important;container-type:inline-size;isolation:isolate;
+      &::before,&::after {content:none!important}
+      & [data-score-layout] {
+        display:flex;flex-flow:row wrap;justify-content:center;align-items:center;gap:10px;
+        padding:0 clamp(7px,2cqw,28px) 8px!important;position:relative;
+        background:linear-gradient(transparent 10px,var(--lacquer) 24%,var(--ebony));
+        &::after {
+          content:'';order:10;display:block;width:96%;height:clamp(32px,4cqw,59px);border-radius:7px;
+          border:3px solid var(--ebony);border-bottom:5px solid #63321d;
+          transform:perspective(250px) rotateX(14deg);box-shadow:inset 0 6px 7px #54281273,0 3px 0 #110c1e;
+          --keys:clamp(148px,19cqw,282px);
+          background:
+            linear-gradient(#040411 3%,transparent 56%,#2a141d30 58%,transparent 70%),
+            linear-gradient(to right,transparent 10%,#18121d 10% 18%,transparent 18% 25%,#18121d 25% 33%,transparent 33% 53%,#18121d 53% 61%,transparent 61% 67%,#18121d 67% 75%,transparent 75% 82%,#18121d 82% 90%,transparent 90%) center top/var(--keys) 65% repeat-x,
+            repeating-linear-gradient(to right,#fff3d3,#fffbef 10%,#e9d1ba 13.4%,#39202a 14.286%) center top/var(--keys) 100%;
+        }
+      }
+      & [data-score-input] {order:-1;flex:1 0 100%;width:100%;max-width:none;min-width:0;gap:0}
+      & [data-dictation-writer] {
+        margin:0;position:relative;
+        &::before {content:none!important}
+        & > [data-staff-viewport] {
+          margin:0 auto 6px;width:100%;max-width:100%;padding:16px 2.3% 3px;
+          color:var(--notation-ink);border:clamp(4px,.6cqw,9px) solid transparent;
+          border-radius:clamp(20px,5cqw,74px) clamp(20px,5cqw,74px) 20px 20px;
+          background:linear-gradient(#ffae1525,#ffefa005 47%,#f8a60a33),var(--notation-paper);
+          background:linear-gradient(#ffae1525,#ffefa005 47%,#f8a60a33) padding-box,
+            linear-gradient(var(--notation-paper),var(--notation-paper)) padding-box,var(--brass) border-box;
+          box-shadow:inset 0 3px 7px #7f320653,0 0 0 4px var(--lacquer),0 -5px 0 5px var(--glint),0 6px 0 5px var(--ebony);
+          & svg[data-dictation-staff] {display:block;margin:auto;max-width:none}
+        }
+        & > p[role=status] {
+          max-width:96%;margin:-3px auto 4px;padding:4px 15px;position:relative;
+          color:#fff9e9;background:linear-gradient(#2f335f,#1c1538);border:2px solid #ffc854;
+          font-size:clamp(13px,1.1cqw,17px);text-wrap:balance;
+        }
+      }
+      & [data-notation-tools] {
+        display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:8px 1.4%;
+        width:100%;max-width:none;margin:0 auto;padding:0 0 5px;
+        & > [role=group] {
+          position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;
+          gap:clamp(4px,.6cqw,10px);padding:16px 2.5% 11px;margin-top:12px;
+          background:linear-gradient(var(--velvet),var(--lacquer)) padding-box,var(--brass) border-box;
+          border:4px solid transparent;border-radius:27px 27px 17px 17px;
+          box-shadow:inset 0 3px 6px #220c21ad,0 4px 0 var(--ebony),0 5px 7px #19052177;
+          & > strong {
+            position:absolute;left:50%;top:-16px;transform:translateX(-50%);
+            padding:3px 1.25em;border-radius:20px;background:linear-gradient(#3b365f,#191638);
+            color:#ffefa9;border:2px solid #ffca53;box-shadow:0 2px 3px #2811288c;
+            font:650 clamp(15px,1.37cqw,21px)/1.05 var(--trip-face);
+          }
+          & > button {
+            height:clamp(48px,4.5cqw,66px);padding:0;margin:0;min-width:0;width:100%;
+            border-radius:24%;box-shadow:var(--key-shadow);border:1px solid #c16a19;
+            background:linear-gradient(#ffffff20,#ffad1928),var(--notation-paper);color:var(--notation-ink);
+            & svg[data-rhythm-value] {height:88%;width:95%;max-width:46px}
+            &:enabled {touch-action:none;cursor:grab;user-select:none;-webkit-touch-callout:none}
+            &:enabled:active {cursor:grabbing}
+            &:enabled:is(:hover,:focus-visible,[aria-pressed=true]) {box-shadow:0 0 0 3px #ffb020,0 0 14px #ffda38,var(--key-shadow)}
+          }
+        }
+        & > [data-modifiers],& > details {grid-column:1/-1;margin:0 auto}
+        & > details {max-width:76ch;color:#fff5d9;font-weight:700;text-shadow:0 1px 2px #190821}
+        & summary {cursor:pointer;list-style-position:inside}
+      }
+      & :is([data-dictation-history],[data-dictation-sound],[data-dictation-review]) {
+        display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:7px;max-width:100%;
+        margin:0 auto;color:#fffae9;
+        & > * {margin-block:0}
+      }
+      & [data-dictation-sound] {
+        width:100%;padding:0 6px;gap:6px 14px;
+        & > div:has([data-listen-example]) {order:-1;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px}
+        & [data-dictation-instructions] {
+          width:auto;max-width:76ch;min-height:0;padding:0;margin:0;text-shadow:none;
+          &::before {content:none}
+          & > details > summary {cursor:pointer;color:#25172b;background:var(--enamel);padding:7px 14px;border-radius:24px;box-shadow:var(--key-shadow)}
+          & > details[open] {background:#fffaeb;border-radius:20px;color:#271835;padding:8px 18px}
+        }
+        & [role=status] {flex-basis:100%;color:#fff7cf}
+      }
+      & [data-dictation-review] {margin-top:0}
+      & [data-score-layout]+div:has([data-lesson-page-controls]) {background:linear-gradient(transparent,var(--velvet) 28%)}
+      @container (width < 780px) {
+        & [data-notation-tools] {grid-template-columns:1fr;gap:12px}
+        & [data-notation-tools] > [role=group] {width:min(100%,440px);margin-inline:auto}
+        & [data-dictation-writer] > [data-staff-viewport] {padding-inline:0}
+      }
+    }
+  }
+}
+
+/* Keep the staff and both sets of pieces in reach together. Order auxiliary
+   controls after the writer on narrow screens and next to it on wide ones. */
+[data-kids-course][data-reader-world] [data-expedition-activity] [data-dictation-sheet] {
+  & > [data-voyage]:first-child {background:none;border-radius:0;box-shadow:none;padding:0}
+  & [data-pitch-dictation=practice] {
+    & [data-score-layout] {gap:6px 1%;padding-top:0!important}
+    & [data-staff-viewport] {scroll-margin-top:12px}
+    & [data-score-input] [data-dictation-writer] > [data-staff-viewport] {padding:8px 1.1% 0;margin-top:0}
+    & [data-dictation-writer]>div:has(>button):not([data-notation-tools]) {color:#fff8cf}
+    & [data-notation-tools] [role=group] button svg[data-rhythm-value] {height:88%!important;width:95%!important}
+    & [data-dictation-sound] [role=status] span {color:#fff4ad}
+    & [data-dictation-sound] :is([data-listen-example],label:has(input)) {color:var(--enamel-ink)}
+    & [data-dictation-history] button:disabled,& [data-dictation-review] button:disabled {opacity:.73}
+    & [data-notation-tools] > p {color:#fffbe9;text-shadow:none}
+    & [data-notation-tools] > [data-writing-tips][open] {padding:8px 16px;border-radius:18px;background:#fff7dd;color:#201c3f;text-shadow:none}
+    & [data-score-layout]+:has([data-lesson-page-controls]) {margin:0}
+    @container (min-width: 1050px) {
+      & [data-score-layout] [data-dictation-writer] > [data-staff-viewport] {padding-block:3px 0}
+      & [data-score-input] {grid-template-columns:minmax(0,1fr) minmax(0,1.46fr) minmax(0,1fr);row-gap:7px}
+      & [data-score-input]>*,& [data-dictation-writer]>* {grid-column:1/-1}
+      & [data-score-input] [data-dictation-writer][data-drag-notes] {display:contents}
+      & [data-dictation-writer]>p[role=status] {margin:0 auto!important;line-height:1.15;padding:4px 14px}
+      & [data-score-input] [data-dictation-writer] [data-notation-tools] {
+        grid-column:1/-1;display:grid;grid-template-columns:subgrid;grid-auto-flow:row;gap:8px;
+        margin:0 auto;padding:0;
+        & > [role=group] {margin-top:9px;padding:15px 3% 9px}
+        & > [role=group] button {height:clamp(46px,3.8cqw,59px);border-radius:16px}
+        & > [data-modifiers] {grid-column:2;grid-row:2;align-self:center}
+        & > details {grid-row:2;grid-column:3;align-self:center;font-size:14px}
+        & > details[open] {grid-column:1/-1;grid-row:3}
+      }
+      & [data-score-input]:has([data-drag-notes]) [data-dictation-history] {grid-column:1;justify-self:center;margin-top:-54px;z-index:1;align-self:start}
+      & [data-score-input]:has([data-writing-tips][open],[data-modifiers]+p) [data-dictation-history] {grid-column:1/-1;margin:0 auto}
+      & [data-score-layout] [data-dictation-sound] {display:contents}
+      & [data-score-layout] [data-dictation-sound] > div:has([data-listen-example]) {order:0}
+      & [data-score-layout] [data-dictation-sound] > [data-dictation-instructions] {order:2}
+      & [data-score-layout] [data-dictation-sound] > [role=status] {order:2;flex-basis:auto}
+      & [data-score-layout] [data-dictation-sound] > div.flex {order:1}
+      & [data-score-layout] [data-dictation-review] {order:1;flex:0 1 auto;margin:0}
+      & [data-score-layout] [data-dictation-sound] [role=status] {font-size:13px}
+      & [data-dictation-sound] [data-dictation-instructions] > details:not([open]) {font-size:14px}
+      & [data-dictation-sound] [data-dictation-instructions]:has(>details[open]) {order:2;flex-basis:100%}
+    }
+    @container (max-width: 779px) {
+      & [data-dictation-writer]>p[role=status] {font-size:12px;line-height:1.15}
+      & [data-notation-tools] > [role=group] {padding:10px 7px 7px;border-radius:18px;margin-top:8px}
+      & [data-notation-tools] > [role=group] > strong {padding:1px .9em;font-size:14px}
+      & [data-notation-tools] > [role=group] button {height:44px}
+    }
+  }
+}

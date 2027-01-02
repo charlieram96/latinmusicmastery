@@ -122,17 +122,6 @@
  display:block;background:center/contain no-repeat;aspect-ratio:1;width:38px;max-width:100%
 }
 
-/* Size the artwork to the book viewport while leaving long paragraphs scrollable. */
-@container book-page (min-width:881px) {
- .world[data-world] [data-flowering-history] {
-   max-width:max(900px,calc(177cqh - 163px));
-   margin-inline:auto;
- }
- .world[data-world] [data-first-garden]:has([data-history-book]) {
-   max-width:max(895px,calc(244cqh - 525px));
-   margin-inline:auto;
- }
-}
 .world[data-world] [data-first-garden]:has([data-history-book]) [data-world-content] {width:100%}
 .world[data-world] [data-first-garden][data-presentation=front]:has([data-hymn-book]){background:var(--leaves)}
 .world[data-world] [data-first-garden][data-scene=routine] [data-motion-toggle] {

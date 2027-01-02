@@ -1,0 +1,6 @@
+.ghost {
+  position:fixed;transform:translate(-50%,-125%);z-index:2147483000;pointer-events:none;
+  background:linear-gradient(#fffffa,#ffe298);border:2px solid #ff990c;border-radius:13px;
+  color:#221535;box-shadow:0 4px 0 #853819,0 8px 12px #251f3466;
+  display:flex;gap:2px;align-items:center;padding:1px 5px;font:700 16px system-ui;
+}

@@ -140,12 +140,12 @@
 
 /* The wooden signs are in the meadow painting, so they and their actual radio
    buttons share a coordinate system. The player and teacher tools stay in flow. */
-[data-kids-course][data-reader-world] [data-first-garden]:has([data-meadow-scale]) {
+[data-kids-course][data-reader-world] [data-reader-content]:where(:has([data-meadow-scale])) {
   & [data-world-content]>h2 {display:none}
   & [data-meadow-scale] {
     --garden-view:url('/solfeo-kids/worlds/jardin-silabas.webp');
     position:relative;isolation:isolate;container-type:inline-size;
-    background:var(--garden-view) top center / 100% auto no-repeat,var(--leaves);
+    background:var(--garden-view) top center / 100% auto no-repeat,linear-gradient(#94c52c 72%,#e4f59d);
     text-align:left;color:#221e42;
     &::before {content:'';display:block;padding-top:51.3%}
     & > details {position:relative;inset:auto;width:96%;margin:8px auto;color:var(--kid-ink)}
@@ -169,7 +169,7 @@
   }
   & [data-meadow-listen] {
     display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
-    padding:10px 12px 6px;gap:10px;color:var(--kid-ink);background:var(--leaves);
+    padding:10px 12px 6px;gap:10px;color:#231a39;background:transparent;
     & > button {
       height:auto;min-height:44px;white-space:normal;line-height:1.2;
       padding:8px 20px;border-radius:16px;color:#321944;font:640 clamp(15px,1.58cqw,22px)/1.17 var(--trip-face);
@@ -194,7 +194,7 @@
     }
   }
   & [data-meadow-tip] {
-    margin:0;padding:7px 4% 2px;background:var(--leaves);color:var(--kid-ink);text-align:center;
+    margin:0;padding:7px 4% 2px;background:transparent;color:#231a39;text-align:center;
     font:610 clamp(14px,1.45cqw,20px)/1.3 var(--trip-face);
   }
   & [data-bloom-row] {position:absolute;right:2%;top:26cqw;width:76%;height:23cqw}
@@ -315,8 +315,8 @@
 }
 
 @container (max-width:760px) {
-  [data-kids-course][data-reader-world] [data-first-garden] [data-world-content] [data-meadow-scale] {
-    --rise-top:max(33cqw,132px);
+  [data-kids-course][data-reader-world] [data-reader-content]:has([data-meadow-scale]) [data-meadow-scale] {
+    --rise-top:max(33cqw,143px);
     background:linear-gradient(#fffbe6 0%,#f4fbd1 50%,#b9e97e);
     &::before {
       padding-top:calc(var(--rise-top) + 54cqw);

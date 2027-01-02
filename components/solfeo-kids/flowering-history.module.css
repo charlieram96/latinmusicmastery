@@ -8,7 +8,7 @@
   padding:0;
   height:auto;
   min-height:0;
-  background:var(--leaves);
+  background:linear-gradient(#acd52c,#b3df35 75%,#edf697);
 }
 .frame [data-first-garden] [data-world-content] {max-width:none}
 .frame [data-world-content] > :is(h2,div:first-child) {display:none}
@@ -97,7 +97,7 @@
   width:72%;right:3%;
 }
 .explanation {
-  background:var(--sheet);
+  background:transparent;
   color:var(--kid-ink);
   font-size:clamp(15px,1.36cqw,20px);
   line-height:1.4;
@@ -105,7 +105,7 @@
   text-align:left;
 }
 .frame .explanation summary {color:var(--paint);cursor:pointer;font-weight:650;text-align:center}
-.frame .explanation p {font-size:inherit;line-height:1.45;margin:.55em auto}
+.frame .explanation p {font-size:inherit;line-height:1.45;margin:.55em auto;color:var(--page-ink);background:#fffbe6f5;padding:.7em 1em;border-radius:1em;box-shadow:0 4px 6px #26361656}
 .controls {
   position:relative;
   z-index:1;
@@ -116,7 +116,7 @@
   padding:6px 2%;
   min-height:76px;
   color:var(--kid-ink);
-  background:var(--leaves);
+  background:transparent;
   font:600 clamp(14px,1.33cqw,20px)/1.2 var(--display);
 }
 .controls>button[data-motion-toggle] {position:relative;bottom:4px;left:auto;transform:none}

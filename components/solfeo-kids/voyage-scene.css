@@ -1,0 +1,137 @@
+/* Use one panorama per stop. Sprite sheets have two rows and two columns.
+   Only the scenery is decorative. The activity below remains the course reader. */
+[data-kids-course][data-reader-world] [data-voyage] {
+  --atlas:url('/solfeo-kids/worlds/paisajes-tierra.webp');
+  --crew:url('/solfeo-kids/worlds/viajeros-tierra.webp');
+  --prop:var(--crew);
+  --driver-at:0% 0%;
+  --prop-at:0% 100%;
+  --strip:0%;
+  --crest:#006251;--crest-light:#26c5a7;--case-shadow:#482313;
+  --panorama:var(--atlas) center var(--strip)/100% 402% no-repeat;
+  position:relative;isolation:isolate;container-type:inline-size;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  width:100%;max-width:none!important;margin:0!important;padding:6px 0 clamp(16px,2vw,32px);
+  font-family:var(--trip-face);text-align:center;
+  &[data-voyage=exercise] {--strip:33.333%;--prop-at:100% 0%}
+  &[data-voyage=dictation] {--strip:66.667%;--prop:url('/solfeo-kids/worlds/vuelo-objetos.webp');--prop-at:0% 0%;--crest:#630c2e;--crest-light:#cd3a53;--case-shadow:#30081f}
+  &:is([data-voyage=quiz],[data-voyage=exam]) {--strip:100%;--prop-at:100% 100%}
+  &[data-zone=ocean] {
+    --atlas:url('/solfeo-kids/worlds/paisajes-oceano.webp');
+    --crew:url('/solfeo-kids/worlds/viajeros-oceano.webp');--prop:var(--crew);
+    --crest-light:#1596d7;--crest:#112769;--case-shadow:#080e3e;
+    --prop-at:100% 100%;
+    &[data-voyage=exercise] {--prop-at:0% 100%}
+    &:is([data-voyage=dictation],[data-voyage=exam]) {--prop-at:100% 0%}
+    &[data-voyage=dictation] {
+      & [data-pilot] {left:auto;right:6%}
+      & [data-companion] {right:auto;left:6%;width:min(18%,215px)}
+    }
+  }
+  &[data-zone=volcano] {
+    --crew:url('/solfeo-kids/worlds/manto-viaje.webp');--prop:var(--crew);
+    --crest-light:#ec603a;--crest:#99212d;--case-shadow:#260f24;
+    --vista-art:url('/solfeo-kids/worlds/manto-crater.webp');
+    --panorama:var(--vista-art) center 50%/cover no-repeat;
+    --prop-at:100% 0%;
+    &[data-voyage=exercise] {--vista-art:url('/solfeo-kids/worlds/manto-basalto.webp');--prop-at:0% 100%}
+    &[data-voyage=dictation] {--vista-art:url('/solfeo-kids/worlds/manto-lava.webp');--prop-at:100% 100%}
+    &:is([data-voyage=quiz],[data-voyage=exam]) {--vista-art:url('/solfeo-kids/worlds/manto-volcan.webp');--prop-at:100% 100%}
+  }
+  &:is([data-zone=sky],[data-zone=space]) {
+    --crew:url('/solfeo-kids/worlds/vuelo-naves.webp');--prop:url('/solfeo-kids/worlds/vuelo-objetos.webp');
+    --crest-light:#3c99ee;--crest:#3140a0;--case-shadow:#190e54;
+    --prop-at:var(--driver-at);
+    --vista-art:url('/solfeo-kids/worlds/cielo-golondrinas.webp');
+    --panorama:var(--vista-art) center/cover no-repeat;
+    &[data-voyage=exercise] {--driver-at:100% 0%;--vista-art:url('/solfeo-kids/worlds/cielo-lluvia.webp')}
+    &:is([data-voyage=dictation],[data-zone=space]) {--driver-at:0% 100%;--vista-art:url('/solfeo-kids/worlds/cosmos-luna.webp');--crest:#3c1d7c}
+    &:is([data-voyage=quiz],[data-voyage=exam],[data-zone=space][data-voyage=exercise]) {--driver-at:100% 100%;--vista-art:url('/solfeo-kids/worlds/cosmos-cometas.webp')}
+  }
+  &::before {
+    content:"";position:absolute;inset:0 0 -38%;background:var(--panorama);
+    mask-image:linear-gradient(black 0 42%,transparent 84%);pointer-events:none;z-index:-2;
+  }
+  & [data-crest] {
+    width:clamp(250px,39%,530px);max-width:66%;position:relative;
+    filter:drop-shadow(0 3px 0 var(--case-shadow)) drop-shadow(0 5px 5px #170a2460);
+    & svg {width:100%;height:auto;display:block;overflow:visible;font-family:var(--trip-face)}
+    & strong {position:absolute;left:50%;transform:translateX(-50%);bottom:2%;font-size:clamp(10px,1.2cqw,16px);line-height:1.18;color:#fffac7;white-space:nowrap}
+  }
+  & :is([data-pilot],[data-companion],[data-ensemble] :where(i)) {
+    position:absolute;top:0;left:7%;width:min(14%,170px);aspect-ratio:1;
+    background:var(--crew) var(--driver-at)/200% 200% no-repeat;
+    filter:drop-shadow(0 6px 3px #38133145);pointer-events:none;z-index:-1;
+  }
+  & [data-companion] {right:7%;left:auto;background-image:var(--prop);background-position:var(--prop-at);width:min(12%,155px)}
+  & [data-ensemble] i {
+    background-image:var(--prop);background-position:0 100%;left:19%;top:22%;width:min(10%,125px);
+    &:last-child {left:auto;right:19%;background-position:100% 0%}
+  }
+  @container (width < 660px) {
+    & [data-crest] {width:64%}
+    & [data-pilot],&[data-zone=ocean][data-voyage=dictation] [data-companion] {left:0;right:auto;width:19%}
+    & [data-companion],&[data-zone=ocean][data-voyage=dictation] [data-pilot] {right:0;left:auto;width:18%}
+    & [data-ensemble] i {top:50%;left:13%;width:10%}
+    & [data-ensemble] i:last-child {left:auto;right:13%}
+  }
+}
+
+[data-kids-course][data-reader-world] [data-expedition-activity] {
+  & :is([data-reader-content],[data-illustrated-practice]):has(>[data-voyage]) {
+    padding-top:0!important;padding-inline:0!important;
+    & > [data-voyage] {flex:none}
+  }
+  & [data-reader-content]:has([data-presentation=sounds],[data-presentation=adventure],[data-meadow-choices],[data-bloom-row],[data-flowering-history],[data-history-book],[data-meadow-scale],[data-hymn-book]) > [data-voyage] {display:none}
+  & [data-reader-content]:has([data-history-book],[data-flowering-history],[data-meadow-scale]) {
+    background:var(--field-view) center/cover no-repeat;
+    & > div:has([data-first-garden]),& [data-first-garden],& [data-first-garden] [data-world-content] {
+      max-width:none!important;width:100%;margin-inline:0;padding-inline:0;
+    }
+  }
+  & [data-voyage]+[data-quiz-root] {background:transparent}
+  & [data-reader-content] [data-meadow-scale] {max-width:none!important;width:100%}
+}
+
+[data-kids-course][data-reader-world] [data-expedition-activity] {
+  & [data-lanterns] {
+    position:absolute;inset:0;pointer-events:none;
+    &::before,&::after {
+      content:"";position:absolute;bottom:15%;width:clamp(47px,7%,101px);aspect-ratio:1;left:0;
+      background:url('/solfeo-kids/worlds/pez-luz.webp') center/contain no-repeat;
+      filter:drop-shadow(0 3px 4px #07052566);
+    }
+    &::after {right:0;left:auto;transform:scaleX(-1)}
+    @container (width < 740px) {display:none}
+  }
+  & [data-voyage=lesson] ~ div:has([data-first-garden][data-presentation=activity]) [data-first-garden] {background:transparent}
+  & [data-voyage=exercise] ~ [data-illustrated-practice] [data-lesson-start]::before,
+  & [data-voyage=exercise] ~ [data-illustrated-practice] [data-lesson-start]::after {content:none}
+  & [data-voyage=exercise] ~ [data-illustrated-practice] [data-lesson-start]>div {max-width:min(92%,55rem)}
+  & [data-voyage=exercise] ~ [data-illustrated-practice] {margin-top:0}
+  & [data-voyage=lesson]:has(+[data-reader-timbre]) {margin-bottom:-8px!important}
+  & [data-voyage=lesson]~div:not([data-reader-timbre],:has([data-first-garden],[data-lesson-start])) {padding-inline:clamp(8px,2.2%,38px)}
+  & [data-reader-content]>[data-voyage=lesson] {order:-1}
+  & [data-quiz-root] {--quiz-frost:color-mix(in srgb,var(--clearing) 88%,transparent)}
+}
+[data-kids-course][data-reader-world] [data-expedition-activity=exam] > div:has(>[data-voyage=exam]) {
+  width:100%;max-width:none;margin-inline:0;padding-inline:0;background:transparent;
+  & > p {margin:8px auto;padding-inline:4%;max-width:86ch;font-weight:650;line-height:1.5;text-align:center}
+  & > [data-quiz-root] {padding-inline:2%;background:none}
+}
+
+/* Preserve the painted gardens across the entire width, including their
+   captions. The history reader and flower controls sit on the same ground. */
+[data-kids-course][data-reader-world] [data-lesson-first-frame] [data-reader-content] {
+  & [data-flowering-history] [data-first-garden][data-presentation=front],
+  & [data-first-garden][data-presentation=front]:has([data-meadow-scale]) {
+    background:linear-gradient(#a1d82a 60%,#d4ee82 95%,#eaf99c)!important;
+    border-radius:0;box-shadow:none;color:#211d40;
+    & [data-world-content] {background:none!important}
+    & [data-world-content] details:has(>summary+p)>p {color:#211d40}
+  }
+  & [data-flowering-history] [data-first-garden] [data-world-content] > div[role=region] {background:transparent}
+  & [data-flowering-history] [data-first-garden] [data-motion-toggle]~span {color:#211d40}
+  & [data-meadow-scale] [data-meadow-listen] {background:none}
+  & [data-bloom-row] button:focus-visible {outline:3px solid #352873;outline-offset:2px}
+}

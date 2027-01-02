@@ -3,7 +3,8 @@ import {MeadowScale} from '../solfeo-kids/meadow-play'
 import {NoteStar} from '../solfeo-kids/note-star'
 import {useMusicWorld} from '../solfeo-kids/music-world'
 import {NoteFace} from '@/components/course/illustrations/garden'
-import {useState, type ReactNode, type CSSProperties} from 'react'
+import {IllustratedReader} from '@/components/course/illustrated-reader'
+import {useContext,useState, type ReactNode, type CSSProperties} from 'react'
 import {Volume2} from 'lucide-react'
 import {useTranslation} from '@/components/language-provider'
 import {C_MAJOR_OCTAVE} from '@/lib/solfeo/notes'
@@ -15,6 +16,7 @@ const names=['Do','Re','Mi','Fa','Sol','La','Si','Do']
 const colors=['#ffa3b0','#ffcf8f','#ffe887','#bce79c','#8cddd5','#a9cdf8','#c8b2ec','#ffa3b0']
 export function NoteNameStaircase({kids=false,meadow=false,settings,chest}:{chest?:ReactNode;kids?:boolean;meadow?:boolean;settings?:DemonstrationSettings&{volume?:number}}){
  const world=useMusicWorld()
+ const reader=useContext(IllustratedReader)
  const {locale}=useTranslation(),es=locale==='es'
  // All audition keys use written pitches. The male recording already sounds one octave lower.
  const steps=C_MAJOR_OCTAVE
@@ -25,7 +27,7 @@ export function NoteNameStaircase({kids=false,meadow=false,settings,chest}:{ches
  const controls=<StaircaseVoice settings={settings} onNote={setSung}>
     <Button type="button" className="min-h-11" onClick={()=>demo.playing?demo.stop():void demo.play(sequence,{preview:true})}>{demo.playing?(es?'Detener':'Stop'):(es?'▶ Escuchar Do–Do y regreso':'▶ Play Do–Do and back')}</Button>
    </StaircaseVoice>
- if(kids&&meadow)return <MeadowScale active={sung??demo.active} onPlay={playStep} controls={controls} chest={chest}/>
+ if((kids&&meadow)||reader)return <MeadowScale active={sung??demo.active} onPlay={playStep} controls={controls} chest={chest}/>
  return <div className={s.root} data-kids={kids}>
   <p>{es?'Elige el piano o la voz. Toca cada nota o escucha la escala de Do a Do y de regreso. El Do más agudo conserva el mismo nombre.':'Choose piano or voice. Tap a note or hear the scale from Do to Do and back. The higher Do keeps the same name.'}</p>
   {chest}

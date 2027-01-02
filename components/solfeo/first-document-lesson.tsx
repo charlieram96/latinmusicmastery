@@ -1,4 +1,5 @@
 'use client'
+import {VoyageScene} from '@/components/solfeo-kids/voyage-scene'
 import { finaleTitle, repertoireTitle } from '@/lib/solfeo/hybrid'
 import {ActivitySound} from './aurielle-provider'
 import {lessonDictations,meterName} from '@/lib/solfeo/dictation-course'
@@ -283,11 +284,13 @@ export function DocumentLesson({resume,nextHref:nextHrefOverride,exercise=false,
   {!frame&&soundControls}
   <PracticeSkipContext.Provider value={tab===1?skipPractice:undefined}>
   <LessonSoundInHeader.Provider value={tab<2&&!dictationPage}>
+  {childFriendly && tab===1 && !isDictation(practiceIndex) && <VoyageScene stop="exercise"/>}
   <SoundPickerForPlayers enabled={!!frame && tab===1 && !isDictation(practiceIndex)}>
   {tab===0?renderLesson(<SplitWorkspace className="cf-reader" controller={workspace} initialHeight={680} sizing="content" music={
    <LessonSoundSettings.Provider value={{bpm,lesson,volume:editedVolume?volume:undefined}}>
    <article data-multiline-title={title.includes('\n')||undefined} data-paused={childFriendly && paused || undefined} data-book-page data-opening={page===introPage || undefined} data-flow-page={pages[contentIndex]?.blocks.some(b=>b.kind==='pyramid')||(hasRhythmHistory&&(page===1||page===2||page===3))||(hasHistory&&page===1)||octavePage||clefLocationPage||(page===completionPage&&!CoverRenderer&&(book?.module??1)===1&&(book?.number??lessonNumber)===1)||(book&&book.module>=3&&page!==introPage&&page!==completionPage)||undefined} ref={narrationTarget} lang={locale} aria-label={es?'Lección por páginas':'Paged lesson'} className={`${styles.page} ${pages[contentIndex]?.blocks[0]?.type==='manual-cover'?styles.greenPage:''}`} aria-live="polite">
     <div key={`${page}:${locale}`} tabIndex={0} role="region" data-reader-content aria-label={es?'Contenido de la página':'Page content'} className={styles.content}><SetReaderMotion.Provider value={childFriendly?setPaused:null}><ReaderMotion.Provider value={childFriendly ? paused : null}><ReaderPosition.Provider value={{page:page+1,pages:last+1}}>
+     {childFriendly && !dictationPage && <VoyageScene stop="lesson"/>}
      <SoundPickerForPlayers enabled={!!frame && !inlineSound}>
      {page===introPage && book?.displayModule===8 && book.displayNumber===4 && <aside className="mx-auto mb-3 max-w-4xl rounded-xl border-2 border-orange-500 p-4">
       <strong className="text-lg">{es?'Cómo practicar el trémolo en esta clase':'How to practice tremolo in this lesson'}</strong>
@@ -334,6 +337,7 @@ export function DocumentLesson({resume,nextHref:nextHrefOverride,exercise=false,
     </div>
    </LessonSoundSettings.Provider>:
    <LessonSoundSettings.Provider value={{bpm:SOLFEO_DEFAULT_BPM}}>
+    {childFriendly && tab===2 && <VoyageScene stop="quiz"/>}
     {tab===2&&QuizRenderer?<QuizRenderer key={sectionVisit} questions={quizQuestions} classId={classId} nextHref={nextHref}/>:tab===2&&quizQuestions.length>0?<>{book?.module===12&&book.number===8&&<details className="rounded-xl border p-4"><summary className="cursor-pointer font-semibold">{es?'Preguntas de integración del manual':'Manual integration questions'}</summary>{manual.practice.map((p,i)=><ManualBookPage key={i} page={p} settings={settings}/>)}</details>}<QuizRunner courseBook key={classId+'-quiz-'+locale+'-'+sectionVisit} classItemId={classId+'-quiz'} kind="Quiz" title={`Quiz · ${title}`} questions={quizQuestions} nextHref={nextHref}/></>:<div className="rounded-xl border p-8 text-center"><p>{tab===2?(es?'Los quizzes se incorporarán más adelante.':'Quizzes will be added later.'):(es?'Esta clase no tiene una Jam Session independiente.':'This class has no separate Jam Session.')}</p><Button variant="outline" className="mt-4" onClick={()=>setTab(0)}>{es?'Volver a la lección':'Return to lesson'}</Button></div>}
    </LessonSoundSettings.Provider>}
 

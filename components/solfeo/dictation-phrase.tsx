@@ -8,6 +8,7 @@ import {Button} from '@/components/ui/button'
 import {capacity,pulseSize,type DictationPlan} from '@/lib/solfeo/dictation-course'
 import {beatsUsed,dictationLabel,measures,noteBeats,pitchLabel,precedingPitch,repairTies,values,valueLabel} from '@/lib/solfeo/pitch-dictation'
 import {DictationStaff} from './dictation-measure'
+import {useDictationDrop} from './dictation-drop'
 import catalog from '@/lib/solfeo/rhythm-symbols.json'
 import {RhythmGlyph} from './rhythm-value-symbol'
 import styles from './pitch-dictation.module.css'
@@ -47,7 +48,20 @@ export function DictationPhrase({plan,pitches,barIndex:current,changeBar,edit,st
   const available=max-used+(slot===undefined?0:noteBeats(bar[slot]))
   const full=available===0
   const progress=Number((used/pulseSize(plan)).toFixed(2))
+  const drop=useDictationDrop(plan,es,({value},{bar:index,name,at})=>{
+    const next=[...bars[index]]
+    const replace=index===current && slot!==undefined
+    const position=replace?slot:at
+    if(dotted && value===16)return false
+    const before=precedingPitch(bars,index,position,plan)
+    const tie=name!=='R' && draft.tied && before && soundingName(name)===soundingName(before)
+    next.splice(position,replace?1:0,name+'/'+value+(dotted?'.':'')+(tie?'~':''))
+    if(beatsUsed(next)>max)return false
+    save(next,index,replace)
+    return true
+  })
   function chooseBar(index:number) {
+    drop.clear()
     stop()
     setDraft({})
     changeBar(index)
@@ -58,11 +72,11 @@ export function DictationPhrase({plan,pitches,barIndex:current,changeBar,edit,st
     const [name,value]=bars[index][n].split('/')
     setDraft({slot:n,pitch:name!=='R'?name:undefined,dotted:value?.includes('.'),tied:value?.endsWith('~')})
   }
-  function save(next:string[]) {
-    const updated=repairTies(bars.map((tokens,i)=>i===current?next:tokens),plan)
-    const nextOpen=updated.findIndex((part,i)=>i>current && beatsUsed(part)<max)
-    const advance=slot===undefined && beatsUsed(next)===max && nextOpen!==-1
-    edit(updated.flatMap((tokens,i)=>i?['|',...tokens]:tokens),advance?nextOpen:current)
+  function save(next:string[],index=current,replacing=slot!==undefined) {
+    const updated=repairTies(bars.map((tokens,i)=>i===index?next:tokens),plan)
+    const nextOpen=updated.findIndex((part,i)=>i>index && beatsUsed(part)<max)
+    const advance=!replacing && beatsUsed(next)===max && nextOpen!==-1
+    edit(updated.flatMap((tokens,i)=>i?['|',...tokens]:tokens),advance?nextOpen:index)
   }
   function pick(index:number,name:string) {
     stop()
@@ -113,32 +127,42 @@ export function DictationPhrase({plan,pitches,barIndex:current,changeBar,edit,st
       setDraft({...draft,pitch:previous,tied:!draft.tied})
     }
   }
-  return <div className="min-w-0 space-y-2" data-dictation-writer="" onKeyDown={pitchKeys(pitch,tune,plan.key)}>
+  const tips=<>
+        <p className="text-sm leading-snug" id={tieHelpId} aria-live="polite">
+          <strong>{es?'Ligadura de prolongación. ':'Tie. '}</strong>{tieHint()}
+        </p>
+        <p className="text-xs text-muted-foreground">{beamed
+          ?(es?'Barras activas. Las corcheas y semicorcheas se unen por pulso, sin usar Shift.':'Beams are on. Eighth and sixteenth notes group by beat without Shift.')
+          :(es?'Activa «Barras de unión» para agrupar las notas de cada pulso.':'Turn on Beams to group notes within each beat.')}</p>
+  </>
+  return <div className="min-w-0 space-y-2" ref={drop.root} data-dictation-writer="" data-drag-notes={drop.enabled||undefined}
+    onClickCapture={drop.staffClick} onKeyDownCapture={drop.staffKey} onKeyDown={pitchKeys(pitch,tune,plan.key)}>
+    {drop.ghost}
     <DictationStaff beamed={beamed} plan={plan} bars={bars} active={active} playingBar={playingBar} label={es?'Mi dictado':'My dictation'}
-      editor={{current,slot,pitch:written===pitch?undefined:pitch,chooseBar,select,pick}}/>
+      editor={{current,slot,pitch:written===pitch?undefined:pitch,chooseBar,select,pick,drag:drop.enabled,hover:drop.hover}}/>
     {comparison}
       <p className="text-sm" role="status">
         <strong>{es?'Compás ':'Measure '}{current+1} / {plan.bars} · {progress} / {plan.beats} {es?'pulsos':'beats'}</strong>
-        {' · '}{full?(es?'Toca una figura para corregirla.':'Tap a symbol to edit it.'):
+        {' · '}{drop.message || (drop.enabled && !pitch && !full?drop.hint:full?(es?'Toca una figura para corregirla.':'Tap a symbol to edit it.'):
           pitch?pitchLabel(pitch,es)+(written===pitch?(es?' · Usa ↑ o ↓ para cambiar la altura.':' · Use ↑ or ↓ to change pitch.'):(es?' · Elige su figura.':' · Choose its value.')):
-          (es?'Toca una nota gris o elige un silencio.':'Tap a gray note or choose a rest.')}
+          (es?'Toca una nota gris o elige un silencio.':'Tap a gray note or choose a rest.'))}
       </p>
       {slot!==undefined && <div className="flex flex-wrap items-center justify-center gap-2 text-sm">
         {dictationLabel([bar[slot]],es)}
         <Button type="button" size="sm" variant="outline" onClick={()=>save(bar.filter((_,i)=>i!==slot))}>{es?'Eliminar':'Delete'}</Button>
         <Button type="button" size="sm" variant="outline" onClick={()=>setDraft({})}>{es?'Cancelar':'Cancel'}</Button>
       </div>}
-      <div className={styles.tools}>
+      <div className={styles.tools} data-notation-tools="">
         {[false,true].map(rest=>{
           const label=rest?(es?'Silencios':'Rests'):(es?'Figuras':'Notes')
-          return <div key={label} className={styles.values} role="group" aria-label={label}>
+          return <div key={label} data-pieces={rest?'rests':'notes'} className={styles.values} role="group" aria-label={label}>
             <strong>{label}</strong>
             {values.map((value,index)=>{
               const title=valueLabel(value,rest,es)
               const [left,bottom,right,top]=(rest?catalog.rests:catalog.notes)[index].bounds
               return <Button type="button" variant="outline" key={value} title={title} aria-label={title}
-                disabled={!fits(value)||(!rest&&!pitch)}
-                onClick={()=>place(rest?'R':pitch,value)}>
+                disabled={drop.enabled?(!fits(value)&&!bars.some(b=>beatsUsed(b)+(dotted?6:4)/value<=max))||!!dotted&&value===16:!fits(value)||(!rest&&!pitch)}
+                {...drop.bind({rest,value},()=>place(rest?'R':pitch,value),slot!==undefined||!!pitch)}>
                 <svg viewBox="0 0 44 48" data-rhythm-value={rest?'rest':'note'} aria-hidden="true">
                   {rest && index<2 && <path d={index===0?'M10 21h24':'M10 27h24'} stroke="currentColor" strokeWidth="1.2"/>}
                   <RhythmGlyph index={index} rest={rest} size={40} x={22-(left+right)*.02} y={24+(top+bottom)*.02}/>
@@ -148,7 +172,7 @@ export function DictationPhrase({plan,pitches,barIndex:current,changeBar,edit,st
           </div>
         })}
         <PitchControls pitch={pitch} tune={tune} keyName={plan.key}/>
-        <div className={styles.modifiers}>
+        <div className={styles.modifiers} data-modifiers="">
           <Button type="button" size="sm" variant="outline" aria-pressed={!!dotted} disabled={!dotted&&available<.75}
             onClick={()=>setDraft({...draft,dotted:!dotted})}>{es?'Puntillo':'Dot'} •</Button>
           <Button type="button" size="sm" variant="outline" aria-pressed={!!draft.tied} disabled={!canTie}
@@ -164,12 +188,7 @@ export function DictationPhrase({plan,pitches,barIndex:current,changeBar,edit,st
           </Button>
         </div>
         {dotted&&<p className="text-sm font-medium" role="status">{es?'Puntillo activo. Elige ahora la figura o el silencio para confirmar.':'Dot is on. Choose a note value or rest to confirm.'}</p>}
-        <p className="text-sm leading-snug" id={tieHelpId} aria-live="polite">
-          <strong>{es?'Ligadura de prolongación. ':'Tie. '}</strong>{tieHint()}
-        </p>
-        <p className="text-xs text-muted-foreground">{beamed
-          ?(es?'Barras activas. Las corcheas y semicorcheas se unen por pulso, sin usar Shift.':'Beams are on. Eighth and sixteenth notes group by beat without Shift.')
-          :(es?'Activa «Barras de unión» para agrupar las notas de cada pulso.':'Turn on Beams to group notes within each beat.')}</p>
+        {drop.enabled?<details data-writing-tips=""><summary>{es?'Cómo usar la ligadura y las barras':'Using ties and beams'}</summary>{tips}</details>:tips}
       </div>
   </div>
 }
